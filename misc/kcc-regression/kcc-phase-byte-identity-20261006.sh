@@ -89,7 +89,8 @@ run_mode()
             "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-df-operand-words-v62b.c" \
             "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-target-fp-constants-v62c.c" \
             "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-byte-cast-load-v62g.c" \
-            "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-byte-cast-packed-v62g.c"
+            "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-byte-cast-packed-v62g.c" \
+            "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-runtime-helper-linkage-v62j.c"
     fi
     total=$#
     case "$mode" in
@@ -116,6 +117,7 @@ run_mode()
             kcc-target-fp-constants-v62c) b=fp62c ;;
             kcc-byte-cast-load-v62g) b=byte62g ;;
             kcc-byte-cast-packed-v62g) b=packed62g ;;
+            kcc-runtime-helper-linkage-v62j) b=helper62j ;;
         esac
         n=$((n + 1))
         printf 'phase-byte-identity %s [%02d/%02d] %s\n' "$mode" "$n" "$total" "$src"
