@@ -62,5 +62,5 @@ for pattern in (r'(?im)^\s*DMOVE\s+1,\[0201400000000,1\]',
                 r'(?im)^\s*MOVE\s+3,\[0576377777777\]',
                 r'(?im)^\s*MOVE\s+4,\[0777777777777\]'):
     assert re.search(pattern,s),s
-print("KPCODE4 exact double emission: PASS")
+print("KPCODE6 exact double emission: PASS")
 PY
