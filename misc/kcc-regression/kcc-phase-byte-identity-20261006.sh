@@ -180,7 +180,7 @@ run_mode()
     done
 
     if [ "$have_kparse" = 1 ] && [ "$have_kgen" = 1 ]; then
-        # Verify the complete KPT4/KIR2/KPCODE7 pipeline transports exact
+        # Verify the complete KPT4/KIR2/KPCODE9 pipeline transports exact
         # PDP-10 float words, including those lost by IEEE binary32.
         probe="$KCC_TESTKIT_ROOT/tests/semantic/kcc-pdp6-float-fold-v1.c"
         (
@@ -196,10 +196,10 @@ run_mode()
         "$work/bin/kopt" "$work/kp2-kir/floatfold-$mode.kp2" \
             -o "$work/kopt-kir/floatfold-$mode.s"
         if ! grep -q '0234400000002' "$work/kopt-kir/floatfold-$mode.s"; then
-            echo "phase-byte-identity: target float lost precision in KPCODE7 ($mode)" >&2
+            echo "phase-byte-identity: target float lost precision in KPCODE9 ($mode)" >&2
             exit 1
         fi
-        echo "KPCODE7 exact 27-bit float phase transport: PASS ($mode)"
+        echo "KPCODE9 exact 27-bit float phase transport: PASS ($mode)"
     fi
 }
 
