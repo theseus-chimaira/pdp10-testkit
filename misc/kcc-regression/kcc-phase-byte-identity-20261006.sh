@@ -32,7 +32,7 @@ if [ "${KCC_REQUIRE_KGEN:-0}" = 1 ] && [ "$have_kgen" != 1 ]; then
     exit 1
 fi
 if [ "${KCC_REQUIRE_KPARSE:-0}" = 1 ] && [ "$have_kparse" != 1 ]; then
-    echo 'phase-byte-identity: required KPARSE/KIR1 sources are missing' >&2
+    echo 'phase-byte-identity: required KPARSE/KIR2 sources are missing' >&2
     exit 1
 fi
 
@@ -86,7 +86,8 @@ run_mode()
             "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-pair-push-v61z.c" \
             "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-large-layout-v61z.c" \
             "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-df-full-arithmetic-v62a.c" \
-            "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-df-operand-words-v62b.c"
+            "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-df-operand-words-v62b.c" \
+            "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-target-fp-constants-v62c.c"
     fi
     total=$#
     case "$mode" in
@@ -110,6 +111,7 @@ run_mode()
             kcc-large-layout-v61z) b=layout61z ;;
             kcc-df-full-arithmetic-v62a) b=df62a ;;
             kcc-df-operand-words-v62b) b=df62b ;;
+            kcc-target-fp-constants-v62c) b=fp62c ;;
         esac
         n=$((n + 1))
         printf 'phase-byte-identity %s [%02d/%02d] %s\n' "$mode" "$n" "$total" "$src"
@@ -166,13 +168,13 @@ run_mode()
                 # usual 32-bit int. Also retain the Unicode wide value.
                 grep -Eq '\.word[[:space:]]+0?44321263611([[:space:]]|$)' "$work/kopt-kir/$b-$mode.s"
                 grep -Eq '\.word[[:space:]]+0?373000([[:space:]]|$)' "$work/kopt-kir/$b-$mode.s"
-                echo "KIR1 wide string word transport: PASS ($mode)"
+                echo "KIR2 wide string word transport: PASS ($mode)"
             fi
         fi
     done
 
     if [ "$have_kparse" = 1 ] && [ "$have_kgen" = 1 ]; then
-        # Verify the complete KPT4/KIR1/KPCODE3 pipeline transports exact
+        # Verify the complete KPT4/KIR2/KPCODE3 pipeline transports exact
         # PDP-10 float words, including those lost by IEEE binary32.
         probe="$KCC_TESTKIT_ROOT/tests/semantic/kcc-pdp6-float-fold-v1.c"
         (
