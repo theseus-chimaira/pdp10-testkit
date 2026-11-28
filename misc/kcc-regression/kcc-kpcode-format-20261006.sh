@@ -134,16 +134,20 @@ structured_records(void)
     p.Pop = P_MOVE;
     p.Preg = 3;
     p.Pindex = 4;
+    p.Pptr = &s1;
     p.Poffset = (INT)-7;
     q.Ptype = PTA_RCONST;
     q.Pop = P_MOVE;
     q.Preg = 1;
     q.Pvalue = (INT)0400000000147LL;
+    q.Pptr = &s2; /* Inactive field from a reused peephole slot. */
 
     ok = kpcode_write_symbol(fp, 7, &s1) == 0;
     ok = ok && kpcode_write_symbol(fp, 8, &s2) == 0;
     ok = ok && kpcode_write_pcode(fp, &p, 7) == 0;
     ok = ok && kpcode_write_pcode(fp, &q, 0) == 0;
+    ok = ok && kpcode_write_pcode(fp, &q, 8) != 0;
+    ok = ok && kpcode_write_pcode(fp, &p, 0) != 0;
     rewind(fp);
 
     ok = ok && kpcode_read_record(fp, &kind, words, 32, &n) == 0;
@@ -160,8 +164,60 @@ structured_records(void)
     ok = ok && kpcode_read_record(fp, &kind, words, 32, &n) == 0;
     ok = ok && kpcode_decode_pcode(words, n, &p, NULL) == 0;
     ok = ok && p.Pvalue == (INT)0400000000147LL;
+    ok = ok && words[KPCODE_PCODE_SYMID] == 0 && p.Pptr == NULL;
     fclose(fp);
     return ok;
+}
+
+/* Mode, not the contents of an unused slot, determines symbol ownership.
+ * Include immediate, indirect and skipped flags in the mode matrix. */
+static int
+symbol_operand_modes(void)
+{
+    static const int modes[] = {
+        PTA_ONEREG, PTA_REGIS, PTA_MINDEXED, PTA_BYTEPOINT, PTA_PCONST,
+        PTA_RCONST, PTA_FCONST, PTA_DCONST, PTA_DCONST1, PTA_DCONST2
+    };
+    static const int flags[] = { 0, PTF_IMM, PTF_IND, PTF_SKIPPED };
+    SYMBOL sym;
+    PCODE p, q;
+    INT words[KPCODE_PCODE_WORDS];
+    unsigned int i, j, kind, n, id;
+    int has_symbol;
+    FILE *fp;
+
+    memset(&sym, 0, sizeof(sym));
+    for (i = 0; i < sizeof(modes)/sizeof(modes[0]); ++i) {
+        has_symbol = modes[i] == PTA_MINDEXED ||
+            modes[i] == PTA_BYTEPOINT || modes[i] == PTA_PCONST;
+        for (j = 0; j < sizeof(flags)/sizeof(flags[0]); ++j) {
+            memset(&p, 0, sizeof(p));
+            p.Ptype = modes[i] | flags[j];
+            p.Pop = P_MOVE;
+            p.Pptr = &sym;
+            id = has_symbol ? 1U : 0U;
+            fp = tmpfile();
+            if (!fp) return 0;
+            if (kpcode_write_pcode(fp, &p, id) != 0 ||
+                kpcode_write_pcode(fp, &p, 1U-id) == 0) {
+                fclose(fp);
+                return 0;
+            }
+            rewind(fp);
+            if (kpcode_read_record(fp, &kind, words, KPCODE_PCODE_WORDS,
+                    &n) != 0 || kind != KPCODE_REC_PCODE ||
+                words[KPCODE_PCODE_SYMID] != id ||
+                kpcode_decode_pcode(words, n, &q,
+                    has_symbol ? &sym : NULL) != 0 ||
+                q.Pptr != (has_symbol ? &sym : NULL) ||
+                q.Ptype != p.Ptype) {
+                fclose(fp);
+                return 0;
+            }
+            fclose(fp);
+        }
+    }
+    return 1;
 }
 
 /* KPCODE must transport the entire 36-bit target float word, not
@@ -269,6 +325,7 @@ main(void)
     if (!exact_target_float_roundtrip()) return 8;
     if (!exact_target_double_roundtrip()) return 9;
     if (!old_version()) return 10;
+    if (!symbol_operand_modes()) return 11;
     puts("kcc-kpcode-format: PASS");
     return 0;
 }
