@@ -34,7 +34,7 @@ build_phase()
     )
 }
 
-echo 'Building KPCODE2 four-phase host compiler'
+echo 'Building KPCODE3 four-phase host compiler'
 # shellcheck disable=SC2086
 build_phase kcpp -DKCC_PHASE_CPP=1 $cpp_src
 # shellcheck disable=SC2086
@@ -48,7 +48,7 @@ source="$root/tests/semantic/kcc-pdp6-float-fold-v1.c"
 for mode in opt noopt; do
     flag=-O
     [ "$mode" = noopt ] && flag=-n
-    echo "KPCODE2 four-phase PDP-6 float test: $mode"
+    echo "KPCODE3 four-phase PDP-6 float test: $mode"
     (
         cd "$source_root"
         "$work/bin/kcpp" -Pgnu99 "$flag" -x=pdp6 -m=gas \
@@ -58,9 +58,16 @@ for mode in opt noopt; do
         "$work/$mode.kpt" -o "$work/$mode.kir"
     "$work/bin/kgen" -Pgnu99 "$flag" -x=pdp6 -m=gas -S \
         "$work/$mode.kir" -o "$work/$mode.kp2"
+    python3 - "$work/$mode.kp2" <<'PYHDR'
+import pathlib,sys
+data=pathlib.Path(sys.argv[1]).read_bytes()
+assert data[:7]==b"KPCODE3"
+assert int.from_bytes(data[7:12],"big")==3
+assert int.from_bytes(data[22:27],"big") & 3 == 1
+PYHDR
     "$work/bin/kopt" "$work/$mode.kp2" -o "$work/$mode.s"
     if ! grep -q '0234400000002' "$work/$mode.s"; then
-        echo "KPCODE2 lost target 27-bit floating-point precision" >&2
+        echo "KPCODE3 lost target 27-bit floating-point precision" >&2
         exit 1
     fi
     "$P10RUN" --machine pdp6 --mode deposit --exec-mode step \
@@ -71,5 +78,5 @@ for mode in opt noopt; do
         "$root/support/crt0-upstream-v1.s" \
         "$work/$mode.s" \
         "$root/support/exit-v1.s" "$root/support/abort-v1.s"
-    echo "PASS KPCODE2 target-precision phase guest ($mode)"
+    echo "PASS KPCODE3 target-precision phase guest ($mode)"
 done

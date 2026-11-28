@@ -85,7 +85,8 @@ run_mode()
             "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-extern-scope-v61y.c" \
             "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-pair-push-v61z.c" \
             "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-large-layout-v61z.c" \
-            "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-df-full-arithmetic-v62a.c"
+            "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-df-full-arithmetic-v62a.c" \
+            "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-df-operand-words-v62b.c"
     fi
     total=$#
     case "$mode" in
@@ -108,6 +109,7 @@ run_mode()
             kcc-pair-push-v61z) b=pair61z ;;
             kcc-large-layout-v61z) b=layout61z ;;
             kcc-df-full-arithmetic-v62a) b=df62a ;;
+            kcc-df-operand-words-v62b) b=df62b ;;
         esac
         n=$((n + 1))
         printf 'phase-byte-identity %s [%02d/%02d] %s\n' "$mode" "$n" "$total" "$src"
@@ -170,7 +172,7 @@ run_mode()
     done
 
     if [ "$have_kparse" = 1 ] && [ "$have_kgen" = 1 ]; then
-        # Verify the complete KPT4/KIR1/KPCODE2 pipeline transports exact
+        # Verify the complete KPT4/KIR1/KPCODE3 pipeline transports exact
         # PDP-10 float words, including those lost by IEEE binary32.
         probe="$KCC_TESTKIT_ROOT/tests/semantic/kcc-pdp6-float-fold-v1.c"
         (
@@ -186,10 +188,10 @@ run_mode()
         "$work/bin/kopt" "$work/kp2-kir/floatfold-$mode.kp2" \
             -o "$work/kopt-kir/floatfold-$mode.s"
         if ! grep -q '0234400000002' "$work/kopt-kir/floatfold-$mode.s"; then
-            echo "phase-byte-identity: target float lost precision in KPCODE2 ($mode)" >&2
+            echo "phase-byte-identity: target float lost precision in KPCODE3 ($mode)" >&2
             exit 1
         fi
-        echo "KPCODE2 exact 27-bit float phase transport: PASS ($mode)"
+        echo "KPCODE3 exact 27-bit float phase transport: PASS ($mode)"
     fi
 }
 

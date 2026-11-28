@@ -55,7 +55,7 @@ bad_version(void)
     if (!fp) return 0;
     if (kpcode_write_header(fp, &h) != 0) return 0;
     if (fseek(fp, KPCODE_MAGIC_BYTES + 4, SEEK_SET) != 0) return 0;
-    fputc(KPCODE_VERSION + 1, fp); /* reject future version, not the current v2 */
+    fputc(KPCODE_VERSION + 1, fp); /* reject future version, not the current version */
     rewind(fp);
     rc = kpcode_read_header(fp, &got);
     fclose(fp);
@@ -164,7 +164,7 @@ structured_records(void)
     return ok;
 }
 
-/* KPCODE2 must transport the entire 36-bit target float word, not
+/* KPCODE must transport the entire 36-bit target float word, not
  * the binary32 bits of the host's 24-bit-significand float type.
  * Verify that the low target bits survive through the stream.
  */
@@ -194,6 +194,64 @@ exact_target_float_roundtrip(void)
     return ok;
 }
 
+/* Verify the actual wire words, not just a mutually compatible
+ * writer and reader. Low bits are deliberately outside IEEE binary64
+ * precision. Test all three double operand addressing modes. */
+static int
+exact_target_double_roundtrip(void)
+{
+    static const INT pairs[][2] = {
+        {0201400000000ULL, 1},
+        {0201400000000ULL, 2},
+        {0556377777777ULL, 0777777777777ULL},
+        {0, 0}
+    };
+    int mode, i;
+    for (mode=PTA_DCONST; mode<=PTA_DCONST2; ++mode) {
+        for (i=0;i<4;++i) {
+            FILE *fp=tmpfile();
+            PCODE in, out;
+            INT words[32];
+            unsigned kind=0, n=0;
+            int ok;
+            if (!fp) return 0;
+            memset(&in,0,sizeof(in));
+            in.Ptype=mode; in.Pop=P_MOVE; in.Preg=1;
+            in.Pdouble1=pairs[i][0]; in.Pdouble2=pairs[i][1];
+            ok=kpcode_write_pcode(fp,&in,0)==0;
+            rewind(fp);
+            ok=ok && kpcode_read_record(fp,&kind,words,32,&n)==0;
+            ok=ok && kind==KPCODE_REC_PCODE && n==KPCODE_PCODE_WORDS;
+            ok=ok && words[KPCODE_PCODE_AUX00]==(in.Pdouble1&0777777);
+            ok=ok && words[KPCODE_PCODE_AUX00+1]==(in.Pdouble1>>18);
+            ok=ok && words[KPCODE_PCODE_AUX10]==(in.Pdouble2&0777777);
+            ok=ok && words[KPCODE_PCODE_AUX10+1]==(in.Pdouble2>>18);
+            ok=ok && kpcode_decode_pcode(words,n,&out,NULL)==0;
+            ok=ok && out.Ptype==mode && out.Pdouble1==in.Pdouble1 &&
+                      out.Pdouble2==in.Pdouble2;
+            fclose(fp);
+            if (!ok) return 0;
+        }
+    }
+    return 1;
+}
+
+static int
+old_version(void)
+{
+    FILE *fp=tmpfile();
+    struct kpcode_header h={1,2,3,4,5};
+    int ok;
+    if (!fp) return 0;
+    ok=kpcode_write_header(fp,&h)==0;
+    rewind(fp);
+    fputs("KPCODE2",fp);
+    rewind(fp);
+    ok=ok && kpcode_read_header(fp,&h)<0;
+    fclose(fp);
+    return ok;
+}
+
 int
 main(void)
 {
@@ -209,6 +267,8 @@ main(void)
     if (!truncated_record()) return 5;
     if (!structured_records()) return 6;
     if (!exact_target_float_roundtrip()) return 8;
+    if (!exact_target_double_roundtrip()) return 9;
+    if (!old_version()) return 10;
     puts("kcc-kpcode-format: PASS");
     return 0;
 }
