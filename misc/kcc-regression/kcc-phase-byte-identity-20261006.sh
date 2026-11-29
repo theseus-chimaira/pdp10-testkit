@@ -32,7 +32,7 @@ if [ "${KCC_REQUIRE_KGEN:-0}" = 1 ] && [ "$have_kgen" != 1 ]; then
     exit 1
 fi
 if [ "${KCC_REQUIRE_KPARSE:-0}" = 1 ] && [ "$have_kparse" != 1 ]; then
-    echo 'phase-byte-identity: required KPARSE/KIR4 sources are missing' >&2
+    echo 'phase-byte-identity: required KPARSE/KIR5 sources are missing' >&2
     exit 1
 fi
 
@@ -174,13 +174,13 @@ run_mode()
                 # usual 32-bit int. Also retain the Unicode wide value.
                 grep -Eq '\.word[[:space:]]+0?44321263611([[:space:]]|$)' "$work/kopt-kir/$b-$mode.s"
                 grep -Eq '\.word[[:space:]]+0?373000([[:space:]]|$)' "$work/kopt-kir/$b-$mode.s"
-                echo "KIR4 wide string word transport: PASS ($mode)"
+                echo "KIR5 wide string word transport: PASS ($mode)"
             fi
         fi
     done
 
     if [ "$have_kparse" = 1 ] && [ "$have_kgen" = 1 ]; then
-        # Verify the complete KPTB/KIR4/KPCODED pipeline transports exact
+        # Verify the complete KPTB/KIR5/KPCODED pipeline transports exact
         # PDP-10 float words, including those lost by IEEE binary32.
         probe="$KCC_TESTKIT_ROOT/tests/semantic/kcc-pdp6-float-fold-v1.c"
         (
