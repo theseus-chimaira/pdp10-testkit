@@ -162,10 +162,10 @@ def audit_registered_directives(runner):
                 asserted += len(arguments)
 
         # This fixture requires the generic PDP-10 target-selection macro.
-        # Native KI10/KS10 GCC profiles do not define it, so those are
-        # inapplicable rather than misleadingly successful codegen tests.
+        # No native GCC profile defines it, so all native CPU cells are
+        # inapplicable; keep the generic PDP-10 macro checks mandatory.
         if row['test'] == 'tests/codegen/pdp10/pdp10_no_pdp6_macro.c':
-            for cpu in ('ki10','ks10'):
+            for cpu in ('pdp6','ka10','ki10','ks10'):
                 for opt in ('o0','o1','o2','os'):
                     key = cpu + '_gcc_' + opt
                     require(row[key] == 'no_test',
@@ -176,9 +176,11 @@ def audit_registered_directives(runner):
                             'original PDP-10 GCC macro oracle lost registration')
                 require(row[cpu + '_pdp10'] == 'codegen',
                         'KCC PDP-10 macro failure cannot be silently hidden')
-    # Six form-bearing fixtures supply 16 individual forbidden forms;
-    # one fixture supplies four helper symbols; one supplies two macros.
-    require(counted > 400 and asserted == 16 + 4 + 2,
+    # Six fixtures supply 16 forbidden forms, the original PDP-10
+    # helper fixture supplies four symbols, KCC v62a and v62j supply
+    # four and three additional helper symbols, and the macro fixture
+    # supplies two macros. Keep all existing inventory assertions.
+    require(counted > 400 and asserted == 16 + 4 + 4 + 3 + 2,
             'unexpected loss of declarative codegen test inventory: '
             '%d directives, %d args' % (counted, asserted))
     return counted, asserted
