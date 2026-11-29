@@ -1116,6 +1116,12 @@ def compile_to_asm(cell, src, asm_path, log_path, bins, extra_options=()):
                 'tests/semantic/gcc-historical-b06-v1/c99-fordecl-1.c',
                 'tests/semantic/gcc-historical-b06-v1/c99-scope-2.c'):
             extra_gcc = extra_gcc + ['-std=iso9899:1999', '-pedantic-errors']
+        # These compile-only originals require C99 array decay and restrict.
+        # GNU99 also retains the original __typeof conditional-type oracle.
+        if src in (
+                'tests/codegen/gcc-historical-b05-v1/c99-array-lval-3.c',
+                'tests/codegen/gcc-historical-b06-v1/c99-condexpr-1.c'):
+            extra_gcc = extra_gcc + ['-std=gnu99']
         cmd = [str(bins['gcc']), '-S', cell['opt'], '-march=' + cell['arch']] + list(extra_options) + extra_gcc + [
                '-I' + str(ROOT / 'support/gcc'),
                '-I' + str(ROOT / 'support/common'),
