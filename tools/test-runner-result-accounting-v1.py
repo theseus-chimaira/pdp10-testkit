@@ -356,6 +356,20 @@ def test_real_negative_policy_path(runner, outroot):
         runner.compile_to_asm = original
 
 
+def test_optional_symbol_visibility(runner):
+    """An optional simulator observation requires a public definition."""
+    for assembly, expected in (
+            ('got:\n .space 4\n', False),
+            ('got:\n .space 4\n .globl got\n', True),
+            ('.global other, got\ngot:\n .space 4\n', True),
+            (' .comm got,4\n', True),
+            (' .lcomm got,4\n', False),
+            (' .globl got\n', False),
+            (' .globl got1\ngot:\n .space 4\n', False)):
+        require(runner.exported_label_exists(assembly, 'got') == expected,
+                'incorrect optional symbol visibility: ' + repr(assembly))
+
+
 def main():
     # A host-side test exercises only runner logic, not the installed
     # cross-compiler.  The runner still needs a prefix while importing.
@@ -374,6 +388,7 @@ def main():
         test_preserve_first_missing_libc_error(runner, outroot)
         test_missing_gcc_libc_error(runner, outroot)
         test_real_negative_policy_path(runner, outroot)
+        test_optional_symbol_visibility(runner)
     print('Runner result accounting: PASS (restart, failures, workers, '
           'reserved compiler exit codes, KCC DImode helper ownership)')
 

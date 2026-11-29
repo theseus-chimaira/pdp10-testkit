@@ -247,6 +247,20 @@ def label_exists(asm_text, name):
                      symbol + r'\s*,)', asm_text) is not None
 
 
+def exported_label_exists(asm_text, name):
+    """Only public definitions appear in the linker's symbol map."""
+    symbol = re.escape(name)
+    if not label_exists(asm_text, name):
+        return False
+    if re.search(r'(?m)^\s*\.comm\s+' + symbol + r'\s*,', asm_text):
+        return True
+    for declaration in re.finditer(r'(?m)^\s*\.(?:globl|global)\s+([^\n;]+)',
+                                  asm_text):
+        if name in (entry.strip() for entry in declaration.group(1).split(',')):
+            return True
+    return False
+
+
 def needed_kcc_runtime_symbols(asm_text):
     return sorted(sym for sym in KCC_RUNTIME_SYMBOLS if sym in asm_text)
 
@@ -1114,6 +1128,7 @@ def compile_to_asm(cell, src, asm_path, log_path, bins, extra_options=()):
         if src in (
                 'tests/semantic/gcc-historical-b06-v1/c99-complit-1.c',
                 'tests/semantic/gcc-historical-b06-v1/c99-fordecl-1.c',
+                'tests/semantic/gcc-historical-b06-v1/c99-scope-1.c',
                 'tests/semantic/gcc-historical-b06-v1/c99-scope-2.c'):
             extra_gcc = extra_gcc + ['-std=iso9899:1999', '-pedantic-errors']
         # These compile-only originals require C99 array decay and restrict.
@@ -1319,7 +1334,10 @@ def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=Tr
             if label_exists(asm_text, 'semantic_fail_id'):
                 cmd += ['--expect', 'semantic_fail_id=0']
             for label in ('got', 'got1', 'got2', 'got3', 'got4', 'got5', 'semantic_sink'):
-                if label_exists(asm_text, label):
+                # Optional observation must use the exported symbol map.
+                # A private C static still participates in the program's
+                # own assertions, but cannot be named by the simulator.
+                if exported_label_exists(asm_text, label):
                     cmd += ['--examine', label]
             stub_exclude = set()
             if cell['compiler'] == 'gcc':
