@@ -180,7 +180,7 @@ run_mode()
     done
 
     if [ "$have_kparse" = 1 ] && [ "$have_kgen" = 1 ]; then
-        # Verify the complete KPTA/KIR3/KPCODED pipeline transports exact
+        # Verify the complete KPTB/KIR3/KPCODED pipeline transports exact
         # PDP-10 float words, including those lost by IEEE binary32.
         probe="$KCC_TESTKIT_ROOT/tests/semantic/kcc-pdp6-float-fold-v1.c"
         (
