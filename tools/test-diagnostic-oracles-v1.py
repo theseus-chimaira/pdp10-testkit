@@ -129,8 +129,19 @@ def check_decisions(rows):
                                          'fail',old)[0]=='pass',
             'original GCC source-line error no longer matches')
     require(diagnostic.check_diagnostics('gcc','reject',[gcc_bad],
-                                         'fail',current)[0]=='policy_fail',
-            'GCC changed wording incorrectly made green')
+                                         'fail',current)[0]=='pass',
+            'GCC 3.2 wording for the same unexpected token rejected')
+    for invalid in (current.replace(':12:', ':11:'),
+                    current.replace('"else"', '"if"'),
+                    current.replace('syntax error', 'warning: syntax error'),
+                    current.replace('cpp-19990413-1.c:', 'unrelated.c:')):
+        require(diagnostic.check_diagnostics('gcc','reject',[gcc_bad],
+                                             'fail',invalid)[0]=='policy_fail',
+                'version wording exception accepted an unrelated diagnostic')
+    other = dict(gcc_bad, source='unrelated.c')
+    require(diagnostic.check_diagnostics('gcc','reject',[other], 'fail',
+              current.replace('cpp-19990413-1.c:', 'unrelated.c:'))[0]
+            == 'policy_fail', 'version wording exception leaked to other source')
 
     bogus=dict(gcc,severity='bogus')
     require(diagnostic.check_diagnostics('gcc','accept',[bogus],

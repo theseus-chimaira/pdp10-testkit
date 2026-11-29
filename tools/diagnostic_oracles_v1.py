@@ -21,6 +21,15 @@ FIELDS = ('source', 'original', 'sha256', 'compiler', 'outcome',
           'options', 'severity', 'line', 'regex', 'count')
 SEVERITIES = frozenset(('warning', 'error', 'bogus'))
 
+# Keep the imported dg regexp in the registry. GCC 3.2 calls the
+# historical parse error a syntax error; the specific unexpected token
+# still has to be reported at the original source line. This exception
+# must not apply to other diagnostics or other source files.
+GCC_VERSION_WORDING = {
+    ('tests/diagnostic/gcc-historical-v1/cpp-19990413-1.c',
+     'error', '12', 'parse error'): r'^syntax error before "else"$',
+}
+
 
 def read_oracles(path=REGISTRY):
     with path.open(encoding='ascii', newline='') as stream:
@@ -166,8 +175,13 @@ def check_diagnostics(compiler, outcome, rows, result, output):
     for row in rows:
         line = int(row['line'])
         pattern = re.compile(row['regex'])
+        alternative = (GCC_VERSION_WORDING.get(
+            (row['source'], row['severity'], row['line'], row['regex']))
+            if compiler == 'gcc' else None)
         msgs = diagnostic_lines(output, compiler, line, row['source'])
-        matches = sum(bool(pattern.search(msg)) and
+        matches = sum((bool(pattern.search(msg)) or
+                       (alternative is not None and
+                        re.search(alternative, msg) is not None)) and
                       (row['severity'] == 'bogus' or
                        diagnostic_severity(msg, compiler) == row['severity'])
                       for msg in msgs)
