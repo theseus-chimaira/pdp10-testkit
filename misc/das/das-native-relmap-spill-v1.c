@@ -23,6 +23,14 @@ static int fail_next_read;
  * the existing output_emit error path with an unresolved reference.
  * Word-I/O assertions below remain unchanged.
  */
+/* An unexpected fatal assembler exit must fail the test immediately. */
+int dsys_exit(int status)
+{
+    (void)status;
+    __builtin_trap();
+    return -1;
+}
+
 static char diag_bytes[256];
 static unsigned int diag_used;
 
@@ -200,6 +208,45 @@ static int check_maximum(void)
     return 0;
 }
 
+/* The native DOBJ3 writer must keep the original 36-bit addend and
+ * normalize interleaved TEXT/DATA relocation sites without a RAM array. */
+static int check_word36(void)
+{
+    FILE output, map;
+    struct asmctx c;
+    struct das_output out;
+    das_word_t word;
+    int reloc;
+    char data_expr[] = "%WORD36(.,-0x10000000-1)";
+    char text_expr[] = "%WORD36(.,0777777)";
+
+    memset(&c, 0, sizeof(c));
+    init_files(&output, &map, &c.obj_reloc_spill);
+    c.object_mode = 1;
+    c.loc[DAS_SEC_TEXT] = 2U;
+    c.loc[DAS_SEC_DATA] = 2U;
+    if (output_begin_object(&out, &output, &c, 4U) != 0 ||
+        parse_data_word(&c, data_expr, 2U, &word, &reloc) != 0 ||
+        output_emit(&out, 2U, word, reloc) != 0 ||
+        parse_data_word(&c, text_expr, 1U, &word, &reloc) != 0 ||
+        output_emit(&out, 1U, word, reloc) != 0 ||
+        output_emit(&out, 3U, DAS_W(0), 0) != 0 ||
+        output_finish_object(&out) != 0)
+        return 30;
+    if (output_length != 15U || output_words[0] != native_obj_magic(2) ||
+        output_words[3] != DAS_WORD(2U, 0U) || map_length != 6U ||
+        output_words[9] != DAS_WORD((DAS_SEC_TEXT << 15U) |
+            (DAS_OBJ_RELOC_WORD36 << 12U) | (DAS_SEC_TEXT << 9U), 1U) ||
+        output_words[10] != DAS_W(1) ||
+        output_words[11] != DAS_W(0777777) ||
+        output_words[12] != DAS_WORD((DAS_SEC_DATA << 15U) |
+            (DAS_OBJ_RELOC_WORD36 << 12U) | (DAS_SEC_DATA << 9U), 0U) ||
+        output_words[13] != DAS_W(0) ||
+        output_words[14] != das_mask36(DAS_W(0) - DAS_W(0x10000000) - 1U))
+        return 31;
+    return 0;
+}
+
 int main(void)
 {
     int rc;
@@ -207,5 +254,8 @@ int main(void)
     rc = check_small();
     if (rc != 0)
         return rc;
-    return check_maximum();
+    rc = check_maximum();
+    if (rc != 0)
+        return rc;
+    return check_word36();
 }

@@ -101,6 +101,20 @@ initializer generation remain open. No original matrix failure
 marked repaired; 484 KCC cells remain. Evidence:
 $TMPDIR/dobj3-v65f.uHjjSO82/.
 
+## Repair increment v65g (2026-11-30)
+
+DAS d7e24b5 implements explicit %WORD36(anchor,addend) in host
+and native object emission, with full 36-bit addend and separate
+anchor. DOBJ3 output normalizes relocation site order; native
+writer scans existing scratch records by section. Host exact
+records, six linked images, eight negative tests, legacy fast
+suite and native writer host-I/O test passed. Native images built:
+DAS1 code/BSS 14656/787, DAS2 13327/589. DAS1 remains over the
+historical 16K process target including stack; native DAS guest
+execution not verified. KCC initializer emission, rebasing/MRES
+and optimizer support remain open. No matrix status or unsupported
+cell changed. Evidence: $TMPDIR/das-word36-v65g.pbk9gu1V/.
+
 ## 1. Evidence and provenance
 
 - Testkit: 7cc54461b29218673dc2c0c4672dfa5f84301141.
