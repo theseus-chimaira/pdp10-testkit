@@ -229,6 +229,24 @@ native guest execution and dynamic memory remain unverified. No
 historical failure cells reclassified; KCC 440, unsupported 2008.
 Evidence: $HOME/tmp/kcc-trna-v65m.Bm0dt9tw/.
 
+## Repair increment v65n (2026-11-30)
+
+KCC e08e4cf moves explicit-flush identities and physical branch fusion
+to finalized KOPT, including overflow output. The early generator
+shares the branch matcher; producer label-reference deletion remains
+in KGEN. Removes the destructive CAM-to-SUB fold: three backend-level
+live-AC scenarios reproduce wrong results on optimized v65m on four
+CPU models, but pass on v65n. All 88 candidate execution checks, 82
+phase cases, 74 C control-flow cells (also green on v65m), 32 address
+executions, previous PCODE tests and historical DAIMOS conditional
+TRNA regression pass. The 392 policy guard keys/statuses are unchanged
+(132 pass, 260 policy_fail). KPCODED v25, KIR7 unchanged. Native
+image+BSS words: KCC/KCPP 35284, KPARSE 61524, KGEN 61571 (-145),
+KOPT 29208 (+285); BSS unchanged. Host installed via local.tar.gz.
+Native images linked and validated, not installed or executed. No
+historical failure cohort reclassified; KCC 440, unsupported 2008.
+Evidence: $HOME/tmp/kcc-final-cleanup-v65n.5wVDiwJm/.
+
 ## 1. Evidence and provenance
 
 - Testkit: 7cc54461b29218673dc2c0c4672dfa5f84301141.
