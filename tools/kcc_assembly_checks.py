@@ -172,7 +172,7 @@ CHECKS = {
 }
 
 
-def failures(name, asm, machine=None):
+def failures(name, asm, machine=None, optname=None):
     if name not in CHECKS:
         return ["unknown KCC assembly checker " + name]
     if name in ("direct-assignment-store", "cheap-optimizer-pass",
@@ -180,6 +180,10 @@ def failures(name, asm, machine=None):
         if machine is None:
             return ["processor not supplied for " + name]
         return CHECKS[name](asm.splitlines(), machine)
+    if name in _POWER2_MODE_CHECKS:
+        if optname not in ("opt", "noopt"):
+            return ["optimization mode not supplied for " + name]
+        return _power2_mode_v66b(asm.splitlines(),name,optname)
     return CHECKS[name](asm.splitlines())
 
 
@@ -945,27 +949,7 @@ def _wide_power2(lines, name):
     if name == "dimode-mul-no-snapshots":
         moves = sum(instruction(line)[0] == "MOVE" for line in lines)
         return [] if moves <= 10 else ["more than ten MOVE instructions: %d" % moves]
-    if contains(r"%DI(?:DIV|[VQMR])|^\s*(?:PUSH|POP)\s+17,[0-9]+$"):
-        errors.append("general divider or stack pair operation survived")
-    instructions = {
-        "dimode-negative-power2": ("ASHC", (1, 42, 43, 44, 106)),
-        "dimode-signed-wide-power2": ("ASHC", (43, 44, 106)),
-        "dimode-unsigned-wide-power2": ("LSHC", (43, 44, 106)),
-    }
-    op, shifts = instructions[name]
-    for shift in shifts:
-        if not contains(r"^\s*" + op + r"\s+[^,]+,-" + str(shift) + r"$"):
-            errors.append("missing %s shift -%s" % (op, shift))
-    if name == "dimode-negative-power2":
-        if sum(instruction(line)[0] == "MOVN" for line in lines) < 5:
-            errors.append("fewer than five MOVN negations")
-    else:
-        if name == "dimode-unsigned-wide-power2" and not contains(r"^\s*SETZ\s+[^,]+,$"):
-            errors.append("missing SETZ")
-        for value in ("1", "377777777777"):
-            if not contains(r"^\s*AND\s+[^,]+,\[" + value + r"\]$"):
-                errors.append("missing AND constant " + value)
-    return errors
+    return ["power-of-two checker requires explicit optimization mode"]
 
 
 for _name in ("dimode-compare-registers", "dimode-mul-no-snapshots",
@@ -1125,3 +1109,117 @@ def _div_single_sign_v66a(lines):
 
 
 CHECKS["dimode-div-single-sign-v66a"]=_div_single_sign_v66a
+
+# Only these strength-reduction policies depend on the selected mode.
+# All other structural checks remain enabled in both configurations.
+_POWER2_MODE_CHECKS={
+    "dimode-negative-power2", "dimode-signed-wide-power2",
+    "dimode-unsigned-wide-power2", "dimode-wide-identity-v66b",
+}
+
+
+def _power2_mode_v66b(lines, name, optname):
+    bodies=_functions(lines)
+    errors=[]
+    identity=name=="dimode-wide-identity-v66b"
+    if identity:
+        specs=[("sd35",35,False,False),("sd36",36,False,False),
+               ("sd70",70,True,False),("ud35",35,True,False),
+               ("um35",35,True,True)]
+    else:
+        shifts=(1,34,35,36,70) if name=="dimode-negative-power2" else (35,36,70)
+        unsigned=name=="dimode-unsigned-wide-power2"
+        specs=[(prefix+str(k),k,unsigned,prefix=="m")
+               for prefix in ("d","m") for k in shifts]
+    for fn,k,unsigned,remainder in specs:
+        body=bodies.get(fn,[])
+        if not body:
+            errors.append(fn+": missing function")
+            continue
+        if optname=="noopt":
+            # The original fixture deliberately disables strength reduction.
+            # The general divider must still have correct carry and quotient
+            # state. Do not waive the check or require a particular prologue.
+            errors.extend(_di_loop_v66a(body,fn,remainder))
+            continue
+        ins=[(op,args.replace(" ","")) for op,args in map(instruction,body)
+             if op and not op.startswith(".") and not op.endswith(":")]
+        if any(LOOP.match(line) for line in body) or any(
+                op in ("PUSHJ","IDIV","DIV","LSHC") for op,args in ins):
+            errors.append(fn+": general divider or incorrect 72-bit shift")
+        if not (identity and fn=="sd70"):
+            # Only a single saved AC16 is permitted, never operand spills.
+            pushes=[args for op,args in ins if op=="PUSH"]
+            pops=[args for op,args in ins if op=="POP"]
+            restore=[args for op,args in ins if op=="MOVE" and args.endswith("(17)")]
+            if (pushes not in ([],["17,016"],["17,16"]) or pops or
+                restore != (["16,0(17)"] if pushes else []) or
+                any("(17)" in args and (op,args)!=("MOVE","16,0(17)")
+                    for op,args in ins)):
+                errors.append(fn+": unexpected operand stack operations")
+            adjust=[(op,args) for op,args in ins if op not in ("PUSH","POPJ")
+                    and re.match(r"0*17,",args)]
+            if (pushes and adjust not in ([("SUB","17,[1,,1]")],
+                                          [("ADJSP","17,-1")])) or (not pushes and adjust):
+                errors.append(fn+": wrong stack adjustment for saved AC16")
+        def has(op,pattern):
+            return any(actual==op and re.fullmatch(pattern,args) for actual,args in ins)
+        def count(op,pattern):
+            return sum(actual==op and re.fullmatch(pattern,args) is not None
+                       for actual,args in ins)
+        if remainder:
+            if unsigned:
+                good=(has("SETZ",r"0*1,") if k==35 else
+                      has("AND",r"0*1,\[0*"+format((1<<(k-35))-1,"o")+r"\]"))
+            else:
+                reg=2 if k<35 else 1
+                mask=(1<<(k if k<35 else k-35))-1
+                good=count("AND",r"0*"+str(reg)+r",\[0*"+format(mask,"o")+r"\]")==2
+                if k<35:
+                    good=good and count("MOVN",r"0*1,0*1")==1 and count("SUBI",r"0*1,0*1")==1 and has("SETO",r"0*1,")
+                else:
+                    good=good and count("MOVN",r"0*1,0*1")==2 and count("SUBI",r"0*1,0*1")==2
+            if not good:
+                errors.append(fn+": wrong remainder mask or sign restoration")
+        elif unsigned:
+            if identity and fn=="sd70":
+                # Hex literal with LL suffix selects unsigned long long
+                # when the positive value is outside signed range.
+                good=False
+                for i,(op,args) in enumerate(ins[1:-1],1):
+                    m=re.fullmatch(r"([0-7]+),-0*43",args)
+                    if op!="LSH" or not m:
+                        continue
+                    lo=int(m[1],8)
+                    src=re.fullmatch(r"([0-7]+),([0-7]+)",ins[i-1][1])
+                    if not src or ins[i-1][0]!="MOVE":
+                        continue
+                    dst,hi=(int(x,8) for x in src.groups())
+                    if dst==lo and hi+1==lo and ins[i+1]==("SETZ","%o,"%hi):
+                        good=True
+            else:
+                good=has("MOVE",r"0*2,0*1") and has("SETZ",r"0*1,")
+                if k==35:
+                    good=good and has("TLZE",r"0*2,0*400000") and has("MOVEI",r"0*1,0*1")
+                else:
+                    good=good and has("LSH",r"0*2,-0*"+format(k-35,"o"))
+            if not good:
+                errors.append(fn+": incorrect unsigned quotient pair transfer")
+        else:
+            good=has("ASHC",r"0*1,-0*"+format(k,"o"))
+            lowmask=(1<<min(k,35))-1
+            good=good and has("ADD",r"0*2,\[0*"+format(lowmask,"o")+r"\]")
+            if k>=35:
+                good=good and has("ADD",r"0*1,\[0*"+format((1<<(k-35))-1,"o")+r"\]")
+            if name=="dimode-negative-power2" or k==70:
+                good=good and has("MOVN",r"0*1,0*1") and has("MOVN",r"0*2,0*2")
+            if not good:
+                errors.append(fn+": incorrect signed quotient bias/shift/negation")
+    if identity:
+        for fn,op in (("and35","AND"),("or35","IOR"),("xor35","XOR")):
+            if not any(instruction(line)[0]==op for line in bodies.get(fn,[])):
+                errors.append(fn+": missing bitwise operation")
+    return errors
+
+
+CHECKS["dimode-wide-identity-v66b"]=lambda lines: ["explicit mode required"]

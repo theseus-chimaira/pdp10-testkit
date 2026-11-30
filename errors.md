@@ -276,6 +276,41 @@ Host installed via local.tar.gz; native images linked and validated,
 not executed. Historical failure cohort unchanged (440/2008).
 Evidence: $HOME/tmp/kcc-stable-v65p.hhWvESxk/.
 
+## KCC wide terminal comparisons and power-of-two repair v66b (2026-11-30)
+
+KCC 8964532 extends the v66a single-terminal proof to wide
+comparisons and constant divisors. No general whitelist expansion.
+Fix negative low-word divisor masks, high signed remainder sign
+restoration, signed minimum divisor classification, unsigned
+high-word division across the canonical low35 sign hole, and
+native unsigned modular power detection. All 11 optimized profiles
+of the 182-case independent power-of-two test failed with v66a;
+11 noopt passed. Aggregate PDP-6 baseline group mask 034630
+(p36,n1,n36,n70,u35,u36,u70) becomes zero. All 22 candidate profiles
+pass; 22 comparison and 22 original identity semantic profiles
+also pass. Broader replay 450 executions/44 compile_only PASS.
+32 assembly positives, 112 rejected mutations, 32 missing-mode
+rejects, 24 actual split executions, 82 phase identities and
+declared-oracle audit PASS. Mode-specific power-of-two policies
+require strength reduction in opt and verified restoring loop in
+noopt, not blanket exemptions. Comparison guard unchanged.
+392 replay: 244 pass/148 fail; 40 recoveries (8 compiler-only
+comparison, 16 opt correctness/optimization+policy, 16 noopt
+mode-specific policy with semantic verification), 343 unchanged
+assemblies, 49 changed; no new failures. Real PDP-6 optimized DOBJ
+text: compare 151->69, negative power2 330->206, signed wide
+power2 186->115, unsigned wide power2 134->58, identity 148->98.
+Mixed-type sd70 still uses stack reconstruction. Native image+BSS
+35307/62274/60706/29849, deltas 0/+11/+31/+74, BSS unchanged.
+All native images link/DXR validate; full compiler execution and
+dynamic RAM unverified. Remaining historical actionable failures:
+280 (148 policy across 60 sources, 10 opt/138 noopt; 132 runtime;
+zero compile/link/timeout). New numerical bug not subtracted from
+frozen runtime cohort. Unsupported 2008 unchanged; no full matrix
+rerun. Isolated prefix-v66b only; branch kcc-repair-20261130-v65s.
+Evidence: $HOME/tmp/kcc-wide-terminal-v66b.TRvj86U3/; manifest
+manifests/PDP10-KCC-WIDE-TERMINAL-REPLAY-20261130-v66b.tsv.
+
 ## KCC terminal wide division and remainder v66a (2026-11-30)
 
 KCC b979f4c recognizes a single terminal return of DIV/MOD

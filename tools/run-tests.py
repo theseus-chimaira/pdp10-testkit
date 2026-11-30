@@ -1671,7 +1671,8 @@ def run_codegen_cell(idx, total, src, cell, outroot, bins, announce=True):
                 from kcc_assembly_checks import failures
                 for check_name in check_names:
                     structured_failures.extend(failures(check_name, asm_text,
-                                                        machine=cell['machine']))
+                                                        machine=cell['machine'],
+                                                        optname=cell['optname']))
             diagnostic_patterns = directives(ROOT / src).get(
                 'codegen-kcc-diagnostic-forbid-regex', [])
             for pattern in diagnostic_patterns:
