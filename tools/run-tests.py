@@ -1364,17 +1364,34 @@ def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=Tr
                 console, backend = select_console(asm_text, cell['machine'],
                                                    cell['compiler'])
                 if console:
-                    # Compile only missing definitions, with the same GCC
-                    # ABI as the installed formatter.  No OS libc involved.
-                    cmd += ['--gcc-extra', '-Os', '--gcc-extra', '-std=c99']
-                    for symbol in console:
-                        cmd += ['--gcc-extra', '-DP10_CONSOLE_' + symbol.upper()]
-                    cmd += [str(ROOT / 'support/gcc/console-stdio-v61e.c'),
-                            str(ROOT / 'support/gcc' / backend)]
+                    # Compile only missing definitions with the same compiler
+                    # as the installed formatter: va_list is compiler-private.
+                    console_src = 'support/gcc/console-stdio-v61e.c'
+                    defines = ['-DP10_CONSOLE_' + symbol.upper()
+                               for symbol in console]
+                    if cell['compiler'] == 'gcc':
+                        cmd += ['--gcc-extra', '-Os', '--gcc-extra', '-std=c99']
+                        for define in defines:
+                            cmd += ['--gcc-extra', define]
+                        cmd.append(str(ROOT / console_src))
+                    else:
+                        console_dir = adir / 'console'
+                        console_dir.mkdir(exist_ok=True)
+                        console_asm = console_dir / 'console-v1.s'
+                        console_status = compile_to_asm(
+                            cell, console_src, console_asm, log_path, bins,
+                            extra_options=['-Pgnu99', '-m=gas'] + defines)
+                        if console_status != 'pass':
+                            setup_error = ('KCC console adapter compilation: ' +
+                                           console_status)
+                        else:
+                            normalize_kcc_asm_file(console_asm, log_path)
+                            cmd.append(str(console_asm))
+                    cmd.append(str(ROOT / 'support/gcc' / backend))
                     stub_exclude.update(console)
                     with open(log_path, 'a') as log:
-                        log.write('gcc_test_console=%s:%s\n' %
-                                  (backend, ','.join(console)))
+                        log.write('%s_test_console=%s:%s\n' %
+                                  (cell['compiler'], backend, ','.join(console)))
                 if heap_startup_required(asm_text, fragments):
                     heap_startup = ('support/crt0-upstream-heap-v59x.s'
                                     if upstream_startup else 'support/crt0-heap-v59x.s')

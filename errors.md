@@ -31,6 +31,34 @@ KGEN 61203, KOPT 28547. These are historical measurements, not a new
 measurement of e3d97f9. Native execution on a 256K configuration passed
 the documented limited probes; 64K execution and peak memory are open.
 
+## Repair increment v65d (2026-11-30)
+
+The audit below and its original manifests are a frozen baseline.
+KCC link replay: 40 exact cells, 32 pass, 8 link_fail. The standalone
+test runner now selects real console output providers and compiles the
+adapter with the same compiler/ABI as the formatter. No original
+runtime-failure cohort was replayed. The KCC vprintf const declaration
+was corrected in KCC 5d461d9; no compiler-phase implementation changed.
+22 KCC and 44 GCC console regression cells passed with exact console
+transcripts; 320 prototype checks passed, including on the installed
+header. GCC implementation and existing GCC matrix cells are unchanged.
+All previously unsupported cells remain unsupported.
+
+Remaining historical KCC failures: 484 (82 compile, 8 link, 260 policy,
+133 runtime, 1 timeout). GCC baseline remains 2280; combined 2764.
+The remaining link errors are stdout (4), stderr (2), and
+__builtin_printf (2). The 44 symbolic integer initializer compile
+failures require full-word relocation support; retain the diagnostics
+until that support exists. No native compiler rebuild or new native
+memory measurement was performed for this header/testkit-only repair.
+
+Transition manifest: manifests/PDP10-KCC-LINK-REPLAY-20261130-v65d.tsv.
+Local evidence: $TMPDIR/kcc-link-console-v65d.RI9VyL41/ (replay-v1,
+oracle-v2, gcc-guard-v1, prototypes-v1.log, install-v65d).
+The replay used the source-matched e3d97f9 staged executable; only
+the corrected header was installed into PDP10_PREFIX, not a new binary.
+See pdp10-doc/TOOLCHAIN/KCC-STANDALONE-CONSOLE-20261130-V65D.MD.
+
 ## 1. Evidence and provenance
 
 - Testkit: 7cc54461b29218673dc2c0c4672dfa5f84301141.

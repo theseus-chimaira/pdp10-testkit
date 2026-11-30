@@ -1,0 +1,41 @@
+test	machine	compiler	profile	kind	old_status	new_status	diagnostic
+tests/semantic/upstream/extensions/stdio-opt-1.c	pdp6	kcc	kcc-pdp6-noopt	semantic	link_fail	link_fail	dlink: undefined symbol: stdout
+tests/semantic/upstream/extensions/stdio-opt-1.c	pdp6	kcc	kcc-pdp6-opt	semantic	link_fail	link_fail	dlink: undefined symbol: stdout
+tests/semantic/upstream/extensions/stdio-opt-2.c	pdp6	kcc	kcc-pdp6-noopt	semantic	link_fail	link_fail	dlink: undefined symbol: __builtin_printf
+tests/semantic/upstream/extensions/stdio-opt-2.c	pdp6	kcc	kcc-pdp6-opt	semantic	link_fail	link_fail	dlink: undefined symbol: __builtin_printf
+tests/semantic/upstream/extensions/stdio-opt-3.c	pdp6	kcc	kcc-pdp6-noopt	semantic	link_fail	link_fail	dlink: undefined symbol: stdout
+tests/semantic/upstream/extensions/stdio-opt-3.c	pdp6	kcc	kcc-pdp6-opt	semantic	link_fail	link_fail	dlink: undefined symbol: stdout
+tests/semantic/upstream/extensions/va-arg-21.c	pdp6	kcc	kcc-pdp6-noopt	semantic	link_fail	pass	
+tests/semantic/upstream/extensions/va-arg-21.c	pdp6	kcc	kcc-pdp6-opt	semantic	link_fail	pass	
+tests/todo/generic/20020406-1.c	pdp6	kcc	kcc-pdp6-noopt	semantic	link_fail	pass	
+tests/todo/generic/20020406-1.c	pdp6	kcc	kcc-pdp6-opt	semantic	link_fail	pass	
+tests/todo/generic/920501-8.c	pdp6	kcc	kcc-pdp6-noopt	semantic	link_fail	pass	
+tests/todo/generic/920501-8.c	pdp6	kcc	kcc-pdp6-opt	semantic	link_fail	pass	
+tests/todo/generic/941014-2.c	pdp6	kcc	kcc-pdp6-noopt	semantic	link_fail	pass	
+tests/todo/generic/941014-2.c	pdp6	kcc	kcc-pdp6-opt	semantic	link_fail	pass	
+tests/todo/generic/arith-ll.c	ka10	kcc	kcc-base-noopt	semantic	link_fail	pass	
+tests/todo/generic/arith-ll.c	ka10	kcc	kcc-base-opt	semantic	link_fail	pass	
+tests/todo/generic/arith-ll.c	ka10	kcc	kcc-ka10-noopt	semantic	link_fail	pass	
+tests/todo/generic/arith-ll.c	ka10	kcc	kcc-ka10-opt	semantic	link_fail	pass	
+tests/todo/generic/arith-ll.c	ka10	kcc	kcc-pdp10-noopt	semantic	link_fail	pass	
+tests/todo/generic/arith-ll.c	ka10	kcc	kcc-pdp10-opt	semantic	link_fail	pass	
+tests/todo/generic/arith-ll.c	ki10	kcc	kcc-base-noopt	semantic	link_fail	pass	
+tests/todo/generic/arith-ll.c	ki10	kcc	kcc-base-opt	semantic	link_fail	pass	
+tests/todo/generic/arith-ll.c	ki10	kcc	kcc-ki10-noopt	semantic	link_fail	pass	
+tests/todo/generic/arith-ll.c	ki10	kcc	kcc-ki10-opt	semantic	link_fail	pass	
+tests/todo/generic/arith-ll.c	ki10	kcc	kcc-pdp10-noopt	semantic	link_fail	pass	
+tests/todo/generic/arith-ll.c	ki10	kcc	kcc-pdp10-opt	semantic	link_fail	pass	
+tests/todo/generic/arith-ll.c	ks10	kcc	kcc-base-noopt	semantic	link_fail	pass	
+tests/todo/generic/arith-ll.c	ks10	kcc	kcc-base-opt	semantic	link_fail	pass	
+tests/todo/generic/arith-ll.c	ks10	kcc	kcc-ks10-noopt	semantic	link_fail	pass	
+tests/todo/generic/arith-ll.c	ks10	kcc	kcc-ks10-opt	semantic	link_fail	pass	
+tests/todo/generic/arith-ll.c	ks10	kcc	kcc-pdp10-noopt	semantic	link_fail	pass	
+tests/todo/generic/arith-ll.c	ks10	kcc	kcc-pdp10-opt	semantic	link_fail	pass	
+tests/todo/generic/arith-ll.c	pdp6	kcc	kcc-base-noopt	semantic	link_fail	pass	
+tests/todo/generic/arith-ll.c	pdp6	kcc	kcc-base-opt	semantic	link_fail	pass	
+tests/todo/generic/arith-ll.c	pdp6	kcc	kcc-pdp6-noopt	semantic	link_fail	pass	
+tests/todo/generic/arith-ll.c	pdp6	kcc	kcc-pdp6-opt	semantic	link_fail	pass	
+tests/todo/generic/gofast.c	pdp6	kcc	kcc-pdp6-noopt	semantic	link_fail	link_fail	dlink: undefined symbol: stderr
+tests/todo/generic/gofast.c	pdp6	kcc	kcc-pdp6-opt	semantic	link_fail	link_fail	dlink: undefined symbol: stderr
+tests/todo/generic/pdp10/strct-varg-1b.c	pdp6	kcc	kcc-pdp6-noopt	semantic	link_fail	pass	
+tests/todo/generic/pdp10/strct-varg-1b.c	pdp6	kcc	kcc-pdp6-opt	semantic	link_fail	pass	

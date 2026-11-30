@@ -66,12 +66,12 @@ CONSOLE_FORMAT_SYMBOL = "__p10stdio_vformat_v2"
 
 
 def select_console(asm_text, machine, compiler):
-    """Standalone GCC test runtime only; no DAIMOS system calls.
+    """Standalone test runtime only; no DAIMOS system calls.
 
     Return the exact missing entry points and the native output backend.
     Test-defined functions must remain in control of their own calls.
     """
-    if compiler != "gcc" or machine not in ("pdp6", "ka10", "ki10", "ks10"):
+    if compiler not in ("gcc", "kcc") or machine not in ("pdp6", "ka10", "ki10", "ks10"):
         return (), None
     defined = set(re.findall(r"(?m)^\s*([A-Za-z_][A-Za-z_0-9]*):", asm_text))
     needed = set(REFERENCES.findall(asm_text)) - defined

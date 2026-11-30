@@ -1,6 +1,6 @@
 /* Standalone test-runtime console entry points.  Not DAIMOS libc.
  * Compile only the requested public definitions; a fixture may supply its
- * own printf, puts or putchar.  The installed GCC v3 formatter owns all
+ * own printf, puts or putchar.  The compiler-matched v3 formatter owns all
  * format parsing and private va_list handling.  No buffer or heap here.
  */
 #include <stdarg.h>

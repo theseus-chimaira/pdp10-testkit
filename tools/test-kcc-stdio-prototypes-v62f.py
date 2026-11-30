@@ -12,6 +12,7 @@ HEADER = Path(os.environ.get('KCC_INCLUDE_DIR', PREFIX / 'lib/kcc/include'))
 PROTOTYPES = (
     'int fprintf(FILE *, const char *, ...);',
     'int printf(const char *, ...);',
+    'int vprintf(const char *, va_list);',
     'int fputs(const char *, FILE *);',
     'int puts(const char *);',
 )

@@ -12,13 +12,15 @@ TMP = pathlib.Path(os.environ.get('TMPDIR') or pathlib.Path.home() / 'tmp')
 TMP.mkdir(parents=True, exist_ok=True)
 
 
-def verify(out):
+def verify(out, compiler="gcc"):
+    expected_count = 44 if compiler == "gcc" else 22
     cells = sorted((out / 'cells').glob('*/status'))
-    assert len(cells) == 44, len(cells)
+    assert len(cells) == expected_count, len(cells)
     for status in cells:
         stamp = dict(line.split('=', 1) for line in status.read_text().splitlines()
                      if '=' in line)
-        assert stamp['test'] == SOURCE and stamp['status'] == 'pass', stamp
+        assert (stamp['test'] == SOURCE and stamp['compiler'] == compiler
+                and stamp['status'] == 'pass'), stamp
         reports = list((status.parent / 'run').glob('*.report.txt'))
         assert len(reports) == 1, reports
         report = reports[0].read_text()
@@ -31,16 +33,17 @@ def verify(out):
         assert run[start:end] == EXPECTED, (status, run)
         assert 'BAD' not in run, (status, run)
         assert 'result=PASS' in report and '__P10RUN_EXPECT__ fail_id ' in report
-    print('44/44 exact native console transcripts and guest assertions PASS')
+    print('%d/%d exact %s native console transcripts and guest assertions PASS' %
+          (expected_count, expected_count, compiler))
 
 
-def main():
-    with tempfile.TemporaryDirectory(prefix='gcc-console-v61e-', dir=TMP) as name:
+def main(compiler="gcc"):
+    with tempfile.TemporaryDirectory(prefix=compiler + '-console-v65d-', dir=TMP) as name:
         out = pathlib.Path(name) / 'matrix'
-        subprocess.run([str(ROOT / 'run-tests.sh'), '--compiler', 'gcc',
+        subprocess.run([str(ROOT / 'run-tests.sh'), '--compiler', compiler,
                         '--source', SOURCE, '--out-dir', str(out), '-j8'],
                        cwd=ROOT, check=True, timeout=100)
-        verify(out)
+        verify(out, compiler)
 
 
 if __name__ == '__main__':

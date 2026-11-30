@@ -102,12 +102,14 @@ def main():
            ("__p10stdio_vformat_v2",), "gcc")
     expect("pushj 17,putchar\n", "pdp6", [], (), "gcc")
     expect("printf:\n pushj 17,printf\n pushj 17,puts\n", "pdp6", [], (), "gcc")
-    expect("pushj 17,printf\n", "pdp6", [], (), "kcc")
+    expect("pushj 17,printf\n", "pdp6", ["p10stdio-format-v3.s"],
+           ("__p10stdio_vformat_v2",), "kcc")
     for cpu in ("pdp6", "ka10", "ki10", "ks10"):
         backend = "console-ks10-v61e.s" if cpu == "ks10" else "console-cty-v61e.s"
         assert select_console("pushj 17,printf\n.long vprintf\nmovei 1,puts\n", cpu, "gcc") == (("printf", "vprintf", "puts"), backend)
         assert select_console("printf:\n pushj 17,printf\n pushj 17,putchar\n", cpu, "gcc") == (("putchar",), backend)
-        assert select_console("pushj 17,printf\n", cpu, "kcc") == ((), None)
+        assert select_console("pushj 17,printf\n", cpu, "kcc") == (("printf",), backend)
+        assert select_console("printf:\n pushj 17,printf\n pushj 17,putchar\n", cpu, "kcc") == (("putchar",), backend)
     assert select_console("pushj 17,printf\n", "kl10", "gcc") == ((), None)
     for compiler in ("gcc", "kcc"):
         expect("pushj 17,malloc\n", "pdp6",
@@ -123,7 +125,7 @@ def main():
         ):
             fragments, _ = select_freestanding(asm, "pdp6", compiler)
             assert heap_startup_required(asm, fragments) == initialize
-    print("PASS: freestanding member selection (62 host-only controls)")
+    print("PASS: freestanding member selection (host-only controls)")
 
 
 if __name__ == "__main__":
