@@ -1042,6 +1042,12 @@ def compile_to_asm(cell, src, asm_path, log_path, bins, extra_options=()):
     if cell['compiler'] == 'kcc':
         source_directives = directives(ROOT / src)
         extra_kcc = source_directives.get('codegen-kcc-extra', [])
+        # The imported test already exposes a small-target byte budget.
+        # Two default arrays exceed the 4096-word automatic heap; use
+        # 16000 of its 16384 target bytes, reserving 384 for metadata.
+        # Preserve the original source and full independent array oracle.
+        if src == 'tests/todo/generic/960521-1.c':
+            extra_kcc = extra_kcc + ['-DSTACK_SIZE=16000']
         preprocess_kind = source_directives.get('codegen-kcc-preprocess', [])
         if preprocess_kind:
             kind = preprocess_kind[0]

@@ -8,9 +8,10 @@ Status is an observation, not a root-cause attribution. Assembler/compiler defec
 
 ## Repair order and native KCC memory constraint (2026-11-30)
 
-Repair KCC before GCC. Resolve compilation and link failures first,
-then code-generation and diagnostic policy failures. Leave guest runtime
-failures and execution timeouts until last. Prioritize actual assembler
+KCC repair order (revised 2026-11-30): timeout, linking, compilation,
+optimization/diagnostic policy, then other guest runtime failures.
+Suspend further size reduction until a clean correctness baseline.
+Prioritize actual assembler
 and compiler defects over missing hosted-library facilities and invalid
 test assumptions. Preserve all registered unsupported KCC cells and the
 original audit evidence; never count unsupported cells as passing.
@@ -274,6 +275,29 @@ Production ring 64, KOPT window 256. KIR7/KPCODED v25 unchanged.
 Host installed via local.tar.gz; native images linked and validated,
 not executed. Historical failure cohort unchanged (440/2008).
 Evidence: $HOME/tmp/kcc-stable-v65p.hhWvESxk/.
+
+## KCC timeout resolution v65r (2026-11-30)
+
+Installed compiler unchanged (b5cf3a7/v65q). Isolated unconfigured
+960521-1.c reproduces optimized timeout and unoptimized low-core
+failure. At foo, simulator examination proves a=0, b=1 and
+n=0100000 octal: two failed malloc calls and a null pointer increment.
+The automatic arena contains 4096 words, versus 65536 requested payload
+words. Configure the unchanged upstream source with its existing
+STACK_SIZE=16000 target-byte option (4000 payload words, 96 words for
+metadata). The normal runner passes both configured original cells
+and all eight independent 4096-element array-boundary cells. No
+timeout limit, source, matrix, allocator or compiler binary changed.
+The unconfigured full-size test is not a pass and remains outside
+the freestanding memory contract. Preserve historical raw evidence.
+
+Configured KCC actionable failures: 430 (38 compile, 8 link, 252
+policy, 132 other runtime, zero timeout). Both original cells are
+accounted for separately in the transition manifest, not represented
+as compiler fixes. Unsupported 2008 unchanged. Next: eight link cells,
+then compilation, optimization policy, remaining runtime.
+Evidence: $HOME/tmp/kcc-timeout-v65r.bUMgsyvZ/; see
+manifests/PDP10-KCC-TIMEOUT-REPLAY-20261130-v65r.tsv.
 
 ## Repair increment v65q (2026-11-30)
 
