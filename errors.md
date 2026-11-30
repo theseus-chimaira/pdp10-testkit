@@ -167,6 +167,29 @@ new regression. Remaining KCC 440 (38 compile, 8 link, 260 policy,
 133 runtime, 1 timeout); all 2008 unsupported cells unchanged.
 Evidence: $HOME/tmp/kcc-ea-proof-v65i.S0qzQeLd/.
 
+## Repair increments v65j/v65k (2026-11-30)
+
+KCC 3f9e768 decouples KOPT finalized-block capacity and indexing from
+the KGEN ring. Three hosted KOPT builds (MAXCODE 16/64/256) pass 15
+valid and 18 malformed stream checks; v65i fails the independent
+capacity control. KPCODED v22 unchanged. KOPT BSS unchanged, image
+22 words smaller. KCC d99dd7e finalizes initialized producer slots
+before advancing mincode, drains before reserving a new slot, and
+preserves incoming skip information across deleted slots. The
+ring-dependent foldtrna call is now in producer finalization, not
+in the output writers. Four focused cases pass on each of the 64
+and experimental 16 entry rings; the old version fails wraparound.
+The 82-case integrated/split-phase suite passes for both increments.
+All 32 v65i execution regressions pass on v65k. The 392 policy guard
+cells remain 132 pass/260 policy_fail with identical failing keys.
+Native image+BSS words at v65k: KCC/KCPP 35284, KPARSE 61523,
+KGEN 61773, KOPT 28699. Host v65k installed via local.tar.gz; native
+images rebuilt, not installed. No native peak-memory or guest run
+claimed. The historical 440 KCC failures and 2008 unsupported cells
+remain unchanged; no full historical replay was performed.
+Evidence: $HOME/tmp/kcc-finalized-v65j.j3OAekiZ/ and
+$HOME/tmp/kcc-finalizer-v65k.3KBHw0lT/.
+
 ## 1. Evidence and provenance
 
 - Testkit: 7cc54461b29218673dc2c0c4672dfa5f84301141.
