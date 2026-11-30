@@ -14,7 +14,8 @@ import sys
 import time
 from pathlib import Path
 from stubselect import STUB_SYMBOLS, selected_test_stubs
-from freestanding_selection_v1 import select_freestanding, heap_startup_required
+from freestanding_selection_v1 import (select_freestanding, heap_startup_required,
+                                        select_console)
 from compiler_stdlib_prefix_v1 import (
     POLICY as COMPILER_STDLIB_POLICY, archive_path as compiler_stdlib_archive,
     archive_sha256 as compiler_stdlib_sha256,
@@ -1360,6 +1361,20 @@ def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=Tr
                 fragments, libc_symbols = select_freestanding(
                     asm_text, cell['machine'], cell['compiler'])
                 stub_exclude.update(libc_symbols)
+                console, backend = select_console(asm_text, cell['machine'],
+                                                   cell['compiler'])
+                if console:
+                    # Compile only missing definitions, with the same GCC
+                    # ABI as the installed formatter.  No OS libc involved.
+                    cmd += ['--gcc-extra', '-Os', '--gcc-extra', '-std=c99']
+                    for symbol in console:
+                        cmd += ['--gcc-extra', '-DP10_CONSOLE_' + symbol.upper()]
+                    cmd += [str(ROOT / 'support/gcc/console-stdio-v61e.c'),
+                            str(ROOT / 'support/gcc' / backend)]
+                    stub_exclude.update(console)
+                    with open(log_path, 'a') as log:
+                        log.write('gcc_test_console=%s:%s\n' %
+                                  (backend, ','.join(console)))
                 if heap_startup_required(asm_text, fragments):
                     heap_startup = ('support/crt0-upstream-heap-v59x.s'
                                     if upstream_startup else 'support/crt0-heap-v59x.s')

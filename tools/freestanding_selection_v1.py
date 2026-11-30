@@ -61,6 +61,27 @@ REFERENCES = re.compile(
     r"([A-Za-z_][A-Za-z_0-9]*)\b")
 
 
+CONSOLE_SYMBOLS = ("printf", "vprintf", "putchar", "puts")
+CONSOLE_FORMAT_SYMBOL = "__p10stdio_vformat_v2"
+
+
+def select_console(asm_text, machine, compiler):
+    """Standalone GCC test runtime only; no DAIMOS system calls.
+
+    Return the exact missing entry points and the native output backend.
+    Test-defined functions must remain in control of their own calls.
+    """
+    if compiler != "gcc" or machine not in ("pdp6", "ka10", "ki10", "ks10"):
+        return (), None
+    defined = set(re.findall(r"(?m)^\s*([A-Za-z_][A-Za-z_0-9]*):", asm_text))
+    needed = set(REFERENCES.findall(asm_text)) - defined
+    symbols = tuple(name for name in CONSOLE_SYMBOLS if name in needed)
+    if not symbols:
+        return (), None
+    return symbols, ("console-ks10-v61e.s" if machine == "ks10"
+                     else "console-cty-v61e.s")
+
+
 def select_freestanding(asm_text, machine, compiler=None):
     """Return (member filenames, owned symbols) in deterministic order.
 
@@ -72,12 +93,15 @@ def select_freestanding(asm_text, machine, compiler=None):
         r"(?m)^\s*([A-Za-z_][A-Za-z_0-9]*):", asm_text))
     references = set(REFERENCES.findall(asm_text))
     pending = sorted(references - defined)
+    console, _ = select_console(asm_text, machine, compiler)
+    if "printf" in console or "vprintf" in console:
+        pending.append(CONSOLE_FORMAT_SYMBOL)
     members = dict(MEMBERS)
     if compiler in ("gcc", "kcc"):
         # Each compiler has its own build of the shared C source.
         # Never pass a private va_list across compiler boundaries.
         members.update({symbol: "p10stdio-format-v3.s"
-                        for symbol in BUFFER_STDIO_SYMBOLS})
+                        for symbol in BUFFER_STDIO_SYMBOLS + (CONSOLE_FORMAT_SYMBOL,)})
         # A partial test-defined allocator must not collide with this
         # single-member provider. Explicit initialization remains possible.
         if not defined.intersection(HEAP_SYMBOLS):

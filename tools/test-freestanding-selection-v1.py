@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Host-only positive/negative controls for freestanding member selection."""
 
-from freestanding_selection_v1 import select_freestanding, heap_startup_required
+from freestanding_selection_v1 import (select_freestanding, heap_startup_required,
+                                        select_console)
 
 
 def expect(source, machine, members, symbols, compiler=None):
@@ -95,9 +96,19 @@ def main():
     expect("sprintf:\n movei 1,sprintf\n", "pdp6", [], (), "kcc")
     expect("sprintf:\n popj 17,\n pushj 17,sprintf\n",
            "pdp6", [], (), "gcc")
-    # Console functions require a real DAIMOS WRITECHAR veneer; never
-    # load an OS-specific sink into the bare-metal compiler matrix.
-    expect("pushj 17,printf\n", "pdp6", [], (), "gcc")
+    # Standalone output is explicit and uses no DAIMOS veneer.  Do not
+    # select the formatter for character-only output or a local printf.
+    expect("pushj 17,printf\n", "pdp6", ["p10stdio-format-v3.s"],
+           ("__p10stdio_vformat_v2",), "gcc")
+    expect("pushj 17,putchar\n", "pdp6", [], (), "gcc")
+    expect("printf:\n pushj 17,printf\n pushj 17,puts\n", "pdp6", [], (), "gcc")
+    expect("pushj 17,printf\n", "pdp6", [], (), "kcc")
+    for cpu in ("pdp6", "ka10", "ki10", "ks10"):
+        backend = "console-ks10-v61e.s" if cpu == "ks10" else "console-cty-v61e.s"
+        assert select_console("pushj 17,printf\n.long vprintf\nmovei 1,puts\n", cpu, "gcc") == (("printf", "vprintf", "puts"), backend)
+        assert select_console("printf:\n pushj 17,printf\n pushj 17,putchar\n", cpu, "gcc") == (("putchar",), backend)
+        assert select_console("pushj 17,printf\n", cpu, "kcc") == ((), None)
+    assert select_console("pushj 17,printf\n", "kl10", "gcc") == ((), None)
     for compiler in ("gcc", "kcc"):
         expect("pushj 17,malloc\n", "pdp6",
                ["p10heap-arena-v1.s"], ("malloc",), compiler)
@@ -112,7 +123,7 @@ def main():
         ):
             fragments, _ = select_freestanding(asm, "pdp6", compiler)
             assert heap_startup_required(asm, fragments) == initialize
-    print("PASS: freestanding member selection (46 host-only controls)")
+    print("PASS: freestanding member selection (62 host-only controls)")
 
 
 if __name__ == "__main__":
