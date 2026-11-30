@@ -86,6 +86,21 @@ a blanket rejection of LH18 relative DXR output was not applied.
 See pdp10-doc/TOOLCHAIN/KCC-RELOCATION-PREREQUISITES-20261130-V65E.MD.
 Evidence: $TMPDIR/dobj-relocation-v65e.kILPufoI/.
 
+## Repair increment v65f (2026-11-30)
+
+DAIMOS dff27f86 implements DOBJ3 kind 7 (WORD36) fixed-base
+relocation in host and native DLINK, archive and object readers.
+58 host checks and eight native linker configurations passed; 53
+host and eight native DOBJ1 regression configurations also passed.
+The native linker was exercised with controlled word-file I/O,
+not a complete DAIMOS guest session. No new persistent native
+relocation storage; three extra stack words for veneer reference
+tracking plus bounded parser locals. KCC phase code unchanged.
+DAS emission, rebase/MRES maps, optimizer handling and KCC
+initializer generation remain open. No original matrix failure
+marked repaired; 484 KCC cells remain. Evidence:
+$TMPDIR/dobj3-v65f.uHjjSO82/.
+
 ## 1. Evidence and provenance
 
 - Testkit: 7cc54461b29218673dc2c0c4672dfa5f84301141.
