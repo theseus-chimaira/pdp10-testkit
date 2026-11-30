@@ -10,6 +10,8 @@ Status is an observation, not a root-cause attribution. Assembler/compiler defec
 
 KCC repair order (revised 2026-11-30): timeout, linking, compilation,
 optimization/diagnostic policy, then other guest runtime failures.
+Current priority (2026-12-01): runtime correctness before remaining
+optimization-policy repair and native-size work.
 Suspend further size reduction until a clean correctness baseline.
 Prioritize actual assembler
 and compiler defects over missing hosted-library facilities and invalid
@@ -275,6 +277,58 @@ Production ring 64, KOPT window 256. KIR7/KPCODED v25 unchanged.
 Host installed via local.tar.gz; native images linked and validated,
 not executed. Historical failure cohort unchanged (440/2008).
 Evidence: $HOME/tmp/kcc-stable-v65p.hhWvESxk/.
+
+## KCC live byte-pointer and dead stack update correctness v66e (2026-12-01)
+
+KCC c7191b2 (parent f470d41). Both new v66d runtime failure
+sources repaired without changing their tests or oracles. Exact
+40-cell replay: 40 pass, 19 recovered failures, 21 unchanged
+passing assemblies. All seven optimization partitions of each
+original source PASS on PDP-6.
+
+GNU void-pointer arithmetic (10 optimized failures): constant
+negative byte-pointer adjustment temporarily saves and restores
+its pointer using code0, which consumes the operand VREG. Returning
+the released VREG allows later operand generation to overwrite
+its register. Use physical-register PUSH/POP via code00, keeping
+the VREG allocated throughout. New kcc-byteptr-negative-live-v66e.c
+covers 252 pointer type/offset/position combinations per execution,
+including equality, dereference and subtraction checks. 22/22
+candidate profiles pass; baseline 12 pass/10 run_fail.
+
+Struct-member arithmetic (9 optimized failures): killstack
+temporarily converts an arithmetic BOTH operation into MOVE for
+CSE, allowing foldrcse to eliminate a live arithmetic instruction
+or its inputs. Strip only POF_BOTH and preserve the original read
+and accumulator result. Mark the stack word read in the backward
+scan. Actual producer/KOPT fixture exercises ADD/SUB/AND/IOR/XOR/
+IMUL plus live-store controls, both modes, four CPUs. Baseline
+reproduces 24 wrong-result executions; all 64 candidate executions
+pass. Original source checks retained. No KIR/KPCODE layout change.
+
+24 actual four-phase pointer executions and 82 standard phase
+identities PASS. All 392 policy guard assemblies identical
+(244 pass/148 policy_fail). All native DXRs link and validate.
+Native image+BSS 35307/62857/60675/29881; KGEN -31, others and
+BSS unchanged. Native guest self-host and peak RAM unverified.
+
+Full selected replay of the same 484 regression/base/runtime paths:
+7842 cells, 6786 pass, 1056 compile_only, zero failures. Exact v66c
+comparison: all 6767 earlier passes and 1056 compile-only outcomes
+retained, all 19 run_fail -> pass. 61 assemblies changed (optimized
+only, includes the prior v66d pair repair); no unexpected status
+transitions or missing keys. Diff manifest:
+manifests/PDP10-KCC-POINTER-RUNTIME-DIFF-20261201-v66e.tsv.
+Full current KCC semantic matrix: 22090 scheduled cells, not replayed.
+
+Historical raw ledger 280 unchanged (132 runtime/148 policy),
+19 additional v66d failures now resolved. 110 historical runtime
+obligations have verified target ports; 22 profiling cells remain
+feature-dependent. No original unsupported cell reclassified.
+No full semantic matrix replay. Runtime-first work continues;
+policy and size-reduction campaigns remain deferred.
+Evidence: $HOME/tmp/kcc-pointer-runtime-v66e.XN36gUXn/.
+Exact manifest: manifests/PDP10-KCC-POINTER-RUNTIME-REPLAY-20261201-v66e.tsv.
 
 ## KCC broader runtime sweep and native pair EA correctness v66d (2026-11-30)
 
