@@ -262,6 +262,19 @@ not executed. Historical failure cohort unchanged (440/2008).
 Evidence: $HOME/tmp/kcc-stable-v65o.mv5Aaoxx/; differential and wide
 source manifests are in manifests/.
 
+## Repair increment v65p (2026-11-30)
+
+KCC b4e9fee shares the wide add/subtract and bitwise register-resident
+and spill paths. The 288 differential compilations retain 280 identical
+assembly outputs and eight existing rejections. All 564 wide semantic
+cells match v65o (466 pass, 98 compile_only), 82 phase checks pass and
+392 policy guards retain identical keys/statuses. Native image+BSS:
+KCC/KCPP 35284, KPARSE 61524, KGEN 60890 (-113), KOPT 29208.
+Production ring 64, KOPT window 256. KIR7/KPCODED v25 unchanged.
+Host installed via local.tar.gz; native images linked and validated,
+not executed. Historical failure cohort unchanged (440/2008).
+Evidence: $HOME/tmp/kcc-stable-v65p.hhWvESxk/.
+
 ## 1. Evidence and provenance
 
 - Testkit: 7cc54461b29218673dc2c0c4672dfa5f84301141.
