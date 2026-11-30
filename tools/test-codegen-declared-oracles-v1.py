@@ -170,6 +170,9 @@ def audit_registered_directives(runner):
                     key = cpu + '_gcc_' + opt
                     require(row[key] == 'no_test',
                             'generic PDP-10 macro test misregistered as ' + key)
+            for cpu in ('pdp6','ka10','ki10','ks10'):
+                require(row[cpu] == 'no_test',
+                        'generic PDP-10 macro test misregistered as native KCC ' + cpu)
             for cpu in ('ka10','ki10','ks10'):
                 for opt in ('o0','o1','o2','os'):
                     require(row[cpu + '_gcc_pdp10_' + opt] == 'codegen',
