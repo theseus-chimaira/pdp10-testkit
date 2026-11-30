@@ -247,6 +247,21 @@ Native images linked and validated, not installed or executed. No
 historical failure cohort reclassified; KCC 440, unsupported 2008.
 Evidence: $HOME/tmp/kcc-final-cleanup-v65n.5wVDiwJm/.
 
+## Repair increment v65o (2026-11-30)
+
+KCC a4641f0 consolidates signed/unsigned wide comparison generation
+and removes unreachable fallback code. The resident and spill paths
+and label sequences are preserved. Of 288 differential compilations,
+280 emit byte-identical assembly and eight retain existing rejections.
+The 564 wide semantic cells are unchanged (466 pass, 98 compile_only);
+82 phase checks pass and all 392 policy guard keys/statuses agree.
+Native image+BSS words: KCC/KCPP 35284, KPARSE 61524, KGEN 61003
+(-568), KOPT 29208. Production ring remains 64; KOPT window 256.
+Host installed via local.tar.gz. Native images linked and validated,
+not executed. Historical failure cohort unchanged (440/2008).
+Evidence: $HOME/tmp/kcc-stable-v65o.mv5Aaoxx/; differential and wide
+source manifests are in manifests/.
+
 ## 1. Evidence and provenance
 
 - Testkit: 7cc54461b29218673dc2c0c4672dfa5f84301141.
