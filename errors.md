@@ -276,6 +276,34 @@ Host installed via local.tar.gz; native images linked and validated,
 not executed. Historical failure cohort unchanged (440/2008).
 Evidence: $HOME/tmp/kcc-stable-v65p.hhWvESxk/.
 
+## KCC policy identity audit v65x (2026-11-30)
+
+First policy increment: testkit 5b66a56f; compiler unchanged at
+0bbdb40 (v65w). Correct old assembler spelling assumptions without
+changing generated code or disabling optimization assertions.
+Shared fixed epilogue: recognize the private GAS function identity
+and require one return with three distinct conditional paths to its
+actual shared label. Packed static POINT: require the actual defined
+private backing symbol and bit position 5, not a bare-name substring;
+reject external/exported backing objects. Preserved BLT: accept the
+PDP-6 ADD/SUB equal-half stack adjustment as well as ADJSP, and
+verify the ordered exact save/restore spans and frame sizes.
+14 verified policy corrections (8 shared epilogue, 4 packed POINT,
+2 preserved BLT); 392/392 generated assemblies byte-identical.
+54 relevant semantic executions, 8 real assembly positives, 40
+negative assembly mutations, declared-oracle audit (465 directives,
+29 additional assertions) PASS. No compiler repair or code-size
+improvement claimed. No unsupported or failed test removed.
+Remaining 238 policy failures across 72 sources (56 optimized,
+182 unoptimized); 132 runtime, no compilation/link/timeout:
+370 actionable historical failures. Next distinguish genuine
+optimization defects from noopt scope and obsolete instruction
+patterns. Do not blanket-disable noopt policies. Native footprint
+unchanged; no compiler rebuild or installation needed.
+Evidence: $HOME/tmp/kcc-policy-v65x.zyg7sucW/; exact transition
+manifest manifests/PDP10-KCC-POLICY-IDENTITY-REPLAY-20261130-v65x.tsv.
+Branch kcc-repair-20261130-v65s continues.
+
 ## KCC finite math and exponent-zero repair v65w (2026-11-30)
 
 KCC 0bbdb40 adds separately selectable finite D-format floor, pow
