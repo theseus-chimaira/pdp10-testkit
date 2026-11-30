@@ -1042,6 +1042,11 @@ def compile_to_asm(cell, src, asm_path, log_path, bins, extra_options=()):
     if cell['compiler'] == 'kcc':
         source_directives = directives(ROOT / src)
         extra_kcc = source_directives.get('codegen-kcc-extra', [])
+        # The unchanged entry/exit profiling test requires real hooks.
+        # This is an explicit test compile option, not an optimization.
+        if src in ('tests/semantic/upstream/extensions/eeprof-1.c',
+                   'tests/semantic/regression/kcc-instrument-abi-v66f.c'):
+            extra_kcc = extra_kcc + ['-finstrument-functions']
         # The imported test already exposes a small-target byte budget.
         # Two default arrays exceed the 4096-word automatic heap; use
         # 16000 of its 16384 target bytes, reserving 384 for metadata.
@@ -1136,6 +1141,8 @@ def compile_to_asm(cell, src, asm_path, log_path, bins, extra_options=()):
         # just as the KCC preprocessor tests do.  Do not use KCC flags:
         # the two compiler command lines have independent contracts.
         extra_gcc = directives(ROOT / src).get('codegen-gcc-extra', [])
+        if src == 'tests/semantic/upstream/extensions/eeprof-1.c':
+            extra_gcc = extra_gcc + ['-finstrument-functions', '-D__pdp10__']
         # Historical batch06 runtime tests require ISO C99. Keep the
         # immutable sources intact and select the original language mode.
         if src in (

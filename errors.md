@@ -34,6 +34,26 @@ KGEN 61203, KOPT 28547. These are historical measurements, not a new
 measurement of e3d97f9. Native execution on a 256K configuration passed
 the documented limited probes; 64K execution and peak memory are open.
 
+## Repair increment v66f (2026-12-01)
+
+Requested priority: profiling, then optimization policy; no additional
+broad semantic replay or native size campaign in this increment.
+KCC 839e49f implements optional GNU entry/exit instrumentation,
+declaration-level exclusion, and KIR9 transport. The original eeprof
+test requests the required option for both compilers. All 22 KCC and
+44 GCC historical profiling cells pass, without changing the source
+or assertions. GCC needs only the invocation correction.
+New ABI regression: 22/22; split pipeline: 24/24, including destructive
+AC0-AC7 callbacks and exact tagged caller address. All 82 phase identities
+pass; all 392 policy assemblies and statuses remain unchanged.
+Native image+BSS KCC/KCPP 35448, KPARSE 62949, KGEN 60765, KOPT 29882.
+Native DXRs validate; peak guest RAM and native execution not verified.
+Remaining historical ledger: KCC 258 (110 target-model runtime cases
+with separately verified ports, 148 policy), GCC 2236. These are not
+a fresh full-matrix result. No unsupported cell changes.
+Manifest: manifests/PDP10-PROFILING-REPLAY-20261201-v66f.tsv.
+Evidence: $HOME/tmp/kcc-instrument-v66f.j44UOYkJ.
+
 ## Repair increment v65d (2026-11-30)
 
 The audit below and its original manifests are a frozen baseline.

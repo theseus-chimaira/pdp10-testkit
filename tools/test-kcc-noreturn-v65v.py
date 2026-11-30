@@ -113,7 +113,7 @@ def split_checks(work):
     print("16 full split-pipeline executions with independent external _exit PASS")
     # Old streams must fail closed instead of silently changing spelling.
     kir = (work/"probe.kir").read_bytes()
-    assert kir[:4] == b"KIR8"
+    assert kir[:3] == b"KIR" and int.from_bytes(kir[4:9],"big") >= 8
     (work/"old.kir").write_bytes(b"KIR7"+(7).to_bytes(5,"big")+kir[9:])
     run([work/"kgen","-Pgnu99","-n","-x=pdp6","-m=gas",
          "-S","old.kir","-o","old.kp"],work,False)
