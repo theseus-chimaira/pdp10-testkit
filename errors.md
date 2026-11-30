@@ -276,6 +276,54 @@ Host installed via local.tar.gz; native images linked and validated,
 not executed. Historical failure cohort unchanged (440/2008).
 Evidence: $HOME/tmp/kcc-stable-v65p.hhWvESxk/.
 
+## KCC historical runtime triage and offsetof repair v66c (2026-11-30)
+
+Runtime repair takes precedence over policy audit and size reduction.
+All 132 original run_fail cells replayed on v66b and v66c, identical
+failure keys and assemblies. Six sources, 22 profiles each. Twelve
+PDP-6 diagnostic copies (opt/noopt) identify first failing lines:
+bf64-1:36, 991118-1:68 (64-bit sign extensions on signed 71-bit
+type); bf-sign-2:57 (32-bit int promotion assumption); 991014-1:46
+(raw word pointer compared with C-byte count); 980526-2:21 (actual
+observed 36-bit device d15800078 versus 32-bit 15800078, signed
+shift overflow in original); eeprof-1:22 (no profiling entry call).
+All original source files and matrix rows retained. No reclassification
+as unsupported or raw pass. Five source-faithful native ports now
+pass 110/110; eight existing target companions pass 150/150.
+The original bitfield operations and nine-register pressure expression
+are retained in ports, with independent signed/36-bit oracles and
+defined arithmetic. The large-layout port retains exact old extent,
+uses real offsetof and representable byte/word pointer differences.
+The 110 target-correct obligations are verified, not 110 compiler
+miscompilation fixes. The 22 eeprof cells are an unresolved feature
+requirement, not a proven code generation defect: no instrumentation
+option in KCC, -finstrument-functions rejects unknown -f. Do not
+implement fake hooks or count uninstrumented execution as passing.
+
+Real defect exposed by the large-layout port: installed stddef.h
+omitted offsetof (22/22 compile_fail), existing internal operator
+only handled simple struct members and decoded packed offsets as
+ordinary byte-pointer offsets. KCC 70bd446 restores the standard
+macro, computes nested/union/constant-array member offsets in C
+bytes, checks size_t overflow, rejects bitfields and unaddressable
+sub-byte members. No IR format change. New header+compiler install
+only in isolated prefix-v66c. New member-designator fixture 22/22,
+72 diagnostic rejections, 16 actual split executions, 82 standard
+phase identities PASS. Initial focused split harness incorrectly
+passed -I to KPARSE; corrected KCPP-only invocation, final PASS.
+392 policy guard replay 244 pass/148 fail, all assemblies identical.
+Native image+BSS 35307/62857/60706/29849, KPARSE +583, other
+phases/BSS unchanged; all native images link/DXR validate. Full
+native execution and peak memory unverified.
+
+Historical raw ledger stays 280 (148 policy, 132 runtime, no
+compile/link/timeout); 110 runtime obligations now covered by
+verified ports, 22 instrumentation cases unresolved. No full
+matrix replay, unsupported 2008 unchanged. See exact manifest
+manifests/PDP10-KCC-RUNTIME-TRIAGE-20261130-v66c.tsv.
+Evidence: $HOME/tmp/kcc-runtime-v66c.BwqfJ0kA/.
+Branch kcc-repair-20261130-v65s, shared v65q untouched.
+
 ## KCC wide terminal comparisons and power-of-two repair v66b (2026-11-30)
 
 KCC 8964532 extends the v66a single-terminal proof to wide
