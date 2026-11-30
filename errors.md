@@ -276,6 +276,35 @@ Host installed via local.tar.gz; native images linked and validated,
 not executed. Historical failure cohort unchanged (440/2008).
 Evidence: $HOME/tmp/kcc-stable-v65p.hhWvESxk/.
 
+## KCC wide literal compatibility v65t (2026-11-30)
+
+KCC 25165eb adds diagnosed modulo-71-bit truncation of overflowing
+explicit nondecimal LL/ULL literals in the GNU/KCC compatibility
+dialect. Strict modes, decimal/narrow overflow and malformed suffix
+diagnostics remain unchanged. The new additive KPTB lexical event
+defers dialect-specific diagnostics to the parser; an older reader
+rejects the new event. No KIR7/KPCODED layout change. The #if reader
+retains its own existing overflow policy. Four historical compilation
+cells (ashldi-1.c/ashrdi-1.c, PDP-6 opt/noopt) compile, link and execute
+unchanged. 226 integrated and 14 actual split diagnostic controls,
+82 phase checks, 466 wide executions and 98 compile-only cells pass.
+392 policy guard keys/statuses identical (140 pass, 252 policy_fail).
+Native words KCC/KCPP 35314 (+30), KPARSE 61809 (+29), KGEN 60614,
+KOPT 29786. No BSS change; native linked/DXR validated, not executed.
+Host staged in isolated prefix-v65t via local.tar.gz.
+Configured actionable KCC failures: 418 (34 compile, zero link,
+252 policy, 132 other runtime, zero timeout). Unsupported 2008 unchanged.
+Remaining compilation: 22 legacy explicit declaration conflicts,
+8 implicit _exit/static conflicts, 4 absent math library cases.
+Historical installed GCC accepts both legacy inputs (O0/O2);
+freeReturnStruct is external, _exit is internal. Do not silently
+weaken explicit declaration diagnostics or export a formerly
+internal definition; proper GNU compatibility requires a separate
+linkage/ABI investigation. No reclassification of these 30 cells.
+Evidence: $HOME/tmp/kcc-wide-gnu-v65t.qkGeBS5N/; exact transition
+manifest manifests/PDP10-KCC-WIDE-GNU-REPLAY-20261130-v65t.tsv.
+Dedicated branch kcc-repair-20261130-v65s continues.
+
 ## KCC link repair v65s (2026-11-30)
 
 KCC b456f2b extends the existing typed GNU builtin mechanism to
