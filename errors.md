@@ -276,6 +276,51 @@ Host installed via local.tar.gz; native images linked and validated,
 not executed. Historical failure cohort unchanged (440/2008).
 Evidence: $HOME/tmp/kcc-stable-v65p.hhWvESxk/.
 
+## KCC broader runtime sweep and native pair EA correctness v66d (2026-11-30)
+
+Runtime correctness remains first priority. Fresh v66c selected
+regression/base/runtime corpus: 7842 cells, 6767 executed pass,
+1056 compile_only, 19 run_fail, no other failure status. 484
+selected source paths; full semantic matrix 22068 cells not run.
+New exact failing keys outside the frozen cohort: 9 optimized
+byteptr_struct_ptr_member_more.c (first fail_id=1; PDP-6 got=022
+octal instead of 141 decimal), 10 optimized
+kcc-gnu-align-void-pointer-v35e.c (PDP-6 exit 4). Both reproduced
+on v66d, 40-cell replay 21 pass/19 fail. Seven optimization
+partitions per source: struct-member fails exactly when object
+peepholes enabled; void pointer fails exactly when gen enabled.
+Root cause not yet repaired; do not infer a shared defect.
+
+Independent actual KOPT stream tests expose forward indexed
+load, reverse indexed load and indexed store pair miscompilations
+when arbitrary EA aliases AC memory. Six KI10/KS10 optimized
+wrong-result controls on v66c, unoptimized pass. KCC f470d41
+guards native pair fusion: direct object symbols and valid
+SP-relative slots by producer ABI, bounded nonwrapping numeric
+ordinary-memory pairs, preserve native register pairs. Unknown
+index retains scalar order. PDP-6/KA10 forward simulated pairs
+unchanged. No wire layout change. 64 focused executions on
+each revision (baseline expects six wrong results), three
+historical matcher fixtures on each revision PASS; DAIMOS-testkit
+c0cc002. Candidate 402 affected native optimized cells: 395 pass,
+6 compile_only, one preexisting run_fail; exact statuses identical
+to baseline, 396 identical assemblies, six changed passing cells.
+392 policy assemblies identical (244 pass/148 fail); 82 phase
+identities PASS. Native image+BSS 35307/62857/60706/29881, KOPT
++32 words, other phases/BSS unchanged. All native images link/DXR
+validate; guest native compiler execution and peak RAM unverified.
+
+Frozen raw historical ledger 280 unchanged (132 runtime/148 policy);
+new 19 runtime cells tracked separately (299 distinct raw failures
+across these audited subsets, not a full matrix count). 110 prior
+runtime target ports verified, 22 missing instrumentation feature
+cells remain. New six low-level defect executions repaired, not
+subtracted from frozen cohort. Unsupported 2008 unchanged.
+Evidence: $HOME/tmp/kcc-runtime-sweep-v66d.WpYUAr92/.
+Manifests: PDP10-KCC-RUNTIME-SWEEP-20261130-v66d.tsv and
+PDP10-KCC-PAIR-EA-DIFF-20261130-v66d.tsv.
+Branch kcc-repair-20261130-v65s; isolated prefix-v66d only.
+
 ## KCC historical runtime triage and offsetof repair v66c (2026-11-30)
 
 Runtime repair takes precedence over policy audit and size reduction.
