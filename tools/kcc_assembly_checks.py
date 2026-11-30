@@ -978,3 +978,71 @@ def _indirect_preserved_target_v65y(lines):
 
 
 CHECKS["indirect-preserved-target-v65y"] = _indirect_preserved_target_v65y
+
+def _wide_mul_ac_operands_v65z(lines):
+    """Full modular multiply: three register MULs, no stack snapshots.
+
+    Both cross-products recover bit 35 from the full product's high
+    word. The last multiply writes the first pair and adds the cross
+    sum from the dying second pair. No IMUL substitute is valid.
+    """
+    bodies = _functions(lines)
+    errors = []
+    for name in ("smul","umul"):
+        body = bodies.get(name, [])
+        ins = [(op,args.replace(" ","")) for op,args in map(instruction,body)
+               if op and not op.startswith(".") and not op.endswith(":")]
+        muls = [i for i,(op,args) in enumerate(ins) if op=="MUL"]
+        if len(muls)!=3:
+            errors.append(name+": expected three full MULs")
+            continue
+        def stack_write(op,args):
+            # Unoptimized zero-size frame adjustments do not allocate
+            # stack words, on either ADJSP or the equal-half ADD ISA.
+            if op=="POPJ":
+                return False
+            if op=="ADJSP":
+                return not re.fullmatch(r"0*17,0+",args)
+            if op in ("ADD","SUB") and re.fullmatch(r"0*17,\[0+,,0+\]",args):
+                return False
+            return bool(re.match(r"0*17,",args))
+        if any(op in ("PUSH","POP","PUSHJ","IMUL") or stack_write(op,args) or
+               "(17)" in args for op,args in ins):
+            errors.append(name+": stack snapshot, helper or narrowing multiply")
+        pairs = [re.fullmatch(r"([0-7]+),([0-7]+)",ins[i][1]) for i in muls]
+        if not all(pairs):
+            errors.append(name+": non-AC multiply operand")
+            continue
+        (a,bl),(b,saved),(last,low) = [tuple(int(x,8) for x in m.groups()) for m in pairs]
+        if (min(a,b,saved)<1 or max(a+1,b+1,saved)>0o14 or
+                len({a,a+1,b,b+1,saved})!=5 or
+                bl!=b+1 or last!=a or low!=b):
+            errors.append(name+": wrong live multiply pairs")
+            continue
+        def match(i,op,args):
+            if i<0 or i>=len(ins) or ins[i][0]!=op:
+                return False
+            parts=ins[i][1].split(",")
+            try:
+                return tuple(int(x,8) for x in parts)==args
+            except ValueError:
+                return False
+        if not (match(muls[0]-3,"TRNE",(a,1)) and
+                match(muls[0]-2,"TLO",(a+1,0o400000)) and
+                match(muls[0]-1,"MOVE",(saved,a+1)) and
+                match(muls[1]-1,"MOVE",(a,b+1))):
+            errors.append(name+": missing original low-word preservation")
+        for i,hi in zip(muls[:2],(a,b)):
+            if not (match(i+1,"TLZ",(hi+1,0o400000)) and
+                    match(i+2,"TRNE",(hi,1)) and
+                    match(i+3,"TLO",(hi+1,0o400000))):
+                errors.append(name+": missing modular cross-product bit recovery")
+        if not (match(muls[1]+4,"ADD",(b+1,a+1)) and
+                match(muls[2]-2,"MOVE",(b,saved)) and
+                match(muls[2]-1,"TLZ",(b,0o400000)) and
+                match(muls[2]+1,"ADD",(a,b+1))):
+            errors.append(name+": incorrect cross sum or final result-pair update")
+    return errors
+
+
+CHECKS["dimode-mul-ac-operands-v65z"] = _wide_mul_ac_operands_v65z

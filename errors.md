@@ -276,6 +276,40 @@ Host installed via local.tar.gz; native images linked and validated,
 not executed. Historical failure cohort unchanged (440/2008).
 Evidence: $HOME/tmp/kcc-stable-v65p.hhWvESxk/.
 
+## KCC wide multiply result pair v65z (2026-11-30)
+
+KCC 7256bb1 accumulates the two full-MUL cross products in the
+dying second pair and forms the final low-word product directly
+in the result pair. Two copies and a redundant low sign mask
+removed; three instructions per multiply, both resident and
+one-word snapshot paths. Preserve full MUL (IMUL overflow cannot
+represent modular bit 35). Initial experiment put the cross sum
+in the clobbered low result, failing 33/132 semantic cells;
+corrected destination passes all 132. Rejected experiment retained
+in evidence, not committed. All 22 new numerical vector profiles
+pass (76 independent unsigned products, two signed cases per
+profile). 8 real assembly positives, 64 rejected mutations, 16
+actual split-pipeline executions, 82 phase identities and
+declared-oracle audit PASS. Updated AC-operand guard checks
+three full MULs, original low-word preservation, cross-product
+bit recovery, final pair update and no stack snapshots.
+No-op frame adjustments in unoptimized code remain permitted.
+Two old snapshot-count failures and eight AC-operand guards
+recovered. 392 replay: 172 pass, 220 fail, exactly ten recoveries,
+376 unchanged assemblies, 16 changed; no new failures. Real DOBJ
+text decreases six words per two-function fixture, unchanged
+relocations. Native image+BSS 35307/62142/60675/29775; KPARSE
+and KOPT -15 each, other phases and BSS unchanged. All native
+images link/DXR validate; full native compiler execution unverified.
+Remaining actionable historical failures: 352 (220 policy across
+69 sources, 46 optimized/174 unoptimized; 132 runtime; zero
+compile/link/timeout). Unsupported 2008 unchanged. No full matrix
+rerun. Direct-use whitelist excludes division/remainder; next
+audit helper-call safety before expanding resident eligibility.
+Evidence: $HOME/tmp/kcc-wide-mul-v65z.h1aEdQXo/; manifest
+manifests/PDP10-KCC-WIDE-MUL-REPLAY-20261130-v65z.tsv.
+Isolated prefix-v65z only; branch kcc-repair-20261130-v65s.
+
 ## KCC preserved indirect call target v65y (2026-11-30)
 
 Compiler a8973fc removes the function-pointer stack snapshot only
