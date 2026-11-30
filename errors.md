@@ -275,6 +275,33 @@ Host installed via local.tar.gz; native images linked and validated,
 not executed. Historical failure cohort unchanged (440/2008).
 Evidence: $HOME/tmp/kcc-stable-v65p.hhWvESxk/.
 
+## Repair increment v65q (2026-11-30)
+
+KCC b5cf3a7 transfers terminal return folds to KOPT with explicit normal
+C ABI result-register counts on POPJ (KPCODED v26, KIR7 unchanged).
+Generic/skipped returns cannot prove temporary death. Preserved ACs,
+multiword results and explicit operand/AC-memory dependencies are
+retained. Six backend-level cases reproduce incorrect optimized
+execution on v65p (24 failures, 24 unoptimized passes); all 128 v65q
+executions and three malformed-proof rejections pass. Six live slots
+survive capacity-only drains within the existing 256-entry KOPT window;
+the producer ring stays 64. Expanded continuation/TRNA gates pass,
+including across old capacity boundaries. All 82 phase checks, 466
+wide execution/98 compile-only cells, 32 address executions, prior
+finalizer/block/branch checks pass. Differential corpus: 278 identical,
+two smaller optimized outputs, eight unchanged rejections.
+
+The 392 policy guard cells now yield 140 pass, 252 policy_fail.
+Eight exact historical keys recover (optimized cheap-optimizer-final.c
+and terminal-commutative-ac1-codegen.c on four CPUs); no new failures.
+See manifests/PDP10-KCC-POLICY-REPLAY-20261130-v65q.tsv.
+Remaining historical KCC failures: 432 (38 compile, 8 link, 252 policy,
+133 run, 1 timeout); unsupported 2008 unchanged. No runtime cohort
+reclassification. Native image+BSS: KCC/KCPP 35284, KPARSE 61524,
+KGEN 60614 (-276), KOPT 29682 (+474); no BSS change. Host installed
+via local.tar.gz; native images linked and validated, not executed.
+Evidence: $HOME/tmp/kcc-return-live-v65q.Dk7M1mxW/.
+
 ## 1. Evidence and provenance
 
 - Testkit: 7cc54461b29218673dc2c0c4672dfa5f84301141.

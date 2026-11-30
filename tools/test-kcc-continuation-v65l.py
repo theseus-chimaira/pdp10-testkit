@@ -85,7 +85,13 @@ def main():
             subprocess.run([str(opt), str(kp), "-o", str(asm)], check=True)
             output = asm.read_text()
             masks = [int(x, 8) for x in re.findall(r"(?im)^\s*tlz\s+1,([0-7]+)\s*$", output)]
-            assert masks == [1, 2, 4, 8, 16, 16, 32, 64, 64, 128, 128], (ring, masks)
+            # v26 retains six real instructions across capacity drains.
+            # The 0100 pair now merges across the old 511/512 cut, but
+            # skipped 020 and explicit-flush 0200 pairs must still remain.
+            expected_masks = ([1, 2, 4, 8, 16, 16, 32, 64, 128, 128]
+                              if int.from_bytes(data[7:12], "big") >= 26 else
+                              [1, 2, 4, 8, 16, 16, 32, 64, 64, 128, 128])
+            assert masks == expected_masks, (ring, masks)
             if reference is not None:
                 assert output == reference
             reference = output

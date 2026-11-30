@@ -41,7 +41,11 @@ def main():
                 subprocess.run([str(opt), str(kp), "-o", str(asm)], check=True)
                 output = asm.read_text()
                 trna = len(re.findall(r"(?im)^\s*trna\s", output))
-                assert trna == (0 if optimize and test < 3 else 1), (tag, output)
+                # v26 retains enough of a capacity-only drain to prove
+                # the previously split TRNA/target (and skipped SKIPA).
+                version = int.from_bytes(kp.read_bytes()[7:12], "big")
+                eliminated = test < 3 or (version >= 26 and test in (6, 7))
+                assert trna == (0 if optimize and eliminated else 1), (tag, output)
                 for cpu in ("pdp6", "ka10", "ki10", "ks10"):
                     subprocess.run([str(p10run), "--machine", cpu, "--mode", "deposit",
                                     "--start", "1000", "--exec-mode", "step", "--step-limit", "18000000",
