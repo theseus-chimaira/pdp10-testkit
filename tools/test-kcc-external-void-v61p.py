@@ -46,7 +46,6 @@ BAD = (
     'extern void obj; int f(void) { return obj; }',
     'extern void obj; void f(void) { obj = 1; }',
     'extern void obj; int obj;',
-    'extern void obj; unsigned long x = (unsigned long)&obj - 0x10000000L - 1;',
 )
 
 

@@ -90,7 +90,8 @@ run_mode()
             "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-target-fp-constants-v62c.c" \
             "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-byte-cast-load-v62g.c" \
             "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-byte-cast-packed-v62g.c" \
-            "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-runtime-helper-linkage-v62j.c"
+            "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-runtime-helper-linkage-v62j.c" \
+            "$KCC_TESTKIT_ROOT/misc/kcc-regression/kcc-word36-v65h.c"
     fi
     total=$#
     case "$mode" in
@@ -169,6 +170,13 @@ run_mode()
             # therefore cannot be byte-identical at -O.  At -n bindopt
             # is disabled, so enforce complete phase identity there.
             test -s "$work/kopt-kir/$b-$mode.s"
+            if [ "$b" = kcc-word36-v65h ]; then
+                grep -F '%WORD36(' "$work/int/$b-$mode.s" > "$work/word36-int"
+                grep -F '%WORD36(' "$work/kopt-kir/$b-$mode.s" > "$work/word36-split"
+                test "$(wc -l < "$work/word36-int")" -eq 6
+                cmp "$work/word36-int" "$work/word36-split"
+                echo "KPCODED WORD36 initializer transport: PASS ($mode)"
+            fi
             if [ "$src" = "$wideprobe" ]; then
                 # The 36-bit escape has nonzero bits above the host's
                 # usual 32-bit int. Also retain the Unicode wide value.

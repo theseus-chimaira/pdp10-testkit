@@ -115,6 +115,34 @@ execution not verified. KCC initializer emission, rebasing/MRES
 and optimizer support remain open. No matrix status or unsupported
 cell changed. Evidence: $TMPDIR/das-word36-v65g.pbk9gu1V/.
 
+## Repair increment v65h (2026-11-30)
+
+KCC b3b705c supports GNU GAS-mode word-sized integer initializers
+with a direct static symbol address cast to integer and a chain of
+word-sized constant additions/subtractions. Retain the KIR tree,
+transport the finalized symbol and modular addend in KPCODED v22.
+WORD36 preserves pointer P/S bits and full carry/borrow. All 44
+original compile failures (20010327-1 and 20011114-1) pass in
+two fresh exact replays. See
+manifests/PDP10-KCC-WORD36-REPLAY-20261130-v65h.tsv.
+16 linked executions, 80 independent linked-word checks, 56
+rejection checks pass. Extended integrated/split-phase suite
+(82 cases) passed, including exact WORD36 records in both modes.
+16 external-void executions, 80 rejection checks and 72
+label-difference checks passed. Native KCC rebuilt: KCC/KCPP 34967,
+KPARSE 61222, KGEN 61440, KOPT 28612 image+BSS words.
+Peak runtime memory and guest execution of new phases not proven.
+A pre-existing runtime integer-address fold defect also reproduced
+on the prior compiler: (unsigned long)&word+0777777UL becomes
+MOVEI word+0777777, and subtraction of 0400000000000UL likewise
+loses full-word arithmetic. The initializer oracle independently
+loads volatile raw addresses, and compares linked words to the
+symbol map. Runtime fold repair remains OPEN; do not mark it fixed.
+Remaining historical KCC failures: 440 (38 compile, 8 link,
+260 policy, 133 runtime, 1 timeout). All 2008 unsupported cells
+unchanged; no historical runtime cohort replayed.
+Evidence: $TMPDIR/kcc-word36-v65h.DxvCkaCk/.
+
 ## 1. Evidence and provenance
 
 - Testkit: 7cc54461b29218673dc2c0c4672dfa5f84301141.
