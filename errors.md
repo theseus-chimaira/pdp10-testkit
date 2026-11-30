@@ -1,0 +1,376 @@
+# PDP-10 outstanding compiler matrix errors
+
+Audit v1, 2026-11-30. **REPLAY COMPLETE**.
+
+Scope: historical matrix failures and incomplete cells, not a new full sweep.
+No source, oracle, compiler binary or matrix change was made during this audit.
+Status is an observation, not a root-cause attribution. Assembler/compiler defects take precedence.
+
+## 1. Evidence and provenance
+
+- Testkit: 7cc54461b29218673dc2c0c4672dfa5f84301141.
+- GCC: a52f132108e3616f78d99206ff42f299acb7126a, installed cc1 SHA256 06d8e0b91a310f4cce0c2375eed841e886d17ae37386c8aeb1a8af8d2fd23386.
+- KCC: e3d97f98c39fb0cd10e503201ace1f5bff265b86, source-matched staged binary SHA256 1b0aa682f3d2783536de823f34f0c7908566e6c0e7491234a3f5ca4056f60fd7.
+- Installed KCC SHA256 98c6baf40d1b7641561f0a05e90e8509e8990fecd9dc18a40083dfe0666b4799 is older and not replaced.
+- GCC and staged KCC use identical installed DAS, DLINK and P10RUN binaries and compiler-owned runtime archive SHA256 a76e9515d70d365b6c1c8f96a5642b58713128400b7cbf5b3667d511c22bb26c.
+- Local evidence: workdir/failure-audit-v1-20261130.UYjIt8Rg/ (gitignored). Selection, per-cell outcomes, diagnostics, raw checkpoints, logs, origins and setup logs retained there.
+- Matrix SHA256: b967a1d9087ce875b8298af91551247fc2ab0b365d8ee968fee9abe1c388a41d.
+
+## 2. Historical sweep results
+
+| Run | Selected | PASS | Compile only | Failed |
+|---|---:|---:|---:|---:|
+| 2026-11-27 full sweep | 127267 | 118088 | 3144 | 6035 |
+| KCC v61b replay | 1042 | 606 | 0 | 436 |
+| KCC v61c replay | 1042 | 606 | 0 | 436 |
+
+Full sweep original GCC: 244 compile, 65 link, 2947 run, 25 policy, 1 timeout.
+Full sweep original KCC: 2196 compile, 38 link, 249 run, 258 policy, 12 timeout.
+The two partial replays and older manifests overlap; never add their failure counts.
+485 compatible initial reports (including the initial tracked manifest) and 163 additional tracked manifests were inspected.
+Intentional mutation/injected/negative-control path names were excluded from scratch report discovery; other scratch experiments may still be represented.
+Only fresh current matrix results decide active-cell status.
+Deduplication key: test path, machine, compiler, profile, kind. 9219 active and 1324 inactive unique keys.
+152 additional selections were marked not_run (incomplete observations, not proof of failure).
+
+## 3. Fresh replay results
+
+| Outcome | GCC | KCC | Total |
+|---|---:|---:|---:|
+| pass | 4007 | 2326 | 6333 |
+| compile_only | 0 | 90 | 90 |
+| compile_fail | 20 | 82 | 102 |
+| link_fail | 0 | 40 | 40 |
+| run_fail | 2243 | 133 | 2376 |
+| timeout | 1 | 1 | 2 |
+| policy_fail | 16 | 260 | 276 |
+| Selected | 6287 | 2932 | 9219 |
+
+Completed: 9219; passed: 6333; compilation-only: 90; observed failures: 2796; incomplete: 0.
+A compilation-only result is not proof of correct guest execution. A passing historical incomplete selection is not a proven repaired failure.
+No inactive or incomplete cell is counted as repaired.
+Previously observed failures (excluding incomplete-only historical keys): 9067; current pass/ok 6181, compile-only 90, failure 2796, pending 0.
+Previously observed compiler ICE keys still active: 561; current ICE 0, pass/ok 517, compile-only 0, other failure 44, pending 0.
+
+### Original full sweep transition (6035 original failed cells)
+
+| Current status | GCC | KCC | Total |
+|---|---:|---:|---:|
+| compile_fail | 20 | 82 | 102 |
+| inactive | 8 | 1162 | 1170 |
+| link_fail | 0 | 40 | 40 |
+| pass | 994 | 1091 | 2085 |
+| policy_fail | 16 | 244 | 260 |
+| run_fail | 2243 | 133 | 2376 |
+| timeout | 1 | 1 | 2 |
+
+## 4. Remaining observed failures, ordered by triage priority
+
+Groups use compiler, source, kind, current stage and normalized diagnostic. They are symptom groups, not unique proven defects. Counts are exact cells; machine/profile identities and raw evidence are in the remaining TSV. Guest assertion values are octal as printed by P10RUN.
+
+| Category | Cells | Groups |
+|---|---:|---:|
+| P1 compilation rejection | 78 | 6 |
+| P1 missing header / hosted interface | 24 | 7 |
+| P1 missing symbol / runtime interface | 40 | 10 |
+| P2 runtime assertion or guest exit | 2080 | 61 |
+| P2 timeout (cause unverified) | 2 | 2 |
+| P3 code generation / diagnostic policy | 276 | 86 |
+| Test oracle / unsigned character contract | 296 | 8 |
+
+### P1 compilation rejection
+
+#### KCC
+
+| Test | Cells | Observed diagnostic |
+|---|---:|---|
+| `tests/codegen/upstream-gcc/compile/20010327-1.c` | 22 | "tests/codegen/upstream-gcc/compile/20010327-1.c", line 4: Integer constant required as initializer \| ? KCC - 1 error detected |
+| `tests/codegen/upstream-gcc/compile/20011114-1.c` | 22 | "tests/codegen/upstream-gcc/compile/20011114-1.c", line 3: Integer constant required as initializer \| ? KCC - 1 error detected |
+| `tests/codegen/upstream-gcc/compile/920625-2.c` | 22 | "tests/codegen/upstream-gcc/compile/920625-2.c", line 103: Symbol "freeReturnStruct" previously declared with different type "" \| ? KCC - 1 error detected |
+| `tests/semantic/upstream/wide-int/ashldi-1.c` | 2 | "tests/semantic/upstream/wide-int/ashldi-1.c", line 23: Integer constant overflow \| "tests/semantic/upstream/wide-int/ashldi-1.c", line 26: Integer constant overflow \| "tests/semantic/upstream/wide-int/ashldi-1.c", line 30: Integer constant overflow \| "tests/semantic/upstream/wide-int/ashldi-1.c", line 31: Integer constant overflow |
+| `tests/semantic/upstream/wide-int/ashrdi-1.c` | 2 | "tests/semantic/upstream/wide-int/ashrdi-1.c", line 94: Integer constant overflow \| "tests/semantic/upstream/wide-int/ashrdi-1.c", line 95: Integer constant overflow \| "tests/semantic/upstream/wide-int/ashrdi-1.c", line 96: Integer constant overflow \| "tests/semantic/upstream/wide-int/ashrdi-1.c", line 97: Integer constant overflow |
+| `tests/todo/generic/builtin-noret-1.c` | 8 | "tests/todo/generic/builtin-noret-1.c", line 64: Symbol "_exit" previously declared with different type "" \| ? KCC - 1 error detected |
+
+### P1 missing header / hosted interface
+
+#### GCC
+
+| Test | Cells | Observed diagnostic |
+|---|---:|---|
+| `tests/semantic/upstream/extensions/stdio-opt-1.c` | 4 | tests/semantic/upstream/extensions/stdio-opt-1.c:17: 'FILE' undeclared (first use in this function) \| tests/semantic/upstream/extensions/stdio-opt-1.c:17: (Each undeclared identifier is reported only once \| tests/semantic/upstream/extensions/stdio-opt-1.c:17: for each function it appears in.) \| tests/semantic/upstream/extensions/stdio-opt-1.c:17: 's_array' undeclared (first use in this function) |
+| `tests/semantic/upstream/extensions/stdio-opt-3.c` | 4 | tests/semantic/upstream/extensions/stdio-opt-3.c:9: syntax error before '*' token \| tests/semantic/upstream/extensions/stdio-opt-3.c:14: 'FILE' undeclared (first use in this function) \| tests/semantic/upstream/extensions/stdio-opt-3.c:14: (Each undeclared identifier is reported only once \| tests/semantic/upstream/extensions/stdio-opt-3.c:14: for each function it appears in.) |
+| `tests/todo/generic/980709-1.c` | 4 | tests/todo/generic/980709-1.c:1:18: math.h: No such file or directory |
+| `tests/todo/generic/990826-0.c` | 4 | tests/todo/generic/990826-0.c:12:18: math.h: No such file or directory |
+| `tests/todo/generic/gofast.c` | 4 | tests/todo/generic/gofast.c:51: 'stderr' undeclared (first use in this function) \| tests/todo/generic/gofast.c:51: (Each undeclared identifier is reported only once \| tests/todo/generic/gofast.c:51: for each function it appears in.) |
+
+#### KCC
+
+| Test | Cells | Observed diagnostic |
+|---|---:|---|
+| `tests/todo/generic/980709-1.c` | 2 | "tests/todo/generic/980709-1.c", line 3: Can't open include file, last tried "/usr/local/lib/kcc/include/math.h" \| ? KCC - 1 error detected |
+| `tests/todo/generic/990826-0.c` | 2 | "tests/todo/generic/990826-0.c", line 14: Can't open include file, last tried "/usr/local/lib/kcc/include/math.h" \| ? KCC - 1 error detected |
+
+### P1 missing symbol / runtime interface
+
+#### KCC
+
+| Test | Cells | Observed diagnostic |
+|---|---:|---|
+| `tests/semantic/upstream/extensions/stdio-opt-1.c` | 2 | dlink: undefined symbol: stdout \| p10run: link failed |
+| `tests/semantic/upstream/extensions/stdio-opt-2.c` | 2 | dlink: undefined symbol: printf \| p10run: link failed |
+| `tests/semantic/upstream/extensions/stdio-opt-3.c` | 2 | dlink: undefined symbol: stdout \| p10run: link failed |
+| `tests/semantic/upstream/extensions/va-arg-21.c` | 2 | dlink: undefined symbol: vprintf \| p10run: link failed |
+| `tests/todo/generic/20020406-1.c` | 2 | dlink: undefined symbol: printf \| p10run: link failed |
+| `tests/todo/generic/920501-8.c` | 2 | dlink: undefined symbol: printf \| p10run: link failed |
+| `tests/todo/generic/941014-2.c` | 2 | dlink: undefined symbol: printf \| p10run: link failed |
+| `tests/todo/generic/arith-ll.c` | 22 | dlink: undefined symbol: printf \| p10run: link failed |
+| `tests/todo/generic/gofast.c` | 2 | dlink: undefined symbol: stderr \| p10run: link failed |
+| `tests/todo/generic/pdp10/strct-varg-1b.c` | 2 | dlink: undefined symbol: printf \| p10run: link failed |
+
+### P2 runtime assertion or guest exit
+
+#### GCC
+
+| Test | Cells | Observed diagnostic |
+|---|---:|---|
+| `tests/semantic/base/base_switch_byteptr_live.c` | 44 | FAIL: __test_exit: got 000000000001 expected 000000000000 \| FAIL: fail_id: got 000000000001 expected 000000000000 |
+| `tests/semantic/kcc-ported/bool-semantics.c` | 44 | FAIL: __test_exit: got 000000000003 expected 000000000000 |
+| `tests/semantic/regression/byte_short_global_init_copy_more.c` | 44 | FAIL: __test_exit: got 000000000001 expected 000000000000 \| FAIL: fail_id: got 000000000001 expected 000000000000 |
+| `tests/semantic/regression/global_packed_init_copy_more.c` | 44 | FAIL: __test_exit: got 000000000001 expected 000000000000 \| FAIL: fail_id: got 000000000001 expected 000000000000 |
+| `tests/semantic/regression/kcc-wide-literal-v36b.c` | 44 | FAIL: __test_exit: got 000000000002 expected 000000000000 |
+| `tests/semantic/regression/mixed_nested_fields_func.c` | 44 | FAIL: __test_exit: got 000000000001 expected 000000000000 \| FAIL: fail_id: got 000000000001 expected 000000000000 |
+| `tests/semantic/regression/packed_struct_return_array_arg_deeper.c` | 44 | FAIL: __test_exit: got 000000000001 expected 000000000000 \| FAIL: fail_id: got 000000000001 expected 000000000000 |
+| `tests/semantic/regression/pdp10-original-wide-karatsuba-v1.c` | 12 | FAIL: __test_exit: got 000000000001 expected 000000000000 \| FAIL: fail_id: got 000000000001 expected 000000000000 |
+| `tests/semantic/regression/pdp10-original-wide-karatsuba-v1.c` | 4 | FAIL: __test_exit: got 000000000001 expected 000000000000 \| FAIL: fail_id: got 000000000002 expected 000000000000 |
+| `tests/semantic/regression/pdp10-packed-unaligned-complex-v1.c` | 16 | FAIL: __test_exit: got 000000000001 expected 000000000000 \| FAIL: fail_id: got 000000000002 expected 000000000000 |
+| `tests/semantic/runtime/runtime-qimem-corners.c` | 36 | FAIL: __test_exit: got 000000000100 expected 000000000000 \| FAIL: semantic_fail_id: got 000000000100 expected 000000000000 |
+| `tests/semantic/runtime/runtime-reduce-dimode-bitwise-basic.c` | 36 | FAIL: semantic_fail_id: got 000000003061 expected 000000000000 |
+| `tests/semantic/runtime/runtime-reduce-dimode-divmod-arbitrary.c` | 36 | FAIL: semantic_fail_id: got 000000007121 expected 000000000000 |
+| `tests/semantic/runtime/runtime-reduce-struct-assign-small.c` | 27 | FAIL: __test_exit: got 000000002030 expected 000000000000 \| FAIL: semantic_fail_id: got 000000002030 expected 000000000000 |
+| `tests/semantic/runtime/runtime-reduce-struct-blt-mixed-store.c` | 36 | FAIL: __test_exit: got 000000002501 expected 000000000000 \| FAIL: semantic_fail_id: got 000000002501 expected 000000000000 |
+| `tests/semantic/runtime/runtime-reduce-struct-c8-arrayptr.c` | 36 | FAIL: __test_exit: got 000000002127 expected 000000000000 \| FAIL: semantic_fail_id: got 000000002127 expected 000000000000 |
+| `tests/semantic/runtime/runtime-return-promote.c` | 36 | FAIL: __test_exit: got 000000000230 expected 000000000000 \| FAIL: semantic_fail_id: got 000000000230 expected 000000000000 |
+| `tests/semantic/runtime/runtime-struct-pointer-fields.c` | 36 | FAIL: __test_exit: got 000000001100 expected 000000000000 \| FAIL: semantic_fail_id: got 000000001100 expected 000000000000 |
+| `tests/semantic/runtime/runtime-struct-subword.c` | 36 | FAIL: __test_exit: got 000000000002 expected 000000000000 \| FAIL: semantic_fail_id: got 000000000002 expected 000000000000 |
+| `tests/semantic/runtime/runtime-subword-stack.c` | 36 | FAIL: __test_exit: got 000000000001 expected 000000000000 \| FAIL: semantic_fail_id: got 000000000001 expected 000000000000 |
+| `tests/semantic/upstream/extensions/20010518-2.c` | 16 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/semantic/upstream/extensions/20020227-1.c` | 44 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/semantic/upstream/extensions/eeprof-1.c` | 44 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/semantic/upstream/extensions/stdio-opt-2.c` | 3 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/semantic/upstream/extensions/string-opt-1.c` | 33 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/semantic/upstream/extensions/string-opt-10.c` | 33 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/semantic/upstream/extensions/string-opt-11.c` | 33 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/semantic/upstream/extensions/string-opt-12.c` | 33 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/semantic/upstream/extensions/string-opt-2.c` | 33 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/semantic/upstream/extensions/string-opt-3.c` | 33 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/semantic/upstream/extensions/string-opt-4.c` | 33 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/semantic/upstream/extensions/string-opt-9.c` | 33 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/semantic/upstream/generic/20021127-1.c` | 44 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/semantic/upstream/generic/20021127-2.c` | 44 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/semantic/upstream/generic/bitfld-1.c` | 44 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/semantic/upstream/generic/nestfunc-4.c` | 33 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/semantic/upstream/pdp10/pdp10/tmp.c` | 33 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/semantic/upstream/wide-int/20020226-1.c` | 44 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/semantic/validation-gcc/abi2/abi2_nested_calls_live_fields.c` | 33 | FAIL: __test_exit: got 000000000001 expected 000000000000 \| FAIL: fail_id: got 000000000001 expected 000000000000 |
+| `tests/todo/generic/20020412-1.c` | 16 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/todo/generic/980526-2.c` | 44 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/todo/generic/991118-1.c` | 44 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/todo/generic/991216-3.c` | 44 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/todo/generic/arith-rand.c` | 33 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/todo/generic/bf-sign-2.c` | 44 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/todo/generic/bf64-1.c` | 44 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/todo/generic/generic/wchar_t-1.c` | 44 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/todo/generic/varargs/va-arg-15.c` | 44 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/todo/generic/varargs/va-arg-16.c` | 44 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/todo/generic/varargs/va-arg-17.c` | 44 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/todo/generic/varargs/va-arg-19.c` | 44 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/todo/generic/varargs/va-arg-22.c` | 33 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/todo/generic/varargs/va-arg-3.c` | 44 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/todo/generic/varargs/va-arg-7.c` | 44 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+
+#### KCC
+
+| Test | Cells | Observed diagnostic |
+|---|---:|---|
+| `tests/semantic/upstream/extensions/eeprof-1.c` | 22 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/todo/generic/960521-1.c` | 1 | FAIL: low-core break reached PC 000020 \| FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/todo/generic/980526-2.c` | 22 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/todo/generic/991014-1.c` | 22 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/todo/generic/991118-1.c` | 22 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/todo/generic/bf-sign-2.c` | 22 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+| `tests/todo/generic/bf64-1.c` | 22 | FAIL: __test_exit: got 000000000001 expected 000000000000 |
+
+### P2 timeout (cause unverified)
+
+#### GCC
+
+| Test | Cells | Observed diagnostic |
+|---|---:|---|
+| `tests/todo/generic/960521-1.c` | 1 | FAIL: SIMH output contains: Step expired \| FAIL: __test_exit: got 000000000001 expected 000000000000 |
+
+#### KCC
+
+| Test | Cells | Observed diagnostic |
+|---|---:|---|
+| `tests/todo/generic/960521-1.c` | 1 | FAIL: SIMH exited with status 124 \| FAIL: __test_exit: no readable examine output |
+
+### P3 code generation / diagnostic policy
+
+#### GCC
+
+| Test | Cells | Observed diagnostic |
+|---|---:|---|
+| `tests/codegen/kcc-ported/vla-vla-switch-in-negative.c` | 16 | negative compile policy failures: source was not rejected (status=pass) |
+
+#### KCC
+
+| Test | Cells | Observed diagnostic |
+|---|---:|---|
+| `tests/codegen/kcc-ported/abi-first-call-lifetime.c` | 2 | forbidden_regex_matches=(?ims)^later:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:move\s+1[01],1\s*$) |
+| `tests/codegen/kcc-ported/abs-query-movm-extended.c` | 4 | forbidden_regex_matches=(?ims)^lt:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*(?:skip\|jump\|cam\|jrst)[a-z]*\s+) \| (?ims)^le:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*(?:skip\|jump\|cam\|jrst)[a-z]*\s+) \| (?ims)^gt:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*(?:skip\|jump\|cam\|jrst)[a-z]*\s+) \| (?ims)^ge:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*(?:skip\|jump\|cam\|jrst)[a-z]*\s+) \| (?ims)^zgt:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*(?:skip\|jump\|cam\|jrst)[a-z]*\s+) \| (?ims)^zge:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*(?:skip\|jump\|cam\|jrst)[a-z]*\s+) \| (?ims)^zlt:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*(?:skip\|jump\|cam\|jrst)[a-z]*\s+) \| (?ims)^zle:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*(?:skip\|jump\|cam\|jrst)[a-z]*\s+) \| (?ims)^arr:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*(?:skip\|jump\|cam\|jrst)[a-z]*\s+) \| (?ims)^member:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*(?:skip\|jump\|cam\|jrst)[a-z]*\s+) \| missing_required_regex=(?ims)^lt:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*movm\s+) \| (?ims)^le:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*movm\s+) \| (?ims)^gt:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*movm\s+) \| (?ims)^ge:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*movm\s+) \| (?ims)^zgt:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*movm\s+) \| (?ims)^zge:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*movm\s+) \| (?ims)^zlt:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*movm\s+) \| (?ims)^zle:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*movm\s+) \| (?ims)^arr:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*movm\s+) \| (?ims)^member:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*movm\s+) \| (?ims)^arrms:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*movms\s+) |
+| `tests/codegen/kcc-ported/abs-query-movm.c` | 1 | forbidden_regex_matches=(?ims)^f:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*(?:jumpge\|jumpl\|jrst)\s+) \| (?ims)^g:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*(?:jumpge\|jumpl\|jrst)\s+) \| missing_required_regex=(?ims)^f:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*movm\s+) \| (?ims)^g:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*movm\s+) |
+| `tests/codegen/kcc-ported/abs-store-movm.c` | 1 | forbidden_regex_matches=(?ims)^ms_used:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*movem\s+) \| (?ims)^ms_discard:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*movem\s+) \| (?ims)^ptr_load:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*(?:skipl\|jump\|jrst)\s+) \| (?ims)^ptr_mm:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*move\s+[^\n]*,1$) \| (?ims)^ptr_ms:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*movem\s+) \| missing_required_regex=(?ims)^mm:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*movmm\s+) \| (?ims)^ms_used:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*movms\s+) \| (?ims)^ms_discard:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*movms\s+) \| (?ims)^ptr_load:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*movm\s+1,) \| (?ims)^ptr_mm:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*movmm\s+1,) \| (?ims)^ptr_ms:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*movms\s+) |
+| `tests/codegen/kcc-ported/adjbp-helper-shared-scratch.c` | 1 | missing_required_regex=(?ims)\A(?:(?!^\s*PUSHJ\s*17,%ADJBPH).)*^\s*PUSHJ\s*17,%ADJBPH[^\n]*\n(?:(?!^\s*PUSHJ\s*17,%ADJBPH).)*^\s*PUSHJ\s*17,%ADJBPH[^\n]*\n(?:(?!^\s*PUSHJ\s*17,%ADJBPH).)*\Z \| (?ims)\A(?:(?!^\s*PUSH\s*17,13).)*^\s*PUSH\s*17,13[^\n]*\n(?:(?!^\s*PUSH\s*17,13).)*\Z \| (?ims)\A(?:(?!^\s*PUSH\s*17,14).)*^\s*PUSH\s*17,14[^\n]*\n(?:(?!^\s*PUSH\s*17,14).)*\Z \| (?ims)\A(?:(?!^\s*PUSH\s*17,15).)*^\s*PUSH\s*17,15[^\n]*\n(?:(?!^\s*PUSH\s*17,15).)*\Z \| (?ims)\A(?:(?!^\s*POP\s*17,13).)*^\s*POP\s*17,13[^\n]*\n(?:(?!^\s*POP\s*17,13).)*\Z \| (?ims)\A(?:(?!^\s*POP\s*17,14).)*^\s*POP\s*17,14[^\n]*\n(?:(?!^\s*POP\s*17,14).)*\Z \| (?ims)\A(?:(?!^\s*POP\s*17,15).)*^\s*POP\s*17,15[^\n]*\n(?:(?!^\s*POP\s*17,15).)*\Z |
+| `tests/codegen/kcc-ported/adjbp-helper-shared-scratch.c` | 1 | missing_required_regex=(?ims)\A(?:(?!^\s*PUSH\s*17,13).)*^\s*PUSH\s*17,13[^\n]*\n(?:(?!^\s*PUSH\s*17,13).)*\Z \| (?ims)\A(?:(?!^\s*PUSH\s*17,14).)*^\s*PUSH\s*17,14[^\n]*\n(?:(?!^\s*PUSH\s*17,14).)*\Z \| (?ims)\A(?:(?!^\s*PUSH\s*17,15).)*^\s*PUSH\s*17,15[^\n]*\n(?:(?!^\s*PUSH\s*17,15).)*\Z \| (?ims)\A(?:(?!^\s*POP\s*17,13).)*^\s*POP\s*17,13[^\n]*\n(?:(?!^\s*POP\s*17,13).)*\Z \| (?ims)\A(?:(?!^\s*POP\s*17,14).)*^\s*POP\s*17,14[^\n]*\n(?:(?!^\s*POP\s*17,14).)*\Z \| (?ims)\A(?:(?!^\s*POP\s*17,15).)*^\s*POP\s*17,15[^\n]*\n(?:(?!^\s*POP\s*17,15).)*\Z |
+| `tests/codegen/kcc-ported/adjbp-helper.c` | 1 | structured_check_failures=expected one call to ADJBPH \| subone still calls ADJBPH \| subone missing HRRZ \| castaddone does not keep direct IBP in AC1 |
+| `tests/codegen/kcc-ported/adjbp-small-constant-pdp6.c` | 1 | forbidden_regex_matches=%ADJBPH \| missing_required_regex=(?ims)\A(?:(?!^\s*ibp\s).)*^\s*ibp\s[^\n]*\n(?:(?!^\s*ibp\s).)*^\s*ibp\s[^\n]*\n(?:(?!^\s*ibp\s).)*\Z |
+| `tests/codegen/kcc-ported/adjbp-small-negative-ka10.c` | 1 | forbidden_regex_matches=(?ims)^m1:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?%ADJBPH \| (?ims)^m2:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?%ADJBPH \| (?ims)^m3:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?%ADJBPH \| (?ims)^m4:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?%ADJBPH \| (?ims)^m5:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?%ADJBPH \| missing_required_regex=(?ims)^m1:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*hrrz\s+16,0\(17\) \| (?ims)^m2:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*hrrz\s+16,0\(17\) \| (?ims)^m3:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*hrrz\s+16,0\(17\) \| (?ims)^m4:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*hrrz\s+16,0\(17\) \| (?ims)^m5:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*hrrz\s+16,0\(17\) |
+| `tests/codegen/kcc-ported/adjbp-small-negative-ki10.c` | 1 | forbidden_regex_matches=(?ims)^m1:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?%ADJBPH \| (?ims)^m2:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?%ADJBPH \| (?ims)^m3:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?%ADJBPH \| (?ims)^m4:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?%ADJBPH \| (?ims)^m5:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?%ADJBPH \| missing_required_regex=(?ims)^m1:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*hrrz\s+16,0\(17\) \| (?ims)^m2:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*hrrz\s+16,0\(17\) \| (?ims)^m3:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*hrrz\s+16,0\(17\) \| (?ims)^m4:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*hrrz\s+16,0\(17\) \| (?ims)^m5:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*hrrz\s+16,0\(17\) |
+| `tests/codegen/kcc-ported/adjbp-small-negative-pdp6.c` | 1 | forbidden_regex_matches=(?ims)^m1:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?%ADJBPH \| (?ims)^m2:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?%ADJBPH \| (?ims)^m3:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?%ADJBPH \| (?ims)^m4:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?%ADJBPH \| (?ims)^m5:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?%ADJBPH \| missing_required_regex=(?ims)^m1:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*hrrz\s+16,0\(17\) \| (?ims)^m2:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*hrrz\s+16,0\(17\) \| (?ims)^m3:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*hrrz\s+16,0\(17\) \| (?ims)^m4:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*hrrz\s+16,0\(17\) \| (?ims)^m5:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*hrrz\s+16,0\(17\) |
+| `tests/codegen/kcc-ported/aoja-fold.c` | 1 | missing_required_regex=(?im)^\s*aoja\s+1,%L[0-9]+ |
+| `tests/codegen/kcc-ported/bitwise-literal.c` | 1 | forbidden_regex_matches=(?im)^\s*movei\s+[0-9]+,(0?123456\|0?777\|0?123)\s*$ \| missing_required_regex=(?im)^\s*iori\s+1,0?123456 \| (?im)^\s*andi\s+1,0?777 \| (?im)^\s*xori\s+1,0?123 \| (?im)^\s*tlo\s+1,0?123456 |
+| `tests/codegen/kcc-ported/cheap-optimizer-1-6.c` | 4 | structured_check_failures=addarg: missing ^\s*add\s+1,2 \| addarg: forbidden ^\s*move\s+3,2 \| andarg: missing ^\s*and\s+1,2 \| bitzero: missing ^\s*trn[en]\s+1,0?777 \| bithigh: missing ^\s*tln[en]\s+1,0?777000 \| storezero: missing ^\s*setzb\s+1, \| storeones: missing ^\s*setob\s+1, \| storeones: forbidden ^\s*seto\s+1 \| complement: missing ^\s*setcm\s+1,0\(1\) \| complement: forbidden ^\s*move\s+[0-9]+,0\(1\) |
+| `tests/codegen/kcc-ported/cheap-optimizer-1-6.c` | 4 | structured_check_failures=addarg: missing ^\s*add\s+1,2 \| andarg: missing ^\s*and\s+1,2 \| addone: missing ^\s*addi\s+1,1 \| addone: forbidden ^\s*movei\s+[0-9]+,1 \| bitzero: missing ^\s*trn[en]\s+1,0?777 \| bithigh: missing ^\s*tln[en]\s+1,0?777000 \| storezero: missing ^\s*setzb\s+1, \| storeones: missing ^\s*setob\s+1, \| complement: missing ^\s*setcm\s+1,0\(1\) \| twice not folded to one-register doubling |
+| `tests/codegen/kcc-ported/cheap-optimizer-final.c` | 4 | structured_check_failures=eqc: missing ^\s*cai[a-z]*\s+[0-7]+,7 \| eqc: forbidden ^\s*(?:movei\|movni)\s+[0-7]+,7 \| nec: missing ^\s*cai[a-z]*\s+[0-7]+,7 \| nec: forbidden ^\s*(?:movei\|movni)\s+[0-7]+,7 \| ltc: missing ^\s*cai[a-z]*\s+[0-7]+,7 \| ltc: forbidden ^\s*(?:movei\|movni)\s+[0-7]+,7 \| csub: missing ^\s*movn\s+1,1 \| csub: missing ^\s*addi\s+1,7 \| csub: forbidden ^\s*sub\s+ \| idx1: missing ^\s*move\s+1,1\([0-7]+\) \| idx3: missing ^\s*move\s+1,3\([0-7]+\) \| asgn: missing ^\s*movem\s+2,0\(1\) \| asgn: missing ^\s*move\s+1,2 \| asgn: forbidden ^\s*move\s+1,3 \| asadd: missing ^\s*movem\s+[0-7]+,0\(1\) \| dupidx: missing ^\s*lsh\s+1,1 \| cmp_sc: missing ^\s*move\s+2,0?10 \| cmp_sc: missing ^\s*lsh\s+2,0?33 \| cmp_sc: missing ^\s*ash\s+2,-0?33 \| casadd: missing ^\s*addb\s+2,0\(1\) \| casadd: missing ^\s*move\s+1,2 \| casadd: forbidden ^\s*move\s+3,2 \| casand: missing ^\s*andb\s+2,0\(1\) \| casand: missing ^\s*move\s+1,2 \| casand: forbidden ^\s*move\s+3,2 \| casor: missing ^\s*iorb\s+2,0\(1\) \| casor: missing ^\s*move\s+1,2 \| casor: forbidden ^\s*move\s+3,2 \| casxor: missing ^\s*xorb\s+2,0\(1\) \| casxor: missing ^\s*move\s+1,2 \| casxor: forbidden ^\s*move\s+3,2 \| dupidx: indexed load count 2 \| dupand: indexed load count 0 \| dupor: indexed load count 0 |
+| `tests/codegen/kcc-ported/cheap-optimizer-final.c` | 4 | structured_check_failures=idx1: missing ^\s*move\s+1,1\([0-7]+\) \| idx1: forbidden ^\s*addi\s+ \| idx3: missing ^\s*move\s+1,3\([0-7]+\) \| idx3: forbidden ^\s*addi\s+ |
+| `tests/codegen/kcc-ported/cheap-optimizer-pass.c` | 4 | structured_check_failures=copy_store MOVE temporary followed by MOVEM |
+| `tests/codegen/kcc-ported/constant-branch-chain.c` | 5 | forbidden_regex_matches=(?ims)^signed_chain:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:cai\|cam\|jump\|skip) \| (?ims)^unsigned_chain:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:cai\|cam\|jump\|skip) |
+| `tests/codegen/kcc-ported/constant-negation-fold.c` | 1 | forbidden_regex_matches=(?im)movei\s+([0-7]+),0*32\s*$ \| (?im)movn\s+[0-7]+,[0-7]+\s*$ \| missing_required_regex=(?im)lsh\s+[0-7]+,-0*32\s*$ \| (?im)lsh\s+[0-7]+,0*32\s*$ |
+| `tests/codegen/kcc-ported/dead-local-store.c` | 5 | forbidden_regex_matches=(?ims)^dead_scalar:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:12345\|movem) \| (?ims)^dead_wide:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:12345670123\|movem) |
+| `tests/codegen/kcc-ported/dead-store-fold.c` | 1 | missing_required_regex=(?im)^\s*addi\s+2,1\s*$ \| (?ims)\A(?:(?!^\s*movem\s+[0-7]+,0\(1\)\s*$).)*^\s*movem\s+[0-7]+,0\(1\)\s*$\n(?:(?!^\s*movem\s+[0-7]+,0\(1\)\s*$).)*\Z |
+| `tests/codegen/kcc-ported/dimode-compare-registers.c` | 8 | structured_check_failures=comparison spilled an operand pair |
+| `tests/codegen/kcc-ported/dimode-div-minus-one.c` | 1 | forbidden_regex_matches=%DIDIV |
+| `tests/codegen/kcc-ported/dimode-div-one-scratch.c` | 8 | structured_check_failures=divider carry extraction counts |
+| `tests/codegen/kcc-ported/dimode-div-one.c` | 4 | forbidden_regex_matches=%DIDIV \| (?ims)^sq:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*SETZ\s+) \| (?ims)^uq:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*SETZ\s+) \| missing_required_regex=(?ims)^sr:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:\|^\s*SETZ\s+).)*^\s*SETZ\s+[^\n]*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:\|^\s*SETZ\s+).)*^\s*SETZ\s+[^\n]*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:\|^\s*SETZ\s+).)*(?=^[A-Za-z_][A-Za-z0-9_]*:\|\Z) \| (?ims)^ur:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:\|^\s*SETZ\s+).)*^\s*SETZ\s+[^\n]*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:\|^\s*SETZ\s+).)*^\s*SETZ\s+[^\n]*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:\|^\s*SETZ\s+).)*(?=^[A-Za-z_][A-Za-z0-9_]*:\|\Z) \| (?ims)\A(?:(?!^\s*jrst\s+(?:source\|usource)$).)*^\s*jrst\s+(?:source\|usource)$\n(?:(?!^\s*jrst\s+(?:source\|usource)$).)*^\s*jrst\s+(?:source\|usource)$\n(?:(?!^\s*jrst\s+(?:source\|usource)$).)*\Z |
+| `tests/codegen/kcc-ported/dimode-div-register-fast.c` | 8 | structured_check_failures=sq: stack operation before register divider \| sr: stack operation before register divider \| uq: stack operation before register divider \| ur: stack operation before register divider |
+| `tests/codegen/kcc-ported/dimode-div-single-sign.c` | 8 | missing_required_regex=(?ims)^q:\s*\n(?:(?!^%DIDIV[0-9]+L:\|^\s*SETZ\s+).)*?^\s*SETZ\s+[^\n]*\n(?:(?!^%DIDIV[0-9]+L:\|^\s*SETZ\s+).)*?^\s*SETZ\s+[^\n]*\n(?:(?!^%DIDIV[0-9]+L:\|^\s*SETZ\s+).)*?^\s*SETZ\s+[^\n]*\n(?:(?!^%DIDIV[0-9]+L:\|^\s*SETZ\s+).)*?^\s*SETZ\s+[^\n]*\n(?:(?!^%DIDIV[0-9]+L:\|^\s*SETZ\s+).)*?^\s*SETZ\s+[^\n]*\n(?:(?!^%DIDIV[0-9]+L:\|^\s*SETZ\s+).)*?^%DIDIV[0-9]+L: \| (?ims)^r:\s*\n(?:(?!^%DIDIV[0-9]+L:\|^\s*SETZ\s+).)*?^\s*SETZ\s+[^\n]*\n(?:(?!^%DIDIV[0-9]+L:\|^\s*SETZ\s+).)*?^\s*SETZ\s+[^\n]*\n(?:(?!^%DIDIV[0-9]+L:\|^\s*SETZ\s+).)*?^\s*SETZ\s+[^\n]*\n(?:(?!^%DIDIV[0-9]+L:\|^\s*SETZ\s+).)*?^%DIDIV[0-9]+L: |
+| `tests/codegen/kcc-ported/dimode-low-mask-direct.c` | 4 | forbidden_regex_matches=(?i)SETZ\s+[4-7],\|MOVEI\s+[4-7],(1\|377\|7777\|1777) \| missing_required_regex=(?i)AND.*\[1\] \| (?i)AND.*\[377\] \| (?i)AND.*\[7777\] \| (?i)AND.*\[1777\] |
+| `tests/codegen/kcc-ported/dimode-mod-no-quotient.c` | 8 | structured_check_failures=sr: stack operation before register divider \| ur: stack operation before register divider \| sr: discarded quotient state updated \| sr: discarded quotient state updated \| ur: discarded quotient state updated \| ur: discarded quotient state updated |
+| `tests/codegen/kcc-ported/dimode-mul-ac-operands.c` | 8 | missing_required_regex=(?i)IMUL |
+| `tests/codegen/kcc-ported/dimode-mul-no-snapshots.c` | 2 | structured_check_failures=more than ten MOVE instructions: 14 |
+| `tests/codegen/kcc-ported/dimode-negative-power2.c` | 4 | structured_check_failures=general divider or stack pair operation survived |
+| `tests/codegen/kcc-ported/dimode-negative-power2.c` | 4 | structured_check_failures=general divider or stack pair operation survived \| missing ASHC shift -1 \| missing ASHC shift -42 \| missing ASHC shift -43 \| missing ASHC shift -44 \| missing ASHC shift -106 |
+| `tests/codegen/kcc-ported/dimode-signed-div-power2.c` | 4 | forbidden_regex_matches=DIDIV \| missing_required_regex=(?im)^\s*ashc\s+[^,]+,-1$ \| (?im)^\s*ashc\s+[^,]+,-3$ \| (?im)^\s*ashc\s+[^,]+,-42$ \| (?ims)\A(?:(?!^\s*tlze\s+[^\n]*,400000$).)*^\s*tlze\s+[^\n]*,400000$[^\n]*\n(?:(?!^\s*tlze\s+[^\n]*,400000$).)*^\s*tlze\s+[^\n]*,400000$[^\n]*\n(?:(?!^\s*tlze\s+[^\n]*,400000$).)*^\s*tlze\s+[^\n]*,400000$[^\n]*\n |
+| `tests/codegen/kcc-ported/dimode-signed-mod-power2.c` | 4 | forbidden_regex_matches=DIDIV \| missing_required_regex=(?ims)\A(?:(?!^\s*and\s+[^\n]*\[(1\|7\|37777777777)\]$).)*^\s*and\s+[^\n]*\[(1\|7\|37777777777)\]$[^\n]*\n(?:(?!^\s*and\s+[^\n]*\[(1\|7\|37777777777)\]$).)*^\s*and\s+[^\n]*\[(1\|7\|37777777777)\]$[^\n]*\n(?:(?!^\s*and\s+[^\n]*\[(1\|7\|37777777777)\]$).)*^\s*and\s+[^\n]*\[(1\|7\|37777777777)\]$[^\n]*\n \| (?ims)\A(?:(?!^\s*seto\s+).)*^\s*seto\s+[^\n]*\n(?:(?!^\s*seto\s+).)*^\s*seto\s+[^\n]*\n(?:(?!^\s*seto\s+).)*^\s*seto\s+[^\n]*\n |
+| `tests/codegen/kcc-ported/dimode-signed-wide-power2.c` | 4 | structured_check_failures=general divider or stack pair operation survived |
+| `tests/codegen/kcc-ported/dimode-signed-wide-power2.c` | 4 | structured_check_failures=general divider or stack pair operation survived \| missing ASHC shift -43 \| missing ASHC shift -44 \| missing ASHC shift -106 \| missing AND constant 1 \| missing AND constant 377777777777 |
+| `tests/codegen/kcc-ported/dimode-sub-zero-fold.c` | 4 | forbidden_regex_matches=%DISUB |
+| `tests/codegen/kcc-ported/dimode-unsigned-wide-power2.c` | 4 | structured_check_failures=general divider or stack pair operation survived |
+| `tests/codegen/kcc-ported/dimode-unsigned-wide-power2.c` | 4 | structured_check_failures=general divider or stack pair operation survived \| missing LSHC shift -43 \| missing LSHC shift -44 \| missing LSHC shift -106 \| missing AND constant 1 \| missing AND constant 377777777777 |
+| `tests/codegen/kcc-ported/dimode-wide-fold.c` | 4 | forbidden_regex_matches=(?im)^\s*(LSHC\|ASHC)\s+ \| missing_required_regex=(?ims)^l34:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*MOVSI\s+2,0?200000 \| (?ims)^l70:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*MOVSI\s+1,0?400000 \| (?ims)^r35:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*MOVEI\s+1,1 \| (?ims)^r35:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*SETZ\s+2, \| (?ims)^ar35:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*MOVE\s+1,\[0?777777777777\] \| (?ims)^ar70:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*MOVE\s+2,\[0?377777777777\] \| (?ims)^ceq:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*MOVEI\s+1,1 \| (?ims)^clt:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*MOVEI\s+1,1 |
+| `tests/codegen/kcc-ported/dimode-wide-identity.c` | 4 | missing_required_regex=(?im)^\s*LSHC\s+[^,]+,-43$ \| (?im)^\s*LSHC\s+[^,]+,-44$ \| (?im)^\s*LSHC\s+[^,]+,-106$ |
+| `tests/codegen/kcc-ported/dimode-wide-identity.c` | 4 | missing_required_regex=(?im)^\s*LSHC\s+[^,]+,-44$ |
+| `tests/codegen/kcc-ported/dimode-wide-literal.c` | 4 | missing_required_regex=(?ims)\A(?:(?!^\s*movsi\s+1,0?400000).)*^\s*movsi\s+1,0?400000[^\n]*\n(?:(?!^\s*movsi\s+1,0?400000).)*^\s*movsi\s+1,0?400000[^\n]*\n(?:(?!^\s*movsi\s+1,0?400000).)*^\s*movsi\s+1,0?400000[^\n]*\n(?:(?!^\s*movsi\s+1,0?400000).)*^\s*movsi\s+1,0?400000[^\n]*\n |
+| `tests/codegen/kcc-ported/dimode-zero-compare.c` | 4 | forbidden_regex_matches=(?im)^\s*cam(e\|n)\s+ \| missing_required_regex=(?ims)\A(?:(?!^\s*skipn\s+).)*^\s*skipn\s+[^\n]*\n(?:(?!^\s*skipn\s+).)*^\s*skipn\s+[^\n]*\n(?:(?!^\s*skipn\s+).)*^\s*skipn\s+[^\n]*\n(?:(?!^\s*skipn\s+).)*^\s*skipn\s+[^\n]*\n(?:(?!^\s*skipn\s+).)*^\s*skipn\s+[^\n]*\n(?:(?!^\s*skipn\s+).)*^\s*skipn\s+[^\n]*\n \| (?ims)\A(?:(?!^\s*skipe\s+).)*^\s*skipe\s+[^\n]*\n(?:(?!^\s*skipe\s+).)*^\s*skipe\s+[^\n]*\n(?:(?!^\s*skipe\s+).)*^\s*skipe\s+[^\n]*\n(?:(?!^\s*skipe\s+).)*^\s*skipe\s+[^\n]*\n(?:(?!^\s*skipe\s+).)*^\s*skipe\s+[^\n]*\n(?:(?!^\s*skipe\s+).)*^\s*skipe\s+[^\n]*\n |
+| `tests/codegen/kcc-ported/direct-assignment-store.c` | 4 | forbidden_regex_matches=(?ims)^put:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:move\s+[2-7],1) \| missing_required_regex=(?ims)^put:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:movem\s+1,g) |
+| `tests/codegen/kcc-ported/direct-deref-tail.c` | 1 | missing_required_regex=(?ims)^direct:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*jrst\s+foo\s*$ |
+| `tests/codegen/kcc-ported/double-store-forward.c` | 5 | structured_check_failures=forwarded: pair store-reload forwarding absent \| volatile_reload: missing movem\s+[1-7],vd \| volatile_reload: missing movem\s+[1-7],vd\+1 |
+| `tests/codegen/kcc-ported/double-store-forward.c` | 1 | structured_check_failures=forwarded: pair store-reload forwarding absent \| volatile_reload: missing movem\s+[1-7],vd \| volatile_reload: missing movem\s+[1-7],vd\+1 \| volatile_reload: missing move\s+[1-7],1\([1-7]\) |
+| `tests/codegen/kcc-ported/duplicate-andi-fold.c` | 1 | missing_required_regex=(?ims)\A(?:(?!^\s*andi\s+[0-7]+,0?777\s*$).)*^\s*andi\s+[0-7]+,0?777\s*$\n(?:(?!^\s*andi\s+[0-7]+,0?777\s*$).)*^\s*andi\s+[0-7]+,0?777\s*$\n(?:(?!^\s*andi\s+[0-7]+,0?777\s*$).)*\Z |
+| `tests/codegen/kcc-ported/gnu-packed-bitptr-static-point-1.c` | 2 | missing_required_regex=(?i)POINT\s+1,g,5 |
+| `tests/codegen/kcc-ported/gnu-packed-bitptr-static-point-2.c` | 2 | missing_required_regex=(?i)POINT\s+1,g,5 |
+| `tests/codegen/kcc-ported/gnu-packed-copy-stream-codegen.c` | 1 | forbidden_regex_matches=%ADJBPH |
+| `tests/codegen/kcc-ported/gnu-packed-internal-stream-shape-1.c` | 8 | structured_check_failures=streaming ILDB sequence too short (6) |
+| `tests/codegen/kcc-ported/halfword-memory-fold.c` | 1 | missing_required_regex=(?ims)^low:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*hrrz\s+[0-7]+,0\(1\) \| (?ims)^high:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*hlrz\s+[0-7]+,0\(1\) \| (?ims)^shift18:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*hlrz\s+[0-7]+,0\(1\) |
+| `tests/codegen/kcc-ported/halfword-store-fold.c` | 1 | forbidden_regex_matches=(?ims)^setlmem:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*lsh\s+ \| (?ims)^setlraw:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*lsh\s+ \| missing_required_regex=(?ims)^setr:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*hrrm\s+[0-7]+,0\(1\) \| (?ims)^setl:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*hrlm\s+[0-7]+,0\(1\) \| (?ims)^setrmem:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*hrrz\s+[0-7]+,0\(2\) \| (?ims)^setrmem:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*hrrm\s+[0-7]+,0\(1\) \| (?ims)^setlmem:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*hlrz\s+[0-7]+,0\(2\) \| (?ims)^setlmem:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*hrlm\s+[0-7]+,0\(1\) \| (?ims)^setlraw:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*hrlm\s+[0-7]+,0\(1\) |
+| `tests/codegen/kcc-ported/hllz-late-fold.c` | 1 | missing_required_regex=(?ims)^highmask:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?^\s*hllz\s+[0-7]+,0\([0-7]+\) |
+| `tests/codegen/kcc-ported/hrlz-late-fold.c` | 1 | missing_required_regex=(?i)hrlz |
+| `tests/codegen/kcc-ported/identical-pure-fold.c` | 4 | structured_check_failures=add_self missing ^\s*lsh\s+1,0?1 \| add_self retained ^\s*(?:move\|add)\s+ \| sub_self missing ^\s*setz\s+1, \| sub_self retained ^\s*(?:move\|sub\|xor)\s+ \| xor_self missing ^\s*setz\s+1, \| xor_self retained ^\s*(?:move\|sub\|xor)\s+ \| and_self retained ^\s*(?:move\|and\|ior)\s+ \| or_self retained ^\s*(?:move\|and\|ior)\s+ |
+| `tests/codegen/kcc-ported/indexed-store-forward.c` | 1 | missing_required_regex=(?im)jrst\s+sink\s*$ |
+| `tests/codegen/kcc-ported/indirect-call-byteptr.c` | 8 | missing_required_regex=(?ims)^callit:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*move\s+16,1(\s\|$)) \| (?ims)^callit:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*pushj\s+17,0\(16\)(\s\|$)) |
+| `tests/codegen/kcc-ported/kcc-absolute-pointer-store-20261005.c` | 1 | forbidden_regex_matches=(?im)^\s*movem\s+[0-7]+,0\([0-7]+\)$ \| missing_required_regex=(?im)^\s*movem\s+[0-7]+,056$ |
+| `tests/codegen/kcc-ported/late-skip-jump.c` | 1 | missing_required_regex=(?im)^\s*jumpe\s+[0-9]+, |
+| `tests/codegen/kcc-ported/left-half-constant-fold.c` | 1 | forbidden_regex_matches=(?im)setz\s+[0-7]+,\s*$ |
+| `tests/codegen/kcc-ported/local-idempotent-cleanup-qimem.c` | 4 | structured_check_failures=duplicate signed-extension triple |
+| `tests/codegen/kcc-ported/loop-induction-address.c` | 6 | structured_check_failures=simple: missing preserved induction pointer increment \| simple: rebuilt array base \| with_continue: missing preserved induction pointer increment \| with_continue: rebuilt array base |
+| `tests/codegen/kcc-ported/memory-result-fold.c` | 1 | structured_check_failures=missing addb \| missing andb \| missing iorb \| missing xorb \| andb constant fold missing \| iorb constant fold missing \| xorb constant fold missing \| AC10 ADDB missing |
+| `tests/codegen/kcc-ported/preserved-blt.c` | 2 | structured_check_failures=keep4: missing BLT\s*0,13 \| keep4: missing MOVEI\s*0,10 \| keep4_auto: missing adjsp\s*17,5 \| keep4_auto: missing HRLI\s*0,10 |
+| `tests/codegen/kcc-ported/redundant-shift-mask.c` | 1 | missing_required_regex=(?ims)^needed:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?andi\s+ |
+| `tests/codegen/kcc-ported/register-overwrite-fold.c` | 1 | structured_check_failures=reverse_move: reversed register copies \| tail call to sink missing |
+| `tests/codegen/kcc-ported/return-fallthrough.c` | 1 | forbidden_regex_matches=(?im)^\s*jrst\s+(%L[0-9]+)\s*\n\1: |
+| `tests/codegen/kcc-ported/return-register-chain.c` | 1 | missing_required_regex=(?ims)^shift1:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:lsh\s+1,1) \| (?ims)^shift_add_other:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:lsh\s+1,1) \| (?ims)^shift_xor:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:lsh\s+1,-3) \| (?ims)^ash_add:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:ash\s+1,-2) |
+| `tests/codegen/kcc-ported/rotate-idiom.c` | 1 | missing_required_regex=(?ims)^rotv:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:\|^\s*rot\s+).)*^\s*rot\s+[^\n]*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:\|^\s*rot\s+).)*(?=^[A-Za-z_][A-Za-z0-9_]*:\|\Z) \| (?ims)^rot5:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*rot\s+[0-7]+,5) \| (?ims)^rotrv:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:\|^\s*rot\s+).)*^\s*rot\s+[^\n]*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:\|^\s*rot\s+).)*(?=^[A-Za-z_][A-Za-z0-9_]*:\|\Z) \| (?ims)^rotr5:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:^\s*rot\s+[0-7]+,0?37) |
+| `tests/codegen/kcc-ported/shared-fixed-epilogue-codegen.c` | 8 | structured_check_failures=fixed-frame function requires exactly one epilogue \| early returns lack shared-epilogue branch |
+| `tests/codegen/kcc-ported/sidiv-shared-edge-codegen.c` | 1 | structured_check_failures=PDP-6: fewer than six shared signed-IDIV helpers |
+| `tests/codegen/kcc-ported/signed-power2-div.c` | 1 | forbidden_regex_matches=(?ims)^div1:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:\bIDIV\b\|%SIDN\|%UIDN) \| (?ims)^mod1:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:\bIDIV\b\|%SIDN\|%UIDN) \| (?ims)^div2:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:\bIDIV\b\|%SIDN\|%UIDN) \| (?ims)^div8:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:\bIDIV\b\|%SIDN\|%UIDN) \| (?ims)^mod8:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:\bIDIV\b\|%SIDN\|%UIDN) \| missing_required_regex=(?ims)^div2:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:ash\s+[0-7]+,-1) \| (?ims)^div8:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:ash\s+[0-7]+,-3) \| (?ims)^mod8:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:sub\s+[0-7]+,0?16) |
+| `tests/codegen/kcc-ported/signed-zero-compare.c` | 1 | forbidden_regex_matches=(?im)^\s*(setz\|cam[e-ngl]*)\s+ \| missing_required_regex=(?im)^\s*skipn\s+[0-7]+,[0-7]+\s*$ \| (?im)^\s*skipl\s+[0-7]+,[0-7]+\s*$ \| (?im)^\s*skiple\s+[0-7]+,[0-7]+\s*$ \| (?im)^\s*skipg\s+[0-7]+,[0-7]+\s*$ \| (?im)^\s*skipge\s+[0-7]+,[0-7]+\s*$ |
+| `tests/codegen/kcc-ported/store-forward-gap.c` | 6 | missing_required_regex=(?ims)^safe_gap:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:movem\s+[0-7]+,0\(1\)) \| (?ims)^memory_barrier:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:move\s+1,0\(1\)) |
+| `tests/codegen/kcc-ported/straight-const-prop.c` | 5 | forbidden_regex_matches=(?ims)^chain:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:cai\|cam\|jrst\s+%L) \| (?ims)^reassignment:\s*\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:cai\|cam) |
+| `tests/codegen/kcc-ported/tail-memory-arg.c` | 1 | missing_required_regex=(?i)move\s+1,rootvp \| (?i)jrst\s+target |
+| `tests/codegen/kcc-ported/terminal-commutative-ac1-codegen.c` | 4 | structured_check_failures=add_ab: missing direct AC1 add \| add_ab: retained commutative temporary \| add_ba: missing direct AC1 add \| add_ba: retained commutative temporary \| and_ba: missing direct AC1 and \| and_ba: retained commutative temporary \| or_ba: missing direct AC1 ior \| or_ba: retained commutative temporary \| xor_ba: missing direct AC1 xor \| xor_ba: retained commutative temporary \| mul_ab: missing direct AC1 imul \| mul_ab: retained commutative temporary \| mul_ba: missing direct AC1 imul \| mul_ba: retained commutative temporary \| sub_ba: missing direct AC1 operation ^\s*add\s+1,2(?:\s\|$) \| usub_ba: missing direct AC1 operation ^\s*add\s+1,2(?:\s\|$) |
+| `tests/codegen/kcc-ported/terminal-commutative-ac1-codegen.c` | 4 | structured_check_failures=add_ab: missing direct AC1 add \| add_ab: retained commutative temporary \| add_ba: missing direct AC1 add \| add_ba: retained commutative temporary \| and_ba: missing direct AC1 and \| and_ba: retained commutative temporary \| or_ba: missing direct AC1 ior \| or_ba: retained commutative temporary \| xor_ba: missing direct AC1 xor \| xor_ba: retained commutative temporary \| mul_ab: missing direct AC1 imul \| mul_ab: retained commutative temporary \| mul_ba: missing direct AC1 imul \| mul_ba: retained commutative temporary \| sub_ba: missing direct AC1 operation ^\s*movn\s+1,1(?:\s\|$) \| sub_ba: missing direct AC1 operation ^\s*add\s+1,2(?:\s\|$) \| usub_ba: missing direct AC1 operation ^\s*movn\s+1,1(?:\s\|$) \| usub_ba: missing direct AC1 operation ^\s*add\s+1,2(?:\s\|$) |
+| `tests/codegen/kcc-ported/terminal-return-fold.c` | 1 | missing_required_regex=(?im)^\s*hlrz\s+1,0\(1\) \| (?im)^\s*movni\s+1,2 \| (?im)^\s*setz\s+1, |
+| `tests/codegen/kcc-ported/unsigned-constant-compare.c` | 1 | missing_required_regex=(?ims)\A(?:(?!^\s*tlc\s+[0-7]+,0?400000\s*$).)*^\s*tlc\s+[0-7]+,0?400000\s*$[^\n]*\n(?:(?!^\s*tlc\s+[0-7]+,0?400000\s*$).)*^\s*tlc\s+[0-7]+,0?400000\s*$[^\n]*\n(?:(?!^\s*tlc\s+[0-7]+,0?400000\s*$).)*\Z |
+
+### Test oracle / unsigned character contract
+
+#### GCC
+
+| Test | Cells | Observed diagnostic |
+|---|---:|---|
+| `tests/semantic/base/base_struct_return_1w_2w.c` | 44 | FAIL: __test_exit: got 000000000001 expected 000000000000 \| FAIL: fail_id: got 000000000003 expected 000000000000 |
+| `tests/semantic/runtime/runtime-array-subword-ref.c` | 36 | FAIL: __test_exit: got 000000000100 expected 000000000000 \| FAIL: semantic_fail_id: got 000000000100 expected 000000000000 |
+| `tests/semantic/runtime/runtime-global-init-subword.c` | 36 | FAIL: __test_exit: got 000000000100 expected 000000000000 \| FAIL: semantic_fail_id: got 000000000100 expected 000000000000 |
+| `tests/semantic/runtime/runtime-insn-byteops.c` | 36 | FAIL: __test_exit: got 000000000101 expected 000000000000 \| FAIL: semantic_fail_id: got 000000000101 expected 000000000000 |
+| `tests/semantic/runtime/runtime-reduce-c6-then-uc6.c` | 36 | FAIL: __test_exit: got 000000000100 expected 000000000000 \| FAIL: semantic_fail_id: got 000000000100 expected 000000000000 |
+| `tests/semantic/runtime/runtime-stack-byte-halfword-stores.c` | 36 | FAIL: __test_exit: got 000000000100 expected 000000000000 \| FAIL: semantic_fail_id: got 000000000100 expected 000000000000 |
+| `tests/semantic/runtime/runtime-stackvar-scalar-deref.c` | 36 | FAIL: __test_exit: got 000000000100 expected 000000000000 \| FAIL: semantic_fail_id: got 000000000100 expected 000000000000 |
+| `tests/semantic/runtime/runtime-struct-copy-packed.c` | 36 | FAIL: __test_exit: got 000000000101 expected 000000000000 \| FAIL: semantic_fail_id: got 000000000101 expected 000000000000 |
+
+### KCC source-level ownership notes (not fixes)
+
+- 20010327-1.c and 20011114-1.c: symbolic external-address minus 0x10000000 and 1 rejected in a static integer initializer (44 cells). Investigate integer-coordinate/relocation rules; do not assume an 18-bit relocation can encode the large addend.
+- 920625-2.c and builtin-noret-1.c: declarations conflict with later implicit-int or static void definitions (30 cells). Imported legacy/GNU scope versus strict-language rejection must be established before changing KCC.
+- ashldi-1.c and ashrdi-1.c: wide literal overflow (4 PDP-6 cells); inspect the 71/72-bit mode, suffix and sign-extension tables against the actual target representation.
+- Missing math.h and unresolved printf, vprintf, stdout, stderr are freestanding/hosted interface gaps, not automatically compiler or linker bugs. Require genuine target semantics, not passing stubs.
+- bf64-1.c and 991118-1.c use 52/53-bit signed bitfields and 64-bit sign-extension patterns. bf-sign-2.c expects an unsigned 32-bit field to remain unsigned on promotion. Review these expectations against native 36-bit int and the wide representation before changing code.
+- 991014-1.c uses 8 * sizeof(Size_t) to calculate a large object size and compares a null-derived member address against a byte count. Review 9-bit CHAR_BIT, layout and relocation semantics; no ownership proven.
+- 980526-2.c is a device-number conversion and register-pressure fixture; eeprof-1.c tests function-entry/exit instrumentation. The guest exits unsuccessfully in 22 profiles each. Isolate the first failed condition; do not infer a shared compiler cause.
+- 960521-1.c has a PDP-6 optimized timeout and another low-core-break outcome. Repeat isolated to distinguish a real infinite loop or control-flow defect from host load.
+- Optimization-policy groups need semantic and code-size verification before considering changed instruction sequences equivalent or superior; do not weaken the original policy merely to make the test pass.
+
+### GCC source-level ownership notes (not fixes)
+
+- Signedness/oracle mismatch: runtime-stackvar-scalar-deref.c, gcc-base-o0 / PDP-6, assertion 0100 expects -31 from char6 but semantic_sink is octal 041 (+33). GCC built-in char6 is unsigned SIXBIT by documented contract (pdp10-doc/TOOLCHAIN/GCC-PDP10-SHORT16-BYTEPTR-20261124-V18.MD); the emitted LDB without sign extension is therefore consistent with that contract. Preserve the observed failure, but check the signed expectation using explicit int6 before attributing a compiler bug. Related failing fixtures include runtime-stack-byte-halfword-stores, runtime-global-init-subword, runtime-array-subword-ref, runtime-reduce-c6-then-uc6, runtime-struct-copy-packed and runtime-insn-byteops; inspect their actual types and first failed assertion.
+- base_struct_return_1w_2w.c: base O0 PDP-6 assertion 3 returns mixed-member sum octal 0717 (463) instead of -49; one- and two-word integer structure sums pass. DAIMOS-C-LANGUAGE.MD documents plain char as unsigned 9-bit; the source uses plain char and expects signed behavior only on GCC. The observed value is consistent with the unsigned contract, so classify as an oracle mismatch, not a proven aggregate-return defect.
+- base_switch_byteptr_live.c: base O0 PDP-6 assertion 1 returns octal 0155 (109) instead of 29. Inspect array-of-struct member addressing and the live incremented byte pointer difference in the switch, independently of signed extraction.
+- 20021127-1.c and 20021127-2.c: inspect nested array/member address, halfword extraction and adjacent byte field selection. Both fail across all 44 selected GCC profiles; the exit-only oracle does not identify which assertion failed.
+- va-arg-15.c, va-arg-16.c, va-arg-17.c, va-arg-19.c, va-arg-3.c and va-arg-7.c: legacy varargs argument traversal / ABI family. Separate register and stack argument placement, double width/alignment and the freestanding varargs.h contract.
+- bool-semantics.c: exit 3 identifies the static initializer checks for sb5 and bs.a/bs.b; inspect normalization of nonzero constants to _Bool before static storage.
+- pdp10-packed-unaligned-complex-v1.c: assertion 2 checks the real component of a packed unaligned complex field; inspect load and layout, not merely arithmetic.
+- pdp10-original-wide-karatsuba-v1.c: assertions 1 and 2 distinguish the two endian paths. Investigate wide arithmetic and representation independently.
+- runtime-reduce-dimode-divmod-arbitrary and runtime-reduce-dimode-bitwise-basic have specific failed lane assertions; separate helper arithmetic from ABI transfer.
+- Imported generic tests may assume 8-bit bytes, 32-bit int, 64-bit long long, hosted APIs or GNU language extensions. Verify each failing condition against the PDP-10 data model before attributing a defect.
+
+## 5. Historical cells outside current matrix
+
+- matrix-inactive / no_test: 16.
+- matrix-inactive / obsolete: 6.
+- matrix-inactive / unsupported: 1192.
+- source-not-registered / n/a: 110.
+
+These are not new passes. Unsupported cells require review against target scope if that scope changes; no_test and unregistered cells require ownership review.
+Explicit preservation requirement: all KCC unsupported cells remain registered as unsupported in COMPILER_MATRIX.tsv; no removal, activation, oracle weakening or PASS conversion. The historical inactive manifest retains every known failing KCC unsupported key. There are 1176 such historical keys.
+The current matrix contains 2008 unsupported KCC cells in total (including the 1176 historical failing keys); the matrix SHA256 is unchanged.
+Special GCC return-PC fixture: independent tools/test-gcc-return-pc-local-v60o.py ran 16/16 native CPU/O-level checks successfully. It supplies the separately assembled caller omitted by ordinary matrix execution. It does not certify all 44 former matrix cells.
+Local log: return-pc-special-v1.log.
+
+## 6. Reproduction and follow-up
+
+Tracked exact-cell replay list: manifests/PDP10-FAILURE-AUDIT-REMAINING-20261130-v1.tsv. Tracked excluded keys: manifests/PDP10-FAILURE-AUDIT-INACTIVE-20261130-v1.tsv (n/a means no current matrix registration or kind).
+The remaining manifest includes every current failure and every incomplete selected key. Filter status to replay observed failures only if needed. Split by compiler and use the exact same prefixes; select a new versioned output directory.
+GCC uses the installed PDP10_PREFIX. KCC uses the pinned staged prefix: $HOME/tmp/gcc-smallest-first-v60g.0NFRhx4h/prefix-kcc-macro-v61g.
+Do not install staged KCC automatically: the source-matched policy audit documented additional policy regressions.
+Raw replay logs: gcc-current-v1.log, kcc-current-v1.log, gcc-supplement-v1.log, kcc-supplement-v1.log.
+A timeout may be affected by concurrent load; repeat isolated before identifying a compiler or simulator defect.
+No specialized-suite full sweep, unregistered test coverage, or new regression-free guarantee is claimed.
