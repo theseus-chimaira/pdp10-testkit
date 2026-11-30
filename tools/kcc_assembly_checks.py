@@ -924,3 +924,57 @@ for _name in ("dimode-compare-registers", "dimode-mul-no-snapshots",
               "dimode-negative-power2", "dimode-signed-wide-power2",
               "dimode-unsigned-wide-power2"):
     CHECKS[_name] = (lambda lines, name=_name: _wide_power2(lines, name))
+
+def _indirect_preserved_target_v65y(lines):
+    """Prove register marshalling for the original three-argument call.
+
+    Track entry AC values through the register-only prologue and call
+    setup. Only original preserved AC saves are permitted on the stack:
+    no redundant function-pointer snapshot, no extra argument shadows.
+    A late AC16 copy and a direct preserved-AC call are equivalent.
+    """
+    bodies = _functions(lines)
+    names = [name for name in ("callit", "$callit") if name in bodies]
+    if len(names) != 1:
+        return ["missing or ambiguous callit body"]
+    preserved = set(range(0o10,0o15)) | {0o16}
+    values = list(range(16))
+    saved = set()
+    for line in bodies[names[0]]:
+        op,args = instruction(line)
+        if not op or op.startswith("."):
+            continue
+        args = args.replace(" ", "")
+        if op == "PUSHJ":
+            match = re.fullmatch(r"0*17,0+\(([0-7]+)\)",args)
+            if not match:
+                return ["missing indirect call through reserved AC"]
+            target = int(match[1],8)
+            if target not in preserved or values[target]!=1:
+                return ["wrong function-pointer value at call edge"]
+            if values[1:4] != [2,3,4]:
+                return ["incorrect indirect call argument values"]
+            return []
+        pair = re.fullmatch(r"([0-7]+),([0-7]+)",args)
+        if not pair:
+            return ["non-register operation or stack snapshot before call"]
+        dst,src = (int(x,8) for x in pair.groups())
+        if dst>=16 or src>=16:
+            return ["invalid AC before indirect call"]
+        if op == "PUSH":
+            if (dst!=0o17 or src not in preserved or src in saved or
+                    values[src]!=src or len(saved)>=5):
+                return ["redundant stack snapshot or invalid saved AC"]
+            saved.add(src)
+        elif op == "MOVE":
+            if dst in preserved and dst not in saved:
+                return ["preserved AC overwritten without saving"]
+            if dst==0o17:
+                return ["unexpected stack-pointer write"]
+            values[dst]=values[src]
+        else:
+            return ["unexpected operation before indirect call"]
+    return ["missing indirect call"]
+
+
+CHECKS["indirect-preserved-target-v65y"] = _indirect_preserved_target_v65y

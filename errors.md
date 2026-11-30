@@ -276,6 +276,37 @@ Host installed via local.tar.gz; native images linked and validated,
 not executed. Historical failure cohort unchanged (440/2008).
 Evidence: $HOME/tmp/kcc-stable-v65p.hhWvESxk/.
 
+## KCC preserved indirect call target v65y (2026-11-30)
+
+Compiler a8973fc removes the function-pointer stack snapshot only
+for a nonvolatile identifier already in a reserved preserved AC
+with side-effect-free arguments. At the final call edge load AC16
+or use the peephole-folded preserved-AC indexed call. Retain the
+existing stack snapshot for all other designators/argument effects;
+the earlier AC16 pseudo-expansion clobber repair remains intact.
+The updated original indirect-call-byteptr policy tracks incoming
+AC values and allows only original preserved-register saves before
+the call. No redundant target/argument snapshot allowed. All eight
+baseline assemblies reject, eight candidate assemblies pass.
+Actual assembled fixture text: opt 155 -> 151, noopt 208 -> 205
+words, one fewer relocation and one less temporary stack word.
+44 new semantic executions, 120 broader ABI executions,
+16 actual split-pipeline executions, 8 assembly positives,
+40 rejected mutations, 32 companion shape checks and 82 phase
+identities PASS. Declared-oracle audit 464 directives/29 assertions
+PASS. Policy replay 162 pass/230 fail, exact eight recoveries and
+384 other assemblies byte-identical. No new failure identities.
+Native image+BSS words: 35307/62157/60675/29790; respective
+deltas -8/-16/+34/-8, unchanged BSS. All native images link and
+DXR validate; complete native compiler execution unverified.
+Configured actionable failures: 362 (230 policy, 132 runtime,
+0 compilation/link/timeout); 71 remaining policy sources,
+52 optimized and 178 unoptimized. No full matrix replay.
+No unsupported reclassification. Isolated prefix-v65y only.
+Evidence: $HOME/tmp/kcc-indirect-target-v65y.4e7mnpaB/; manifest
+manifests/PDP10-KCC-INDIRECT-TARGET-REPLAY-20261130-v65y.tsv.
+Branch kcc-repair-20261130-v65s continues.
+
 ## KCC policy identity audit v65x (2026-11-30)
 
 First policy increment: testkit 5b66a56f; compiler unchanged at
