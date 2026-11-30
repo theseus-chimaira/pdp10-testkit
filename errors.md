@@ -209,6 +209,26 @@ installed via local.tar.gz. Old native phases must not be mixed with
 v23 streams. No historical failure cells reclassified; KCC 440 and
 2008 unsupported unchanged. Evidence: $HOME/tmp/kcc-cont-v65l.NsEWoKla/.
 
+## Repair increment v65m (2026-11-30)
+
+KCC 60a85bb removes the allocator-dependent foldtrna routine and
+moves conservative unconditional-skip elimination into the finalized
+KOPT pass and integrated reference backend. KPCODED v24. The new
+matcher deletes an unconditional TRNA and its unreachable single-word
+successor only with a known predecessor and consistent skip metadata.
+Unknown incoming edges, simulated instructions, conditional chains,
+and ambiguous capacity cutoffs remain unchanged. Noopt emits the
+original instructions. 88 guest execution checks (11 cases, two
+optimization modes, four CPU models), 82 phase cases, 32 address
+executions, the historical DAIMOS conditional-TRNA check, and earlier
+PCODE/format tests PASS. All 392 policy guard keys/statuses unchanged
+(132 pass, 260 policy_fail). Native image+BSS words: KCC/KCPP 35284,
+KPARSE 61523, KGEN 61716 (-89), KOPT 28923 (+180); BSS unchanged.
+Host installed via local.tar.gz. Native images linked, not installed;
+native guest execution and dynamic memory remain unverified. No
+historical failure cells reclassified; KCC 440, unsupported 2008.
+Evidence: $HOME/tmp/kcc-trna-v65m.Bm0dt9tw/.
+
 ## 1. Evidence and provenance
 
 - Testkit: 7cc54461b29218673dc2c0c4672dfa5f84301141.

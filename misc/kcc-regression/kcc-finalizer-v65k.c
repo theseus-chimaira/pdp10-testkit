@@ -56,14 +56,21 @@ int main(int argc, char **argv)
     path = argv[1];
 
     /* A stale predecessor outside the live, wrapping ring is not a
-     * hazard. The finalizer must fold the initialized triple. */
+     * hazard. Since v65m, KGEN serializes the untouched triple;
+     * KOPT owns its final rewrite. */
     reset(MAXCODE-2);
     triple(0);
     codes[MAXCODE-3].Pop = P_CAM+POF_ISSKIP+POS_SKPE;
     flushcode();
     rewind(out);
+#if KPCODE_VERSION >= 24
+    assert(nextop() == P_TRN+POF_ISSKIP+POS_SKPA);
+    assert(nextop() == P_JRST);
+    assert(nextop() == P_MOVE);
+#else
     assert(nextop() == P_SKIP+POF_ISSKIP+POS_SKPA);
     assert(nextop() == P_JRST);
+#endif
     assert(nextop() == -1);
     fclose(out);
 

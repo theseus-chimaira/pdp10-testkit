@@ -15,7 +15,7 @@ OPT = SourceFileLoader("opt_v65j", str(ROOT / "tools/test-kcc-finalized-block-v6
 
 
 def records(data):
-    assert data[:7] == b"KPCODED" and int.from_bytes(data[7:12], "big") == 23
+    assert data[:7] == b"KPCODED" and int.from_bytes(data[7:12], "big") >= 23
     pos = 37
     while pos < len(data):
         kind = int.from_bytes(data[pos:pos+5], "big")
@@ -100,7 +100,7 @@ def main():
             finish = next(r for r in recs if r[2] == 7 and r[0] > pos)
             malformed = [data[:stop] + OPT.record(29) + data[stop:],
                          data[:pos] + OPT.record(29, [1]) + data[stop:],
-                         data[:7] + (22).to_bytes(5, "big") + data[12:],
+                         data[:7] + (int.from_bytes(data[7:12], "big")-1).to_bytes(5, "big") + data[12:],
                          data[:finish[0]] + data[finish[1]:],
                          data[:stop] + OPT.record(19, [0]) + data[stop:]]
             for j, bad in enumerate(malformed):
