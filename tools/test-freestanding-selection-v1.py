@@ -111,6 +111,18 @@ def main():
         assert select_console("pushj 17,printf\n", cpu, "kcc") == (("printf",), backend)
         assert select_console("printf:\n pushj 17,printf\n pushj 17,putchar\n", cpu, "kcc") == (("putchar",), backend)
     assert select_console("pushj 17,printf\n", "kl10", "gcc") == ((), None)
+    # KCC streams select only missing public definitions and load
+    # the formatter only for formatted output, not byte writes.
+    for cpu in ("pdp6", "ka10", "ki10", "ks10"):
+        backend = "console-ks10-v61e.s" if cpu == "ks10" else "console-cty-v61e.s"
+        stream = ".extern stdout\npushj 17,fwrite\n"
+        assert select_console(stream, cpu, "kcc") == (("stdout", "fwrite"), backend)
+        assert select_console(stream, cpu, "gcc") == ((), None)
+        expect(stream, cpu, [], (), "kcc")
+        stream = ".extern stderr\npushj 17,fprintf\n"
+        assert select_console(stream, cpu, "kcc") == (("stderr", "fprintf"), backend)
+        expect(stream, cpu, ["p10stdio-format-v3.s"], ("__p10stdio_vformat_v2",), "kcc")
+        assert select_console("stdout:\n.extern stdout\nfputs:\n pushj 17,fputs\n", cpu, "kcc") == ((), None)
     for compiler in ("gcc", "kcc"):
         expect("pushj 17,malloc\n", "pdp6",
                ["p10heap-arena-v1.s"], ("malloc",), compiler)

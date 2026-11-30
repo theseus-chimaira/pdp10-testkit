@@ -62,6 +62,9 @@ REFERENCES = re.compile(
 
 
 CONSOLE_SYMBOLS = ("printf", "vprintf", "putchar", "puts")
+# KCC-only standalone stream support. GCC retains its independent
+# selection contract while its repairs are in progress.
+KCC_STREAM_SYMBOLS = ("stdout", "stderr", "fprintf", "fputs", "fputc", "fwrite")
 CONSOLE_FORMAT_SYMBOL = "__p10stdio_vformat_v2"
 
 
@@ -75,7 +78,8 @@ def select_console(asm_text, machine, compiler):
         return (), None
     defined = set(re.findall(r"(?m)^\s*([A-Za-z_][A-Za-z_0-9]*):", asm_text))
     needed = set(REFERENCES.findall(asm_text)) - defined
-    symbols = tuple(name for name in CONSOLE_SYMBOLS if name in needed)
+    available = CONSOLE_SYMBOLS + (KCC_STREAM_SYMBOLS if compiler == "kcc" else ())
+    symbols = tuple(name for name in available if name in needed)
     if not symbols:
         return (), None
     return symbols, ("console-ks10-v61e.s" if machine == "ks10"
@@ -94,7 +98,7 @@ def select_freestanding(asm_text, machine, compiler=None):
     references = set(REFERENCES.findall(asm_text))
     pending = sorted(references - defined)
     console, _ = select_console(asm_text, machine, compiler)
-    if "printf" in console or "vprintf" in console:
+    if any(name in console for name in ("printf", "vprintf", "fprintf")):
         pending.append(CONSOLE_FORMAT_SYMBOL)
     members = dict(MEMBERS)
     if compiler in ("gcc", "kcc"):

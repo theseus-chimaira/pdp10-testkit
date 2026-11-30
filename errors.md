@@ -276,6 +276,33 @@ Host installed via local.tar.gz; native images linked and validated,
 not executed. Historical failure cohort unchanged (440/2008).
 Evidence: $HOME/tmp/kcc-stable-v65p.hhWvESxk/.
 
+## KCC link repair v65s (2026-11-30)
+
+KCC b456f2b extends the existing typed GNU builtin mechanism to
+printf, fprintf, puts, putchar, fputs, fputc and fwrite. Variadic
+calls use the native ABI and preserve external vs local symbol
+identity. KCC-only standalone test console stream handles support
+stdout/stderr and formatted/unformatted output with real error
+returns. No hosted DAIMOS filesystem stdio implementation implied.
+All eight exact remaining link cells compile, link and execute.
+The new stream fixture passes 22 profiles with exact transcripts,
+including partial writes, invalid streams, local printf shadowing
+and return values. Existing console and memory-builtin suites each
+pass 22 profiles; selector controls pass. Policy guard keys/statuses
+unchanged (140 pass, 252 policy_fail). All 38 outstanding compilation
+cells reproduce unchanged. Native image+BSS words: KCC/KCPP 35284,
+KPARSE 61780 (+256), KGEN 60614, KOPT 29786 (+104); BSS unchanged.
+No native execution claim. Compiler staged in branch-only prefix
+via local.tar.gz; shared installation remains v65q.
+Configured KCC actionable counts: 422 (38 compile, zero link, 252
+policy, 132 other runtime, zero timeout). Historical raw records
+and unsupported 2008 unchanged. Next: compilation failures first.
+No claim of GCC-specific stdio peephole transformations: the
+original KCC profiles do not define GCC __OPTIMIZE__.
+Evidence: $HOME/tmp/kcc-stdio-v65s.MAiPr9xF/; exact transition manifest
+manifests/PDP10-KCC-LINK-REPLAY-20261130-v65s.tsv.
+Dedicated branch kcc-repair-20261130-v65s includes v65r timeout repair.
+
 ## KCC timeout resolution v65r (2026-11-30)
 
 Installed compiler unchanged (b5cf3a7/v65q). Isolated unconfigured
