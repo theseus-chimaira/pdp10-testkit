@@ -1,7 +1,7 @@
 /* Exercise the real native object reader with a deterministic word file.
  * File operations are supplied here instead of requiring a running DAIMOS
  * kernel. The parser and all 36-bit operations execute on the target CPU. */
-#include "dobj_native.h"
+#include "dobj.h"
 
 #define BASE 3U
 #define RELOC (BASE + 12U)

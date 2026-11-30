@@ -106,7 +106,7 @@ def main():
             assert accepted, 'baseline must demonstrate defect'
         # Test the shared writer directly, including out-of-range in-memory
         # values that cannot be represented in a three-bit record.
-        source_root = Path(os.environ.get('DAIMOS_TOOLS_ROOT') or ROOT.parent/'daimos-tools').resolve()
+        source_root = Path(os.environ.get('DAIMOS_TOOLS_ROOT') or ROOT.parent/'DAIMOS'/'tools'/'host').resolve()
         writer = work/'writer-kind'
         subprocess.run([os.environ.get('CC','cc'), '-std=c99','-Wall','-Wextra','-Werror',
                         '-I'+str(source_root), '-o',str(writer),

@@ -59,6 +59,33 @@ The replay used the source-matched e3d97f9 staged executable; only
 the corrected header was installed into PDP10_PREFIX, not a new binary.
 See pdp10-doc/TOOLCHAIN/KCC-STANDALONE-CONSOLE-20261130-V65D.MD.
 
+## Repair increment v65e (2026-11-30)
+
+The active DAIMOS integrated DOBJ1 reader/writer lacked the v61q
+relocation-kind checks present in the retired standalone tools.
+DAIMOS 445b65c9 restores host and native validation (kinds 1..4 only).
+Host replay: 58 checks passed; the old integrated tools accepted 28
+invalid consumer/record combinations. Native reader: 8/8 CPU/mode
+runs passed; the old reader failed the first negative control.
+The registered tests now target the active DAIMOS toolchain.
+
+KCC ec8d297 fixes Unix-hosted filename parsing through dot-containing
+directories, including ./ and ../, discovered during native reader
+testing. Ten path cases and three missing-module guards passed; five
+old cases failed. All 22 console transcript regression cells passed.
+The installed host binary was updated; native phase sources/images
+are unchanged by the HOST_UNIX-only fix.
+
+No new historical matrix failures are marked repaired; the v65d
+remaining KCC count is still 484. No unsupported cells changed.
+The 44 full-word symbolic initializer cases remain blocked. The
+existing DXR1/2 right-half map and MRES1 independent halfword map
+cannot express full-word addition; fixed-base linking is a separate
+contract. The current MRES link path also emits an auxiliary DXR, so
+a blanket rejection of LH18 relative DXR output was not applied.
+See pdp10-doc/TOOLCHAIN/KCC-RELOCATION-PREREQUISITES-20261130-V65E.MD.
+Evidence: $TMPDIR/dobj-relocation-v65e.kILPufoI/.
+
 ## 1. Evidence and provenance
 
 - Testkit: 7cc54461b29218673dc2c0c4672dfa5f84301141.
