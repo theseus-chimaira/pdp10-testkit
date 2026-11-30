@@ -6,6 +6,31 @@ Scope: historical matrix failures and incomplete cells, not a new full sweep.
 No source, oracle, compiler binary or matrix change was made during this audit.
 Status is an observation, not a root-cause attribution. Assembler/compiler defects take precedence.
 
+## Repair order and native KCC memory constraint (2026-11-30)
+
+Repair KCC before GCC. Resolve compilation and link failures first,
+then code-generation and diagnostic policy failures. Leave guest runtime
+failures and execution timeouts until last. Prioritize actual assembler
+and compiler defects over missing hosted-library facilities and invalid
+test assumptions. Preserve all registered unsupported KCC cells and the
+original audit evidence; never count unsupported cells as passing.
+
+Do not revert or undo the ongoing native compiler phase memory work.
+Each phase must ultimately operate within 65536 36-bit words, including
+code, data, BSS, stack, heap, allocation overhead and buffers, with the
+actual load layout and OS reservation accounted for. The documented 56K
+static working target remains in effect; 60K static is only a milestone.
+Measure image plus BSS for native-affecting repairs, keep phase-specific
+pruning and compact/streamed representations, and verify peak live memory
+on the 64K target separately. Static size alone is not proof of fit.
+
+Reference: pdp10-doc/TOOLCHAIN/KCC-KIR-STREAM-20261129-V65B.MD,
+compiler 26471a9 (ancestor of the audit compiler e3d97f9).
+Documented image+BSS words: KCC/KCPP 34952, KPARSE 61059,
+KGEN 61203, KOPT 28547. These are historical measurements, not a new
+measurement of e3d97f9. Native execution on a 256K configuration passed
+the documented limited probes; 64K execution and peak memory are open.
+
 ## 1. Evidence and provenance
 
 - Testkit: 7cc54461b29218673dc2c0c4672dfa5f84301141.
