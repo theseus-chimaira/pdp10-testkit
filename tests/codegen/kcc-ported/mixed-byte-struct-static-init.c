@@ -1,16 +1,17 @@
 /* KCC codegen assertion migrated from legacy shell. */
-typedef signed _KCCtype_char6 s6;
-typedef unsigned _KCCtype_char6 u6;
-typedef signed _KCCtype_char7 s7;
-typedef unsigned _KCCtype_char7 u7;
-typedef signed _KCCtype_char8 s8;
-typedef unsigned _KCCtype_char8 u8;
-typedef signed _KCCtype_char9 s9;
-typedef unsigned _KCCtype_char9 u9;
-typedef signed _KCCtype_char16 s16;
-typedef unsigned _KCCtype_char16 u16;
-typedef signed _KCCtype_char18 s18;
-typedef unsigned _KCCtype_char18 u18;
+#include "pdp10-types.h"
+typedef pdp10_int6_t s6;
+typedef pdp10_uint6_t u6;
+typedef pdp10_int7_t s7;
+typedef pdp10_uint7_t u7;
+typedef pdp10_int8_t s8;
+typedef pdp10_uint8_t u8;
+typedef pdp10_int9_t s9;
+typedef pdp10_uint9_t u9;
+typedef pdp10_int16_t s16;
+typedef pdp10_uint16_t u16;
+typedef pdp10_int18_t s18;
+typedef pdp10_uint18_t u18;
 
 struct mixed_bytes {
     s6 a;

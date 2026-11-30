@@ -15,8 +15,9 @@ char *addone(char *p)
     return p + 1;
 }
 
-typedef signed _KCCtype_char6 c6;
-typedef signed _KCCtype_char7 c7;
+#include "pdp10-types.h"
+typedef pdp10_int6_t c6;
+typedef pdp10_int7_t c7;
 static c7 castsrc[2];
 
 c6 *castaddone(void)

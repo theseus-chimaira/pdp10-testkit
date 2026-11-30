@@ -2,10 +2,11 @@
 /* KCC compiler-specific instruction assertions. */
 /* codegen-require-regex: "POINT 16" */
 /* codegen-forbid-regex: "POINT 32" */
-typedef signed _KCCtype_char16 s16;
-typedef unsigned _KCCtype_char16 u16;
-typedef signed _KCCtype_int32 s32;
-typedef unsigned _KCCtype_int32 u32;
+#include "pdp10-types.h"
+typedef pdp10_int16_t s16;
+typedef pdp10_uint16_t u16;
+typedef pdp10_int32_t s32;
+typedef pdp10_uint32_t u32;
 
 s16 a16[4];
 u16 u16a[4];
