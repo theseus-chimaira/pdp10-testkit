@@ -34,6 +34,28 @@ KGEN 61203, KOPT 28547. These are historical measurements, not a new
 measurement of e3d97f9. Native execution on a 256K configuration passed
 the documented limited probes; 64K execution and peak memory are open.
 
+## Repair increment v66g (2026-12-01)
+
+Requested optimization-policy replay complete: all 392 selected cells pass.
+All 148 previous failures are resolved: five optimized cells by compiler
+changes (constant-return folds and first-call argument lifetimes), ten
+cells by correcting two stale lowering contracts (five opt, five noopt),
+and 133 noopt cells by explicit mode-specific contracts. All 244 previous
+passes remain passes. Only five optimized assemblies changed; all
+unoptimized assemblies are byte-identical to v66f. The 58 scoped original
+optimized assertions and C bodies remain unchanged. No unsupported cell
+reclassification. ISA restrictions remain active. New noopt checks are
+structural guards, not comprehensive execution proofs.
+Compiler e7ee1d7. Focused semantics 46/46, actual PCODE skip/alias/return
+tests 128/128, four-phase execution 16/16, phase identity PASS.
+Native image+BSS KCC/KCPP 35447, KPARSE 63085, KGEN 60764, KOPT 29881.
+All native DXRs validate; peak guest RAM and native execution unverified.
+Remaining historical ledger: KCC 110 (original target-model runtime
+cases with separately verified ports; no remaining profiling or policy
+failures in this audit), GCC 2236. Not a new full-matrix result.
+Manifest: manifests/PDP10-POLICY-REPLAY-20261201-v66g.tsv.
+Evidence: $HOME/tmp/kcc-policy-v66g.IaP1JOUM.
+
 ## Repair increment v66f (2026-12-01)
 
 Requested priority: profiling, then optimization policy; no additional

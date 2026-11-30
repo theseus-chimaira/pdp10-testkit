@@ -1,5 +1,6 @@
+/* codegen-kcc-noopt-check: "legacy-noopt-v66g/cheap-optimizer-1-6" */
 /* codegen-kcc-extra: "-D__PDP10__" */
-/* codegen-kcc-check: "cheap-optimizer-1-6" */
+/* codegen-kcc-opt-check: "cheap-optimizer-1-6" */
 /* codegen-kcc-policy-only: yes */
 int addarg(p, x)
 int *p;

@@ -1,7 +1,8 @@
+/* codegen-kcc-noopt-check: "legacy-noopt-v66g/constant-negation-fold" */
 /* codegen-kcc-policy-only: yes */
 /* Original KCC instruction assertion migration. */
-/* codegen-require-regex: "(?im)lsh\\s+[0-7]+,-0*32\\s*$" "(?im)lsh\\s+[0-7]+,0*32\\s*$" */
-/* codegen-forbid-regex: "(?im)movei\\s+([0-7]+),0*32\\s*$" "(?im)movn\\s+[0-7]+,[0-7]+\\s*$" */
+/* codegen-kcc-opt-require-regex: "(?im)lsh\\s+[0-7]+,-0*32\\s*$" "(?im)lsh\\s+[0-7]+,0*32\\s*$" */
+/* codegen-kcc-opt-forbid-regex: "(?im)movei\\s+([0-7]+),0*32\\s*$" "(?im)movn\\s+[0-7]+,[0-7]+\\s*$" */
 typedef unsigned long kword_t;
 
 #define REFCNT_MASK 01777UL

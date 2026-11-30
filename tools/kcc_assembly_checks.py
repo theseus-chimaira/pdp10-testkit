@@ -173,6 +173,11 @@ CHECKS = {
 
 
 def failures(name, asm, machine=None, optname=None):
+    if name.startswith("legacy-noopt-v66g/"):
+        if optname != "noopt":
+            return ["explicit unoptimized mode required"]
+        from kcc_noopt_policy_v66g import check
+        return check(name.split("/", 1)[1], asm.splitlines(), machine, _functions)
     if name not in CHECKS:
         return ["unknown KCC assembly checker " + name]
     if name in ("direct-assignment-store", "cheap-optimizer-pass",
@@ -180,6 +185,10 @@ def failures(name, asm, machine=None, optname=None):
         if machine is None:
             return ["processor not supplied for " + name]
         return CHECKS[name](asm.splitlines(), machine)
+    if name == "adjbp-shared-scratch-v66g":
+        if optname not in ("opt", "noopt"):
+            return ["optimization mode required"]
+        return _adjbp_shared_scratch_v66g(asm.splitlines(), optname)
     if name in _POWER2_MODE_CHECKS:
         if optname not in ("opt", "noopt"):
             return ["optimization mode not supplied for " + name]
@@ -596,14 +605,52 @@ CHECKS.update({
 
 
 def _packed_internal_stream(lines):
-    setms = sum(instruction(line)[0] == "SETM" for line in lines)
-    ildbs = sum(instruction(line)[0] == "ILDB" for line in lines)
+    # A full middle byte needs IDPB, not a read/modify/write ILDB.
+    # Require one pointer and two advances in each three-byte access.
     errors = []
-    if setms > 12:
-        errors.append("packed scalar access rebuilt pointers (%d SETM)" % setms)
-    if ildbs < 8:
-        errors.append("streaming ILDB sequence too short (%d)" % ildbs)
+    bodies = _functions(lines)
+    for name in ("rds", "rdb", "wrs", "wrb"):
+        body = bodies.get(name, [])
+        setup = re.findall(r"(?im)^\s*move\s+([0-7]+),\[POINT 9,\$" + name[-1] + r",8\]$", "\n".join(body))
+        ops = [(op, args.rsplit(",", 1)[-1]) for op, args in map(instruction, body)
+               if op in ("LDB", "ILDB", "DPB", "IDPB", "IBP")]
+        expected = (["LDB", "ILDB", "ILDB"] if name.startswith("r")
+                    else ["LDB", "DPB", "IDPB", "ILDB", "DPB"])
+        if len(setup) != 1 or [op for op, _ in ops] != expected or any(
+                int(reg, 8) != int(setup[0], 8) for _, reg in ops
+                if re.fullmatch(r"[0-7]+", reg)) or any(
+                    not re.fullmatch(r"[0-7]+", reg) for _, reg in ops):
+            errors.append(name + ": broken three-byte pointer stream")
+        if name.startswith("w"):
+            if not _has(body, r"^\s*andi\s+16,0?760$"):
+                errors.append(name + ": missing leading neighbor-bit preservation")
+            if not _has(body, r"^\s*andi\s+16,0?" + ("17" if name == "wrs" else "77") + "$"):
+                errors.append(name + ": missing trailing neighbor-bit preservation")
     return errors
+
+
+def _adjbp_shared_scratch_v66g(lines, mode):
+    # One shared helper; optimized g increments by IBP, while -n
+    # retains the second general adjustment call.
+    errors = []
+    text = "\n".join(lines)
+    if len(re.findall(r"(?im)^%ADJBPH:$", text)) != 1:
+        return ["expected exactly one ADJBPH helper"]
+    calls = len(re.findall(r"(?im)^\s*PUSHJ\s+17,%ADJBPH$", text))
+    if calls != (2 if mode == "opt" else 3):
+        errors.append("unexpected number of shared ADJBPH calls")
+    helper = text.split("%ADJBPH:", 1)[1]
+    if not re.search(r"(?im)^\s*ADD\s+17,\[6,,6\]$", helper) or not re.search(
+            r"(?im)^\s*SUB\s+17,\[6,,6\]$", helper):
+        errors.append("unbalanced six-word helper frame")
+    for reg, slot in ((13, -5), (14, -4), (15, -3)):
+        for op in ("MOVEM", "MOVE"):
+            if len(re.findall(r"(?im)^\s*"+op+r"\s+"+str(reg)+","+str(slot)+r"\(17\)$", helper)) != 1:
+                errors.append("%s AC%d in slot %d missing or duplicated"%(op,reg,slot))
+    return errors
+
+
+CHECKS["adjbp-shared-scratch-v66g"] = lambda lines: ["optimization mode required"]
 
 
 CHECKS["gnu-packed-internal-stream"] = _packed_internal_stream

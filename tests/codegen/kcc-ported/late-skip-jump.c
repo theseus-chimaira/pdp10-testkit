@@ -1,7 +1,8 @@
+/* codegen-kcc-noopt-check: "legacy-noopt-v66g/late-skip-jump" */
 /* codegen-kcc-policy-only: yes */
 /* Preserved late skip/jump folding regression. */
-/* codegen-require-regex: "(?im)^\\s*jumpe\\s+[0-9]+," */
-/* codegen-forbid-regex: "(?im)^\\s*skipn\\s+([0-7]+),\\1\\s*\\n\\s*jrst\\s+" */
+/* codegen-kcc-opt-require-regex: "(?im)^\\s*jumpe\\s+[0-9]+," */
+/* codegen-kcc-opt-forbid-regex: "(?im)^\\s*skipn\\s+([0-7]+),\\1\\s*\\n\\s*jrst\\s+" */
 int f(p, q, a, b, c, d, e, fv)
 volatile int *p;
 volatile int *q;

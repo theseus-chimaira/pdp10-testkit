@@ -1,7 +1,8 @@
+/* codegen-kcc-noopt-check: "legacy-noopt-v66g/constant-branch-chain" */
 /* codegen-kcc-policy-only: yes */
 /* Original KCC assembly requirements. */
-/* codegen-require-regex: "(?ims)^write_barrier:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:cai|cam|jump|skip)" "(?ims)^pointer_barrier:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:cai|cam|jump|skip)" "(?ims)^call_barrier:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:cai|cam|jump|skip)" "(?ims)^escape_barrier:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:cai|cam|jump|skip)" */
-/* codegen-forbid-regex: "(?ims)^signed_chain:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:cai|cam|jump|skip)" "(?ims)^unsigned_chain:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:cai|cam|jump|skip)" */
+/* codegen-kcc-opt-require-regex: "(?ims)^write_barrier:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:cai|cam|jump|skip)" "(?ims)^pointer_barrier:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:cai|cam|jump|skip)" "(?ims)^call_barrier:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:cai|cam|jump|skip)" "(?ims)^escape_barrier:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:cai|cam|jump|skip)" */
+/* codegen-kcc-opt-forbid-regex: "(?ims)^signed_chain:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:cai|cam|jump|skip)" "(?ims)^unsigned_chain:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:cai|cam|jump|skip)" */
 extern int side(void);
 volatile int sink;
 

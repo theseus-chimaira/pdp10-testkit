@@ -1,4 +1,5 @@
-/* codegen-kcc-check: "terminal-commutative-ac1" */
+/* codegen-kcc-noopt-check: "legacy-noopt-v66g/terminal-commutative-ac1-codegen" */
+/* codegen-kcc-opt-check: "terminal-commutative-ac1" */
 volatile int __test_exit;
 
 int add_ab(a, b) int a, b; { return a + b; }

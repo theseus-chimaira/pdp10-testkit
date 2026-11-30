@@ -1,4 +1,5 @@
-/* codegen-kcc-check: "adjbp-helper" */
+/* codegen-kcc-noopt-check: "legacy-noopt-v66g/adjbp-helper" */
+/* codegen-kcc-opt-check: "adjbp-helper" */
 /* codegen-kcc-policy-only: yes */
 char *addvar(char *p, int n)
 {

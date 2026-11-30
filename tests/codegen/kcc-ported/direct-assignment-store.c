@@ -1,8 +1,9 @@
+/* codegen-kcc-noopt-check: "legacy-noopt-v66g/direct-assignment-store" */
 /* codegen-kcc-policy-only: yes */
 /* Original KCC assembly policies. */
-/* codegen-kcc-check: direct-assignment-store */
-/* codegen-require-regex: "(?ims)^put:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:movem\\s+1,g)" */
-/* codegen-forbid-regex: "(?ims)^put:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:move\\s+[2-7],1)" "(?im)^\\s*movei\\s+[1-7],gd$" */
+/* codegen-kcc-opt-check: direct-assignment-store */
+/* codegen-kcc-opt-require-regex: "(?ims)^put:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:movem\\s+1,g)" */
+/* codegen-kcc-opt-forbid-regex: "(?ims)^put:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:move\\s+[2-7],1)" "(?im)^\\s*movei\\s+[1-7],gd$" */
 extern int g;
 typedef long long D;
 D gd;

@@ -422,7 +422,7 @@ def default_forbidden(arch):
     return set()
 
 
-def policy_for(src, arch, compiler='kcc'):
+def policy_for(src, arch, compiler='kcc', optname=None):
     d = directives(src)
     forb = default_forbidden(arch)
     # Historical KCC instruction patterns are not portable to GCC.  Keep
@@ -437,6 +437,12 @@ def policy_for(src, arch, compiler='kcc'):
     req = set(x.upper() for x in d.get('codegen-require', []))
     forbid_regex = d.get('codegen-forbid-regex', [])
     require_regex = d.get('codegen-require-regex', [])
+    if compiler == 'kcc' and any(k.startswith(('codegen-kcc-opt-', 'codegen-kcc-noopt-')) for k in d) and optname not in ('opt', 'noopt'):
+        raise ValueError('explicit optimization mode required for ' + str(src))
+    if compiler == 'kcc' and optname in ('opt', 'noopt'):
+        prefix = 'codegen-kcc-' + optname + '-'
+        forbid_regex = forbid_regex + d.get(prefix + 'forbid-regex', [])
+        require_regex = require_regex + d.get(prefix + 'require-regex', [])
     return forb, req, forbid_regex, require_regex
 
 
@@ -1663,7 +1669,7 @@ def run_codegen_cell(idx, total, src, cell, outroot, bins, announce=True):
         asm_text = read_text(asm_path)
         mnems = asm_mnemonics(asm_text)
         forbidden, required, forbid_regex, require_regex = policy_for(
-            ROOT / src, cell['arch'], cell['compiler'])
+            ROOT / src, cell['arch'], cell['compiler'], cell['optname'])
         bad = sorted(mnems & forbidden)
         miss = sorted(required - mnems)
         bad_regex, miss_regex, invalid_regex = regex_policy_failures(
@@ -1673,7 +1679,8 @@ def run_codegen_cell(idx, total, src, cell, outroot, bins, announce=True):
         structured_failures.extend(required_symbol_failures(
             asm_text, source_directives.get('codegen-require-symbol', [])))
         if cell['compiler'] == 'kcc':
-            check_names = directives(ROOT / src).get('codegen-kcc-check', [])
+            check_names = (source_directives.get('codegen-kcc-check', []) +
+                           source_directives.get('codegen-kcc-' + cell['optname'] + '-check', []))
             if check_names:
                 from kcc_assembly_checks import failures
                 for check_name in check_names:
