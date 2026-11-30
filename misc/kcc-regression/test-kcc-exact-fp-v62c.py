@@ -36,7 +36,7 @@ def image(x, bits=62, mode="even"):
         f+=1
     if f==1<<bits:
         f>>=1; e+=1
-    if e<=0: return (0,) if bits==27 else (0,0)
+    if e<0: return (0,) if bits==27 else (0,0)
     if e>255: return None
     if bits==27:
         h=(e<<27)|f
@@ -72,7 +72,7 @@ def make_cases(cpu):
     ds=[]; fs=[]; ints=[]
     # Midpoints at many exponent boundaries, with tails beyond the
     # 198-decimal-place fixed grid. Compare both literal syntaxes.
-    for e in (1,2,31,67,128,129,190,254,255):
+    for e in (-2,-1,0,1,2,31,67,128,129,190,254,255):
         for f in (1<<61,(1<<61)+1,(1<<62)-2):
             x=Fraction(f,1<<62)*Fraction(2)**(e-128)
             ulp=Fraction(2)**(e-190)
@@ -83,6 +83,19 @@ def make_cases(cpu):
                     ds.append((decimal(v),w))
                     ds.append(("-"+decimal(v),image(-v)))
             ds.append((hexf(f,e),image(x)))
+    # Include the rounding carry from the previous exponent bin.
+    # Both sides of the midpoint must agree in decimal and hex.
+    for bits, target in ((27, fs), (62, ds)):
+        for f in ((1 << (bits+1))-3, (1 << (bits+1))-2,
+                  (1 << (bits+1))-1):
+            # f is a doubled significand in biased exponent -1.
+            x=Fraction(f,1 << (bits+1))*Fraction(2)**-129
+            for sign in (-1,1):
+                v=sign*x
+                suffix="F" if bits==27 else ""
+                target.append((decimal(v)+suffix,image(v,bits)))
+                target.append((("-" if sign<0 else "")+
+                    "0x%xp%d"%(f,-130-bits)+suffix,image(v,bits)))
     # Literal exponents compensating long runs of digits, non-dyadic
     # decimals, exact native unsigned-word integer conversions.
     for s,x in (("35.7",Fraction(357,10)),("0.1",Fraction(1,10)),
@@ -117,7 +130,7 @@ def make_cases(cpu):
             ints.append(("(%s)%s(%s)"%(sa,op,sb),(int(v),)))
     # 27-bit single boundaries and double->single casts that would
     # otherwise suffer double rounding through IEEE or target D.
-    for e in (1,67,129,190,255):
+    for e in (-2,-1,0,1,67,129,190,255):
         for f in (1<<26,(1<<26)+1,(1<<27)-2):
             x=Fraction(f,1<<27)*Fraction(2)**(e-128)
             ulp=Fraction(2)**(e-155)

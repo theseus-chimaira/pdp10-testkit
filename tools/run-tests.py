@@ -1366,6 +1366,7 @@ def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=Tr
                 if not label_exists(asm_text, symbol):
                     cmd.append(str(ROOT / ('support/%s-v1.s' % symbol)))
             setup_error = None
+            runtime_inputs = [asm_text]
             # Freestanding library implementations belong to KCC's target
             # runtime, not DAIMOS's OS-dependent libc. Select only fragments
             # referenced by the test; never manufacture passing stub bodies.
@@ -1417,11 +1418,13 @@ def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=Tr
                             cell['compiler'], fragment)
                         break
                     cmd.append(str(path))
+                    if cell['compiler'] == 'kcc':
+                        runtime_inputs.append(read_text(path))
                 with open(log_path, 'a') as log:
                     log.write('kcc_freestanding=%s\n' % ','.join(fragments))
             cmd += test_stubs(asm_text, rdir, exclude=stub_exclude)
             if cell['compiler'] == 'kcc':
-                required = needed_kcc_runtime_symbols(asm_text)
+                required = needed_kcc_runtime_symbols("\n".join(runtime_inputs))
                 runtime_files = []
                 if required:
                     runtime_files, runtime_error = kcc_runtime_fragments(

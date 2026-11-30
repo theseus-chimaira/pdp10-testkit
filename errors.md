@@ -276,6 +276,38 @@ Host installed via local.tar.gz; native images linked and validated,
 not executed. Historical failure cohort unchanged (440/2008).
 Evidence: $HOME/tmp/kcc-stable-v65p.hhWvESxk/.
 
+## KCC finite math and exponent-zero repair v65w (2026-11-30)
+
+KCC 0bbdb40 adds separately selectable finite D-format floor, pow
+and errno members compiled from the verified GCC-side C algorithms
+with the KCC ABI. Optional libp10math-v1.a, new math.h/float.h and
+errno constants; core libc archive unchanged. Original math clients
+980709-1.c and 990826-0.c pass all four historical PDP-6 cells.
+The 22 numerical companion cells initially failed because KCC
+flushed normalized exponent-zero literals to zero. Shared literal
+and constant packer and hosted conversion paths now accept biased
+exponent zero; hexadecimal rounding can carry into this bin.
+All 22 companion profiles PASS with exact limits, floor, power,
+domain/range/errno checks, and relative tolerance 2^-51 for selected
+fractional powers. 22740 independent exact constant cases, 2048
+native evaluator executions, 8 archive extraction checks, 82 phase
+identities and member selection controls PASS. 392 policy guard
+keys/status unchanged (140 pass, 252 policy_fail).
+Native image+BSS words: KCC/KCPP 35315 (+1), KPARSE 62173,
+KGEN 60641, KOPT 29798; BSS unchanged. All native images link/DXR
+validate; complete native compiler execution unverified.
+Math member words: floor 177 text, pow 1424 text, errno 1 BSS,
+excluding shared arithmetic/conversion routines. No full libm,
+correct rounding guarantee or general arithmetic range/status
+repair claimed. Host installed only in prefix-v65w via local.tar.gz.
+Configured actionable KCC failures: 384 (0 compile, 0 link, 252
+policy, 132 other runtime, 0 timeout), unsupported 2008 unchanged.
+Compilation stage complete for the historical cohort. Next: policy
+failures (76 sources), then runtime. Size reduction remains suspended.
+Evidence: $HOME/tmp/kcc-finite-math-v65w.OtEhBymy/; exact transition
+manifest manifests/PDP10-KCC-MATH-REPLAY-20261130-v65w.tsv.
+Dedicated branch kcc-repair-20261130-v65s continues.
+
 ## KCC noreturn and late static library linkage v65v (2026-11-30)
 
 KCC 39c5f78 adds a typed GNU provisional _exit declaration and

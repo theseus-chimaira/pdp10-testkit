@@ -137,6 +137,18 @@ def main():
         ):
             fragments, _ = select_freestanding(asm, "pdp6", compiler)
             assert heap_startup_required(asm, fragments) == initialize
+    expect("pushj 17,floor\n", "pdp6",
+           ["p10math-floor-v1.s"], ("floor",), "kcc")
+    expect(".word pow\n", "pdp6",
+           ["p10math-pow-v1.s", "p10math-errno-v1.s",
+            "kcc-libc-fp36-signed-df-pdp6-v1.s",
+            "kcc-libc-fp36-pdp6-v1.s"],
+           ("pow", "errno", "__kcc_floatsidf", "__kcc_fixdfsi",
+            "__kcc_fixunsdfsi", "__kcc_floatunsidf"), "kcc")
+    expect(".extern errno\n", "pdp6",
+           ["p10math-errno-v1.s"], ("errno",), "kcc")
+    expect("floor:\n popj 17,\n pushj 17,floor\n", "pdp6", [], (), "kcc")
+    expect("pushj 17,floor\n", "pdp6", [], (), "gcc")
     print("PASS: freestanding member selection (host-only controls)")
 
 

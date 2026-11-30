@@ -46,6 +46,8 @@ MEMBERS = {
 # Explicit cross-member dependencies, including tail calls.
 DEPENDENCIES = {
     "kcc-libc-memmove-v1.s": ("memcpy",),
+    "p10math-pow-v1.s": ("errno", "__kcc_floatsidf",
+                         "__kcc_fixdfsi", "__kcc_fixunsdfsi"),
     "kcc-libc-fp36-signed-df-pdp6-v1.s": ("__kcc_fixunsdfsi",
                                                   "__kcc_floatunsidf"),
 }
@@ -101,6 +103,9 @@ def select_freestanding(asm_text, machine, compiler=None):
     if any(name in console for name in ("printf", "vprintf", "fprintf")):
         pending.append(CONSOLE_FORMAT_SYMBOL)
     members = dict(MEMBERS)
+    if compiler == "kcc":
+        members.update({symbol: "p10math-%s-v1.s" % symbol
+                        for symbol in ("floor", "pow", "errno")})
     if compiler in ("gcc", "kcc"):
         # Each compiler has its own build of the shared C source.
         # Never pass a private va_list across compiler boundaries.
