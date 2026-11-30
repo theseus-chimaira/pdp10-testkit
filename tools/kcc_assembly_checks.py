@@ -7,7 +7,7 @@ import re
 import os
 from pathlib import Path
 
-FUNCTION = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*):$")
+FUNCTION = re.compile(r"^(\$?[A-Za-z_][A-Za-z0-9_]*):$")
 LOOP = re.compile(r"^%DIDIV[0-9]+L:")
 LOOP_END = re.compile(r"^%DIDIV[0-9]+NS:")
 
@@ -284,24 +284,55 @@ def _legacy_reverse(lines):
 
 
 def _legacy_preserved_blt(lines):
+    """Check the same save/restore spans on both stack instruction ISAs.
+
+    PDP-6 uses ADD/SUB of a word containing equal left and right
+    halves instead of ADJSP. Leading octal zeros do not change an AC.
+    Require the ordered triples, not unrelated instructions elsewhere.
+    """
     bodies = _functions(lines)
-    req = {
-        "keep4": [r"BLT\s*0,13", r"MOVEI\s*0,10", r"HRLI\s*0,"],
-        "keep3": [r"move\s*10,-", r"move\s*11,-", r"move\s*12,-"],
-        "keep4_auto": [r"adjsp\s*17,5", r"MOVEI\s*0,-4\(17\)",
-                       r"HRLI\s*0,10", r"BLT\s*0,-1\(17\)"],
-    }
-    bad = {"keep4": [r"move\s*10,-"], "keep3": [r"BLT\s+"],
-           "keep4_auto": [r"push\s*17,1[0-3]"]}
     errors = []
-    for name, patterns in req.items():
-        for pattern in patterns:
-            if not _has(bodies.get(name, []), pattern):
-                errors.append(name + ": missing " + pattern)
-    for name, patterns in bad.items():
-        for pattern in patterns:
-            if _has(bodies.get(name, []), pattern):
-                errors.append(name + ": forbidden " + pattern)
+    for name, count, base, end in (("keep4", "10", "7", "4"),
+                                   ("keep4_auto", "5", "4", "1")):
+        body = bodies.get(name, [])
+        ins = [(op, args.replace(" ", "")) for op, args in
+               map(instruction, body) if op]
+        alloc = (r"^\s*adjsp\s+0*17,0*" + count + r"\s*$|"
+                 r"^\s*add\s+0*17,\[0*" + count + r",,0*" +
+                 count + r"\]\s*$")
+        release = (r"^\s*adjsp\s+0*17,-0*" + count + r"\s*$|"
+                   r"^\s*sub\s+0*17,\[0*" + count + r",,0*" +
+                   count + r"\]\s*$")
+        save = [("MOVEI", r"0+,-0*" + base + r"\(0*17\)"),
+                ("HRLI", r"0+,0*10"),
+                ("BLT", r"0+,-0*" + end + r"\(0*17\)")]
+        restore = [("MOVEI", r"0+,0*10"),
+                   ("HRLI", r"0+,-0*" + base + r"\(0*17\)"),
+                   ("BLT", r"0+,0*13")]
+        def matches(seq):
+            return [i for i in range(len(ins)-len(seq)+1)
+                    if all(op == actual and re.fullmatch(pattern, args)
+                           for (op, pattern), (actual, args)
+                           in zip(seq, ins[i:]))]
+        starts, ends = matches(save), matches(restore)
+        if len(starts)!=1 or len(ends)!=1 or starts[0]>=ends[0]:
+            errors.append(name + ": wrong BLT save/restore span or order")
+        allocations = [i for i,(op,args) in enumerate(ins)
+                       if re.fullmatch(alloc, op + " " + args, re.I)]
+        releases = [i for i,(op,args) in enumerate(ins)
+                    if re.fullmatch(release, op + " " + args, re.I)]
+        if (len(allocations)!=1 or len(releases)!=1 or
+                len(starts)!=1 or len(ends)!=1 or
+                not allocations[0]<starts[0]<ends[0]<releases[0]):
+            errors.append(name + ": wrong fixed stack allocation/release order")
+        if _has(body, r"^\s*(?:push\s+0*17,0*1[0-3]|move\s+0*1[0-3],-)"):
+            errors.append(name + ": redundant individual preserved AC save/restore")
+    body = bodies.get("keep3", [])
+    for reg in ("10","11","12"):
+        if not _has(body, r"^\s*move\s+0*" + reg + r",-"):
+            errors.append("keep3: missing restore of AC" + reg)
+    if _has(body, r"^\s*blt\s+"):
+        errors.append("keep3: unexpected BLT")
     return errors
 
 
@@ -626,15 +657,56 @@ CHECKS.update({
 
 
 def _shared_fixed_epilogue(lines):
-    body = _functions(lines).get("multi_return", [])
-    returns = sum(bool(re.search(r"(?i)^\s*(?:popj\s+17,|jrst\s+0\(6\))\s*$", line))
-                  for line in body)
-    errors = []
-    if returns != 1:
-        errors.append("fixed-frame function requires exactly one epilogue")
-    if not _has(body, r"^\s*jrst\s+%L[0-9]+"):
-        errors.append("early returns lack shared-epilogue branch")
-    return errors
+    bodies = _functions(lines)
+    # GAS long-name output prefixes static C identifiers with '$'.
+    names = [name for name in ("multi_return", "$multi_return")
+             if name in bodies]
+    if len(names) != 1:
+        return ["missing or ambiguous multi_return identity"]
+    body = bodies[names[0]]
+    returns = [i for i,line in enumerate(body)
+               if re.fullmatch(r"(?i)\s*(?:popj\s+0*17,|jrst\s+0\(0*6\))\s*", line)]
+    if len(returns) != 1:
+        return ["fixed-frame function requires exactly one epilogue"]
+    labels = [(i, line[:-1]) for i,line in enumerate(body[:returns[0]])
+              if re.fullmatch(r"%L[0-9]+:",line)]
+    if len(labels) < 4:
+        return ["shared epilogue or conditional return labels missing"]
+    _, label = labels[-1]
+    # The final computation may fall through or jump to the epilogue.
+    # It cannot substitute for one of the three conditional returns.
+    last_body, _ = labels[-2]
+    incoming = set()
+    block = "<entry>"
+    for line in body[:last_body]:
+        if re.fullmatch(r"%L[0-9]+:", line):
+            block = line
+        elif re.fullmatch(r"(?i)\s*jrst\s+"+re.escape(label)+r"\s*",line):
+            incoming.add(block)
+    # Three conditional return paths in this fixture. Duplicate
+    # branches in one unoptimized basic block count only once.
+    if len(incoming) < 3:
+        return ["early returns lack branches to actual shared epilogue"]
+    return []
+
+
+def _packed_static_point(lines):
+    """A real POINT initializer targeting the private backing object."""
+    text = "\n".join(lines)
+    labels = re.findall(r"(?m)^(\$?g):\s*$", text)
+    if len(labels) != 1:
+        return ["missing or ambiguous packed static object g"]
+    label = labels[0]
+    for declaration in re.finditer(r"(?im)^\s*\.(?:globl|global|extern)\s+([^;\n]+)", text):
+        if label in (symbol.strip() for symbol in declaration.group(1).split(",")):
+            return ["packed static object exported or declared external"]
+    if not re.search(r"(?im)^\s*\.word\s+POINT\s+1,"+
+                     re.escape(label)+r",5\s*$",text):
+        return ["missing one-bit POINT initializer at offset 5 in g"]
+    return []
+
+
+CHECKS["gnu-packed-static-point"] = _packed_static_point
 
 
 CHECKS["shared-fixed-epilogue"] = _shared_fixed_epilogue
