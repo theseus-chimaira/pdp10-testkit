@@ -190,6 +190,25 @@ remain unchanged; no full historical replay was performed.
 Evidence: $HOME/tmp/kcc-finalized-v65j.j3OAekiZ/ and
 $HOME/tmp/kcc-finalizer-v65k.3KBHw0lT/.
 
+## Repair increment v65l (2026-11-30)
+
+KCC 51cb6f6 introduces KPCODED v23 streaming finalized regions at
+producer ring overflow. Explicit flushes, including empty flushes,
+close the region. KOPT uses bounded 256-slot windows and its existing
+record-storage union, without crossing semantic barriers. Deleted
+PCODE slots serialize canonically, without stale symbol operands.
+Real producer/consumer regression: 520 slots, ring 64 and 16,
+cross-drain folds, capacity/skip boundaries, hard/empty barriers,
+2 PDP-6 executions and 10 malformed-stream rejections PASS.
+82 phase cases, 32 address executions, v65j/v65k regressions and
+KPCODE format tests PASS. All 392 policy guard keys/statuses remain
+unchanged (132 pass, 260 policy_fail). Native image+BSS words:
+KCC/KCPP 35284, KPARSE 61523, KGEN 61805 (+32), KOPT 28743 (+44).
+Native guest execution and dynamic memory remain unverified. Host
+installed via local.tar.gz. Old native phases must not be mixed with
+v23 streams. No historical failure cells reclassified; KCC 440 and
+2008 unsupported unchanged. Evidence: $HOME/tmp/kcc-cont-v65l.NsEWoKla/.
+
 ## 1. Evidence and provenance
 
 - Testkit: 7cc54461b29218673dc2c0c4672dfa5f84301141.
