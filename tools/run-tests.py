@@ -1048,6 +1048,12 @@ def compile_to_asm(cell, src, asm_path, log_path, bins, extra_options=()):
         # Preserve the original source and full independent array oracle.
         if src == 'tests/todo/generic/960521-1.c':
             extra_kcc = extra_kcc + ['-DSTACK_SIZE=16000']
+        # Enable the original noreturn link oracle only for this test
+        # and optimized KCC profiles. Other tests may assume GCC-only
+        # transformations if the macro is supplied globally.
+        if src in ('tests/todo/generic/builtin-noret-1.c',
+                   'tests/semantic/regression/kcc-noreturn-linkage-v65v.c') and cell['optname'] == 'opt':
+            extra_kcc = extra_kcc + ['-D__OPTIMIZE__=1']
         preprocess_kind = source_directives.get('codegen-kcc-preprocess', [])
         if preprocess_kind:
             kind = preprocess_kind[0]

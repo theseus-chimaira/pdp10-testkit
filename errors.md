@@ -276,6 +276,38 @@ Host installed via local.tar.gz; native images linked and validated,
 not executed. Historical failure cohort unchanged (440/2008).
 Evidence: $HOME/tmp/kcc-stable-v65p.hhWvESxk/.
 
+## KCC noreturn and late static library linkage v65v (2026-11-30)
+
+KCC 39c5f78 adds a typed GNU provisional _exit declaration and
+preserves the plain assembler spelling on compatible late static
+definition in long-name GAS output. No export or external relocation
+is introduced for that local identity. Ordinary explicit conflicts
+and non-library implicit declarations retain existing diagnostics.
+Direct call nodes record proven noreturn contracts (declared
+attribute or compatible GNU external library prototype); optimized
+unreachable suffixes are removed using existing label checks.
+KIR8 and KPCODED v27 require matching consumers; old versions reject.
+All eight original builtin-noret-1.c cells compile/link/execute,
+including the stronger original __OPTIMIZE__ link oracle in four
+optimized profiles. The 22 new companion executions, 144 declaration
+controls, 16 full split-pipeline executions with independent exported
+_exit, two old-version rejects, 224 scope checks, 82 phase identities
+and format checks PASS. The 392 policy guard keys/statuses agree
+(140 pass, 252 policy_fail). Native output can retain unused .extern
+declarations, but no dead-call relocations survive. Actual linking,
+not textual absence of parser-only declarations, is verified.
+Native image+BSS words: KCC/KCPP 35314, KPARSE 62173 (+286),
+KGEN 60641 (+27), KOPT 29798 (+12), BSS unchanged. All native images
+link/DXR validate, not executed. Host staged only in prefix-v65v
+via local.tar.gz; shared v65q untouched.
+Configured KCC actionable failures: 388 (4 compile, 0 link, 252
+policy, 132 other runtime, 0 timeout), unsupported 2008 unchanged.
+Remaining compilation: genuine math.h/pow/floor library support,
+four PDP-6 cells. No other historical cohort reclassification.
+Evidence: $HOME/tmp/kcc-noreturn-v65v.LnbcA6pS/; exact transition
+manifest manifests/PDP10-KCC-NORETURN-REPLAY-20261130-v65v.tsv.
+Dedicated branch kcc-repair-20261130-v65s continues.
+
 ## KCC legacy block-static compatibility v65u (2026-11-30)
 
 KCC 1203151 records parser-only provenance for expired GNU legacy
