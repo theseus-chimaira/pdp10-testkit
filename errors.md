@@ -143,6 +143,30 @@ Remaining historical KCC failures: 440 (38 compile, 8 link,
 unchanged; no historical runtime cohort replayed.
 Evidence: $TMPDIR/kcc-word36-v65h.DxvCkaCk/.
 
+## Repair increment v65i (2026-11-30)
+
+KCC de735e5 restricts truncating effective-address arithmetic folds
+to operations with a typed local word-pointer proof. Full-word integer
+arithmetic must retain 36-bit carry/borrow; the transient proof bit is
+consumed before finalized PCODE. KIR7/KPCODED v22 are unchanged.
+New regression: 32/32 candidate executions PASS; baseline 16/32
+PASS (eight optimized full fixtures fail RH18 linking and eight
+isolated optimized subtraction fixtures execute with wrong results).
+82 integrated/split-phase identities PASS. The same 392 historical
+policy guard cells yield 132 PASS/260 policy_fail on both binaries,
+with identical failing keys/statuses. WORD36 16 executions, 80
+independent linked-word checks, 56 rejections and 72 label-difference
+checks PASS. Host installed through local.tar.gz; prior binary backed
+up. Native phase image+BSS words:
+KCC/KCPP 35284 (+317), KPARSE 61523 (+301), KGEN 61766 (+326),
+KOPT 28721 (+109) compared with v65h. KGEN exceeds the intermediate
+60K static milestone by 326 words. Preserve the 56K target and do
+not claim 64K runtime fit. Native guest execution remains open.
+No original historical failure cohort was marked repaired by this
+new regression. Remaining KCC 440 (38 compile, 8 link, 260 policy,
+133 runtime, 1 timeout); all 2008 unsupported cells unchanged.
+Evidence: $HOME/tmp/kcc-ea-proof-v65i.S0qzQeLd/.
+
 ## 1. Evidence and provenance
 
 - Testkit: 7cc54461b29218673dc2c0c4672dfa5f84301141.
