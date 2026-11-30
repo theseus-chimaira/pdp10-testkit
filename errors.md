@@ -276,6 +276,35 @@ Host installed via local.tar.gz; native images linked and validated,
 not executed. Historical failure cohort unchanged (440/2008).
 Evidence: $HOME/tmp/kcc-stable-v65p.hhWvESxk/.
 
+## KCC legacy block-static compatibility v65u (2026-11-30)
+
+KCC 1203151 records parser-only provenance for expired GNU legacy
+block-static function declarations. A parameterless implicit-int
+definition may supersede an exclusively legacy void(void) declaration
+with a warning; prior callers cannot consume the void result, and
+the external symbol spelling and argument ABI remain unchanged.
+Ordinary extern, visible file-scope declarations, explicit conflicting
+return types, incompatible parameter lists and strict-mode conflicts
+remain errors. No blanket relaxation of function type checks.
+All 22 historical 920625-2.c codegen cells PASS, unchanged source.
+New semantic fixture 22/22 PASS (direct/indirect calls and subsequent
+integer result), 288 GNU/strict diagnostic controls, eight full split
+pipeline executions, 224 scope checks, 320 hidden-prototype checks,
+82 standard phase identities PASS. Policy guard keys/statuses
+unchanged (140 pass, 252 policy_fail). Native words KCC/KCPP 35314,
+KPARSE 61887 (+78), KGEN 60614, KOPT 29786, no BSS change.
+Host staged in isolated prefix-v65u; native linked/DXR validated,
+not executed. KIR7/KPCODED v26 unchanged.
+Configured actionable KCC failures: 396 (12 compile, zero link,
+252 policy, 132 other runtime, zero timeout). Unsupported 2008 unchanged.
+Remaining compilation: 8 implicit _exit/static conflicts and 4
+missing math-library cases. Late static linkage needs a stable
+assembler binding for references already emitted by streaming phases;
+noreturn optimization must be separately verified, not bypassed.
+Evidence: $HOME/tmp/kcc-decl-v65u.YgP5XayJ/; exact transition manifest
+manifests/PDP10-KCC-LEGACY-BLOCKSTATIC-REPLAY-20261130-v65u.tsv.
+Dedicated branch kcc-repair-20261130-v65s continues.
+
 ## KCC wide literal compatibility v65t (2026-11-30)
 
 KCC 25165eb adds diagnosed modulo-71-bit truncation of overflowing
