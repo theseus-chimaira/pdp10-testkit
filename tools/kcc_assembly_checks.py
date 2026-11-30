@@ -18,34 +18,9 @@ def instruction(line):
 
 
 def div_one_scratch(lines):
-    top = dict.fromkeys(("sq", "sr", "uq", "ur"), 0)
-    carry = top.copy()
-    direct = top.copy()
-    fn = ""
-    inside = False
-    for line in lines:
-        m = FUNCTION.match(line)
-        if m and m.group(1) in top:
-            fn = m.group(1)
-            continue
-        if LOOP.match(line):
-            inside = True
-            continue
-        if inside and LOOP_END.match(line):
-            inside = False
-            continue
-        if not inside or fn not in top:
-            continue
-        op, args = instruction(line)
-        if op == "LSH" and re.match(r"[^,]+,-0?43", args):
-            top[fn] += 1
-        if op == "LSH" and re.match(r"[^,]+,-0?42", args):
-            carry[fn] += 1
-        if op == "TLNN" and re.match(r"[^,]+,200000000000", args):
-            direct[fn] += 1
-    return [] if (all(v == 1 for v in top.values())
-                  and carry == {"sq": 3, "sr": 2, "uq": 3, "ur": 2}
-                  and not any(direct.values())) else ["divider carry extraction counts"]
+    bodies=_functions(lines)
+    return [err for name in ("sq","sr","uq","ur")
+            for err in _di_loop_v66a(bodies.get(name,[]),name,name.endswith("r"))]
 
 
 def div_reuse_bit_temp(lines):
@@ -787,43 +762,116 @@ _MACHINE_CHECKS = {"direct-assignment-store", "cheap-optimizer-pass",
 CHECKS["sidiv-shared-edge"] = _sidiv_shared
 
 
+def _di_loop_v66a(body, name, remainder):
+    """Check carry propagation and quotient insertion by actual AC role."""
+    loops = [(i, LOOP.match(line)) for i,line in enumerate(body) if LOOP.match(line)]
+    if len(loops)!=1:
+        return [name+": missing or repeated divider loop"]
+    start=loops[0][0]
+    end=next((i for i in range(start+1,len(body)) if LOOP_END.match(body[i])),None)
+    if end is None:
+        return [name+": missing loop end"]
+    ins=[(op,args.replace(" ","")) for op,args in
+         map(instruction,body[start+1:end]) if op and not op.endswith(":")]
+    def ac(x):
+        return int(x,8)
+    def pair(i,op):
+        if i>=len(ins) or ins[i][0]!=op:
+            raise ValueError(op)
+        return tuple(ac(x) for x in ins[i][1].split(","))
+    try:
+        tmp,nhi=pair(0,"MOVE")
+        assert pair(1,"LSH")== (tmp,-0o43)
+        nlo=pair(3,"LSH")[0]
+        rhi=pair(7,"LSH")[0]
+        rlo=pair(8,"LSH")[0]
+        assert len({tmp,nhi,nlo,rhi,rlo})==5
+        for i,hi,lo in ((2,nhi,nlo),(7,rhi,rlo)):
+            assert pair(i,"LSH")== (hi,1)
+            assert pair(i+1,"LSH")== (lo,1)
+            assert pair(i+2,"SKIPGE")== (lo,)
+            assert pair(i+3,"IORI")== (hi,1)
+            assert pair(i+4,"TLZ")== (lo,0o400000)
+        assert pair(12,"IOR")== (rlo,tmp)
+        assert pair(13,"MOVE")== (tmp,rhi)
+        assert pair(14,"TLC")== (tmp,0o400000)
+        assert [tuple(ac(x) for x in args.split(",")) for op,args in ins if op=="IORI"] == (
+            [(nhi,1),(rhi,1)] if remainder else [(nhi,1),(rhi,1),(nlo,1)])
+        assert sum(op=="LSH" and re.fullmatch(r"[0-7]+,-0*43",args) is not None
+                   for op,args in ins)==1
+    except (ValueError, AssertionError, IndexError):
+        return [name+": wrong carry propagation, scratch reuse or quotient insertion"]
+    return []
+
+
 def _di_register_divider(lines, names, remainder_only=False):
-    """Keep the original helper-loop and pre-loop register residency checks."""
-    errors = []
-    text = "\n".join(lines)
+    """Resident operand pairs, allowing only balanced ABI-preserved saves."""
+    errors=[]
+    bodies=_functions(lines)
     for name in names:
-        match = re.search(r"(?im)^" + re.escape(name) +
-                          r":\s*$([\s\S]*?)(?=^%DIDIV[0-9]+L:|^[A-Za-z_][A-Za-z0-9_]*:|\Z)",
-                          text, re.M)
-        if not match or not re.search(r"(?m)^%DIDIV[0-9]+L:",
-                                      text[match.end():match.end()+100]):
-            # Find loop within this function without assuming a fixed offset.
-            start = re.search(r"(?m)^" + re.escape(name) + r":", text)
-            end = re.search(r"(?m)^%DIDIV[0-9]+L:", text[start.end():]) if start else None
-            if not start or not end:
-                errors.append(name + ": missing register-divider loop")
-                continue
-            segment = text[start.end():start.end()+end.start()]
-        else:
-            segment = match.group(1)
-        if re.search(r"(?im)^\s*(?:PUSH|POP)\s+", segment):
-            errors.append(name + ": stack operation before register divider")
-    if "pressure" in names and not re.search(r"(?m)^pressure:", text):
-        errors.append("high-register-pressure function missing")
-    if remainder_only:
-        current = ""
-        in_loop = False
-        for line in lines:
-            label = re.match(r"^(sr|ur):", line)
-            if label:
-                current = label.group(1)
-            if re.match(r"^%DIDIV[0-9]+L:", line):
-                in_loop = True
-            elif re.match(r"^%DIDIV[0-9]+NS:", line):
-                in_loop = False
-                current = ""
-            if in_loop and current in ("sr", "ur") and re.match(r"^\s*IORI\s+", line):
-                errors.append(current + ": discarded quotient state updated")
+        body=bodies.get(name,[])
+        start=next((i for i,line in enumerate(body) if LOOP.match(line)),None)
+        if start is None:
+            errors.append(name+": missing register-divider loop")
+            continue
+        saves=[]
+        restored=[]
+        for i,line in enumerate(body):
+            op,args=instruction(line)
+            args=args.replace(" ","")
+            if op in ("PUSH","POP"):
+                m=re.fullmatch(r"0*17,0*([0-7]+)",args)
+                reg=int(m[1],8) if m else -1
+                if reg not in (0o10,0o11,0o12,0o13,0o14,0o16):
+                    errors.append(name+": operand spill or invalid preserved save")
+                elif op=="PUSH" and i<start and reg not in saves:
+                    saves.append(reg)
+                elif op=="POP" and i>start:
+                    restored.append(reg)
+                else:
+                    errors.append(name+": unexpected stack operation")
+            elif "(17)" in args:
+                # The fixed epilogue may restore AC16 via MOVE/SUB.
+                if (i>start and op=="MOVE" and
+                        re.fullmatch(r"0*16,0+\(0*17\)",args)):
+                    restored.append(0o16)
+                else:
+                    errors.append(name+": reconstructed stack argument or spill")
+            elif op=="PUSHJ" or (op in ("ADD","SUB","ADJSP") and
+                    re.match(r"0*17,",args) and
+                    not (i>start and re.fullmatch(r"(?:0*17,-0*1|0*17,\[0*1,,0*1\])",args))):
+                errors.append(name+": unexpected stack allocation or helper")
+        if restored!=saves[::-1]:
+            errors.append(name+": unbalanced preserved-register saves")
+        # A balanced empty save list is not sufficient. Every clobbered
+        # preserved AC must be saved before its first write.
+        live_saves=set()
+        writes={"MOVE","MOVEI","SETZ","LSH","ASH","TLC","TLZ","AND",
+                "ANDI","IOR","IORI","XOR","MOVN","SUBI","ADD","SUB","IDIV","SOJG"}
+        for line in body:
+            op,args=instruction(line)
+            args=args.replace(" ","")
+            m=re.fullmatch(r"0*17,([0-7]+)",args)
+            if op=="PUSH" and m:
+                live_saves.add(int(m[1],8))
+            elif op=="POP" and m:
+                live_saves.discard(int(m[1],8))
+            elif op in writes:
+                m=re.match(r"^([0-7]+),",args)
+                if m:
+                    reg=int(m[1],8)
+                    if reg in (0o10,0o11,0o12,0o13,0o14,0o16) and reg not in live_saves:
+                        errors.append(name+": unsaved preserved scratch AC")
+                    if op=="MOVE" and reg==0o16 and re.fullmatch(r"0*16,0+\(0*17\)",args):
+                        live_saves.discard(reg)
+        if live_saves:
+            errors.append(name+": preserved AC not restored")
+        # Confirm actual loop starts with the original numerator pair.
+        first=[(op,args.replace(" ","")) for op,args in
+               map(instruction,body[start+1:]) if op]
+        if len(first)<4 or not re.fullmatch(r"[0-7]+,0*1",first[0][1]) or not re.fullmatch(r"0*2,1",first[3][1]):
+            errors.append(name+": numerator not resident in incoming pair")
+        errors.extend(_di_loop_v66a(body,name,name.endswith("r")))
     return errors
 
 
@@ -1046,3 +1094,34 @@ def _wide_mul_ac_operands_v65z(lines):
 
 
 CHECKS["dimode-mul-ac-operands-v65z"] = _wide_mul_ac_operands_v65z
+
+def _div_single_sign_v66a(lines):
+    bodies=_functions(lines)
+    errors=[]
+    for name in ("q","r"):
+        body=bodies.get(name,[])
+        n=next((i for i,line in enumerate(body) if re.fullmatch(r"%DIDIV[0-9]+N:",line)),None)
+        d=next((i for i,line in enumerate(body) if re.fullmatch(r"%DIDIV[0-9]+D:",line)),None)
+        if n is None or d is None or n>=d:
+            errors.append(name+": missing signed magnitude conversion")
+            continue
+        ins=[(op,args.replace(" ","")) for op,args in map(instruction,body[:d]) if op]
+        # Capture both extracted signs and their conditional branches.
+        extracts=[]
+        for i,(op,args) in enumerate(ins):
+            if op=="LSH" and re.fullmatch(r"[0-7]+,-0*43",args):
+                extracts.append((i,int(args.split(",")[0],8)))
+        if len(extracts)!=2 or extracts[0][1]==extracts[1][1]:
+            errors.append(name+": missing separate sign extraction")
+            continue
+        (i,sgn),(j,tmp)=extracts
+        xor=[args for op,args in ins if op=="XOR"]
+        if xor!=([("%o,0%o"%(sgn,tmp))] if name=="q" else []):
+            errors.append(name+": wrong quotient/remainder sign combination")
+        tail="\n".join(body[d:])
+        if not re.search(r"(?im)^\s*JUMPE\s+0*"+format(sgn,"o")+r",%DIDIV[0-9]+M"+("Q" if name=="q" else "R")+r"$",tail):
+            errors.append(name+": result sign not restored from numerator sign state")
+    return errors
+
+
+CHECKS["dimode-div-single-sign-v66a"]=_div_single_sign_v66a

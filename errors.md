@@ -276,6 +276,36 @@ Host installed via local.tar.gz; native images linked and validated,
 not executed. Historical failure cohort unchanged (440/2008).
 Evidence: $HOME/tmp/kcc-stable-v65p.hhWvESxk/.
 
+## KCC terminal wide division and remainder v66a (2026-11-30)
+
+KCC b979f4c recognizes a single terminal return of DIV/MOD
+with distinct wide identifiers, allowing the existing read-once,
+unmodified, fully register-passed pair consumption path. Does not
+extend the general direct-use whitelist: repeated operations can
+invoke runtime helpers. Divider scratch preservation unchanged.
+Four historical policies now distinguish mandatory preserved
+scratch saves from operand reconstruction, verify carry transfer
+and temporary reuse by AC role, exclude quotient insertion from
+remainder loops, and check signed quotient/remainder sign state.
+450 broader semantic cells (406 executions, 44 compile_only),
+22 new numerical profiles (60 independent signed/unsigned vector
+rows), 10 mixed GCC/KCC ABI executions, 24 assembly positives,
+80 rejected mutations, 16 helper fallback checks, 16 actual split
+executions, 82 phase identities and declared-oracle audit PASS.
+392 replay: 204 pass, 188 fail, 32 exact recoveries, 360 unchanged
+assemblies, 32 changed, no new failures. Actual DOBJ four-function
+divider text PDP-6/KA10 opt 353 -> 276, KI10 341 -> 276, KS10
+339 -> 275 words. Necessary scratch saves retained. Native
+image+BSS words 35307/62263/60675/29775; KPARSE +121, others
+unchanged. All native images link/DXR validate; complete native
+compiler execution and peak memory unverified.
+Remaining actionable historical failures: 320 (188 policy across
+65 sources, 30 optimized/158 unoptimized; 132 runtime; zero
+compile/link/timeout). Unsupported 2008 unchanged. No full matrix
+rerun. Isolated prefix-v66a only; branch kcc-repair-20261130-v65s.
+Evidence: $HOME/tmp/kcc-wide-div-v66a.PnyOcSiq/; manifest
+manifests/PDP10-KCC-WIDE-DIV-REPLAY-20261130-v66a.tsv.
+
 ## KCC wide multiply result pair v65z (2026-11-30)
 
 KCC 7256bb1 accumulates the two full-MUL cross products in the
