@@ -34,6 +34,39 @@ KGEN 61203, KOPT 28547. These are historical measurements, not a new
 measurement of e3d97f9. Native execution on a 256K configuration passed
 the documented limited probes; 64K execution and peak memory are open.
 
+## GCC preprocessing integer precision repair (2026-12-01)
+
+Compiler 85f08b37. The cpplib expression evaluator formerly used
+one host integer, losing values above 64 bits. Two unsigned host
+words now implement target-width arithmetic, comparisons, shifts,
+literal conversion and overflow detection. Native 71-bit and
+explicit raw 72-bit modes use their respective intmax/uintmax
+representations. The driver forwards the raw option through
+preprocessing-only paths. Unevaluated operands preserve their
+signedness, and logical negation produces a signed value.
+
+Original c99-float-limits-v1.c: 44 compile_fail -> 44 pass.
+New gcc-cpp-wide-limits-v1.c: 44 compile_fail -> 44 pass.
+All 88 cells pass on the installed compiler with staged assembly
+identity. Independent host checker: 66436 exact truth values,
+56 diagnostic probes and two integrated/separate driver parity
+pairs pass staged and installed. The baseline checker fails.
+All 528 adjacent guards pass both before and after with identical
+assembly and unchanged measured linked image/BSS sizes.
+Existing pragma round-trip checker passes. Inventory and script
+ownership clean. No full testkit sweep.
+
+Original 679-outcome baseline: 547 recovered, 132 remain queued
+(44 each _Bool bitfield constraints, stdint.h and UCN identifiers).
+The 44 new regression recoveries are outside that baseline.
+No other failure cohorts freshly replayed.
+
+Installed cc1 SHA256:
+0101a6a6680120686125dade39dc457d291d0bdc3e31a39509f878b531e23cf9.
+Replay: manifests/PDP10-GCC-CPP-INTEGER-20261201-v1.tsv.
+Raw evidence: $HOME/tmp/gcc-cpp-integer-v1.FocFjU.
+No raw-72-bit guest execution, peak RAM or speed acceptance claim.
+
 ## GCC C99 VLA, restrict and parameter entry repair (2026-12-01)
 
 Compiler 0176875f. Strict C99 permits variable array extents; bracket
