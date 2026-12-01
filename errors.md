@@ -34,6 +34,25 @@ KGEN 61203, KOPT 28547. These are historical measurements, not a new
 measurement of e3d97f9. Native execution on a 256K configuration passed
 the documented limited probes; 64K execution and peak memory are open.
 
+## C99 _Pragma and shared pragma repair (2026-12-01, v66k)
+
+KCC e4c882f: strict _Pragma syntax and final macro-rescan execution;
+correct destringization and deferred expansion, no PP stream changes.
+Repaired first-header include-once cache reset, unknown pragma prefix
+matching, bounded legacy title parsing, request_library null-output
+crash and accidental text token concatenation. Existing STDC floating
+control semantics and legacy split pragma transport not expanded.
+Two new strict fixtures (22 semantic + 22 negative), final guard
+316/316, policy 282/282, 673 negative controls, phase gate 90/90.
+Text test including 12 malformed cases passes; direct and operator
+include-once produce identical integrated/KCPP/KCC1 assembly. Matrix
+43578 -> 43622; no existing matrix rows or GCC registrations changed.
+Inventory/ownership zero errors. All five native DXRs validate;
+KCC/KCPP +273 words, no BSS growth, other phases unchanged. Stage
+73 files identical to tested prefix. Full sweep, shared installation
+and native RAM remain outstanding. Evidence:
+$HOME/tmp/kcc-pragma-v66k-20261201-v1.CQvCAz.
+
 ## C99 digraph and macro repair (2026-12-01, v66j)
 
 KCC 63553a1: all six digraphs in C99 and extension modes; exact spelling
