@@ -1068,7 +1068,8 @@ def compile_to_asm(cell, src, asm_path, log_path, bins, extra_options=()):
     # compilers in the same strict language mode.
     c99 = (src in C99_DUAL_SOURCES or
            (cell['compiler'] == 'gcc' and
-            src == 'tests/semantic/regression/kcc-c99-pragma-v66k.c'))
+            src in ('tests/semantic/regression/kcc-c99-pragma-v66k.c',
+                    'tests/semantic/regression/kcc-c99-inline-linkage-v66m.c')))
     compiler_headers_only = src in C99_HEADER_PROBES
     if cell['compiler'] == 'kcc':
         source_directives = directives(ROOT / src)

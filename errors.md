@@ -34,6 +34,45 @@ KGEN 61203, KOPT 28547. These are historical measurements, not a new
 measurement of e3d97f9. Native execution on a 256K configuration passed
 the documented limited probes; 64K execution and peak memory are open.
 
+## GCC ISO C99 inline linkage and installed DAS verification (2026-12-01)
+
+Compiler d17ef680. ISO C99/GNU99 file-scope declaration provenance
+determines whether an inline definition supplies external code.
+Pending bodies reuse the deferred-function queue until end of file.
+Lexical body references and modifiable static objects are recorded
+before expression folding, then diagnosed if the definition remains
+inline-only. Invalid inline specifiers on nonfunction declarations,
+including empty tag declarations, are diagnosed. GNU89 policy is
+unchanged.
+
+396 focused matrix cells: 77 pass, 55 link_fail and 264
+unexpected_compile_success before; all 396 pass staged and installed.
+Includes 44 newly admitted GCC profiles of the extended shared
+inline fixture. Separate-TU contract: 0/44 before, 44/44 staged and
+installed, with actual missing and duplicate provider rejection.
+112 exact emission/diagnostic probes pass staged and installed.
+All 24 GNU89 comparison assemblies are identical. Adjacent guards:
+225 pass -> pass, all assembly-identical, and 44 compile_fail ->
+compile_fail in c99-constraint-valid-types-v1.c (restrict and VLA).
+All measured paired image and BSS sizes unchanged.
+
+The installed DAS 0be5de8 independently resolves all 44 earlier
+GCC identifier failures, with byte-identical assembly. No DAS source
+or binary changes in this task. Original 679-outcome baseline:
+327 recovered, 352 remain queued. This includes 231 additional
+original inline/constraint outcomes and 44 DAS-dependent outcomes;
+132 additional inline matrix failures outside that baseline recovered.
+The 44 newer valid-types guard failures are separate. No full sweep.
+
+Installed cc1 SHA256:
+e5aebf0f5cc0e88c52d0aac22ad181af474a473f224f535d020635680477352b.
+Evidence: manifests/PDP10-GCC-C99-INLINE-20261201-v1.tsv,
+PDP10-GCC-C99-INLINE-LINKAGE-20261201-v1.tsv and
+PDP10-GCC-DAS-INSTALLED-IDENTIFIERS-20261201-v1.tsv.
+Raw evidence: $HOME/tmp/gcc-inline-repair-v1.AgoNxs.
+Parameter-declarator reference constraints and complete C99
+conformance remain unverified; prioritize strict VLA/restrict next.
+
 ## GCC stack narrow-array address repair v1 (2026-12-01)
 
 Compiler 1a5f5a25. The invalid nested XEXP on SUBREG(REG) and the
