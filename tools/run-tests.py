@@ -1044,10 +1044,22 @@ def remove_selected_cells(outroot, semantic_cells, codegen_cells):
     return removed
 
 
+# The dual-compiler C99 contract is explicit. Never use support headers
+# to supply a missing mandatory header in a conformance probe.
+C99_DUAL_SOURCES = frozenset(
+    line.split('\t')[1] for line in
+    (ROOT / 'manifests/PDP10-C99-DUAL-COMPILER-20261201-v1.tsv').read_text().splitlines()[1:])
+C99_HEADER_PROBES = frozenset('tests/semantic/c99/c99-'+name+'-v1.c' for name in
+    ('float-limits','stddef','stdarg','stdbool-iso646','stdint','ucn-literal'))
+
 def compile_to_asm(cell, src, asm_path, log_path, bins, extra_options=()):
+    c99 = src in C99_DUAL_SOURCES
+    compiler_headers_only = src in C99_HEADER_PROBES
     if cell['compiler'] == 'kcc':
         source_directives = directives(ROOT / src)
         extra_kcc = source_directives.get('codegen-kcc-extra', [])
+        if c99:
+            extra_kcc = extra_kcc + ['-Pc99']
         # The unchanged entry/exit profiling test requires real hooks.
         # This is an explicit test compile option, not an optimization.
         if src in ('tests/semantic/upstream/extensions/eeprof-1.c',
@@ -1153,6 +1165,8 @@ def compile_to_asm(cell, src, asm_path, log_path, bins, extra_options=()):
         # just as the KCC preprocessor tests do.  Do not use KCC flags:
         # the two compiler command lines have independent contracts.
         extra_gcc = directives(ROOT / src).get('codegen-gcc-extra', [])
+        if c99:
+            extra_gcc = extra_gcc + ['-std=iso9899:1999', '-pedantic-errors', '-ffreestanding']
         if src == 'tests/semantic/upstream/extensions/eeprof-1.c':
             extra_gcc = extra_gcc + ['-finstrument-functions', '-D__pdp10__']
         # Historical batch06 runtime tests require ISO C99. Keep the
@@ -1177,6 +1191,8 @@ def compile_to_asm(cell, src, asm_path, log_path, bins, extra_options=()):
                str(ROOT / src), '-o', str(asm_path)]
     else:
         raise RuntimeError('unsupported compiler family: %s' % cell['compiler'])
+    if compiler_headers_only:
+        cmd = [arg for arg in cmd if not arg.startswith('-I' + str(ROOT / 'support'))]
     rc = run_cmd(cmd, compile_dir if cell['compiler'] == 'kcc' else ROOT,
                  log_path, timeout=COMPILE_TIMEOUT)
     if cell['compiler'] == 'kcc' and rc == 0 and kcc_output.is_file():

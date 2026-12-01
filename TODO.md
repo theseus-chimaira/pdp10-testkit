@@ -20,6 +20,16 @@ review of remaining unsupported portable obligations and the separate
 stale-test purge are outstanding. See the exact replay manifest and
 pdp10-doc/TOOLCHAIN/KCC-FREESTANDING-C99-20261201-V1.MD.
 
+**Shared C99 conformance (2026-12-01):** 43 active sources, 2838
+matrix cells plus 66 separate-unit profiles, both compilers in strict
+freestanding C99. New compiler/assembler failures are recorded in
+errors.md and the exact C99 result manifests. Prioritize DAS identifier
+collision and GCC pragma ICE, then strict C99 semantic/constraint
+repairs and UCN/translation-limit work. Keep both compiler columns
+active for every shared obligation; inventory checks enforce this.
+Add new shared semantic/negative tests for each subsequent feature.
+The selected translation-limit cases are not exhaustive.
+
 **Active extended-address work (v56):** see
 `TODO-EXTENDED-ADDRESSING-v56.md`. GCC and KCC C toolchains only;
 shared host tool prerequisites as needed, no DAIMOS implementation.

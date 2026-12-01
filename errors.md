@@ -34,6 +34,45 @@ KGEN 61203, KOPT 28547. These are historical measurements, not a new
 measurement of e3d97f9. Native execution on a 256K configuration passed
 the documented limited probes; 64K execution and peak memory are open.
 
+## Shared ISO C99 conformance replay (2026-12-01, v1)
+
+KCC v66m eb4fd62 private prefix, installed GCC 3.2 20020416
+(experimental). 43 selected sources in 25 categories, 30 new sources;
+13 reused. Strict C99 mode on both compilers, GCC -ffreestanding and
+-pedantic-errors, real compiler headers for mandatory-header probes.
+2838/2838 scheduled matrix cells completed, plus 66 separate-unit
+linkage profiles. KCC 726 pass, 154 compile_fail, 66 unexpected compile
+success (946 total). GCC 1265 pass, 264 compile_fail, 264 unexpected
+compile success, 44 compiler_ice, 11 link_fail, 44 run_fail (1892 total).
+847 matrix failures; no incomplete cells. The 44 GCC identifier-limit
+run_fail cells are actually DAS duplicate-symbol failures after name
+truncation, not executed guest failures. Fix assembler/compiler defects
+first. KCC 22/22 and GCC 0/44 multi-unit links; GCC emits duplicate
+external definitions. Both positive/negative provider link controls
+require the specific symbol diagnostic. GCC pragma ICE reduces to
+TWICE(DO(unknown_pragma)) with DO(x) _Pragma(#x), TWICE(x) x x.
+
+Other KCC gaps: strict address-of-array in base_vla.c, trigraphs,
+UCN identifiers/narrow literals, 63-character internal identifiers,
+127 macro parameters/arguments (current 40), conditional nesting
+(current limit reached at 49), VLA compound-literal rejection,
+non-pointer restrict rejection, empty inline tag diagnostics.
+Other GCC gaps: strict VLA diagnostics still cite C89, prototype [*],
+ISO inline definitions/constraints, missing stdint.h, integer-limit
+preprocessor evaluation, UCN identifiers, Boolean bitfield diagnostics.
+Generic negative cells check rejection rather than exact diagnostic;
+a negative PASS alone does not establish that the intended constraint
+was diagnosed. No compiler or assembler repair in this test-admission
+increment; retain every failing cell as an active obligation.
+
+700 additional KCC and 1772 additional GCC cells admitted; KCC matrix
+44476 active cells. Versioned contracts and exact results:
+manifests/PDP10-C99-DUAL-COMPILER-20261201-v1.tsv,
+manifests/PDP10-C99-DUAL-RESULTS-20261201-v1.tsv,
+manifests/PDP10-C99-DUAL-LINKAGE-RESULTS-20261201-v1.tsv.
+Evidence: $HOME/tmp/c99-dual-compiler-20261201-v1.wPCEM0.
+Inventory/ownership clean. No shared install or full matrix sweep.
+
 ## ISO C99 inline linkage increment (2026-12-01, v66m)
 
 KCC eb4fd62: all file-scope declarations determine external emission in
