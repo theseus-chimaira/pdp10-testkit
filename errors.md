@@ -34,6 +34,36 @@ KGEN 61203, KOPT 28547. These are historical measurements, not a new
 measurement of e3d97f9. Native execution on a 256K configuration passed
 the documented limited probes; 64K execution and peak memory are open.
 
+## GCC stack narrow-array address repair v1 (2026-12-01)
+
+Compiler 1a5f5a25. The invalid nested XEXP on SUBREG(REG) and the
+inconsistent native narrow-array field coordinates were repaired.
+Native 6/7/8-bit member arrays use declared physical coordinates,
+with word alignment where required by native byte-pointer stepping.
+Seven/eight-bit array extents include native word-tail padding.
+The static constructor uses the same coordinates and emits aligned
+relocatable fields through the normal constant emitter.
+
+Original stackvar-pointers.c: 36 compiler_ice -> 36 compile_only
+with unchanged source, profiles, and test oracle. New runtime
+gcc-stack-narrow-array-v1.c: 44 compiler_ice -> 44 pass;
+gcc-stack-narrow-reloc-v1.c: 44 run_fail -> 44 pass.
+All 124 cells pass on the installed compiler with staged assembly
+identity. Adjacent guards: 524 runtime pass and 72 compile_only
+on both compilers. 560 guard assemblies identical; the 36 changed
+runtime-struct-subword images shrink by 17..22 words. Relocation
+regression image change 0..+1 words; measured BSS unchanged.
+
+Installed cc1 SHA256:
+f91b03d1da362510988b7ee9d6d141e791b12c37e5d4d39c37c4c077f299c5d1.
+Replay: manifests/PDP10-GCC-STACK-NARROW-ARRAY-20261201-v1.tsv.
+Raw evidence: $HOME/tmp/gcc-stack-aggregate-v1.sYqsF7.
+Physical narrow-array record offsets may change; rebuild affected
+translation units together. No general ABI, extended-section,
+peak RAM, or timing acceptance. No full testkit sweep.
+The separately installed DAS repair requires its own GCC replay;
+the new stack repair does not alter the original 679-outcome count.
+
 ## GCC B11 stdio and stack-address repair v1 (2026-12-01)
 
 Compiler c79fac2f. Target-format diagnostics and printf/fprintf/fputs
