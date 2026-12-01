@@ -34,6 +34,49 @@ KGEN 61203, KOPT 28547. These are historical measurements, not a new
 measurement of e3d97f9. Native execution on a 256K configuration passed
 the documented limited probes; 64K execution and peak memory are open.
 
+## GCC C99 VLA, restrict and parameter entry repair (2026-12-01)
+
+Compiler 0176875f. Strict C99 permits variable array extents; bracket
+[*] has a complete symbolic prototype-only extent, not an omitted
+bound or invented count. Each prospective parameter list owns its
+pending size expressions. Only the defining list restores them for
+execution, and function signature types normalize nonconstant bounds
+without losing the actual parameter object's dimensions. The C99
+composite type prefers constant, actual runtime, symbolic prototype,
+then incomplete extents. Deferred ISO inline providers retain their
+entry bounds, and parameter-declarator internal-linkage references
+are recorded before folding. Restrict on array typedefs qualifies
+the elements; invalid restrict uses remain rejected. Invalid VLA
+array compound literals are rejected before creating a temporary
+object. Invalid local [*] recovery and the symbolic extent tree walk
+were corrected before final acceptance.
+
+792 focused cells: 484 pass, 220 compile_fail, 44 compiler_ice and
+44 unexpected_compile_success before; all 792 pass staged and
+installed. Includes 132 original strict VLA cells, 44 original [*]
+negative cells, 44 valid-types guard failures, 44 multidimensional
+compound-literal ICEs and 44 newly admitted entry regression cells.
+118 exact C99/GNU99/C89 diagnostic and type probes pass staged and
+installed. Existing VLA switch checker 608/608 and inline checker
+112/112 pass staged. All 484 adjacent guards pass both before and
+after (352 positive assemblies identical and 132 negative passes).
+Measured guard linked image and BSS sizes unchanged. No paired
+successful runtime images in the target cohort before the repair.
+Inventory and ownership clean. No full testkit sweep.
+
+Original 679-outcome baseline: 503 recovered, 176 remain queued.
+The 132 additional recoveries in this repair are outside the original
+baseline. Remaining original cohorts: preprocessing integer limits,
+_Bool bitfield constraints, stdint.h and UCN identifiers (44 each).
+No other failure cohorts freshly replayed.
+
+Installed cc1 SHA256:
+343cf9467b727efa8b05fcc32e0cf53cdb46353984a7a9abfa3eb0adbb4db19a.
+Replay: manifests/PDP10-GCC-C99-VLA-20261201-v1.tsv.
+Raw evidence: $HOME/tmp/gcc-vla-repair-v1.sssrJS.
+No complete C99 conformance, nested GNU function VLA, extended-section,
+peak RAM or speed acceptance claim.
+
 ## GCC ISO C99 inline linkage and installed DAS verification (2026-12-01)
 
 Compiler d17ef680. ISO C99/GNU99 file-scope declaration provenance
