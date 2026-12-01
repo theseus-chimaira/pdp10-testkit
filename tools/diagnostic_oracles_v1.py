@@ -95,23 +95,10 @@ def validate_registry(rows, matrix=None):
             except ValueError as error:
                 problems.append(str(error))
     if matrix is not None:
-        registered = {r['test']: r for r in matrix}
-        for source, compilers in owned.items():
-            row = registered.get(source)
-            if row is None or not row['group'].startswith('diagnostic'):
-                problems.append('unregistered diagnostic source: ' + source)
-                continue
-            for col, value in row.items():
-                if col in ('test', 'name', 'group') or value not in (
-                        'diagnostic', 'pending', 'fail', 'ok', 'error', 'timeout'):
-                    continue
-                compiler = 'gcc' if '_gcc_' in col else 'kcc'
-                if compiler not in compilers:
-                    problems.append('registered without compiler oracle: ' +
-                                    source + ' ' + col)
-        for source, row in registered.items():
-            if row['group'].startswith('diagnostic') and source not in owned:
-                problems.append('diagnostic matrix row missing oracle: ' + source)
+        for row in matrix:
+            if row['test'] in owned or row['group'].startswith('diagnostic'):
+                problems.append('diagnostic source belongs to special suite: '
+                                + row['test'])
     return problems
 
 

@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Host-only contract checks for pinned GCC and KCC diagnostic oracles.
-
-No compiler invocation. The selected five-cell integration pilot is
-recorded separately and is not run from the host verification subgroup.
-"""
+"""Standalone diagnostic suite: host policy checks and five compiler probes."""
 
 import csv
 import importlib.util
@@ -65,21 +61,11 @@ def check_registry():
     require(len(by_source) == 3 and
             sum(len(c) for c in by_source.values()) == 4,
             'incorrect original-source ownership')
-    # A missing original source or a removed KCC cross-compiler diagnostic
-    # must not become unobserved when a new fixture is registered.
-    expected = {
-        'tests/diagnostic/gcc-historical-v1/cpp-19990413-1.c':
-            ('pdp6','pdp6_gcc_o0'),
-        'tests/diagnostic/gcc-historical-v1/return-type-1.c':
-            ('pdp6_gcc_o1',),
-        'tests/diagnostic/gcc-historical-v1/unused-1.c':
-            ('pdp6_gcc_o1',)}
-    for row in registered:
-        if row['test'] not in expected:
-            continue
-        actual={k for k,v in row.items() if v=='pending'}
-        require(actual == set(expected[row['test']]),
-                'diagnostic profile assertion silently changed: '+row['test'])
+    require(by_source == {
+        'tests/diagnostic/gcc-historical-v1/cpp-19990413-1.c': {'gcc', 'kcc'},
+        'tests/diagnostic/gcc-historical-v1/return-type-1.c': {'gcc'},
+        'tests/diagnostic/gcc-historical-v1/unused-1.c': {'gcc'},
+    }, 'diagnostic compiler coverage changed')
     return rows
 
 
@@ -184,6 +170,35 @@ def check_runner_wiring(r, temporary):
             'diagnostic runner dropped original GCC command options')
 
 
+def run_compiler_probes(r, rows, outroot):
+    """Retain the original five checks outside matrix scheduling."""
+    profiles = r.all_profiles()
+    cases = []
+    for source, compiler in sorted({(x['source'], x['compiler']) for x in rows}):
+        opts = ('opt', 'noopt') if compiler == 'kcc' else (
+            ('o0',) if source.endswith('cpp-19990413-1.c') else ('o1',))
+        for opt in opts:
+            selected = [p for p in profiles if p['compiler'] == compiler
+                        and p['machine'] == 'pdp6' and p['family'] == 'native'
+                        and p['optname'] == opt]
+            require(len(selected) == 1, 'diagnostic profile unavailable')
+            cases.append((source, dict(selected[0], kind='diagnostic')))
+    require(len(cases) == 5, 'diagnostic probe count changed')
+    r.setup_prefix_env({'gcc', 'kcc'})
+    bins = {name: r.find_one(name) for name in ('gcc', 'kcc')}
+    failures = []
+    for idx, (source, cell) in enumerate(cases, 1):
+        status = r.run_diagnostic_cell(idx, len(cases), source, cell,
+                                       outroot, bins)
+        print('%s %s: %s' % (source, cell['profile'], status), flush=True)
+        if status != 'pass':
+            failures.append((source, cell['profile'], status))
+            row = r.read_cell_status(outroot, source, cell)
+            if row and row.get('report'):
+                print(Path(row['report']).read_text(errors='replace'))
+    require(not failures, 'diagnostic compiler failures: ' + repr(failures))
+
+
 def main():
     rows=check_registry()
     check_decisions(rows)
@@ -193,8 +208,9 @@ def main():
     with tempfile.TemporaryDirectory(prefix='diagnostic-oracles-v1-',
                                      dir=temporary) as path:
         check_runner_wiring(r,Path(path))
+        run_compiler_probes(r,rows,Path(path) / "probes-v1")
     print('Diagnostic oracles v1: PASS (3 original sources, 4 compiler '
-          'oracles, line/severity/options mutations, runner checkpoints)')
+          'oracles, line/severity/options mutations, five real compiler probes)')
 
 
 if __name__=='__main__':

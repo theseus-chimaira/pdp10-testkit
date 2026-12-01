@@ -678,6 +678,11 @@ For named DAS groups use `das-fast`, `das`, or `das-native`.
 The independent PDP10-TOOLS suite is sourced from `../pdp10-tools`;
 it is not silently replaced by `DAIMOS/tools/host`.
 
+Source-located warning and error-message assertions are special tests,
+not compiler matrix cells. Run them with
+`./run-misc-tests.sh run-id test-diagnostic-oracles-v1`.
+Ordinary negative compilation tests remain in the matrix.
+
 ## Directory ownership
 
 | Location | Purpose |

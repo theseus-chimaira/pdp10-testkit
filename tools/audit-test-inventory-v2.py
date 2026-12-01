@@ -41,6 +41,9 @@ REQUIRED_ACTIVATIONS = frozenset(("active", "deferred", "removed",
 # executed by an owning registered script/source; they must not be scheduled
 # as independent main programs.  Keep this map strict so new orphans fail.
 SUPPORT_SOURCE_OWNERS = {
+    "tests/diagnostic/gcc-historical-v1/cpp-19990413-1.c": "tools/test-diagnostic-oracles-v1.py",
+    "tests/diagnostic/gcc-historical-v1/return-type-1.c": "tools/test-diagnostic-oracles-v1.py",
+    "tests/diagnostic/gcc-historical-v1/unused-1.c": "tools/test-diagnostic-oracles-v1.py",
     "tests/validation/gcc-soja-label-v67g/cindfiles.c":
         "misc/validation/test-gcc-soja-label-v67g.sh",
     "tests/semantic/regression/gcc-return-pc-local-v60o.c":
