@@ -181,6 +181,23 @@ after its recorded repair/oracle transitions, not a full-suite
 pass claim. GCC's active repair priorities are tracked in
 pdp10-gcc/gccerrors.md.
 
+## KCC v66r translation limits (2026-12-01)
+
+KCC 9a8f4e8: 127 macro parameters, 63 conditional groups, full ABI call
+argument collection; no silent 64-argument cutoff. Five focused shared
+fixtures 330/330 (KCC 110, GCC 220); original 44 KCC failures resolved.
+Three new shared sources, manifest v6 has 65 sources/4290 cells.
+Final KCC replay 1386/1430: 44 compile_fail only (UCN identifier and
+narrow UCN, 22 each). No ICE, runtime failure or unexpected success.
+Exact evidence PDP10-C99-KCC-REPLAY-20261201-v66r.tsv and
+PDP10-C99-LIMITS-20261201-v66r.tsv. Pre-final allocation-error-path-only
+change guard 1322/1322; final policy 282/282, 673 negative controls;
+phase identity 118/118, inline and identifier links 24/24 each,
+constraint diagnostics 180/180, limit overflow cross 20/20 and hosted
+integrated/KCPP 40/40. C-SIX gate passes. Five native DXRs validate;
+native guest execution/peak RAM unverified. GCC implementation untouched.
+Evidence: $HOME/tmp/kcc-limits-v66r-20261201-v1.3UsDVu.
+
 ## Installed KCC v66q checkpoint (2026-12-01)
 
 KCC 8c89974 and matching DAS/DAS2 0be5de8 installed. All 81 staged
