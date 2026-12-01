@@ -34,6 +34,33 @@ KGEN 61203, KOPT 28547. These are historical measurements, not a new
 measurement of e3d97f9. Native execution on a 256K configuration passed
 the documented limited probes; 64K execution and peak memory are open.
 
+## GCC B11 stdio and stack-address repair v1 (2026-12-01)
+
+Compiler c79fac2f. Target-format diagnostics and printf/fprintf/fputs
+folds use logical target characters instead of raw host storage.
+Reload now canonicalizes stack-address MOVEI RTL before post-reload
+register propagation, retaining the distinction from the full AC17
+pushdown word. All eight historical B11 failures recovered; all 12
+historical stdio cells and 44 new gcc-stdio-fold-v1 cells pass staged
+and installed with exact output transcripts. The host diagnostic
+checker passes and rejects previously misinterpreted formats.
+
+596 adjacent cells: 560 pass -> pass, 36 compiler_ice -> compiler_ice
+in the existing stackvar-pointers.c guard. All 445 identical positive
+assemblies and all 115 changed positive assemblies executed
+successfully on both builds. This separately reproduced P0 crash
+is in pdp10_expand_ADDR_EXP (pdp10.c:18737, stack_struct_char7);
+it is not a regression from B11. Preserve all affected cells and
+investigate before the remaining C99 source work. No full sweep.
+
+Guard image size deltas 0..+3 words, BSS unchanged. Historical stdio
+image deltas: opt-1 -9..0, opt-2 -25..-2, opt-3 +49..+113.
+The new stdio regression gains 19..48 image words. BSS unchanged;
+no peak stack or timing measurement. Installed cc1 matches staged:
+93e090f90ecbcaabe550940e63f7c7adf1f7f577a8cd4ca73e8f9f73c0a0436a.
+Evidence: manifests/PDP10-GCC-B11-STDIO-20261201-v1.tsv and
+$HOME/tmp/gcc-b11-repair-v1.COSbwU.
+
 ## GCC _Pragma repair v1 (2026-12-01)
 
 Compiler a8a4f830: isolate directive execution from the suspended

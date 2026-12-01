@@ -37,6 +37,7 @@ GCC_CONSOLE_STREAM_SOURCES_V1 = frozenset((
     'tests/semantic/upstream/extensions/stdio-opt-3.c',
     'tests/todo/generic/gofast.c',
     'tests/semantic/regression/gcc-console-streams-v1.c',
+    'tests/semantic/regression/gcc-stdio-fold-v1.c',
 ))
 
 
