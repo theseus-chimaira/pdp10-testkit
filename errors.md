@@ -34,6 +34,30 @@ KGEN 61203, KOPT 28547. These are historical measurements, not a new
 measurement of e3d97f9. Native execution on a 256K configuration passed
 the documented limited probes; 64K execution and peak memory are open.
 
+## Portable unsupported scope replay (2026-12-01, v66i)
+
+KCC 3adb42c and testkit b7f41e38: 442 exact cells across 21 sources,
+416 pass, 24 link_fail, two run_fail. All 36 prior active controls pass.
+Of 406 previously unsupported cells, 378 are admitted unchanged in
+189 complete optimization pairs. The two GCC-only conversion stage
+wrappers omit their called functions under KCC (#if __GNUC__); retain
+all 24 original exclusions. Native KI10/KS10 double results clear the
+unused continuation bit 0 (DEC June 1982 processor reference, sections
+1.4 and 2.2); the original sign-copy oracle remains active for software
+profiles only. Both native optimization pairs stay excluded for that
+original source, including its two passing optimized observations.
+New kcc-native-df-negation-v66j.c tests exact high36:low35 value bits,
+negative nonzero fraction borrow, zero and both legal padding inputs:
+4/4 PASS. No compiler modification or assertion change in old sources.
+
+Unsupported KCC cells: 2008 -> 1630; active matrix: 43108 -> 43490
+(+378 old cells, +4 new). GCC entries unchanged. Inventory zero errors.
+No new compiler defect established; no full v66i matrix sweep claim.
+Exact evidence: manifests/PDP10-KCC-PORTABLE-SCOPE-REPLAY-20261201-v66i.tsv
+and $HOME/tmp/kcc-portable-scope-v66i-20261201-v1.mkH42O.
+The separate original-oracle retirement and stale-test purge remain
+uncommitted, not applied in this increment.
+
 ## Full KCC sweep and repair increment v66h (2026-12-01)
 
 Full v66g sweep: 42,998 cells, 41,755 pass, 1,056 compile-only,

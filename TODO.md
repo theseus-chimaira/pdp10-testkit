@@ -12,6 +12,14 @@ original cases. A fresh v66h sweep and native 64K execution remain
 separate work. See errors.md for exact classifications. The current scope and ownership ledgers are
 versioned; frozen historical manifests are retained.
 
+**Freestanding C99 portable scope replay (v66i):** 378 original KCC
+cells reactivated, four native double negation cells added. Matrix now
+43,490 KCC cells and 1,630 unsupported cells. The 24 GNU-only conversion
+wrappers and four native sign-copy-only cells remain excluded. Further
+review of remaining unsupported portable obligations and the separate
+stale-test purge are outstanding. See the exact replay manifest and
+pdp10-doc/TOOLCHAIN/KCC-FREESTANDING-C99-20261201-V1.MD.
+
 **Active extended-address work (v56):** see
 `TODO-EXTENDED-ADDRESSING-v56.md`. GCC and KCC C toolchains only;
 shared host tool prerequisites as needed, no DAIMOS implementation.
