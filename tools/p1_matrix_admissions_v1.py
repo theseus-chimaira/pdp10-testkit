@@ -15,6 +15,8 @@ from p1_source_replacement_v1 import (
 )
 
 
+from p1_current_scope_v2 import FLAT_ADDRESS, kcc_scope, check_flat_address
+
 ROOT = Path(__file__).resolve().parents[1]
 RESOLUTION = ROOT / "manifests/PDP10-P1-SEMANTIC-RESOLUTION-20261120-v9.tsv"
 SCHEDULED = frozenset(("semantic", "run", "runtime", "ok", "pending",
@@ -59,8 +61,14 @@ def admitted_sources(upstream, matrix, problems):
                        else "semantic-upstream-deferred")
         if active is None or active["group"] != valid_group:
             problems.append("P1 admitted C source lacks matrix owner: " + path)
-        elif any(active[column] not in SCHEDULED
-                 for column in ("pdp6", "pdp6_gcc_o0")):
+        elif path == FLAT_ADDRESS:
+            try:
+                check_flat_address(matrix)
+            except ValueError as error:
+                problems.append(str(error))
+        elif ((active["pdp6"] not in SCHEDULED and not
+               (active["pdp6"] == "unsupported" and path in kcc_scope())) or
+              active["pdp6_gcc_o0"] not in SCHEDULED):
             problems.append("P1 admitted C source is no longer scheduled: " +
                             path)
 

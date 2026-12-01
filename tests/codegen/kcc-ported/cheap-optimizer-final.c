@@ -1,5 +1,6 @@
+/* codegen-kcc-noopt-check: "legacy-noopt-v66g/cheap-optimizer-final" */
 /* codegen-kcc-policy-only: yes */
-/* codegen-kcc-check: "cheap-optimizer-final" */
+/* codegen-kcc-opt-check: "cheap-optimizer-final" */
 int eqc(x) int x; { return x == 7; }
 int nec(x) int x; { return x != 7; }
 int ltc(x) int x; { return x < 7; }

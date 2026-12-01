@@ -1,4 +1,5 @@
-/* codegen-kcc-check: "loop-induction-address" */
+/* codegen-kcc-noopt-check: "legacy-noopt-v66g/loop-induction-address" */
+/* codegen-kcc-opt-check: "loop-induction-address" */
 /* codegen-kcc-policy-only: yes */
 volatile int sink;
 extern void use_word(int);

@@ -1,7 +1,8 @@
+/* codegen-kcc-noopt-check: "legacy-noopt-v66g/gnu-packed-copy-stream-codegen" */
 /* codegen-kcc-policy-only: yes */
 /* KCC source and original assembly policies. */
-/* codegen-require-regex: "(?im)^\\s*ibp\\s+" */
-/* codegen-forbid-regex: "%ADJBPH" */
+/* codegen-kcc-opt-require-regex: "(?im)^\\s*ibp\\s+" */
+/* codegen-kcc-opt-forbid-regex: "%ADJBPH" */
 #include "pdp10-types.h"
 typedef pdp10_uint16_t u16;
 struct p {

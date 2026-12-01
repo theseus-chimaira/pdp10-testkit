@@ -1,5 +1,6 @@
+/* codegen-kcc-noopt-check: "legacy-noopt-v66g/cheap-optimizer-pass" */
 /* codegen-kcc-policy-only: yes */
-/* codegen-kcc-check: "cheap-optimizer-pass" */
+/* codegen-kcc-opt-check: "cheap-optimizer-pass" */
 int glob;
 
 int incp(p)

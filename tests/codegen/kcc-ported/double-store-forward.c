@@ -1,4 +1,5 @@
-/* codegen-kcc-check: "double-store-forward" */
+/* codegen-kcc-noopt-check: "legacy-noopt-v66g/double-store-forward" */
+/* codegen-kcc-opt-check: "double-store-forward" */
 /* codegen-kcc-policy-only: yes */
 volatile double vd;
 

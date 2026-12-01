@@ -1,7 +1,8 @@
+/* codegen-kcc-noopt-check: "legacy-noopt-v66g/duplicate-andi-fold" */
 /* codegen-kcc-policy-only: yes */
 /* Migrated KCC assembly assertions. */
-/* codegen-require-regex: "(?ims)\\A(?:(?!^\\s*andi\\s+[0-7]+,0?777\\s*$).)*^\\s*andi\\s+[0-7]+,0?777\\s*$\\n(?:(?!^\\s*andi\\s+[0-7]+,0?777\\s*$).)*^\\s*andi\\s+[0-7]+,0?777\\s*$\\n(?:(?!^\\s*andi\\s+[0-7]+,0?777\\s*$).)*\\Z" */
-/* codegen-forbid-regex: "(?im)^\\s*andi\\s+([0-7]+),0?777\\s*\\n\\s*andi\\s+\\1,0?777\\s*$" */
+/* codegen-kcc-opt-require-regex: "(?ims)\\A(?:(?!^\\s*andi\\s+[0-7]+,0?777\\s*$).)*^\\s*andi\\s+[0-7]+,0?777\\s*$\\n(?:(?!^\\s*andi\\s+[0-7]+,0?777\\s*$).)*^\\s*andi\\s+[0-7]+,0?777\\s*$\\n(?:(?!^\\s*andi\\s+[0-7]+,0?777\\s*$).)*\\Z" */
+/* codegen-kcc-opt-forbid-regex: "(?im)^\\s*andi\\s+([0-7]+),0?777\\s*\\n\\s*andi\\s+\\1,0?777\\s*$" */
 typedef unsigned long kword_t;
 
 struct packed_proc {

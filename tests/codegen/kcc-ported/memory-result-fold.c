@@ -1,4 +1,5 @@
-/* codegen-kcc-check: "memory-result-fold" */
+/* codegen-kcc-noopt-check: "legacy-noopt-v66g/memory-result-fold" */
+/* codegen-kcc-opt-check: "memory-result-fold" */
 /* codegen-kcc-policy-only: yes */
 unsigned long a, b, c, d;
 

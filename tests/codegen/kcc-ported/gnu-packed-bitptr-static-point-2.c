@@ -1,2 +1,2 @@
-/* codegen-require-regex: "(?i)POINT\\s+1,g,5" */
+/* codegen-kcc-check: "gnu-packed-static-point" */
 #include "gnu-packed-bitptr-static-compile-2.c"

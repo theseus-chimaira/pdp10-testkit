@@ -1,5 +1,35 @@
 # PDP-10 testkit — outstanding work
 
+**2026-12-01 inventory and ownership repair complete:** Inventory,
+upstream consolidation, script ownership, cross-repository boundary and
+both dispatcher audits pass. The 133-file standalone phase transfer
+preserves all C/ASM/header fixture bytes; 48 version-specific roots are
+manual exact-ID selections. KIR v65b was replayed against f2b7c10 and
+26471a9; other historic phase roots were syntax- and ownership-checked,
+not replayed. The full v66g KCC matrix is now complete (42,998 cells); v66h
+resolves 55 original failures and verifies ports for all 132 residual
+original cases. A fresh v66h sweep and native 64K execution remain
+separate work. See errors.md for exact classifications. The current scope and ownership ledgers are
+versioned; frozen historical manifests are retained.
+
+**Freestanding C99 portable scope replay (v66i):** 378 original KCC
+cells reactivated, four native double negation cells added. Matrix now
+43,490 KCC cells and 1,630 unsupported cells. The 24 GNU-only conversion
+wrappers and four native sign-copy-only cells remain excluded. Further
+review of remaining unsupported portable obligations and the separate
+stale-test purge are outstanding. See the exact replay manifest and
+pdp10-doc/TOOLCHAIN/KCC-FREESTANDING-C99-20261201-V1.MD.
+
+**Shared C99 conformance (2026-12-01):** 43 active sources, 2838
+matrix cells plus 66 separate-unit profiles, both compilers in strict
+freestanding C99. New compiler/assembler failures are recorded in
+errors.md and the exact C99 result manifests. Prioritize DAS identifier
+collision and GCC pragma ICE, then strict C99 semantic/constraint
+repairs and UCN/translation-limit work. Keep both compiler columns
+active for every shared obligation; inventory checks enforce this.
+Add new shared semantic/negative tests for each subsequent feature.
+The selected translation-limit cases are not exhaustive.
+
 **Active extended-address work (v56):** see
 `TODO-EXTENDED-ADDRESSING-v56.md`. GCC and KCC C toolchains only;
 shared host tool prerequisites as needed, no DAIMOS implementation.

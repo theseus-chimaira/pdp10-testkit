@@ -1,7 +1,5 @@
 /* codegen-kcc-policy-only: yes */
-/* Normalized KCC assembly assertions. */
-/* codegen-require-regex: "(?im)^\\s*LSHC\\s+[^,]+,-43$" "(?im)^\\s*LSHC\\s+[^,]+,-44$" "(?im)^\\s*LSHC\\s+[^,]+,-106$" */
-/* codegen-forbid-regex: "lshc\\s+[^\\n]*,-1" */
+/* codegen-kcc-check: "dimode-wide-identity-v66b" */
 typedef long long S;
 typedef unsigned long long U;
 S sd35(S x) { return x / 0x800000000LL; }

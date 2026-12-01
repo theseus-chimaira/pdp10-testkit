@@ -41,6 +41,14 @@ REQUIRED_ACTIVATIONS = frozenset(("active", "deferred", "removed",
 # executed by an owning registered script/source; they must not be scheduled
 # as independent main programs.  Keep this map strict so new orphans fail.
 SUPPORT_SOURCE_OWNERS = {
+    "tests/semantic/regression/gcc-return-pc-local-v60o.c":
+        "tools/test-gcc-return-pc-local-v60o.py",
+    "tests/semantic/regression/gcc-return-pc-local-caller-v60o.s":
+        "tools/test-gcc-return-pc-local-v60o.py",
+    "tests/semantic/regression/gcc-trampoline-preserve-v60r.c":
+        "tools/test-gcc-trampoline-preserve-v60r.py",
+    "tests/semantic/regression/gcc-trampoline-preserve-caller-v60r.s":
+        "tools/test-gcc-trampoline-preserve-v60r.py",
     "tests/codegen/kl10/gcc-global-native-boundary-v57s.c":
         "tools/test-gcc-global-native-boundary-v57s.py",
     "tests/codegen/kl10/gcc-global-exact-range-v57o.c":
@@ -374,6 +382,26 @@ def audit():
     audit_consolidated_sources(upstream, matrix, problems,
                                late_admissions=late_admissions)
     audit_gcc_target_ownership(special, problems)
+    # ISO C99 language obligations must remain runnable even when a
+    # compiler fails. In particular, do not hide failures as unsupported.
+    c99 = list(rows(ROOT / "manifests/PDP10-C99-DUAL-COMPILER-20261201-v1.tsv"))
+    by_path = {r["test"]: r for r in matrix}
+    for path in duplicates([r["source"] for r in c99]):
+        problems.append("duplicate dual C99 source: " + path)
+    for entry in c99:
+        path, kind = entry["source"], entry["kind"]
+        row = by_path.get(path)
+        if row is None or kind not in ("semantic", "negative"):
+            problems.append("invalid dual C99 admission: " + path)
+            continue
+        for column, state in row.items():
+            if column in ("test", "group", "name", "pdp6_pdp10") or column.startswith("pdp6_gcc_pdp10_"):
+                continue
+            if state != kind:
+                problems.append("inactive dual C99 profile: %s (%s)" % (path, column))
+    if not any(r["id"] == "c99-dual-linkage-v1" and r["enabled"] == "yes" for r in special):
+        problems.append("missing enabled dual C99 multi-unit suite")
+    print("dual_c99_sources=%d dual_c99_matrix_cells=%d" % (len(c99), len(c99)*66))
     print("matrix_sources=%d special_entries=%d special_unique_ids=%d" %
           (len(matrix), len(special), len(set(r["id"] for r in special))))
     print("upstream_classified=%d %s" %

@@ -1,4 +1,5 @@
-/* codegen-kcc-check: "register-overwrite-fold" */
+/* codegen-kcc-noopt-check: "legacy-noopt-v66g/register-overwrite-fold" */
+/* codegen-kcc-opt-check: "register-overwrite-fold" */
 /* codegen-kcc-policy-only: yes */
 typedef unsigned long kword_t;
 

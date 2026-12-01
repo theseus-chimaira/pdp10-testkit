@@ -1,7 +1,8 @@
+/* codegen-kcc-noopt-check: "legacy-noopt-v66g/dead-local-store" */
 /* codegen-kcc-policy-only: yes */
 /* Original KCC assembly requirements. */
-/* codegen-require-regex: "(?ims)^live_wide:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:movem)" "(?ims)^volatile_wide:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:movem)" "(?ims)^addressed_wide:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:movem)" "(?ims)^used_result:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:12345)" */
-/* codegen-forbid-regex: "(?ims)^dead_scalar:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:12345|movem)" "(?ims)^dead_wide:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:12345670123|movem)" */
+/* codegen-kcc-opt-require-regex: "(?ims)^live_wide:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:movem)" "(?ims)^volatile_wide:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:movem)" "(?ims)^addressed_wide:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:movem)" "(?ims)^used_result:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:12345)" */
+/* codegen-kcc-opt-forbid-regex: "(?ims)^dead_scalar:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:12345|movem)" "(?ims)^dead_wide:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:12345670123|movem)" */
 int dead_scalar(void)
 {
     int x;

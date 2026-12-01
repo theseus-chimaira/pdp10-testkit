@@ -63,6 +63,9 @@ REFERENCES = re.compile(
 
 
 CONSOLE_SYMBOLS = ("printf", "vprintf", "putchar", "puts")
+# KCC-only standalone stream support. GCC retains its independent
+# selection contract while its repairs are in progress.
+KCC_STREAM_SYMBOLS = ("stdout", "stderr", "fprintf", "fputs", "fputc", "fwrite")
 CONSOLE_FORMAT_SYMBOL = "__p10stdio_vformat_v2"
 CONSOLE_STREAM_SYMBOLS = ("fputc", "fputs", "fwrite", "fprintf",
                           "ferror", "clearerr")
@@ -87,7 +90,8 @@ def select_console(asm_text, machine, compiler):
         return (), None
     defined = set(re.findall(r"(?m)^\s*([A-Za-z_][A-Za-z_0-9]*):", asm_text))
     needed = set(REFERENCES.findall(asm_text)) - defined
-    symbols = tuple(name for name in CONSOLE_SYMBOLS if name in needed)
+    available = CONSOLE_SYMBOLS + (KCC_STREAM_SYMBOLS if compiler == "kcc" else ())
+    symbols = tuple(name for name in available if name in needed)
     if not symbols:
         return (), None
     return symbols, ("console-ks10-v61e.s" if machine == "ks10"
@@ -114,11 +118,11 @@ def select_freestanding(asm_text, machine, compiler=None, streams=False):
         references.add("errno")
     pending = sorted(references - defined)
     console, _ = select_console(asm_text, machine, compiler)
-    if ("printf" in console or "vprintf" in console or
+    if (any(name in console for name in ("printf", "vprintf", "fprintf")) or
             (streams and "fprintf" in select_console_streams(asm_text, machine, compiler))):
         pending.append(CONSOLE_FORMAT_SYMBOL)
     members = dict(MEMBERS)
-    if compiler == "gcc":
+    if compiler in ("gcc", "kcc"):
         members.update({symbol: "p10math-%s-v1.s" % symbol
                         for symbol in ("floor", "pow", "errno")})
     if compiler in ("gcc", "kcc"):
@@ -141,6 +145,11 @@ def select_freestanding(asm_text, machine, compiler=None, streams=False):
         if member not in selected:
             selected.append(member)
             pending.extend(DEPENDENCIES.get(member, ()))
+            # GCC uses its own libgcc conversion helpers; KCC needs
+            # its separate freestanding conversion members.
+            if member == "p10math-pow-v1.s" and compiler == "kcc":
+                pending.extend(("__kcc_floatsidf", "__kcc_fixdfsi",
+                                "__kcc_fixunsdfsi"))
     return selected, owned
 
 

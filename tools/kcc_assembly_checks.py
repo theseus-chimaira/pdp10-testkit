@@ -7,7 +7,7 @@ import re
 import os
 from pathlib import Path
 
-FUNCTION = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*):$")
+FUNCTION = re.compile(r"^(\$?[A-Za-z_][A-Za-z0-9_]*):$")
 LOOP = re.compile(r"^%DIDIV[0-9]+L:")
 LOOP_END = re.compile(r"^%DIDIV[0-9]+NS:")
 
@@ -18,34 +18,9 @@ def instruction(line):
 
 
 def div_one_scratch(lines):
-    top = dict.fromkeys(("sq", "sr", "uq", "ur"), 0)
-    carry = top.copy()
-    direct = top.copy()
-    fn = ""
-    inside = False
-    for line in lines:
-        m = FUNCTION.match(line)
-        if m and m.group(1) in top:
-            fn = m.group(1)
-            continue
-        if LOOP.match(line):
-            inside = True
-            continue
-        if inside and LOOP_END.match(line):
-            inside = False
-            continue
-        if not inside or fn not in top:
-            continue
-        op, args = instruction(line)
-        if op == "LSH" and re.match(r"[^,]+,-0?43", args):
-            top[fn] += 1
-        if op == "LSH" and re.match(r"[^,]+,-0?42", args):
-            carry[fn] += 1
-        if op == "TLNN" and re.match(r"[^,]+,200000000000", args):
-            direct[fn] += 1
-    return [] if (all(v == 1 for v in top.values())
-                  and carry == {"sq": 3, "sr": 2, "uq": 3, "ur": 2}
-                  and not any(direct.values())) else ["divider carry extraction counts"]
+    bodies=_functions(lines)
+    return [err for name in ("sq","sr","uq","ur")
+            for err in _di_loop_v66a(bodies.get(name,[]),name,name.endswith("r"))]
 
 
 def div_reuse_bit_temp(lines):
@@ -197,7 +172,12 @@ CHECKS = {
 }
 
 
-def failures(name, asm, machine=None):
+def failures(name, asm, machine=None, optname=None):
+    if name.startswith("legacy-noopt-v66g/"):
+        if optname != "noopt":
+            return ["explicit unoptimized mode required"]
+        from kcc_noopt_policy_v66g import check
+        return check(name.split("/", 1)[1], asm.splitlines(), machine, _functions)
     if name not in CHECKS:
         return ["unknown KCC assembly checker " + name]
     if name in ("direct-assignment-store", "cheap-optimizer-pass",
@@ -205,6 +185,14 @@ def failures(name, asm, machine=None):
         if machine is None:
             return ["processor not supplied for " + name]
         return CHECKS[name](asm.splitlines(), machine)
+    if name == "adjbp-shared-scratch-v66g":
+        if optname not in ("opt", "noopt"):
+            return ["optimization mode required"]
+        return _adjbp_shared_scratch_v66g(asm.splitlines(), optname)
+    if name in _POWER2_MODE_CHECKS:
+        if optname not in ("opt", "noopt"):
+            return ["optimization mode not supplied for " + name]
+        return _power2_mode_v66b(asm.splitlines(),name,optname)
     return CHECKS[name](asm.splitlines())
 
 
@@ -284,24 +272,55 @@ def _legacy_reverse(lines):
 
 
 def _legacy_preserved_blt(lines):
+    """Check the same save/restore spans on both stack instruction ISAs.
+
+    PDP-6 uses ADD/SUB of a word containing equal left and right
+    halves instead of ADJSP. Leading octal zeros do not change an AC.
+    Require the ordered triples, not unrelated instructions elsewhere.
+    """
     bodies = _functions(lines)
-    req = {
-        "keep4": [r"BLT\s*0,13", r"MOVEI\s*0,10", r"HRLI\s*0,"],
-        "keep3": [r"move\s*10,-", r"move\s*11,-", r"move\s*12,-"],
-        "keep4_auto": [r"adjsp\s*17,5", r"MOVEI\s*0,-4\(17\)",
-                       r"HRLI\s*0,10", r"BLT\s*0,-1\(17\)"],
-    }
-    bad = {"keep4": [r"move\s*10,-"], "keep3": [r"BLT\s+"],
-           "keep4_auto": [r"push\s*17,1[0-3]"]}
     errors = []
-    for name, patterns in req.items():
-        for pattern in patterns:
-            if not _has(bodies.get(name, []), pattern):
-                errors.append(name + ": missing " + pattern)
-    for name, patterns in bad.items():
-        for pattern in patterns:
-            if _has(bodies.get(name, []), pattern):
-                errors.append(name + ": forbidden " + pattern)
+    for name, count, base, end in (("keep4", "10", "7", "4"),
+                                   ("keep4_auto", "5", "4", "1")):
+        body = bodies.get(name, [])
+        ins = [(op, args.replace(" ", "")) for op, args in
+               map(instruction, body) if op]
+        alloc = (r"^\s*adjsp\s+0*17,0*" + count + r"\s*$|"
+                 r"^\s*add\s+0*17,\[0*" + count + r",,0*" +
+                 count + r"\]\s*$")
+        release = (r"^\s*adjsp\s+0*17,-0*" + count + r"\s*$|"
+                   r"^\s*sub\s+0*17,\[0*" + count + r",,0*" +
+                   count + r"\]\s*$")
+        save = [("MOVEI", r"0+,-0*" + base + r"\(0*17\)"),
+                ("HRLI", r"0+,0*10"),
+                ("BLT", r"0+,-0*" + end + r"\(0*17\)")]
+        restore = [("MOVEI", r"0+,0*10"),
+                   ("HRLI", r"0+,-0*" + base + r"\(0*17\)"),
+                   ("BLT", r"0+,0*13")]
+        def matches(seq):
+            return [i for i in range(len(ins)-len(seq)+1)
+                    if all(op == actual and re.fullmatch(pattern, args)
+                           for (op, pattern), (actual, args)
+                           in zip(seq, ins[i:]))]
+        starts, ends = matches(save), matches(restore)
+        if len(starts)!=1 or len(ends)!=1 or starts[0]>=ends[0]:
+            errors.append(name + ": wrong BLT save/restore span or order")
+        allocations = [i for i,(op,args) in enumerate(ins)
+                       if re.fullmatch(alloc, op + " " + args, re.I)]
+        releases = [i for i,(op,args) in enumerate(ins)
+                    if re.fullmatch(release, op + " " + args, re.I)]
+        if (len(allocations)!=1 or len(releases)!=1 or
+                len(starts)!=1 or len(ends)!=1 or
+                not allocations[0]<starts[0]<ends[0]<releases[0]):
+            errors.append(name + ": wrong fixed stack allocation/release order")
+        if _has(body, r"^\s*(?:push\s+0*17,0*1[0-3]|move\s+0*1[0-3],-)"):
+            errors.append(name + ": redundant individual preserved AC save/restore")
+    body = bodies.get("keep3", [])
+    for reg in ("10","11","12"):
+        if not _has(body, r"^\s*move\s+0*" + reg + r",-"):
+            errors.append("keep3: missing restore of AC" + reg)
+    if _has(body, r"^\s*blt\s+"):
+        errors.append("keep3: unexpected BLT")
     return errors
 
 
@@ -586,14 +605,52 @@ CHECKS.update({
 
 
 def _packed_internal_stream(lines):
-    setms = sum(instruction(line)[0] == "SETM" for line in lines)
-    ildbs = sum(instruction(line)[0] == "ILDB" for line in lines)
+    # A full middle byte needs IDPB, not a read/modify/write ILDB.
+    # Require one pointer and two advances in each three-byte access.
     errors = []
-    if setms > 12:
-        errors.append("packed scalar access rebuilt pointers (%d SETM)" % setms)
-    if ildbs < 8:
-        errors.append("streaming ILDB sequence too short (%d)" % ildbs)
+    bodies = _functions(lines)
+    for name in ("rds", "rdb", "wrs", "wrb"):
+        body = bodies.get(name, [])
+        setup = re.findall(r"(?im)^\s*move\s+([0-7]+),\[POINT 9,\$" + name[-1] + r",8\]$", "\n".join(body))
+        ops = [(op, args.rsplit(",", 1)[-1]) for op, args in map(instruction, body)
+               if op in ("LDB", "ILDB", "DPB", "IDPB", "IBP")]
+        expected = (["LDB", "ILDB", "ILDB"] if name.startswith("r")
+                    else ["LDB", "DPB", "IDPB", "ILDB", "DPB"])
+        if len(setup) != 1 or [op for op, _ in ops] != expected or any(
+                int(reg, 8) != int(setup[0], 8) for _, reg in ops
+                if re.fullmatch(r"[0-7]+", reg)) or any(
+                    not re.fullmatch(r"[0-7]+", reg) for _, reg in ops):
+            errors.append(name + ": broken three-byte pointer stream")
+        if name.startswith("w"):
+            if not _has(body, r"^\s*andi\s+16,0?760$"):
+                errors.append(name + ": missing leading neighbor-bit preservation")
+            if not _has(body, r"^\s*andi\s+16,0?" + ("17" if name == "wrs" else "77") + "$"):
+                errors.append(name + ": missing trailing neighbor-bit preservation")
     return errors
+
+
+def _adjbp_shared_scratch_v66g(lines, mode):
+    # One shared helper; optimized g increments by IBP, while -n
+    # retains the second general adjustment call.
+    errors = []
+    text = "\n".join(lines)
+    if len(re.findall(r"(?im)^%ADJBPH:$", text)) != 1:
+        return ["expected exactly one ADJBPH helper"]
+    calls = len(re.findall(r"(?im)^\s*PUSHJ\s+17,%ADJBPH$", text))
+    if calls != (2 if mode == "opt" else 3):
+        errors.append("unexpected number of shared ADJBPH calls")
+    helper = text.split("%ADJBPH:", 1)[1]
+    if not re.search(r"(?im)^\s*ADD\s+17,\[6,,6\]$", helper) or not re.search(
+            r"(?im)^\s*SUB\s+17,\[6,,6\]$", helper):
+        errors.append("unbalanced six-word helper frame")
+    for reg, slot in ((13, -5), (14, -4), (15, -3)):
+        for op in ("MOVEM", "MOVE"):
+            if len(re.findall(r"(?im)^\s*"+op+r"\s+"+str(reg)+","+str(slot)+r"\(17\)$", helper)) != 1:
+                errors.append("%s AC%d in slot %d missing or duplicated"%(op,reg,slot))
+    return errors
+
+
+CHECKS["adjbp-shared-scratch-v66g"] = lambda lines: ["optimization mode required"]
 
 
 CHECKS["gnu-packed-internal-stream"] = _packed_internal_stream
@@ -626,15 +683,56 @@ CHECKS.update({
 
 
 def _shared_fixed_epilogue(lines):
-    body = _functions(lines).get("multi_return", [])
-    returns = sum(bool(re.search(r"(?i)^\s*(?:popj\s+17,|jrst\s+0\(6\))\s*$", line))
-                  for line in body)
-    errors = []
-    if returns != 1:
-        errors.append("fixed-frame function requires exactly one epilogue")
-    if not _has(body, r"^\s*jrst\s+%L[0-9]+"):
-        errors.append("early returns lack shared-epilogue branch")
-    return errors
+    bodies = _functions(lines)
+    # GAS long-name output prefixes static C identifiers with '$'.
+    names = [name for name in ("multi_return", "$multi_return")
+             if name in bodies]
+    if len(names) != 1:
+        return ["missing or ambiguous multi_return identity"]
+    body = bodies[names[0]]
+    returns = [i for i,line in enumerate(body)
+               if re.fullmatch(r"(?i)\s*(?:popj\s+0*17,|jrst\s+0\(0*6\))\s*", line)]
+    if len(returns) != 1:
+        return ["fixed-frame function requires exactly one epilogue"]
+    labels = [(i, line[:-1]) for i,line in enumerate(body[:returns[0]])
+              if re.fullmatch(r"%L[0-9]+:",line)]
+    if len(labels) < 4:
+        return ["shared epilogue or conditional return labels missing"]
+    _, label = labels[-1]
+    # The final computation may fall through or jump to the epilogue.
+    # It cannot substitute for one of the three conditional returns.
+    last_body, _ = labels[-2]
+    incoming = set()
+    block = "<entry>"
+    for line in body[:last_body]:
+        if re.fullmatch(r"%L[0-9]+:", line):
+            block = line
+        elif re.fullmatch(r"(?i)\s*jrst\s+"+re.escape(label)+r"\s*",line):
+            incoming.add(block)
+    # Three conditional return paths in this fixture. Duplicate
+    # branches in one unoptimized basic block count only once.
+    if len(incoming) < 3:
+        return ["early returns lack branches to actual shared epilogue"]
+    return []
+
+
+def _packed_static_point(lines):
+    """A real POINT initializer targeting the private backing object."""
+    text = "\n".join(lines)
+    labels = re.findall(r"(?m)^(\$?g):\s*$", text)
+    if len(labels) != 1:
+        return ["missing or ambiguous packed static object g"]
+    label = labels[0]
+    for declaration in re.finditer(r"(?im)^\s*\.(?:globl|global|extern)\s+([^;\n]+)", text):
+        if label in (symbol.strip() for symbol in declaration.group(1).split(",")):
+            return ["packed static object exported or declared external"]
+    if not re.search(r"(?im)^\s*\.word\s+POINT\s+1,"+
+                     re.escape(label)+r",5\s*$",text):
+        return ["missing one-bit POINT initializer at offset 5 in g"]
+    return []
+
+
+CHECKS["gnu-packed-static-point"] = _packed_static_point
 
 
 CHECKS["shared-fixed-epilogue"] = _shared_fixed_epilogue
@@ -715,43 +813,116 @@ _MACHINE_CHECKS = {"direct-assignment-store", "cheap-optimizer-pass",
 CHECKS["sidiv-shared-edge"] = _sidiv_shared
 
 
+def _di_loop_v66a(body, name, remainder):
+    """Check carry propagation and quotient insertion by actual AC role."""
+    loops = [(i, LOOP.match(line)) for i,line in enumerate(body) if LOOP.match(line)]
+    if len(loops)!=1:
+        return [name+": missing or repeated divider loop"]
+    start=loops[0][0]
+    end=next((i for i in range(start+1,len(body)) if LOOP_END.match(body[i])),None)
+    if end is None:
+        return [name+": missing loop end"]
+    ins=[(op,args.replace(" ","")) for op,args in
+         map(instruction,body[start+1:end]) if op and not op.endswith(":")]
+    def ac(x):
+        return int(x,8)
+    def pair(i,op):
+        if i>=len(ins) or ins[i][0]!=op:
+            raise ValueError(op)
+        return tuple(ac(x) for x in ins[i][1].split(","))
+    try:
+        tmp,nhi=pair(0,"MOVE")
+        assert pair(1,"LSH")== (tmp,-0o43)
+        nlo=pair(3,"LSH")[0]
+        rhi=pair(7,"LSH")[0]
+        rlo=pair(8,"LSH")[0]
+        assert len({tmp,nhi,nlo,rhi,rlo})==5
+        for i,hi,lo in ((2,nhi,nlo),(7,rhi,rlo)):
+            assert pair(i,"LSH")== (hi,1)
+            assert pair(i+1,"LSH")== (lo,1)
+            assert pair(i+2,"SKIPGE")== (lo,)
+            assert pair(i+3,"IORI")== (hi,1)
+            assert pair(i+4,"TLZ")== (lo,0o400000)
+        assert pair(12,"IOR")== (rlo,tmp)
+        assert pair(13,"MOVE")== (tmp,rhi)
+        assert pair(14,"TLC")== (tmp,0o400000)
+        assert [tuple(ac(x) for x in args.split(",")) for op,args in ins if op=="IORI"] == (
+            [(nhi,1),(rhi,1)] if remainder else [(nhi,1),(rhi,1),(nlo,1)])
+        assert sum(op=="LSH" and re.fullmatch(r"[0-7]+,-0*43",args) is not None
+                   for op,args in ins)==1
+    except (ValueError, AssertionError, IndexError):
+        return [name+": wrong carry propagation, scratch reuse or quotient insertion"]
+    return []
+
+
 def _di_register_divider(lines, names, remainder_only=False):
-    """Keep the original helper-loop and pre-loop register residency checks."""
-    errors = []
-    text = "\n".join(lines)
+    """Resident operand pairs, allowing only balanced ABI-preserved saves."""
+    errors=[]
+    bodies=_functions(lines)
     for name in names:
-        match = re.search(r"(?im)^" + re.escape(name) +
-                          r":\s*$([\s\S]*?)(?=^%DIDIV[0-9]+L:|^[A-Za-z_][A-Za-z0-9_]*:|\Z)",
-                          text, re.M)
-        if not match or not re.search(r"(?m)^%DIDIV[0-9]+L:",
-                                      text[match.end():match.end()+100]):
-            # Find loop within this function without assuming a fixed offset.
-            start = re.search(r"(?m)^" + re.escape(name) + r":", text)
-            end = re.search(r"(?m)^%DIDIV[0-9]+L:", text[start.end():]) if start else None
-            if not start or not end:
-                errors.append(name + ": missing register-divider loop")
-                continue
-            segment = text[start.end():start.end()+end.start()]
-        else:
-            segment = match.group(1)
-        if re.search(r"(?im)^\s*(?:PUSH|POP)\s+", segment):
-            errors.append(name + ": stack operation before register divider")
-    if "pressure" in names and not re.search(r"(?m)^pressure:", text):
-        errors.append("high-register-pressure function missing")
-    if remainder_only:
-        current = ""
-        in_loop = False
-        for line in lines:
-            label = re.match(r"^(sr|ur):", line)
-            if label:
-                current = label.group(1)
-            if re.match(r"^%DIDIV[0-9]+L:", line):
-                in_loop = True
-            elif re.match(r"^%DIDIV[0-9]+NS:", line):
-                in_loop = False
-                current = ""
-            if in_loop and current in ("sr", "ur") and re.match(r"^\s*IORI\s+", line):
-                errors.append(current + ": discarded quotient state updated")
+        body=bodies.get(name,[])
+        start=next((i for i,line in enumerate(body) if LOOP.match(line)),None)
+        if start is None:
+            errors.append(name+": missing register-divider loop")
+            continue
+        saves=[]
+        restored=[]
+        for i,line in enumerate(body):
+            op,args=instruction(line)
+            args=args.replace(" ","")
+            if op in ("PUSH","POP"):
+                m=re.fullmatch(r"0*17,0*([0-7]+)",args)
+                reg=int(m[1],8) if m else -1
+                if reg not in (0o10,0o11,0o12,0o13,0o14,0o16):
+                    errors.append(name+": operand spill or invalid preserved save")
+                elif op=="PUSH" and i<start and reg not in saves:
+                    saves.append(reg)
+                elif op=="POP" and i>start:
+                    restored.append(reg)
+                else:
+                    errors.append(name+": unexpected stack operation")
+            elif "(17)" in args:
+                # The fixed epilogue may restore AC16 via MOVE/SUB.
+                if (i>start and op=="MOVE" and
+                        re.fullmatch(r"0*16,0+\(0*17\)",args)):
+                    restored.append(0o16)
+                else:
+                    errors.append(name+": reconstructed stack argument or spill")
+            elif op=="PUSHJ" or (op in ("ADD","SUB","ADJSP") and
+                    re.match(r"0*17,",args) and
+                    not (i>start and re.fullmatch(r"(?:0*17,-0*1|0*17,\[0*1,,0*1\])",args))):
+                errors.append(name+": unexpected stack allocation or helper")
+        if restored!=saves[::-1]:
+            errors.append(name+": unbalanced preserved-register saves")
+        # A balanced empty save list is not sufficient. Every clobbered
+        # preserved AC must be saved before its first write.
+        live_saves=set()
+        writes={"MOVE","MOVEI","SETZ","LSH","ASH","TLC","TLZ","AND",
+                "ANDI","IOR","IORI","XOR","MOVN","SUBI","ADD","SUB","IDIV","SOJG"}
+        for line in body:
+            op,args=instruction(line)
+            args=args.replace(" ","")
+            m=re.fullmatch(r"0*17,([0-7]+)",args)
+            if op=="PUSH" and m:
+                live_saves.add(int(m[1],8))
+            elif op=="POP" and m:
+                live_saves.discard(int(m[1],8))
+            elif op in writes:
+                m=re.match(r"^([0-7]+),",args)
+                if m:
+                    reg=int(m[1],8)
+                    if reg in (0o10,0o11,0o12,0o13,0o14,0o16) and reg not in live_saves:
+                        errors.append(name+": unsaved preserved scratch AC")
+                    if op=="MOVE" and reg==0o16 and re.fullmatch(r"0*16,0+\(0*17\)",args):
+                        live_saves.discard(reg)
+        if live_saves:
+            errors.append(name+": preserved AC not restored")
+        # Confirm actual loop starts with the original numerator pair.
+        first=[(op,args.replace(" ","")) for op,args in
+               map(instruction,body[start+1:]) if op]
+        if len(first)<4 or not re.fullmatch(r"[0-7]+,0*1",first[0][1]) or not re.fullmatch(r"0*2,1",first[3][1]):
+            errors.append(name+": numerator not resident in incoming pair")
+        errors.extend(_di_loop_v66a(body,name,name.endswith("r")))
     return errors
 
 
@@ -825,30 +996,277 @@ def _wide_power2(lines, name):
     if name == "dimode-mul-no-snapshots":
         moves = sum(instruction(line)[0] == "MOVE" for line in lines)
         return [] if moves <= 10 else ["more than ten MOVE instructions: %d" % moves]
-    if contains(r"%DI(?:DIV|[VQMR])|^\s*(?:PUSH|POP)\s+17,[0-9]+$"):
-        errors.append("general divider or stack pair operation survived")
-    instructions = {
-        "dimode-negative-power2": ("ASHC", (1, 42, 43, 44, 106)),
-        "dimode-signed-wide-power2": ("ASHC", (43, 44, 106)),
-        "dimode-unsigned-wide-power2": ("LSHC", (43, 44, 106)),
-    }
-    op, shifts = instructions[name]
-    for shift in shifts:
-        if not contains(r"^\s*" + op + r"\s+[^,]+,-" + str(shift) + r"$"):
-            errors.append("missing %s shift -%s" % (op, shift))
-    if name == "dimode-negative-power2":
-        if sum(instruction(line)[0] == "MOVN" for line in lines) < 5:
-            errors.append("fewer than five MOVN negations")
-    else:
-        if name == "dimode-unsigned-wide-power2" and not contains(r"^\s*SETZ\s+[^,]+,$"):
-            errors.append("missing SETZ")
-        for value in ("1", "377777777777"):
-            if not contains(r"^\s*AND\s+[^,]+,\[" + value + r"\]$"):
-                errors.append("missing AND constant " + value)
-    return errors
+    return ["power-of-two checker requires explicit optimization mode"]
 
 
 for _name in ("dimode-compare-registers", "dimode-mul-no-snapshots",
               "dimode-negative-power2", "dimode-signed-wide-power2",
               "dimode-unsigned-wide-power2"):
     CHECKS[_name] = (lambda lines, name=_name: _wide_power2(lines, name))
+
+def _indirect_preserved_target_v65y(lines):
+    """Prove register marshalling for the original three-argument call.
+
+    Track entry AC values through the register-only prologue and call
+    setup. Only original preserved AC saves are permitted on the stack:
+    no redundant function-pointer snapshot, no extra argument shadows.
+    A late AC16 copy and a direct preserved-AC call are equivalent.
+    """
+    bodies = _functions(lines)
+    names = [name for name in ("callit", "$callit") if name in bodies]
+    if len(names) != 1:
+        return ["missing or ambiguous callit body"]
+    preserved = set(range(0o10,0o15)) | {0o16}
+    values = list(range(16))
+    saved = set()
+    for line in bodies[names[0]]:
+        op,args = instruction(line)
+        if not op or op.startswith("."):
+            continue
+        args = args.replace(" ", "")
+        if op == "PUSHJ":
+            match = re.fullmatch(r"0*17,0+\(([0-7]+)\)",args)
+            if not match:
+                return ["missing indirect call through reserved AC"]
+            target = int(match[1],8)
+            if target not in preserved or values[target]!=1:
+                return ["wrong function-pointer value at call edge"]
+            if values[1:4] != [2,3,4]:
+                return ["incorrect indirect call argument values"]
+            return []
+        pair = re.fullmatch(r"([0-7]+),([0-7]+)",args)
+        if not pair:
+            return ["non-register operation or stack snapshot before call"]
+        dst,src = (int(x,8) for x in pair.groups())
+        if dst>=16 or src>=16:
+            return ["invalid AC before indirect call"]
+        if op == "PUSH":
+            if (dst!=0o17 or src not in preserved or src in saved or
+                    values[src]!=src or len(saved)>=5):
+                return ["redundant stack snapshot or invalid saved AC"]
+            saved.add(src)
+        elif op == "MOVE":
+            if dst in preserved and dst not in saved:
+                return ["preserved AC overwritten without saving"]
+            if dst==0o17:
+                return ["unexpected stack-pointer write"]
+            values[dst]=values[src]
+        else:
+            return ["unexpected operation before indirect call"]
+    return ["missing indirect call"]
+
+
+CHECKS["indirect-preserved-target-v65y"] = _indirect_preserved_target_v65y
+
+def _wide_mul_ac_operands_v65z(lines):
+    """Full modular multiply: three register MULs, no stack snapshots.
+
+    Both cross-products recover bit 35 from the full product's high
+    word. The last multiply writes the first pair and adds the cross
+    sum from the dying second pair. No IMUL substitute is valid.
+    """
+    bodies = _functions(lines)
+    errors = []
+    for name in ("smul","umul"):
+        body = bodies.get(name, [])
+        ins = [(op,args.replace(" ","")) for op,args in map(instruction,body)
+               if op and not op.startswith(".") and not op.endswith(":")]
+        muls = [i for i,(op,args) in enumerate(ins) if op=="MUL"]
+        if len(muls)!=3:
+            errors.append(name+": expected three full MULs")
+            continue
+        def stack_write(op,args):
+            # Unoptimized zero-size frame adjustments do not allocate
+            # stack words, on either ADJSP or the equal-half ADD ISA.
+            if op=="POPJ":
+                return False
+            if op=="ADJSP":
+                return not re.fullmatch(r"0*17,0+",args)
+            if op in ("ADD","SUB") and re.fullmatch(r"0*17,\[0+,,0+\]",args):
+                return False
+            return bool(re.match(r"0*17,",args))
+        if any(op in ("PUSH","POP","PUSHJ","IMUL") or stack_write(op,args) or
+               "(17)" in args for op,args in ins):
+            errors.append(name+": stack snapshot, helper or narrowing multiply")
+        pairs = [re.fullmatch(r"([0-7]+),([0-7]+)",ins[i][1]) for i in muls]
+        if not all(pairs):
+            errors.append(name+": non-AC multiply operand")
+            continue
+        (a,bl),(b,saved),(last,low) = [tuple(int(x,8) for x in m.groups()) for m in pairs]
+        if (min(a,b,saved)<1 or max(a+1,b+1,saved)>0o14 or
+                len({a,a+1,b,b+1,saved})!=5 or
+                bl!=b+1 or last!=a or low!=b):
+            errors.append(name+": wrong live multiply pairs")
+            continue
+        def match(i,op,args):
+            if i<0 or i>=len(ins) or ins[i][0]!=op:
+                return False
+            parts=ins[i][1].split(",")
+            try:
+                return tuple(int(x,8) for x in parts)==args
+            except ValueError:
+                return False
+        if not (match(muls[0]-3,"TRNE",(a,1)) and
+                match(muls[0]-2,"TLO",(a+1,0o400000)) and
+                match(muls[0]-1,"MOVE",(saved,a+1)) and
+                match(muls[1]-1,"MOVE",(a,b+1))):
+            errors.append(name+": missing original low-word preservation")
+        for i,hi in zip(muls[:2],(a,b)):
+            if not (match(i+1,"TLZ",(hi+1,0o400000)) and
+                    match(i+2,"TRNE",(hi,1)) and
+                    match(i+3,"TLO",(hi+1,0o400000))):
+                errors.append(name+": missing modular cross-product bit recovery")
+        if not (match(muls[1]+4,"ADD",(b+1,a+1)) and
+                match(muls[2]-2,"MOVE",(b,saved)) and
+                match(muls[2]-1,"TLZ",(b,0o400000)) and
+                match(muls[2]+1,"ADD",(a,b+1))):
+            errors.append(name+": incorrect cross sum or final result-pair update")
+    return errors
+
+
+CHECKS["dimode-mul-ac-operands-v65z"] = _wide_mul_ac_operands_v65z
+
+def _div_single_sign_v66a(lines):
+    bodies=_functions(lines)
+    errors=[]
+    for name in ("q","r"):
+        body=bodies.get(name,[])
+        n=next((i for i,line in enumerate(body) if re.fullmatch(r"%DIDIV[0-9]+N:",line)),None)
+        d=next((i for i,line in enumerate(body) if re.fullmatch(r"%DIDIV[0-9]+D:",line)),None)
+        if n is None or d is None or n>=d:
+            errors.append(name+": missing signed magnitude conversion")
+            continue
+        ins=[(op,args.replace(" ","")) for op,args in map(instruction,body[:d]) if op]
+        # Capture both extracted signs and their conditional branches.
+        extracts=[]
+        for i,(op,args) in enumerate(ins):
+            if op=="LSH" and re.fullmatch(r"[0-7]+,-0*43",args):
+                extracts.append((i,int(args.split(",")[0],8)))
+        if len(extracts)!=2 or extracts[0][1]==extracts[1][1]:
+            errors.append(name+": missing separate sign extraction")
+            continue
+        (i,sgn),(j,tmp)=extracts
+        xor=[args for op,args in ins if op=="XOR"]
+        if xor!=([("%o,0%o"%(sgn,tmp))] if name=="q" else []):
+            errors.append(name+": wrong quotient/remainder sign combination")
+        tail="\n".join(body[d:])
+        if not re.search(r"(?im)^\s*JUMPE\s+0*"+format(sgn,"o")+r",%DIDIV[0-9]+M"+("Q" if name=="q" else "R")+r"$",tail):
+            errors.append(name+": result sign not restored from numerator sign state")
+    return errors
+
+
+CHECKS["dimode-div-single-sign-v66a"]=_div_single_sign_v66a
+
+# Only these strength-reduction policies depend on the selected mode.
+# All other structural checks remain enabled in both configurations.
+_POWER2_MODE_CHECKS={
+    "dimode-negative-power2", "dimode-signed-wide-power2",
+    "dimode-unsigned-wide-power2", "dimode-wide-identity-v66b",
+}
+
+
+def _power2_mode_v66b(lines, name, optname):
+    bodies=_functions(lines)
+    errors=[]
+    identity=name=="dimode-wide-identity-v66b"
+    if identity:
+        specs=[("sd35",35,False,False),("sd36",36,False,False),
+               ("sd70",70,True,False),("ud35",35,True,False),
+               ("um35",35,True,True)]
+    else:
+        shifts=(1,34,35,36,70) if name=="dimode-negative-power2" else (35,36,70)
+        unsigned=name=="dimode-unsigned-wide-power2"
+        specs=[(prefix+str(k),k,unsigned,prefix=="m")
+               for prefix in ("d","m") for k in shifts]
+    for fn,k,unsigned,remainder in specs:
+        body=bodies.get(fn,[])
+        if not body:
+            errors.append(fn+": missing function")
+            continue
+        if optname=="noopt":
+            # The original fixture deliberately disables strength reduction.
+            # The general divider must still have correct carry and quotient
+            # state. Do not waive the check or require a particular prologue.
+            errors.extend(_di_loop_v66a(body,fn,remainder))
+            continue
+        ins=[(op,args.replace(" ","")) for op,args in map(instruction,body)
+             if op and not op.startswith(".") and not op.endswith(":")]
+        if any(LOOP.match(line) for line in body) or any(
+                op in ("PUSHJ","IDIV","DIV","LSHC") for op,args in ins):
+            errors.append(fn+": general divider or incorrect 72-bit shift")
+        if not (identity and fn=="sd70"):
+            # Only a single saved AC16 is permitted, never operand spills.
+            pushes=[args for op,args in ins if op=="PUSH"]
+            pops=[args for op,args in ins if op=="POP"]
+            restore=[args for op,args in ins if op=="MOVE" and args.endswith("(17)")]
+            if (pushes not in ([],["17,016"],["17,16"]) or pops or
+                restore != (["16,0(17)"] if pushes else []) or
+                any("(17)" in args and (op,args)!=("MOVE","16,0(17)")
+                    for op,args in ins)):
+                errors.append(fn+": unexpected operand stack operations")
+            adjust=[(op,args) for op,args in ins if op not in ("PUSH","POPJ")
+                    and re.match(r"0*17,",args)]
+            if (pushes and adjust not in ([("SUB","17,[1,,1]")],
+                                          [("ADJSP","17,-1")])) or (not pushes and adjust):
+                errors.append(fn+": wrong stack adjustment for saved AC16")
+        def has(op,pattern):
+            return any(actual==op and re.fullmatch(pattern,args) for actual,args in ins)
+        def count(op,pattern):
+            return sum(actual==op and re.fullmatch(pattern,args) is not None
+                       for actual,args in ins)
+        if remainder:
+            if unsigned:
+                good=(has("SETZ",r"0*1,") if k==35 else
+                      has("AND",r"0*1,\[0*"+format((1<<(k-35))-1,"o")+r"\]"))
+            else:
+                reg=2 if k<35 else 1
+                mask=(1<<(k if k<35 else k-35))-1
+                good=count("AND",r"0*"+str(reg)+r",\[0*"+format(mask,"o")+r"\]")==2
+                if k<35:
+                    good=good and count("MOVN",r"0*1,0*1")==1 and count("SUBI",r"0*1,0*1")==1 and has("SETO",r"0*1,")
+                else:
+                    good=good and count("MOVN",r"0*1,0*1")==2 and count("SUBI",r"0*1,0*1")==2
+            if not good:
+                errors.append(fn+": wrong remainder mask or sign restoration")
+        elif unsigned:
+            if identity and fn=="sd70":
+                # Hex literal with LL suffix selects unsigned long long
+                # when the positive value is outside signed range.
+                good=False
+                for i,(op,args) in enumerate(ins[1:-1],1):
+                    m=re.fullmatch(r"([0-7]+),-0*43",args)
+                    if op!="LSH" or not m:
+                        continue
+                    lo=int(m[1],8)
+                    src=re.fullmatch(r"([0-7]+),([0-7]+)",ins[i-1][1])
+                    if not src or ins[i-1][0]!="MOVE":
+                        continue
+                    dst,hi=(int(x,8) for x in src.groups())
+                    if dst==lo and hi+1==lo and ins[i+1]==("SETZ","%o,"%hi):
+                        good=True
+            else:
+                good=has("MOVE",r"0*2,0*1") and has("SETZ",r"0*1,")
+                if k==35:
+                    good=good and has("TLZE",r"0*2,0*400000") and has("MOVEI",r"0*1,0*1")
+                else:
+                    good=good and has("LSH",r"0*2,-0*"+format(k-35,"o"))
+            if not good:
+                errors.append(fn+": incorrect unsigned quotient pair transfer")
+        else:
+            good=has("ASHC",r"0*1,-0*"+format(k,"o"))
+            lowmask=(1<<min(k,35))-1
+            good=good and has("ADD",r"0*2,\[0*"+format(lowmask,"o")+r"\]")
+            if k>=35:
+                good=good and has("ADD",r"0*1,\[0*"+format((1<<(k-35))-1,"o")+r"\]")
+            if name=="dimode-negative-power2" or k==70:
+                good=good and has("MOVN",r"0*1,0*1") and has("MOVN",r"0*2,0*2")
+            if not good:
+                errors.append(fn+": incorrect signed quotient bias/shift/negation")
+    if identity:
+        for fn,op in (("and35","AND"),("or35","IOR"),("xor35","XOR")):
+            if not any(instruction(line)[0]==op for line in bodies.get(fn,[])):
+                errors.append(fn+": missing bitwise operation")
+    return errors
+
+
+CHECKS["dimode-wide-identity-v66b"]=lambda lines: ["explicit mode required"]

@@ -1,6 +1,5 @@
 /* codegen-kcc-policy-only: yes */
-/* Normalized KCC assembly assertions. */
-/* codegen-require-regex: "(?i)MUL" "(?i)IMUL" */
-/* codegen-forbid-regex: "(?ims)%DIMUM(?:(?!POPJ).)*?(?:PUSH\\s+17|POP\\s+17|SUB\\s+17,\\[1,,1\\])" */
+/* Full MUL retains modular bit 35; IMUL cannot on overflow. */
+/* codegen-kcc-check: "dimode-mul-ac-operands-v65z" */
 long long smul(long long a, long long b) { return a * b; }
 unsigned long long umul(unsigned long long a, unsigned long long b) { return a * b; }

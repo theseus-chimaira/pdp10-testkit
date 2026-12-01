@@ -8,9 +8,12 @@ Status is an observation, not a root-cause attribution. Assembler/compiler defec
 
 ## Repair order and native KCC memory constraint (2026-11-30)
 
-Repair KCC before GCC. Resolve compilation and link failures first,
-then code-generation and diagnostic policy failures. Leave guest runtime
-failures and execution timeouts until last. Prioritize actual assembler
+KCC repair order (revised 2026-11-30): timeout, linking, compilation,
+optimization/diagnostic policy, then other guest runtime failures.
+Current priority (2026-12-01): runtime correctness before remaining
+optimization-policy repair and native-size work.
+Suspend further size reduction until a clean correctness baseline.
+Prioritize actual assembler
 and compiler defects over missing hosted-library facilities and invalid
 test assumptions. Preserve all registered unsupported KCC cells and the
 original audit evidence; never count unsupported cells as passing.
@@ -30,6 +33,261 @@ Documented image+BSS words: KCC/KCPP 34952, KPARSE 61059,
 KGEN 61203, KOPT 28547. These are historical measurements, not a new
 measurement of e3d97f9. Native execution on a 256K configuration passed
 the documented limited probes; 64K execution and peak memory are open.
+
+## GCC/testkit consolidation (2026-12-01, v1)
+
+Merged the 26 recorded upstream testkit commits through 97e64a1a
+with local GCC repair evidence (snapshot 2ccdc5b4). All shared
+strict C99 obligations remain active: 43 sources, 1892 GCC cells
+and 946 KCC cells. Preserved distinct GCC and KCC freestanding
+math conversion dependencies and stream selection. No GCC source
+repair or compiler installation performed during this integration.
+
+Restored byte-exact upstream originals 980526-2.c, 991118-1.c,
+bf-sign-2.c and bf64-1.c. The native-width adaptations from the
+earlier A02 oracle repair now reside in separate
+tests/semantic/regression/gcc-native-oracle-*-v1.c sources.
+They pass 176/176 GCC cells. The immutable originals remain
+scheduled as observation-only tests; their historical target-width
+oracle discrepancies are not compiler defects. Do not equate the
+adapted results with passing executions of the original bytes.
+
+Merged runner replay: 77/82 pass, five previously known B11
+failures. Exact v25 B11 queue replay: 8/8 run_fail on
+stdio-opt-1.c, stdio-opt-2.c and stdio-opt-3.c. Five cells overlap
+the first replay; do not sum them as distinct defects.
+Inventory and script ownership audits report zero issues.
+Freestanding selector, phase ownership controls and both generated
+wide-oracle checks pass. Three evidence-dependent physical image
+checkers are registered manual; two deterministic generators are
+registered enabled in check-only mode.
+Replay: manifests/PDP10-GCC-CONSOLIDATION-REPLAY-20261201-v1.tsv.
+Local raw evidence: $HOME/tmp/gcc-consolidation-merge-v1.W0ECUv.
+
+The installed GCC driver and cc1 hashes match the shared C99
+baseline below. Its 627 matrix and 44 separate-TU failures are
+historical observations on that binary, not a new complete replay.
+The earlier 2280-cell GCC queue has eight B11 obligations left
+after its recorded repair/oracle transitions, not a full-suite
+pass claim. GCC's active repair priorities are tracked in
+pdp10-gcc/gccerrors.md.
+
+## Shared ISO C99 conformance replay (2026-12-01, v1)
+
+KCC v66m eb4fd62 private prefix, installed GCC 3.2 20020416
+(experimental). 43 selected sources in 25 categories, 30 new sources;
+13 reused. Strict C99 mode on both compilers, GCC -ffreestanding and
+-pedantic-errors, real compiler headers for mandatory-header probes.
+2838/2838 scheduled matrix cells completed, plus 66 separate-unit
+linkage profiles. KCC 726 pass, 154 compile_fail, 66 unexpected compile
+success (946 total). GCC 1265 pass, 264 compile_fail, 264 unexpected
+compile success, 44 compiler_ice, 11 link_fail, 44 run_fail (1892 total).
+847 matrix failures; no incomplete cells. The 44 GCC identifier-limit
+run_fail cells are actually DAS duplicate-symbol failures after name
+truncation, not executed guest failures. Fix assembler/compiler defects
+first. KCC 22/22 and GCC 0/44 multi-unit links; GCC emits duplicate
+external definitions. Both positive/negative provider link controls
+require the specific symbol diagnostic. GCC pragma ICE reduces to
+TWICE(DO(unknown_pragma)) with DO(x) _Pragma(#x), TWICE(x) x x.
+
+Other KCC gaps: strict address-of-array in base_vla.c, trigraphs,
+UCN identifiers/narrow literals, 63-character internal identifiers,
+127 macro parameters/arguments (current 40), conditional nesting
+(current limit reached at 49), VLA compound-literal rejection,
+non-pointer restrict rejection, empty inline tag diagnostics.
+Other GCC gaps: strict VLA diagnostics still cite C89, prototype [*],
+ISO inline definitions/constraints, missing stdint.h, integer-limit
+preprocessor evaluation, UCN identifiers, Boolean bitfield diagnostics.
+Generic negative cells check rejection rather than exact diagnostic;
+a negative PASS alone does not establish that the intended constraint
+was diagnosed. No compiler or assembler repair in this test-admission
+increment; retain every failing cell as an active obligation.
+
+700 additional KCC and 1772 additional GCC cells admitted; KCC matrix
+44476 active cells. Versioned contracts and exact results:
+manifests/PDP10-C99-DUAL-COMPILER-20261201-v1.tsv,
+manifests/PDP10-C99-DUAL-RESULTS-20261201-v1.tsv,
+manifests/PDP10-C99-DUAL-LINKAGE-RESULTS-20261201-v1.tsv.
+Evidence: $HOME/tmp/c99-dual-compiler-20261201-v1.wPCEM0.
+Inventory/ownership clean. No shared install or full matrix sweep.
+
+## ISO C99 inline linkage increment (2026-12-01, v66m)
+
+KCC eb4fd62: all file-scope declarations determine external emission in
+explicit C99/GNU99. Inline-only bodies suppressed; late ordinary/extern
+declarations promote the definition. Constraints checked after final
+linkage, including internal references in parameter bounds. KIRX v10
+final-linkage prepass, legacy KIR9 unchanged. Four new matrix sources
+(22 semantic + 66 negative), guard 706/706, policy 282/282 with 673
+rejected controls, phase identity 92/92. Multi-unit cross 22/22 and
+hosted phase variants 24/24, with six additional single-unit executions,
+real missing/duplicate-provider link failures, and malformed KIR checks.
+Inventory/ownership zero issues. Matrix 43688 -> 43776, unchanged
+existing rows and GCC. Native DXRs validate; 15 existing warnings.
+Shared install/full sweep/native guest RAM remain open. Optional native
+KCC1 direct path cannot defer pending inline bodies; native split path
+is implemented. Empty inline tag declaration diagnostic still open.
+Evidence: $HOME/tmp/kcc-inline-v66m-20261201-v1.q3jnnw.
+
+## C99 array parameter increment (2026-12-01, v66l)
+
+KCC faf1571: strict array parameter qualifiers/static bounds and prototype
+[*]. Normalize signature-only VLA extents, preserve definition
+bounds and qualified pointer objects. Fix array type compatibility
+for unspecified, fixed and runtime extents. New strict execution and
+two negative sources, 66 new cells; guard 552/552, policy 282/282,
+673 rejected controls, phase gate 92/92. Additional host acceptance
+11/11, constraint/C89 rejection 15/15. Inventory and ownership zero
+errors. Matrix 43622 -> 43688; existing rows and GCC unchanged.
+Native KPARSE 63479 (+393), KGEN 60788 (+24), KCC/KCPP 35895 and
+KOPT 29881 unchanged; no BSS growth, all DXRs validate. Shared
+installation, full sweep and native peak RAM remain open. Evidence:
+$HOME/tmp/kcc-array-param-v66l-20261201-v1.9ZdrOz.
+
+## C99 _Pragma and shared pragma repair (2026-12-01, v66k)
+
+KCC e4c882f: strict _Pragma syntax and final macro-rescan execution;
+correct destringization and deferred expansion, no PP stream changes.
+Repaired first-header include-once cache reset, unknown pragma prefix
+matching, bounded legacy title parsing, request_library null-output
+crash and accidental text token concatenation. Existing STDC floating
+control semantics and legacy split pragma transport not expanded.
+Two new strict fixtures (22 semantic + 22 negative), final guard
+316/316, policy 282/282, 673 negative controls, phase gate 90/90.
+Text test including 12 malformed cases passes; direct and operator
+include-once produce identical integrated/KCPP/KCC1 assembly. Matrix
+43578 -> 43622; no existing matrix rows or GCC registrations changed.
+Inventory/ownership zero errors. All five native DXRs validate;
+KCC/KCPP +273 words, no BSS growth, other phases unchanged. Stage
+73 files identical to tested prefix. Full sweep, shared installation
+and native RAM remain outstanding. Evidence:
+$HOME/tmp/kcc-pragma-v66k-20261201-v1.CQvCAz.
+
+## C99 digraph and macro repair (2026-12-01, v66j)
+
+KCC 63553a1: all six digraphs in C99 and extension modes; exact spelling
+retained in stringization and pasting. Strict C89 mode remains unchanged.
+Upstream paste2.c initially failed 22/22 due to existing macro empty
+argument counting and recursive re-expansion of pasted active names.
+Both compiler defects fixed. Unchanged imported c99-digraph-1.c,
+digraphs.c and paste2.c now enabled in all 22 legal KCC profiles.
+New strict C99 regression kcc-c99-digraphs-v66j.c 22/22. Selected
+preprocessor/header guard 250/250; policy 282/282, 673 negative
+controls; phase identity 88/88. Text -E round-trip and dialect checks
+and three invalid macro controls pass. Inventory and ownership zero
+errors. 88 additional KCC cells (43490 -> 43578); GCC unchanged.
+Native images validate, KCC/KCPP +142 words, other phases unchanged.
+No BSS growth. Tested 73-file installation staged, not shared installed.
+Evidence: $HOME/tmp/kcc-digraph-v66j-20261201-v1.KrUQhn.
+Full sweep and separate stale-test purge remain outstanding.
+
+## Portable unsupported scope replay (2026-12-01, v66i)
+
+KCC 3adb42c and testkit b7f41e38: 442 exact cells across 21 sources,
+416 pass, 24 link_fail, two run_fail. All 36 prior active controls pass.
+Of 406 previously unsupported cells, 378 are admitted unchanged in
+189 complete optimization pairs. The two GCC-only conversion stage
+wrappers omit their called functions under KCC (#if __GNUC__); retain
+all 24 original exclusions. Native KI10/KS10 double results clear the
+unused continuation bit 0 (DEC June 1982 processor reference, sections
+1.4 and 2.2); the original sign-copy oracle remains active for software
+profiles only. Both native optimization pairs stay excluded for that
+original source, including its two passing optimized observations.
+New kcc-native-df-negation-v66j.c tests exact high36:low35 value bits,
+negative nonzero fraction borrow, zero and both legal padding inputs:
+4/4 PASS. No compiler modification or assertion change in old sources.
+
+Unsupported KCC cells: 2008 -> 1630; active matrix: 43108 -> 43490
+(+378 old cells, +4 new). GCC entries unchanged. Inventory zero errors.
+No new compiler defect established; no full v66i matrix sweep claim.
+Exact evidence: manifests/PDP10-KCC-PORTABLE-SCOPE-REPLAY-20261201-v66i.tsv
+and $HOME/tmp/kcc-portable-scope-v66i-20261201-v1.mkH42O.
+The separate original-oracle retirement and stale-test purge remain
+uncommitted, not applied in this increment.
+
+## Full KCC sweep and repair increment v66h (2026-12-01)
+
+Full v66g sweep: 42,998 cells, 41,755 pass, 1,056 compile-only,
+187 failed, zero incomplete. Compiler e7ee1d7, testkit 6d3cb814.
+Raw failures: 70 compilation, 110 runtime, seven timeouts. Zero
+linking, policy, diagnostic or negative-test failures.
+
+Exact v66h replay of all 187 failure keys: 55 pass, 132 residual.
+The 26 Boolean width rejections (bool-semantics and c99-bool-1)
+were a regression introduced in v60m; KCC de1ab70 restores historical
+extension-mode widths up to the declared Boolean storage width,
+without relaxing strict C99 or other type width constraints.
+The original 22 stuct.c cells use their supplied STACK_SIZE knob
+(131072), preserving both 16,387-word global objects and member
+stores; the default 10,000,003-word objects cannot fit flat memory.
+Seven 961017-2.c wall timeouts pass with the original budget when
+run serially; all 22 pass with eight workers after a test-specific
+60-second wall budget. Guest step limit and original oracle unchanged.
+
+The 22 original 20010915-1.c cells still correctly reject an undeclared
+bare abort expression. Its declaration-correct port includes stdlib.h
+and string.h and retains the original expression and control flow;
+22/22 pass. The five prior target-model ports pass 110/110 again.
+All 132 original residual cells reproduced with identical keys and
+statuses (22 compile_fail, 110 run_fail); not counted as raw passes
+or reclassified as unsupported. No further proven compiler defect in
+this cohort. Four KCC-only sources add 88 cells, for 43,086 scheduled.
+All earlier matrix rows, original imported sources and GCC cells retained.
+
+Candidate checks: Boolean cohort 48/48; adaptation and boundary
+checks 132/132; wrap 22/22; historical runtime/entry instrumentation
+132/132; policy 282/282 and 673 adversarial rejections. Native phase
+identity gate 84/84 after staging standalone fixtures under short
+names (first attempt exceeded the native filename limit). All five
+DXRs validate. Image+BSS: 35447/63086/60764/29881; parser +1 word,
+other four DXRs byte-identical. Inventory zero errors. No new full
+v66h sweep or native peak RAM/guest execution claim.
+
+Exact manifest: manifests/PDP10-KCC-FULL-SWEEP-TRIAGE-20261201-v66h.tsv.
+Evidence: $HOME/tmp/kcc-full-sweep-v66g-20261201-v1.YwMvYc and
+$HOME/tmp/kcc-bool-width-v66h-20261201-v1.4XQnJO.
+
+## Repair increment v66g (2026-12-01)
+
+Requested optimization-policy replay complete: all 392 selected cells pass.
+All 148 previous failures are resolved: five optimized cells by compiler
+changes (constant-return folds and first-call argument lifetimes), ten
+cells by correcting two stale lowering contracts (five opt, five noopt),
+and 133 noopt cells by explicit mode-specific contracts. All 244 previous
+passes remain passes. Only five optimized assemblies changed; all
+unoptimized assemblies are byte-identical to v66f. The 58 scoped original
+optimized assertions and C bodies remain unchanged. No unsupported cell
+reclassification. ISA restrictions remain active. New noopt checks are
+structural guards, not comprehensive execution proofs.
+Compiler e7ee1d7. Focused semantics 46/46, actual PCODE skip/alias/return
+tests 128/128, four-phase execution 16/16, phase identity PASS.
+Native image+BSS KCC/KCPP 35447, KPARSE 63085, KGEN 60764, KOPT 29881.
+All native DXRs validate; peak guest RAM and native execution unverified.
+Remaining historical ledger: KCC 110 (original target-model runtime
+cases with separately verified ports; no remaining profiling or policy
+failures in this audit), GCC 2236. Not a new full-matrix result.
+Manifest: manifests/PDP10-POLICY-REPLAY-20261201-v66g.tsv.
+Evidence: $HOME/tmp/kcc-policy-v66g.IaP1JOUM.
+
+## Repair increment v66f (2026-12-01)
+
+Requested priority: profiling, then optimization policy; no additional
+broad semantic replay or native size campaign in this increment.
+KCC 839e49f implements optional GNU entry/exit instrumentation,
+declaration-level exclusion, and KIR9 transport. The original eeprof
+test requests the required option for both compilers. All 22 KCC and
+44 GCC historical profiling cells pass, without changing the source
+or assertions. GCC needs only the invocation correction.
+New ABI regression: 22/22; split pipeline: 24/24, including destructive
+AC0-AC7 callbacks and exact tagged caller address. All 82 phase identities
+pass; all 392 policy assemblies and statuses remain unchanged.
+Native image+BSS KCC/KCPP 35448, KPARSE 62949, KGEN 60765, KOPT 29882.
+Native DXRs validate; peak guest RAM and native execution not verified.
+Remaining historical ledger: KCC 258 (110 target-model runtime cases
+with separately verified ports, 148 policy), GCC 2236. These are not
+a fresh full-matrix result. No unsupported cell changes.
+Manifest: manifests/PDP10-PROFILING-REPLAY-20261201-v66f.tsv.
+Evidence: $HOME/tmp/kcc-instrument-v66f.j44UOYkJ.
 
 ## Repair increment v65d (2026-11-30)
 
@@ -274,6 +532,481 @@ Production ring 64, KOPT window 256. KIR7/KPCODED v25 unchanged.
 Host installed via local.tar.gz; native images linked and validated,
 not executed. Historical failure cohort unchanged (440/2008).
 Evidence: $HOME/tmp/kcc-stable-v65p.hhWvESxk/.
+
+## KCC live byte-pointer and dead stack update correctness v66e (2026-12-01)
+
+KCC c7191b2 (parent f470d41). Both new v66d runtime failure
+sources repaired without changing their tests or oracles. Exact
+40-cell replay: 40 pass, 19 recovered failures, 21 unchanged
+passing assemblies. All seven optimization partitions of each
+original source PASS on PDP-6.
+
+GNU void-pointer arithmetic (10 optimized failures): constant
+negative byte-pointer adjustment temporarily saves and restores
+its pointer using code0, which consumes the operand VREG. Returning
+the released VREG allows later operand generation to overwrite
+its register. Use physical-register PUSH/POP via code00, keeping
+the VREG allocated throughout. New kcc-byteptr-negative-live-v66e.c
+covers 252 pointer type/offset/position combinations per execution,
+including equality, dereference and subtraction checks. 22/22
+candidate profiles pass; baseline 12 pass/10 run_fail.
+
+Struct-member arithmetic (9 optimized failures): killstack
+temporarily converts an arithmetic BOTH operation into MOVE for
+CSE, allowing foldrcse to eliminate a live arithmetic instruction
+or its inputs. Strip only POF_BOTH and preserve the original read
+and accumulator result. Mark the stack word read in the backward
+scan. Actual producer/KOPT fixture exercises ADD/SUB/AND/IOR/XOR/
+IMUL plus live-store controls, both modes, four CPUs. Baseline
+reproduces 24 wrong-result executions; all 64 candidate executions
+pass. Original source checks retained. No KIR/KPCODE layout change.
+
+24 actual four-phase pointer executions and 82 standard phase
+identities PASS. All 392 policy guard assemblies identical
+(244 pass/148 policy_fail). All native DXRs link and validate.
+Native image+BSS 35307/62857/60675/29881; KGEN -31, others and
+BSS unchanged. Native guest self-host and peak RAM unverified.
+
+Full selected replay of the same 484 regression/base/runtime paths:
+7842 cells, 6786 pass, 1056 compile_only, zero failures. Exact v66c
+comparison: all 6767 earlier passes and 1056 compile-only outcomes
+retained, all 19 run_fail -> pass. 61 assemblies changed (optimized
+only, includes the prior v66d pair repair); no unexpected status
+transitions or missing keys. Diff manifest:
+manifests/PDP10-KCC-POINTER-RUNTIME-DIFF-20261201-v66e.tsv.
+Full current KCC semantic matrix: 22090 scheduled cells, not replayed.
+
+Historical raw ledger 280 unchanged (132 runtime/148 policy),
+19 additional v66d failures now resolved. 110 historical runtime
+obligations have verified target ports; 22 profiling cells remain
+feature-dependent. No original unsupported cell reclassified.
+No full semantic matrix replay. Runtime-first work continues;
+policy and size-reduction campaigns remain deferred.
+Evidence: $HOME/tmp/kcc-pointer-runtime-v66e.XN36gUXn/.
+Exact manifest: manifests/PDP10-KCC-POINTER-RUNTIME-REPLAY-20261201-v66e.tsv.
+
+## KCC broader runtime sweep and native pair EA correctness v66d (2026-11-30)
+
+Runtime correctness remains first priority. Fresh v66c selected
+regression/base/runtime corpus: 7842 cells, 6767 executed pass,
+1056 compile_only, 19 run_fail, no other failure status. 484
+selected source paths; full semantic matrix 22068 cells not run.
+New exact failing keys outside the frozen cohort: 9 optimized
+byteptr_struct_ptr_member_more.c (first fail_id=1; PDP-6 got=022
+octal instead of 141 decimal), 10 optimized
+kcc-gnu-align-void-pointer-v35e.c (PDP-6 exit 4). Both reproduced
+on v66d, 40-cell replay 21 pass/19 fail. Seven optimization
+partitions per source: struct-member fails exactly when object
+peepholes enabled; void pointer fails exactly when gen enabled.
+Root cause not yet repaired; do not infer a shared defect.
+
+Independent actual KOPT stream tests expose forward indexed
+load, reverse indexed load and indexed store pair miscompilations
+when arbitrary EA aliases AC memory. Six KI10/KS10 optimized
+wrong-result controls on v66c, unoptimized pass. KCC f470d41
+guards native pair fusion: direct object symbols and valid
+SP-relative slots by producer ABI, bounded nonwrapping numeric
+ordinary-memory pairs, preserve native register pairs. Unknown
+index retains scalar order. PDP-6/KA10 forward simulated pairs
+unchanged. No wire layout change. 64 focused executions on
+each revision (baseline expects six wrong results), three
+historical matcher fixtures on each revision PASS; DAIMOS-testkit
+c0cc002. Candidate 402 affected native optimized cells: 395 pass,
+6 compile_only, one preexisting run_fail; exact statuses identical
+to baseline, 396 identical assemblies, six changed passing cells.
+392 policy assemblies identical (244 pass/148 fail); 82 phase
+identities PASS. Native image+BSS 35307/62857/60706/29881, KOPT
++32 words, other phases/BSS unchanged. All native images link/DXR
+validate; guest native compiler execution and peak RAM unverified.
+
+Frozen raw historical ledger 280 unchanged (132 runtime/148 policy);
+new 19 runtime cells tracked separately (299 distinct raw failures
+across these audited subsets, not a full matrix count). 110 prior
+runtime target ports verified, 22 missing instrumentation feature
+cells remain. New six low-level defect executions repaired, not
+subtracted from frozen cohort. Unsupported 2008 unchanged.
+Evidence: $HOME/tmp/kcc-runtime-sweep-v66d.WpYUAr92/.
+Manifests: PDP10-KCC-RUNTIME-SWEEP-20261130-v66d.tsv and
+PDP10-KCC-PAIR-EA-DIFF-20261130-v66d.tsv.
+Branch kcc-repair-20261130-v65s; isolated prefix-v66d only.
+
+## KCC historical runtime triage and offsetof repair v66c (2026-11-30)
+
+Runtime repair takes precedence over policy audit and size reduction.
+All 132 original run_fail cells replayed on v66b and v66c, identical
+failure keys and assemblies. Six sources, 22 profiles each. Twelve
+PDP-6 diagnostic copies (opt/noopt) identify first failing lines:
+bf64-1:36, 991118-1:68 (64-bit sign extensions on signed 71-bit
+type); bf-sign-2:57 (32-bit int promotion assumption); 991014-1:46
+(raw word pointer compared with C-byte count); 980526-2:21 (actual
+observed 36-bit device d15800078 versus 32-bit 15800078, signed
+shift overflow in original); eeprof-1:22 (no profiling entry call).
+All original source files and matrix rows retained. No reclassification
+as unsupported or raw pass. Five source-faithful native ports now
+pass 110/110; eight existing target companions pass 150/150.
+The original bitfield operations and nine-register pressure expression
+are retained in ports, with independent signed/36-bit oracles and
+defined arithmetic. The large-layout port retains exact old extent,
+uses real offsetof and representable byte/word pointer differences.
+The 110 target-correct obligations are verified, not 110 compiler
+miscompilation fixes. The 22 eeprof cells are an unresolved feature
+requirement, not a proven code generation defect: no instrumentation
+option in KCC, -finstrument-functions rejects unknown -f. Do not
+implement fake hooks or count uninstrumented execution as passing.
+
+Real defect exposed by the large-layout port: installed stddef.h
+omitted offsetof (22/22 compile_fail), existing internal operator
+only handled simple struct members and decoded packed offsets as
+ordinary byte-pointer offsets. KCC 70bd446 restores the standard
+macro, computes nested/union/constant-array member offsets in C
+bytes, checks size_t overflow, rejects bitfields and unaddressable
+sub-byte members. No IR format change. New header+compiler install
+only in isolated prefix-v66c. New member-designator fixture 22/22,
+72 diagnostic rejections, 16 actual split executions, 82 standard
+phase identities PASS. Initial focused split harness incorrectly
+passed -I to KPARSE; corrected KCPP-only invocation, final PASS.
+392 policy guard replay 244 pass/148 fail, all assemblies identical.
+Native image+BSS 35307/62857/60706/29849, KPARSE +583, other
+phases/BSS unchanged; all native images link/DXR validate. Full
+native execution and peak memory unverified.
+
+Historical raw ledger stays 280 (148 policy, 132 runtime, no
+compile/link/timeout); 110 runtime obligations now covered by
+verified ports, 22 instrumentation cases unresolved. No full
+matrix replay, unsupported 2008 unchanged. See exact manifest
+manifests/PDP10-KCC-RUNTIME-TRIAGE-20261130-v66c.tsv.
+Evidence: $HOME/tmp/kcc-runtime-v66c.BwqfJ0kA/.
+Branch kcc-repair-20261130-v65s, shared v65q untouched.
+
+## KCC wide terminal comparisons and power-of-two repair v66b (2026-11-30)
+
+KCC 8964532 extends the v66a single-terminal proof to wide
+comparisons and constant divisors. No general whitelist expansion.
+Fix negative low-word divisor masks, high signed remainder sign
+restoration, signed minimum divisor classification, unsigned
+high-word division across the canonical low35 sign hole, and
+native unsigned modular power detection. All 11 optimized profiles
+of the 182-case independent power-of-two test failed with v66a;
+11 noopt passed. Aggregate PDP-6 baseline group mask 034630
+(p36,n1,n36,n70,u35,u36,u70) becomes zero. All 22 candidate profiles
+pass; 22 comparison and 22 original identity semantic profiles
+also pass. Broader replay 450 executions/44 compile_only PASS.
+32 assembly positives, 112 rejected mutations, 32 missing-mode
+rejects, 24 actual split executions, 82 phase identities and
+declared-oracle audit PASS. Mode-specific power-of-two policies
+require strength reduction in opt and verified restoring loop in
+noopt, not blanket exemptions. Comparison guard unchanged.
+392 replay: 244 pass/148 fail; 40 recoveries (8 compiler-only
+comparison, 16 opt correctness/optimization+policy, 16 noopt
+mode-specific policy with semantic verification), 343 unchanged
+assemblies, 49 changed; no new failures. Real PDP-6 optimized DOBJ
+text: compare 151->69, negative power2 330->206, signed wide
+power2 186->115, unsigned wide power2 134->58, identity 148->98.
+Mixed-type sd70 still uses stack reconstruction. Native image+BSS
+35307/62274/60706/29849, deltas 0/+11/+31/+74, BSS unchanged.
+All native images link/DXR validate; full compiler execution and
+dynamic RAM unverified. Remaining historical actionable failures:
+280 (148 policy across 60 sources, 10 opt/138 noopt; 132 runtime;
+zero compile/link/timeout). New numerical bug not subtracted from
+frozen runtime cohort. Unsupported 2008 unchanged; no full matrix
+rerun. Isolated prefix-v66b only; branch kcc-repair-20261130-v65s.
+Evidence: $HOME/tmp/kcc-wide-terminal-v66b.TRvj86U3/; manifest
+manifests/PDP10-KCC-WIDE-TERMINAL-REPLAY-20261130-v66b.tsv.
+
+## KCC terminal wide division and remainder v66a (2026-11-30)
+
+KCC b979f4c recognizes a single terminal return of DIV/MOD
+with distinct wide identifiers, allowing the existing read-once,
+unmodified, fully register-passed pair consumption path. Does not
+extend the general direct-use whitelist: repeated operations can
+invoke runtime helpers. Divider scratch preservation unchanged.
+Four historical policies now distinguish mandatory preserved
+scratch saves from operand reconstruction, verify carry transfer
+and temporary reuse by AC role, exclude quotient insertion from
+remainder loops, and check signed quotient/remainder sign state.
+450 broader semantic cells (406 executions, 44 compile_only),
+22 new numerical profiles (60 independent signed/unsigned vector
+rows), 10 mixed GCC/KCC ABI executions, 24 assembly positives,
+80 rejected mutations, 16 helper fallback checks, 16 actual split
+executions, 82 phase identities and declared-oracle audit PASS.
+392 replay: 204 pass, 188 fail, 32 exact recoveries, 360 unchanged
+assemblies, 32 changed, no new failures. Actual DOBJ four-function
+divider text PDP-6/KA10 opt 353 -> 276, KI10 341 -> 276, KS10
+339 -> 275 words. Necessary scratch saves retained. Native
+image+BSS words 35307/62263/60675/29775; KPARSE +121, others
+unchanged. All native images link/DXR validate; complete native
+compiler execution and peak memory unverified.
+Remaining actionable historical failures: 320 (188 policy across
+65 sources, 30 optimized/158 unoptimized; 132 runtime; zero
+compile/link/timeout). Unsupported 2008 unchanged. No full matrix
+rerun. Isolated prefix-v66a only; branch kcc-repair-20261130-v65s.
+Evidence: $HOME/tmp/kcc-wide-div-v66a.PnyOcSiq/; manifest
+manifests/PDP10-KCC-WIDE-DIV-REPLAY-20261130-v66a.tsv.
+
+## KCC wide multiply result pair v65z (2026-11-30)
+
+KCC 7256bb1 accumulates the two full-MUL cross products in the
+dying second pair and forms the final low-word product directly
+in the result pair. Two copies and a redundant low sign mask
+removed; three instructions per multiply, both resident and
+one-word snapshot paths. Preserve full MUL (IMUL overflow cannot
+represent modular bit 35). Initial experiment put the cross sum
+in the clobbered low result, failing 33/132 semantic cells;
+corrected destination passes all 132. Rejected experiment retained
+in evidence, not committed. All 22 new numerical vector profiles
+pass (76 independent unsigned products, two signed cases per
+profile). 8 real assembly positives, 64 rejected mutations, 16
+actual split-pipeline executions, 82 phase identities and
+declared-oracle audit PASS. Updated AC-operand guard checks
+three full MULs, original low-word preservation, cross-product
+bit recovery, final pair update and no stack snapshots.
+No-op frame adjustments in unoptimized code remain permitted.
+Two old snapshot-count failures and eight AC-operand guards
+recovered. 392 replay: 172 pass, 220 fail, exactly ten recoveries,
+376 unchanged assemblies, 16 changed; no new failures. Real DOBJ
+text decreases six words per two-function fixture, unchanged
+relocations. Native image+BSS 35307/62142/60675/29775; KPARSE
+and KOPT -15 each, other phases and BSS unchanged. All native
+images link/DXR validate; full native compiler execution unverified.
+Remaining actionable historical failures: 352 (220 policy across
+69 sources, 46 optimized/174 unoptimized; 132 runtime; zero
+compile/link/timeout). Unsupported 2008 unchanged. No full matrix
+rerun. Direct-use whitelist excludes division/remainder; next
+audit helper-call safety before expanding resident eligibility.
+Evidence: $HOME/tmp/kcc-wide-mul-v65z.h1aEdQXo/; manifest
+manifests/PDP10-KCC-WIDE-MUL-REPLAY-20261130-v65z.tsv.
+Isolated prefix-v65z only; branch kcc-repair-20261130-v65s.
+
+## KCC preserved indirect call target v65y (2026-11-30)
+
+Compiler a8973fc removes the function-pointer stack snapshot only
+for a nonvolatile identifier already in a reserved preserved AC
+with side-effect-free arguments. At the final call edge load AC16
+or use the peephole-folded preserved-AC indexed call. Retain the
+existing stack snapshot for all other designators/argument effects;
+the earlier AC16 pseudo-expansion clobber repair remains intact.
+The updated original indirect-call-byteptr policy tracks incoming
+AC values and allows only original preserved-register saves before
+the call. No redundant target/argument snapshot allowed. All eight
+baseline assemblies reject, eight candidate assemblies pass.
+Actual assembled fixture text: opt 155 -> 151, noopt 208 -> 205
+words, one fewer relocation and one less temporary stack word.
+44 new semantic executions, 120 broader ABI executions,
+16 actual split-pipeline executions, 8 assembly positives,
+40 rejected mutations, 32 companion shape checks and 82 phase
+identities PASS. Declared-oracle audit 464 directives/29 assertions
+PASS. Policy replay 162 pass/230 fail, exact eight recoveries and
+384 other assemblies byte-identical. No new failure identities.
+Native image+BSS words: 35307/62157/60675/29790; respective
+deltas -8/-16/+34/-8, unchanged BSS. All native images link and
+DXR validate; complete native compiler execution unverified.
+Configured actionable failures: 362 (230 policy, 132 runtime,
+0 compilation/link/timeout); 71 remaining policy sources,
+52 optimized and 178 unoptimized. No full matrix replay.
+No unsupported reclassification. Isolated prefix-v65y only.
+Evidence: $HOME/tmp/kcc-indirect-target-v65y.4e7mnpaB/; manifest
+manifests/PDP10-KCC-INDIRECT-TARGET-REPLAY-20261130-v65y.tsv.
+Branch kcc-repair-20261130-v65s continues.
+
+## KCC policy identity audit v65x (2026-11-30)
+
+First policy increment: testkit 5b66a56f; compiler unchanged at
+0bbdb40 (v65w). Correct old assembler spelling assumptions without
+changing generated code or disabling optimization assertions.
+Shared fixed epilogue: recognize the private GAS function identity
+and require one return with three distinct conditional paths to its
+actual shared label. Packed static POINT: require the actual defined
+private backing symbol and bit position 5, not a bare-name substring;
+reject external/exported backing objects. Preserved BLT: accept the
+PDP-6 ADD/SUB equal-half stack adjustment as well as ADJSP, and
+verify the ordered exact save/restore spans and frame sizes.
+14 verified policy corrections (8 shared epilogue, 4 packed POINT,
+2 preserved BLT); 392/392 generated assemblies byte-identical.
+54 relevant semantic executions, 8 real assembly positives, 40
+negative assembly mutations, declared-oracle audit (465 directives,
+29 additional assertions) PASS. No compiler repair or code-size
+improvement claimed. No unsupported or failed test removed.
+Remaining 238 policy failures across 72 sources (56 optimized,
+182 unoptimized); 132 runtime, no compilation/link/timeout:
+370 actionable historical failures. Next distinguish genuine
+optimization defects from noopt scope and obsolete instruction
+patterns. Do not blanket-disable noopt policies. Native footprint
+unchanged; no compiler rebuild or installation needed.
+Evidence: $HOME/tmp/kcc-policy-v65x.zyg7sucW/; exact transition
+manifest manifests/PDP10-KCC-POLICY-IDENTITY-REPLAY-20261130-v65x.tsv.
+Branch kcc-repair-20261130-v65s continues.
+
+## KCC finite math and exponent-zero repair v65w (2026-11-30)
+
+KCC 0bbdb40 adds separately selectable finite D-format floor, pow
+and errno members compiled from the verified GCC-side C algorithms
+with the KCC ABI. Optional libp10math-v1.a, new math.h/float.h and
+errno constants; core libc archive unchanged. Original math clients
+980709-1.c and 990826-0.c pass all four historical PDP-6 cells.
+The 22 numerical companion cells initially failed because KCC
+flushed normalized exponent-zero literals to zero. Shared literal
+and constant packer and hosted conversion paths now accept biased
+exponent zero; hexadecimal rounding can carry into this bin.
+All 22 companion profiles PASS with exact limits, floor, power,
+domain/range/errno checks, and relative tolerance 2^-51 for selected
+fractional powers. 22740 independent exact constant cases, 2048
+native evaluator executions, 8 archive extraction checks, 82 phase
+identities and member selection controls PASS. 392 policy guard
+keys/status unchanged (140 pass, 252 policy_fail).
+Native image+BSS words: KCC/KCPP 35315 (+1), KPARSE 62173,
+KGEN 60641, KOPT 29798; BSS unchanged. All native images link/DXR
+validate; complete native compiler execution unverified.
+Math member words: floor 177 text, pow 1424 text, errno 1 BSS,
+excluding shared arithmetic/conversion routines. No full libm,
+correct rounding guarantee or general arithmetic range/status
+repair claimed. Host installed only in prefix-v65w via local.tar.gz.
+Configured actionable KCC failures: 384 (0 compile, 0 link, 252
+policy, 132 other runtime, 0 timeout), unsupported 2008 unchanged.
+Compilation stage complete for the historical cohort. Next: policy
+failures (76 sources), then runtime. Size reduction remains suspended.
+Evidence: $HOME/tmp/kcc-finite-math-v65w.OtEhBymy/; exact transition
+manifest manifests/PDP10-KCC-MATH-REPLAY-20261130-v65w.tsv.
+Dedicated branch kcc-repair-20261130-v65s continues.
+
+## KCC noreturn and late static library linkage v65v (2026-11-30)
+
+KCC 39c5f78 adds a typed GNU provisional _exit declaration and
+preserves the plain assembler spelling on compatible late static
+definition in long-name GAS output. No export or external relocation
+is introduced for that local identity. Ordinary explicit conflicts
+and non-library implicit declarations retain existing diagnostics.
+Direct call nodes record proven noreturn contracts (declared
+attribute or compatible GNU external library prototype); optimized
+unreachable suffixes are removed using existing label checks.
+KIR8 and KPCODED v27 require matching consumers; old versions reject.
+All eight original builtin-noret-1.c cells compile/link/execute,
+including the stronger original __OPTIMIZE__ link oracle in four
+optimized profiles. The 22 new companion executions, 144 declaration
+controls, 16 full split-pipeline executions with independent exported
+_exit, two old-version rejects, 224 scope checks, 82 phase identities
+and format checks PASS. The 392 policy guard keys/statuses agree
+(140 pass, 252 policy_fail). Native output can retain unused .extern
+declarations, but no dead-call relocations survive. Actual linking,
+not textual absence of parser-only declarations, is verified.
+Native image+BSS words: KCC/KCPP 35314, KPARSE 62173 (+286),
+KGEN 60641 (+27), KOPT 29798 (+12), BSS unchanged. All native images
+link/DXR validate, not executed. Host staged only in prefix-v65v
+via local.tar.gz; shared v65q untouched.
+Configured KCC actionable failures: 388 (4 compile, 0 link, 252
+policy, 132 other runtime, 0 timeout), unsupported 2008 unchanged.
+Remaining compilation: genuine math.h/pow/floor library support,
+four PDP-6 cells. No other historical cohort reclassification.
+Evidence: $HOME/tmp/kcc-noreturn-v65v.LnbcA6pS/; exact transition
+manifest manifests/PDP10-KCC-NORETURN-REPLAY-20261130-v65v.tsv.
+Dedicated branch kcc-repair-20261130-v65s continues.
+
+## KCC legacy block-static compatibility v65u (2026-11-30)
+
+KCC 1203151 records parser-only provenance for expired GNU legacy
+block-static function declarations. A parameterless implicit-int
+definition may supersede an exclusively legacy void(void) declaration
+with a warning; prior callers cannot consume the void result, and
+the external symbol spelling and argument ABI remain unchanged.
+Ordinary extern, visible file-scope declarations, explicit conflicting
+return types, incompatible parameter lists and strict-mode conflicts
+remain errors. No blanket relaxation of function type checks.
+All 22 historical 920625-2.c codegen cells PASS, unchanged source.
+New semantic fixture 22/22 PASS (direct/indirect calls and subsequent
+integer result), 288 GNU/strict diagnostic controls, eight full split
+pipeline executions, 224 scope checks, 320 hidden-prototype checks,
+82 standard phase identities PASS. Policy guard keys/statuses
+unchanged (140 pass, 252 policy_fail). Native words KCC/KCPP 35314,
+KPARSE 61887 (+78), KGEN 60614, KOPT 29786, no BSS change.
+Host staged in isolated prefix-v65u; native linked/DXR validated,
+not executed. KIR7/KPCODED v26 unchanged.
+Configured actionable KCC failures: 396 (12 compile, zero link,
+252 policy, 132 other runtime, zero timeout). Unsupported 2008 unchanged.
+Remaining compilation: 8 implicit _exit/static conflicts and 4
+missing math-library cases. Late static linkage needs a stable
+assembler binding for references already emitted by streaming phases;
+noreturn optimization must be separately verified, not bypassed.
+Evidence: $HOME/tmp/kcc-decl-v65u.YgP5XayJ/; exact transition manifest
+manifests/PDP10-KCC-LEGACY-BLOCKSTATIC-REPLAY-20261130-v65u.tsv.
+Dedicated branch kcc-repair-20261130-v65s continues.
+
+## KCC wide literal compatibility v65t (2026-11-30)
+
+KCC 25165eb adds diagnosed modulo-71-bit truncation of overflowing
+explicit nondecimal LL/ULL literals in the GNU/KCC compatibility
+dialect. Strict modes, decimal/narrow overflow and malformed suffix
+diagnostics remain unchanged. The new additive KPTB lexical event
+defers dialect-specific diagnostics to the parser; an older reader
+rejects the new event. No KIR7/KPCODED layout change. The #if reader
+retains its own existing overflow policy. Four historical compilation
+cells (ashldi-1.c/ashrdi-1.c, PDP-6 opt/noopt) compile, link and execute
+unchanged. 226 integrated and 14 actual split diagnostic controls,
+82 phase checks, 466 wide executions and 98 compile-only cells pass.
+392 policy guard keys/statuses identical (140 pass, 252 policy_fail).
+Native words KCC/KCPP 35314 (+30), KPARSE 61809 (+29), KGEN 60614,
+KOPT 29786. No BSS change; native linked/DXR validated, not executed.
+Host staged in isolated prefix-v65t via local.tar.gz.
+Configured actionable KCC failures: 418 (34 compile, zero link,
+252 policy, 132 other runtime, zero timeout). Unsupported 2008 unchanged.
+Remaining compilation: 22 legacy explicit declaration conflicts,
+8 implicit _exit/static conflicts, 4 absent math library cases.
+Historical installed GCC accepts both legacy inputs (O0/O2);
+freeReturnStruct is external, _exit is internal. Do not silently
+weaken explicit declaration diagnostics or export a formerly
+internal definition; proper GNU compatibility requires a separate
+linkage/ABI investigation. No reclassification of these 30 cells.
+Evidence: $HOME/tmp/kcc-wide-gnu-v65t.qkGeBS5N/; exact transition
+manifest manifests/PDP10-KCC-WIDE-GNU-REPLAY-20261130-v65t.tsv.
+Dedicated branch kcc-repair-20261130-v65s continues.
+
+## KCC link repair v65s (2026-11-30)
+
+KCC b456f2b extends the existing typed GNU builtin mechanism to
+printf, fprintf, puts, putchar, fputs, fputc and fwrite. Variadic
+calls use the native ABI and preserve external vs local symbol
+identity. KCC-only standalone test console stream handles support
+stdout/stderr and formatted/unformatted output with real error
+returns. No hosted DAIMOS filesystem stdio implementation implied.
+All eight exact remaining link cells compile, link and execute.
+The new stream fixture passes 22 profiles with exact transcripts,
+including partial writes, invalid streams, local printf shadowing
+and return values. Existing console and memory-builtin suites each
+pass 22 profiles; selector controls pass. Policy guard keys/statuses
+unchanged (140 pass, 252 policy_fail). All 38 outstanding compilation
+cells reproduce unchanged. Native image+BSS words: KCC/KCPP 35284,
+KPARSE 61780 (+256), KGEN 60614, KOPT 29786 (+104); BSS unchanged.
+No native execution claim. Compiler staged in branch-only prefix
+via local.tar.gz; shared installation remains v65q.
+Configured KCC actionable counts: 422 (38 compile, zero link, 252
+policy, 132 other runtime, zero timeout). Historical raw records
+and unsupported 2008 unchanged. Next: compilation failures first.
+No claim of GCC-specific stdio peephole transformations: the
+original KCC profiles do not define GCC __OPTIMIZE__.
+Evidence: $HOME/tmp/kcc-stdio-v65s.MAiPr9xF/; exact transition manifest
+manifests/PDP10-KCC-LINK-REPLAY-20261130-v65s.tsv.
+Dedicated branch kcc-repair-20261130-v65s includes v65r timeout repair.
+
+## KCC timeout resolution v65r (2026-11-30)
+
+Installed compiler unchanged (b5cf3a7/v65q). Isolated unconfigured
+960521-1.c reproduces optimized timeout and unoptimized low-core
+failure. At foo, simulator examination proves a=0, b=1 and
+n=0100000 octal: two failed malloc calls and a null pointer increment.
+The automatic arena contains 4096 words, versus 65536 requested payload
+words. Configure the unchanged upstream source with its existing
+STACK_SIZE=16000 target-byte option (4000 payload words, 96 words for
+metadata). The normal runner passes both configured original cells
+and all eight independent 4096-element array-boundary cells. No
+timeout limit, source, matrix, allocator or compiler binary changed.
+The unconfigured full-size test is not a pass and remains outside
+the freestanding memory contract. Preserve historical raw evidence.
+
+Configured KCC actionable failures: 430 (38 compile, 8 link, 252
+policy, 132 other runtime, zero timeout). Both original cells are
+accounted for separately in the transition manifest, not represented
+as compiler fixes. Unsupported 2008 unchanged. Next: eight link cells,
+then compilation, optimization policy, remaining runtime.
+Evidence: $HOME/tmp/kcc-timeout-v65r.bUMgsyvZ/; see
+manifests/PDP10-KCC-TIMEOUT-REPLAY-20261130-v65r.tsv.
 
 ## Repair increment v65q (2026-11-30)
 

@@ -1,4 +1,5 @@
-/* codegen-kcc-check: "sidiv-shared-edge" */
+/* codegen-kcc-noopt-check: "legacy-noopt-v66g/sidiv-shared-edge-codegen" */
+/* codegen-kcc-opt-check: "sidiv-shared-edge" */
 volatile int __test_exit;
 volatile int va,vb,vc,vd,ve,vf;
 int f1(a,b) int a,b; { return a/b; }

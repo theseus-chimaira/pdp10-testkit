@@ -431,7 +431,7 @@ def default_forbidden(arch):
     return set()
 
 
-def policy_for(src, arch, compiler='kcc'):
+def policy_for(src, arch, compiler='kcc', optname=None):
     d = directives(src)
     forb = default_forbidden(arch)
     # Historical KCC instruction patterns are not portable to GCC.  Keep
@@ -446,6 +446,12 @@ def policy_for(src, arch, compiler='kcc'):
     req = set(x.upper() for x in d.get('codegen-require', []))
     forbid_regex = d.get('codegen-forbid-regex', [])
     require_regex = d.get('codegen-require-regex', [])
+    if compiler == 'kcc' and any(k.startswith(('codegen-kcc-opt-', 'codegen-kcc-noopt-')) for k in d) and optname not in ('opt', 'noopt'):
+        raise ValueError('explicit optimization mode required for ' + str(src))
+    if compiler == 'kcc' and optname in ('opt', 'noopt'):
+        prefix = 'codegen-kcc-' + optname + '-'
+        forbid_regex = forbid_regex + d.get(prefix + 'forbid-regex', [])
+        require_regex = require_regex + d.get(prefix + 'require-regex', [])
     return forb, req, forbid_regex, require_regex
 
 
@@ -1047,10 +1053,45 @@ def remove_selected_cells(outroot, semantic_cells, codegen_cells):
     return removed
 
 
+# The dual-compiler C99 contract is explicit. Never use support headers
+# to supply a missing mandatory header in a conformance probe.
+C99_DUAL_SOURCES = frozenset(
+    line.split('\t')[1] for line in
+    (ROOT / 'manifests/PDP10-C99-DUAL-COMPILER-20261201-v1.tsv').read_text().splitlines()[1:])
+C99_HEADER_PROBES = frozenset('tests/semantic/c99/c99-'+name+'-v1.c' for name in
+    ('float-limits','stddef','stdarg','stdbool-iso646','stdint','ucn-literal'))
+
 def compile_to_asm(cell, src, asm_path, log_path, bins, extra_options=()):
+    c99 = src in C99_DUAL_SOURCES
+    compiler_headers_only = src in C99_HEADER_PROBES
     if cell['compiler'] == 'kcc':
         source_directives = directives(ROOT / src)
         extra_kcc = source_directives.get('codegen-kcc-extra', [])
+        if c99:
+            extra_kcc = extra_kcc + ['-Pc99']
+        # The unchanged entry/exit profiling test requires real hooks.
+        # This is an explicit test compile option, not an optimization.
+        if src in ('tests/semantic/upstream/extensions/eeprof-1.c',
+                   'tests/semantic/regression/kcc-instrument-abi-v66f.c'):
+            extra_kcc = extra_kcc + ['-finstrument-functions']
+        # The imported test already exposes a small-target byte budget.
+        # Two default arrays exceed the 4096-word automatic heap; use
+        # 16000 of its 16384 target bytes, reserving 384 for metadata.
+        # Preserve the original source and full independent array oracle.
+        if src == 'tests/todo/generic/960521-1.c':
+            extra_kcc = extra_kcc + ['-DSTACK_SIZE=16000']
+        # The imported large-struct codegen test also provides a target
+        # size knob. Two 10,000,003-word objects cannot be represented in
+        # flat PDP-10 memory; use 16,387 words per object (32,774 total),
+        # retaining both global objects and all member stores.
+        if src == 'tests/codegen/upstream-gcc/torture-unsorted/stuct.c':
+            extra_kcc = extra_kcc + ['-DSTACK_SIZE=131072']
+        # Enable the original noreturn link oracle only for this test
+        # and optimized KCC profiles. Other tests may assume GCC-only
+        # transformations if the macro is supplied globally.
+        if src in ('tests/todo/generic/builtin-noret-1.c',
+                   'tests/semantic/regression/kcc-noreturn-linkage-v65v.c') and cell['optname'] == 'opt':
+            extra_kcc = extra_kcc + ['-D__OPTIMIZE__=1']
         preprocess_kind = source_directives.get('codegen-kcc-preprocess', [])
         if preprocess_kind:
             kind = preprocess_kind[0]
@@ -1133,10 +1174,12 @@ def compile_to_asm(cell, src, asm_path, log_path, bins, extra_options=()):
         # just as the KCC preprocessor tests do.  Do not use KCC flags:
         # the two compiler command lines have independent contracts.
         extra_gcc = directives(ROOT / src).get('codegen-gcc-extra', [])
+        if c99:
+            extra_gcc = extra_gcc + ['-std=iso9899:1999', '-pedantic-errors', '-ffreestanding']
         # The upstream function-entry/exit profiling test requires the
         # explicit instrumentation option. Preserve the original source.
         if src == 'tests/semantic/upstream/extensions/eeprof-1.c':
-            extra_gcc = extra_gcc + ['-finstrument-functions']
+            extra_gcc = extra_gcc + ['-finstrument-functions', '-D__pdp10__']
         if src in GCC_CONSOLE_STREAM_SOURCES_V1:
             extra_gcc = extra_gcc + ['-I' + str(ROOT / 'support/gcc/console-include-v1')]
         # The original 960521 test exposes STACK_SIZE for small targets.
@@ -1169,6 +1212,8 @@ def compile_to_asm(cell, src, asm_path, log_path, bins, extra_options=()):
                str(ROOT / src), '-o', str(asm_path)]
     else:
         raise RuntimeError('unsupported compiler family: %s' % cell['compiler'])
+    if compiler_headers_only:
+        cmd = [arg for arg in cmd if not arg.startswith('-I' + str(ROOT / 'support'))]
     rc = run_cmd(cmd, compile_dir if cell['compiler'] == 'kcc' else ROOT,
                  log_path, timeout=COMPILE_TIMEOUT)
     if cell['compiler'] == 'kcc' and rc == 0 and kcc_output.is_file():
@@ -1341,9 +1386,20 @@ def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=Tr
             report = str(asm_path)
         else:
             upstream_startup = not label_exists(asm_text, '__test_exit')
+            # The 36-bit unsigned-wrap test executes 2**22 iterations.
+            # Its original noopt cells pass serially but can exceed the
+            # default host wall clock under concurrent simulator load.
+            # Do not change the guest instruction budget or assertions.
+            # Explicit caller-supplied wall budgets remain authoritative.
+            p10_timeout, cell_timeout = P10_TIMEOUT, CELL_TIMEOUT
+            if (cell['compiler'] == 'kcc'
+                    and src == 'tests/semantic/upstream/generic/961017-2.c'
+                    and 'P10_SWEEP_TIMEOUT' not in os.environ
+                    and 'P10_SWEEP_CELL_TIMEOUT' not in os.environ):
+                p10_timeout, cell_timeout = '60', 62
             cmd = [str(bins['p10run']), '--machine', cell['machine'], '--mode', 'deposit', '--exec-mode', 'step',
                    '--step-limit', os.environ.get('P10_SWEEP_STEP_LIMIT', '100000000'),
-                   '--timeout', P10_TIMEOUT,
+                   '--timeout', p10_timeout,
                    '--workdir', str(rdir), '--name', execution_name(src)]
             perf_profile = (os.environ.get('P10_SWEEP_PROFILE', '0') == '1'
                             and cell['machine'] == 'pdp6')
@@ -1382,6 +1438,7 @@ def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=Tr
                 if not label_exists(asm_text, symbol):
                     cmd.append(str(ROOT / ('support/%s-v1.s' % symbol)))
             setup_error = None
+            runtime_inputs = [asm_text]
             # Freestanding library implementations belong to KCC's target
             # runtime, not DAIMOS's OS-dependent libc. Select only fragments
             # referenced by the test; never manufacture passing stub bodies.
@@ -1455,11 +1512,13 @@ def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=Tr
                             cell['compiler'], fragment)
                         break
                     cmd.append(str(path))
+                    if cell['compiler'] == 'kcc':
+                        runtime_inputs.append(read_text(path))
                 with open(log_path, 'a') as log:
                     log.write('kcc_freestanding=%s\n' % ','.join(fragments))
             cmd += test_stubs(asm_text, rdir, exclude=stub_exclude)
             if cell['compiler'] == 'kcc':
-                required = needed_kcc_runtime_symbols(asm_text)
+                required = needed_kcc_runtime_symbols("\n".join(runtime_inputs))
                 runtime_files = []
                 if required:
                     runtime_files, runtime_error = kcc_runtime_fragments(
@@ -1489,7 +1548,7 @@ def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=Tr
                     log.write('runtime_library_sha256=%s\n' %
                               compiler_stdlib_sha256(
                                   PDP10_PREFIX, cell['compiler']))
-                rc = run_cmd(cmd, ROOT, log_path, timeout=CELL_TIMEOUT,
+                rc = run_cmd(cmd, ROOT, log_path, timeout=cell_timeout,
                              done_report_path=report_path, env=runtime_env)
                 report = str(report_path if report_path.is_file() else log_path)
                 step_exhausted = (rc != 0 and report_path.is_file() and
@@ -1691,7 +1750,7 @@ def run_codegen_cell(idx, total, src, cell, outroot, bins, announce=True):
         asm_text = read_text(asm_path)
         mnems = asm_mnemonics(asm_text)
         forbidden, required, forbid_regex, require_regex = policy_for(
-            ROOT / src, cell['arch'], cell['compiler'])
+            ROOT / src, cell['arch'], cell['compiler'], cell['optname'])
         bad = sorted(mnems & forbidden)
         miss = sorted(required - mnems)
         bad_regex, miss_regex, invalid_regex = regex_policy_failures(
@@ -1701,12 +1760,14 @@ def run_codegen_cell(idx, total, src, cell, outroot, bins, announce=True):
         structured_failures.extend(required_symbol_failures(
             asm_text, source_directives.get('codegen-require-symbol', [])))
         if cell['compiler'] == 'kcc':
-            check_names = directives(ROOT / src).get('codegen-kcc-check', [])
+            check_names = (source_directives.get('codegen-kcc-check', []) +
+                           source_directives.get('codegen-kcc-' + cell['optname'] + '-check', []))
             if check_names:
                 from kcc_assembly_checks import failures
                 for check_name in check_names:
                     structured_failures.extend(failures(check_name, asm_text,
-                                                        machine=cell['machine']))
+                                                        machine=cell['machine'],
+                                                        optname=cell['optname']))
             diagnostic_patterns = directives(ROOT / src).get(
                 'codegen-kcc-diagnostic-forbid-regex', [])
             for pattern in diagnostic_patterns:

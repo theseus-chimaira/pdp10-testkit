@@ -1,7 +1,8 @@
+/* codegen-kcc-noopt-check: "legacy-noopt-v66g/store-forward-gap" */
 /* codegen-kcc-policy-only: yes */
 /* Original KCC assembly requirements. */
-/* codegen-require-regex: "(?ims)^safe_gap:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:movem\\s+[0-7]+,0\\(1\\))" "(?ims)^memory_barrier:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:move\\s+1,0\\(1\\))" "(?ims)^call_barrier:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:move\\s+[0-7]+,0\\([0-7]+\\))" "(?ims)^volatile_barrier:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:move\\s+[0-7]+,0\\([0-7]+\\))" */
-/* codegen-forbid-regex: "(?ims)^safe_gap:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:move\\s+1,0\\(1\\))" */
+/* codegen-kcc-opt-require-regex: "(?ims)^safe_gap:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:movem\\s+[0-7]+,0\\(1\\))" "(?ims)^memory_barrier:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:move\\s+1,0\\(1\\))" "(?ims)^call_barrier:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:move\\s+[0-7]+,0\\([0-7]+\\))" "(?ims)^volatile_barrier:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:move\\s+[0-7]+,0\\([0-7]+\\))" */
+/* codegen-kcc-opt-forbid-regex: "(?ims)^safe_gap:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:move\\s+1,0\\(1\\))" */
 extern void side(void);
 volatile int vg;
 int gh;

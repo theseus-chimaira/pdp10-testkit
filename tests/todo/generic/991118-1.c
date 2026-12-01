@@ -64,18 +64,16 @@ main()
   tmp = sub (tmp);
   tmp2 = sub2 (tmp2);
 
-  /* Sign extend from the 52/53-bit field, not a 64-bit long long.
-     Independent signed decimal values from the field-width oracle. */
-  if (tmp.pad != 0x123 || tmp.field != -1876791358784075LL)
+  if (tmp.pad != 0x123 || tmp.field != 0xFFF9551175BDFDB5LL)
     abort ();
-  if (tmp2.pad != 0x123 || tmp2.field != -1876791358784075LL)
+  if (tmp2.pad != 0x123 || tmp2.field != 0xFFF9551175BDFDB5LL)
     abort ();
 
   tmp3 = sub3 (tmp3);
   tmp4 = sub4 (tmp4);
-  if (tmp3.pad != 0x123 || tmp3.field != -1818956999141768LL)
+  if (tmp3.pad != 0x123 || tmp3.field != 0xFFF989AB12345678LL)
     abort ();
-  if (tmp4.pad != 0x123 || tmp4.field != -1818956999141768LL)
+  if (tmp4.pad != 0x123 || tmp4.field != 0xFFF989AB12345678LL)
     abort ();
   exit (0);
 }

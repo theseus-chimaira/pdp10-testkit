@@ -1,7 +1,8 @@
+/* codegen-kcc-noopt-check: "legacy-noopt-v66g/abi-first-call-lifetime" */
 /* codegen-kcc-policy-only: yes */
 /* Original KCC assembly policies. */
-/* codegen-require-regex: "(?ims)^dies:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:pushj\\s+17,sink)" "(?ims)^later:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:pushj\\s+17,sink)" "(?ims)^predies:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:pushj\\s+17,sink)" "(?ims)^lives:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:move\\s+1[01],1\\s*$)" */
-/* codegen-forbid-regex: "(?ims)^dies:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:move\\s+1[01],1\\s*$)" "(?ims)^later:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:move\\s+1[01],1\\s*$)" "(?ims)^predies:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:move\\s+1[01],1\\s*$)" */
+/* codegen-kcc-opt-require-regex: "(?ims)^dies:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:pushj\\s+17,sink)" "(?ims)^later:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:pushj\\s+17,sink)" "(?ims)^predies:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:pushj\\s+17,sink)" "(?ims)^lives:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:move\\s+1[01],1\\s*$)" */
+/* codegen-kcc-opt-forbid-regex: "(?ims)^dies:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:move\\s+1[01],1\\s*$)" "(?ims)^later:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:move\\s+1[01],1\\s*$)" "(?ims)^predies:\\s*\\n(?:(?!^[A-Za-z_][A-Za-z0-9_]*:).)*?(?:move\\s+1[01],1\\s*$)" */
 extern int sink();
 
 int dies(a, b)

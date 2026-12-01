@@ -25,6 +25,13 @@ def cases():
         pairs.append(tuple(Fraction(rng.randrange(1<<61,1<<62),1<<62)*
             Fraction(2)**rng.randrange(-30,31)*rng.choice((-1,1))
             for i in range(2)))
+    pairs.extend((a,b) for a,b in (
+        (Fraction(2)**-129,Fraction(1)),
+        (Fraction(2)**-128,Fraction(1,2)),
+        (Fraction(2)**-129,Fraction(2)**-129),
+        (Fraction(2)**-128,Fraction(2)**-129),
+        (Fraction(2)**-129,Fraction(2)),
+        (-Fraction(2)**-129,Fraction(1))))
     for a,b in pairs:
         for single in (0,1):
             bits=27 if single else 62

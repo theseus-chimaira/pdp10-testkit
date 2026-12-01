@@ -91,6 +91,11 @@ run_mode()
             "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-byte-cast-load-v62g.c" \
             "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-byte-cast-packed-v62g.c" \
             "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-runtime-helper-linkage-v62j.c" \
+            "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-bool-field-storage-v66h.c" \
+            "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-c99-headers-v66i.c" \
+            "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-c99-digraphs-v66j.c" \
+            "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-c99-pragma-v66k.c" \
+            "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-c99-array-param-v66l.c" \
             "$KCC_TESTKIT_ROOT/misc/kcc-regression/kcc-word36-v65h.c"
     fi
     total=$#
@@ -106,6 +111,7 @@ run_mode()
         b=${b%.c}
         # Native phase paths have a 102-character limit.
         if [ "$src" = "$wideprobe" ]; then b=wide36; fi
+        stdflag=-Pgnu99
         case "$b" in
             kcc-oldstyle-parameter-objects-v61w) b=param61w ;;
             kcc-vla-parameter-bounds-v61w) b=vla61w ;;
@@ -119,20 +125,32 @@ run_mode()
             kcc-byte-cast-load-v62g) b=byte62g ;;
             kcc-byte-cast-packed-v62g) b=packed62g ;;
             kcc-runtime-helper-linkage-v62j) b=helper62j ;;
+            kcc-bool-field-storage-v66h) b=bool66h ;;
+            kcc-c99-headers-v66i) b=c99hdr66i; stdflag=-Pc99 ;;
+            kcc-c99-digraphs-v66j) b=digraph66j; stdflag=-Pc99 ;;
+            kcc-c99-pragma-v66k) b=pragma66k; stdflag=-Pc99 ;;
+            kcc-c99-array-param-v66l) b=arr66l; stdflag=-Pc99 ;;
         esac
         n=$((n + 1))
         printf 'phase-byte-identity %s [%02d/%02d] %s\n' "$mode" "$n" "$total" "$src"
 
-        common="-Pgnu99 $optflag -x=pdp6 -m=gas -DHOST_DAIMOS=1 -DHOST_UNIX=0 -Iself/include/ -Hself/include/"
+        # External fixtures are standalone sources. Stage their exact bytes
+        # under short names in the private work directory so a deep testkit
+        # checkout cannot exceed the native compiler's filename limit.
+        input=$src
+        case "$src" in
+            /*) input="$work/$b.c"; cp "$src" "$input" ;;
+        esac
+        common="$stdflag $optflag -x=pdp6 -m=gas -DHOST_DAIMOS=1 -DHOST_UNIX=0 -Iself/include/ -Hself/include/"
         (
             cd "$root"
             # shellcheck disable=SC2086
-            "$work/bin/kcc-integrated" $common -S "$src" \
+            "$work/bin/kcc-integrated" $common -S "$input" \
                 -o "$work/int/$b-$mode.s" >/dev/null
             # shellcheck disable=SC2086
-            "$work/bin/kcpp" $common "$src" > "$work/kpt/$b-$mode.kpt"
+            "$work/bin/kcpp" $common "$input" > "$work/kpt/$b-$mode.kpt"
         )
-        "$work/bin/kcc1" -Pgnu99 "$optflag" -x=pdp6 -m=gas -S \
+        "$work/bin/kcc1" "$stdflag" "$optflag" -x=pdp6 -m=gas -S \
             "$work/kpt/$b-$mode.kpt" -o "$work/split/$b-$mode.s" >/dev/null
 
         if ! cmp -s "$work/int/$b-$mode.s" "$work/split/$b-$mode.s"; then
@@ -142,7 +160,7 @@ run_mode()
         fi
 
         if [ "$have_kgen" = 1 ] && [ "$have_kparse" != 1 ]; then
-            "$work/bin/kgen" -Pgnu99 "$optflag" -x=pdp6 -m=gas -S \
+            "$work/bin/kgen" "$stdflag" "$optflag" -x=pdp6 -m=gas -S \
                 "$work/kpt/$b-$mode.kpt" -o "$work/kp2/$b-$mode.kp2" >/dev/null
             "$work/bin/kopt" "$work/kp2/$b-$mode.kp2" \
                 -o "$work/kopt/$b-$mode.s"
@@ -153,9 +171,9 @@ run_mode()
             fi
         fi
         if [ "$have_kparse" = 1 ] && [ "$have_kgen" = 1 ]; then
-            "$work/bin/kparse" -Pgnu99 "$optflag" -x=pdp6 -m=gas -S \
+            "$work/bin/kparse" "$stdflag" "$optflag" -x=pdp6 -m=gas -S \
                 "$work/kpt/$b-$mode.kpt" -o "$work/kir/$b-$mode.kir" >/dev/null
-            "$work/bin/kgen" -Pgnu99 "$optflag" -x=pdp6 -m=gas -S \
+            "$work/bin/kgen" "$stdflag" "$optflag" -x=pdp6 -m=gas -S \
                 "$work/kir/$b-$mode.kir" -o "$work/kp2-kir/$b-$mode.kp2" >/dev/null
             "$work/bin/kopt" "$work/kp2-kir/$b-$mode.kp2" \
                 -o "$work/kopt-kir/$b-$mode.s"
@@ -190,7 +208,8 @@ run_mode()
     if [ "$have_kparse" = 1 ] && [ "$have_kgen" = 1 ]; then
         # Verify the complete KPTB/KIR5/KPCODED pipeline transports exact
         # PDP-10 float words, including those lost by IEEE binary32.
-        probe="$KCC_TESTKIT_ROOT/tests/semantic/kcc-pdp6-float-fold-v1.c"
+        probe="$work/floatfold.c"
+        cp "$KCC_TESTKIT_ROOT/tests/semantic/kcc-pdp6-float-fold-v1.c" "$probe"
         (
             cd "$root"
             # shellcheck disable=SC2086
@@ -213,4 +232,9 @@ run_mode()
 
 run_mode opt
 run_mode noopt
+# Inline emission order can legitimately differ between the assembly spool
+# and KIR prepass. Prove actual multi-unit linkage instead of byte identity.
+if [ "$have_kparse" = 1 ] && [ "$have_kgen" = 1 ]; then
+    python3 "$KCC_TESTKIT_ROOT/tools/test-kcc-inline-linkage-v66m.py" --phase-bin "$work/bin"
+fi
 echo 'kcc-phase-byte-identity: PASS'

@@ -127,7 +127,18 @@ def main():
     expect("errno:\n .word 0\n jrst pow\n", "pdp6", ["p10math-pow-v1.s"], ("pow",), "gcc")
     expect(".comm errno,4\n movem 4,errno\n jrst pow\n", "pdp6",
            ["p10math-pow-v1.s"], ("pow",), "gcc")
-    expect("pushj 17,pow\n pushj 17,floor\n", "pdp6", [], (), "kcc")
+    # KCC streams select only missing public definitions and load
+    # the formatter only for formatted output, not byte writes.
+    for cpu in ("pdp6", "ka10", "ki10", "ks10"):
+        backend = "console-ks10-v61e.s" if cpu == "ks10" else "console-cty-v61e.s"
+        stream = ".extern stdout\npushj 17,fwrite\n"
+        assert select_console(stream, cpu, "kcc") == (("stdout", "fwrite"), backend)
+        assert select_console(stream, cpu, "gcc") == ((), None)
+        expect(stream, cpu, [], (), "kcc")
+        stream = ".extern stderr\npushj 17,fprintf\n"
+        assert select_console(stream, cpu, "kcc") == (("stderr", "fprintf"), backend)
+        expect(stream, cpu, ["p10stdio-format-v3.s"], ("__p10stdio_vformat_v2",), "kcc")
+        assert select_console("stdout:\n.extern stdout\nfputs:\n pushj 17,fputs\n", cpu, "kcc") == ((), None)
     for compiler in ("gcc", "kcc"):
         expect("pushj 17,malloc\n", "pdp6",
                ["p10heap-arena-v1.s"], ("malloc",), compiler)
@@ -142,6 +153,17 @@ def main():
         ):
             fragments, _ = select_freestanding(asm, "pdp6", compiler)
             assert heap_startup_required(asm, fragments) == initialize
+    expect("pushj 17,floor\n", "pdp6",
+           ["p10math-floor-v1.s"], ("floor",), "kcc")
+    expect(".word pow\n", "pdp6",
+           ["p10math-pow-v1.s", "p10math-errno-v1.s",
+            "kcc-libc-fp36-signed-df-pdp6-v1.s",
+            "kcc-libc-fp36-pdp6-v1.s"],
+           ("pow", "errno", "__kcc_floatsidf", "__kcc_fixdfsi",
+            "__kcc_fixunsdfsi", "__kcc_floatunsidf"), "kcc")
+    expect(".extern errno\n", "pdp6",
+           ["p10math-errno-v1.s"], ("errno",), "kcc")
+    expect("floor:\n popj 17,\n pushj 17,floor\n", "pdp6", [], (), "kcc")
     print("PASS: freestanding member selection (host-only controls)")
 
 
