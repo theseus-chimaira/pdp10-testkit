@@ -34,6 +34,45 @@ KGEN 61203, KOPT 28547. These are historical measurements, not a new
 measurement of e3d97f9. Native execution on a 256K configuration passed
 the documented limited probes; 64K execution and peak memory are open.
 
+## Mixed GCC/KCC C99 linkage and extended prerequisites (2026-12-01)
+
+Installed GCC 41fad5df (ledger 43318a7d), KCC f0e89fd.
+The new c99-mixed-linkage-v1 checker uses the existing UCN, long
+ASCII and external-inline source oracles unchanged. Each translation
+unit is compiled independently by GCC or KCC; no ABI adapter,
+symbol rewriting or private phase-stream interchange is used.
+
+352/352 mixed linkage profiles pass: UCN 176, ASCII identifier 88,
+inline 88. Both homogeneous-provider directions and both
+heterogeneous-provider directions pass across 11 local CPU/ISA
+profiles (PDP-6, KA10, KI10, KS10). Paired optimization selections
+cover GCC O0/O1/O2/Os and KCC -n/-O, not their complete Cartesian
+product. All 176 inline missing/duplicate-provider negative links
+reject with the expected linker diagnostics. Installed cc1, KCC,
+DAS and dlink hashes match before/after. Inventory and ownership
+audits pass. No compiler, ABI or matrix admission change.
+
+Shared C99 manifest v9: all 86 sources have prior passing evidence
+for their 44 GCC profiles (3784 cells), not a fresh replay or
+a complete conformance result. No full testkit sweep.
+
+Extended prerequisites on the installed toolchain:
+gcc-global-static-pointer-v56i passes all four compiler profiles
+(object-level relocation checks); kl10b-section-execution-v56b
+passes positive and negative controls; kl10b-global-isa-v56c passes
+92 instruction assertions and 20 physical memory observations.
+kl10b-extended-link-v56m fails at the first --extended invocation:
+installed dlink does not recognize this option. XMOVEI encoding,
+strict-base rejection and the preceding local link passed. The
+historical host-only P10X implementation is not present in the
+current daimos-tools HEAD; restore or recover that capability
+before claiming new extended C runtime acceptance. No change
+made to the linker or assembler.
+
+Evidence: manifests/PDP10-C99-MIXED-LINKAGE-20261201-v1.tsv.
+Raw evidence: $HOME/tmp/gcc-kcc-mixed-ucn-v1.nqbxAy.
+The prior 1317-key failure reconciliation remains unchanged.
+
 ## GCC constant array row stride and failure reconciliation (2026-12-01)
 
 Compiler 41fad5df. The constant-subscript MD_ARRAY_OFFSET path
