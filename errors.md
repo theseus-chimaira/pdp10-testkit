@@ -34,6 +34,24 @@ KGEN 61203, KOPT 28547. These are historical measurements, not a new
 measurement of e3d97f9. Native execution on a 256K configuration passed
 the documented limited probes; 64K execution and peak memory are open.
 
+## ISO C99 inline linkage increment (2026-12-01, v66m)
+
+KCC eb4fd62: all file-scope declarations determine external emission in
+explicit C99/GNU99. Inline-only bodies suppressed; late ordinary/extern
+declarations promote the definition. Constraints checked after final
+linkage, including internal references in parameter bounds. KIRX v10
+final-linkage prepass, legacy KIR9 unchanged. Four new matrix sources
+(22 semantic + 66 negative), guard 706/706, policy 282/282 with 673
+rejected controls, phase identity 92/92. Multi-unit cross 22/22 and
+hosted phase variants 24/24, with six additional single-unit executions,
+real missing/duplicate-provider link failures, and malformed KIR checks.
+Inventory/ownership zero issues. Matrix 43688 -> 43776, unchanged
+existing rows and GCC. Native DXRs validate; 15 existing warnings.
+Shared install/full sweep/native guest RAM remain open. Optional native
+KCC1 direct path cannot defer pending inline bodies; native split path
+is implemented. Empty inline tag declaration diagnostic still open.
+Evidence: $HOME/tmp/kcc-inline-v66m-20261201-v1.q3jnnw.
+
 ## C99 array parameter increment (2026-12-01, v66l)
 
 KCC faf1571: strict array parameter qualifiers/static bounds and prototype

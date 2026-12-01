@@ -232,4 +232,9 @@ run_mode()
 
 run_mode opt
 run_mode noopt
+# Inline emission order can legitimately differ between the assembly spool
+# and KIR prepass. Prove actual multi-unit linkage instead of byte identity.
+if [ "$have_kparse" = 1 ] && [ "$have_kgen" = 1 ]; then
+    python3 "$KCC_TESTKIT_ROOT/tools/test-kcc-inline-linkage-v66m.py" --phase-bin "$work/bin"
+fi
 echo 'kcc-phase-byte-identity: PASS'
