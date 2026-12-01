@@ -34,6 +34,45 @@ KGEN 61203, KOPT 28547. These are historical measurements, not a new
 measurement of e3d97f9. Native execution on a 256K configuration passed
 the documented limited probes; 64K execution and peak memory are open.
 
+## GCC Boolean field constraints and native stdint.h (2026-12-01)
+
+Compiler 5ea1090d. Strict C99 Boolean bitfields have one value bit;
+zero-width unnamed fields remain valid. GNU99 retains the existing
+storage-width extension without pedantic mode; pedantic diagnostics
+and rejection above the storage width are verified. No legal field
+layout or runtime changes.
+
+The bare-target compiler-owned stdint.h is installed via the normal
+USER_H mechanism. Least widths are 9/18/36/71 (72 in raw mode);
+fast widths are 36/36/36/71 or 72. No false exact 8/16/32/64 types.
+Pointer integers occupy one word; size_t and ptrdiff_t limits use
+the actual GCC unsigned long and long types. Narrow limit and
+constant macros have promoted int type. The header does not invent
+hosted signal or wide I/O types.
+
+220 targeted cells: 88 pass, 88 compile_fail, 44
+unexpected_compile_success before; all 220 pass staged and installed.
+Original Boolean and stdint cohorts recover 44 each; the new
+header-contract fixture recovers 44 more outside that baseline.
+The 88 previously successful legal/GNU Boolean assemblies remain
+identical. 110 exact diagnostic and header probes pass staged
+and installed, including raw-mode compilation and GNU89 header use.
+468 adjacent guards pass both before and after (424 positive
+assembly-identical, 44 negative). Measured image/BSS sizes unchanged.
+Inventory and script ownership audits pass. No full sweep.
+
+Original 679-outcome baseline: 635 recovered, 44 remain queued
+(UCN identifiers). No other failure cohort freshly replayed.
+
+Installed cc1 SHA256:
+f4cea055351739d64432ed322b506b451af4553cf37cf5ad46328faadb77c754.
+Installed stdint.h SHA256:
+8b3e486d524ed79cd1f4635d95cb3b140dbe5b5ef297f144f4423889a8573bd6.
+Replay: manifests/PDP10-GCC-BOOL-STDINT-20261201-v1.tsv.
+Raw evidence: $HOME/tmp/gcc-bool-stdint-v1.LxHYhR.
+No raw-72-bit guest execution, complete C99 conformance, peak RAM
+or speed claim.
+
 ## GCC preprocessing integer precision repair (2026-12-01)
 
 Compiler 85f08b37. The cpplib expression evaluator formerly used

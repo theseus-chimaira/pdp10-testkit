@@ -1197,6 +1197,8 @@ def compile_to_asm(cell, src, asm_path, log_path, bins, extra_options=()):
         # regression intact.  This is GCC-only target configuration.
         if src == 'tests/todo/generic/960521-1.c':
             extra_gcc = extra_gcc + ['-DSTACK_SIZE=16000']
+        if src == 'tests/semantic/regression/kcc-bool-field-storage-v66h.c':
+            extra_gcc = extra_gcc + ['-std=gnu99']
         # Historical batch06 runtime tests require ISO C99. Keep the
         # immutable sources intact and select the original language mode.
         if src in (
