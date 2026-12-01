@@ -1062,7 +1062,12 @@ C99_HEADER_PROBES = frozenset('tests/semantic/c99/c99-'+name+'-v1.c' for name in
     ('float-limits','stddef','stdarg','stdbool-iso646','stdint','ucn-literal'))
 
 def compile_to_asm(cell, src, asm_path, log_path, bins, extra_options=()):
-    c99 = src in C99_DUAL_SOURCES
+    # The extended pragma fixture was admitted first for KCC.  Keep
+    # its original bytes and historical manifest, and now run both
+    # compilers in the same strict language mode.
+    c99 = (src in C99_DUAL_SOURCES or
+           (cell['compiler'] == 'gcc' and
+            src == 'tests/semantic/regression/kcc-c99-pragma-v66k.c'))
     compiler_headers_only = src in C99_HEADER_PROBES
     if cell['compiler'] == 'kcc':
         source_directives = directives(ROOT / src)

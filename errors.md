@@ -34,6 +34,34 @@ KGEN 61203, KOPT 28547. These are historical measurements, not a new
 measurement of e3d97f9. Native execution on a 256K configuration passed
 the documented limited probes; 64K execution and peak memory are open.
 
+## GCC _Pragma repair v1 (2026-12-01)
+
+Compiler a8a4f830: isolate directive execution from the suspended
+macro context stack, defer _Pragma during argument prescan, preserve
+operand/replacement token storage, resolve file-scoped pragmas against
+the real source buffer, and maintain text-printer line state.
+Original shared fixture: 44/44 former compiler_ice cells pass.
+Admit the unchanged extended KCC pragma fixture to all 44 GCC profiles
+in strict C99 mode: 44/44 additional former ICEs pass. All 44 negative
+operand controls pass on both revisions. All 280 adjacent macro
+cells pass before/after; 236 positive guard assemblies are identical.
+Seven independent preprocessor outputs identical. The new host
+pragma test fails on the previous compiler and passes staged and
+installed: argument duplication/discard/stringization, token runs,
+-E and -E -P round trip, warnings, once, system_header, dependency,
+poison and malformed operands. Inventory and script ownership clean.
+
+Installed cc1 matches staged SHA256:
+0551f70c4ac280b833da75d766168341a1f7136d39e220712a8bc5ecce014a43.
+All 132 target cells replayed on the installed compiler with identical
+candidate assembly artifacts. The driver hash is unchanged.
+Replay: manifests/PDP10-GCC-PRAGMA-REPLAY-20261201-v1.tsv.
+Evidence: $HOME/tmp/gcc-pragma-repair-v1.E04eIB.
+44 prior baseline failures recovered, plus 44 newly admitted ones.
+635 earlier failure outcomes remain queued, including 44 DAS-dependent
+cells with a separately verified staged DAS repair. Other outstanding
+cells were not replayed; no full sweep, target RAM or performance claim.
+
 ## Installed GCC 40b3b1f1 focused failure replay (2026-12-01)
 
 A clean source build and installation from pdp10-gcc 40b3b1f1
