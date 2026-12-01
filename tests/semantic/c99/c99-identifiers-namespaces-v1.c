@@ -1,0 +1,27 @@
+/* C99 identifiers: all 63 characters significant, all C namespaces. */
+#define mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmx 4
+#define mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmy 7
+struct ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttx { int vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvx; int vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvy; };
+struct tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttty { int vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvx; };
+static int ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffx(int);
+static int ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffy(int);
+static int ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffx(int x) {
+    const char *s = __func__;
+    if (s[62] != 'x' || s[63] != 0) return -1;
+    return x + mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmx;
+}
+static int ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffy(int x) { return ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffx(x) + mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmy; }
+int eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeex(int x) { return ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffy(x); }
+int eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeey(int x) { return ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffx(x); }
+int main(void) {
+    struct ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttx s;
+    struct tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttty q;
+    int aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaax=1, aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaay=2;
+    s.vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvx=mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmx; s.vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvy=mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmy; q.vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvx=5;
+    goto llllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllx;
+lllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllly: return 2;
+llllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllx:
+    if (aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaax+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaay+s.vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvx+s.vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvy+q.vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvx != 19) goto lllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllly;
+    if (eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeex(2)!=13 || eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeey(2)!=6) return 3;
+    return 0;
+}

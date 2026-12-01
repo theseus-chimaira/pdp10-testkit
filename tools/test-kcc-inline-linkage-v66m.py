@@ -97,8 +97,8 @@ def compile_source(work, name, arch, opt, mode, phase_bin=None, dialect='-Pc99',
     if not expected:
         return r
     header = (work/kir).read_bytes()[:9]
-    expected_header = (b'KIRX' + (10).to_bytes(5,'big') if dialect in ('-Pc99','-Pgnu99')
-                       else b'KIR9' + (9).to_bytes(5,'big'))
+    expected_header = (b'KIRM' + (12).to_bytes(5,'big') if dialect in ('-Pc99','-Pgnu99')
+                       else b'KIRL' + (11).to_bytes(5,'big'))
     assert header == expected_header, (dialect, header, expected_header)
     # Deliberately omit the source dialect from KGEN: the parser's final
     # global trailer, not an independent mode option, owns linkage.

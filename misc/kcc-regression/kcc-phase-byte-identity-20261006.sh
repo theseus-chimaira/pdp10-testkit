@@ -96,6 +96,8 @@ run_mode()
             "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-c99-digraphs-v66j.c" \
             "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-c99-pragma-v66k.c" \
             "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-c99-array-param-v66l.c" \
+            "$KCC_TESTKIT_ROOT/tests/semantic/c99/c99-limit-identifiers-v1.c" \
+            "$KCC_TESTKIT_ROOT/tests/semantic/c99/c99-identifiers-namespaces-v1.c" \
             "$KCC_TESTKIT_ROOT/misc/kcc-regression/kcc-word36-v65h.c"
     fi
     total=$#
@@ -130,6 +132,8 @@ run_mode()
             kcc-c99-digraphs-v66j) b=digraph66j; stdflag=-Pc99 ;;
             kcc-c99-pragma-v66k) b=pragma66k; stdflag=-Pc99 ;;
             kcc-c99-array-param-v66l) b=arr66l; stdflag=-Pc99 ;;
+            c99-limit-identifiers-v1) b=idlim66n; stdflag=-Pc99 ;;
+            c99-identifiers-namespaces-v1) b=idnames66n; stdflag=-Pc99 ;;
         esac
         n=$((n + 1))
         printf 'phase-byte-identity %s [%02d/%02d] %s\n' "$mode" "$n" "$total" "$src"
@@ -236,5 +240,7 @@ run_mode noopt
 # and KIR prepass. Prove actual multi-unit linkage instead of byte identity.
 if [ "$have_kparse" = 1 ] && [ "$have_kgen" = 1 ]; then
     python3 "$KCC_TESTKIT_ROOT/tools/test-kcc-inline-linkage-v66m.py" --phase-bin "$work/bin"
+    python3 "$KCC_TESTKIT_ROOT/tools/test-c99-identifier-linkage-v1.py" --phase-bin "$work/bin" --out-dir "$work/identifiers"
+    # The independent identifier suite emits its complete result table.
 fi
 echo 'kcc-phase-byte-identity: PASS'

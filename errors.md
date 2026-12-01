@@ -124,6 +124,30 @@ after its recorded repair/oracle transitions, not a full-suite
 pass claim. GCC's active repair priorities are tracked in
 pdp10-gcc/gccerrors.md.
 
+## KCC 63-character identifier repair (2026-12-01, v66n)
+
+KCC 3ff06bb on repaired DAS 0be5de8: 32 -> 64 character symbol storage,
+unique long internal aliases, KIRL/KIRM and KPCODED28 transport.
+Original 22 KCC identifier compile failures now pass. New shared
+namespace test covers macros, tags, members, variables, labels,
+functions, __func__ and 63-character external names. Both sources
+132/132 across compilers, plus real separate-unit identifier links
+66/66 (KCC 22, GCC 44). Existing ABI test updated from its obsolete
+31-character truncation expectation. Phase identity 96/96, inline
+24/24, identifier 24/24. Valid v66m short streams replay byte-identical;
+old readers reject new formats and new reader rejects long records
+under old headers and unterminated name. KCC strict overlength diagnostic
+verified. Guard raw 727 pass/22 known compile_fail/1 run_fail missing
+GCC executable during concurrent installation; exact retry passes,
+728/750 after retry, only base_vla strict address-of-array remains.
+Policy 282/282, 673 negative controls. Native DXRs 5/5 validate; actual
+native RAM/execution unverified. Source/matrix historical evidence
+preserved: dual manifest v1 unchanged, v2 adds one source (22 KCC/44 GCC
+cells); exact new result manifests and raw evidence below. KCC active
+matrix 44498, GCC 90235 as of this checkout. GCC sources untouched.
+Shared install remains staged. Raw evidence:
+$HOME/tmp/kcc-identifiers-v66n-20261201-v1.zAC7FX.
+
 ## DAS long identifier repair (2026-12-01, v1)
 
 DAS 0be5de8: GCC emits the full distinct 63-character names; DAS formerly

@@ -23,7 +23,7 @@ pdp10-doc/TOOLCHAIN/KCC-FREESTANDING-C99-20261201-V1.MD.
 **Shared C99 conformance (2026-12-01):** 43 active sources, 2838
 matrix cells plus 66 separate-unit profiles, both compilers in strict
 freestanding C99. New compiler/assembler failures are recorded in
-errors.md and the exact C99 result manifests. DAS identifier collision is repaired in the staged DASIR3 pair.
+errors.md and the exact C99 result manifests. DAS identifier collision is repaired in the staged DASIR3 pair. KCC 63-character identity now passes all shared identifier and multi-unit tests.
 Continue KCC strict C99 semantic/constraint repairs and UCN/translation
 limits. GCC implementation work, including the pragma ICE, is deferred. Keep both compiler columns
 active for every shared obligation; inventory checks enforce this.
