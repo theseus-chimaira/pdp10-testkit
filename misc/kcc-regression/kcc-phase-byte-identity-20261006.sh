@@ -103,6 +103,7 @@ run_mode()
             "$KCC_TESTKIT_ROOT/tests/semantic/base/base_vla.c" \
             "$KCC_TESTKIT_ROOT/tests/semantic/c99/c99-trigraphs-v1.c" \
             "$KCC_TESTKIT_ROOT/tests/semantic/c99/c99-trigraph-order-v1.c" \
+            "$KCC_TESTKIT_ROOT/tests/semantic/c99/c99-constraint-valid-types-v1.c" \
             "$KCC_TESTKIT_ROOT/misc/kcc-regression/kcc-word36-v65h.c"
     fi
     total=$#
@@ -140,6 +141,7 @@ run_mode()
             c99-limit-identifiers-v1) b=idlim66n; stdflag=-Pc99 ;;
             c99-trigraphs-v1) b=tri66p; stdflag=-Pc99 ;;
             c99-trigraph-order-v1) b=triord66p; stdflag=-Pc99 ;;
+            c99-constraint-valid-types-v1) b=constr66q; stdflag=-Pc99 ;;
             c99-address-array-function-v1) b=addr66o; stdflag=-Pc99 ;;
             c99-address-static-byte-array-v1) b=bytearr66o; stdflag=-Pc99 ;;
             base_vla) b=vlabase66o; stdflag=-Pc99 ;;
@@ -251,6 +253,7 @@ run_mode noopt
 if [ "$have_kparse" = 1 ] && [ "$have_kgen" = 1 ]; then
     python3 "$KCC_TESTKIT_ROOT/tools/test-kcc-inline-linkage-v66m.py" --phase-bin "$work/bin"
     python3 "$KCC_TESTKIT_ROOT/tools/test-c99-identifier-linkage-v1.py" --phase-bin "$work/bin" --out-dir "$work/identifiers"
+    python3 "$KCC_TESTKIT_ROOT/tools/test-kcc-constraints-v66q.py" --phase-bin "$work/bin"
     # The independent identifier suite emits its complete result table.
 fi
 echo 'kcc-phase-byte-identity: PASS'

@@ -151,6 +151,30 @@ after its recorded repair/oracle transitions, not a full-suite
 pass claim. GCC's active repair priorities are tracked in
 pdp10-gcc/gccerrors.md.
 
+## KCC C99 constraint repairs (2026-12-01, v66q)
+
+KCC 8c89974 rejects VLA/void/function compound literals, restrict on
+non-pointer and function-pointer types, and inline tag-only declarations.
+Original 66 KCC failures resolved; 13 new shared sources add 286 KCC
+and 572 GCC cells. Focused KCC 352/352; GCC 484/704. All 330 KCC
+negative cells contain intended diagnostics, no ICE. GCC failures:
+132 unexpected_compile_success (inline empty/local tag and typedef),
+44 compiler_ice (multidimensional VLA compound literal, size_binop
+at fold-const.c:1448), 44 compile_fail (valid typedef-restrict and VLA
+pointer literal test). GCC sources untouched. Exact results in
+PDP10-C99-CONSTRAINTS-20261201-v66q.tsv. Shared manifest v5 preserves
+prior versions: 62 sources, 4092 cells. KCC full shared replay
+1276/1364, 88 compile_fail only: c99-limit-arguments-v1.c,
+c99-limit-nesting-v1.c, c99-ucn-identifier-v1.c, c99-ucn-narrow-v1.c
+(22 each), no run failures or unexpected successes. Exact record
+PDP10-C99-KCC-REPLAY-20261201-v66q.tsv. Guard 1212/1212, policy 282/282
+plus 673 rejected controls; phase identity 108/108, inline and identifier
+linkage 24/24 each. Diagnostic gate cross 60/60, hosted phase 180/180
+using same source lists with host -O0, now registered in main phase gate.
+Native 5/5 DXRs validate; KPARSE +152 words, other phases and BSS
+unchanged. 73 staged files, no shared install; guest execution/peak RAM
+unverified. Evidence $HOME/tmp/kcc-constraints-v66q-20261201-v1.kobAoE.
+
 ## KCC trigraph phase ordering (2026-12-01, v66p)
 
 KCC 4ff4e0d separates source-decoded trigraph recognition, physical newline
