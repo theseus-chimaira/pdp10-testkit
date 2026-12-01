@@ -151,6 +151,20 @@ after its recorded repair/oracle transitions, not a full-suite
 pass claim. GCC's active repair priorities are tracked in
 pdp10-gcc/gccerrors.md.
 
+## Installed KCC v66q checkpoint (2026-12-01)
+
+KCC 8c89974 and matching DAS/DAS2 0be5de8 installed. All 81 staged
+entries verified, 10 changed/new, 71 unchanged. Installed shared C99
+replay exact match to PDP10-C99-KCC-REPLAY-20261201-v66q.tsv:
+1276 pass, 88 compile_fail, zero status differences. Policy 282/282,
+673 rejected controls; exact diagnostics 60/60; long identifier
+multi-unit 22/22; DAS long identifier gate passes. No GCC source or
+binary changes. Full matrix 44894 selected KCC cells remains to replay;
+1630 unsupported KCC cells across 85 sources remain classified.
+Historical six-source oracle retirement and stale-test purge are not
+merged; preserve their prior observations until audited replacement.
+Installation evidence and backup: /home/theseus/tmp/kcc-das-install-v66q-20261201-v1.MFvl6L.
+
 ## KCC C99 constraint repairs (2026-12-01, v66q)
 
 KCC 8c89974 rejects VLA/void/function compound literals, restrict on
