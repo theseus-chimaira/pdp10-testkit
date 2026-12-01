@@ -815,6 +815,8 @@ Restart behavior:
                     help='print selected cell count and exit without running')
     ap.add_argument('-j', '--jobs', type=int, default=int(os.environ.get('P10_SWEEP_JOBS', '1')),
                     help='parallel test cells; default: 1')
+    ap.add_argument('--overall-v1', nargs=3, type=int, default=None,
+                    help=argparse.SUPPRESS)
     return ap.parse_args(argv)
 
 
@@ -997,38 +999,57 @@ def write_status_file(outroot, line):
 class SweepProgress:
     """Rate-limited ASCII progress; use complete lines in redirected logs."""
 
-    def __init__(self, label, total, stream=None):
+    def __init__(self, label, total, stream=None, overall=None):
         self.label = label
         self.total = total
         self.stream = sys.stderr if stream is None else stream
-        self.tty = self.stream.isatty()
+        self.tty = self.stream.isatty() and os.environ.get('TERM') != 'dumb'
         self.start = time.monotonic()
         self.last = self.start
-        self.width = 0
+        self.lines = 0
+        # (all selected cells, already credited cells), not a second
+        # execution counter. The parent supplies the previous stages.
+        self.overall = overall
 
     def clear(self):
-        if self.tty and self.width:
-            self.stream.write('\r' + ' ' * self.width + '\r')
+        if self.tty and self.lines:
+            self.stream.write('\r\x1b[2K')
+            for _ in range(self.lines - 1):
+                self.stream.write('\x1b[1A\r\x1b[2K')
             self.stream.flush()
-            self.width = 0
+            self.lines = 0
+
+    @staticmethod
+    def line(label, done, total):
+        fraction = min(1.0, done / total) if total else 1.0
+        filled = int(24 * fraction)
+        return '%s [%s%s] %d/%d %5.1f%%' % (
+            label, '#' * filled, '-' * (24 - filled), done, total,
+            100 * fraction)
 
     def update(self, done, detail='', force=False, final=False):
         now = time.monotonic()
         if not (force or final) and now - self.last < 2:
             return
         self.last = now
-        fraction = min(1.0, done / self.total) if self.total else 1.0
-        filled = int(24 * fraction)
-        line = '%s [%s%s] %d/%d %5.1f%% elapsed %.0fs%s' % (
-            self.label, '#' * filled, '-' * (24 - filled), done,
-            self.total, 100 * fraction, now - self.start,
-            (' ' + detail) if detail else '')
+        local = self.line(self.label, done, self.total)
+        local += ' elapsed %.0fs%s' % (now - self.start,
+                                       (' ' + detail) if detail else '')
+        lines = [local]
+        if self.overall is not None:
+            total, offset = self.overall
+            lines.insert(0, self.line('Overall processed', offset + done,
+                                      total))
         if self.tty:
+            # Avoid wrapped lines: cursor-up must refer to the displayed
+            # progress row, not a wrapped continuation of it.
+            width = max(1, shutil.get_terminal_size((80, 24)).columns - 1)
             self.clear()
-            self.stream.write(line + ('\n' if final else '\r'))
-            self.width = 0 if final else len(line)
+            self.stream.write('\n'.join(line[:width] for line in lines) +
+                              ('\n' if final else '\r'))
+            self.lines = 0 if final else len(lines)
         else:
-            self.stream.write(line + '\n')
+            self.stream.write('\n'.join(lines) + '\n')
         self.stream.flush()
 
 
@@ -1993,7 +2014,8 @@ def run_cell_worker(task, announce=False):
                 cell.get('machine', ''), 'setup_fail', detail)
 
 
-def run_cells_parallel(semantic_run, codegen_run, outroot, bins, libgcc1, jobs):
+def run_cells_parallel(semantic_run, codegen_run, outroot, bins, libgcc1, jobs,
+                       overall=None, backend=None):
     tasks = []
     total = len(semantic_run) + len(codegen_run)
     idx = 0
@@ -2004,13 +2026,14 @@ def run_cells_parallel(semantic_run, codegen_run, outroot, bins, libgcc1, jobs):
         idx += 1
         tasks.append((idx, total, cell['kind'], src, cell, outroot, bins, libgcc1))
 
+    label = 'Execution' + (' ' + backend if backend else '')
     if jobs < 1:
         jobs = 1
     if jobs == 1:
         passed = 0
         compile_only = 0
         failed = 0
-        bar = SweepProgress('Execution', total)
+        bar = SweepProgress(label, total, overall=overall)
         bar.update(0, force=True)
         for task in tasks:
             bar.clear()
@@ -2036,10 +2059,10 @@ def run_cells_parallel(semantic_run, codegen_run, outroot, bins, libgcc1, jobs):
     failed = 0
     completed = 0
     print('parallel jobs:     %d' % jobs, flush=True)
-    bar = SweepProgress('Execution', total)
+    bar = SweepProgress(label, total, overall=overall)
     bar.update(0, force=True)
     if not total:
-        bar.update(0, final=True)
+        bar.update(0, 'no new cells to run', final=True)
         return total, passed, compile_only, failed
     pool = multiprocessing.Pool(processes=jobs)
     try:
@@ -2213,75 +2236,14 @@ def print_selection(args, outroot, semantic_test_count, codegen_test_count, nega
 
 
 
-def run_all_emulators(args, matrix):
-    """Run each backend in its own restart domain; compile-only cells once."""
-    if args.cell_file is not None:
-        die('--cell-file requires a specific emulator for exact replay')
-    cpu_filter = parse_csv_set(args.cpu, 'cpu', FILTER_CHOICES['cpu'])
-    family_filter = parse_csv_set(args.family, 'family', FILTER_CHOICES['family'])
-    validate_filter_combo(family_filter, cpu_filter)
-    cpus = cpu_filter or set(MACHINES)
-    selections = []
-    for backend, supported in matrix.items():
-        selected = cpus & supported
-        if not selected or (backend != 'simh' and
-                            args.kind not in ('all', 'semantic')):
-            continue
-        if family_filter == {'pdp10'} and selected == {'pdp6'}:
-            continue
-        selections.append((backend, selected))
-    result = 0
-    for index, (backend, selected) in enumerate(selections, 1):
-        cmd = [sys.executable, str(Path(__file__).resolve()),
-               '--emulator', backend, '--cpu', ','.join(sorted(selected)),
-               '--out-dir', args.out_dir, '--compiler', args.compiler,
-               '--family', args.family, '--opt', args.opt, '--kind', args.kind,
-               '--exit-policy', args.exit_policy, '--jobs', str(args.jobs)]
-        for flag, value in (('--source', args.source),
-                            ('--source-file', args.source_file)):
-            if value is not None:
-                cmd += [flag, value]
-        for flag, enabled in (('--list-only', args.list_only),
-                              ('--reset', args.reset),
-                              ('--skip-failures', args.skip_failures)):
-            if enabled:
-                cmd.append(flag)
-        print('=== emulator %d/%d: %s (%s) ===' %
-              (index, len(selections), backend, ','.join(sorted(selected))),
-              flush=True)
-        rc = subprocess.run(cmd).returncode
-        if rc:
-            result = max(result, rc if rc > 0 else 2)
-    return result
-
-
-def main():
-    args = parse_args(sys.argv[1:])
-    print("Initializing PDP-10 sweep: jobs=%d, emulator=%s" %
-          (args.jobs, args.emulator), file=sys.stderr, flush=True)
-    matrix = emulator_matrix()
-    if args.emulator == 'all':
-        return run_all_emulators(args, matrix)
-    outroot = Path(args.out_dir).expanduser()
-    if args.emulator != 'simh':
-        supported = matrix[args.emulator]
-        requested = parse_csv_set(args.cpu, 'cpu', FILTER_CHOICES['cpu'])
-        if requested is None:
-            args.cpu = ','.join(sorted(supported))
-        elif not requested <= supported:
-            die(args.emulator + ' requires CPU(s): ' + ','.join(sorted(supported)))
-        if args.kind not in ('all', 'semantic'):
-            die('alternative emulators support semantic execution tests only')
-        args.kind = 'semantic'
-        outroot = outroot.with_name(outroot.name + '-' + args.emulator + '-v1')
+def select_matrix_cells(args):
+    """Select exactly the cells used by both planning and execution."""
     compiler_filter = args.compiler
     family_filter = parse_csv_set(args.family, 'family', FILTER_CHOICES['family'])
     cpu_filter = parse_csv_set(args.cpu, 'cpu', FILTER_CHOICES['cpu'])
     opt_filter = parse_csv_set(args.opt, 'opt', FILTER_CHOICES['opt'])
     validate_filter_combo(family_filter, cpu_filter)
 
-    print("Reading compiler matrix and selecting cells...",
-          file=sys.stderr, flush=True)
     rows = split_rows()
     requested_cells = None
     if args.source is not None:
@@ -2324,9 +2286,122 @@ def main():
                           if cell_key(src, cell) in requested_cells]
         codegen_cells = [(src, cell) for src, cell in codegen_cells
                          if cell_key(src, cell) in requested_cells]
+    return rows, profiles, semantic_cells, codegen_cells, missing_sources, ignored_status
+
+
+def run_all_emulators(args, matrix):
+    """Run each backend in its own restart domain; compile-only cells once."""
+    if args.cell_file is not None:
+        die('--cell-file requires a specific emulator for exact replay')
+    cpu_filter = parse_csv_set(args.cpu, 'cpu', FILTER_CHOICES['cpu'])
+    family_filter = parse_csv_set(args.family, 'family', FILTER_CHOICES['family'])
+    validate_filter_combo(family_filter, cpu_filter)
+    cpus = cpu_filter or set(MACHINES)
+    selections = []
+    for backend, supported in matrix.items():
+        selected = cpus & supported
+        if not selected or (backend != 'simh' and
+                            args.kind not in ('all', 'semantic')):
+            continue
+        if family_filter == {'pdp10'} and selected == {'pdp6'}:
+            continue
+        selections.append((backend, selected))
+    print('Counting selected cells across all emulator backends...',
+          file=sys.stderr, flush=True)
+    (rows, profiles, semantic, nonsemantic, missing, ignored) = select_matrix_cells(args)
+    if missing or ignored:
+        die('invalid matrix selection: %d missing source rows, %d '
+            'ignored source/profile statuses' %
+            (len(missing), sum(ignored.values())))
+    semantic_by_cpu = {}
+    for _, cell in semantic:
+        cpu = cell['machine']
+        semantic_by_cpu[cpu] = semantic_by_cpu.get(cpu, 0) + 1
+    counts = {
+        backend: (sum(semantic_by_cpu.get(cpu, 0) for cpu in selected) +
+                  (len(nonsemantic) if backend == 'simh' else 0))
+        for backend, selected in selections
+    }
+    # Keep only integer counts; do not retain the full parent matrix
+    # while the child runs its own selection and worker pool.
+    del rows, profiles, semantic, nonsemantic
+    total = sum(counts.values())
+    print('Overall selected cells: %d across %d backends' %
+          (total, len(selections)), flush=True)
+    for backend, _ in selections:
+        print('  %-12s %d' % (backend, counts[backend]), flush=True)
+    result = 0
+    processed = 0
+    overall_bar = SweepProgress('Overall processed', total)
+    for index, (backend, selected) in enumerate(selections, 1):
+        cmd = [sys.executable, str(Path(__file__).resolve()),
+               '--emulator', backend, '--cpu', ','.join(sorted(selected)),
+               '--out-dir', args.out_dir, '--compiler', args.compiler,
+               '--family', args.family, '--opt', args.opt, '--kind', args.kind,
+               '--exit-policy', args.exit_policy, '--jobs', str(args.jobs)]
+        for flag, value in (('--source', args.source),
+                            ('--source-file', args.source_file)):
+            if value is not None:
+                cmd += [flag, value]
+        for flag, enabled in (('--list-only', args.list_only),
+                              ('--reset', args.reset),
+                              ('--skip-failures', args.skip_failures)):
+            if enabled:
+                cmd.append(flag)
+        cmd += ['--overall-v1', str(total), str(processed),
+                str(counts[backend])]
+        print('=== emulator %d/%d: %s (%s), %d selected cells ===' %
+              (index, len(selections), backend, ','.join(sorted(selected)),
+               counts[backend]), flush=True)
+        rc = subprocess.run(cmd).returncode
+        if rc:
+            result = max(result, rc if rc > 0 else 2)
+        if not (args.list_only or args.reset):
+            # Only normal completion (including test failures) credits
+            # this backend. Setup errors and aborted stages do not.
+            if rc in (0, 1):
+                processed += counts[backend]
+            else:
+                print('Backend incomplete: %s; not credited to overall total' %
+                      backend, file=sys.stderr, flush=True)
+    if not (args.list_only or args.reset):
+        overall_bar.update(processed, 'selected cells; exit=%d' % result,
+                           final=True)
+    return result
+
+
+def main():
+    args = parse_args(sys.argv[1:])
+    print("Initializing PDP-10 sweep: jobs=%d, emulator=%s" %
+          (args.jobs, args.emulator), file=sys.stderr, flush=True)
+    matrix = emulator_matrix()
+    if args.emulator == 'all':
+        return run_all_emulators(args, matrix)
+    outroot = Path(args.out_dir).expanduser()
+    if args.emulator != 'simh':
+        supported = matrix[args.emulator]
+        requested = parse_csv_set(args.cpu, 'cpu', FILTER_CHOICES['cpu'])
+        if requested is None:
+            args.cpu = ','.join(sorted(supported))
+        elif not requested <= supported:
+            die(args.emulator + ' requires CPU(s): ' + ','.join(sorted(supported)))
+        if args.kind not in ('all', 'semantic'):
+            die('alternative emulators support semantic execution tests only')
+        args.kind = 'semantic'
+        outroot = outroot.with_name(outroot.name + '-' + args.emulator + '-v1')
+    compiler_filter = args.compiler
+    print("Reading compiler matrix and selecting cells...",
+          file=sys.stderr, flush=True)
+    (rows, profiles, semantic_cells, codegen_cells,
+     missing_sources, ignored_status) = select_matrix_cells(args)
     for _, cell in semantic_cells:
         cell['emulator'] = args.emulator
     scheduled_total = len(semantic_cells) + len(codegen_cells)
+    if args.overall_v1 is not None:
+        overall_total, overall_offset, expected = args.overall_v1
+        if (overall_offset < 0 or expected != scheduled_total or
+                overall_offset + expected > overall_total):
+            die('overall selection changed or invalid progress context')
     selected_by_compiler = selected_counts_by_compiler(semantic_cells, codegen_cells)
     semantic_test_count, codegen_test_count, negative_test_count = known_test_counts(rows)
     diagnostic_test_count = sum(1 for row in rows
@@ -2360,6 +2435,9 @@ def main():
 
     print('Selected %d cells; checkpoint directory: %s' %
           (scheduled_total, outroot), file=sys.stderr, flush=True)
+    if args.overall_v1 is not None and not args.list_only:
+        SweepProgress('Overall processed', overall_total).update(
+            overall_offset, 'before scanning this backend', final=True)
     semantic_run, codegen_run, account, old_status_counts = plan_restart(
         outroot, semantic_cells, codegen_cells, args.skip_failures,
         progress='Restart scan')
@@ -2463,9 +2541,16 @@ def main():
     if old_status_counts:
         print('old status counts: %s' % ' '.join('%s=%d' % (k, old_status_counts[k]) for k in sorted(old_status_counts)))
 
+    sys.stdout.flush()
     skipped = account['old_skipped']
+    overall = None
+    if args.overall_v1 is not None:
+        overall = (overall_total, overall_offset + skipped)
+        print('Overall progress includes %d skipped checkpoints in this backend' %
+              skipped, flush=True)
     idx, passed, compile_only, failed = run_cells_parallel(
-        semantic_run, codegen_run, outroot, bins, libgcc1, args.jobs)
+        semantic_run, codegen_run, outroot, bins, libgcc1, args.jobs,
+        overall=overall, backend=args.emulator)
 
     selected_rows = collect_selected_statuses(
         outroot, semantic_cells, codegen_cells, progress="Final accounting")
@@ -2489,4 +2574,9 @@ def main():
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Exception:
+        import traceback
+        traceback.print_exc()
+        sys.exit(2)

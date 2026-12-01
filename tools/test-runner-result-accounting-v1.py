@@ -192,6 +192,51 @@ def test_default_emulator_dispatch(runner):
         require(not launch.called, 'invalid selection launched a backend')
 
 
+def test_overall_progress(runner):
+    from unittest.mock import patch
+    matrix = runner.emulator_matrix()
+    # Real matrix selection; the same native source has four SIMH cells
+    # and one cell per alternate backend at GCC O2.
+    args = runner.parse_args([
+        '--compiler', 'gcc', '--family', 'native', '--opt', 'o2',
+        '--source', 'tests/semantic/base/base_shift_defined_edges.c'])
+    commands = []
+    # A test failure counts as processed; an aborted backend does not.
+    codes = iter([1, 2, 0, 0, 0, 0, 0])
+
+    def launch(cmd):
+        offset = cmd.index('--overall-v1')
+        commands.append(tuple(map(int, cmd[offset + 1:offset + 4])))
+        return type('Result', (), {'returncode': next(codes)})()
+
+    output = io.StringIO()
+    progress = io.StringIO()
+    with patch.object(runner.subprocess, 'run', side_effect=launch):
+        with contextlib.redirect_stdout(output), contextlib.redirect_stderr(progress):
+            result = runner.run_all_emulators(args, matrix)
+    require(result == 2, 'aggregate lost backend setup failure')
+    require(commands == [(10, 0, 4), (10, 4, 1), (10, 4, 1),
+                         (10, 5, 1), (10, 6, 1), (10, 7, 1),
+                         (10, 8, 1)], 'incorrect overall progress offsets')
+    require('Overall selected cells: 10 across 7 backends' in output.getvalue(),
+            'missing total before execution')
+    require('9/10' in progress.getvalue() and
+            'Backend incomplete: aap' in progress.getvalue(),
+            'aborted backend falsely counted as completed')
+
+    progress = io.StringIO()
+    # Two earlier cells and one skipped checkpoint in the current
+    # backend are credited before the first newly executed cell.
+    bar = runner.SweepProgress('Execution test', 2, stream=progress,
+                               overall=(10, 3))
+    bar.update(0, force=True)
+    bar.update(2, final=True)
+    log = progress.getvalue()
+    require('3/10' in log and '5/10' in log and
+            '0/2' in log and '2/2' in log and '\r' not in log,
+            'incorrect aggregate/local redirected progress')
+
+
 def test_worker_failure(runner, outroot):
     source = 'tests/negative/upstream-gcc/gcc-dg-noncompile/20001228-1.c'
     cell = {'compiler': 'gcc', 'profile': 'gcc-pdp6-o2',
@@ -492,6 +537,7 @@ def main():
         test_restart_and_summary(runner, outroot)
         test_scan_progress(runner, outroot)
         test_default_emulator_dispatch(runner)
+        test_overall_progress(runner)
         test_worker_failure(runner, outroot)
         test_reserved_compiler_exits(runner, outroot)
         test_kcc_dimode_helper_ownership(runner)
