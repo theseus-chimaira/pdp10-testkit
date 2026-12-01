@@ -720,6 +720,24 @@ def parse_csv_set(value, label=None, allowed=None):
     return out or None
 
 
+def emulator_matrix():
+    """Runtime CPU/backend applicability, independent of compiler applicability."""
+    matrix = {}
+    with (ROOT / 'EMULATOR_MATRIX.tsv').open(encoding='ascii', newline='') as f:
+        for row in csv.DictReader(f, delimiter='\t'):
+            backend, cpu = row['emulator'], row['cpu']
+            if (row['scope'] != 'matrix' or cpu not in MACHINES or
+                    not re.fullmatch(r'[a-z0-9-]+', backend)):
+                die('invalid EMULATOR_MATRIX.tsv row: ' + repr(row))
+            cpus = matrix.setdefault(backend, set())
+            if cpu in cpus:
+                die('duplicate emulator matrix row: ' + repr(row))
+            cpus.add(cpu)
+    if matrix.get('simh') != set(MACHINES):
+        die('SIMH must cover all canonical compiler matrix CPUs')
+    return matrix
+
+
 def parse_args(argv):
     ap = argparse.ArgumentParser(
         description='Restartable local PDP-10 semantic/codegen sweep runner.',
@@ -762,7 +780,11 @@ Restart behavior:
                     help='compiler target family/families: all,native,base,pdp10 or comma list')
     ap.add_argument('--cpu', default=os.environ.get('P10_SWEEP_CPU', 'all'),
                     metavar='LIST',
-                    help='emulator/runtime CPU(s): all,pdp6,ka10,ki10 or comma list')
+                    help='emulator/runtime CPU(s): all,pdp6,ka10,ki10,ks10 or comma list')
+    ap.add_argument('--emulator', choices=('all', *emulator_matrix()),
+                    default='simh',
+                    help='execution backend; all runs SIMH plus compatible '
+                         'alternate semantic backends from EMULATOR_MATRIX.tsv')
     ap.add_argument('--opt', '--optlevel', default=os.environ.get('P10_SWEEP_OPT', 'all'),
                     metavar='LIST',
                     help='optimization profile(s): all,opt,noopt,o0,o1,o2,os or comma list')
@@ -1410,7 +1432,11 @@ def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=Tr
                    '--step-limit', os.environ.get('P10_SWEEP_STEP_LIMIT', '100000000'),
                    '--timeout', p10_timeout,
                    '--workdir', str(rdir), '--name', execution_name(src)]
-            perf_profile = (os.environ.get('P10_SWEEP_PROFILE', '0') == '1'
+            emulator = cell.get('emulator', 'simh')
+            if emulator != 'simh':
+                cmd += ['--emulator', emulator]
+            perf_profile = (emulator == 'simh' and
+                            os.environ.get('P10_SWEEP_PROFILE', '0') == '1'
                             and cell['machine'] == 'pdp6')
             if perf_profile:
                 cmd.append('--opcode-profile')
@@ -1548,7 +1574,10 @@ def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=Tr
                 report_path = rdir / (safe_name(src) + '.report.txt')
                 runtime_env = compiler_stdlib_env(
                     outroot, PDP10_PREFIX, cell['compiler'])
+                # Never let an ambient override contaminate SIMH evidence.
+                runtime_env['P10RUN_EMULATOR'] = emulator
                 with open(log_path, 'a') as log:
+                    log.write('emulator=%s\n' % emulator)
                     log.write('runtime_library_policy=%s\n' %
                               COMPILER_STDLIB_POLICY)
                     log.write('runtime_library_archive=%s\n' %
@@ -1558,7 +1587,8 @@ def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=Tr
                               compiler_stdlib_sha256(
                                   PDP10_PREFIX, cell['compiler']))
                 rc = run_cmd(cmd, ROOT, log_path, timeout=cell_timeout,
-                             done_report_path=report_path, env=runtime_env)
+                             done_report_path=report_path if emulator == 'simh' else None,
+                             env=runtime_env)
                 report = str(report_path if report_path.is_file() else log_path)
                 step_exhausted = (rc != 0 and report_path.is_file() and
                                   (p10run_step_limit_exhausted(report_path)
@@ -2005,6 +2035,7 @@ def write_summary(path, outroot, args, semantic_test_count, codegen_test_count, 
         f.write('compiler_filter=%s\n' % args.compiler)
         f.write('family_filter=%s\n' % args.family)
         f.write('cpu_filter=%s\n' % args.cpu)
+        f.write('emulator=%s\n' % getattr(args, 'emulator', 'simh'))
         f.write('opt_filter=%s\n' % args.opt)
         f.write('kind_filter=%s\n' % args.kind)
         f.write('source_filter=%s\n' % (args.source or 'all'))
@@ -2049,6 +2080,7 @@ def print_selection(args, outroot, semantic_test_count, codegen_test_count, nega
     print('compiler:       %s' % args.compiler)
     print('family:         %s' % args.family)
     print('cpu:            %s' % args.cpu)
+    print('emulator:       %s' % args.emulator)
     print('opt:            %s' % args.opt)
     print('kind:           %s' % args.kind)
     print('semantic tests: %d' % semantic_test_count)
@@ -2085,9 +2117,58 @@ def print_selection(args, outroot, semantic_test_count, codegen_test_count, nega
 
 
 
+def run_all_emulators(args, matrix):
+    """Run each backend in its own restart domain; compile-only cells once."""
+    if args.cell_file is not None:
+        die('--cell-file requires a specific emulator for exact replay')
+    cpus = parse_csv_set(args.cpu, 'cpu', FILTER_CHOICES['cpu']) or set(MACHINES)
+    result = 0
+    for backend, supported in matrix.items():
+        selected = cpus & supported
+        if not selected or (backend != 'simh' and
+                            args.kind not in ('all', 'semantic')):
+            continue
+        if args.family == 'pdp10' and selected == {'pdp6'}:
+            continue
+        cmd = [sys.executable, str(Path(__file__).resolve()),
+               '--emulator', backend, '--cpu', ','.join(sorted(selected)),
+               '--out-dir', args.out_dir, '--compiler', args.compiler,
+               '--family', args.family, '--opt', args.opt, '--kind', args.kind,
+               '--exit-policy', args.exit_policy, '--jobs', str(args.jobs)]
+        for flag, value in (('--source', args.source),
+                            ('--source-file', args.source_file)):
+            if value is not None:
+                cmd += [flag, value]
+        for flag, enabled in (('--list-only', args.list_only),
+                              ('--reset', args.reset),
+                              ('--skip-failures', args.skip_failures)):
+            if enabled:
+                cmd.append(flag)
+        print('=== emulator: %s (%s) ===' %
+              (backend, ','.join(sorted(selected))), flush=True)
+        rc = subprocess.run(cmd).returncode
+        if rc:
+            result = max(result, rc if rc > 0 else 2)
+    return result
+
+
 def main():
     args = parse_args(sys.argv[1:])
+    matrix = emulator_matrix()
+    if args.emulator == 'all':
+        return run_all_emulators(args, matrix)
     outroot = Path(args.out_dir).expanduser()
+    if args.emulator != 'simh':
+        supported = matrix[args.emulator]
+        requested = parse_csv_set(args.cpu, 'cpu', FILTER_CHOICES['cpu'])
+        if requested is None:
+            args.cpu = ','.join(sorted(supported))
+        elif not requested <= supported:
+            die(args.emulator + ' requires CPU(s): ' + ','.join(sorted(supported)))
+        if args.kind not in ('all', 'semantic'):
+            die('alternative emulators support semantic execution tests only')
+        args.kind = 'semantic'
+        outroot = outroot.with_name(outroot.name + '-' + args.emulator + '-v1')
     compiler_filter = args.compiler
     family_filter = parse_csv_set(args.family, 'family', FILTER_CHOICES['family'])
     cpu_filter = parse_csv_set(args.cpu, 'cpu', FILTER_CHOICES['cpu'])
@@ -2136,6 +2217,8 @@ def main():
                           if cell_key(src, cell) in requested_cells]
         codegen_cells = [(src, cell) for src, cell in codegen_cells
                          if cell_key(src, cell) in requested_cells]
+    for _, cell in semantic_cells:
+        cell['emulator'] = args.emulator
     scheduled_total = len(semantic_cells) + len(codegen_cells)
     selected_by_compiler = selected_counts_by_compiler(semantic_cells, codegen_cells)
     semantic_test_count, codegen_test_count, negative_test_count = known_test_counts(rows)
@@ -2146,6 +2229,16 @@ def main():
     setup_prefix_env(needed_compilers)
 
     outroot.mkdir(parents=True, exist_ok=True)
+    # Checkpoint identity is separate from the canonical compiler matrix.
+    # A SIMH sweep must never resume an alternate-emulator PASS.
+    marker = outroot / 'emulator-v1.txt'
+    if marker.is_file():
+        if marker.read_text(encoding='ascii') != args.emulator + '\n':
+            die('output directory belongs to another emulator')
+    elif args.emulator != 'simh':
+        if any(outroot.iterdir()):
+            die('alternate emulator output directory is not empty or marked')
+        marker.write_text(args.emulator + '\n', encoding='ascii')
 
     semantic_run, codegen_run, account, old_status_counts = plan_restart(
         outroot, semantic_cells, codegen_cells, args.skip_failures)
@@ -2198,6 +2291,7 @@ def main():
         f.write('compiler_filter=%s\n' % compiler_filter)
         f.write('family_filter=%s\n' % args.family)
         f.write('cpu_filter=%s\n' % args.cpu)
+        f.write('emulator=%s\n' % getattr(args, 'emulator', 'simh'))
         f.write('opt_filter=%s\n' % args.opt)
         f.write('kind_filter=%s\n' % args.kind)
         f.write('source_filter=%s\n' % (args.source or 'all'))
