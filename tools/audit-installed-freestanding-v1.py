@@ -5,7 +5,6 @@ This is a static prerequisite check. Archive extraction and executable
 behavior are covered separately by the registered production-link test.
 """
 
-import hashlib
 import os
 from pathlib import Path
 import re
@@ -29,42 +28,20 @@ def audit(prefix):
     kcc = prefix / "lib/kcc/freestanding"
     gcc = prefix / "lib/gcc-lib/pdp10-dec-none/3.2/freestanding"
     problems = []
-    archives = [d / "libp10c-v2.a" for d in (kcc, gcc)]
-    # Real C-locale classification is packaged separately from the
-    # SHA-frozen core compiler C archive, and must match for both ABIs.
-    ctype_archives = [d / "libp10ctype-c-locale-v1.a" for d in (kcc, gcc)]
-    float_archives = [d / "libp10fp36-pdp6-v1.a" for d in (kcc, gcc)]
-    signed_df_archives = [d / "libp10fp36-signed-df-pdp6-v1.a"
-                          for d in (kcc, gcc)]
-    for archive in archives:
-        if not archive.is_file():
-            problems.append("missing installed archive: " + str(archive))
-    if not problems:
-        hashes = [hashlib.sha256(p.read_bytes()).hexdigest()
-                  for p in archives]
-        if hashes[0] != hashes[1]:
-            problems.append("installed KCC/GCC archives differ")
-    for archive in ctype_archives:
-        if not archive.is_file() or archive.is_symlink():
-            problems.append("missing or linked compiler C-locale archive: " + str(archive))
-    if all(p.is_file() and not p.is_symlink() for p in ctype_archives):
-        if (hashlib.sha256(ctype_archives[0].read_bytes()).digest() !=
-                hashlib.sha256(ctype_archives[1].read_bytes()).digest()):
-            problems.append("installed KCC/GCC C-locale archives differ")
-    for archive in float_archives:
-        if not archive.is_file() or archive.is_symlink():
-            problems.append("missing or linked compiler unsigned-FP archive: " + str(archive))
-    if all(p.is_file() and not p.is_symlink() for p in float_archives):
-        if (hashlib.sha256(float_archives[0].read_bytes()).digest() !=
-                hashlib.sha256(float_archives[1].read_bytes()).digest()):
-            problems.append("installed KCC/GCC unsigned-FP archives differ")
-    for archive in signed_df_archives:
-        if not archive.is_file() or archive.is_symlink():
-            problems.append("missing or linked compiler signed-DF archive: " + str(archive))
-    if all(p.is_file() and not p.is_symlink() for p in signed_df_archives):
-        if (hashlib.sha256(signed_df_archives[0].read_bytes()).digest() !=
-                hashlib.sha256(signed_df_archives[1].read_bytes()).digest()):
-            problems.append("installed KCC/GCC signed-DF archives differ")
+    # All public ABI-neutral archives are now built and installed by the
+    # same canonical source tree. ABI-dependent math/formatters are not
+    # compared here. Heap is deliberately outside the core archive.
+    for name in ("libp10c-v2.a", "libp10ctype-c-locale-v1.a",
+                 "libp10fp36-pdp6-v1.a", "libp10fp36-signed-df-pdp6-v1.a",
+                 "libp10heap-arena-v1.a", "p10heap-arena-v1.s"):
+        paths = [d / name for d in (kcc, gcc)]
+        valid = True
+        for path in paths:
+            if not path.is_file() or path.is_symlink() or path.stat().st_size == 0:
+                problems.append("missing, empty or linked common member: " + str(path))
+                valid = False
+        if valid and paths[0].read_bytes() != paths[1].read_bytes():
+            problems.append("installed KCC/GCC common member differs: " + name)
 
     members = sorted(set(MEMBERS.values()))
     actual = {}
@@ -124,7 +101,7 @@ def audit(prefix):
             print("ERROR: " + problem, file=sys.stderr)
         return 1
     print("PASS: installed freestanding selector: %d exports, %d members, "
-          "KCC/GCC core, C-locale, FP36 and signed-DF archive parity" %
+          "KCC/GCC core, C-locale, FP36, signed-DF and heap archive parity" %
           (len(all_exports), len(members)))
     return 0
 

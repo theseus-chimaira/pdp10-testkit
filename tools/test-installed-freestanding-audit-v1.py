@@ -40,7 +40,8 @@ def main():
             for name in set(AUDIT.MEMBERS.values()) | {
                     "libp10c-v2.a", "libp10ctype-c-locale-v1.a",
                     "libp10fp36-pdp6-v1.a",
-                    "libp10fp36-signed-df-pdp6-v1.a"}:
+                    "libp10fp36-signed-df-pdp6-v1.a",
+                    "libp10heap-arena-v1.a", "p10heap-arena-v1.s"}:
                 shutil.copyfile(installed / subdir / name, target / name)
         check(prefix, True)
         file = prefix / dirs[0] / "kcc-libc-memmove-v1.s"
@@ -88,7 +89,25 @@ def main():
         check(prefix, True)
         signed_df_archive.unlink()
         check(prefix, False)
-    print("PASS: installed freestanding audit (baseline and 9 negative controls)")
+        signed_df_archive.write_bytes(data)
+        check(prefix, True)
+        heap_archive = prefix / dirs[0] / "libp10heap-arena-v1.a"
+        data = heap_archive.read_bytes()
+        heap_archive.write_bytes(data[:-1] + bytes([data[-1] ^ 1]))
+        check(prefix, False)
+        heap_archive.write_bytes(data)
+        check(prefix, True)
+        heap_archive.unlink()
+        check(prefix, False)
+        heap_archive.write_bytes(data)
+        check(prefix, True)
+        heap_source = prefix / dirs[1] / "p10heap-arena-v1.s"
+        data = heap_source.read_bytes()
+        heap_source.write_bytes(data + b"\n")
+        check(prefix, False)
+        heap_source.write_bytes(data)
+        check(prefix, True)
+    print("PASS: installed freestanding audit (baseline and 12 negative controls)")
 
 
 if __name__ == "__main__":
