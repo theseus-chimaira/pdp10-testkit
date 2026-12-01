@@ -41,6 +41,14 @@ REQUIRED_ACTIVATIONS = frozenset(("active", "deferred", "removed",
 # executed by an owning registered script/source; they must not be scheduled
 # as independent main programs.  Keep this map strict so new orphans fail.
 SUPPORT_SOURCE_OWNERS = {
+    "tests/semantic/regression/gcc-return-pc-local-v60o.c":
+        "tools/test-gcc-return-pc-local-v60o.py",
+    "tests/semantic/regression/gcc-return-pc-local-caller-v60o.s":
+        "tools/test-gcc-return-pc-local-v60o.py",
+    "tests/semantic/regression/gcc-trampoline-preserve-v60r.c":
+        "tools/test-gcc-trampoline-preserve-v60r.py",
+    "tests/semantic/regression/gcc-trampoline-preserve-caller-v60r.s":
+        "tools/test-gcc-trampoline-preserve-v60r.py",
     "tests/codegen/kl10/gcc-global-native-boundary-v57s.c":
         "tools/test-gcc-global-native-boundary-v57s.py",
     "tests/codegen/kl10/gcc-global-exact-range-v57o.c":

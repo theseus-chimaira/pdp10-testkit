@@ -35,8 +35,71 @@ def safe_path(root, name):
     return target
 
 
+PHASE_MOVES = PDP10 / 'manifests/PDP10-PHASE-SUITE-OWNERSHIP-20261201-v1.tsv'
+
+
+def audit_phase_moves(daimos, errors):
+    """Enforce the exact standalone phase transfer and manual root ownership."""
+    with PHASE_MOVES.open(encoding='ascii', newline='') as stream:
+        moves = list(csv.DictReader(stream, delimiter='\t'))
+    with (PDP10 / 'SPECIAL_TESTS.tsv').open(encoding='ascii', newline='') as stream:
+        roots = list(csv.DictReader(stream, delimiter='\t'))
+    expected_fields = ('old_path', 'new_path', 'original_sha256',
+                       'current_sha256', 'role')
+    if len(moves) != 133 or not moves or tuple(moves[0]) != expected_fields:
+        errors.append('invalid standalone phase migration census')
+    old_paths = {r['old_path'] for r in moves}
+    new_paths = {r['new_path'] for r in moves}
+    if len(old_paths) != len(moves) or len(new_paths) != len(moves):
+        errors.append('duplicate standalone phase migration path')
+    registered = {r['path']: r for r in roots if r['profile'] == 'historical'}
+    if len(registered) != 48 or set(registered) != {
+            r['new_path'] for r in moves if r['role'] == 'runner'}:
+        errors.append('incorrect standalone historical phase roots')
+    for row in moves:
+        old, new = row['old_path'], row['new_path']
+        if (not old.startswith('tests/validation/kcc-') or
+                new != old.replace('tests/validation/', 'misc/validation/', 1)):
+            errors.append('invalid standalone phase transfer path: ' + old)
+            continue
+        if any(not re.fullmatch('[0-9a-f]{64}', row[k])
+               for k in ('original_sha256', 'current_sha256')):
+            errors.append('invalid standalone phase SHA256: ' + new)
+        try:
+            target = safe_path(PDP10, new)
+            if not target.is_file():
+                errors.append('missing transferred phase file: ' + new)
+            elif (hashlib.sha256(target.read_bytes()).hexdigest() !=
+                    row['current_sha256']):
+                errors.append('transferred phase file changed: ' + new)
+            if target.suffix.lower() in ('.c', '.s', '.h') and (
+                    row['current_sha256'] != row['original_sha256']):
+                errors.append('transferred phase fixture changed: ' + new)
+            if daimos is not None and safe_path(daimos, old).exists():
+                errors.append('standalone phase file still in OS repo: ' + old)
+        except ValueError as error:
+            errors.append(str(error))
+        if row['role'] == 'runner':
+            root = registered.get(new, {})
+            if (root.get('enabled') != 'manual' or
+                    root.get('group') != 'kcc-regression' or
+                    root.get('runner') != ('python3' if new.endswith('.py') else 'sh')):
+                errors.append('standalone phase root must be explicitly manual: ' + new)
+        elif row['role'] != 'fixture-or-document':
+            errors.append('unknown standalone phase ownership role: ' + new)
+    # Reject additional unreviewed sources in the transferred directories.
+    folders = {Path(p).parent for p in new_paths}
+    for folder in folders:
+        if not (PDP10 / folder).is_dir():
+            continue
+        for path in (PDP10 / folder).iterdir():
+            if path.is_file() and path.relative_to(PDP10).as_posix() not in new_paths:
+                errors.append('unregistered standalone phase file: ' + str(path))
+
+
 def audit(daimos):
     errors = []
+    audit_phase_moves(daimos, errors)
     with MANIFEST.open(encoding='ascii', newline='') as file:
         rows = list(csv.DictReader(file, delimiter='\t'))
     if len(rows) != 150 or not rows or tuple(rows[0]) != FIELDS:
@@ -253,7 +316,7 @@ def audit(daimos):
     for error in sorted(set(errors)):
         print('ERROR:', error)
     print('testkit ownership boundary: %s (127 compiler/assembler transfers, '
-          '23 OS transfers, 71 native returns, %d problems%s)' %
+          '23 OS transfers, 71 native returns, 133 phase transfers, %d problems%s)' %
           ('PASS' if not errors else 'FAIL', len(errors),
            '' if daimos is not None else '; DAIMOS checkout not attached'))
     return int(bool(errors))

@@ -15,6 +15,8 @@ import sys
 import tarfile
 
 
+from p1_current_scope_v2 import kcc_scope
+
 ROOT = Path(__file__).resolve().parents[1]
 MAP = ROOT / "manifests/UPSTREAM-DUPLICATE-CONSOLIDATION-20261118-v21.tsv"
 GATES = ROOT / "manifests/UPSTREAM-CONSOLIDATED-COMPILER-GATES-20261118-v21.tsv"
@@ -346,7 +348,9 @@ def audit_consolidated_sources(upstream, matrix, problems,
                  "pdp6_gcc_o2", "pdp6_gcc_os"))
         if (matrix_row is None or any(
                 matrix_row.get(col, "").lower() not in
-                ACTIVE_GATE_MATRIX_STATUSES for col in cols)):
+                ACTIVE_GATE_MATRIX_STATUSES and not
+                (row["compiler"] == "KCC" and key in kcc_scope() and
+                 matrix_row.get(col) == "unsupported") for col in cols)):
             problems.append("compiler gate missing active PDP-6 matrix "
                             "profile: " + key)
     for key in sorted(expected_gates.keys() - seen_gates):
@@ -374,7 +378,7 @@ if __name__ == "__main__":
                                        delimiter="\t"))
 
     current_upstream = current_rows(
-        "manifests/SEMANTIC-UPSTREAM-CLASSIFICATION-20261118-v25.tsv")
+        "manifests/SEMANTIC-UPSTREAM-CLASSIFICATION-20261124-v26.tsv")
     current_matrix = current_rows("COMPILER_MATRIX.tsv", skip_comments=True)
     errors = []
     late_admissions = admitted_sources(current_upstream, current_matrix, errors)

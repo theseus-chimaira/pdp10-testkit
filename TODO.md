@@ -1,5 +1,15 @@
 # PDP-10 testkit — outstanding work
 
+**2026-12-01 inventory and ownership repair complete:** Inventory,
+upstream consolidation, script ownership, cross-repository boundary and
+both dispatcher audits pass. The 133-file standalone phase transfer
+preserves all C/ASM/header fixture bytes; 48 version-specific roots are
+manual exact-ID selections. KIR v65b was replayed against f2b7c10 and
+26471a9; other historic phase roots were syntax- and ownership-checked,
+not replayed. A fresh complete compiler matrix and native 64K execution
+remain separate work. The current scope and ownership ledgers are
+versioned; frozen historical manifests are retained.
+
 **Active extended-address work (v56):** see
 `TODO-EXTENDED-ADDRESSING-v56.md`. GCC and KCC C toolchains only;
 shared host tool prerequisites as needed, no DAIMOS implementation.

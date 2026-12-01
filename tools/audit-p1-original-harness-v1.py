@@ -19,11 +19,14 @@ from p1_source_replacement_v1 import (
     current_path_for,
 )
 
+from p1_current_scope_v2 import expected_count, observation_matches
+
 ROOT = Path(__file__).resolve().parents[1]
 MATRIX = ROOT / "COMPILER_MATRIX.tsv"
 LEDGER = ROOT / "manifests/PDP10-P1-SEMANTIC-RESOLUTION-20261121-v29.tsv"
 SPECIAL = ROOT / "SPECIAL_TESTS.tsv"
-MANIFEST = ROOT / "manifests/PDP10-P1-HARNESS-ORIGINALS-20261121-v1.tsv"
+HISTORICAL_MANIFEST = ROOT / "manifests/PDP10-P1-HARNESS-ORIGINALS-20261121-v1.tsv"
+MANIFEST = ROOT / "manifests/PDP10-P1-HARNESS-ORIGINALS-20261201-v2.tsv"
 OBSERVATION_LIST = ROOT / "manifests/PDP10-P1-HARNESS-OBSERVATIONS-20261121-v1.txt"
 ALL_C_LIST = ROOT / "manifests/PDP10-P1-HARNESS-ALL-C-20261121-v1.txt"
 ISA = "tests/semantic/upstream/support/920428-1.s"
@@ -98,7 +101,12 @@ def check(ledger, matrix, special, manifest):
     expected_missing = 38
     originals = set()
     added = 0
-    for original, row in zip(ledger, manifest):
+    historical = read(HISTORICAL_MANIFEST)
+    if len(historical) != len(ledger):
+        raise ValueError("historical admission census changed")
+    for original, row, prior in zip(ledger, manifest, historical):
+        if any(row[k] != prior[k] for k in FIELDS[:-1]):
+            raise ValueError("historical admission identity changed: " + row["original_source"])
         src = original["original_source"]
         if src in originals:
             raise ValueError("duplicate original source identity")
@@ -128,12 +136,15 @@ def check(ledger, matrix, special, manifest):
                     row["registration"] != "reviewed-replacement"):
                 raise ValueError("retired original replacement was not reviewed")
         elif matrix_row["group"].endswith("p1-original-observation"):
-            if (matrix_row != row_for(original, header) or
+            if (not observation_matches(
+                    original, header, row_for(original, header), matrix_row) or
                     row["registration"] != "original-observation"):
                 raise ValueError("original admission lost a compiler profile: " + src)
             added += 1
         elif row["registration"] != "previously-registered":
             raise ValueError("existing matrix source was silently rewritten")
+        if int(row["active_profile_count"]) != expected_count(prior, matrix_row, matrix):
+            raise ValueError("unreviewed change to original compiler coverage: " + src)
         if (row["matrix_group"] != matrix_row["group"] or
                 row["active_profile_count"] != str(
                     sum((2 if c in ("pdp6", "ka10", "ki10", "ks10",

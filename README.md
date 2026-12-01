@@ -580,6 +580,14 @@ remain historical snapshots.
 
 ## Test ownership
 
+**2026-12-01:** 133 standalone phase-suite files were transferred from
+`daimos-testkit` to `misc/validation/`, with 48 explicit historical roots.
+These compare native-configured compiler phases and execute standalone
+PDP-10 programs without booting DAIMOS. The actual DAIMOS ABI and native
+runtime integration checks remain in the OS testkit. The exact transfer
+and fixture checks are pinned by
+`manifests/PDP10-PHASE-SUITE-OWNERSHIP-20261201-v1.tsv`.
+
 - **`pdp10-testkit`** owns GCC/KCC, DAS/DLINK, p10fold, ABI,
   compiler diagnostics/code generation and processor ISA tests
   that run without booting a DAIMOS guest.
@@ -631,14 +639,30 @@ resume, output and timeout controls. A pending entry is not a passing
 execution result. Full sweeps are operator-selected.
 
 `SPECIAL_TESTS.tsv` records standalone specialized tests, including
-22 deliberately manual roots. The 25 booted native toolchain tests are
+96 deliberately manual roots, including 48 version-specific historical
+phase roots. The 25 booted native toolchain tests are
 registered exclusively in `daimos-testkit`. `./run-misc-tests.sh` is the
 special-suite entry point; `verify` runs the broader verify/compatibility
 and validation groups, **not** merely a fast static ownership audit.
 Use `./run-misc-tests.sh list-manual` to enumerate manual roots without
 executing them, or `./run-misc-tests.sh run-id TEST_ID` to execute
 exactly one enabled registered test. A manual root additionally requires
-`--manual`; nested DAS helpers and suite-prepared tools cannot be
+`--manual`. Historical phase suites need their documented KCC source
+revisions or staged binaries and must be selected by exact ID; the manual
+`run-all` aggregate does not run them. For example:
+
+```sh
+KCC_BASE_SOURCE=/path/to/f2b7c10 KCC_SOURCE=/path/to/26471a9 \
+    ./run-misc-tests.sh run-id kcc-kir-stream-v65b --manual
+```
+
+The full KIR v65b replay after relocation verified 196 four-stream
+identities, 22 PDP-6 deposit-mode executions and seven malformed input
+rejections. This does not certify the other historical roots on current
+KCC. The 67 original P1 source identities and their historical admission
+ledger remain unchanged; current scope is tracked in
+`manifests/PDP10-P1-HARNESS-ORIGINALS-20261201-v2.tsv`.
+Nested DAS helpers and suite-prepared tools cannot be
 launched by ID. This is explicitly selected execution, not a new
 automatic suite. See `history/PDP10-SPECIAL-RUNNER-20261119-v3.md`.
 Use the individual Python auditors above for host-only preflight.

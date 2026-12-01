@@ -13,7 +13,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-LEDGER = ROOT / 'manifests/TEST-SCRIPT-OWNERSHIP-20261121-v7.tsv'
+LEDGER = ROOT / 'manifests/TEST-SCRIPT-OWNERSHIP-20261201-v8.tsv'
 REGISTRY = ROOT / 'SPECIAL_TESTS.tsv'
 FIELDS = ('path', 'disposition', 'owner', 'reason')
 DISPATCHED_GROUPS = frozenset((
@@ -118,6 +118,8 @@ def audit():
                 # version is authoritative. Explicit edges prohibit silently
                 # retiring arbitrary tests or changing their assertions.
                 approved = {
+                    'misc/das/symbol-difference-v1817/run-v1453.sh':
+                        'misc/das/check-symbol-difference-v1817.sh',
                     'misc/validation/pdp10-gcc-char-word-boundary-v45.sh':
                         'misc/validation/pdp10-gcc-char-word-boundary-v46.sh',
                     'misc/validation/test-badl-tables.sh':
