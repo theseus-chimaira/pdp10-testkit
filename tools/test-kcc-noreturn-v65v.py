@@ -118,7 +118,7 @@ def split_checks(work):
     run([work/"kgen","-Pgnu99","-n","-x=pdp6","-m=gas",
          "-S","old.kir","-o","old.kp"],work,False)
     kp = (work/"probe.kp").read_bytes()
-    assert kp[:7] == b"KPCODED" and int.from_bytes(kp[7:12],"big") == 30
+    assert kp[:7] == b"KPCODED" and int.from_bytes(kp[7:12],"big") in (30,31,32,33)
     (work/"old.kp").write_bytes(kp[:7]+(26).to_bytes(5,"big")+kp[12:])
     run([work/"kopt","old.kp","-o","old.s"],work,False)
     print("2 older stream versions rejected")

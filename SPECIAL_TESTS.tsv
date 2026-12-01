@@ -599,3 +599,12 @@ gcc-bool-stdint-v1	verify	python3	tools/test-gcc-bool-stdint-v1.py	host	yes	180
 gcc-c99-ucn-v1	verify	python3	tools/test-gcc-c99-ucn-v1.py	host	yes	180
 c99-mixed-linkage-v1	verify	python3	tools/test-c99-mixed-linkage-v1.py	multi-cpu	yes	900
 p10run-backends-v1	compat	python3	tools/test-p10run-backends-v1.py	host	manual	180
+kcc-frame-split-v66w	verify	python3	tools/test-kcc-frame-split-v66w.py	multi-cpu	yes	600
+kcc-inactive-reg-v66x	verify	python3	tools/test-kcc-inactive-reg-v66x.py	host	yes	240
+kcc-generator-compact-v66y	verify	python3	tools/test-kcc-generator-compact-v66y.py	multi-cpu	yes	600
+kcc-final-arithmetic-v67a	verify	python3	tools/test-kcc-final-arithmetic-v67a.py	multi-cpu	yes	900
+kcc-consolidation-v67b	verify	python3	tools/test-kcc-consolidation-v67b.py	multi-cpu	yes	600
+kcc-static-pool-v67c	verify	python3	tools/test-kcc-static-pool-v67c.py	multi-cpu	yes	600
+kcc-native-eval-v67d	kcc-regression	python3	misc/kcc-regression/test-kcc-native-eval-v67d.py	pdp6	yes	180
+kcc-host-personality-v67e	kcc-host	python3	tools/test-kcc-host-personality-v67e.py	host	yes	120
+kcc-parse-launch-v67f	kcc-regression	sh	misc/kcc-regression/kcc-parse-launch-v67f.sh	default	yes	180

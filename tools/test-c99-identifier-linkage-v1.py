@@ -79,10 +79,11 @@ def protocol(base, phase_bin):
         command([phase_bin/'kopt','old.kp2','-o','old.s'],work)
         assert (work/'old.s').read_bytes()==asm
         kp=(work/'old.kp2').read_bytes()
-        assert kp[:7]==b'KPCODED' and int.from_bytes(kp[7:12],'big')==30
-        (work/'legacy.kp2').write_bytes(kp[:7]+(27).to_bytes(5,'big')+kp[12:])
-        command([phase_bin/'kopt','legacy.kp2','-o','legacy.s'],work)
-        assert (work/'legacy.s').read_bytes()==asm
+        assert kp[:7]==b'KPCODED' and int.from_bytes(kp[7:12],'big') in (30,31,32,33)
+        for version in (27,30,31):
+            (work/'legacy.kp2').write_bytes(kp[:7]+version.to_bytes(5,'big')+kp[12:])
+            command([phase_bin/'kopt','legacy.kp2','-o','legacy.s'],work)
+            assert (work/'legacy.s').read_bytes()==asm
     (work/'long.c').write_text(SOURCES['left'],encoding='ascii')
     compile_source(work,'long','pdp6','-n','full',phase_bin)
     data=(work/'long.kir').read_bytes()
@@ -110,7 +111,7 @@ def protocol(base, phase_bin):
     (work/'unterminated.kir').write_bytes(malformed)
     r=command([phase_bin/'kgen','-n','-x=pdp6','-m=gas','-S','unterminated.kir','-o','bad.kp2'],work,expected=False)
     assert r.returncode>0,r.stderr
-    print('KIR9/KIRX and KPCODED27 short compatibility; three malformed/legacy-long streams rejected',flush=True)
+    print('KIR9/KIRX and KPCODED27/30/31 short compatibility; three malformed/legacy-long streams rejected',flush=True)
 
 
 def main():
