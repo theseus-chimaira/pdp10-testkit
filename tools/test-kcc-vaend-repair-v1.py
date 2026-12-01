@@ -153,7 +153,20 @@ def installed_header():
     if not prefix:
         raise ValueError("PDP10_PREFIX must identify installed compiler headers")
     path = Path(prefix) / "lib/kcc/include/stdarg.h"
-    if not path.is_file() or sha(path.read_bytes()) != FIXED_SHA:
+    if not path.is_file():
+        raise ValueError("missing installed KCC stdarg.h")
+    data = path.read_bytes()
+    if sha(data) == FIXED_SHA:
+        return
+    # v61j (2f7e016) rounds va_arg slots to whole words.  v66i
+    # changes only the va_list declaration into an actual typedef.
+    # Pin those reviewed changes separately from the historical archive.
+    rounded_sha = "89c515c47682c6dd487376a16a4d40bbed18d274a2b7a80aef2027a04713ce7d"
+    if sha(data) == rounded_sha:
+        return
+    old = b"#define va_list char *"
+    new = b"typedef char *va_list;"
+    if data.count(new) != 1 or sha(data.replace(new, old)) != rounded_sha:
         raise ValueError("installed KCC stdarg.h does not contain fixed va_end")
 
 
