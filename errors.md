@@ -151,6 +151,26 @@ after its recorded repair/oracle transitions, not a full-suite
 pass claim. GCC's active repair priorities are tracked in
 pdp10-gcc/gccerrors.md.
 
+## KCC trigraph phase ordering (2026-12-01, v66p)
+
+KCC 4ff4e0d separates source-decoded trigraph recognition, physical newline
+splicing and lexer replay, including overlapping question marks and
+include-at-EOF handling. Original 22 KCC compile failures now pass.
+New shared ordering fixture adds 22 KCC/44 GCC cells; focused results
+132/132 (KCC 44, GCC 88), exact historical delta in
+PDP10-C99-TRIGRAPHS-20261201-v66p.tsv. Actual C-SIX converter matches
+independent encoder (five fixtures), packed ASCII7 conversion and
+roundtrip. ASCII/packed/C-SIX produce identical KPT and assembly;
+mixed includes, C89/C99 EOF include, malformed escape rejection pass.
+No raw decoder or C-SIX format change. Final KCC guard 860/860,
+policy 282/282 plus 673 rejected controls, 106 phase identities,
+24 inline and 24 identifier phase linkage executions; digraph and
+_Pragma host checks pass. Shared manifest v4, 49 sources/3234 cells,
+zero inventory or ownership errors. Native five DXRs validate;
+KCC/KCPP +61 words, other phases unchanged. Native execution and peak
+RAM unverified; 73 staged files, no shared installation. GCC untouched.
+Evidence: $HOME/tmp/kcc-trigraph-v66p-20261201-v1.rtp30N.
+
 ## KCC strict address operator repair (2026-12-01, v66o)
 
 KCC 0a01b21: strict &array/&function now uses standard semantics; restore

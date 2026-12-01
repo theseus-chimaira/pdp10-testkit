@@ -101,6 +101,8 @@ run_mode()
             "$KCC_TESTKIT_ROOT/tests/semantic/c99/c99-address-array-function-v1.c" \
             "$KCC_TESTKIT_ROOT/tests/semantic/c99/c99-address-static-byte-array-v1.c" \
             "$KCC_TESTKIT_ROOT/tests/semantic/base/base_vla.c" \
+            "$KCC_TESTKIT_ROOT/tests/semantic/c99/c99-trigraphs-v1.c" \
+            "$KCC_TESTKIT_ROOT/tests/semantic/c99/c99-trigraph-order-v1.c" \
             "$KCC_TESTKIT_ROOT/misc/kcc-regression/kcc-word36-v65h.c"
     fi
     total=$#
@@ -136,6 +138,8 @@ run_mode()
             kcc-c99-pragma-v66k) b=pragma66k; stdflag=-Pc99 ;;
             kcc-c99-array-param-v66l) b=arr66l; stdflag=-Pc99 ;;
             c99-limit-identifiers-v1) b=idlim66n; stdflag=-Pc99 ;;
+            c99-trigraphs-v1) b=tri66p; stdflag=-Pc99 ;;
+            c99-trigraph-order-v1) b=triord66p; stdflag=-Pc99 ;;
             c99-address-array-function-v1) b=addr66o; stdflag=-Pc99 ;;
             c99-address-static-byte-array-v1) b=bytearr66o; stdflag=-Pc99 ;;
             base_vla) b=vlabase66o; stdflag=-Pc99 ;;

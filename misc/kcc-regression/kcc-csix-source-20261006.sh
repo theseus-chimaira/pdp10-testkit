@@ -6,6 +6,9 @@ set -eu
 
 HOSTCC=${HOSTCC:-cc}
 root=$(CDPATH= cd -- "$KCC_SOURCE" && pwd -P)
+testkit=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd -P)
+: "${PDP10_PREFIX:?PDP10_PREFIX must be set}"
+CSIX=${CSIX:-$PDP10_PREFIX/bin/csix}
 work="$TMPDIR/kcc-csix-source-20261006-$$"
 trap 'rm -rf "$work"' EXIT HUP INT TERM
 mkdir -p "$work/bin" "$work/ascii" "$work/packed" "$work/csix"
@@ -16,18 +19,24 @@ if [ ! -f "$root/ccsrc.c" ] || [ ! -f "$root/ccsrc.h" ]; then
 fi
 
 cat > "$work/ascii/Case.H" <<'EOF'
-#define UpperValue 17
+??=define UpperValue 15 ??/
++ 2
 #define braces(x) ((x) ? '{' : '}')
 EOF
 
 cat > "$work/ascii/Main.C" <<'EOF'
-#include "Case.H"
+??=include "Case.H"
 int lower_name = UpperValue;
 char *MixedString = "Aa@{|}~`\\n\\x41";
 int tri_array[2] = ??< 1, 2 ??>;
 int digraph(void) <% return tri_array<:0:>; %>
-int main(void) { return braces(lower_name) == '{' ? 0 : 1; }
+int main(void) { return braces(lower_name) == '{' && lower_name==17 ? 0 : 1; }
 EOF
+
+cp "$testkit/tests/semantic/c99/c99-trigraph-order-v1.c" "$work/ascii/Tri.C"
+# An include directive at physical EOF must not be replayed as a character.
+printf '??=include "Tail.H"\n' > "$work/ascii/End.C"
+printf 'int main(void) ??< return 0; ??>\n' > "$work/ascii/Tail.H"
 
 # Generate native 36-bit host containers for both plain packed ASCII and
 # S6REC/C-SIX.  A host container is one 36-bit word in eight little-endian
@@ -113,7 +122,7 @@ def csix_s6rec(data):
             out += hostword(w)
     return bytes(out)
 
-for name in ('Main.C', 'Case.H'):
+for name in ('Main.C', 'Case.H', 'Tri.C', 'End.C', 'Tail.H'):
     data = (srcdir / name).read_bytes()
     (packdir / name).write_bytes(packed_ascii(data))
     (sixdir / name).write_bytes(csix_s6rec(data))
@@ -127,22 +136,55 @@ cpp_src='cc.c ccasmb.c ccdata.c ccerr.c ccout.c ccpp.c ccppout.c ccsym.c ccsrc.c
         -DKCC_PHASE_CPP=1 $cpp_src -o "$work/bin/kcpp"
 )
 
+# Verify the real converter against the independent word encoder, including
+# trigraphs straddling a SIXBIT word boundary and the generated line break.
+for name in Main.C Case.H Tri.C End.C Tail.H; do
+    "$CSIX" -e "$work/ascii/$name" "$work/actual.s6rec"
+    cmp "$work/csix/$name" "$work/actual.s6rec"
+    "$CSIX" -e -p "$work/packed/$name" "$work/actual-packed.s6rec"
+    cmp "$work/csix/$name" "$work/actual-packed.s6rec"
+    "$CSIX" -d "$work/actual.s6rec" "$work/decoded.c"
+    cmp "$work/ascii/$name" "$work/decoded.c"
+done
+
 run_one()
 {
     dir=$1
-    out=$2
+    source=$2
+    dialect=$3
+    out=$4
     (
         cd "$dir"
-        "$work/bin/kcpp" -Pgnu99 -O -x=pdp6 -m=gas -I. Main.C > "$out"
+        "$work/bin/kcpp" "$dialect" -O -x=pdp6 -m=gas -I. "$source" > "$out"
     )
 }
 
-run_one "$work/ascii" "$work/ascii.kpt"
-run_one "$work/packed" "$work/packed.kpt"
-run_one "$work/csix" "$work/csix.kpt"
+# All inputs have the same basenames and physical line numbers. Token
+# streams include spelling, file and line provenance, not just output text.
+for pair in 'Main.C -Pgnu99' 'Tri.C -Pc99' 'Tri.C -Pgnu99' 'End.C -Pc89' 'End.C -Pc99'; do
+    set -- $pair
+    for format in ascii packed csix; do
+        run_one "$work/$format" "$1" "$2" "$work/$format.kpt"
+    done
+    cmp "$work/ascii.kpt" "$work/packed.kpt"
+    cmp "$work/ascii.kpt" "$work/csix.kpt"
+    # Also compare the integrated compiler output for all three encodings.
+    for format in ascii packed csix; do
+        (cd "$work/$format"; "$PDP10_PREFIX/bin/kcc" "$2" -n -x=pdp6 -m=gas -I. -S "$1" -o "$work/$format.s")
+    done
+    cmp "$work/ascii.s" "$work/packed.s"
+    cmp "$work/ascii.s" "$work/csix.s"
+done
 
-cmp "$work/ascii.kpt" "$work/packed.kpt"
-cmp "$work/ascii.kpt" "$work/csix.kpt"
+# Switch encodings across include boundaries in both directions. The saved
+# parent decoder and translation lookahead must be restored independently.
+run_one "$work/ascii" Main.C -Pgnu99 "$work/reference.kpt"
+cp "$work/csix/Case.H" "$work/ascii/Case.H"
+run_one "$work/ascii" Main.C -Pgnu99 "$work/mixed.kpt"
+cmp "$work/reference.kpt" "$work/mixed.kpt"
+cp "$work/packed/Case.H" "$work/csix/Case.H"
+run_one "$work/csix" Main.C -Pgnu99 "$work/mixed.kpt"
+cmp "$work/reference.kpt" "$work/mixed.kpt"
 
 # A dangling C-SIX escape is a storage error, not an implicit literal '@'.
 python3 - "$work/csix/Bad.C" <<'PY'
