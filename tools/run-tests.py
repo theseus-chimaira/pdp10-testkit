@@ -1059,6 +1059,12 @@ def compile_to_asm(cell, src, asm_path, log_path, bins, extra_options=()):
         # Preserve the original source and full independent array oracle.
         if src == 'tests/todo/generic/960521-1.c':
             extra_kcc = extra_kcc + ['-DSTACK_SIZE=16000']
+        # The imported large-struct codegen test also provides a target
+        # size knob. Two 10,000,003-word objects cannot be represented in
+        # flat PDP-10 memory; use 16,387 words per object (32,774 total),
+        # retaining both global objects and all member stores.
+        if src == 'tests/codegen/upstream-gcc/torture-unsorted/stuct.c':
+            extra_kcc = extra_kcc + ['-DSTACK_SIZE=131072']
         # Enable the original noreturn link oracle only for this test
         # and optimized KCC profiles. Other tests may assume GCC-only
         # transformations if the macro is supplied globally.
@@ -1343,9 +1349,20 @@ def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=Tr
             report = str(asm_path)
         else:
             upstream_startup = not label_exists(asm_text, '__test_exit')
+            # The 36-bit unsigned-wrap test executes 2**22 iterations.
+            # Its original noopt cells pass serially but can exceed the
+            # default host wall clock under concurrent simulator load.
+            # Do not change the guest instruction budget or assertions.
+            # Explicit caller-supplied wall budgets remain authoritative.
+            p10_timeout, cell_timeout = P10_TIMEOUT, CELL_TIMEOUT
+            if (cell['compiler'] == 'kcc'
+                    and src == 'tests/semantic/upstream/generic/961017-2.c'
+                    and 'P10_SWEEP_TIMEOUT' not in os.environ
+                    and 'P10_SWEEP_CELL_TIMEOUT' not in os.environ):
+                p10_timeout, cell_timeout = '60', 62
             cmd = [str(bins['p10run']), '--machine', cell['machine'], '--mode', 'deposit', '--exec-mode', 'step',
                    '--step-limit', os.environ.get('P10_SWEEP_STEP_LIMIT', '100000000'),
-                   '--timeout', P10_TIMEOUT,
+                   '--timeout', p10_timeout,
                    '--workdir', str(rdir), '--name', execution_name(src)]
             perf_profile = (os.environ.get('P10_SWEEP_PROFILE', '0') == '1'
                             and cell['machine'] == 'pdp6')
@@ -1467,7 +1484,7 @@ def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=Tr
                     log.write('runtime_library_sha256=%s\n' %
                               compiler_stdlib_sha256(
                                   PDP10_PREFIX, cell['compiler']))
-                rc = run_cmd(cmd, ROOT, log_path, timeout=CELL_TIMEOUT,
+                rc = run_cmd(cmd, ROOT, log_path, timeout=cell_timeout,
                              done_report_path=report_path, env=runtime_env)
                 report = str(report_path if report_path.is_file() else log_path)
                 step_exhausted = (rc != 0 and report_path.is_file() and

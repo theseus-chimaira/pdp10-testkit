@@ -91,6 +91,7 @@ run_mode()
             "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-byte-cast-load-v62g.c" \
             "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-byte-cast-packed-v62g.c" \
             "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-runtime-helper-linkage-v62j.c" \
+            "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-bool-field-storage-v66h.c" \
             "$KCC_TESTKIT_ROOT/misc/kcc-regression/kcc-word36-v65h.c"
     fi
     total=$#
@@ -119,18 +120,26 @@ run_mode()
             kcc-byte-cast-load-v62g) b=byte62g ;;
             kcc-byte-cast-packed-v62g) b=packed62g ;;
             kcc-runtime-helper-linkage-v62j) b=helper62j ;;
+            kcc-bool-field-storage-v66h) b=bool66h ;;
         esac
         n=$((n + 1))
         printf 'phase-byte-identity %s [%02d/%02d] %s\n' "$mode" "$n" "$total" "$src"
 
+        # External fixtures are standalone sources. Stage their exact bytes
+        # under short names in the private work directory so a deep testkit
+        # checkout cannot exceed the native compiler's filename limit.
+        input=$src
+        case "$src" in
+            /*) input="$work/$b.c"; cp "$src" "$input" ;;
+        esac
         common="-Pgnu99 $optflag -x=pdp6 -m=gas -DHOST_DAIMOS=1 -DHOST_UNIX=0 -Iself/include/ -Hself/include/"
         (
             cd "$root"
             # shellcheck disable=SC2086
-            "$work/bin/kcc-integrated" $common -S "$src" \
+            "$work/bin/kcc-integrated" $common -S "$input" \
                 -o "$work/int/$b-$mode.s" >/dev/null
             # shellcheck disable=SC2086
-            "$work/bin/kcpp" $common "$src" > "$work/kpt/$b-$mode.kpt"
+            "$work/bin/kcpp" $common "$input" > "$work/kpt/$b-$mode.kpt"
         )
         "$work/bin/kcc1" -Pgnu99 "$optflag" -x=pdp6 -m=gas -S \
             "$work/kpt/$b-$mode.kpt" -o "$work/split/$b-$mode.s" >/dev/null
@@ -190,7 +199,8 @@ run_mode()
     if [ "$have_kparse" = 1 ] && [ "$have_kgen" = 1 ]; then
         # Verify the complete KPTB/KIR5/KPCODED pipeline transports exact
         # PDP-10 float words, including those lost by IEEE binary32.
-        probe="$KCC_TESTKIT_ROOT/tests/semantic/kcc-pdp6-float-fold-v1.c"
+        probe="$work/floatfold.c"
+        cp "$KCC_TESTKIT_ROOT/tests/semantic/kcc-pdp6-float-fold-v1.c" "$probe"
         (
             cd "$root"
             # shellcheck disable=SC2086

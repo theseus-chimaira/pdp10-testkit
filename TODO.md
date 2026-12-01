@@ -6,8 +6,10 @@ both dispatcher audits pass. The 133-file standalone phase transfer
 preserves all C/ASM/header fixture bytes; 48 version-specific roots are
 manual exact-ID selections. KIR v65b was replayed against f2b7c10 and
 26471a9; other historic phase roots were syntax- and ownership-checked,
-not replayed. A fresh complete compiler matrix and native 64K execution
-remain separate work. The current scope and ownership ledgers are
+not replayed. The full v66g KCC matrix is now complete (42,998 cells); v66h
+resolves 55 original failures and verifies ports for all 132 residual
+original cases. A fresh v66h sweep and native 64K execution remain
+separate work. See errors.md for exact classifications. The current scope and ownership ledgers are
 versioned; frozen historical manifests are retained.
 
 **Active extended-address work (v56):** see

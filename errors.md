@@ -34,6 +34,48 @@ KGEN 61203, KOPT 28547. These are historical measurements, not a new
 measurement of e3d97f9. Native execution on a 256K configuration passed
 the documented limited probes; 64K execution and peak memory are open.
 
+## Full KCC sweep and repair increment v66h (2026-12-01)
+
+Full v66g sweep: 42,998 cells, 41,755 pass, 1,056 compile-only,
+187 failed, zero incomplete. Compiler e7ee1d7, testkit 6d3cb814.
+Raw failures: 70 compilation, 110 runtime, seven timeouts. Zero
+linking, policy, diagnostic or negative-test failures.
+
+Exact v66h replay of all 187 failure keys: 55 pass, 132 residual.
+The 26 Boolean width rejections (bool-semantics and c99-bool-1)
+were a regression introduced in v60m; KCC de1ab70 restores historical
+extension-mode widths up to the declared Boolean storage width,
+without relaxing strict C99 or other type width constraints.
+The original 22 stuct.c cells use their supplied STACK_SIZE knob
+(131072), preserving both 16,387-word global objects and member
+stores; the default 10,000,003-word objects cannot fit flat memory.
+Seven 961017-2.c wall timeouts pass with the original budget when
+run serially; all 22 pass with eight workers after a test-specific
+60-second wall budget. Guest step limit and original oracle unchanged.
+
+The 22 original 20010915-1.c cells still correctly reject an undeclared
+bare abort expression. Its declaration-correct port includes stdlib.h
+and string.h and retains the original expression and control flow;
+22/22 pass. The five prior target-model ports pass 110/110 again.
+All 132 original residual cells reproduced with identical keys and
+statuses (22 compile_fail, 110 run_fail); not counted as raw passes
+or reclassified as unsupported. No further proven compiler defect in
+this cohort. Four KCC-only sources add 88 cells, for 43,086 scheduled.
+All earlier matrix rows, original imported sources and GCC cells retained.
+
+Candidate checks: Boolean cohort 48/48; adaptation and boundary
+checks 132/132; wrap 22/22; historical runtime/entry instrumentation
+132/132; policy 282/282 and 673 adversarial rejections. Native phase
+identity gate 84/84 after staging standalone fixtures under short
+names (first attempt exceeded the native filename limit). All five
+DXRs validate. Image+BSS: 35447/63086/60764/29881; parser +1 word,
+other four DXRs byte-identical. Inventory zero errors. No new full
+v66h sweep or native peak RAM/guest execution claim.
+
+Exact manifest: manifests/PDP10-KCC-FULL-SWEEP-TRIAGE-20261201-v66h.tsv.
+Evidence: $HOME/tmp/kcc-full-sweep-v66g-20261201-v1.YwMvYc and
+$HOME/tmp/kcc-bool-width-v66h-20261201-v1.4XQnJO.
+
 ## Repair increment v66g (2026-12-01)
 
 Requested optimization-policy replay complete: all 392 selected cells pass.
