@@ -34,6 +34,45 @@ KGEN 61203, KOPT 28547. These are historical measurements, not a new
 measurement of e3d97f9. Native execution on a 256K configuration passed
 the documented limited probes; 64K execution and peak memory are open.
 
+## GCC C99 UCN identifiers and original failure queue closure (2026-12-01)
+
+Compiler bb56d4a7. The lexer validates C99 Annex D identifier ranges
+and interns lowercase BMP escape keys. Equivalent short and long
+spellings share identity; alternate raw spellings occupy the existing
+two-word token payload without increasing ordinary token size.
+Macro lookup, paste and source output use the appropriate identity or
+spelling. External UCN assembler keys use the KCC $$U convention;
+private names use translation-local declaration serials. Overlong
+external keys and reserved assembler prefixes are diagnosed.
+Narrow unrepresentable execution characters map to '?'; invalid
+literal UCNs above U+10FFFF are rejected. UCN function-name literals
+use execution characters, not the canonical escape key.
+
+616 targeted cells: 440 pass, 88 compile_fail, 44 compiler_ice and
+44 policy_fail before; all 616 pass staged and installed. Includes
+the original 44 identifier failures and 132 additional recoveries.
+All 132 previously passing positive assemblies remain identical.
+Separate-TU GCC linkage: 0/44 before, 44/44 staged and installed;
+all 132 staged/installed assembly pairs match. 37 exact lexical,
+diagnostic and driver probes pass staged and installed.
+All 308 adjacent guards pass both before and after with identical
+assembly. All measured paired image and BSS sizes unchanged.
+Pragma round-trip, inventory and script ownership audits pass.
+
+Original 679-outcome installed failure baseline: 679 recovered,
+zero remain in that specific historical cohort. This is cumulative
+targeted acceptance, not a simultaneous replay of all 679 on this
+binary or a complete shared C99 matrix acceptance. Newer defects
+and separately admitted tests remain independent.
+
+Installed cc1 SHA256:
+69d524ad99160a24186450af55293e860ac3af46369d84d50b982bed9c865ce7.
+Evidence: manifests/PDP10-GCC-C99-UCN-20261201-v1.tsv and
+PDP10-GCC-C99-UCN-LINKAGE-20261201-v1.tsv.
+Raw evidence: $HOME/tmp/gcc-ucn-v1.BCh9fk.
+No full sweep, raw Unicode source input, mixed GCC/KCC UCN linkage,
+complete C99 conformance, peak RAM or speed claim.
+
 ## GCC Boolean field constraints and native stdint.h (2026-12-01)
 
 Compiler 5ea1090d. Strict C99 Boolean bitfields have one value bit;
