@@ -751,7 +751,7 @@ Selection model:
   --cell-file requires an explicit single emulator.
   --opt chooses compiler optimization profile.
   --kind negative checks rejection without requiring a specific diagnostic.
-  --kind diagnostic checks original source-located errors/warnings and options.
+  Source-located diagnostic checks run separately through run-misc-tests.sh.
   pdp10-family cells are never scheduled on pdp6.
 
 Default output:
@@ -768,7 +768,7 @@ Common examples:
   ./run-tests.sh --skip-failures
 
 Restart behavior:
-  Existing pass/compile_only cells are skipped.
+  Existing passing cells are skipped; semantic compile-only checkpoints are retried.
   Existing failures are rerun by default.
   Add --skip-failures to skip existing failures too.
   Add --reset to remove selected cell checkpoints and reports.
@@ -960,6 +960,10 @@ def read_cell_status(outroot, src, cell, archive_digests=None):
     if key != cell_key(src, cell):
         return None
     if cell.get('kind') == 'semantic':
+        # A semantic checkpoint without guest execution is not a PASS.
+        # Retry it even when the previous runner classified it compile_only.
+        if row.get('status') == 'compile_only':
+            return None
         # A historical PASS linked against the generic lib/libc.a must
         # never be reused as evidence for the compiler-owned stdlib.
         # Also invalidate a PASS after the installed compiler archive
@@ -1546,8 +1550,13 @@ def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=Tr
             normalize_kcc_asm_file(asm_path, log_path)
         asm_text = read_text(asm_path)
         if not label_exists(asm_text, 'main'):
-            status = 'compile_only'
-            report = str(asm_path)
+            # A semantic test requires a runnable entry point.  An
+            # intentional compile-only source belongs in codegen instead.
+            status = 'policy_fail'
+            with open(log_path, 'a') as log:
+                log.write('Semantic test has no main entry point; '
+                          'check matrix classification or compiler output.\n')
+            report = str(log_path)
         else:
             upstream_startup = not label_exists(asm_text, '__test_exit')
             # The 36-bit unsigned-wrap test executes 2**22 iterations.

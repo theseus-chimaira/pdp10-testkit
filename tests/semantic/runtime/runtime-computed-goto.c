@@ -84,3 +84,9 @@ int seed;
   semantic_fail_id = 0;
   return 1;
 }
+
+/* Exercise the existing runtime assertions through the normal harness. */
+int main(void)
+{
+  return runtime_computed_goto_all(0) ? 0 : 1;
+}

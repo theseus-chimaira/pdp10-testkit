@@ -13,7 +13,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-LEDGER = ROOT / 'manifests/TEST-SCRIPT-OWNERSHIP-20261201-v9.tsv'
+LEDGER = ROOT / 'manifests/TEST-SCRIPT-OWNERSHIP-20261201-v10.tsv'
 REGISTRY = ROOT / 'SPECIAL_TESTS.tsv'
 FIELDS = ('path', 'disposition', 'owner', 'reason')
 DISPATCHED_GROUPS = frozenset((
@@ -66,8 +66,7 @@ def audit():
             problems.append('stale ledger source: ' + path)
         if row['disposition'] not in (
                 'delegated', 'module-helper', 'compat-entrypoint',
-                'entrypoint', 'manual-tool', 'replaced-assertion',
-                'superseded'):
+                'entrypoint', 'manual-tool'):
             problems.append('unknown disposition: ' + path)
         if not row['reason'].strip():
             problems.append('missing ownership reason: ' + path)
@@ -106,54 +105,10 @@ def audit():
                                     'tools/census-cross-repo-v1.py',
                                     'misc/kcc-host/daimos-kcc-make-auto-vars-20261010-v1.py',
                                     'misc/kcc-host/daimos-kcc-make-normalization-20261010-v1.py',
-                                    'tools/admit-p1-deferred-matrix-v1.py',
-                                    'tools/run-p1-batch4-deferred-v1.py',
-                                    'tools/run-p1-deferred-batches-v1.py',
-                                    'tools/summarize-p1-deferred-batches-v1.py'},
+                                    },
                 }
                 if path not in allowed[row['disposition']] or parent:
                     problems.append('invalid standalone disposition: ' + path)
-            elif row['disposition'] == 'superseded':
-                # Historical scripts stay in git; the registered newer
-                # version is authoritative. Explicit edges prohibit silently
-                # retiring arbitrary tests or changing their assertions.
-                approved = {
-                    'misc/das/symbol-difference-v1817/run-v1453.sh':
-                        'misc/das/check-symbol-difference-v1817.sh',
-                    'misc/validation/pdp10-gcc-char-word-boundary-v45.sh':
-                        'misc/validation/pdp10-gcc-char-word-boundary-v46.sh',
-                    'misc/validation/test-badl-tables.sh':
-                        'misc/validation/test-badl-tables-v2.sh',
-                    'misc/validation/test-upstream-crt-v1.sh':
-                        'misc/validation/test-upstream-crt-v2.sh',
-                    'tools/audit-script-ownership-v4.py':
-                        'tools/audit-script-ownership-v5.py',
-                    'tools/audit-raw-p10run-v1.py':
-                        'tools/audit-raw-p10run-v2.py',
-                    'tools/audit-script-ownership-v5.py':
-                        'tools/audit-script-ownership-v6.py',
-                    'tools/audit-test-inventory-v1.py':
-                        'tools/audit-test-inventory-v2.py',
-                }
-                if (approved.get(path) != parent or
-                        not (parent in direct and direct[parent]['enabled'] == 'yes'
-                                 or parent in owners and
-                                 owners[parent]['disposition'] == 'superseded')):
-                    problems.append('unreviewed superseded script: ' + path)
-                elif parent in scripts:
-                    resolve(parent)
-            elif row['disposition'] == 'replaced-assertion':
-                allowed = {
-                    'refs/gcc-pdp10-target-v2/bare-dlink-libgcc.sh':
-                        'misc/validation/test-badl-tables-v2.sh',
-                    'refs/assembler-inputs/run-smoke.sh':
-                        'misc/das/check-reference-assembly-v5.sh',
-                }
-                if (allowed.get(path) != parent or parent not in direct or
-                        direct[parent]['enabled'] != 'yes'):
-                    problems.append('unreviewed assertion replacement: ' + path)
-                elif parent in scripts:
-                    resolve(parent)
             else:
                 if not parent or parent == path:
                     problems.append('missing delegate parent: ' + path)

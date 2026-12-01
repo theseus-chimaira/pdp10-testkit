@@ -125,8 +125,8 @@ def check_coverage():
         [by_source[s] for s in isa], kcc6)
     require(len(compiled) == 99 and not errors,
             "99 enabled PDP-6 C-to-ISA compiler checks silently omitted")
-    assert sum(r["group"].endswith("p1-original-observation")
-               for r in rows) == 38
+    assert not any(r["group"].endswith("p1-original-observation")
+                   for r in rows)
     for src in (vla[0], vla[1]):
         mutated = [dict(r) if r["test"] == src else r for r in rows]
         victim = next(r for r in mutated if r["test"] == src)
@@ -139,22 +139,19 @@ def check_coverage():
             == "ice-only", "ICE-only CLI option not exposed")
     require(RUNNER.parse_args([]).exit_policy == "strict",
             "default strict exit behavior changed")
-    manifest = ROOT / "manifests/PDP10-P1-HARNESS-OBSERVATIONS-20261121-v1.txt"
-    names = RUNNER.read_source_list(manifest, set(by_source))
-    require(len(names) == 38 and len(set(names)) == 38,
-            "original-source selection is not 38 unique matrix tests")
-    all_c = RUNNER.read_source_list(
-        ROOT / "manifests/PDP10-P1-HARNESS-ALL-C-20261121-v1.txt",
-        set(by_source))
-    require(len(all_c) == 66 and set(names).issubset(all_c),
-            "historical P1 source sweep loses original owners")
-    require(RUNNER.parse_args(["--source-file", str(manifest)]).source_file
-            == str(manifest), "source selection CLI not wired")
+    # Exercise exact source selection against live entries, not a
+    # source list tied to an obsolete observation sweep.
+    names = tuple(vla) + tuple(isa[:2])
     base = os.environ.get("TMPDIR") or str(Path.home() / "tmp")
     Path(base).mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="p10tk-source-list-v1-",
                                      dir=base) as directory:
         temp = Path(directory) / "sources-v1.txt"
+        temp.write_text("\n".join(names) + "\n", encoding="ascii")
+        require(RUNNER.read_source_list(temp, set(by_source)) == names,
+                "live source selection lost order or membership")
+        require(RUNNER.parse_args(["--source-file", str(temp)]).source_file
+                == str(temp), "source selection CLI not wired")
         for data in ("", "# comment only\n", "tests/unknown.c\n",
                      names[0] + "\n" + names[0] + "\n",
                      "../tests/sample.c\n", "/etc/passwd\n"):

@@ -144,6 +144,34 @@ def test_scan_progress(runner, outroot):
         runner.compiler_stdlib_sha256 = original_hash
 
 
+def test_missing_semantic_entry(runner, outroot):
+    """Compile-only checkpoints must never satisfy runtime assertions."""
+    from unittest.mock import patch
+    source = 'tests/semantic/base/base_shift_defined_edges.c'
+    cell = {'compiler': 'gcc', 'machine': 'pdp6', 'arch': 'pdp6',
+            'profile': 'missing-main-v1', 'kind': 'semantic'}
+    target = outroot / 'missing-main-v1'
+    with patch.object(runner, 'compiler_stdlib_sha256', return_value='a' * 64):
+        runner.write_status_file(target, [
+            source, 'pdp6', 'gcc', cell['profile'], 'semantic',
+            'compile_only', '0.1', '', 'synthetic'])
+        require(runner.read_cell_status(target, source, cell) is None,
+                'stale compile-only checkpoint credited as runtime success')
+
+        def compile_stub(_cell, _src, output, _log, _bins):
+            output.write_text('other_function:\n POPJ 17,\n')
+            return 'pass'
+
+        with patch.object(runner, 'compile_to_asm', side_effect=compile_stub):
+            result = runner.run_semantic_cell(1, 1, source, cell, target,
+                                              {}, None, announce=False)
+        require(result == 'policy_fail', 'missing main silently passed')
+        row = runner.read_cell_status(target, source, cell)
+        require(row['status'] == 'policy_fail' and
+                'no main entry point' in Path(row['report']).read_text(),
+                'missing entry diagnostic not persisted')
+
+
 def test_default_emulator_dispatch(runner):
     from unittest.mock import patch
     matrix = runner.emulator_matrix()
@@ -620,6 +648,7 @@ def main():
         outroot = Path(root)
         test_restart_and_summary(runner, outroot)
         test_scan_progress(runner, outroot)
+        test_missing_semantic_entry(runner, outroot)
         test_default_emulator_dispatch(runner)
         test_overall_progress(runner)
         test_terminal_progress(runner)

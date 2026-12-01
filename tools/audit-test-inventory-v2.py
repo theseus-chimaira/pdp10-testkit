@@ -15,32 +15,23 @@ from pathlib import Path
 import re
 import sys
 
-from audit_consolidated_upstream_v21 import audit_consolidated_sources
-from p1_matrix_admissions_v1 import admitted_sources, observed_originals
-from p1_source_replacement_v1 import (
-    CURRENT_PATH, HISTORICAL_PATH, HISTORICAL_SHA,
-    source_matches_historical,
-)
-
-
 ROOT = Path(__file__).resolve().parents[1]
 MATRIX = ROOT / "COMPILER_MATRIX.tsv"
 SPECIAL = ROOT / "SPECIAL_TESTS.tsv"
 CLASSIFIED = (ROOT / "manifests" /
-              "SEMANTIC-UPSTREAM-CLASSIFICATION-20261124-v26.tsv")
-DEFERRED_DISPOSITIONS = (ROOT / "manifests" /
-                         "SEMANTIC-DEFERRED-DISPOSITION-20261118-v24.tsv")
+              "SEMANTIC-UPSTREAM-CLASSIFICATION-20261201-v27.tsv")
 GCC_TARGET_FEASIBILITY = (ROOT / "manifests" /
                           "GCC-PDP10-TARGET-FEASIBILITY-20261116-v1.tsv")
 GCC_TARGET_REVIEW = (ROOT / "manifests" /
                      "GCC-PDP10-TARGET-OWNERSHIP-20261121-v3.tsv")
-REQUIRED_ACTIVATIONS = frozenset(("active", "deferred", "removed",
-                                  "stress-nonportable"))
-
 # These are companion translation units or standalone assembler fixtures
 # executed by an owning registered script/source; they must not be scheduled
 # as independent main programs.  Keep this map strict so new orphans fail.
 SUPPORT_SOURCE_OWNERS = {
+    "tests/semantic/upstream/support/920428-1.s": "tools/test-p1-920428-kl10-toolchain-prereqs-v1.py",
+    "tests/semantic/upstream/extensions/builtin-prefetch-1.c": "tests/semantic/regression/pdp10-prefetch-original-forms-v1.c",
+    "tests/semantic/upstream/extensions/builtin-prefetch-2.c": "tests/semantic/regression/pdp10-prefetch-global-local-original-v1.c",
+    "tests/semantic/upstream/extensions/builtin-prefetch-3.c": "tests/semantic/regression/pdp10-prefetch-volatile-original-v1.c",
     "tests/diagnostic/gcc-historical-v1/cpp-19990413-1.c": "tools/test-diagnostic-oracles-v1.py",
     "tests/diagnostic/gcc-historical-v1/return-type-1.c": "tools/test-diagnostic-oracles-v1.py",
     "tests/diagnostic/gcc-historical-v1/unused-1.c": "tools/test-diagnostic-oracles-v1.py",
@@ -240,6 +231,15 @@ def audit_gcc_target_ownership(special, problems):
             if (retained.exists() or review["resolution"] != "inapplicable-its-only"
                     or review["canonical_runner"]):
                 problems.append("original ITS CIRC must not become a generic test")
+        elif name in ("bare-dlink-libgcc.sh", "bare-dlink-libgcc-1.c"):
+            if retained.exists():
+                problems.append("retired BADL probe still present: " + name)
+            if review["canonical_runner"] not in registered:
+                problems.append("live BADL replacement is missing: " + name)
+            if name.endswith(".sh"):
+                shell_count += 1
+            else:
+                companion_count += 1
         else:
             if (not retained.is_file() or
                     (retained.is_file() and hashlib.sha256(retained.read_bytes()).hexdigest()
@@ -284,8 +284,6 @@ def audit():
     matrix = list(rows(MATRIX, comments=True))
     special = list(rows(SPECIAL))
     upstream = list(rows(CLASSIFIED))
-    late_admissions = admitted_sources(upstream, matrix, problems)
-    late_admissions.update(observed_originals(upstream, matrix, problems))
     matrix_paths = set(row["test"] for row in matrix)
     special_paths = set(row["path"] for row in special)
 
@@ -341,41 +339,30 @@ def audit():
     for rel in sorted(matrix_paths & special_paths):
         problems.append("matrix/special double ownership: %s" % rel)
 
-    counts = collections.Counter()
+    counts = collections.Counter(row["activation"] for row in upstream)
     for row in upstream:
-        activation = row["activation"]
         rel = row["classified_path"]
-        full = (ROOT / rel).resolve()
-        counts[activation] += 1
-        if activation not in REQUIRED_ACTIVATIONS:
-            problems.append("unknown activation: %s: %s" % (rel, activation))
-        exists = full.is_relative_to(ROOT) and full.is_file()
-        registered = rel in matrix_paths
-        if activation == "removed":
-            if exists or registered:
-                problems.append("removed source still present/registered: %s" % rel)
-        elif (rel == HISTORICAL_PATH and
-              source_matches_historical(rel, HISTORICAL_SHA)):
-            if exists or registered or CURRENT_PATH not in matrix_paths:
-                problems.append("retired original has wrong matrix owner: " +
-                                rel)
-        else:
-            if not exists:
-                problems.append("missing retained upstream source: %s" % rel)
-            if registered != (activation == "active" or
-                              rel in late_admissions):
-                problems.append("upstream registration mismatch: %s (%s)" %
-                                (rel, activation))
-        if rel in special_paths:
-            problems.append("upstream source registered as special: %s" % rel)
-
+        if row["activation"] != "active" or rel not in matrix_paths:
+            problems.append("upstream source is not an active matrix entry: " + rel)
     source_files = set(str(path.relative_to(ROOT)) for path in
                        (ROOT / "tests").rglob("*")
                        if path.is_file() and path.suffix in (".c", ".s", ".S"))
-    known_deferred = set(r["classified_path"] for r in upstream
-                         if r["activation"] in ("deferred", "stress-nonportable"))
-    unowned = (source_files - matrix_paths - special_paths - known_deferred -
+    unowned = (source_files - matrix_paths - special_paths -
                set(SUPPORT_SOURCE_OWNERS))
+    # No disabled-only rows, and no archived observation suites.
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("matrix_runner", ROOT / "tools/run-tests.py")
+    runner = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(runner)
+    semantic, other, missing, ignored = runner.build_cells(matrix, runner.all_profiles())
+    active = {name for name, _ in semantic + other}
+    for path in sorted(matrix_paths - active):
+        problems.append("matrix source has no active cells: " + path)
+    for row in special:
+        if row["profile"] == "historical":
+            problems.append("historical special suite: " + row["id"])
+    if missing or ignored:
+        problems.append("invalid active matrix selection")
     for source, owner in sorted(SUPPORT_SOURCE_OWNERS.items()):
         if source not in source_files:
             problems.append("missing declared companion: " + source)
@@ -384,8 +371,6 @@ def audit():
                             (source, owner))
     for source in sorted(unowned):
         problems.append("unowned test source: " + source)
-    audit_consolidated_sources(upstream, matrix, problems,
-                               late_admissions=late_admissions)
     audit_gcc_target_ownership(special, problems)
     # ISO C99 language obligations must remain runnable even when a
     # compiler fails. In particular, do not hide failures as unsupported.

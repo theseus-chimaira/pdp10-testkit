@@ -2,7 +2,6 @@
 """Check historical flat-address exclusion and native computed-goto coverage."""
 import collections
 import csv
-import hashlib
 import importlib.util
 from pathlib import Path
 
@@ -13,7 +12,6 @@ spec.loader.exec_module(runner)
 OLD = 'tests/todo/generic/comp-goto-1.c'
 NATIVE = 'tests/semantic/regression/pdp10-heap-computed-goto-v59x.c'
 BLT = 'tests/semantic/regression/gcc-blt-memory-effects-v59y.c'
-DIGEST = 'c874cfc465c32b0361a952505b4a11fcb605441e3ee8ae5da785324ef32c8bae'
 
 
 def validate(rows):
@@ -28,15 +26,13 @@ def validate(rows):
 
 
 def main():
-    assert hashlib.sha256((ROOT / OLD).read_bytes()).hexdigest() == DIGEST
+    assert not (ROOT / OLD).exists()
     with (ROOT / 'COMPILER_MATRIX.tsv').open(newline='') as f:
         rows = [r for r in csv.DictReader((l for l in f if not l.startswith('#')),
                 delimiter='\t') if r['test'] in {OLD, NATIVE, BLT}]
-    assert len(rows) == 3
+    assert len(rows) == 2
     validate(rows)
     for name, field, status in (
-        (OLD, 'pdp6', 'pending'),
-        (OLD, 'pdp6_gcc_o2', 'pending'),
         (NATIVE, 'pdp6', 'unsupported'),
         (NATIVE, 'pdp6_gcc_o2', 'unsupported'),
     ):
@@ -47,7 +43,7 @@ def main():
         except AssertionError:
             continue
         raise AssertionError('invalid scope accepted: ' + name + ' ' + field)
-    print('PASS: frozen computed-goto scope, native coverage, four rejection controls')
+    print('PASS: retired computed-goto source, native coverage, two rejection controls')
 
 
 if __name__ == '__main__':

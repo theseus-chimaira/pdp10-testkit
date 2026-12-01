@@ -1,5 +1,17 @@
 # PDP-10 testkit — outstanding work
 
+**Current inventory (2026-12-01):** Retired historical-only tests,
+superseded scripts and archive evidence replayers are removed.
+The current compiler matrix has 2672 sources, 136282 SIMH cells,
+242361 all-backend cells, and 437 special registrations. Fifty-seven
+compile-only regressions now belong to codegen; computed-goto runtime
+assertions have a real main entry point. The full current sweep remains
+open. Dated counts and historical tasks below describe earlier states;
+retired original tests and old version-paired runners are not a
+current execution queue. See the current TOOLCHAIN documentation in
+pdp10-doc for cleanup and verification details.
+
+
 **KCC v66u current checkpoint (2026-12-01):** Shared strict C99 replay
 1892/1892, 86 sources and 5676 two-compiler cells registered. All 55
 still-active v66g failures pass; 132 invalid originals have verified

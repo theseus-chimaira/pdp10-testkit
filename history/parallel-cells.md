@@ -141,7 +141,9 @@ workdir/full-sweep-current/cells/
 Each worker writes only its own cell directory.  The final summary files are
 written after all workers finish.
 
-Existing `pass` and `compile_only` cells are skipped by default.  Existing
+Existing passing cells are skipped by default. Old semantic
+`compile_only` checkpoints must be retried; a missing main is now a
+policy failure. Existing
 failures are retried unless `--skip-failures` is given.
 Missing, `running`, and unknown checkpoints are always retried, even
 with `--skip-failures`. Every nonpassing selected cell appears in

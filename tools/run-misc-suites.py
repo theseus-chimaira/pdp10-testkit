@@ -165,7 +165,7 @@ def main(suite):
     elif suite == "gcc-bare-libgcc":
         failures += run_special("gcc-bare-libgcc")
     elif suite == "pdp10-tools":
-        repo = Path(os.environ.get("PDP10_TOOLS_REPO", "../pdp10-tools")).resolve()
+        repo = Path(os.environ.get("PDP10_TOOLS_REPO", "../daimos-tools")).resolve()
         if not all((repo / name).is_file() for name in
                    ("Makefile", "dobj.c", "p10run.c", "p10fold.c")):
             raise SystemExit("invalid PDP10_TOOLS_REPO: " + str(repo))

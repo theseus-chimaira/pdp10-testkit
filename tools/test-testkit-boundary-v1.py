@@ -39,7 +39,7 @@ PHASE_MOVES = PDP10 / 'manifests/PDP10-PHASE-SUITE-OWNERSHIP-20261201-v1.tsv'
 
 
 def audit_phase_moves(daimos, errors):
-    """Enforce the exact standalone phase transfer and manual root ownership."""
+    """Enforce retired phase absence and surviving fixture ownership."""
     with PHASE_MOVES.open(encoding='ascii', newline='') as stream:
         moves = list(csv.DictReader(stream, delimiter='\t'))
     with (PDP10 / 'SPECIAL_TESTS.tsv').open(encoding='ascii', newline='') as stream:
@@ -52,10 +52,12 @@ def audit_phase_moves(daimos, errors):
     new_paths = {r['new_path'] for r in moves}
     if len(old_paths) != len(moves) or len(new_paths) != len(moves):
         errors.append('duplicate standalone phase migration path')
-    registered = {r['path']: r for r in roots if r['profile'] == 'historical'}
-    if len(registered) != 48 or set(registered) != {
-            r['new_path'] for r in moves if r['role'] == 'runner'}:
-        errors.append('incorrect standalone historical phase roots')
+    if any(r['profile'] == 'historical' for r in roots):
+        errors.append('historical phase runner still registered')
+    retained = {
+        'misc/validation/kcc-kir-stream-v65b/fixture-v65b.c',
+        'misc/validation/kcc-abi-tail-v64p/fixture-v64p.c',
+    }
     for row in moves:
         old, new = row['old_path'], row['new_path']
         if (not old.startswith('tests/validation/kcc-') or
@@ -67,25 +69,16 @@ def audit_phase_moves(daimos, errors):
             errors.append('invalid standalone phase SHA256: ' + new)
         try:
             target = safe_path(PDP10, new)
-            if not target.is_file():
-                errors.append('missing transferred phase file: ' + new)
-            elif (hashlib.sha256(target.read_bytes()).hexdigest() !=
-                    row['current_sha256']):
-                errors.append('transferred phase file changed: ' + new)
-            if target.suffix.lower() in ('.c', '.s', '.h') and (
-                    row['current_sha256'] != row['original_sha256']):
-                errors.append('transferred phase fixture changed: ' + new)
+            if new in retained:
+                if not target.is_file() or hashlib.sha256(target.read_bytes()).hexdigest() != row['current_sha256']:
+                    errors.append('missing or changed live regression fixture: ' + new)
+            elif target.exists():
+                errors.append('retired phase file still present: ' + new)
             if daimos is not None and safe_path(daimos, old).exists():
                 errors.append('standalone phase file still in OS repo: ' + old)
         except ValueError as error:
             errors.append(str(error))
-        if row['role'] == 'runner':
-            root = registered.get(new, {})
-            if (root.get('enabled') != 'manual' or
-                    root.get('group') != 'kcc-regression' or
-                    root.get('runner') != ('python3' if new.endswith('.py') else 'sh')):
-                errors.append('standalone phase root must be explicitly manual: ' + new)
-        elif row['role'] != 'fixture-or-document':
+        if row['role'] not in ('runner', 'fixture-or-document'):
             errors.append('unknown standalone phase ownership role: ' + new)
     # Reject additional unreviewed sources in the transferred directories.
     folders = {Path(p).parent for p in new_paths}
@@ -208,6 +201,12 @@ def audit(daimos):
                     errors.append('migrated source still in old owner: ' + old)
             except ValueError as error:
                 errors.append(str(error))
+        # The relocated v45 assertion was replaced by the live v46
+        # runner. Its old path must remain absent in both owners.
+        if new == 'misc/validation/pdp10-gcc-char-word-boundary-v45.sh':
+            if (PDP10 / new).exists() or not (PDP10 / 'misc/validation/pdp10-gcc-char-word-boundary-v46.sh').is_file():
+                errors.append('obsolete v45 boundary runner not retired correctly')
+            continue
         if target_root is not None:
             try:
                 target = safe_path(target_root, new)

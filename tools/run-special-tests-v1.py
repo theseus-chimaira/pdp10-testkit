@@ -27,8 +27,7 @@ def eligible(row):
 
 
 def aggregate_eligible(row):
-    """Version-paired historical suites require an exact ID and prerequisites."""
-    return eligible(row) and row["profile"] != "historical"
+    return eligible(row)
 
 
 def main(argv):
@@ -39,9 +38,7 @@ def main(argv):
     if argv[0] == "list" and len(argv) == 1:
         for row in rows:
             if row["enabled"] == "manual":
-                state = ("native-deferred" if native(row) else
-                         "historical-explicit" if row["profile"] == "historical"
-                         else "selectable")
+                state = "native-deferred" if native(row) else "selectable"
                 print("%s\t%s\t%s" % (row["id"], state, row["path"]))
         return 0
     if argv[0] == "run" and len(argv) == 2:
@@ -51,10 +48,7 @@ def main(argv):
     elif argv[0] != "run-all" or len(argv) != 1:
         raise SystemExit("usage: run-special-tests-v1.sh list | run ID | run-all")
     if argv == ["run-all"]:
-        historical = sum(row["profile"] == "historical" for row in selected)
         selected = [row for row in selected if aggregate_eligible(row)]
-        if historical:
-            print("%d historical roots require exact-ID selection" % historical)
     failures = 0
     for row in selected:
         result = subprocess.run([str(ROOT / "run-misc-tests.sh"), "run-id",

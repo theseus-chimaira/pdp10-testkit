@@ -7,14 +7,11 @@ linked in focused --require-cross mode.  This is not a full CPU sweep.
 
 import argparse
 import csv
-import hashlib
-import io
 import os
 from pathlib import Path
 import re
 import subprocess
 import sys
-import tarfile
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,77 +22,6 @@ FILES = (
     "misc/compat/test-gcc-p10stdio-v1.sh",
     "misc/compat/test-gcc-p10stdio-v2.sh",
 )
-EVIDENCE = ROOT / "manifests/PDP10-GCC-STDIO-DIRECT-COMPILER-EVIDENCE-20261120-v1.tsv"
-ARCHIVE = ROOT / "refs/p10tk-gcc-stdio-direct-20261120-v1.tar.gz"
-COMPILER_ARCHIVE_SHA_V1 = (
-    "ac09b8a362e4ea3ca8a7e69a2ca5a98af5a76cc85a7db909b6b3a134afb7ee41")
-EVIDENCE_FIELDS = ("version", "member", "sha256", "bytes")
-ROLES = ("policy.txt", "archive-extraction.map", "guest-memory.report.txt",
-         "guest-memory.map", "guest-memory.s", "guest-original.report.txt",
-         "guest-original.map", "guest-original.s")
-
-
-def check_guest_evidence(rows, blob):
-    """Keep exactly four real guest PASS reports and archive owners pinned."""
-    names = {"v%d/%s" % (v, role) for v in (1, 2) for role in ROLES}
-    if (len(rows) != 16 or not rows or tuple(rows[0]) != EVIDENCE_FIELDS or
-            {r["member"] for r in rows} != names or
-            len({r["member"] for r in rows}) != 16):
-        raise ValueError("direct GCC stdio guest evidence inventory changed")
-    files = {}
-    try:
-        with tarfile.open(fileobj=io.BytesIO(blob), mode="r:gz") as tar:
-            members = tar.getmembers()
-            if (len(members) != 16 or {m.name for m in members} != names or
-                    any(not m.isfile() for m in members)):
-                raise ValueError("missing or unsafe GCC stdio guest archive")
-            for row in rows:
-                member = row["member"]
-                if row["version"] != member[1] or not re.fullmatch(
-                        r"[0-9a-f]{64}", row["sha256"]):
-                    raise ValueError("compiler stdio evidence role changed")
-                stream = tar.extractfile(member)
-                if stream is None:
-                    raise ValueError("missing direct guest raw report")
-                body = stream.read()
-                if (hashlib.sha256(body).hexdigest() != row["sha256"] or
-                        str(len(body)) != row["bytes"]):
-                    raise ValueError("direct guest SHA256 did not match")
-                files[member] = body.decode("utf-8", "replace")
-    except (OSError, EOFError, tarfile.TarError) as error:
-        raise ValueError("corrupt direct compiler stdio guest archive") from error
-    for version in (1, 2):
-        base = "v%d/" % version
-        policy = files[base + "policy.txt"]
-        if ("policy=compiler-stdlib-v1\n" not in policy or
-                "compiler=gcc\n" not in policy or
-                "sha256=" + COMPILER_ARCHIVE_SHA_V1 not in policy or
-                "libp10c-v2.a" not in policy):
-            raise ValueError("direct guest used unknown target libc")
-        archive_map = files[base + "archive-extraction.map"]
-        for symbol in ("sprintf", "vsprintf", "snprintf", "vsnprintf"):
-            if len(re.findall(r"^" + symbol + r"\s+[0-7]+\s*$",
-                              archive_map, re.M)) != 1:
-                raise ValueError("direct stdio archive symbol missing")
-        for role in ("memory", "original"):
-            report = files[base + "guest-" + role + ".report.txt"]
-            mapping = files[base + "guest-" + role + ".map"]
-            asm = files[base + "guest-" + role + ".s"]
-            if ("machine=pdp6\n" not in report or
-                    "rc=0\n" not in report or "result=PASS\n" not in report or
-                    "HALT instruction" not in report or
-                    re.search(r"__P10RUN_EXPECT__ __test_exit [0-7]+ "
-                              r"000000000000", report) is None or
-                    (role == "memory" and
-                     re.search(r"__P10RUN_EXPECT__ fail_id [0-7]+ "
-                               r"000000000000", report) is None)):
-                raise ValueError("direct native guest did not complete assertions")
-            if ("main:" not in asm or
-                    re.search(r"^sprintf\s+[0-7]+\s*$", mapping, re.M) is None):
-                raise ValueError("direct GCC program not genuinely linked")
-    return files
-
-
 def check_source(text, version):
     """Reject reintroduction of the generic archive in direct scripts."""
     content = text.splitlines()
@@ -189,10 +115,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--require-cross", action="store_true")
     args = parser.parse_args()
-    with EVIDENCE.open(encoding="ascii", newline="") as evidence_file:
-        guest_rows = list(csv.DictReader(evidence_file, delimiter="\t"))
-    guest_payload = ARCHIVE.read_bytes()
-    check_guest_evidence(guest_rows, guest_payload)
     with (ROOT / "SPECIAL_TESTS.tsv").open(encoding="ascii", newline="") as f:
         registrations = list(csv.DictReader(f, delimiter="\t"))
     for number, filename in enumerate(FILES, 1):
@@ -231,29 +153,11 @@ def main():
                 count += 1
             else:
                 raise AssertionError("bad compiler stdio provider accepted")
-    changed_rows = [dict(row) for row in guest_rows]
-    changed_rows[0]["sha256"] = "0" * 64
-    for changed, raw in ((changed_rows, guest_payload),
-                         (guest_rows[:-1], guest_payload)):
-        try:
-            check_guest_evidence(changed, raw)
-        except ValueError:
-            count += 1
-        else:
-            raise AssertionError("false direct stdio guest evidence accepted")
-    altered = bytearray(guest_payload)
-    altered[len(altered) // 2] ^= 1
-    try:
-        check_guest_evidence(guest_rows, bytes(altered))
-    except ValueError:
-        count += 1
-    else:
-        raise AssertionError("corrupt direct stdio archive accepted")
     if args.require_cross:
         prefix, library, libdir = installed()
         cross_link(prefix, library, libdir)
     print("PASS: direct GCC stdio scripts select compiler C library "
-          "(2 registered scripts, 4 SHA-pinned guests, %d negative controls)"
+          "(2 registered scripts, %d negative controls)"
           % count)
 
 
