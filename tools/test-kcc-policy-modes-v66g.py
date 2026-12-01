@@ -91,7 +91,7 @@ def main():
         sources = work / "sources.txt"
         sources.write_text("".join("tests/codegen/kcc-ported/" + name + ".c\n"
                                    for name in sorted(set(RULES) | {"gnu-packed-internal-stream-shape-1", "adjbp-helper-shared-scratch"})))
-        subprocess.run(["sh", str(ROOT / "run-tests.sh"), "--compiler", "kcc",
+        subprocess.run(["sh", str(ROOT / "run-tests.sh"), '--emulator', 'simh', "--compiler", "kcc",
                         "--kind", "codegen", "--source-file", str(sources),
                         "--out-dir", str(work / "replay"), "-j", "8"], cwd=ROOT, check=True)
         verify(work / "replay")

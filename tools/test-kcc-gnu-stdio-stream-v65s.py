@@ -14,7 +14,7 @@ def main():
     tmp.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='kcc-stream-v65s-', dir=tmp) as name:
         out = Path(name) / 'matrix'
-        subprocess.run([str(ROOT/'run-tests.sh'), '--compiler', 'kcc',
+        subprocess.run([str(ROOT/'run-tests.sh'), '--emulator', 'simh', '--compiler', 'kcc',
                         '--source', SOURCE, '--out-dir', str(out), '-j8'],
                        cwd=ROOT, check=True, timeout=180)
         cells = sorted((out/'cells').glob('*/status'))

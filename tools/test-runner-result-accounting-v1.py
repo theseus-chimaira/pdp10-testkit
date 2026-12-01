@@ -144,6 +144,54 @@ def test_scan_progress(runner, outroot):
         runner.compiler_stdlib_sha256 = original_hash
 
 
+def test_default_emulator_dispatch(runner):
+    from unittest.mock import patch
+    matrix = runner.emulator_matrix()
+    require(runner.parse_args([]).emulator == 'all', 'default must run all backends')
+    require(runner.parse_args(['--emulator', 'simh']).emulator == 'simh',
+            'explicit backend ignored')
+
+    def check(options, expected, rc=0):
+        args = runner.parse_args(options)
+        commands = []
+
+        def launch(cmd):
+            commands.append(cmd)
+            return type('Result', (), {'returncode': rc})()
+
+        with patch.object(runner.subprocess, 'run', side_effect=launch):
+            with contextlib.redirect_stdout(io.StringIO()):
+                result = runner.run_all_emulators(args, matrix)
+        actual = [(cmd[cmd.index('--emulator') + 1],
+                   cmd[cmd.index('--cpu') + 1]) for cmd in commands]
+        require(actual == expected, 'wrong backend dispatch: ' + repr(actual))
+        require(result == rc, 'lost child exit status')
+        for cmd in commands:
+            require(cmd[cmd.index('--jobs') + 1] == str(args.jobs),
+                    'lost parallelism')
+
+    expected = [('simh', 'ka10,ki10,ks10,pdp6'), ('aap', 'pdp6'),
+                ('pcjs', 'ka10'), ('pdp10-js', 'ki10'), ('klh10', 'ks10'),
+                ('klh10-its', 'ks10'), ('ts10', 'ks10')]
+    check(['-j20'], expected)
+    check(['--cpu', 'ka10'], [('simh', 'ka10'), ('pcjs', 'ka10')], rc=1)
+    for kind in ('codegen', 'negative', 'diagnostic'):
+        check(['--kind', kind], expected[:1])
+    check(['--family', 'pdp10'],
+          [item for item in expected if item[0] != 'aap'])
+    with patch.object(runner.subprocess, 'run') as launch:
+        with contextlib.redirect_stderr(io.StringIO()):
+            for options in (['--cell-file', 'failures.tsv'],
+                            ['--family', 'pdp10', '--cpu', 'pdp6']):
+                try:
+                    runner.run_all_emulators(runner.parse_args(options), matrix)
+                except SystemExit as exc:
+                    require(exc.code != 0, 'invalid selection passed')
+                else:
+                    raise AssertionError('invalid selection accepted')
+        require(not launch.called, 'invalid selection launched a backend')
+
+
 def test_worker_failure(runner, outroot):
     source = 'tests/negative/upstream-gcc/gcc-dg-noncompile/20001228-1.c'
     cell = {'compiler': 'gcc', 'profile': 'gcc-pdp6-o2',
@@ -443,6 +491,7 @@ def main():
         outroot = Path(root)
         test_restart_and_summary(runner, outroot)
         test_scan_progress(runner, outroot)
+        test_default_emulator_dispatch(runner)
         test_worker_failure(runner, outroot)
         test_reserved_compiler_exits(runner, outroot)
         test_kcc_dimode_helper_ownership(runner)

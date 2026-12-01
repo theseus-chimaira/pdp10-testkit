@@ -10,7 +10,7 @@ trap 'rm -rf "$work"' EXIT HUP INT TERM
 
 # The original unmodified upstream source historically failed linking in
 # four GCC modes and optimized KCC; the sixth KCC mode is a green control.
-"$root/run-tests.sh" --out-dir "$work/index" \
+"$root/run-tests.sh" --emulator simh --out-dir "$work/index" \
     --source tests/todo/generic/index-1.c \
     --compiler all --family base --cpu pdp6 --opt all \
     --exit-policy strict -j 4

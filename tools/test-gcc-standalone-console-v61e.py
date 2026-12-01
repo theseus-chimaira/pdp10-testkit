@@ -40,7 +40,7 @@ def verify(out, compiler="gcc"):
 def main(compiler="gcc"):
     with tempfile.TemporaryDirectory(prefix=compiler + '-console-v65d-', dir=TMP) as name:
         out = pathlib.Path(name) / 'matrix'
-        subprocess.run([str(ROOT / 'run-tests.sh'), '--compiler', compiler,
+        subprocess.run([str(ROOT / 'run-tests.sh'), '--emulator', 'simh', '--compiler', compiler,
                         '--source', SOURCE, '--out-dir', str(out), '-j8'],
                        cwd=ROOT, check=True, timeout=100)
         verify(out, compiler)

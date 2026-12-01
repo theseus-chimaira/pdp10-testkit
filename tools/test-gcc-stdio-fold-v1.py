@@ -128,7 +128,7 @@ def main():
         selection = work / "sources-v1.txt"
         selection.write_text("\n".join(EXPECTED) + "\n", encoding="ascii")
         out = work / "matrix-v1"
-        subprocess.run([str(ROOT / "run-tests.sh"), "--compiler", "gcc",
+        subprocess.run([str(ROOT / "run-tests.sh"), '--emulator', 'simh', "--compiler", "gcc",
                         "--source-file", str(selection), "--out-dir", str(out), "-j8"],
                        cwd=ROOT, check=True, timeout=180)
         verify(out)

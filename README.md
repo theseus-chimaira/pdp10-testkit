@@ -631,8 +631,16 @@ python3 tools/audit-test-inventory-v2.py
 python3 tools/test-testkit-boundary-v1.py --require-cross
 ```
 
-`./run-tests.sh` runs selected compiler, CPU and optimization cells;
-its `list`, `list-kcc` and `list-gcc` commands only enumerate tests.
+`./run-tests.sh` runs selected compiler, CPU and optimization cells on
+all registered emulator backends by default. SIMH covers PDP-6, KA10,
+KI10 and KS10; AAP, PCjs, PDP10-JS, KLH10 KS10 (standard and ITS) and
+TS10 cover their registered CPUs. KL10 and KX10 are excluded.
+Backends run sequentially, with the requested number of workers per
+backend. Nonsemantic tests run once on the SIMH matrix. Use
+`--emulator simh` (or another named backend) to restrict a sweep.
+Each alternate backend has its own versioned output directory;
+the SIMH output directory and existing checkpoints are unchanged.
+The `list`, `list-kcc` and `list-gcc` commands only enumerate tests.
 `COMPILER_MATRIX.tsv` defines compiler applicability and expectations.
 Use `./run-tests.sh --help` and `history/parallel-cells.md` for selector,
 resume, output and timeout controls. A pending entry is not a passing
@@ -818,7 +826,8 @@ sweep**, see `TODO.md`. Source-specific historical evidence is retained
 in `history/` and source ownership is recorded in `manifests/`.
 
 **Exact historical failure replay (v28):** The runner accepts
-`--cell-file PATH`, a TSV with fields `test`, `machine`, `compiler`,
+`--cell-file PATH` with an explicit single `--emulator`, a TSV with fields
+`test`, `machine`, `compiler`,
 `profile`, `kind`, and `status`. Only actual failing or incomplete
 historical cells can be selected; a PASS row, duplicate, unknown or
 inactive matrix cell is rejected. The current `COMPILER_MATRIX.tsv`

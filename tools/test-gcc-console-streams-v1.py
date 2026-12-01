@@ -41,7 +41,7 @@ def main():
     tmp.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='gcc-console-streams-v1-', dir=tmp) as path:
         out = Path(path) / 'matrix'
-        subprocess.run([str(ROOT / 'run-tests.sh'), '--compiler', 'gcc',
+        subprocess.run([str(ROOT / 'run-tests.sh'), '--emulator', 'simh', '--compiler', 'gcc',
                         '--source', SOURCE, '--out-dir', str(out), '-j8'],
                        cwd=ROOT, check=True, timeout=160)
         verify(out)

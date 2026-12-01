@@ -746,7 +746,9 @@ def parse_args(argv):
 Selection model:
   COMPILER_MATRIX.tsv is the compiler-cell source of truth.
   --family chooses native, base, pdp10, or all.
-  --cpu chooses pdp6, ka10, ki10, or all.
+  --cpu chooses pdp6, ka10, ki10, ks10, or all.
+  --emulator defaults to all registered backends; nonsemantic cells run once.
+  --cell-file requires an explicit single emulator.
   --opt chooses compiler optimization profile.
   --kind negative checks rejection without requiring a specific diagnostic.
   --kind diagnostic checks original source-located errors/warnings and options.
@@ -782,8 +784,8 @@ Restart behavior:
                     metavar='LIST',
                     help='emulator/runtime CPU(s): all,pdp6,ka10,ki10,ks10 or comma list')
     ap.add_argument('--emulator', choices=('all', *emulator_matrix()),
-                    default='simh',
-                    help='execution backend; all runs SIMH plus compatible '
+                    default='all',
+                    help='execution backend (default: all); all runs SIMH plus compatible '
                          'alternate semantic backends from EMULATOR_MATRIX.tsv')
     ap.add_argument('--opt', '--optlevel', default=os.environ.get('P10_SWEEP_OPT', 'all'),
                     metavar='LIST',
@@ -2215,15 +2217,21 @@ def run_all_emulators(args, matrix):
     """Run each backend in its own restart domain; compile-only cells once."""
     if args.cell_file is not None:
         die('--cell-file requires a specific emulator for exact replay')
-    cpus = parse_csv_set(args.cpu, 'cpu', FILTER_CHOICES['cpu']) or set(MACHINES)
-    result = 0
+    cpu_filter = parse_csv_set(args.cpu, 'cpu', FILTER_CHOICES['cpu'])
+    family_filter = parse_csv_set(args.family, 'family', FILTER_CHOICES['family'])
+    validate_filter_combo(family_filter, cpu_filter)
+    cpus = cpu_filter or set(MACHINES)
+    selections = []
     for backend, supported in matrix.items():
         selected = cpus & supported
         if not selected or (backend != 'simh' and
                             args.kind not in ('all', 'semantic')):
             continue
-        if args.family == 'pdp10' and selected == {'pdp6'}:
+        if family_filter == {'pdp10'} and selected == {'pdp6'}:
             continue
+        selections.append((backend, selected))
+    result = 0
+    for index, (backend, selected) in enumerate(selections, 1):
         cmd = [sys.executable, str(Path(__file__).resolve()),
                '--emulator', backend, '--cpu', ','.join(sorted(selected)),
                '--out-dir', args.out_dir, '--compiler', args.compiler,
@@ -2238,8 +2246,9 @@ def run_all_emulators(args, matrix):
                               ('--skip-failures', args.skip_failures)):
             if enabled:
                 cmd.append(flag)
-        print('=== emulator: %s (%s) ===' %
-              (backend, ','.join(sorted(selected))), flush=True)
+        print('=== emulator %d/%d: %s (%s) ===' %
+              (index, len(selections), backend, ','.join(sorted(selected))),
+              flush=True)
         rc = subprocess.run(cmd).returncode
         if rc:
             result = max(result, rc if rc > 0 else 2)
