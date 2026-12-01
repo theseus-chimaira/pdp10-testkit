@@ -31,7 +31,7 @@ awk -v n="$WORDS" 'BEGIN {
 grep '^das-memory: retained-statement-words=0$' "$STATS" >/dev/null
 grep '^das-memory: retained-image-words=0$' "$STATS" >/dev/null
 grep '^das-memory: symbol-bucket-words=2048$' "$STATS" >/dev/null
-grep '^das-memory: symbol-cache-words=825$' "$STATS" >/dev/null
+grep '^das-memory: symbol-cache-words=1155$' "$STATS" >/dev/null
 CLASSIFICATIONS=$(sed -n 's/^das-memory: parser-classifications=//p' "$STATS")
 case $CLASSIFICATIONS in
     ''|*[!0-9]*)

@@ -1,5 +1,5 @@
 #!/bin/sh
-# The host DAS driver and phase-2 binary must understand the same DASIR2.
+# The host DAS driver and phase-2 binary must understand the same versioned DASIR.
 set -eu
 : "${PDP10_PREFIX:?PDP10_PREFIX must be set}"
 : "${TMPDIR:?TMPDIR must be set}"

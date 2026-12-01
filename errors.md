@@ -96,6 +96,29 @@ after its recorded repair/oracle transitions, not a full-suite
 pass claim. GCC's active repair priorities are tracked in
 pdp10-gcc/gccerrors.md.
 
+## DAS long identifier repair (2026-12-01, v1)
+
+DAS 0be5de8: GCC emits the full distinct 63-character names; DAS formerly
+truncated labels at 39. Match the 63-character DOBJ length field;
+DASIR3 private phase records are now 19 words. No DOBJ/DXR wire change.
+Focused exact replay: GCC 44/44 pass (44 former raw run_fail assembly
+collisions fixed), KCC 0/22 unchanged compile_fail (source identifiers
+truncated by KCC before assembly). Keep both compiler profiles active.
+Concurrent GCC installation changed driver/cc1 fingerprints during
+this work; all 44 original and replay GCC assembly artifacts are
+byte-identical (PDP10-C99-DAS-ASSEMBLY-IDENTITY-20261201-v1.tsv).
+Original shared baseline remains immutable; delta ledger
+`manifests/PDP10-C99-DAS-LONG-IDENTIFIERS-20261201-v1.tsv`.
+Independent long-name test covers full identity, spill, phase file/pipe,
+63-character external link, 12 rejection cases and two invalid streams.
+Mocked native symbol storage, existing fast/stream/phase/DOBJ suites,
+WORD36 and BYTE expression guards pass. KCC policy 282/282, 673 negative
+controls. Inventory/ownership clean. No compiler source changes.
+Native DAS1/2 build and DXR validation pass but resident size gates fail:
+DAS1 process 16727 vs 16635 baseline; DAS2 15122 vs 15050. Shared
+installation remains staged only, no guest acceptance. Evidence:
+$HOME/tmp/das-long-identifiers-20261201-v1.sFyY9h.
+
 ## Shared ISO C99 conformance replay (2026-12-01, v1)
 
 KCC v66m eb4fd62 private prefix, installed GCC 3.2 20020416

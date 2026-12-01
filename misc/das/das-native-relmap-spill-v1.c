@@ -247,6 +247,40 @@ static int check_word36(void)
     return 0;
 }
 
+/* Native phase-2 symbol storage must preserve all six length bits and
+ * the last name character, including after a cache miss. */
+static int check_long_symbols(void)
+{
+    FILE output, map;
+    struct asmctx c;
+    struct sym found;
+    char a[64], b[64];
+    unsigned int i;
+
+    memset(&c, 0, sizeof(c));
+    init_files(&output, &map, &c.sym_store.spill);
+    for (i = 0U; i < 62U; ++i)
+        a[i] = b[i] = 'a';
+    a[62] = 'x'; b[62] = 'y';
+    a[63] = b[63] = 0;
+    add_sym(&c, a, DAS_SEC_TEXT, DAS_W(012345670123));
+    add_sym(&c, b, DAS_SEC_DATA, DAS_W(076543210765));
+    if (obj_global_add(&c, a) != 1U || obj_global_add(&c, b) != 2U)
+        return 40;
+    if (c.sym_store.records != 4U || map_length != 4U*19U)
+        return 41;
+    memset(c.sym_store.cache, 0, sizeof(c.sym_store.cache));
+    if (!find_sym(&c, a, &found) || strcmp(found.name, a) ||
+        found.sec != DAS_SEC_TEXT || found.off != DAS_W(012345670123))
+        return 42;
+    if (!find_sym(&c, b, &found) || strcmp(found.name, b) ||
+        found.sec != DAS_SEC_DATA || found.off != DAS_W(076543210765))
+        return 43;
+    if (obj_global_find(&c, a) != 1U || obj_global_find(&c, b) != 2U)
+        return 44;
+    return 0;
+}
+
 int main(void)
 {
     int rc;
@@ -257,5 +291,8 @@ int main(void)
     rc = check_maximum();
     if (rc != 0)
         return rc;
-    return check_word36();
+    rc = check_word36();
+    if (rc != 0)
+        return rc;
+    return check_long_symbols();
 }
