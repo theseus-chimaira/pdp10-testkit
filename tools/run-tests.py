@@ -1007,17 +1007,37 @@ class SweepProgress:
         self.start = time.monotonic()
         self.last = self.start
         self.lines = 0
+        self.drawn_size = None
         # (all selected cells, already credited cells), not a second
         # execution counter. The parent supplies the previous stages.
         self.overall = overall
 
+    def terminal_size(self):
+        """Measure the terminal actually receiving the progress display."""
+        if not self.tty:
+            return None
+        try:
+            size = os.get_terminal_size(self.stream.fileno())
+        except (AttributeError, OSError, ValueError):
+            return None
+        if size.columns < 2 or size.lines < (2 if self.overall else 1):
+            return None
+        return size
+
     def clear(self):
-        if self.tty and self.lines:
-            self.stream.write('\r\x1b[2K')
-            for _ in range(self.lines - 1):
-                self.stream.write('\x1b[1A\r\x1b[2K')
-            self.stream.flush()
-            self.lines = 0
+        if not self.lines:
+            return
+        if self.terminal_size() == self.drawn_size:
+            self.stream.write('\r\x1b[2K' +
+                              '\x1b[1A\r\x1b[2K' * (self.lines - 1))
+        else:
+            # A resize can reflow the old frame into a different number
+            # of physical rows. Leave it in scrollback rather than erase
+            # unrelated output using an outdated cursor position.
+            self.stream.write('\r\n')
+        self.stream.flush()
+        self.lines = 0
+        self.drawn_size = None
 
     @staticmethod
     def line(label, done, total):
@@ -1040,14 +1060,22 @@ class SweepProgress:
             total, offset = self.overall
             lines.insert(0, self.line('Overall processed', offset + done,
                                       total))
-        if self.tty:
-            # Avoid wrapped lines: cursor-up must refer to the displayed
-            # progress row, not a wrapped continuation of it.
-            width = max(1, shutil.get_terminal_size((80, 24)).columns - 1)
-            self.clear()
-            self.stream.write('\n'.join(line[:width] for line in lines) +
-                              ('\n' if final else '\r'))
-            self.lines = 0 if final else len(lines)
+        self.clear()
+        size = self.terminal_size()
+        if size is not None:
+            # The last column may trigger automatic wrapping. Explicit
+            # CR before every LF (and at the start of the frame) works
+            # even on terminals without ONLCR newline translation.
+            width = size.columns - 1
+            self.stream.write('\r' + '\r\n'.join(
+                line[:width] for line in lines) + ('\r\n' if final else '\r'))
+            if not final:
+                self.lines = len(lines)
+                self.drawn_size = size
+        elif self.tty:
+            # No trustworthy geometry: report complete lines without
+            # cursor-up operations, which could overwrite other output.
+            self.stream.write('\r' + '\r\n'.join(lines) + '\r\n')
         else:
             self.stream.write('\n'.join(lines) + '\n')
         self.stream.flush()

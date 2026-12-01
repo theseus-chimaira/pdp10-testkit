@@ -237,6 +237,90 @@ def test_overall_progress(runner):
             'incorrect aggregate/local redirected progress')
 
 
+def test_terminal_progress(runner):
+    """Use a real PTY with LF-only output and stdout redirected."""
+    import fcntl
+    import struct
+    import termios
+    from unittest.mock import patch
+
+    master, slave = os.openpty()
+
+    def resize(columns, rows=24):
+        fcntl.ioctl(slave, termios.TIOCSWINSZ,
+                    struct.pack('HHHH', rows, columns, 0, 0))
+
+    def read_frame():
+        data = bytearray()
+        while True:
+            try:
+                block = os.read(master, 4096)
+            except BlockingIOError:
+                break
+            if not block:
+                break
+            data.extend(block)
+        return data.decode('ascii')
+
+    try:
+        # Without ONLCR a bare LF leaves the cursor in its old column.
+        attrs = termios.tcgetattr(slave)
+        attrs[1] &= ~termios.OPOST
+        termios.tcsetattr(slave, termios.TCSANOW, attrs)
+        os.set_blocking(master, False)
+        resize(80)
+        with os.fdopen(os.dup(slave), 'w', encoding='ascii', newline='') as terminal:
+            with patch.dict(os.environ, {'TERM': 'xterm', 'COLUMNS': '200'}):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    bar = runner.SweepProgress('Execution simh', 138201,
+                                               stream=terminal,
+                                               overall=(251110, 0))
+                    bar.update(12345, 'pass=12340 compile_only=4 fail=1',
+                               force=True)
+                    frame = read_frame()
+                    require(frame.startswith('\rOverall processed') and
+                            '\r\nExecution simh' in frame,
+                            'progress rows do not start at column zero')
+                    require(all(len(row.strip('\r')) < 80
+                                for row in frame.split('\r\n')),
+                            'progress used stdout width rather than stderr PTY')
+
+                    # Redraw at the same size, then clear before a diagnostic.
+                    bar.update(12346, force=True)
+                    frame = read_frame()
+                    require(frame.startswith('\r\x1b[2K\x1b[1A\r\x1b[2K'),
+                            'same-size redraw failed to clear both rows')
+                    bar.clear()
+                    terminal.write('test failure\r\n')
+                    terminal.flush()
+                    frame = read_frame()
+                    require(frame.endswith('\x1b[2Ktest failure\r\n'),
+                            'failure message not separated from progress')
+                    bar.update(12347, force=True)
+                    require(read_frame().startswith('\rOverall processed'),
+                            'progress did not restart after a failure')
+
+                    # A narrower window can reflow old lines. Never cursor-up
+                    # over them using the old layout.
+                    resize(60)
+                    bar.update(12348, force=True)
+                    frame = read_frame()
+                    require(frame.startswith('\r\n\rOverall processed') and
+                            '\x1b[1A' not in frame and
+                            '\r\nExecution simh' in frame,
+                            'resize erased rows using stale terminal geometry')
+                    require(all(len(row.strip('\r')) < 60
+                                for row in frame.split('\r\n')),
+                            'redraw did not honor resized PTY')
+                    bar.update(12349, final=True)
+                    frame = read_frame()
+                    require(frame.endswith('\r\n') and not bar.lines,
+                            'final progress did not release its terminal rows')
+    finally:
+        os.close(slave)
+        os.close(master)
+
+
 def test_worker_failure(runner, outroot):
     source = 'tests/negative/upstream-gcc/gcc-dg-noncompile/20001228-1.c'
     cell = {'compiler': 'gcc', 'profile': 'gcc-pdp6-o2',
@@ -538,6 +622,7 @@ def main():
         test_scan_progress(runner, outroot)
         test_default_emulator_dispatch(runner)
         test_overall_progress(runner)
+        test_terminal_progress(runner)
         test_worker_failure(runner, outroot)
         test_reserved_compiler_exits(runner, outroot)
         test_kcc_dimode_helper_ownership(runner)
