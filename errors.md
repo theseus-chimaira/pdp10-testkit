@@ -34,6 +34,30 @@ KGEN 61203, KOPT 28547. These are historical measurements, not a new
 measurement of e3d97f9. Native execution on a 256K configuration passed
 the documented limited probes; 64K execution and peak memory are open.
 
+## Installed GCC 40b3b1f1 focused failure replay (2026-12-01)
+
+A clean source build and installation from pdp10-gcc 40b3b1f1
+with testkit 4fd91e0f reproduced all 635 previously failing matrix
+cells, with identical cell keys and statuses: 264 compile_fail,
+44 compiler_ice, 264 unexpected_compile_success, 11 link_fail,
+52 raw run_fail. Of the latter, 44 are DAS duplicate-symbol failures
+and eight are the previously known B11 stdio runtime failures.
+All 44 separate-TU inline profiles still fail with duplicate global
+shared. Every _Pragma ICE still reports a segmentation fault.
+No full matrix run, new fix, or replay of previously passing cells.
+
+Installed driver SHA256:
+b0c163097119684db4c7b45729d9f164f11f3f7dbc48248830fcbb8399070c4a
+Installed cc1 SHA256 (identical to clean build output):
+9bb2df806dcd3961eb7d470a4a3d315ef2cb2a5a59bd98efdfad9b171f0ce0c5
+
+Versioned exact replay manifests:
+PDP10-GCC-INSTALLED-40B3B1F1-20261201-v1.tsv and
+PDP10-GCC-INSTALLED-40B3B1F1-LINKAGE-20261201-v1.tsv.
+Local raw evidence and prior compiler backup:
+$HOME/tmp/gcc-install-40b3b1f1-v1.S4gDc7.
+The active GCC repair queue remains unchanged.
+
 ## GCC/testkit consolidation (2026-12-01, v1)
 
 Merged the 26 recorded upstream testkit commits through 97e64a1a
