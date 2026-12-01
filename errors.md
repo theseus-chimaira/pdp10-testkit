@@ -355,6 +355,14 @@ PDP10-C99-LIMIT-RESTRICT-REPLAY-20261201-v66u.tsv,
 PDP10-KCC-V66G-RESIDUAL-REPLAY-20261201-v66u.tsv.
 GCC cells were run on the baseline toolchain; no GCC code changes.
 
+Installed focused replay 264/264. Broader fresh native PDP-6 optimized
+profile: stopped at a restartable checkpoint, 1167 of 2374 cells complete
+(1109 pass, 58 compile_only, no failures). 1207 cells unfinished, including
+four interrupted in-flight cells. The partial result manifest is
+PDP10-KCC-PDP6-NATIVE-OPT-PARTIAL-20261201-v66u.tsv. Full all-profile
+matrix replay is not complete. Local checkpoint: $HOME/tmp/
+kcc-c99-audit-v66u-20261201-v1.OmPrVr/pdp6-native-opt-v1.
+
 ## KCC v66t oracle retirement and unsupported-cell review
 
 Installed KCC 999fc1f; 132/132 six target-correct replacement cells
