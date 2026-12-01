@@ -79,7 +79,7 @@ def protocol(base, phase_bin):
         command([phase_bin/'kopt','old.kp2','-o','old.s'],work)
         assert (work/'old.s').read_bytes()==asm
         kp=(work/'old.kp2').read_bytes()
-        assert kp[:7]==b'KPCODED' and int.from_bytes(kp[7:12],'big')==29
+        assert kp[:7]==b'KPCODED' and int.from_bytes(kp[7:12],'big')==30
         (work/'legacy.kp2').write_bytes(kp[:7]+(27).to_bytes(5,'big')+kp[12:])
         command([phase_bin/'kopt','legacy.kp2','-o','legacy.s'],work)
         assert (work/'legacy.s').read_bytes()==asm

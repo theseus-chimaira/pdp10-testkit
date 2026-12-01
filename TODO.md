@@ -1,5 +1,14 @@
 # PDP-10 testkit — outstanding work
 
+**KCC v66u current checkpoint (2026-12-01):** Shared strict C99 replay
+1892/1892, 86 sources and 5676 two-compiler cells registered. All 55
+still-active v66g failures pass; 132 invalid originals have verified
+replacement oracles. The stale-oracle cleanup and classification of
+1490 remaining unsupported KCC cells are complete. A fresh complete
+45,458-cell KCC matrix replay remains open. See errors.md and the
+versioned result/scope manifests. Do not equate the green shared
+suite with exhaustive ISO C99 or native self-host conformance.
+
 **2026-12-01 inventory and ownership repair complete:** Inventory,
 upstream consolidation, script ownership, cross-repository boundary and
 both dispatcher audits pass. The 133-file standalone phase transfer
