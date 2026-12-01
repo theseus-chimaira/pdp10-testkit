@@ -107,6 +107,9 @@ run_mode()
             "$KCC_TESTKIT_ROOT/tests/semantic/c99/c99-ucn-narrow-v1.c" \
             "$KCC_TESTKIT_ROOT/tests/semantic/c99/c99-ucn-literal-spelling-v1.c" \
             "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-ucn-execution-v66s.c" \
+            "$KCC_TESTKIT_ROOT/tests/semantic/c99/c99-ucn-identifier-v1.c" \
+            "$KCC_TESTKIT_ROOT/tests/semantic/c99/c99-ucn-identifier-identity-v1.c" \
+            "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-ucn-function-name-v66t.c" \
             "$KCC_TESTKIT_ROOT/tests/semantic/c99/c99-limit-arguments-v1.c" \
             "$KCC_TESTKIT_ROOT/tests/semantic/c99/c99-limit-nesting-v1.c" \
             "$KCC_TESTKIT_ROOT/tests/semantic/c99/c99-limit-macro-operations-v1.c" \
@@ -153,6 +156,9 @@ run_mode()
             c99-ucn-narrow-v1) b=ucnn66s; stdflag=-Pc99 ;;
             c99-ucn-literal-spelling-v1) b=ucnsp66s; stdflag=-Pc99 ;;
             kcc-ucn-execution-v66s) b=ucnex66s; stdflag=-Pc99 ;;
+            c99-ucn-identifier-v1) b=ucnid66t; stdflag=-Pc99 ;;
+            c99-ucn-identifier-identity-v1) b=ucneq66t; stdflag=-Pc99 ;;
+            kcc-ucn-function-name-v66t) b=ucnfn66t; stdflag=-Pc99 ;;
             c99-limit-arguments-v1) b=lim066r; stdflag=-Pc99 ;;
             c99-limit-nesting-v1) b=lim166r; stdflag=-Pc99 ;;
             c99-limit-macro-operations-v1) b=lim266r; stdflag=-Pc99 ;;
@@ -271,6 +277,7 @@ if [ "$have_kparse" = 1 ] && [ "$have_kgen" = 1 ]; then
     python3 "$KCC_TESTKIT_ROOT/tools/test-c99-identifier-linkage-v1.py" --phase-bin "$work/bin" --out-dir "$work/identifiers"
     python3 "$KCC_TESTKIT_ROOT/tools/test-kcc-constraints-v66q.py" --phase-bin "$work/bin"
     python3 "$KCC_TESTKIT_ROOT/tools/test-kcc-translation-limits-v66r.py" --phase-bin "$work/bin"
+    python3 "$KCC_TESTKIT_ROOT/tools/test-c99-ucn-linkage-v1.py" --compiler kcc --phase-bin "$work/bin" --out-dir "$work/ucn-linkage"
     # The independent identifier suite emits its complete result table.
 fi
 echo 'kcc-phase-byte-identity: PASS'

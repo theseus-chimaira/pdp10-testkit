@@ -263,6 +263,27 @@ after its recorded repair/oracle transitions, not a full-suite
 pass claim. GCC's active repair priorities are tracked in
 pdp10-gcc/gccerrors.md.
 
+## KCC v66t UCN identifier identity (2026-12-01)
+
+KCC 999fc1f: Annex D validation, equivalent short/long UCN spelling,
+macro identity/paste/stringize, sparse long internal keys, reversible
+external names, and execution-set __func__. Focused KCC 132/132,
+GCC 132/220: original UCN identifier fixture 44 compile_fail;
+new identifier identity fixture 44 compiler_ice (stray backslash and
+undefined label diagnostics preceding genrtl_compound_stmt at
+c-semantics.c:704). Three shared negatives pass both compilers.
+New multi-unit KCC 22/22, GCC 0/44 compile_fail; split KCC 24/24,
+2/2 downgraded stream rejections. Shared manifest v8 74 sources/4884
+cells; final complete shared KCC replay 1628/1628, zero failures.
+Exact records PDP10-C99-KCC-REPLAY-20261201-v66t.tsv,
+PDP10-C99-UCN-IDENTIFIERS-20261201-v66t.tsv and
+PDP10-C99-UCN-LINKAGE-20261201-v1.tsv. Guard 1630/1630, policy 282/282
+and 673 rejected controls; phase 130/130, prior linkage/constraint/limit
+gates pass. Text preprocessing roundtrip and C-SIX source identity pass.
+Native five DXRs validate; KPARSE 65220 words incl BSS, nominal 316
+words remaining before 64K. Native guest/peak RAM unverified. No GCC
+source changes. Evidence $HOME/tmp/kcc-ucn-ident-v66t-20261201-v1.DnieZc.
+
 ## KCC v66s UCN literal conversion (2026-12-01)
 
 KCC fb0641e: narrow UCN mapping by target byte width, wide code points,
