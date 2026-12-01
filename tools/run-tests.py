@@ -947,7 +947,7 @@ def read_status_file(path):
         return None
     return row or None
 
-def read_cell_status(outroot, src, cell):
+def read_cell_status(outroot, src, cell, archive_digests=None):
     row = read_status_file(status_path(outroot, src, cell))
     if not row:
         return None
@@ -960,9 +960,17 @@ def read_cell_status(outroot, src, cell):
         # never be reused as evidence for the compiler-owned stdlib.
         # Also invalidate a PASS after the installed compiler archive
         # changes. This is specific to execution, not codegen-only tests.
-        if (row.get('runtime_library_policy') != COMPILER_STDLIB_POLICY or
-                row.get('runtime_library_sha256') !=
-                compiler_stdlib_sha256(PDP10_PREFIX, cell['compiler'])):
+        if row.get('runtime_library_policy') != COMPILER_STDLIB_POLICY:
+            return None
+        compiler = cell['compiler']
+        if archive_digests is None:
+            digest = compiler_stdlib_sha256(PDP10_PREFIX, compiler)
+        else:
+            if compiler not in archive_digests:
+                archive_digests[compiler] = compiler_stdlib_sha256(
+                    PDP10_PREFIX, compiler)
+            digest = archive_digests[compiler]
+        if row.get('runtime_library_sha256') != digest:
             return None
     return row
 
@@ -984,10 +992,83 @@ def write_status_file(outroot, line):
 
 
 
-def collect_selected_statuses(outroot, semantic_cells, codegen_cells):
+class SweepProgress:
+    """Rate-limited ASCII progress; use complete lines in redirected logs."""
+
+    def __init__(self, label, total, stream=None):
+        self.label = label
+        self.total = total
+        self.stream = sys.stderr if stream is None else stream
+        self.tty = self.stream.isatty()
+        self.start = time.monotonic()
+        self.last = self.start
+        self.width = 0
+
+    def clear(self):
+        if self.tty and self.width:
+            self.stream.write('\r' + ' ' * self.width + '\r')
+            self.stream.flush()
+            self.width = 0
+
+    def update(self, done, detail='', force=False, final=False):
+        now = time.monotonic()
+        if not (force or final) and now - self.last < 2:
+            return
+        self.last = now
+        fraction = min(1.0, done / self.total) if self.total else 1.0
+        filled = int(24 * fraction)
+        line = '%s [%s%s] %d/%d %5.1f%% elapsed %.0fs%s' % (
+            self.label, '#' * filled, '-' * (24 - filled), done,
+            self.total, 100 * fraction, now - self.start,
+            (' ' + detail) if detail else '')
+        if self.tty:
+            self.clear()
+            self.stream.write(line + ('\n' if final else '\r'))
+            self.width = 0 if final else len(line)
+        else:
+            self.stream.write(line + '\n')
+        self.stream.flush()
+
+
+def checkpoint_scan(outroot, semantic_cells, codegen_cells, progress=None):
+    """Stream checkpoints; hash each runtime once per scan.
+
+    A fresh or empty cells directory needs no per-cell filesystem lookups.
+    Recompute the digest cache for each new scan, not across runs.
+    """
+    total = len(semantic_cells) + len(codegen_cells)
+    bar = SweepProgress(progress, total) if progress else None
+    if bar:
+        bar.update(0, force=True)
+    try:
+        with os.scandir(outroot / 'cells') as entries:
+            empty = next(entries, None) is None
+    except FileNotFoundError:
+        empty = True
+    digests = {}
+    scanned = 0
+    try:
+        for cells in (semantic_cells, codegen_cells):
+            for src, cell in cells:
+                row = None if empty else read_cell_status(
+                    outroot, src, cell, digests)
+                yield src, cell, row
+                scanned += 1
+                if bar:
+                    bar.update(scanned)
+    finally:
+        if bar:
+            detail = 'no previous checkpoints' if empty else ''
+            if scanned != total:
+                detail = 'interrupted'
+            bar.update(scanned, detail, final=True)
+
+
+def collect_selected_statuses(outroot, semantic_cells, codegen_cells,
+                              progress=None):
     rows = []
-    for src, cell in semantic_cells + codegen_cells:
-        row = read_cell_status(outroot, src, cell)
+    for src, cell, row in checkpoint_scan(
+            outroot, semantic_cells, codegen_cells, progress):
         if row:
             rows.append(row)
         else:
@@ -1005,9 +1086,11 @@ def write_rows_tsv(path, fields, rows):
             writer.writerow(row)
 
 
-def write_failures(outroot, semantic_cells, codegen_cells):
-    rows = [r for r in collect_selected_statuses(outroot, semantic_cells, codegen_cells)
-            if r.get('status') not in PASS_STATUSES]
+def write_failures(outroot, semantic_cells, codegen_cells, selected_rows=None):
+    if selected_rows is None:
+        selected_rows = collect_selected_statuses(outroot, semantic_cells,
+                                                  codegen_cells)
+    rows = [r for r in selected_rows if r.get('status') not in PASS_STATUSES]
     # Incomplete or missing checkpoints must be reported as failures too.
     # Do not add `running` to FAIL_STATUSES: an interrupted cell must always
     # be retried, even when --skip-failures is requested.
@@ -1016,7 +1099,8 @@ def write_failures(outroot, semantic_cells, codegen_cells):
 
 
 
-def plan_restart(outroot, semantic_cells, codegen_cells, skip_failures):
+def plan_restart(outroot, semantic_cells, codegen_cells, skip_failures,
+                 progress=None):
     counts = {
         'selected': len(semantic_cells) + len(codegen_cells),
         'old_green': 0,
@@ -1030,8 +1114,7 @@ def plan_restart(outroot, semantic_cells, codegen_cells, skip_failures):
     semantic_run = []
     codegen_run = []
 
-    def classify(src, cell):
-        row = read_cell_status(outroot, src, cell)
+    def classify(row):
         if not row:
             counts['new_missing'] += 1
             counts['to_run'] += 1
@@ -1052,12 +1135,11 @@ def plan_restart(outroot, semantic_cells, codegen_cells, skip_failures):
         counts['to_run'] += 1
         return True
 
-    for src, cell in semantic_cells:
-        if classify(src, cell):
-            semantic_run.append((src, cell))
-    for src, cell in codegen_cells:
-        if classify(src, cell):
-            codegen_run.append((src, cell))
+    for src, cell, row in checkpoint_scan(
+            outroot, semantic_cells, codegen_cells, progress):
+        if classify(row):
+            target = semantic_run if cell['kind'] == 'semantic' else codegen_run
+            target.append((src, cell))
     return semantic_run, codegen_run, counts, old_status_counts
 
 
@@ -1926,7 +2008,10 @@ def run_cells_parallel(semantic_run, codegen_run, outroot, bins, libgcc1, jobs):
         passed = 0
         compile_only = 0
         failed = 0
+        bar = SweepProgress('Execution', total)
+        bar.update(0, force=True)
         for task in tasks:
+            bar.clear()
             idx, total, kind, src, cell, _outroot, _bins, _libgcc1 = task
             _idx, _kind, _src, _comp, _profile, _machine, status, error = (
                 run_cell_worker(task, announce=True))
@@ -1939,21 +2024,31 @@ def run_cells_parallel(semantic_run, codegen_run, outroot, bins, libgcc1, jobs):
                 compile_only += 1
             else:
                 failed += 1
+            bar.update(idx, "pass=%d compile_only=%d fail=%d" %
+                       (passed, compile_only, failed))
+        bar.update(total, final=True)
         return total, passed, compile_only, failed
 
     passed = 0
     compile_only = 0
     failed = 0
     completed = 0
-    progress_step = int(os.environ.get('P10_SWEEP_PROGRESS', '100'))
-    if progress_step < 1:
-        progress_step = 100
-
-    print('parallel jobs:     %d' % jobs)
-    sys.stdout.flush()
+    print('parallel jobs:     %d' % jobs, flush=True)
+    bar = SweepProgress('Execution', total)
+    bar.update(0, force=True)
+    if not total:
+        bar.update(0, final=True)
+        return total, passed, compile_only, failed
     pool = multiprocessing.Pool(processes=jobs)
     try:
-        for result in pool.imap_unordered(run_cell_worker, tasks):
+        results = pool.imap_unordered(run_cell_worker, tasks)
+        while completed < total:
+            try:
+                result = results.next(timeout=2.0)
+            except multiprocessing.TimeoutError:
+                bar.update(completed, 'pass=%d compile_only=%d fail=%d' %
+                           (passed, compile_only, failed))
+                continue
             idx, kind, src, compiler, profile, machine, status, error = result
             completed += 1
             if status == 'pass':
@@ -1962,17 +2057,16 @@ def run_cells_parallel(semantic_run, codegen_run, outroot, bins, libgcc1, jobs):
                 compile_only += 1
             else:
                 failed += 1
-            if error:
-                print('[%06d/%06d] %-8s %-3s %-18s %-5s %s %s %s' %
-                      (idx, total, kind, compiler, profile, machine, status, src, error))
-            elif status not in PASS_STATUSES:
-                print('[%06d/%06d] %-8s %-3s %-18s %-5s %s %s' %
-                      (idx, total, kind, compiler, profile, machine, status, src))
-            if completed == total or completed % progress_step == 0:
-                print('progress: %d/%d pass=%d compile_only=%d fail=%d' %
-                      (completed, total, passed, compile_only, failed))
-            sys.stdout.flush()
-    except KeyboardInterrupt:
+            if error or status not in PASS_STATUSES:
+                bar.clear()
+                print('[%06d/%06d] %-8s %-3s %-18s %-5s %s %s%s' %
+                      (idx, total, kind, compiler, profile, machine, status,
+                       src, (' ' + error) if error else ''), flush=True)
+            bar.update(completed, 'pass=%d compile_only=%d fail=%d' %
+                       (passed, compile_only, failed),
+                       final=(completed == total))
+    except BaseException:
+        bar.update(completed, 'interrupted', final=True)
         pool.terminate()
         pool.join()
         raise
@@ -2154,6 +2248,8 @@ def run_all_emulators(args, matrix):
 
 def main():
     args = parse_args(sys.argv[1:])
+    print("Initializing PDP-10 sweep: jobs=%d, emulator=%s" %
+          (args.jobs, args.emulator), file=sys.stderr, flush=True)
     matrix = emulator_matrix()
     if args.emulator == 'all':
         return run_all_emulators(args, matrix)
@@ -2175,6 +2271,8 @@ def main():
     opt_filter = parse_csv_set(args.opt, 'opt', FILTER_CHOICES['opt'])
     validate_filter_combo(family_filter, cpu_filter)
 
+    print("Reading compiler matrix and selecting cells...",
+          file=sys.stderr, flush=True)
     rows = split_rows()
     requested_cells = None
     if args.source is not None:
@@ -2240,9 +2338,6 @@ def main():
             die('alternate emulator output directory is not empty or marked')
         marker.write_text(args.emulator + '\n', encoding='ascii')
 
-    semantic_run, codegen_run, account, old_status_counts = plan_restart(
-        outroot, semantic_cells, codegen_cells, args.skip_failures)
-
     if args.reset:
         removed = remove_selected_cells(outroot, semantic_cells, codegen_cells)
         print('reset output:    %s' % outroot)
@@ -2253,6 +2348,12 @@ def main():
         print('selected cells:  %d' % scheduled_total)
         print('removed cells:   %d' % removed)
         return 0
+
+    print('Selected %d cells; checkpoint directory: %s' %
+          (scheduled_total, outroot), file=sys.stderr, flush=True)
+    semantic_run, codegen_run, account, old_status_counts = plan_restart(
+        outroot, semantic_cells, codegen_cells, args.skip_failures,
+        progress='Restart scan')
 
     if args.list_only:
         print_selection(args, outroot, semantic_test_count, codegen_test_count, negative_test_count, diagnostic_test_count, profiles,
@@ -2281,6 +2382,8 @@ def main():
     # p10run would silently pull unrelated hosted OS implementations.
     semantic_compilers = {cell['compiler'] for _, cell in semantic_run}
     if semantic_compilers:
+        print("Preparing compiler runtime libraries...",
+              file=sys.stderr, flush=True)
         prepare_compiler_stdlib(outroot, PDP10_PREFIX, semantic_compilers)
 
     setup_log = outroot / 'setup.log'
@@ -2355,8 +2458,9 @@ def main():
     idx, passed, compile_only, failed = run_cells_parallel(
         semantic_run, codegen_run, outroot, bins, libgcc1, args.jobs)
 
-    write_failures(outroot, semantic_cells, codegen_cells)
-    selected_rows = collect_selected_statuses(outroot, semantic_cells, codegen_cells)
+    selected_rows = collect_selected_statuses(
+        outroot, semantic_cells, codegen_cells, progress="Final accounting")
+    write_failures(outroot, semantic_cells, codegen_cells, selected_rows)
     final_counts = status_counts(selected_rows)
     summary = outroot / 'summary.txt'
     write_summary(summary, outroot, args, semantic_test_count, codegen_test_count, negative_test_count, diagnostic_test_count, scheduled_total,

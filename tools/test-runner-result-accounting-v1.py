@@ -83,6 +83,67 @@ def test_restart_and_summary(runner, outroot):
             'default restart must also retry known failures')
 
 
+def test_scan_progress(runner, outroot):
+    source = 'tests/semantic/base/base_shift_defined_edges.c'
+    cells = [(source, {'compiler': 'gcc', 'machine': 'pdp6',
+                       'profile': 'scan-v1-%d' % i, 'kind': 'semantic'})
+             for i in range(4)]
+    target = outroot / 'scan-progress-v1'
+    original_read = runner.read_cell_status
+    original_hash = runner.compiler_stdlib_sha256
+    reads = []
+    hashes = []
+    digest = ['a' * 64]
+
+    def read(*args, **kwargs):
+        reads.append(1)
+        return original_read(*args, **kwargs)
+
+    def hash_archive(prefix, compiler):
+        hashes.append(compiler)
+        return digest[0]
+
+    runner.read_cell_status = read
+    runner.compiler_stdlib_sha256 = hash_archive
+    try:
+        # Fresh directories must not perform one stat/open per cell.
+        log = io.StringIO()
+        with contextlib.redirect_stderr(log):
+            rerun, _, counts, _ = runner.plan_restart(
+                target, cells, [], False, progress='Restart scan')
+        require(rerun == cells and counts['new_missing'] == 4 and
+                not reads and not hashes, 'fresh scan performed checkpoint I/O')
+        require('0/4' in log.getvalue() and '4/4' in log.getvalue() and
+                '100.0%' in log.getvalue() and '\r' not in log.getvalue(),
+                'redirected progress is not complete plain-text lines')
+
+        for src, cell in cells:
+            runner.write_status_file(target, [
+                src, cell['machine'], cell['compiler'], cell['profile'],
+                cell['kind'], 'pass', '0.1', '', 'synthetic'])
+        hashes.clear()
+        rerun, _, counts, _ = runner.plan_restart(target, cells, [], False)
+        require(not rerun and counts['old_green'] == 4 and
+                hashes == ['gcc'], 'runtime digest was not shared per scan')
+
+        # A subsequent scan must not reuse a stale runtime fingerprint.
+        digest[0] = 'b' * 64
+        hashes.clear()
+        rerun, _, counts, _ = runner.plan_restart(target, cells, [], False)
+        require(rerun == cells and counts['new_missing'] == 4 and
+                hashes == ['gcc'], 'changed archive did not invalidate PASS')
+        hashes.clear()
+        rows = runner.collect_selected_statuses(target, cells, [])
+        require(all(r['status'] == 'not_run' for r in rows) and
+                hashes == ['gcc'], 'final scan reused stale runtime digest')
+        reads.clear()
+        runner.write_failures(target, cells, [], selected_rows=rows)
+        require(not reads, 'failure report scanned checkpoints twice')
+    finally:
+        runner.read_cell_status = original_read
+        runner.compiler_stdlib_sha256 = original_hash
+
+
 def test_worker_failure(runner, outroot):
     source = 'tests/negative/upstream-gcc/gcc-dg-noncompile/20001228-1.c'
     cell = {'compiler': 'gcc', 'profile': 'gcc-pdp6-o2',
@@ -381,6 +442,7 @@ def main():
                                      dir=scratch) as root:
         outroot = Path(root)
         test_restart_and_summary(runner, outroot)
+        test_scan_progress(runner, outroot)
         test_worker_failure(runner, outroot)
         test_reserved_compiler_exits(runner, outroot)
         test_kcc_dimode_helper_ownership(runner)
