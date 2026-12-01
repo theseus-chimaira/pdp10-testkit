@@ -39,6 +39,8 @@ Sint want_lo;
   }
 }
 
+/* Normalized 71-bit pairs have a redundant continuation sign bit.
+ * Supply canonical input words and compare the entire output pair. */
 Dint
 mkpair(hi, lo)
 Sint hi;
@@ -112,10 +114,10 @@ main()
   check_pair(03040, not_di(mkpair(-1, -1)), 0, 0);
   if (semantic_fail_id) return 0;
 
-  check_pair(03050, and_di(mkpair(-1, 0), mkpair(0123, -1)), 0123, 0);
+  check_pair(03050, and_di(mkpair(-1, 0400000000000), mkpair(0123, 0377777777777)), 0123, 0);
   if (semantic_fail_id) return 0;
 
-  check_pair(03060, ior_di(mkpair(0, -1), mkpair(0123, 0456)), 0123, 0377777777777);
+  check_pair(03060, ior_di(mkpair(0, 0377777777777), mkpair(0123, 0456)), 0123, 0377777777777);
   if (semantic_fail_id) return 0;
 
   semantic_fail_id = 0;

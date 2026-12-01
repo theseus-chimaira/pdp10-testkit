@@ -1,6 +1,8 @@
 #include "insns.h"
 
-/* runtime-array-subword-ref.c - char6/7/8/9 and short16/18 array refs. */
+/* Signed six-bit values use int6; GCC char6 is unsigned SIXBIT. */
+
+/* runtime-array-subword-ref.c - int6/7/8/9 and short16/18 array refs. */
 
 #ifndef NOINLINE
 #define NOINLINE __attribute__ ((noinline))
@@ -76,7 +78,7 @@ int seed;                                                                 \
   return 1;                                                               \
 }
 
-DECL_ARRAY_REF_TEST(c6,   char6,    -31,     -31,     30,      30,      -7,      -7,      0100)
+DECL_ARRAY_REF_TEST(c6,   int6,    -31,     -31,     30,      30,      -7,      -7,      0100)
 DECL_ARRAY_REF_TEST(uc6,  uchar6,   63,      63,      17,      17,      42,      42,      0120)
 DECL_ARRAY_REF_TEST(c7,   char7,    -63,     -63,     62,      62,      -9,      -9,      0140)
 DECL_ARRAY_REF_TEST(uc7,  uchar7,   127,     127,     33,      33,      77,      77,      0160)

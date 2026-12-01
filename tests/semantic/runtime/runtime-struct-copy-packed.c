@@ -1,5 +1,7 @@
 #include "insns.h"
 
+/* Signed six-bit values use int6; GCC char6 is unsigned SIXBIT. */
+
 /* runtime-struct-copy-packed.c - packed subword struct copy sentry. */
 
 #ifndef NOINLINE
@@ -11,7 +13,7 @@ volatile uSint semantic_fail_id;
 volatile uSint semantic_sink;
 
 struct copy_inner {
-  char6 c6;
+  int6 c6;
   char9 c9;
   short18 h18;
 } __attribute__ ((packed));
@@ -45,10 +47,10 @@ int seed;
   struct copy_rec r;
 
   r.tag = (Sint)seed;
-  r.inner[0].c6 = (char6)-31;
+  r.inner[0].c6 = (int6)-31;
   r.inner[0].c9 = (char9)-255;
   r.inner[0].h18 = (short18)-012345;
-  r.inner[1].c6 = (char6)30;
+  r.inner[1].c6 = (int6)30;
   r.inner[1].c9 = (char9)254;
   r.inner[1].h18 = (short18)012345;
   r.bytes[0] = (uchar8)0;

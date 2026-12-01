@@ -1,5 +1,7 @@
 #include "insns.h"
 
+/* Signed six-bit values use int6; GCC char6 is unsigned SIXBIT. */
+
 #ifndef NOINLINE
 #define NOINLINE __attribute__ ((noinline))
 #endif
@@ -27,28 +29,28 @@ NOINLINE static int
 test_c6(seed)
 int seed;
 {
-  char6 a;
-  char6 b[4];
-  char6 *p;
-  char6 * volatile pv;
+  int6 a;
+  int6 b[4];
+  int6 *p;
+  int6 * volatile pv;
 
-  a = (char6)-31;
+  a = (int6)-31;
   if (!check_int((int)*&a, -31, 0100)) return 0;
 
   p = &a;
   if (!check_int((int)*p, -31, 0101)) return 0;
 
-  *p = (char6)30;
+  *p = (int6)30;
   if (!check_int((int)a, 30, 0102)) return 0;
 
   pv = &a;
-  *pv = (char6)-7;
+  *pv = (int6)-7;
   if (!check_int((int)a, -7, 0104)) return 0;
 
-  b[0] = (char6)-31;
-  b[1] = (char6)30;
-  b[2] = (char6)-7;
-  b[3] = (char6)seed;
+  b[0] = (int6)-31;
+  b[1] = (int6)30;
+  b[2] = (int6)-7;
+  b[3] = (int6)seed;
 
   p = &b[1];
   if (!check_int((int)*p, 30, 0106)) return 0;

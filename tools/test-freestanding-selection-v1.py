@@ -2,7 +2,7 @@
 """Host-only positive/negative controls for freestanding member selection."""
 
 from freestanding_selection_v1 import (select_freestanding, heap_startup_required,
-                                        select_console)
+                                        select_console, select_console_streams)
 
 
 def expect(source, machine, members, symbols, compiler=None):
@@ -111,6 +111,23 @@ def main():
         assert select_console("pushj 17,printf\n", cpu, "kcc") == (("printf",), backend)
         assert select_console("printf:\n pushj 17,printf\n pushj 17,putchar\n", cpu, "kcc") == (("putchar",), backend)
     assert select_console("pushj 17,printf\n", "kl10", "gcc") == ((), None)
+    stream_refs = "fputs:\n pushj 17,fputs\n pushj 17,fputc\n.long fwrite\njrst fprintf\n"
+    for cpu in ("pdp6", "ka10", "ki10", "ks10"):
+        assert select_console_streams(stream_refs, cpu, "gcc") == ("fputc", "fwrite", "fprintf")
+        assert select_console_streams(stream_refs, cpu, "kcc") == ()
+        assert select_freestanding(stream_refs, cpu, "gcc", streams=True) == (
+            ["p10stdio-format-v3.s"], {"__p10stdio_vformat_v2"})
+        assert select_freestanding(stream_refs, cpu, "gcc") == ([], set())
+        assert select_freestanding("pushj 17,fputc\n", cpu, "gcc", streams=True) == ([], set())
+    assert select_console_streams(stream_refs, "kl10", "gcc") == ()
+    expect("pushj 17,floor\n", "pdp6", ["p10math-floor-v1.s"], ("floor",), "gcc")
+    expect("jrst pow\n", "pdp6", ["p10math-pow-v1.s", "p10math-errno-v1.s"],
+           ("pow", "errno"), "gcc")
+    expect("movem 4,errno\n", "pdp6", ["p10math-errno-v1.s"], ("errno",), "gcc")
+    expect("errno:\n .word 0\n jrst pow\n", "pdp6", ["p10math-pow-v1.s"], ("pow",), "gcc")
+    expect(".comm errno,4\n movem 4,errno\n jrst pow\n", "pdp6",
+           ["p10math-pow-v1.s"], ("pow",), "gcc")
+    expect("pushj 17,pow\n pushj 17,floor\n", "pdp6", [], (), "kcc")
     for compiler in ("gcc", "kcc"):
         expect("pushj 17,malloc\n", "pdp6",
                ["p10heap-arena-v1.s"], ("malloc",), compiler)

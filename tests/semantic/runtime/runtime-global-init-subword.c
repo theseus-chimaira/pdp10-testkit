@@ -1,5 +1,7 @@
 #include "insns.h"
 
+/* Signed six-bit values use int6; GCC char6 is unsigned SIXBIT. */
+
 /* runtime-global-init-subword.c - initialized subword data sentry. */
 
 #ifndef NOINLINE
@@ -11,7 +13,7 @@ volatile uSint semantic_fail_id;
 volatile uSint semantic_sink;
 
 struct init_rec {
-  char6 c6;
+  int6 c6;
   uchar6 u6;
   char9 c9[3];
   short16 s16;
@@ -20,11 +22,11 @@ struct init_rec {
   ushort18 u18;
 };
 
-static char6 gc6[4] = { (char6)-31, (char6)0, (char6)30, (char6)-1 };
+static int6 gc6[4] = { (int6)-31, (int6)0, (int6)30, (int6)-1 };
 static uchar8 gu8[4] = { (uchar8)0, (uchar8)0377, (uchar8)0123, (uchar8)0252 };
 static short18 gh18[3] = { (short18)-012345, (short18)0, (short18)012345 };
 static struct init_rec grec = {
-  (char6)-7, (uchar6)077,
+  (int6)-7, (uchar6)077,
   { (char9)-1, (char9)0377, (char9)-0400 },
   (short16)-1234, (ushort16)65535,
   (short18)-0200000, (ushort18)0377777

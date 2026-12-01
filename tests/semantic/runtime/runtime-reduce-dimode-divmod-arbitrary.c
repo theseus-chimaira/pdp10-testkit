@@ -23,6 +23,8 @@ Sint got;
   semantic_sink = got;
 }
 
+/* Signed normalized 71-bit inputs and expected results duplicate
+ * the high-word sign in the low word. Compare all 72 storage bits. */
 Dint
 mkd(hi, lo)
 Sint hi;
@@ -192,39 +194,39 @@ main()
   check_usame(07110, umodv(un, ud), uw);
   if (semantic_fail_id) return 0;
 
-  sn = mkd(-05346, 0371076656331);
+  sn = mkd(-05346, 0771076656331);
   sd = mkd(077, 012345);
-  dw = mkd(0777777777777, 0377777777724);
+  dw = mkd(0777777777777, 0777777777724);
   check_dsame(07120, divv(sn, sd), dw);
   if (semantic_fail_id) return 0;
-  dw = mkd(0777777777756, 0371077572065);
+  dw = mkd(0777777777756, 0771077572065);
   check_dsame(07130, modv(sn, sd), dw);
   if (semantic_fail_id) return 0;
 
   sn = mkd(012345, 06701234567);
-  sd = mkd(-0100, 0377777765433);
-  dw = mkd(0777777777777, 0377777777654);
+  sd = mkd(-0100, 0777777765433);
+  dw = mkd(0777777777777, 0777777777654);
   check_dsame(07140, divv(sn, sd), dw);
   if (semantic_fail_id) return 0;
   dw = mkd(071, 06677457123);
   check_dsame(07150, modv(sn, sd), dw);
   if (semantic_fail_id) return 0;
 
-  sn = mkd(-05346, 0371076656331);
-  sd = mkd(-0100, 0377777765433);
+  sn = mkd(-05346, 0771076656331);
+  sd = mkd(-0100, 0777777765433);
   dw = mkd(00, 054);
   check_dsame(07160, divv(sn, sd), dw);
   if (semantic_fail_id) return 0;
-  dw = mkd(0777777777756, 0371077572065);
+  dw = mkd(0777777777756, 0771077572065);
   check_dsame(07170, modv(sn, sd), dw);
   if (semantic_fail_id) return 0;
 
-  sn = mkd(0400000000000, 0);
+  sn = mkd(0400000000000, 0400000000000);
   sd = mkd(0, 3);
-  dw = mkd(0652525252525, 0125252525253);
+  dw = mkd(0652525252525, 0525252525253);
   check_dsame(07200, divv(sn, sd), dw);
   if (semantic_fail_id) return 0;
-  dw = mkd(0777777777777, 0377777777777);
+  dw = mkd(0777777777777, 0777777777777);
   check_dsame(07210, modv(sn, sd), dw);
   if (semantic_fail_id) return 0;
 
@@ -267,12 +269,12 @@ main()
   check_usame(07310, umodv(un, ud), uw);
   if (semantic_fail_id) return 0;
 
-  sn = mkd(-0400000000000, 00);
+  sn = mkd(-0400000000000, 0400000000000);
   sd = mkd(00, 05);
-  dw = mkd(0714631463146, 0146314631464);
+  dw = mkd(0714631463146, 0546314631464);
   check_dsame(07320, divv(sn, sd), dw);
   if (semantic_fail_id) return 0;
-  dw = mkd(0777777777777, 0377777777774);
+  dw = mkd(0777777777777, 0777777777774);
   check_dsame(07330, modv(sn, sd), dw);
   if (semantic_fail_id) return 0;
 

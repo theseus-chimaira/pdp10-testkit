@@ -1,5 +1,7 @@
 #include "insns.h"
 
+/* Signed six-bit values use int6; GCC char6 is unsigned SIXBIT. */
+
 /* runtime-subword-stack.c - semantic stack/local subword sentry.
 
    This is a self-checking GCC/PDP-10 runtime test.  It exercises stack
@@ -46,7 +48,7 @@ NOINLINE static int
 test_stack_arrays(seed)
 int seed;
 {
-  char6 c6[8];
+  int6 c6[8];
   uchar6 u6[8];
   char7 c7[8];
   uchar7 u7[8];
@@ -67,9 +69,9 @@ int seed;
   Qint *pq;
   Hint *ph;
 
-  c6[0] = (char6)-1;
-  c6[1] = (char6)31;
-  c6[2] = (char6)-32;
+  c6[0] = (int6)-1;
+  c6[1] = (int6)31;
+  c6[2] = (int6)-32;
   u6[0] = (uchar6)0;
   u6[1] = (uchar6)63;
   u6[2] = (uchar6)17;
@@ -200,14 +202,14 @@ NOINLINE static int
 test_stack_scalars(seed)
 int seed;
 {
-  char6 c6;
+  int6 c6;
   char7 c7;
   char8 c8;
   char9 c9;
   short18 h18;
   Qint q;
   Hint h;
-  char6 *pc6;
+  int6 *pc6;
   char7 *pc7;
   char8 *pc8;
   char9 *pc9;
@@ -223,7 +225,7 @@ int seed;
   pq = &q;
   ph = &h;
 
-  *pc6 = (char6)-3;
+  *pc6 = (int6)-3;
   *pc7 = (char7)-4;
   *pc8 = (char8)-5;
   *pc9 = (char9)-6;

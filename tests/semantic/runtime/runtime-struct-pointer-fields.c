@@ -1,5 +1,7 @@
 #include "insns.h"
 
+/* Signed six-bit values use int6; GCC char6 is unsigned SIXBIT. */
+
 /* runtime-struct-pointer-fields.c - struct pointer field addressing sentry. */
 
 #ifndef NOINLINE
@@ -11,7 +13,7 @@ volatile uSint semantic_fail_id;
 volatile uSint semantic_sink;
 
 struct field_leaf {
-  char6 c6;
+  int6 c6;
   uchar7 u7;
   char8 c8[2];
   char9 c9;
@@ -49,7 +51,7 @@ fill_leaf(p, seed)
 struct field_leaf *p;
 int seed;
 {
-  p->c6 = (char6)-31;
+  p->c6 = (int6)-31;
   p->u7 = (uchar7)127;
   p->c8[0] = (char8)-127;
   p->c8[1] = (char8)126;
@@ -116,7 +118,7 @@ int base;
   lp = p->alias;
   if (!check_leaf(lp, seed + 2, base + 0200)) return 0;
   lp = lp + 1;
-  lp->c6 = (char6)-7;
+  lp->c6 = (int6)-7;
   lp->s16 = (short16)3210;
   if (!check_int((int)p->leaf[2].c6, -7, base + 0300)) return 0;
   if (!check_int((int)p->leaf[2].s16, 3210, base + 0301)) return 0;

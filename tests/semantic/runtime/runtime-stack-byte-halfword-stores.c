@@ -1,5 +1,7 @@
 #include "insns.h"
 
+/* Signed six-bit values use int6; GCC char6 is unsigned SIXBIT. */
+
 /* runtime-stack-byte-halfword-stores.c - stack subword store/reload sentry. */
 
 #ifndef NOINLINE
@@ -70,7 +72,7 @@ int seed;                                                                 \
   return 1;                                                               \
 }
 
-DECL_STACK_STORE_TEST(c6,   char6,    -31,     -31,     30,      30,      -7,      -7,      0100)
+DECL_STACK_STORE_TEST(c6,   int6,    -31,     -31,     30,      30,      -7,      -7,      0100)
 DECL_STACK_STORE_TEST(uc6,  uchar6,   63,      63,      17,      17,      42,      42,      0120)
 DECL_STACK_STORE_TEST(c7,   char7,    -63,     -63,     62,      62,      -9,      -9,      0140)
 DECL_STACK_STORE_TEST(uc7,  uchar7,   127,     127,     33,      33,      77,      77,      0160)

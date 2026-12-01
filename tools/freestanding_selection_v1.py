@@ -48,6 +48,7 @@ DEPENDENCIES = {
     "kcc-libc-memmove-v1.s": ("memcpy",),
     "kcc-libc-fp36-signed-df-pdp6-v1.s": ("__kcc_fixunsdfsi",
                                                   "__kcc_floatunsidf"),
+    "p10math-pow-v1.s": ("errno",),
 }
 
 REFERENCES = re.compile(
@@ -63,6 +64,17 @@ REFERENCES = re.compile(
 
 CONSOLE_SYMBOLS = ("printf", "vprintf", "putchar", "puts")
 CONSOLE_FORMAT_SYMBOL = "__p10stdio_vformat_v2"
+CONSOLE_STREAM_SYMBOLS = ("fputc", "fputs", "fwrite", "fprintf",
+                          "ferror", "clearerr")
+
+
+def select_console_streams(asm_text, machine, compiler):
+    """Select real output-stream functions only for explicit GCC clients."""
+    if compiler != "gcc" or machine not in ("pdp6", "ka10", "ki10", "ks10"):
+        return ()
+    defined = set(re.findall(r"(?m)^\s*([A-Za-z_][A-Za-z_0-9]*):", asm_text))
+    needed = set(REFERENCES.findall(asm_text)) - defined
+    return tuple(name for name in CONSOLE_STREAM_SYMBOLS if name in needed)
 
 
 def select_console(asm_text, machine, compiler):
@@ -82,7 +94,7 @@ def select_console(asm_text, machine, compiler):
                      else "console-cty-v61e.s")
 
 
-def select_freestanding(asm_text, machine, compiler=None):
+def select_freestanding(asm_text, machine, compiler=None, streams=False):
     """Return (member filenames, owned symbols) in deterministic order.
 
     Do not override symbols implemented by the test itself. The conversion
@@ -91,12 +103,24 @@ def select_freestanding(asm_text, machine, compiler=None):
     """
     defined = set(re.findall(
         r"(?m)^\s*([A-Za-z_][A-Za-z_0-9]*):", asm_text))
+    if compiler == "gcc":
+        defined.update(re.findall(r"(?m)^\s*\.(?:l?comm)\s+([A-Za-z_][A-Za-z_0-9]*)\b",
+                                  asm_text))
     references = set(REFERENCES.findall(asm_text))
+    # errno is a data object, not a call. GCC can reference it directly
+    # in an instruction operand instead of materializing its address.
+    if compiler == "gcc" and re.search(
+            r"(?m)^\s*[A-Za-z][A-Za-z0-9]*\s+[^\n;]*\berrno\b", asm_text):
+        references.add("errno")
     pending = sorted(references - defined)
     console, _ = select_console(asm_text, machine, compiler)
-    if "printf" in console or "vprintf" in console:
+    if ("printf" in console or "vprintf" in console or
+            (streams and "fprintf" in select_console_streams(asm_text, machine, compiler))):
         pending.append(CONSOLE_FORMAT_SYMBOL)
     members = dict(MEMBERS)
+    if compiler == "gcc":
+        members.update({symbol: "p10math-%s-v1.s" % symbol
+                        for symbol in ("floor", "pow", "errno")})
     if compiler in ("gcc", "kcc"):
         # Each compiler has its own build of the shared C source.
         # Never pass a private va_list across compiler boundaries.

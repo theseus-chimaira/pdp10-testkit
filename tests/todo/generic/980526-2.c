@@ -3,19 +3,22 @@ typedef unsigned int kdev_t;
 
 static inline kdev_t to_kdev_t(int dev)
 {
-	int major, minor;
+	/* The device encoding is unsigned modulo the native word width. */
+	kdev_t major, minor;
 	
 	if (sizeof(kdev_t) == 16)
 		return (kdev_t)dev;
-	major = (dev >> 8);
-	minor = (dev & 0xff);
+	major = ((kdev_t)dev >> 8);
+	minor = ((kdev_t)dev & 0xffU);
 	return ((( major ) << 22 ) | (  minor )) ;
 
 }
 
 void do_mknod(const char * filename, int mode, kdev_t dev)
 {
-	if (dev==0x15800078)
+	/* Independent result before truncation to the native unsigned word.
+	   The original 32-bit target discarded the leading hex digit. */
+	if (dev==(kdev_t)0xD15800078ULL)
 		exit(0);
 	else
 		abort();

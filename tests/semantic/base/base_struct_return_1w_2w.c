@@ -7,11 +7,8 @@ volatile int got3;
 volatile int got4;
 volatile int got5;
 
-#ifdef __COMPILER_KCC__
-#define EXPECT_MIXED_SUM 463
-#else
-#define EXPECT_MIXED_SUM (-49 + 150 - 150)
-#endif
+/* Both target defaults use unsigned 9-bit plain char. */
+#define EXPECT_MIXED_SUM (463 + 150 - 150)
 
 struct one {
     int a;

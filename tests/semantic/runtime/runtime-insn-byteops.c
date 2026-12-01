@@ -1,5 +1,7 @@
 #include "insns.h"
 
+/* Signed six-bit values use int6; GCC char6 is unsigned SIXBIT. */
+
 /* runtime-insn-byteops.c - byte load/store/increment behavior sentry. */
 
 #ifndef NOINLINE
@@ -29,23 +31,23 @@ NOINLINE static int
 test_bytes(seed)
 int seed;
 {
-  char6 c6[12];
+  int6 c6[12];
   char9 c9[8];
-  char6 *p6;
+  int6 *p6;
   char9 *p9;
   int i;
 
   for (i = 0; i < 12; i = i + 1)
-    c6[i] = (char6)(seed + i);
+    c6[i] = (int6)(seed + i);
   for (i = 0; i < 8; i = i + 1)
     c9[i] = (char9)(seed + 020 + i);
 
   p6 = &c6[5];
   if (!check_int((int)*p6, seed + 5, 0100)) return 0;
-  *p6 = (char6)-7;
+  *p6 = (int6)-7;
   if (!check_int((int)c6[5], -7, 0101)) return 0;
   p6 = p6 + 2;
-  *p6 = (char6)-9;
+  *p6 = (int6)-9;
   if (!check_int((int)c6[7], -9, 0102)) return 0;
 
   p9 = &c9[3];

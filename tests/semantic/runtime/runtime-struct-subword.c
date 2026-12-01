@@ -1,5 +1,7 @@
 #include "insns.h"
 
+/* Signed six-bit values use int6; GCC char6 is unsigned SIXBIT. */
+
 /* runtime-struct-subword.c - semantic struct/subword address sentry. */
 
 #ifndef NOINLINE
@@ -12,7 +14,7 @@ volatile uSint semantic_sink;
 
 struct subword_record {
   Sint lead;
-  char6 c6[4];
+  int6 c6[4];
   uchar6 u6[4];
   char7 c7;
   uchar7 u7;
@@ -32,7 +34,7 @@ struct subword_record {
 };
 
 struct packed_subword_record {
-  char6 c6;
+  int6 c6;
   char7 c7;
   char8 c8;
   char9 c9;
@@ -68,9 +70,9 @@ struct subword_record *p;
 int seed;
 {
   p->lead = (Sint)seed;
-  p->c6[0] = (char6)-1;
-  p->c6[1] = (char6)31;
-  p->c6[2] = (char6)-32;
+  p->c6[0] = (int6)-1;
+  p->c6[1] = (int6)31;
+  p->c6[2] = (int6)-32;
   p->u6[0] = (uchar6)0;
   p->u6[1] = (uchar6)63;
   p->c7 = (char7)-64;
@@ -195,7 +197,7 @@ int seed;
 {
   char9 *pc9;
 
-  packed_rec.c6 = (char6)-1;
+  packed_rec.c6 = (int6)-1;
   packed_rec.c7 = (char7)-2;
   packed_rec.c8 = (char8)-3;
   packed_rec.c9 = (char9)-4;

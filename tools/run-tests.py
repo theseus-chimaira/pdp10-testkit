@@ -15,7 +15,7 @@ import time
 from pathlib import Path
 from stubselect import STUB_SYMBOLS, selected_test_stubs
 from freestanding_selection_v1 import (select_freestanding, heap_startup_required,
-                                        select_console)
+                                        select_console, select_console_streams)
 from compiler_stdlib_prefix_v1 import (
     POLICY as COMPILER_STDLIB_POLICY, archive_path as compiler_stdlib_archive,
     archive_sha256 as compiler_stdlib_sha256,
@@ -29,6 +29,15 @@ from diagnostic_oracles_v1 import (read_oracles, group_oracles,
                                    check_diagnostics)
 
 ROOT = Path(__file__).resolve().parents[1]
+
+# Explicit bare-machine console-stream environment. Do not expose a FILE
+# interface to unrelated tests or to KCC via the default include paths.
+GCC_CONSOLE_STREAM_SOURCES_V1 = frozenset((
+    'tests/semantic/upstream/extensions/stdio-opt-1.c',
+    'tests/semantic/upstream/extensions/stdio-opt-3.c',
+    'tests/todo/generic/gofast.c',
+    'tests/semantic/regression/gcc-console-streams-v1.c',
+))
 
 
 def required_prefix():
@@ -1124,6 +1133,20 @@ def compile_to_asm(cell, src, asm_path, log_path, bins, extra_options=()):
         # just as the KCC preprocessor tests do.  Do not use KCC flags:
         # the two compiler command lines have independent contracts.
         extra_gcc = directives(ROOT / src).get('codegen-gcc-extra', [])
+        # The upstream function-entry/exit profiling test requires the
+        # explicit instrumentation option. Preserve the original source.
+        if src == 'tests/semantic/upstream/extensions/eeprof-1.c':
+            extra_gcc = extra_gcc + ['-finstrument-functions']
+        if src in GCC_CONSOLE_STREAM_SOURCES_V1:
+            extra_gcc = extra_gcc + ['-I' + str(ROOT / 'support/gcc/console-include-v1')]
+        # The original 960521 test exposes STACK_SIZE for small targets.
+        # Its default two 32768-word arrays cannot fit in a 64K machine.
+        # The v59x automatic heap supplies 16384 target C bytes; budget
+        # 16000 for the two payloads, leaving 384 for allocator metadata.
+        # Keep the original source and the independent 4096-word-array
+        # regression intact.  This is GCC-only target configuration.
+        if src == 'tests/todo/generic/960521-1.c':
+            extra_gcc = extra_gcc + ['-DSTACK_SIZE=16000']
         # Historical batch06 runtime tests require ISO C99. Keep the
         # immutable sources intact and select the original language mode.
         if src in (
@@ -1347,6 +1370,11 @@ def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=Tr
                 stub_exclude.add('__main')
             startup = ('support/crt0-upstream-v1.s' if upstream_startup
                        else 'support/crt0.s')
+            if (cell['compiler'] == 'gcc' and upstream_startup and
+                    src == 'tests/semantic/upstream/generic/nestfunc-4.c'):
+                # The original 1000-call chain needs about 2000 stack
+                # words. Keep its depth; provision a bounded stack.
+                startup = 'support/crt0-upstream-stack4096-v1.s'
             cmd += [str(ROOT / startup), str(asm_path)]
             # Keep termination independent of startup selection and do not
             # redefine exit/abort when a test supplies its own implementation.
@@ -1358,8 +1386,10 @@ def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=Tr
             # runtime, not DAIMOS's OS-dependent libc. Select only fragments
             # referenced by the test; never manufacture passing stub bodies.
             if cell['compiler'] in ('kcc', 'gcc'):
+                streams = (cell['compiler'] == 'gcc' and
+                           src in GCC_CONSOLE_STREAM_SOURCES_V1)
                 fragments, libc_symbols = select_freestanding(
-                    asm_text, cell['machine'], cell['compiler'])
+                    asm_text, cell['machine'], cell['compiler'], streams=streams)
                 stub_exclude.update(libc_symbols)
                 console, backend = select_console(asm_text, cell['machine'],
                                                    cell['compiler'])
@@ -1392,6 +1422,26 @@ def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=Tr
                     with open(log_path, 'a') as log:
                         log.write('%s_test_console=%s:%s\n' %
                                   (cell['compiler'], backend, ','.join(console)))
+                if streams:
+                    stream_symbols = select_console_streams(
+                        asm_text, cell['machine'], cell['compiler'])
+                    stream_asm = adir / 'console-streams-v1.s'
+                    stream_status = compile_to_asm(
+                        cell, 'support/gcc/console-streams-v1.c', stream_asm,
+                        log_path, bins, extra_options=['-Os', '-std=c99', '-fno-builtin'] +
+                        ['-DP10_STREAM_' + symbol.upper() for symbol in stream_symbols])
+                    if stream_status != 'pass':
+                        setup_error = 'GCC stream adapter compilation: ' + stream_status
+                    else:
+                        cmd.append(str(stream_asm))
+                        if not console and any(s in stream_symbols for s in
+                                               ('fputc', 'fputs', 'fwrite', 'fprintf')):
+                            stream_backend = ('console-ks10-v61e.s' if cell['machine'] == 'ks10'
+                                              else 'console-cty-v61e.s')
+                            cmd.append(str(ROOT / 'support/gcc' / stream_backend))
+                    stub_exclude.update(stream_symbols)
+                    with open(log_path, 'a') as log:
+                        log.write('gcc_test_console_streams=%s\n' % ','.join(stream_symbols))
                 if heap_startup_required(asm_text, fragments):
                     heap_startup = ('support/crt0-upstream-heap-v59x.s'
                                     if upstream_startup else 'support/crt0-heap-v59x.s')

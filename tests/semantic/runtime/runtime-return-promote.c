@@ -10,6 +10,8 @@
  */
 
 #include "insns.h"
+
+/* Signed six-bit values use int6; GCC char6 is unsigned SIXBIT. */
 #define NOINLINE __attribute__ ((noinline))
 
 typedef signed char schar_t;
@@ -24,7 +26,7 @@ typedef uHint uhint_t;
 typedef Sint sint_t;
 typedef uSint usint_t;
 
-typedef char6 char6_t;
+typedef int6 char6_t;
 typedef uchar6 uchar6_t;
 typedef char7 char7_t;
 typedef uchar7 uchar7_t;

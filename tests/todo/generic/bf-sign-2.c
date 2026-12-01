@@ -13,6 +13,8 @@
  implementing signed and unsigned arithmetic.
  */
 
+#include <limits.h>
+
 struct X {
   unsigned int	     u3:3;
     signed long int  s31:31;
@@ -40,26 +42,19 @@ main ()
   if ((x.u15 - 2) >= 0)		/* promoted value should be signed */
     abort ();
 
-  /* Conditionalize check on whether integers are 4 bytes or larger, i.e.
-     larger than a 31 bit bitfield.  */
-  if (sizeof (int) >= 4)
-    {
-      if ((x.u31 - 2) >= 0)	/* promoted value should be signed */
-	abort ();
-    }
-  else
-    {
-      if ((x.u31 - 2) < 0)	/* promoted value should be UNsigned */
-	abort ();
-    }
+  /* Use the actual signed-int range, not an eight-bit-byte assumption.
+     The GNU long/long long bitfield extension follows the same
+     target-width promotion policy as the narrow int fields. */
+  if (((x.u31 - 2) < 0) != (INT_MAX >= 0x7fffffffULL))
+    abort ();
 
-  if ((x.u32 - 2) < 0)		/* promoted value should be UNsigned */
+  if (((x.u32 - 2) < 0) != (INT_MAX >= 0xffffffffULL))
     abort ();
 
   if ((x.ull3 - 2) >= 0)	/* promoted value should be signed */
     abort ();
 
-  if ((x.ull35 - 2) < 0)	/* promoted value should be UNsigned */
+  if (((x.ull35 - 2) < 0) != (INT_MAX >= 0x7ffffffffULL))
     abort ();
 
   exit (0);
