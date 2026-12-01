@@ -124,6 +124,27 @@ after its recorded repair/oracle transitions, not a full-suite
 pass claim. GCC's active repair priorities are tracked in
 pdp10-gcc/gccerrors.md.
 
+## KCC strict address operator repair (2026-12-01, v66o)
+
+KCC 0a01b21: strict &array/&function now uses standard semantics; restore
+pointer type for address-valued array subscripts before constant folding,
+including &a[0] and static &a[1]. Static packed byte-array bases use first
+element rather than scalar byte coordinates. Original 22 base_vla KCC
+failures resolved. New four shared tests add 88 KCC and 176 GCC cells.
+Focused KCC 110/110; GCC 132/220. GCC base_vla 44 compile_fail as before;
+new c99-address-array-function-v1.c 44 run_fail, __test_exit=5, from
+local char row pointer difference or access. Root cause not established;
+GCC implementation untouched. Static packed-array and both negative
+constraints 66/66 each across compilers. Exact evidence:
+PDP10-C99-ADDRESS-20261201-v66o.tsv. KCC guard 816/816, policy 282/282,
+673 rejected controls; 100 main phase identities, 8 additional static
+packed-array identities and 24 real executions, 24 inline and 24
+identifier phase linkage executions. No inventory/ownership errors.
+Shared manifest v3 (48 sources, 3168 cells); historical v1/v2 unchanged.
+Native 5/5 DXR validation; KPARSE +21 words, KGEN +13, BSS unchanged.
+Native execution/peak RAM unverified, 73 staged files, no shared install.
+Local raw evidence: $HOME/tmp/kcc-array-address-v66o-20261201-v1.OpryS7.
+
 ## KCC 63-character identifier repair (2026-12-01, v66n)
 
 KCC 3ff06bb on repaired DAS 0be5de8: 32 -> 64 character symbol storage,
