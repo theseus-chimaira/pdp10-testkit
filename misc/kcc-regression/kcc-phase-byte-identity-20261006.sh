@@ -95,6 +95,7 @@ run_mode()
             "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-c99-headers-v66i.c" \
             "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-c99-digraphs-v66j.c" \
             "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-c99-pragma-v66k.c" \
+            "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-c99-array-param-v66l.c" \
             "$KCC_TESTKIT_ROOT/misc/kcc-regression/kcc-word36-v65h.c"
     fi
     total=$#
@@ -128,6 +129,7 @@ run_mode()
             kcc-c99-headers-v66i) b=c99hdr66i; stdflag=-Pc99 ;;
             kcc-c99-digraphs-v66j) b=digraph66j; stdflag=-Pc99 ;;
             kcc-c99-pragma-v66k) b=pragma66k; stdflag=-Pc99 ;;
+            kcc-c99-array-param-v66l) b=arr66l; stdflag=-Pc99 ;;
         esac
         n=$((n + 1))
         printf 'phase-byte-identity %s [%02d/%02d] %s\n' "$mode" "$n" "$total" "$src"

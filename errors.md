@@ -34,6 +34,21 @@ KGEN 61203, KOPT 28547. These are historical measurements, not a new
 measurement of e3d97f9. Native execution on a 256K configuration passed
 the documented limited probes; 64K execution and peak memory are open.
 
+## C99 array parameter increment (2026-12-01, v66l)
+
+KCC faf1571: strict array parameter qualifiers/static bounds and prototype
+[*]. Normalize signature-only VLA extents, preserve definition
+bounds and qualified pointer objects. Fix array type compatibility
+for unspecified, fixed and runtime extents. New strict execution and
+two negative sources, 66 new cells; guard 552/552, policy 282/282,
+673 rejected controls, phase gate 92/92. Additional host acceptance
+11/11, constraint/C89 rejection 15/15. Inventory and ownership zero
+errors. Matrix 43622 -> 43688; existing rows and GCC unchanged.
+Native KPARSE 63479 (+393), KGEN 60788 (+24), KCC/KCPP 35895 and
+KOPT 29881 unchanged; no BSS growth, all DXRs validate. Shared
+installation, full sweep and native peak RAM remain open. Evidence:
+$HOME/tmp/kcc-array-param-v66l-20261201-v1.9ZdrOz.
+
 ## C99 _Pragma and shared pragma repair (2026-12-01, v66k)
 
 KCC e4c882f: strict _Pragma syntax and final macro-rescan execution;
