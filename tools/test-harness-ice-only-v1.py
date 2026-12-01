@@ -76,7 +76,7 @@ def check_summary():
     Path(base).mkdir(parents=True, exist_ok=True)
     args = SimpleNamespace(compiler="all", family="native", cpu="pdp6",
                            opt="all", kind="all", exit_policy="ice-only",
-                           source=None, source_file=None)
+                           source=None, source_file=None, cell_file=None)
     account = {"old_green": 0, "old_fail": 0, "old_other": 0,
                "old_skipped": 0, "new_missing": 1, "to_run": 1}
     with tempfile.TemporaryDirectory(prefix="p10tk-harness-ice-v1-",

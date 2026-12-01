@@ -6,11 +6,71 @@ The original admission ledger remains immutable.
 """
 import csv
 import importlib.util
+import hashlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SCOPE = ROOT / 'manifests/PDP10-KCC-UNSUPPORTED-SCOPE-20261127-v60u.tsv'
 FLAT_ADDRESS = 'tests/todo/generic/comp-goto-1.c'
+ORACLE_LEDGER = ROOT / 'manifests/PDP10-KCC-ORACLE-REPLACEMENTS-20261201-v1.tsv'
+ORACLE_TRIAGE = ROOT / 'manifests/PDP10-KCC-FULL-SWEEP-TRIAGE-20261201-v66h.tsv'
+KCC_COLUMNS = ('pdp6', 'ka10', 'ki10', 'ks10', 'pdp6_base', 'ka10_base',
+               'ki10_base', 'ks10_base', 'ka10_pdp10', 'ki10_pdp10', 'ks10_pdp10')
+ACTIVE_SEMANTIC = frozenset(('semantic', 'run', 'runtime', 'ok', 'pending',
+                             'fail', 'timeout', 'error'))
+
+
+def oracle_replacements():
+    with ORACLE_LEDGER.open(encoding='ascii', newline='') as stream:
+        rows = list(csv.DictReader(stream, delimiter='\t'))
+    with ORACLE_TRIAGE.open(encoding='ascii', newline='') as stream:
+        historical = {r['test']: r['target_port']
+                      for r in csv.DictReader(stream, delimiter='\t')
+                      if r['target_port_status'] == 'pass'}
+    result = {r['original']: r for r in rows}
+    if len(rows) != 6 or len(result) != 6 or set(result) != set(historical):
+        raise ValueError('KCC oracle replacement inventory changed')
+    if len({r['replacement'] for r in rows}) != 6:
+        raise ValueError('duplicate replacement oracle')
+    for r in rows:
+        old, new, prior = r['original'], r['replacement'], r['prior_port']
+        if (r['compiler'] != 'kcc' or r['profile_count'] != '22' or
+                not r['reason'].strip() or
+                historical[old] != (new if prior == 'not_applicable' else prior)):
+            raise ValueError('unreviewed KCC oracle mapping: ' + old)
+        for path, digest in ((old, r['original_sha256']),
+                             (new, r['replacement_sha256']),
+                             (prior, r['prior_port_sha256'])):
+            if path == 'not_applicable':
+                if digest != path:
+                    raise ValueError('invalid prior-port digest')
+                continue
+            f = ROOT / path
+            if (not f.resolve().is_relative_to(ROOT) or not f.is_file() or
+                    hashlib.sha256(f.read_bytes()).hexdigest() != digest):
+                raise ValueError('KCC oracle source changed: ' + path)
+    return result
+
+
+def validate_oracle_replacements(matrix):
+    """Preserve every reviewed KCC profile, with one active oracle owner."""
+    by_source = {r['test']: r for r in matrix}
+    mappings = oracle_replacements()
+    for old, r in mappings.items():
+        new, prior = r['replacement'], r['prior_port']
+        for path in (old, new) + (() if prior == 'not_applicable' else (prior,)):
+            if path not in by_source:
+                raise ValueError('missing KCC oracle matrix owner: ' + path)
+        for path in (old,) + (() if prior == 'not_applicable' else (prior,)):
+            if any(by_source[path][c] != 'obsolete' for c in KCC_COLUMNS):
+                raise ValueError('retired KCC oracle still scheduled: ' + path)
+        port = by_source[new]
+        if (not port['group'].startswith('semantic-') or
+                any(port[c] not in ACTIVE_SEMANTIC for c in KCC_COLUMNS) or
+                port['pdp6_pdp10'] != 'no_test' or
+                any(v != 'no_test' for c, v in port.items() if '_gcc_' in c)):
+            raise ValueError('replacement lost KCC-only semantic coverage: ' + new)
+    return mappings
 
 
 def kcc_scope():
@@ -53,6 +113,11 @@ def expected_observation(original, header, expected):
             raise ValueError('unexpected partial observation scope: ' + path)
         for c in columns:
             expected[c] = 'unsupported'
+    if path in oracle_replacements():
+        for c in KCC_COLUMNS:
+            if expected[c] != 'pending':
+                raise ValueError('unexpected original KCC oracle scope: ' + path)
+            expected[c] = 'obsolete'
     return expected
 
 
@@ -85,4 +150,6 @@ def expected_count(historical, matrix_row, matrix):
             raise ValueError('reviewed KCC exclusion not reflected in matrix: ' + path)
         if excluded > count:
             raise ValueError('KCC exclusion exceeds historical census: ' + path)
+    if path in oracle_replacements():
+        excluded += 22
     return count - excluded

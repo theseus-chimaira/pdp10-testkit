@@ -13,7 +13,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-LEDGER = ROOT / 'manifests/TEST-SCRIPT-OWNERSHIP-20261201-v8.tsv'
+LEDGER = ROOT / 'manifests/TEST-SCRIPT-OWNERSHIP-20261201-v9.tsv'
 REGISTRY = ROOT / 'SPECIAL_TESTS.tsv'
 FIELDS = ('path', 'disposition', 'owner', 'reason')
 DISPATCHED_GROUPS = frozenset((

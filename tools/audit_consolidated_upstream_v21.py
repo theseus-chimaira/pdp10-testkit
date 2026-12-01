@@ -15,7 +15,7 @@ import sys
 import tarfile
 
 
-from p1_current_scope_v2 import kcc_scope
+from p1_current_scope_v2 import kcc_scope, validate_oracle_replacements
 
 ROOT = Path(__file__).resolve().parents[1]
 MAP = ROOT / "manifests/UPSTREAM-DUPLICATE-CONSOLIDATION-20261118-v21.tsv"
@@ -350,7 +350,10 @@ def audit_consolidated_sources(upstream, matrix, problems,
                 matrix_row.get(col, "").lower() not in
                 ACTIVE_GATE_MATRIX_STATUSES and not
                 (row["compiler"] == "KCC" and key in kcc_scope() and
-                 matrix_row.get(col) == "unsupported") for col in cols)):
+                 matrix_row.get(col) == "unsupported") and not
+                (row["compiler"] == "KCC" and key in
+                 validate_oracle_replacements(list(matrix_by_path.values())) and
+                 matrix_row.get(col) == "obsolete") for col in cols)):
             problems.append("compiler gate missing active PDP-6 matrix "
                             "profile: " + key)
     for key in sorted(expected_gates.keys() - seen_gates):

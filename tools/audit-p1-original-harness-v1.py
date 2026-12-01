@@ -19,14 +19,15 @@ from p1_source_replacement_v1 import (
     current_path_for,
 )
 
-from p1_current_scope_v2 import expected_count, observation_matches
+from p1_current_scope_v2 import (expected_count, observation_matches,
+                                 validate_oracle_replacements)
 
 ROOT = Path(__file__).resolve().parents[1]
 MATRIX = ROOT / "COMPILER_MATRIX.tsv"
 LEDGER = ROOT / "manifests/PDP10-P1-SEMANTIC-RESOLUTION-20261121-v29.tsv"
 SPECIAL = ROOT / "SPECIAL_TESTS.tsv"
 HISTORICAL_MANIFEST = ROOT / "manifests/PDP10-P1-HARNESS-ORIGINALS-20261121-v1.tsv"
-MANIFEST = ROOT / "manifests/PDP10-P1-HARNESS-ORIGINALS-20261201-v2.tsv"
+MANIFEST = ROOT / "manifests/PDP10-P1-HARNESS-ORIGINALS-20261201-v3.tsv"
 OBSERVATION_LIST = ROOT / "manifests/PDP10-P1-HARNESS-OBSERVATIONS-20261121-v1.txt"
 ALL_C_LIST = ROOT / "manifests/PDP10-P1-HARNESS-ALL-C-20261121-v1.txt"
 ISA = "tests/semantic/upstream/support/920428-1.s"
@@ -94,6 +95,7 @@ def check(ledger, matrix, special, manifest):
         raise ValueError("duplicate or missing compiler matrix rows")
     if len(manifest) != 67 or tuple(manifest[0]) != FIELDS:
         raise ValueError("all 67 original identities need a harness owner")
+    validate_oracle_replacements(matrix)
     header = tuple(matrix[0])
     allowed, excluded = cpu_columns(header)
     by_source = {row["test"]: row for row in matrix}

@@ -296,6 +296,25 @@ after its recorded repair/oracle transitions, not a full-suite
 pass claim. GCC's active repair priorities are tracked in
 pdp10-gcc/gccerrors.md.
 
+## KCC v66t oracle retirement and unsupported-cell review
+
+Installed KCC 999fc1f; 132/132 six target-correct replacement cells
+pass. Original source hashes and GCC profiles retained; 132 invalid
+original KCC cells retired and old declaration-only port replaced by
+one that actually calls abort. Five inactive codegen fixtures and
+13 stale frozen-admission scripts removed (hash ledger retained).
+Synthetic symbol oracle generated in host checker instead. Current
+P1, ICE-only harness, 529 declarative codegen directives, inventory
+and ownership checks pass. Preserve computed-goto original and old
+port as inactive provenance. 176/176 portable replay: 124 of 128
+previously excluded cells admitted; four native double padding-bit
+assumptions stay excluded despite incidental passes. Remaining 1490
+unsupported cells across 77 sources, all categorized in
+PDP10-KCC-UNSUPPORTED-CURRENT-20261201-v66t.tsv. No new required C99
+feature inferred from these exclusions. KCC active matrix 45194
+(before additional conformance probes); no GCC profile changes.
+Exact replay and retirement manifests retained. Evidence /home/theseus/tmp/kcc-c99-audit-v66u-20261201-v1.OmPrVr.
+
 ## KCC v66t UCN identifier identity (2026-12-01)
 
 KCC 999fc1f: Annex D validation, equivalent short/long UCN spelling,

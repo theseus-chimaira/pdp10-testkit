@@ -24,6 +24,10 @@ def mutate(path, column, value):
 source = 'tests/todo/generic/20000914-1.c'
 assert audit.build(ledger, mutate(source, 'pdp6', 'semantic'), special) == expected
 controls = (
+    ('tests/todo/generic/bf64-1.c', 'pdp6', 'pending'),
+    ('tests/semantic/regression/kcc-runtime-bf64-1-v66c.c', 'pdp6', 'obsolete'),
+    ('tests/semantic/regression/kcc-runtime-20010915-1-v66i.c', 'pdp6_gcc_o0', 'pending'),
+    ('tests/semantic/regression/kcc-runtime-20010915-1-v66h.c', 'pdp6', 'pending'),
     (source, 'pdp6', 'unsupported'),
     (source, 'pdp6_gcc_o0', 'no_test'),
     ('tests/semantic/upstream/extensions/20010904-1.c', 'pdp6', 'pending'),
@@ -38,4 +42,4 @@ for path, column, status in controls:
     except ValueError:
         continue
     raise AssertionError('unreviewed profile transition accepted: ' + path + ' ' + column)
-print('PASS: reviewed P1 scope, one active result transition, seven rejection controls')
+print('PASS: reviewed P1 scope, one active result transition, eleven rejection controls')

@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import codegen_declared_oracles_v1 as oracles
 import kcc_assembly_checks
 import kcc_special_checks
+import kcc_noopt_policy_v66g
 
 
 DIRECTIVES = frozenset((
@@ -32,11 +33,14 @@ DIRECTIVES = frozenset((
     'codegen-kcc-special', 'codegen-kcc-diagnostic-forbid-regex',
     'codegen-require-macro', 'codegen-forbid-macro',
     'codegen-require-symbol', 'codegen-kcc-diagnostic-count-regex',
-    'codegen-gcc-extra', 'codegen-kcc-policy-only'))
+    'codegen-gcc-extra', 'codegen-kcc-policy-only',
+    'codegen-kcc-opt-check', 'codegen-kcc-noopt-check',
+    'codegen-kcc-opt-require-regex', 'codegen-kcc-opt-forbid-regex'))
 REGEX_DIRECTIVES = frozenset((
     'codegen-require-regex', 'codegen-forbid-regex',
     'codegen-kcc-diagnostic-require-regex',
-    'codegen-kcc-diagnostic-forbid-regex'))
+    'codegen-kcc-diagnostic-forbid-regex',
+    'codegen-kcc-opt-require-regex', 'codegen-kcc-opt-forbid-regex'))
 
 
 def require(condition, message):
@@ -128,8 +132,13 @@ def audit_registered_directives(runner):
                     except re.error as exc:
                         raise AssertionError('%s: invalid regex %s: %s' %
                                              (row['test'],name,exc))
-            if name == 'codegen-kcc-check':
-                require(all(k in kcc_assembly_checks.CHECKS for k in arguments),
+            if name in ('codegen-kcc-check', 'codegen-kcc-opt-check',
+                        'codegen-kcc-noopt-check'):
+                require(all(k in kcc_assembly_checks.CHECKS or
+                            (name == 'codegen-kcc-noopt-check' and
+                             k.startswith('legacy-noopt-v66g/') and
+                             k.split('/', 1)[1] in kcc_noopt_policy_v66g.RULES)
+                            for k in arguments),
                         'unimplemented KCC assembly oracle: ' + row['test'])
             if name == 'codegen-kcc-special':
                 require(all(k in kcc_special_checks.CHECKS for k in arguments),
@@ -179,11 +188,10 @@ def audit_registered_directives(runner):
                             'original PDP-10 GCC macro oracle lost registration')
                 require(row[cpu + '_pdp10'] == 'codegen',
                         'KCC PDP-10 macro failure cannot be silently hidden')
-    # Six fixtures supply 16 forbidden forms, the original PDP-10
-    # helper fixture supplies four symbols, KCC v62a and v62j supply
+    # Six fixtures supply 16 forbidden forms, KCC v62a and v62j supply
     # four and three additional helper symbols, and the macro fixture
     # supplies two macros. Keep all existing inventory assertions.
-    require(counted > 400 and asserted == 16 + 4 + 4 + 3 + 2,
+    require(counted > 400 and asserted == 16 + 4 + 3 + 2,
             'unexpected loss of declarative codegen test inventory: '
             '%d directives, %d args' % (counted, asserted))
     return counted, asserted
@@ -208,7 +216,9 @@ def test_runner_wiring(runner, scratch):
             'codegen-require-regex', [])) == 1,
             'historical GCC inline-assembler scan was ignored: ' + name)
 
-    source = 'tests/codegen/pdp10/pdp10_double_helpers_required.c'
+    fixture = scratch / 'required-symbol-oracle-v1.c'
+    fixture.write_text('/* codegen-require-symbol: $KDFAD $KDFSB $KDFMP $KDFDV */\nint main(void){return 0;}\n', encoding='ascii')
+    source = str(fixture)
     profiles = runner.all_profiles()
     selected = [p for p in profiles if p['compiler']=='kcc' and
                 p['family']=='pdp10' and p['machine']=='ka10' and
