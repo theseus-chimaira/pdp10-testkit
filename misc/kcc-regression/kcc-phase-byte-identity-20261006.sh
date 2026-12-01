@@ -115,6 +115,10 @@ run_mode()
             "$KCC_TESTKIT_ROOT/tests/semantic/c99/c99-limit-macro-operations-v1.c" \
             "$KCC_TESTKIT_ROOT/tests/semantic/c99/c99-limit-call-vectors-v1.c" \
             "$KCC_TESTKIT_ROOT/tests/semantic/c99/c99-limit-conditional-branches-v1.c" \
+            "$KCC_TESTKIT_ROOT/tests/semantic/c99/c99-limit-switch-cases-v1.c" \
+            "$KCC_TESTKIT_ROOT/tests/semantic/c99/c99-limit-wide-string-v1.c" \
+            "$KCC_TESTKIT_ROOT/tests/semantic/c99/c99-limit-include-depth-v1.c" \
+            "$KCC_TESTKIT_ROOT/tests/semantic/c99/c99-restrict-compatibility-v1.c" \
             "$KCC_TESTKIT_ROOT/misc/kcc-regression/kcc-word36-v65h.c"
     fi
     total=$#
@@ -159,6 +163,10 @@ run_mode()
             c99-ucn-identifier-v1) b=ucnid66t; stdflag=-Pc99 ;;
             c99-ucn-identifier-identity-v1) b=ucneq66t; stdflag=-Pc99 ;;
             kcc-ucn-function-name-v66t) b=ucnfn66t; stdflag=-Pc99 ;;
+            c99-limit-switch-cases-v1) b=sw66u; stdflag=-Pc99 ;;
+            c99-limit-wide-string-v1) b=wide66u; stdflag=-Pc99 ;;
+            c99-limit-include-depth-v1) b=inc66u; stdflag=-Pc99 ;;
+            c99-restrict-compatibility-v1) b=res66u; stdflag=-Pc99 ;;
             c99-limit-arguments-v1) b=lim066r; stdflag=-Pc99 ;;
             c99-limit-nesting-v1) b=lim166r; stdflag=-Pc99 ;;
             c99-limit-macro-operations-v1) b=lim266r; stdflag=-Pc99 ;;
@@ -179,7 +187,10 @@ run_mode()
         case "$src" in
             /*) input="$work/$b.c"; cp "$src" "$input" ;;
         esac
-        common="$stdflag $optflag -x=pdp6 -m=gas -DHOST_DAIMOS=1 -DHOST_UNIX=0 -Iself/include/ -Hself/include/"
+        if [ "$b" = inc66u ]; then
+            cp -R "$KCC_TESTKIT_ROOT/support/include/c99-limit-includes-v1" "$work/"
+        fi
+        common="$stdflag $optflag -x=pdp6 -m=gas -DHOST_DAIMOS=1 -DHOST_UNIX=0 -Iself/include/ -Hself/include/ -I$work/"
         (
             cd "$root"
             # shellcheck disable=SC2086

@@ -79,7 +79,7 @@ def phase_contract(base, phase):
     compile_source(work,'probe','pdp6','-n','full',phase)
     data=(work/'probe.kir').read_bytes();kp=(work/'probe.kp2').read_bytes()
     assert data[:9]==b'KIRM'+(14).to_bytes(5,'big')
-    assert kp[:12]==b'KPCODED'+(29).to_bytes(5,'big')
+    assert kp[:12]==b'KPCODED'+(30).to_bytes(5,'big')
     (work/'old.kir').write_bytes(b'KIRM'+(12).to_bytes(5,'big')+data[9:])
     r=command([phase/'kgen','-n','-x=pdp6','-m=gas','-S','old.kir','-o','old.kp2'],work,expected=False)
     assert r.returncode>0,r.stderr

@@ -335,6 +335,26 @@ after its recorded repair/oracle transitions, not a full-suite
 pass claim. GCC's active repair priorities are tracked in
 pdp10-gcc/gccerrors.md.
 
+## KCC v66u translation limits and restrict compatibility (2026-12-01)
+
+KCC f0e89fd: raise switch cases to 1023, preserve restrict qualifier
+compatibility, allocate 15 active include contexts lazily, resolve
+quoted headers relative to the physical including file, and grow
+literal storage without invalidating existing literal pointers.
+KPCODED30 supports 2051-word records; older streams retain their
+2048-word cap. No alias optimization or ABI change.
+
+Twelve new shared sources: baseline KCC 154/264, GCC 528/528;
+candidate KCC 264/264. Entire shared KCC replay 1892/1892. All 55
+remaining active v66g failures pass. Policy 282/282 with 673
+adversarial controls; complete hosted split phase gate passes,
+138 assembly comparisons. All five native DXRs validate; native
+execution, peak memory, combined limits and full matrix still open.
+Evidence: PDP10-C99-KCC-REPLAY-20261201-v66u.tsv,
+PDP10-C99-LIMIT-RESTRICT-REPLAY-20261201-v66u.tsv,
+PDP10-KCC-V66G-RESIDUAL-REPLAY-20261201-v66u.tsv.
+GCC cells were run on the baseline toolchain; no GCC code changes.
+
 ## KCC v66t oracle retirement and unsupported-cell review
 
 Installed KCC 999fc1f; 132/132 six target-correct replacement cells

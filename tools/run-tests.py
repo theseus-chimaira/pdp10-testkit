@@ -1058,7 +1058,7 @@ def remove_selected_cells(outroot, semantic_cells, codegen_cells):
 # to supply a missing mandatory header in a conformance probe.
 C99_DUAL_SOURCES = frozenset(
     line.split('\t')[1] for line in
-    (ROOT / 'manifests/PDP10-C99-DUAL-COMPILER-20261201-v8.tsv').read_text().splitlines()[1:])
+    (ROOT / 'manifests/PDP10-C99-DUAL-COMPILER-20261201-v9.tsv').read_text().splitlines()[1:])
 C99_HEADER_PROBES = frozenset('tests/semantic/c99/c99-'+name+'-v1.c' for name in
     ('float-limits','stddef','stdarg','stdbool-iso646','stdint','ucn-literal'))
 
