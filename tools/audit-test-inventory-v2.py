@@ -384,7 +384,7 @@ def audit():
     audit_gcc_target_ownership(special, problems)
     # ISO C99 language obligations must remain runnable even when a
     # compiler fails. In particular, do not hide failures as unsupported.
-    c99 = list(rows(ROOT / "manifests/PDP10-C99-DUAL-COMPILER-20261201-v6.tsv"))
+    c99 = list(rows(ROOT / "manifests/PDP10-C99-DUAL-COMPILER-20261201-v7.tsv"))
     by_path = {r["test"]: r for r in matrix}
     for path in duplicates([r["source"] for r in c99]):
         problems.append("duplicate dual C99 source: " + path)

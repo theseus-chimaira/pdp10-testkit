@@ -104,6 +104,9 @@ run_mode()
             "$KCC_TESTKIT_ROOT/tests/semantic/c99/c99-trigraphs-v1.c" \
             "$KCC_TESTKIT_ROOT/tests/semantic/c99/c99-trigraph-order-v1.c" \
             "$KCC_TESTKIT_ROOT/tests/semantic/c99/c99-constraint-valid-types-v1.c" \
+            "$KCC_TESTKIT_ROOT/tests/semantic/c99/c99-ucn-narrow-v1.c" \
+            "$KCC_TESTKIT_ROOT/tests/semantic/c99/c99-ucn-literal-spelling-v1.c" \
+            "$KCC_TESTKIT_ROOT/tests/semantic/regression/kcc-ucn-execution-v66s.c" \
             "$KCC_TESTKIT_ROOT/tests/semantic/c99/c99-limit-arguments-v1.c" \
             "$KCC_TESTKIT_ROOT/tests/semantic/c99/c99-limit-nesting-v1.c" \
             "$KCC_TESTKIT_ROOT/tests/semantic/c99/c99-limit-macro-operations-v1.c" \
@@ -147,6 +150,9 @@ run_mode()
             c99-trigraphs-v1) b=tri66p; stdflag=-Pc99 ;;
             c99-trigraph-order-v1) b=triord66p; stdflag=-Pc99 ;;
             c99-constraint-valid-types-v1) b=constr66q; stdflag=-Pc99 ;;
+            c99-ucn-narrow-v1) b=ucnn66s; stdflag=-Pc99 ;;
+            c99-ucn-literal-spelling-v1) b=ucnsp66s; stdflag=-Pc99 ;;
+            kcc-ucn-execution-v66s) b=ucnex66s; stdflag=-Pc99 ;;
             c99-limit-arguments-v1) b=lim066r; stdflag=-Pc99 ;;
             c99-limit-nesting-v1) b=lim166r; stdflag=-Pc99 ;;
             c99-limit-macro-operations-v1) b=lim266r; stdflag=-Pc99 ;;

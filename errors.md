@@ -220,6 +220,23 @@ after its recorded repair/oracle transitions, not a full-suite
 pass claim. GCC's active repair priorities are tracked in
 pdp10-gcc/gccerrors.md.
 
+## KCC v66s UCN literal conversion (2026-12-01)
+
+KCC fb0641e: narrow UCN mapping by target byte width, wide code points,
+shared syntax validation in lexer and #if. Focused KCC 176/176,
+GCC 264/308; 44 GCC policy_fail for out-of-range UCN (warning,
+not rejection; diagnostic present). Five new shared sources and one
+KCC-specific execution mapping fixture. Shared manifest v7 70 sources,
+4620 cells. Final KCC shared replay 1518/1540, exactly 22 identifier
+UCN compile failures, no runtime failure/ICE/unexpected success.
+Exact ledgers PDP10-C99-UCN-LITERALS-20261201-v66s.tsv and
+PDP10-C99-KCC-REPLAY-20261201-v66s.tsv. Guard 1498/1498, policy 282/282
+and 673 controls; 124 phase identities, both linkage suites 24/24,
+180 constraint and 40 limit checks. UCN diagnostics/width mapping 40/40.
+C-SIX source-format identity passes with explicit header include path.
+Native DXRs 5/5 validate; native execution/peak RAM unverified.
+Evidence $HOME/tmp/kcc-ucn-v66s-20261201-v1.0C0hc1.
+
 ## KCC v66r translation limits (2026-12-01)
 
 KCC 9a8f4e8: 127 macro parameters, 63 conditional groups, full ABI call

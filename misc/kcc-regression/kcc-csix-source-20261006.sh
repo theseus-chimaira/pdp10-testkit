@@ -34,6 +34,7 @@ int main(void) { return braces(lower_name) == '{' && lower_name==17 ? 0 : 1; }
 EOF
 
 cp "$testkit/tests/semantic/c99/c99-trigraph-order-v1.c" "$work/ascii/Tri.C"
+cp "$testkit/tests/semantic/regression/kcc-ucn-execution-v66s.c" "$work/ascii/Ucn.C"
 # An include directive at physical EOF must not be replayed as a character.
 printf '??=include "Tail.H"\n' > "$work/ascii/End.C"
 printf 'int main(void) ??< return 0; ??>\n' > "$work/ascii/Tail.H"
@@ -122,7 +123,7 @@ def csix_s6rec(data):
             out += hostword(w)
     return bytes(out)
 
-for name in ('Main.C', 'Case.H', 'Tri.C', 'End.C', 'Tail.H'):
+for name in ('Main.C', 'Case.H', 'Tri.C', 'End.C', 'Tail.H', 'Ucn.C'):
     data = (srcdir / name).read_bytes()
     (packdir / name).write_bytes(packed_ascii(data))
     (sixdir / name).write_bytes(csix_s6rec(data))
@@ -138,7 +139,7 @@ cpp_src='cc.c ccasmb.c ccdata.c ccerr.c ccout.c ccpp.c ccppout.c ccsym.c ccsrc.c
 
 # Verify the real converter against the independent word encoder, including
 # trigraphs straddling a SIXBIT word boundary and the generated line break.
-for name in Main.C Case.H Tri.C End.C Tail.H; do
+for name in Main.C Case.H Tri.C End.C Tail.H Ucn.C; do
     "$CSIX" -e "$work/ascii/$name" "$work/actual.s6rec"
     cmp "$work/csix/$name" "$work/actual.s6rec"
     "$CSIX" -e -p "$work/packed/$name" "$work/actual-packed.s6rec"
@@ -155,13 +156,13 @@ run_one()
     out=$4
     (
         cd "$dir"
-        "$work/bin/kcpp" "$dialect" -O -x=pdp6 -m=gas -I. "$source" > "$out"
+        "$work/bin/kcpp" "$dialect" -O -x=pdp6 -m=gas -I. -I"$PDP10_PREFIX/lib/kcc/include" "$source" > "$out"
     )
 }
 
 # All inputs have the same basenames and physical line numbers. Token
 # streams include spelling, file and line provenance, not just output text.
-for pair in 'Main.C -Pgnu99' 'Tri.C -Pc99' 'Tri.C -Pgnu99' 'End.C -Pc89' 'End.C -Pc99'; do
+for pair in 'Main.C -Pgnu99' 'Tri.C -Pc99' 'Tri.C -Pgnu99' 'End.C -Pc89' 'End.C -Pc99' 'Ucn.C -Pc99'; do
     set -- $pair
     for format in ascii packed csix; do
         run_one "$work/$format" "$1" "$2" "$work/$format.kpt"
@@ -170,7 +171,7 @@ for pair in 'Main.C -Pgnu99' 'Tri.C -Pc99' 'Tri.C -Pgnu99' 'End.C -Pc89' 'End.C 
     cmp "$work/ascii.kpt" "$work/csix.kpt"
     # Also compare the integrated compiler output for all three encodings.
     for format in ascii packed csix; do
-        (cd "$work/$format"; "$PDP10_PREFIX/bin/kcc" "$2" -n -x=pdp6 -m=gas -I. -S "$1" -o "$work/$format.s")
+        (cd "$work/$format"; "$PDP10_PREFIX/bin/kcc" "$2" -n -x=pdp6 -m=gas -I. -I"$PDP10_PREFIX/lib/kcc/include" -S "$1" -o "$work/$format.s")
     done
     cmp "$work/ascii.s" "$work/packed.s"
     cmp "$work/ascii.s" "$work/csix.s"
