@@ -34,6 +34,24 @@ KGEN 61203, KOPT 28547. These are historical measurements, not a new
 measurement of e3d97f9. Native execution on a 256K configuration passed
 the documented limited probes; 64K execution and peak memory are open.
 
+## C99 digraph and macro repair (2026-12-01, v66j)
+
+KCC 63553a1: all six digraphs in C99 and extension modes; exact spelling
+retained in stringization and pasting. Strict C89 mode remains unchanged.
+Upstream paste2.c initially failed 22/22 due to existing macro empty
+argument counting and recursive re-expansion of pasted active names.
+Both compiler defects fixed. Unchanged imported c99-digraph-1.c,
+digraphs.c and paste2.c now enabled in all 22 legal KCC profiles.
+New strict C99 regression kcc-c99-digraphs-v66j.c 22/22. Selected
+preprocessor/header guard 250/250; policy 282/282, 673 negative
+controls; phase identity 88/88. Text -E round-trip and dialect checks
+and three invalid macro controls pass. Inventory and ownership zero
+errors. 88 additional KCC cells (43490 -> 43578); GCC unchanged.
+Native images validate, KCC/KCPP +142 words, other phases unchanged.
+No BSS growth. Tested 73-file installation staged, not shared installed.
+Evidence: $HOME/tmp/kcc-digraph-v66j-20261201-v1.KrUQhn.
+Full sweep and separate stale-test purge remain outstanding.
+
 ## Portable unsupported scope replay (2026-12-01, v66i)
 
 KCC 3adb42c and testkit b7f41e38: 442 exact cells across 21 sources,
