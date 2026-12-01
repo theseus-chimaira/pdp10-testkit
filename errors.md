@@ -34,6 +34,53 @@ KGEN 61203, KOPT 28547. These are historical measurements, not a new
 measurement of e3d97f9. Native execution on a 256K configuration passed
 the documented limited probes; 64K execution and peak memory are open.
 
+## GCC phase acceptance and extended-link recovery (2026-12-01)
+
+GCC fb6aba46, DAIMOS host tools c0fd9d07. Restore the documented
+host-only DOBJ2 and sparse P10X1 fixed-address linker in the
+authoritative integrated tools/host tree. The historical standalone
+pdp10-tools repository was unavailable. Preserve DOBJ1/DOBJ3 and
+legacy DXR/XIP paths; reject DOBJ2 in local linking/folding and
+DOBJ3 in P10X1. No native tool, DAIMOS kernel, guest image or DXR
+format change. Extended placement uses existing object buffers,
+with a transient two-bit-per-word DOBJ2 overlap validator.
+
+The existing extended exact16 fixture exposed a GCC O2 caller-save
+timeout: separate single-register restore used C byte displacement
+instead of the PDP-10 RTL word displacement within a paired save
+slot. Correct the offset in setup_save_areas, preserving DMOVEM.
+All 20 exact16 profiles pass on SIMH and KLH10.
+
+27 focused suites pass staged and after a clean out-of-tree GCC
+build and installation. All 19 registered GCC global suites,
+DOBJ2, P10X1, paging/ISA, DOBJ1, DOBJ3, DAS WORD36 and XIP checks
+pass. Installed logs contain 105 SIMH and 105 KLH10 extended
+execution observations and 32 local wide-integer observations.
+244 adjacent local guards (208 pass, 36 compile_only) match before,
+staged and installed assembly byte-for-byte; 148 measured image/BSS
+pairs unchanged. Local reference DXR matches the prior linker.
+Host-only tests were repeated with the proper integrated source
+root and without the target COMPILER_PATH contaminating host cc.
+
+Installed compiler SHA256:
+54cda05f465c43224590f6b68f8f593c02ef020bb7aed7f0d4f01a9c88b87e46.
+Installed dlink SHA256:
+b62f6c40121099c8c53882409abab07e7e7b43f0d9527e8ddfdd76a2e56690d4.
+
+Full GCC matrix admission dry run: 92611 cells, 44 profiles,
+no missing sources or profile-kind errors. Inventory and ownership
+audits pass. Freeze manifest pins implementation revisions, matrix
+inputs and 77 installed files. Ready for the fresh full GCC sweep;
+no full sweep executed in this increment. The historical 1317-key
+reconciliation remains cumulative, not a simultaneous replay.
+Huge code model, broader extended runtime, raw Unicode input,
+general C99 conformance and peak RAM/speed are not claimed.
+
+Evidence: PDP10-GCC-P10X-ACCEPTANCE-20261201-v1.tsv,
+PDP10-GCC-CALLER-SAVE-GUARDS-20261201-v1.tsv and
+PDP10-GCC-SWEEP-FREEZE-20261201-v1.tsv under manifests/.
+Raw evidence and backups: $HOME/tmp/p10x-recovery-v1.hvULZw.
+
 ## Mixed GCC/KCC C99 linkage and extended prerequisites (2026-12-01)
 
 Installed GCC 41fad5df (ledger 43318a7d), KCC f0e89fd.
