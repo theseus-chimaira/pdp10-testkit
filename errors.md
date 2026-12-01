@@ -34,6 +34,45 @@ KGEN 61203, KOPT 28547. These are historical measurements, not a new
 measurement of e3d97f9. Native execution on a 256K configuration passed
 the documented limited probes; 64K execution and peak memory are open.
 
+## GCC constant array row stride and failure reconciliation (2026-12-01)
+
+Compiler 41fad5df. The constant-subscript MD_ARRAY_OFFSET path
+treated an array-valued element smaller than one word as a single
+native scalar byte. For a three-char row it added nine unwanted
+bits per row, making direct stores disagree with the declared
+row extent and pointer arithmetic. Array-valued elements now
+retain their laid-out extent; scalar and record padding policies
+are unchanged.
+
+The remaining shared c99-address-array-function-v1.c cohort
+reproduced 36 run_fail and eight timeout outcomes on the installed
+compiler. All 44 pass staged and installed. New native-row-stride
+regression: 44 run_fail -> 44 pass, including static relocations,
+automatic and global arrays, indirect dynamic subscripts, char
+and short rows, three-dimensional arrays and neighboring fields.
+All 88 installed assemblies match the tested candidate.
+428 adjacent guards pass before and after, all assembly-identical.
+Measured target image deltas -5..0 words, guard image unchanged,
+all measured BSS unchanged. Inventory and ownership audits pass.
+
+Reconciliation of distinct GCC matrix failure keys in dated
+20261201 C99 candidate/after/status manifests and GCC staged
+failure manifests with test/machine/compiler/profile/kind columns:
+1317 keys, 1273 matched earlier successful installed evidence
+with current source hash, 44 required replay. The remaining 44
+now pass. Preserve historical observations; this is not a fresh
+simultaneous replay of the 1317 keys, all manifests, or the full
+testkit. Separate-TU acceptance remains in its own manifests.
+The new 44-cell regression is separate.
+
+Installed cc1 SHA256:
+dca9a70f8b3b2f80e140792c17f62f23e27fcf2d9af64568c88d01c858265b17.
+Evidence: manifests/PDP10-GCC-C99-NATIVE-ROW-STRIDE-20261201-v1.tsv
+and PDP10-GCC-FAILURE-RECONCILIATION-20261201-v1.tsv.
+Raw evidence: $HOME/tmp/gcc-residual-v1.9URC66.
+No full sweep, extended-section execution, arbitrary nonnative
+row layout, peak RAM or speed claim.
+
 ## GCC C99 UCN identifiers and original failure queue closure (2026-12-01)
 
 Compiler bb56d4a7. The lexer validates C99 Annex D identifier ranges
