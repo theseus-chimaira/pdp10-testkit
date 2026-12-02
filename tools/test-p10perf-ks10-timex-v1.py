@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""Exercise original DSKFA TIMEX timer and APR/PI vector on private v10.
+
+The original interval literal is configurable for a short smoke test.
+The original ITRCLK prologue executes, then halts instead of returning
+to the diagnostic. This is an event/count test, not full ROM replay
+or execution of the original ITRCLK arithmetic.
+"""
+import argparse
+import importlib.util
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--rtl", required=True, type=Path)
+    parser.add_argument("--extraction", required=True, type=Path)
+    parser.add_argument("--evidence", required=True, type=Path)
+    parser.add_argument("--verilator", default="verilator")
+    parser.add_argument("--verilator-root", type=Path)
+    parser.add_argument("--milliseconds", type=int, default=4)
+    args = parser.parse_args()
+    assert 2 <= args.milliseconds <= 1000
+    assert not list(args.evidence.iterdir())
+    base_path = Path(__file__).with_name("test-p10perf-ks10-rtl-v2.py")
+    spec = importlib.util.spec_from_file_location("rtl", base_path)
+    base = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(base)
+    tool_path = Path(os.environ["PDP10_PREFIX"])/"bin/p10perf-dskfa-v2"
+    from importlib.machinery import SourceFileLoader
+    spec = importlib.util.spec_from_loader("dskfa", SourceFileLoader("dskfa", str(tool_path)))
+    tool = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tool)
+    source, entries, digest = tool.load(args.extraction)
+    row = next(r for r in entries.values() if r["case"] == 5)
+    loop = tool.loop(source, row, "cache_allowed")
+    start = int(loop["code_address"], 8)
+    words = [int(w, 8) for w in loop["words"]]
+    # Original DSKFA listing 738--740, 808--815, 853--860.
+    # A shorter interval modifies only literal 031037.
+    memory = {
+        0o42: 0o264000030730, 0o421: 0o255000000000,
+        0o600: 0o520000000000, 0o614: 0o520030520031,
+        0o616: 0o000000520035, 0o617: 0o520036000000,
+        0o100: 0o701200020000, 0o101: 0o400140000000,
+        0o102: 0o201400000000, 0o103: 0o700600010000,
+        0o104: 0o254000030705, 0o105: 0,
+        0o30705: 0o700200060040, 0o30706: 0o702640031037,
+        0o30707: 0o700340000040, 0o30710: 0o254000030707,
+        0o30711: 0o700200120061, 0o30712: 0o700600012300,
+        0o30713: 0o254000035104,
+        0o31037: args.milliseconds << 12,
+        0o30730: 0, 0o30731: 0o700240000000,
+        0o30732: 0o606000000020, 0o30733: 0o254000030736,
+        0o30734: 0o700200020021, 0o30735: 0o254520030730,
+        0o30736: 0o700200020041, 0o30737: 0o700600000400,
+        0o30740: 0o254200000000,
+    }
+    memory.update({start+i:w for i,w in enumerate(words)})
+    bench = base.BENCH.replace("always #10 clk=~clk;", "always #18.75 clk=~clk;")
+    bench = bench.replace(".cslTIMEREN(1'b0)", ".cslTIMEREN(1'b1)")
+    bench = bench.replace(".cslCACHEEN(1'b0)", ".cslCACHEEN(1'b1)")
+    # PI10 issues WRU even for internal APR requests. No external
+    # device responds, so the existing NXD timeout supplies zero.
+    # Do not acknowledge or invent a vector. Other I/O is still fatal.
+    bench = bench.replace("(bus.busADDRO[10] && !cir_read)",
+        "(bus.busADDRO[10] && !cir_read && (bus.busADDRO & 36'o737777777777)!=36'o005301000000)")
+    a = bench.index("      if (cpu.clkenEX && cpu.uDROM.loadIR)")
+    b = bench.index("    end\n    if (!rst && cpu.clkenCR)",a)
+    bench = bench[:a] + r"""
+      if (cpu.memory_rejected || cpu.uMOS.refresh_error)
+        $fatal(1,"memory/refresh rejected: tick=%0d u=%04o pc=%06o vma=%012o bus=%012o flags=%b refresh=%b start=%b consume=%b abort=%b pending=%b ready=%b sweep=%b wait=%b req=%b raw=%b ack=%b",phase_count,cpu.uUSEQ.uSTACK.currADDR,pc,cpu.vmaREG,bus.busADDRO,cpu.pageFLAGS,cpu.uMOS.refresh_error,cpu.uHISTMEM.start,cpu.uHISTMEM.consume,cpu.uHISTMEM.abort_mem,cpu.uHISTMEM.pending,cpu.uHISTMEM.ready,cpu.uHISTMEM.sweep,cpu.adapter_wait,cpu.adapter_request,cpu.raw_request,cpu.adapter_ack);
+      if (bus.busREQO && (bus.busADDRO & 36'o737777777777)==36'o005301000000) begin
+        if (bus.busACKI) $fatal(1,"unexpected external WRU acknowledgement");
+        wru_clocks=wru_clocks+1;
+      end
+      if (cpu.timerINTR && !last_timer)
+        $display("TICK %0d u=%04o pc=%06o pending=%b ready=%b",phase_count,cpu.uUSEQ.uSTACK.currADDR,pc,cpu.uHISTMEM.pending,cpu.uHISTMEM.ready);
+      last_timer=cpu.timerINTR;
+      if (cpu.uMOS.refresh_active &&
+          (cpu.mos_grant || cpu.uMOS.command || cpu.mos_ack))
+        $fatal(1,"MOS operation during refresh");
+      if (cpu.clkenEX && cpu.uDROM.loadIR) begin
+        if (cpu.dbus==36'oLOOPWORD) begin
+          if (groups==0) first_clock=phase_count;
+          groups=groups+1;
+        end else if (cpu.dbus==36'o344400035104)
+          closes=closes+1;
+        else if (cpu.dbus==36'o254200000000)
+          handler_halts=handler_halts+1;
+      end
+      // PI50 fetches the interrupt instruction without LOAD IR.
+      if (cpu.clkenEX && cpu.uUSEQ.uSTACK.currADDR==12'o3677) begin
+        if (groups==0 || cpu.vmaREG[18:35]!=18'o42 ||
+            cpu.adapter_data!=36'o264000030730)
+          $fatal(1,"unexpected interrupt vector vma=%012o data=%012o",
+                 cpu.vmaREG,cpu.adapter_data);
+        if (vectors==0) vector_clock=phase_count;
+        vectors=vectors+1;
+        $display("VECTOR %0d pc=%06o",phase_count,pc);
+      end
+""" .replace("LOOPWORD","%012o"%words[0]) + bench[b:]
+    bench = bench.replace("integer n=0, phase_count=0, t_count=0;",
+                          "integer n=0, phase_count=0, t_count=0;\n"
+                          "  integer groups=0, closes=0, vectors=0, first_clock=0, vector_clock=0, wru_clocks=0, handler_halts=0;\n  reg last_timer=0;")
+    bench = bench.replace('if (n>5000)', 'if (n>20000000)')
+    bench = bench.replace("#20000000;", "#%d;" % ((2*args.milliseconds+10)*1000000))
+    a = bench.index('    $display("FINAL HALT')
+    b = bench.index("    $finish;",a)
+    bench = bench[:a] + r"""
+    if (vectors!=1 || groups<1 || vector_clock<=first_clock || wru_clocks<1 || handler_halts!=1)
+      $fatal(1,"timer vector/handler not reached vectors=%0d groups=%0d halts=%0d wru=%0d pc=%06o saved=%012o",vectors,groups,handler_halts,wru_clocks,pc,mem[18'o30730]);
+    if (mem[18'o30730][18:35] < 18'o35104 ||
+        mem[18'o30730][18:35] > 18'o36000)
+      $fatal(1,"saved PC outside timing loop");
+    $display("TIMER PASS groups=%0d closes=%0d cc=%0d saved=%012o first=%0d vector=%0d wru=%0d",
+      groups,closes,cpu.uRAMFILE.ram[8],mem[18'o30730],first_clock,vector_clock,wru_clocks);
+""" + bench[b:]
+    rtl = args.rtl.resolve()
+    cpu = rtl / "fpga/ks10/cpu"
+    rom = rtl / "microcode/V130R1/cram4k.mcr"
+    env = os.environ.copy()
+    if args.verilator_root:
+        env["VERILATOR_ROOT"] = str(args.verilator_root.resolve())
+    tmp = Path(env.get("TMPDIR") or (Path.home() / "tmp"))
+    tmp.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="p10perf-ks10-timex-v1.",dir=tmp) as name:
+        d=Path(name)
+        for kind in ("crom","drom"):
+            argv=["gawk"] + (["-v","SERIALNUM=2020"] if kind=="crom" else [])
+            with (d/(kind+"-v1.dat")).open("w") as stream:
+                subprocess.run([*argv,"-f",str(cpu/"useq"/(kind+".awk")),str(rom)],
+                               stdout=stream,check=True)
+        b=d/"timer-v1.sv"
+        b.write_text(bench,encoding="ascii")
+        fixture=d/"timer-v1.mem"
+        fixture.write_text("".join("@%x\n%09x\n"%(a,w) for a,w in sorted(memory.items())),encoding="ascii")
+        files=[rtl/"fpga/ks10/ks10bus.sv",*sorted(cpu.glob("*.v")),
+               *sorted(cpu.glob("*.sv")),*sorted((cpu/"useq").glob("*.v")),b]
+        build=subprocess.run([args.verilator,"--binary","--timing","-Wno-fatal",
+            "--top-module","tb","-j","2","--Mdir",str(d/"obj-v1"),
+            "-I"+str(cpu),"-I"+str(cpu/"useq"),"-DCLKFRQ=6666667",
+            '-DCROM_DAT="'+str(d/"crom-v1.dat")+'"','-DDROM_DAT="'+str(d/"drom-v1.dat")+'"',
+            *map(str,files)],cwd=d,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+        (args.evidence/"build-v1.txt").write_text(build.stdout,encoding="utf-8")
+        build.check_returncode()
+        proc=subprocess.run([str(d/"obj-v1/Vtb"),"+historical-speed","+fixture="+str(fixture)],
+                            cwd=d,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+        (args.evidence/"events-v1.txt").write_text(proc.stdout,encoding="ascii")
+        print(proc.stdout,end="")
+        proc.check_returncode()
+        line=next(l for l in proc.stdout.splitlines() if l.startswith("TIMER PASS "))
+        values=dict(x.split("=") for x in line.split()[2:])
+        pc=int(values["saved"],8)&0o777777
+        cc=int(values["cc"])
+        groups=int(values["groups"])
+        expected=cc*loop["groups_per_loop"]+pc-start
+        assert abs(groups-expected)<=1,(groups,expected)
+        assert abs(int(values["closes"])-cc)<=1
+        ns=(int(values["vector"])-int(values["first"]))*150
+        assert abs(ns-args.milliseconds*1000000) < 1100000,(ns,args.milliseconds)
+        report={"schema":"p10perf-ks10-timex-v1","calibrated":False,
+                "interval_ms":args.milliseconds,"observed_ns":ns,
+                "iterations":expected,"fetched_groups":groups,"saved_pc":"%06o"%pc,
+                "extraction_sha256":digest}
+        if args.milliseconds==1000:
+            report["itrclk_raw_ns"]=tool.itrclk(row,"cache_allowed",start,cc,pc)
+        (args.evidence/"summary-v1.json").write_text(json.dumps(report,indent=2)+"\n",encoding="ascii")
+        print(json.dumps(report,sort_keys=True))
+
+
+if __name__=="__main__":
+    main()
