@@ -32,13 +32,17 @@ def main():
     env = dict(reg.ENV, P10RUN_NATIVE_RUNNER=args.backend, P10PERF_AAP_V2="1")
     env.pop("P10PERF_AAP_V1", None)
 
-    # DST19 -> DST19B adds 50 ns for the negative-dividend path.
-    # Preserve the pre-correction baseline explicitly for verification.
-    for a, b, old in (
-        (17, 3, 19870), (-17, 3, 20470),
-        (17, -3, 26470), (-17, -3, 26670),
-        (18, 3, 20220), (-18, 3, 20820),
-        (1, 3, 19820), (-1, 3, 20420),
+    # Prior scheduler cost includes the corrected DST19B delay.
+    # Preserve the measured change from operand-dependent carry timing.
+    for a, b, old, carry_delta in (
+        (17, 3, 19870, 3455),
+        (-17, 3, 20520, 3355),
+        (17, -3, 26470, 21830),
+        (-17, -3, 26720, 21800),
+        (18, 3, 20220, 3470),
+        (-18, 3, 20870, 4080),
+        (1, 3, 19820, 2100),
+        (-1, 3, 20470, 2700),
     ):
         q = abs(a) // abs(b) * (-1 if (a < 0) != (b < 0) else 1)
         remainder = a - q * b
@@ -65,19 +69,19 @@ rem: .word 0
                       stop="HALT", env=env)
         profile = perf.read_report(out / "guest.report.txt")
         assert profile["opcodes"]["230"] == {
-            "intervals": 1, "ticks": old + (50 if a < 0 else 0)
+            "intervals": 1, "ticks": old + carry_delta
         }, (tag, profile)
 
     # Exactly representable operands, including normalization to zero
     # and the same divide correction path in FDV.
     for i, (op, opcode, a, b, expected, ticks) in enumerate((
-        ("fad", "140", 0o201400000000, 0o202400000000, 0o202600000000, 11226),
-        ("fsb", "150", 0o202400000000, 0o201400000000, 0o201400000000, 11975),
-        ("fmp", "160", 0o201600000000, 0o202400000000, 0o202600000000, 15801),
-        ("fdv", "170", 0o202600000000, 0o202400000000, 0o201600000000, 20101),
-        ("fdv", "170", -0o202600000000, 0o202400000000, -0o201600000000, 20701 + 50),
-        ("fad", "140", 0o201400000000, 0o200400000000, 0o201600000000, 11426),
-        ("fsb", "150", 0o201400000000, 0o201400000000, 0, 11200),
+        ("fad", "140", 0o201400000000, 0o202400000000, 0o202600000000, 11241),
+        ("fsb", "150", 0o202400000000, 0o201400000000, 0o201400000000, 12645),
+        ("fmp", "160", 0o201600000000, 0o202400000000, 0o202600000000, 16201),
+        ("fdv", "170", 0o202600000000, 0o202400000000, 0o201600000000, 21306),
+        ("fdv", "170", -0o202600000000, 0o202400000000, -0o201600000000, 23566),
+        ("fad", "140", 0o201400000000, 0o200400000000, 0o201600000000, 11441),
+        ("fsb", "150", 0o201400000000, 0o201400000000, 0, 11870),
     )):
         tag = "float-%s-%d" % (op, i)
         source = reg.fixture(tag + "-timing-v1", """
@@ -100,6 +104,32 @@ got: .word 0
         assert profile["opcodes"][opcode] == {
             "intervals": 1, "ticks": ticks
         }, (tag, profile)
+    # Same instruction and memory layout, different carry propagation.
+    costs = []
+    for tag, a in (("short", 0), ("long", (1 << 30) - 1)):
+        source = reg.fixture("add-carry-" + tag + "-v1", """
+.text
+.globl __start
+.globl got
+__start:
+    move 1,left
+    move 2,right
+    add 1,2
+    movem 1,got
+    jrst 4,0
+.data
+left: .word 0%o
+right: .word 1
+got: .word 0
+""" % a)
+        out = reg.run("add-carry-" + tag, "pdp6", "aap", source,
+                      ("got=%o" % (a + 1),), stop="HALT", env=env)
+        costs.append(perf.read_report(out / "guest.report.txt")
+                     ["opcodes"]["270"]["ticks"])
+    # Thirty carry stages end at 600 ns + 25 ns pulse + 25 ns
+    # completion. No-carry completion is 40 + 25 ns.
+    assert costs == [5925, 6510], costs
+    assert costs[1] - costs[0] == 650 - 65
     print("PDP-6 arithmetic timing regression: PASS")
     print("Evidence:", reg.WORK)
 

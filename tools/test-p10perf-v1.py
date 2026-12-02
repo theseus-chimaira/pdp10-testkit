@@ -59,8 +59,8 @@ got: .word 0
     off = run("p10perf-off", source, ("got=25",), plain, stop="HALT")
     a = perf.read_report(first)
     assert a == perf.read_report(second)
-    assert a["intervals"] == 8 and a["ticks"] == 40800
-    assert a["opcodes"]["271"] == {"intervals": 3, "ticks": 14532}
+    assert a["intervals"] == 8 and a["ticks"] == 40700
+    assert a["opcodes"]["271"] == {"intervals": 3, "ticks": 14607}
     assert a["opcodes"]["367"]["intervals"] == 3
     assert "P10PERF_" not in off.read_text()
     assert (first.parent / "guest.dxr").read_bytes() == (
@@ -119,8 +119,8 @@ last: .word 0
     for i, bad in enumerate((
         original.replace("result=PASS", "result=FAIL"),
         original.replace("P10PERF_END_V1", ""),
-        original.replace("271 3 14532", "271 4 14532"),
-        original.replace("P10PERF_END_V1", "P10PERF_OP_V1 271 3 14532\nP10PERF_END_V1"),
+        original.replace("271 3 14607", "271 4 14607"),
+        original.replace("P10PERF_END_V1", "P10PERF_OP_V1 271 3 14607\nP10PERF_END_V1"),
         original.replace("P10PERF_END_V1", "P10PERF_INVALID_V1 ERROR\nP10PERF_END_V1"),
         limit.read_text(), off.read_text(),
     )):
@@ -142,7 +142,7 @@ last: .word 0
     cli("compare", first, second, "--same-workload")
     cli("compare", first, second, expected=2)
     regressed = reg.WORK / "slower-profile-v1.txt"
-    regressed.write_text(original.replace("8 40800", "8 40801")
+    regressed.write_text(original.replace("8 40700", "8 40701")
                          .replace("201 1 3971", "201 1 3972"))
     cli("compare", first, regressed, "--same-workload", expected=1)
     cli("compare", first, regressed, "--same-workload", "--max-regression-pct", "1")
