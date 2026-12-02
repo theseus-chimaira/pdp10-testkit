@@ -1,0 +1,234 @@
+#!/usr/bin/env python3
+"""Run original finite DSKFA loop bodies with real executive paging.
+
+The v5 prepared CPU includes cache and nominal split MOS timing.
+This is not the full original timer-driven diagnostic or a calibration.
+"""
+import argparse
+import importlib.machinery
+import importlib.util
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+
+
+def module(path, name):
+    loader = importlib.machinery.SourceFileLoader(name, str(path))
+    spec = importlib.util.spec_from_loader(name, loader)
+    result = importlib.util.module_from_spec(spec)
+    loader.exec_module(result)
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    prefix = Path(os.environ["PDP10_PREFIX"])
+    parser.add_argument("--rtl", type=Path, required=True)
+    parser.add_argument("--extraction", type=Path, required=True)
+    parser.add_argument("--tool", type=Path, default=prefix / "bin/p10perf-dskfa-v1")
+    parser.add_argument("--analyzer", type=Path, default=prefix / "bin/p10perf-ks10-seq-v2")
+    parser.add_argument("--verilator", default="verilator")
+    parser.add_argument("--verilator-root", type=Path)
+    parser.add_argument("--evidence", type=Path)
+    parser.add_argument("--cases", default="1,2,3,4,5,6,7,8,9",
+                        help="comma-separated printed cases; both baselines always run")
+    parser.add_argument("--cache-off-control", action="store_true",
+                        help="also run cache off with the same short loop footprint")
+    args = parser.parse_args()
+    tool = module(args.tool, "dskfa")
+    base = module(Path(__file__).with_name("test-p10perf-ks10-rtl-v2.py"), "rtl")
+    source, entries, digest = tool.load(args.extraction)
+    bench = base.BENCH
+    bench = bench.replace("always #10 clk=~clk;", "always #18.75 clk=~clk;")
+    bench = bench.replace("reg ks_speed=0;", "reg ks_speed=0;\n  reg cache_on=0;")
+    bench = bench.replace(".cslCACHEEN(1'b0)", ".cslCACHEEN(cache_on)")
+    bench = bench.replace('ks_speed=$test$plusargs("historical-speed");',
+                          'ks_speed=$test$plusargs("historical-speed");\n'
+                          '    cache_on=$test$plusargs("cache");')
+    bench = bench.replace("cpu.memWAIT | cpu.ioWAIT,", "cpu.adapter_stall | cpu.ioWAIT,")
+    bench = bench.replace("      // Observe all phase-1 clocks", r"""      if (cpu.memory_rejected)
+        $fatal(1,"memory adapter rejected cycle at %04o",cpu.uUSEQ.uSTACK.currADDR);
+      if (cpu.cache_accept)
+        $display("KSHIT %0d %012o",phase_count,cpu.vmaREG);
+      if (cpu.mos_grant || cpu.mos_ack)
+        $display("KSMOS %0d %b %b %b %b %012o",phase_count,cpu.mos_grant,
+          cpu.mos_ack,cpu.adapter_wait,bus.busADDRO[5],bus.busADDRO);
+      // Observe all phase-1 clocks""")
+    # Terminate after the second closing AOJA is fetched, before executing it.
+    # The interval between the two IR loads includes one closing branch and
+    # every word of the following loop body.
+    bench = bench.replace("integer n=0, phase_count=0, t_count=0;",
+                          "integer n=0, phase_count=0, t_count=0, closes=0;\n"
+                          "  reg finished=0;")
+    needle = '      // Observe all phase-1 clocks'
+    assert needle in bench
+    bench = bench.replace(needle, '''      if (cpu.clkenEX && cpu.uDROM.loadIR &&
+          cpu.dbus==36'o344400035104) begin
+        closes=closes+1;
+        if (closes==2) finished=1;
+      end
+''' + needle)
+    bench = bench.replace('if (n>5000)', 'if (n>200000)')
+    a = bench.index('    wait(!halt); wait(halt);')
+    b = bench.index('    $display("KSRTL_END', a)
+    bench = bench[:a] + '''    wait(finished);
+    @(negedge phase[1]);
+    if (cpu.uRAMFILE.ram[8] !== 36'o1)
+      $fatal(1,"wrong AOJA counter %012o",cpu.uRAMFILE.ram[8]);
+    $display("LOOP PASS CC=%012o",cpu.uRAMFILE.ram[8]);
+''' + bench[b:]
+    rtl = args.rtl.resolve()
+    src = rtl / "fpga"
+    cpu = src / "ks10/cpu"
+    rom = rtl / "microcode/V130R1/cram4k.mcr"
+    env = os.environ.copy()
+    if args.verilator_root:
+        env["VERILATOR_ROOT"] = str(args.verilator_root.resolve())
+    tmp = Path(env.get("TMPDIR") or (Path.home() / "tmp"))
+    tmp.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="p10perf-dskfa-rtl-paged-v1.", dir=tmp) as name:
+        d = Path(name)
+        for kind in ("crom", "drom"):
+            argv = ["gawk"] + (["-v", "SERIALNUM=2020"] if kind == "crom" else [])
+            with (d / (kind + "-v1.dat")).open("w") as stream:
+                subprocess.run([*argv, "-f", str(cpu / "useq" / (kind + ".awk")),
+                                str(rom)], stdout=stream, check=True, env=env)
+        b = d / "loop-v1.sv"
+        b.write_text(bench, encoding="ascii")
+        files = [src / "ks10/ks10bus.sv", *sorted(cpu.glob("*.v")),
+                 *sorted(cpu.glob("*.sv")), *sorted((cpu / "useq").glob("*.v")), b]
+        # The prepared v5 core already has the widened native divider.
+        clock_hz = 6666667
+        cmd = [args.verilator, "--binary", "--timing", "-Wno-fatal",
+               "--top-module", "tb", "-j", "2", "--Mdir", str(d / "obj-v1"),
+               "-I" + str(cpu), "-I" + str(cpu / "useq"), "-DCLKFRQ=%d" % clock_hz,
+               '-DCROM_DAT="' + str(d / "crom-v1.dat") + '"',
+               '-DDROM_DAT="' + str(d / "drom-v1.dat") + '"', *map(str, files)]
+        build = subprocess.run(cmd, cwd=d, env=env, stdout=subprocess.PIPE,
+                               stderr=subprocess.STDOUT, text=True)
+        if build.returncode:
+            print(build.stdout)
+            build.check_returncode()
+        results = []
+        # Include both hidden baselines, branch relocation and a
+        # multiword group. Avoid UUO, privileged I/O and mutable
+        # setup-dependent groups until full diagnostic setup is present.
+        selected = {"031050", "031076"}
+        cases = {int(x) for x in args.cases.split(",")}
+        for cache_enabled in (True, False) if args.cache_off_control else (True,):
+            layout = "cache_allowed"
+            mode = "cache-on" if cache_enabled else "cache-off"
+            for address, row in entries.items():
+                if address not in selected and row["case"] not in cases:
+                    continue
+                loop = tool.loop(source, row, layout)
+                start = int(loop["code_address"], 8)
+                words = [int(w, 8) for w in loop["words"]]
+                memory = {int(a, 8): int(w, 8) for a, w in
+                          source["listed_operand_words"].items()}
+                memory[0o35051] = 0  # TIMEX clears TEMP
+                # Minimal KI-style executive identity mapping: page zero,
+                # CACHE page 035 and the next page (closing AOJA at 036000).
+                # EPT begins at physical 0. No user/interrupt setup claimed.
+                memory[0o600] = 0o520000000000
+                memory[0o616] = 0o000000520035
+                memory[0o617] = 0o520036000000
+                memory[0o100] = 0o701200020000  # WREBR 20000
+                memory[0o101] = 0o400140000000  # SETZ 3,
+                memory[0o102] = 0o201400000000  # MOVEI CC,0
+                memory[0o103] = (0o254 << 27) | start
+                memory.update({start + i: w for i, w in enumerate(words)})
+                fixture = d / "fixture-v1.mem"
+                fixture.write_text("".join("@%x\n%09x\n" % (a, w)
+                                           for a, w in sorted(memory.items())), encoding="ascii")
+                trace = d / "trace-v1.txt"
+                with trace.open("w") as stream:
+                    proc = subprocess.run([str(d / "obj-v1/Vtb"), "+historical-speed",
+                                           "+fixture=" + str(fixture)] +
+                                          (["+cache"] if cache_enabled else []), cwd=d, env=env,
+                                          stdout=stream, stderr=subprocess.STDOUT)
+                if proc.returncode:
+                    if args.evidence:
+                        args.evidence.mkdir(parents=True, exist_ok=True)
+                        trace.rename(args.evidence / ("failed-%s-%s-v1.txt" % (mode,address)))
+                        trace = args.evidence / ("failed-%s-%s-v1.txt" % (mode,address))
+                    with trace.open("rb") as stream:
+                        stream.seek(max(0, trace.stat().st_size - 4000))
+                        print(stream.read().decode("ascii", errors="replace"))
+                    proc.check_returncode()
+                profile = json.loads(subprocess.check_output(
+                    [str(args.analyzer), str(d / "crom-v1.dat"), str(trace),
+                     "--fpga-drom", str(d / "drom-v1.dat")], text=True))
+                actual = []
+                closed = False
+                hits = []
+                mos = []
+                with trace.open() as stream:
+                    for line in stream:
+                        if line.startswith("KSIR "):
+                            word, clock, micro, tick = line.split()[1:]
+                            actual.append((int(word, 8), int(clock), int(micro), int(tick)))
+                        elif line.startswith("KSHIT "):
+                            hits.append(int(line.split()[1]))
+                        elif line.startswith("KSMOS "):
+                            _,t,g,a,wready,w,bus = line.split()
+                            mos.append((int(t),int(g),int(a),int(wready),int(w),int(bus,8)))
+                        elif line.startswith("LOOP PASS CC="):
+                            closed = True
+                assert closed and not profile["calibrated"]
+                # Validate the complete fetched instruction stream after
+                # the setup jump; no assumption about instruction timings.
+                i = next(i for i, r in enumerate(actual) if r[0] == memory[0o103])
+                body = actual[i + 1:]
+                assert [r[0] for r in body] == words * 2, (address, len(body), len(words))
+                first, last = body[len(words)-1], body[-1]
+                clocks, micros, ticks = (last[j] - first[j] for j in (1, 2, 3))
+                assert clocks == ticks, (address, clocks, ticks)
+                interval_hits = sum(first[1] <= t < last[1] for t in hits)
+                interval_mos = [r for r in mos if first[1] <= r[0] < last[1]]
+                assert (interval_hits > 0) == cache_enabled, (address, interval_hits)
+                count = loop["groups_per_loop"]
+                # Sampled FPGA T clock is nominally 150 ns, not an
+                # independently calibrated physical KS10 clock.
+                raw_ns = ticks * 150 // count
+                result = {"layout": layout, "rtl_cache_enabled": cache_enabled, "native_t_clock": True, "case": row["case"],
+                          "measurement_address": address, "groups": count,
+                          "phase1_clocks": clocks, "microinstructions": micros,
+                          "fpga_t_samples": ticks, "experimental_raw_ns": raw_ns,
+                          "cache_hits": interval_hits,
+                          "mos_grants": sum(r[1] for r in interval_mos),
+                          "mos_acks": sum(r[2] for r in interval_mos),
+                          "write_grants_before_data": sum(r[1] and r[4] and not r[3] for r in interval_mos)}
+                results.append(result)
+                print(json.dumps(result, sort_keys=True), flush=True)
+                if args.evidence:
+                    args.evidence.mkdir(parents=True, exist_ok=True)
+                    path = args.evidence / ("%s-%s-v1.txt" % (mode, address))
+                    assert not path.exists()
+                    trace.rename(path)
+        # Apply original CALC separately to each cache setting.
+        summary = {}
+        for enabled in (True, False) if args.cache_off_control else (True,):
+            mode = "cache-on" if enabled else "cache-off"
+            raw = {r["measurement_address"]: r["experimental_raw_ns"]
+                   for r in results if r["rtl_cache_enabled"] == enabled}
+            summary[mode] = tool.calculate(entries, raw)
+        output = {"schema": "p10perf-dskfa-rtl-paged-v1", "calibrated": False,
+                  "native_t_clock": True,
+                  "extraction_sha256": digest, "observations": results,
+                  "corrected": summary}
+        if args.evidence:
+            (args.evidence / "summary-v1.json").write_text(
+                json.dumps(output, indent=2) + "\n", encoding="ascii")
+        for mode, rows in summary.items():
+            for r in rows:
+                if r["corrected_ns"] is not None:
+                    print("%s case %3d corrected experimental ns %d" %
+                          (mode, r["case"], r["corrected_ns"]))
+    print("p10perf-dskfa-rtl-paged-v1: PASS")
+
+
+if __name__ == "__main__":
+    main()
