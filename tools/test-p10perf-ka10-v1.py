@@ -204,14 +204,14 @@ got2: .block 1
 .globl got
 __start:
     movei 1,6
-    idivi 1,2
+    idivi 1,0
     movem 1,got
     jrst 4,0
 .data
 got: .word 0
 """)
     u = reg.run("ka10-perf-unsupported", "ka10", "pcjs", unsupported,
-                ("got=3",), stop="HALT", env=env)
+                ("got=6",), stop="HALT", env=env)
     up = profile(u)
     assert not up["complete"] and up["unpriced_intervals"] == 1, up
     assert up["nominal_ns"] == 3830, up
