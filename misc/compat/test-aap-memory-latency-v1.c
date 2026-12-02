@@ -1,11 +1,30 @@
 /* Type 166 call-to-return timing with actual APR and memory bus.
  * DEC F-67 (162,161C), April 1966, table 1-1, no contention. */
 #include "apr.c"
+#include <stdarg.h>
 
 FILE *debugfp;
 int dotrace;
 Channel *rtcchan;
-void trace(char *fmt, ...) { (void)fmt; }
+static Apr *observed;
+static uint64_t ack, rd_restart, wr_restart;
+
+void trace(char *fmt, ...)
+{
+    va_list ap;
+    const char *name;
+    if (!observed || strcmp(fmt, "pulse %s\n"))
+        return;
+    va_start(ap, fmt);
+    name = va_arg(ap, const char *);
+    va_end(ap);
+    if (!strcmp(name, "mc_addr_ack"))
+        ack = observed->pulse_clock;
+    else if (!strcmp(name, "mai_rd_rs"))
+        rd_restart = observed->pulse_clock;
+    else if (!strcmp(name, "mc_wr_rs"))
+        wr_restart = observed->pulse_clock;
+}
 void debug(char *fmt, ...) { (void)fmt; }
 void err(char *fmt, ...) { (void)fmt; abort(); }
 void addtask(Task t) { (void)t; }
@@ -14,14 +33,29 @@ static void call(Apr *apr, Pulse *request, unsigned int delay)
 {
     uint64_t start = apr->pulse_clock;
     unsigned int n;
+    ack = rd_restart = wr_restart = 0;
+    observed = apr;
     apr->sf7 = 1;
     pulse(apr, request, 0);
     for (n = 0; apr->sf7 && n < 100; ++n)
         aprcycle(apr);
+    observed = NULL;
     if (apr->sf7 || apr->pulse_clock - start != delay) {
         fprintf(stderr, "%s: expected %u, got %llu\n", request->n,
                 delay, (unsigned long long)(apr->pulse_clock - start));
         exit(1);
+    }
+    /* The reference call-to-return times are unchanged, but
+     * the ACK and restart are distinct events. */
+    if (request == &mc_rd_rq_pulse || request == &mc_rdwr_rq_pulse) {
+        unsigned int gap = apr->ma < 020 && apr->membus.fmem ? 30 : 2070;
+        assert(ack && rd_restart == start + delay - 50);
+        assert(rd_restart - ack == gap && !wr_restart);
+    } else if (request == &mc_wr_rq_pulse) {
+        assert(ack && wr_restart == start + delay - 50);
+        assert(wr_restart - ack == 70 && !rd_restart);
+    } else {
+        assert(!ack && !rd_restart && wr_restart == start + 215);
     }
 }
 
@@ -97,6 +131,25 @@ int threadmain(int argc, char **argv)
     call(apr, &mc_rd_wr_rs_pulse, 265);
     call(apr, &mc_rd_rq_pulse, 4865);
     assert(apr->c.mb == 012345);
-    puts("AAP Type 166 memory service and bank timing: PASS");
+    /* A write-only cycle can also wait at CMC T5. Delay the
+     * pending CPU restart pulse to exercise that memory-side path. */
+    idle(apr, 4700);
+    apr->c.mb = apr->n.mb = 076543;
+    ack = rd_restart = wr_restart = 0;
+    observed = apr;
+    apr->sf7 = 1;
+    pulse(apr, &mc_wr_rq_pulse, 0);
+    for (i = 0; !ack && i < 100; ++i)
+        aprcycle(apr);
+    assert(ack && !wr_restart && apr->sf7);
+    rempulse(apr, &mc_wr_rs);
+    pulse(apr, &mc_wr_rs, 10000);
+    for (i = 0; apr->sf7 && i < 100; ++i)
+        aprcycle(apr);
+    observed = NULL;
+    assert(!apr->sf7 && wr_restart - ack == 10000);
+    call(apr, &mc_rd_rq_pulse, 4865);
+    assert(apr->c.mb == 076543);
+    puts("AAP Type 166 memory service, handshake and bank timing: PASS");
     return 0;
 }

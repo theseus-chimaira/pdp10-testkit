@@ -48,7 +48,7 @@ static const char *const memory_names[] = {
 
 static uint64_t probe(const char *name, unsigned int op, word a, word b,
                   unsigned int immediate, word expected, word low, int pair,
-                  enum memory_mode mode, unsigned int ticks)
+                  enum memory_mode mode, unsigned int ticks, word initial_low)
 {
     Apr *apr;
     Mem *core, *fast;
@@ -73,7 +73,7 @@ static uint64_t probe(const char *name, unsigned int op, word a, word b,
         aprcycle(apr);
     assert(!apr->pulse);
     *getmemref(&apr->membus, 1, 1, NULL) = a;
-    *getmemref(&apr->membus, 2, 1, NULL) = 0;
+    *getmemref(&apr->membus, 2, 1, NULL) = initial_low;
     *getmemref(&apr->membus, operand, 1, NULL) = b;
     *getmemref(&apr->membus, entry, 1, NULL) =
         instruction(op, 1, immediate ? (unsigned int)b : operand);
@@ -136,6 +136,8 @@ int threadmain(int argc, char **argv)
     enum memory_mode core;
     unsigned int i;
     uint64_t sum_mul = 0, sum_div = 0;
+    uint64_t full_div[2] = {0, 0}, fp[4] = {0, 0, 0, 0};
+    uint64_t full_fp[2] = {0, 0};
     /* Preserve exact logical baselines for all four configurations.
      * The historical class figures are diagnostic, not pass limits. */
     static const struct {
@@ -176,7 +178,7 @@ int threadmain(int argc, char **argv)
         for (i = 0; i < sizeof fixed / sizeof fixed[0]; ++i)
             probe(fixed[i].name, fixed[i].op, fixed[i].left, fixed[i].right,
                   fixed[i].immediate, fixed[i].result, fixed[i].low,
-                  fixed[i].pair, core, fixed[i].ticks[core]);
+                  fixed[i].pair, core, fixed[i].ticks[core], 0);
     /* Sample the full positive 35-bit magnitude range for MUL and
      * signed 36-bit operands for IDIV. These are diagnostic samples,
      * not the unspecified distribution used in the DEC class table.
@@ -192,7 +194,7 @@ int threadmain(int argc, char **argv)
         word low = tail & (F0 - 1);
         int64_t x, y, q, rem;
         sum_mul += probe("MUL-sample", 0224, a, b, 0,
-                         high, low, 1, ALL_FAST, 0);
+                         high, low, 1, ALL_FAST, 0, 0);
         x = (int64_t)random_word();
         y = (int64_t)random_word();
         if (x & F0) x -= (int64_t)FCRY;
@@ -203,7 +205,7 @@ int threadmain(int argc, char **argv)
         rem = x % y;
         sum_div += probe("IDIV-sample", 0230, (word)x & FW,
                          (word)y & FW, 0, (word)q & FW, (word)rem & FW,
-                         1, ALL_FAST, 0);
+                         1, ALL_FAST, 0, 0);
     }
     if (sum_mul != 458704 || sum_div != 629282) {
         fprintf(stderr, "sample cost totals changed: %llu %llu\n",
@@ -212,6 +214,83 @@ int threadmain(int argc, char **argv)
     }
     printf("MUL positive sample mean: %.2f ticks (n=32)\n", sum_mul / 32.0);
     printf("IDIV signed sample mean: %.2f ticks (n=32)\n", sum_div / 32.0);
+    /* Generate a nonzero high dividend word from an independently
+     * known quotient and remainder. Unlike random single-word IDIV,
+     * this exercises the ordinary DIV loop with nontrivial quotients. */
+    for (i = 0; i < 32; ++i) {
+        word d = (random_word() & 0777777777) | 01000000000;
+        word q = (random_word() & 0777777777) | 01000000000;
+        word r = random_word() % d;
+        word n = q * d + r;
+        full_div[0] += probe("DIV-positive-sample", 0234, n >> 35, d,
+                             0, q, r, 1, ALL_FAST, 0, n & (F0 - 1));
+        full_div[1] += probe("DIV-negative-divisor-sample", 0234,
+                             n >> 35, (-d) & FW, 0, (-q) & FW, r,
+                             1, ALL_FAST, 0, n & (F0 - 1));
+    }
+    /* Exact positive floating-point results, with alignment distances
+     * spanning 1--26 bits. All products fit the 27-bit fraction without
+     * rounding; use those exact products as the FDV dividends. */
+    for (i = 0; i < 26; ++i) {
+        unsigned int shift = i + 1;
+        word one = ((word)129 << 27) | ((word)1 << 26);
+        word fraction = ((word)1 << 26) >> shift;
+        word small = ((word)(129 - shift) << 27) | ((word)1 << 26);
+        word difference = ((word)128 << 27) |
+                          (((word)1 << 27) - (fraction << 1));
+        word a = ((random_word() & 63) + 64) << 20;
+        word b = ((random_word() & 63) + 64) << 20;
+        word product = a * b;
+        word pa = ((word)129 << 27) | a;
+        word pb = ((word)129 << 27) | b;
+        word pp = product >= ((word)1 << 53) ?
+                  ((word)130 << 27) | (product >> 27) :
+                  ((word)129 << 27) | (product >> 26);
+        fp[0] += probe("FAD-align-sample", 0140, one, small, 0,
+                       one | fraction, 0, 0, ALL_FAST, 0, 0);
+        fp[1] += probe("FSB-align-sample", 0150, one, small, 0,
+                       difference, 0, 0, ALL_FAST, 0, 0);
+        fp[2] += probe("FMP-exact-sample", 0160, pa, pb, 0,
+                       pp, 0, 0, ALL_FAST, 0, 0);
+        fp[3] += probe("FDV-exact-sample", 0170, pp, pb, 0,
+                       pa, 0, 0, ALL_FAST, 0, 0);
+    }
+    printf("DIV positive/negative divisor totals: %llu %llu (n=32 each)\n",
+           (unsigned long long)full_div[0], (unsigned long long)full_div[1]);
+    printf("FAD/FSB/FMP/FDV totals: %llu %llu %llu %llu (n=26 each)\n",
+           (unsigned long long)fp[0], (unsigned long long)fp[1],
+           (unsigned long long)fp[2], (unsigned long long)fp[3]);
+    /* Unrounded positive full-precision fractions. Independent
+     * integer arithmetic fits in 54 bits, including the division
+     * numerator. F-65 distinguishes FMP/FDV from rounded forms. */
+    for (i = 0; i < 32; ++i) {
+        word a = (random_word() & (((word)1 << 26) - 1)) |
+                 ((word)1 << 26);
+        word b = (random_word() & (((word)1 << 26) - 1)) |
+                 ((word)1 << 26);
+        word pa = ((word)129 << 27) | a;
+        word pb = ((word)129 << 27) | b;
+        word product = a * b;
+        word pp = product >= ((word)1 << 53) ?
+                  ((word)130 << 27) | (product >> 27) :
+                  ((word)129 << 27) | (product >> 26);
+        word pq = a >= b ?
+                  ((word)129 << 27) | ((a << 26) / b) :
+                  ((word)128 << 27) | ((a << 27) / b);
+        full_fp[0] += probe("FMP-full-sample", 0160, pa, pb, 0,
+                            pp, 0, 0, ALL_FAST, 0, 0);
+        full_fp[1] += probe("FDV-full-sample", 0170, pa, pb, 0,
+                            pq, 0, 0, ALL_FAST, 0, 0);
+    }
+    if (full_div[0] != 651342 || full_div[1] != 720377 ||
+        fp[0] != 141427 || fp[1] != 172731 ||
+        fp[2] != 259262 || fp[3] != 415497 ||
+        full_fp[0] != 474834 || full_fp[1] != 643794) {
+        fputs("Expanded arithmetic cost totals changed\n", stderr);
+        return 1;
+    }
+    printf("FMP/FDV full precision totals: %llu %llu (n=32 each)\n",
+           (unsigned long long)full_fp[0], (unsigned long long)full_fp[1]);
     puts("AAP complete instruction reference probes: PASS");
     return 0;
 }
