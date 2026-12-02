@@ -28,6 +28,7 @@ def main():
     perf = load("perf", args.analyzer)
     env = dict(reg.ENV, P10RUN_NATIVE_RUNNER=args.backend, P10PERF_AAP_V2="1")
     env["P10_AAP_INTERLEAVE_V1"] = "0"
+    env.pop("P10PERF_AAP_V3", None)
     env.pop("P10PERF_AAP_V1", None)
     # Values from the current logical scheduler are regression baselines,
     # not assertions about physical PDP-6 instruction execution time.

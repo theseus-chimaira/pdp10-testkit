@@ -394,6 +394,7 @@ phase-suite-ownership-v1	verify	python3	tools/test-phase-suite-ownership-v1.py	h
 exact-failure-selection-v28	verify	python3	tools/test-exact-failure-selection-v28.py	host	yes	120
 optimization-quality-v1	verify	python3	tools/test-optimization-quality-v1.py	host	yes	120
 optimization-quality-v2	verify	python3	tools/test-optimization-quality-v2.py	host	yes	120
+optimization-quality-v3	verify	python3	tools/test-optimization-quality-v3.py	host	yes	120
 gcc-sparse-static-oracle-v60z	verify	python3	tools/gen-gcc-sparse-static-v60z.py	host	yes	120
 gcc-wide-carry-oracle-v60v	verify	python3	tools/gen-gcc-wide-carry-v60v.py	host	yes	120
 gcc-scalar-sf-oracle-v60q	verify	python3	tools/test-gcc-scalar-sf-oracle-v60q.py	host	yes	120
@@ -429,6 +430,7 @@ p10run-backends-v1	compat	python3	tools/test-p10run-backends-v1.py	host	manual	1
 p10perf-v1	compat	python3	tools/test-p10perf-v1.py	host	manual	120
 p10perf-calibration-v2	compat	python3	tools/test-p10perf-calibration-v2.py	host	manual	120
 p10perf-arithmetic-v1	compat	python3	tools/test-p10perf-arithmetic-v1.py	host	manual	120
+p10perf-stack-v1	compat	python3	tools/test-p10perf-stack-v1.py	host	manual	120
 kcc-frame-split-v66w	verify	python3	tools/test-kcc-frame-split-v66w.py	multi-cpu	yes	600
 kcc-inactive-reg-v66x	verify	python3	tools/test-kcc-inactive-reg-v66x.py	host	yes	240
 kcc-generator-compact-v66y	verify	python3	tools/test-kcc-generator-compact-v66y.py	multi-cpu	yes	600
