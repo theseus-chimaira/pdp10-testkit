@@ -150,6 +150,77 @@ int threadmain(int argc, char **argv)
     assert(!apr->sf7 && wr_restart - ack == 10000);
     call(apr, &mc_rd_rq_pulse, 4865);
     assert(apr->c.mb == 076543);
-    puts("AAP Type 166 memory service, handshake and bank timing: PASS");
+    /* Relocation is a processor delay, not part of the bank cycle.
+     * Low accumulator addresses remain unrelocated in user mode. */
+    apr->membus.fmem = fast;
+    apr->ex_user = 1;
+    apr->pr = 0377;
+    apr->rlr = 020;
+    apr->ma = 01000;
+    idle(apr, 4700);
+    *getmemref(&apr->membus, 041000, 1, NULL) = 0123456;
+    call(apr, &mc_rd_rq_pulse, 2850);
+    assert(apr->c.mb == 0123456);
+    call(apr, &mc_rd_rq_pulse, 4700);
+    idle(apr, 4700);
+    apr->c.mb = apr->n.mb = 0765432;
+    call(apr, &mc_wr_rq_pulse, 850);
+    assert(*getmemref(&apr->membus, 041000, 1, NULL) == 0765432);
+    idle(apr, 4700);
+    call(apr, &mc_rdwr_rq_pulse, 2850);
+    apr->c.mb = apr->n.mb = 0123;
+    call(apr, &mc_rd_wr_rs_pulse, 265);
+    assert(*getmemref(&apr->membus, 041000, 1, NULL) == 0123);
+    apr->ma = 2;
+    call(apr, &mc_rd_rq_pulse, 380);
+    apr->ex_user = 0;
+    idle(apr, 4700);
+
+    /* Configure a single pair; reject missing pairs and invalid masks
+     * without changing the existing mapping. Verify every address,
+     * including the underlying bank's physical word offset. */
+    assert(interleavemem(&apr->membus, 1));
+    assert(!interleavemem(&apr->membus, 2));
+    assert(!interleavemem(&apr->membus, 0400));
+    for (i = 0; i < 0100000; ++i) {
+        CMem *bank = (i & 1 ? other : core)->module;
+        unsigned int offset = (i & 037776) | (i >> 14);
+        assert(getmemref(&apr->membus, i, 0, NULL) ==
+               &bank->core[offset]);
+    }
+    assert(getmemref(&apr->membus, 2, 1, NULL) ==
+           &((FMem *)fast->module)->ff[2]);
+    for (i = 0; i < 4; ++i) {
+        static const hword addresses[] = {01000, 01001, 041000, 041001};
+        *getmemref(&apr->membus, addresses[i], 1, NULL) = 0700 + i;
+    }
+    /* Alternating banks are free; a same-bank access waits. */
+    apr->ma = 01000;
+    call(apr, &mc_rd_rq_pulse, 2750);
+    assert(apr->c.mb == 0700);
+    apr->ma = 01001;
+    call(apr, &mc_rd_rq_pulse, 2750);
+    assert(apr->c.mb == 0701);
+    apr->ma = 041001;
+    call(apr, &mc_rd_rq_pulse, 4700);
+    assert(apr->c.mb == 0703);
+    apr->ma = 041000;
+    call(apr, &mc_rd_rq_pulse, 2750);
+    assert(apr->c.mb == 0702);
+    idle(apr, 4700);
+    call(apr, &mc_rdwr_rq_pulse, 2750);
+    apr->c.mb = apr->n.mb = 0777;
+    call(apr, &mc_rd_wr_rs_pulse, 265);
+    assert(*getmemref(&apr->membus, 041000, 1, NULL) == 0777);
+    /* Relocation precedes interleaving, including a change of MA21. */
+    apr->ex_user = 1;
+    apr->ma = 01000;
+    idle(apr, 4700);
+    call(apr, &mc_rd_rq_pulse, 2850);
+    assert(apr->c.mb == 0777);
+    apr->ma = 01001;
+    call(apr, &mc_rd_rq_pulse, 2850);
+    assert(apr->c.mb == 0703);
+    puts("AAP Type 166 memory service, relocation and interleaving: PASS");
     return 0;
 }

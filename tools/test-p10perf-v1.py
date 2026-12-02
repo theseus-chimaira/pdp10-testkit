@@ -32,6 +32,7 @@ def main():
     perf = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(perf)
     env = dict(reg.ENV, P10RUN_NATIVE_RUNNER=args.backend, P10PERF_AAP_V1="1")
+    env["P10_AAP_INTERLEAVE_V1"] = "0"
     env.pop("P10PERF_AAP_V2", None)
     plain = dict(env)
     plain.pop("P10PERF_AAP_V1")
@@ -152,6 +153,32 @@ last: .word 0
     reference = cli("reference").splitlines()
     assert len(reference) == 24
     assert "block_transfer\t1.5+0.8*n\t2.4+1.2*n" in reference
+    # Configuration is part of the timing model, not a comparable
+    # compiler optimization. Execute the same image in both modes.
+    interleave = dict(env, P10_AAP_INTERLEAVE_V1="1")
+    alt = run("p10perf-interleave", source, ("got=25",), interleave,
+              stop="HALT")
+    again = run("p10perf-interleave-repeat", source, ("got=25",),
+                interleave, stop="HALT")
+    b = perf.read_report(alt)
+    assert b == perf.read_report(again)
+    assert b["model"] != a["model"]
+    assert b["intervals"] == a["intervals"] and b["ticks"] < a["ticks"]
+    assert {k: v["intervals"] for k, v in b["opcodes"].items()} == {
+        k: v["intervals"] for k, v in a["opcodes"].items()}
+    assert (alt.parent / "guest.dxr").read_bytes() == (
+        first.parent / "guest.dxr").read_bytes()
+    cli("compare", alt, again, "--same-workload")
+    cli("compare", first, alt, "--same-workload", expected=2)
+    run("p10perf-interleave-blt", blt, ("got=7", "last=13"),
+        interleave, stop="HALT")
+    invalid = subprocess.run(
+        [args.backend, str(first.parent / "guest-batch-v1.txt")],
+        env=dict(env, P10_AAP_INTERLEAVE_V1="invalid"),
+        capture_output=True, text=True)
+    assert invalid.returncode == 125 and "invalid P10_AAP_INTERLEAVE_V1" in invalid.stderr
+    print("Sequential core loop, normal/interleaved ticks:",
+          a["ticks"], b["ticks"])
     print("p10perf aggregate regression: PASS")
     print("Evidence:", reg.WORK)
 
