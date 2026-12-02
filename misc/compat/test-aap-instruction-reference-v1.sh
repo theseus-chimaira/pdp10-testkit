@@ -3,7 +3,7 @@ set -eu
 root=$(CDPATH= cd -- "$(dirname "$0")/../.." && pwd)
 : "${TMPDIR:=$HOME/tmp}"
 mkdir -p "$TMPDIR"
-work=$(mktemp -d "$TMPDIR/aap-memory-latency-v1.XXXXXXXX")
+work=$(mktemp -d "$TMPDIR/aap-instruction-reference-v1.XXXXXXXX")
 trap 'rm -rf "$work"' EXIT HUP INT TERM
 aap=${PDP6_AAP_ROOT:-"$root/../pdp6"}
 cc -std=c99 -D_DEFAULT_SOURCE -O2 -ffunction-sections -fdata-sections \

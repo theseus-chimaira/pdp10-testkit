@@ -38,27 +38,42 @@ static word instruction(unsigned int op, unsigned int ac, unsigned int addr)
     return (word)op << 27 | (word)ac << 23 | addr;
 }
 
+enum memory_mode {
+    ALL_FAST, CORE_CODE_DATA, CORE_CODE, ALL_CORE
+};
+
+static const char *const memory_names[] = {
+    "fast162", "core161c", "core-code-fast-data", "all-core161c"
+};
+
 static uint64_t probe(const char *name, unsigned int op, word a, word b,
                   unsigned int immediate, word expected, word low, int pair,
-                  int corecode, unsigned int ticks)
+                  enum memory_mode mode, unsigned int ticks)
 {
     Apr *apr;
     Mem *core, *fast;
-    unsigned int entry = corecode ? 01000 : 010;
-    unsigned int operand = corecode ? 01010 : 3;
+    unsigned int entry = mode == ALL_FAST ? 010 : 01000;
+    unsigned int operand = mode == CORE_CODE_DATA || mode == ALL_CORE ? 01010 : 3;
     unsigned int i;
+    uint64_t elapsed;
     apr = (Apr *)makeapr(0, NULL);
     core = makecoremem("/dev/null", 040000);
-    fast = makefastmem(0);
+    fast = nil;
     core->poweron(core);
-    fast->poweron(fast);
     attachmem(core, 0, &apr->membus, 0);
-    attachmem(fast, 0, &apr->membus, -1);
+    if (mode != ALL_CORE) {
+        fast = makefastmem(0);
+        fast->poweron(fast);
+        attachmem(fast, 0, &apr->membus, -1);
+    }
+    rtcchan = chancreate(sizeof(RtcMsg), 20);
     apr_set_power(apr, 1);
     aprcycle(apr);
-    while (apr->pulse)
+    for (i = 0; apr->pulse && i < 10000; ++i)
         aprcycle(apr);
+    assert(!apr->pulse);
     *getmemref(&apr->membus, 1, 1, NULL) = a;
+    *getmemref(&apr->membus, 2, 1, NULL) = 0;
     *getmemref(&apr->membus, operand, 1, NULL) = b;
     *getmemref(&apr->membus, entry, 1, NULL) =
         instruction(op, 1, immediate ? (unsigned int)b : operand);
@@ -87,10 +102,23 @@ static uint64_t probe(const char *name, unsigned int op, word a, word b,
                 ticks, (unsigned long long)(second - first));
         exit(1);
     }
+    elapsed = second - first;
     if (ticks)
-        printf("%s\t%s\t%llu\n", name, corecode ? "core161c" : "fast162",
-               (unsigned long long)(second-first));
-    return second - first;
+        printf("%s\t%s\t%llu\n", name, memory_names[mode],
+               (unsigned long long)elapsed);
+    chanfree(apr->clkchan);
+    chanfree(apr->rptchan);
+    chanfree(rtcchan);
+    free(((CMem *)core->module)->filename);
+    free(((CMem *)core->module)->core);
+    free(core->module);
+    free(core);
+    if (fast) {
+        free(fast->module);
+        free(fast);
+    }
+    free(apr);
+    return elapsed;
 }
 
 static uint64_t rng = 166;
@@ -105,27 +133,50 @@ static word random_word(void)
 
 int threadmain(int argc, char **argv)
 {
-    int core;
+    enum memory_mode core;
     unsigned int i;
     uint64_t sum_mul = 0, sum_div = 0;
+    /* Preserve exact logical baselines for all four configurations.
+     * The historical class figures are diagnostic, not pass limits. */
+    static const struct {
+        const char *name;
+        unsigned int op;
+        word left, right;
+        unsigned int immediate;
+        word result, low;
+        int pair;
+        unsigned int ticks[4];
+    } fixed[] = {
+        {"MOVE", 0200, 0, 7, 0, 7, 0, 0, {1981, 8471, 4351, 10350}},
+        {"MOVEI", 0201, 0, 7, 1, 7, 0, 0, {1601, 3971, 3971, 5650}},
+        {"ADD", 0270, 17, 3, 0, 20, 0, 0, {2651, 8661, 5021, 15050}},
+        {"SUB", 0274, 17, 3, 0, 14, 0, 0, {2871, 8881, 5241, 15050}},
+        {"IMUL", 0220, 17, 3, 0, 51, 0, 0, {9892, 15902, 12262, 20932}},
+        {"IDIV", 0230, 17, 3, 0, 5, 2, 1, {16386, 22396, 18756, 31706}},
+        {"AND", 0404, 7, 3, 0, 3, 0, 0, {2461, 8471, 4831, 15050}},
+        {"ASH18", 0240, 1, 18, 1, 1UL<<18, 0, 0, {3630, 6000, 6000, 10450}},
+        {"ROT18", 0241, 1, 18, 1, 1UL<<18, 0, 0, {3630, 6000, 6000, 10450}},
+        {"LSH18", 0242, 1, 18, 1, 1UL<<18, 0, 0, {3630, 6000, 6000, 10450}},
+        {"ASHC18", 0244, 1, 18, 1, 1UL<<18, 0, 1, {4530, 6900, 6900, 19850}},
+        {"ROTC18", 0245, 1, 18, 1, 1UL<<18, 0, 1, {4530, 6900, 6900, 19850}},
+        {"LSHC18", 0246, 1, 18, 1, 1UL<<18, 0, 1, {4530, 6900, 6900, 19850}},
+        {"FAD", 0140, 0201400000000, 0202400000000, 0, 0202600000000, 0, 0,
+            {4302, 10312, 6672, 15342}},
+        {"FSB", 0150, 0202400000000, 0201400000000, 0, 0201400000000, 0, 0,
+            {5706, 11716, 8076, 16746}},
+        {"FMP", 0160, 0201600000000, 0202400000000, 0, 0202600000000, 0, 0,
+            {9262, 15272, 11632, 20302}},
+        {"FDV", 0170, 0202600000000, 0202400000000, 0, 0201600000000, 0, 0,
+            {14367, 20377, 16737, 25407}},
+    };
     (void)argc; (void)argv;
     debugfp = stderr;
-    rtcchan = chancreate(sizeof(RtcMsg), 128);
     puts("instruction\tmemory\tticks");
-    for (core=0; core<2; ++core) {
-        probe("MOVE",0200,0,7,0,7,0,0,core,core ? 8471 : 1981);
-        probe("MOVEI",0201,0,7,1,7,0,0,core,core ? 3971 : 1601);
-        probe("ADD",0270,17,3,0,20,0,0,core,core ? 8661 : 2651);
-        probe("SUB",0274,17,3,0,14,0,0,core,core ? 8881 : 2871);
-        probe("IMUL",0220,17,3,0,51,0,0,core,core ? 15902 : 9892);
-        probe("IDIV",0230,17,3,0,5,0,0,core,core ? 22396 : 16386);
-        probe("AND",0404,7,3,0,3,0,0,core,core ? 8471 : 2461);
-        probe("ASH18",0240,1,18,1,1UL<<18,0,0,core,core ? 6000 : 3630);
-        probe("FAD",0140,0201400000000,0202400000000,0,0202600000000,0,0,core,core ? 10312 : 4302);
-        probe("FSB",0150,0202400000000,0201400000000,0,0201400000000,0,0,core,core ? 11716 : 5706);
-        probe("FMP",0160,0201600000000,0202400000000,0,0202600000000,0,0,core,core ? 15272 : 9262);
-        probe("FDV",0170,0202600000000,0202400000000,0,0201600000000,0,0,core,core ? 20377 : 14367);
-    }
+    for (core = ALL_FAST; core <= ALL_CORE; ++core)
+        for (i = 0; i < sizeof fixed / sizeof fixed[0]; ++i)
+            probe(fixed[i].name, fixed[i].op, fixed[i].left, fixed[i].right,
+                  fixed[i].immediate, fixed[i].result, fixed[i].low,
+                  fixed[i].pair, core, fixed[i].ticks[core]);
     /* Sample the full positive 35-bit magnitude range for MUL and
      * signed 36-bit operands for IDIV. These are diagnostic samples,
      * not the unspecified distribution used in the DEC class table.
@@ -141,7 +192,7 @@ int threadmain(int argc, char **argv)
         word low = tail & (F0 - 1);
         int64_t x, y, q, rem;
         sum_mul += probe("MUL-sample", 0224, a, b, 0,
-                         high, low, 1, 0, 0);
+                         high, low, 1, ALL_FAST, 0);
         x = (int64_t)random_word();
         y = (int64_t)random_word();
         if (x & F0) x -= (int64_t)FCRY;
@@ -152,7 +203,7 @@ int threadmain(int argc, char **argv)
         rem = x % y;
         sum_div += probe("IDIV-sample", 0230, (word)x & FW,
                          (word)y & FW, 0, (word)q & FW, (word)rem & FW,
-                         1, 0, 0);
+                         1, ALL_FAST, 0);
     }
     if (sum_mul != 458704 || sum_div != 629282) {
         fprintf(stderr, "sample cost totals changed: %llu %llu\n",
