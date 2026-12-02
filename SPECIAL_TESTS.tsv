@@ -180,6 +180,8 @@ verify-wide-int-adapters	verify	python3	tools/verify-wide-int-adapters.py	defaul
 upstream-crt-v1	validation	sh	misc/validation/test-upstream-crt-v2.sh	pdp6	yes	120
 utf9-pdp6-runtime-v1	compat	sh	misc/compat/test-utf9-pdp6-runtime-v1.sh	pdp6	yes	120
 apr-pulse-clock-v1	compat	sh	misc/compat/test-apr-pulse-clock-v1.sh	host	yes	120
+aap-pulse-cancel-v1	compat	sh	misc/compat/test-aap-pulse-cancel-v1.sh	host	yes	120
+aap-memory-latency-v1	compat	sh	misc/compat/test-aap-memory-latency-v1.sh	host	yes	120
 apr-device-layout-v1	compat	sh	misc/compat/test-aap-apr-device-layout-v1.sh	host	yes	120
 aap-guest-timing-v1	compat	sh	misc/compat/test-aap-guest-timing-v1.sh	host	yes	120
 aap-tick-cost-v1	compat	python3	misc/compat/test-aap-tick-cost-v1.py	host	yes	120
@@ -421,6 +423,8 @@ gcc-bool-stdint-v1	verify	python3	tools/test-gcc-bool-stdint-v1.py	host	yes	180
 gcc-c99-ucn-v1	verify	python3	tools/test-gcc-c99-ucn-v1.py	host	yes	180
 c99-mixed-linkage-v1	verify	python3	tools/test-c99-mixed-linkage-v1.py	multi-cpu	yes	900
 p10run-backends-v1	compat	python3	tools/test-p10run-backends-v1.py	host	manual	180
+p10perf-v1	compat	python3	tools/test-p10perf-v1.py	host	manual	120
+p10perf-calibration-v2	compat	python3	tools/test-p10perf-calibration-v2.py	host	manual	120
 kcc-frame-split-v66w	verify	python3	tools/test-kcc-frame-split-v66w.py	multi-cpu	yes	600
 kcc-inactive-reg-v66x	verify	python3	tools/test-kcc-inactive-reg-v66x.py	host	yes	240
 kcc-generator-compact-v66y	verify	python3	tools/test-kcc-generator-compact-v66y.py	multi-cpu	yes	600
