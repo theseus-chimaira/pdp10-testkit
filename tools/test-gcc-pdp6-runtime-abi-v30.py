@@ -139,7 +139,9 @@ def main():
         tw,dw,bw,addresses,image = audit.replay_image(objects,defs,0o1000)
         actual = dict((s,int(a,8)) for s,a in (line.split() for line in (run_dir/'runtime-v30.map').read_text().splitlines()))
         w = audit.words(run_dir/'runtime-v30.dxr')
-        audit.require(actual==addresses and w[2]>>18==tw and w[1]>>18==tw+dw
+        audit.require(actual==addresses and w[0]&audit.HALF==0
+                      and audit.replay_entry(objects,addresses,0o1000,tw+dw)==0o1000
+                      and w[2]>>18==tw and w[1]>>18==tw+dw
                       and w[1]&audit.HALF==bw and list(w[3:3+tw+dw])==image,
                       'linked image mismatch: '+symbol)
         print('PASS',symbol,len(rows),'calls',flush=True)

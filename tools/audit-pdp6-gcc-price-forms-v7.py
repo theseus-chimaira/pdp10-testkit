@@ -67,6 +67,8 @@ def object_data(w):
     require(len(w) >= 5 and w[0] == sixbit('DOBJ1 '), 'not DOBJ1')
     t, d, b = w[1] >> 18, w[1] & HALF, w[2] >> 18
     ns, nr = w[2] & HALF, w[3] >> 18
+    entry = w[4]
+    require(entry <= ns, 'invalid object entry symbol')
     pos = 5+t+d
     require(pos <= len(w), 'truncated object sections')
     syms = []
@@ -91,7 +93,7 @@ def object_data(w):
                 (typ in (2,4) and 1 <= sym <= ns), 'invalid relocation target')
         rels.append((sec,typ,target,off,sym,add if add <= HALF else add-(1<<36)))
     return {'text':w[5:5+t], 'data':w[5+t:5+t+d], 'bss':b,
-            'symbols':syms, 'relocs':rels}
+            'symbols':syms, 'relocs':rels, 'entry':entry}
 
 
 def archive(path):
@@ -188,6 +190,16 @@ def replay_image(objects, defs, base):
     return tw,dw,b-tw-dw,addresses,image
 
 
+def replay_entry(objects, addresses, base, size):
+    """DLINK selects the first explicit entry, including archive members."""
+    for obj in objects:
+        if obj['entry']:
+            entry = addresses[obj['symbols'][obj['entry']-1][0]]
+            require(base <= entry < base+size, 'entry outside image')
+            return entry
+    return base
+
+
 def runtime_audit(run, libgcc, libc, sampled, cells):
     archives = {'libc':archive(libc), 'libgcc':archive(libgcc)}
     uses = Counter()
@@ -205,7 +217,7 @@ def runtime_audit(run, libgcc, libc, sampled, cells):
         require(len(reports)==1,'ambiguous run report')
         report = reports[0]
         meta = dict(l.split('=',1) for l in report.read_text().splitlines()
-                    if '=' in l and l.split('=',1)[0] in ('libgcc','start'))
+                    if '=' in l and l.split('=',1)[0] in ('libgcc','start','entry'))
         require(Path(meta['libgcc']).resolve()==libgcc.resolve(),'different libgcc path in run')
         base = int(meta['start'],8)
         require(base > 0,'zero-based linking outside scope')
@@ -222,6 +234,9 @@ def runtime_audit(run, libgcc, libc, sampled, cells):
         actual = dict((s,int(a,8)) for s,a in (line.split() for line in mp[0].read_text().splitlines()))
         require(addresses==actual,'link map mismatch: '+str(mp[0]))
         w = words(dx[0]); iw = tw+dw
+        entry = replay_entry(objects,addresses,base,iw)
+        require(entry==int(meta['entry'],8) and w[0]&HALF==entry-base,
+                'entry mismatch: '+str(dx[0]))
         require(len(w)==3+iw+(iw+35)//36 and w[0]>>18==sixbit('DXR') and
                 w[1]>>18==iw and w[1]&HALF==bw and w[2]>>18==tw and
                 w[2]&HALF==sixbit('TX2') and list(w[3:3+iw])==image and
