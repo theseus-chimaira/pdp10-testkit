@@ -478,6 +478,34 @@ The candidate is not installed. Source-complete coverage, remaining
 unsigned and wider expansions, other addressing and FP costs, and
 the deployment gate remain open.
 
+GCC adapter v3 (pdp10-gcc 6c94e3d5) prices ordinary aligned
+SImode/SFmode loads and memory-source arithmetic, plus SF rounded
+ADD/SUB/MULT/DIV. The generated v3 header imports v2 and adds
+measured core costs and sample-based floating scalar estimates
+(the largest verified direct-operand sample per opcode and location).
+These maxima are not exhaustive operand bounds. Simple local
+register and register-plus-constant addresses add a conservative
+1350-tick index allowance (645 measured fast-path difference plus
+705 carry ticks). This is an estimate, not a proof of arbitrary
+index timing. Indirect addresses, unaligned/packed byte operands,
+DFmode and other multiword operations retain legacy pricing.
+Signed division with a memory divisor includes the forced load
+before the v2 register-divisor expansion. The general ADDRESS_COST
+and MEMORY_MOVE_COST hooks remain unchanged: they cannot safely
+infer all actual operand/access shapes from the available context.
+The generated store and indirect components are not consumed yet.
+
+Private v2/v3 builds both pass 396 GCC semantic cells, including
+the two earlier arithmetic fixtures and the new mixed aligned
+memory/SF regression. All assembly and measured metrics are identical:
+1,228,157 intervals, 8,264,790,197 ticks, 179,870 summed object
+words and 423,122 summed resident words per build. Debugger
+checks confirm the indexed allowance and FADR estimate are used.
+Cross-CPU O2/Os compile comparisons are unchanged. No further
+speed or size improvement is demonstrated by this selection.
+Evidence: HOME/tmp/gcc-pdp6-price-v3.cE8rYdeo.
+Candidate not installed. No KCC changes. Full coverage and
+deployment remain open.
 
 ## Development priorities
 
