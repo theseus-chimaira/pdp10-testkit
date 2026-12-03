@@ -111,6 +111,33 @@ rounded-immediate forms, exponent exceptions, divide errors and
 arbitrary index values remain outside these new samples. The source
 inventory and scalar compiler cost policy remain unfinished.
 
+Static division v2 predicts all 5,232 previous successful cases
+and 5,376 new wide-operand cases exactly, without runtime timing
+inputs. The 56 fixed-path components from multiply/divide v1 are
+reused; the host reference models the non-restoring division steps,
+carry costs and sign handling directly. Exceptional division and
+noncanonical pairs are not certified.
+
+Stack/transfer v1 adds 480 stack cases and 1,006 BLT cases, including
+fast/core source and destination, overlapping forward copies, and
+indexed/one-level-indirect addressing. The rounded add/subtract
+suite adds 27,456 independently checked non-tie cases across six
+opcodes. These add 34,318 verified rows, bringing the cumulative
+structured dataset to 101,646 rows (overlapping suites included).
+
+Full rounded multiply/divide coverage remains blocked by observed
+AAP versus mathematical-oracle discrepancies. FMPR of words
+622400000000 and 207777777777 returns 614000000003 on AAP rather
+than the exact 614000000001 (also obtained by SIMH). FDVR of
+-1/7 (with exactly representable operands) returns 601333333334
+rather than the nearest 601333333333. The complete rounding probe
+is registered as manual and fails; the separate add/subtract
+regression passes. These are not established emulator defects:
+historical PDP-6 normalization and rounding behavior needs review.
+No failing timing row is included in the verified manifests.
+Complete compiler source reachability, remaining address forms
+and the static scalar cost policy remain open.
+
 ### KA10
 
 The installed p10perf-ka10-v6.cjs model supports nominal comparisons

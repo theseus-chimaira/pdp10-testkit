@@ -192,6 +192,7 @@ static void divide_modes(void)
                     }
 }
 
+#ifndef PRICE_MULDIV_NO_MAIN
 int threadmain(int argc,char **argv)
 {
     (void)argc;(void)argv;
@@ -202,3 +203,4 @@ int threadmain(int argc,char **argv)
     divide_modes();
     return 0;
 }
+#endif
