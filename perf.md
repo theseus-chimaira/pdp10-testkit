@@ -125,18 +125,34 @@ suite adds 27,456 independently checked non-tie cases across six
 opcodes. These add 34,318 verified rows, bringing the cumulative
 structured dataset to 101,646 rows (overlapping suites included).
 
-Full rounded multiply/divide coverage remains blocked by observed
-AAP versus mathematical-oracle discrepancies. FMPR of words
-622400000000 and 207777777777 returns 614000000003 on AAP rather
-than the exact 614000000001 (also obtained by SIMH). FDVR of
--1/7 (with exactly representable operands) returns 601333333334
-rather than the nearest 601333333333. The complete rounding probe
-is registered as manual and fails; the separate add/subtract
-regression passes. These are not established emulator defects:
-historical PDP-6 normalization and rounding behavior needs review.
-No failing timing row is included in the verified manifests.
-Complete compiler source reachability, remaining address forms
-and the static scalar cost policy remain open.
+The earlier ideal-arithmetic rounding probe identified FMPR and
+FDVR result discrepancies. The new Type 166 reference explains
+both using the original DEC normalize-return and division flow.
+The mathematical diagnostic remains manual and fails; it is not
+a suitable hardware-result oracle for these paths.
+
+FP166 v1 adds 55,296 validated floating multiply/divide sample
+rows (12 ordinary opcode variants, 96 fixed path configurations)
+for nonzero normalized inputs and nonexceptional exponents.
+The independent reference constructs the product or finite
+quotient/remainder, models the documented normalization loop,
+and predicts the variable arithmetic and normalization ticks.
+All predicted entry register states, final result words and
+complete instruction intervals agree with AAP. The original
+DEC F-67 volume 2 figures 4-10, 4-11 and 6-7 support the historical
+low-word retention through rounding. No production CPU code
+was changed; hardware fidelity beyond the examined paths is not
+established. The former discrepancies must not be "fixed" by
+assuming modern nearest-value rounding.
+
+The cumulative dataset contains 156,942 sample rows, with
+overlap between suites. The compact FP166 model table has 48
+Booth/normalize and 48 divide/normalize fixed paths. The old
+rounded add/subtract suite remains unchanged and passes.
+Remaining: source-complete compiler instruction and runtime
+inventory; static add/subtract floating, byte, stack and BLT
+pricing rules; reachable immediate/long/exceptional forms;
+arbitrary addressing costs; scalar compiler selection policy.
 
 ### KA10
 

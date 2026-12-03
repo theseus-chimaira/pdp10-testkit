@@ -76,6 +76,7 @@ static void rounded_samples(unsigned int first_group,unsigned int last_group)
         }
 }
 
+#ifndef PRICE_ROUND_NO_MAIN
 int threadmain(int argc,char **argv)
 {
     unsigned int first_group=0,last_group=4;
@@ -88,3 +89,4 @@ int threadmain(int argc,char **argv)
     rounded_samples(first_group,last_group);
     return 0;
 }
+#endif
