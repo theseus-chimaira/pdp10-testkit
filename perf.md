@@ -451,6 +451,34 @@ Evidence: HOME/tmp/gcc-pdp6-price-v1.Uz0Xr3xM.
 The candidate was not installed into PDP10_PREFIX; no improvement
 is demonstrated by this sweep.
 
+GCC adapter v2 (pdp10-gcc ed374bbe) extends the same cost hook to
+word-mode multiplication and signed DIV/MOD expansions. The offline
+derive-gcc-pdp6-prices-v2.py generator extracts fixed components from
+verified manifests into GCC's pdp6-prices-v2.h. It preserves the
+unsigned reciprocal-division guard, -Os, other processors, portable
+defaults, and unsupported RTL shapes. Unknown multiplicands use the
+full carry allowance per Booth transition; known constants use their
+actual 36-bit transition sequence. Unknown register multipliers use
+18 add/subtract pairs. The price includes the low-word correction and
+two potentially coalesced register copies. Signed division includes
+the DIV pair setup, conditional +1 handling and a conservative
+arithmetic estimate for successful paths, not a sampled workload mean.
+These are nominal RTL expansion estimates, not exact costs after
+reload, spills or exceptional operand paths.
+
+Both private v2 builds pass all 372 preceding cells and all 16 new
+focused cells. The old sweep is unchanged in assembly, intervals and
+ticks. The focused multiplication fixture improves native PDP-6
+O0/O1/O2 (28.45/6.70/8.32 percent fewer ticks) and saves 47/6/6
+linked resident words, including unchanged BSS/stack reservation.
+Signed division, base profiles and -Os retain identical code in the
+focused tests. No other processor's costs were changed. Evidence:
+HOME/tmp/gcc-pdp6-price-v2.26uHImjT.
+The candidate is not installed. Source-complete coverage, remaining
+unsigned and wider expansions, other addressing and FP costs, and
+the deployment gate remain open.
+
+
 ## Development priorities
 
 1. Build the source-complete instruction-form inventory and pricing
