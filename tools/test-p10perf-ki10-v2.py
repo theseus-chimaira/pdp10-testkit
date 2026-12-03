@@ -134,11 +134,10 @@ subr: .word 0
     jra 5,(5)
 """, "", "123", {"267": (1770,1770)})
     probe("unsupported-byte", """
-    move 4,p
-    ldb 1,4
+    ldb 1,p
     movem 1,got
-""", "p: .word 0350700000000+packed\npacked: .word 0410000000000",
-          "102", {"135": (0,0)}, complete=False)
+""", "p: .word 0350700000000+p",
+          "72", {"135": (0,0)}, complete=False)
     print("KI10 multi-operand timing PASS", reg.WORK)
 
 

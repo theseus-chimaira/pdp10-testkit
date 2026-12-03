@@ -131,7 +131,9 @@ done:
     assert (dp["opcodes"]["231"]["execution_ns_min"],
             dp["opcodes"]["231"]["execution_ns_max"]) == (900, 1080), dp
 
-    u = probe("unpriced", "    movei 1,1\n    lsh 1,0\n    movem 1,got", "", "1")
+    # Canonical zero is now priced. A canonical count of 36 is still
+    # outside the timing model; the architecturally correct result is 0.
+    u = probe("unpriced", "    movei 1,1\n    lsh 1,44\n    movem 1,got", "", "0")
     up = profile(u)
     assert not up["complete"] and up["unpriced_intervals"] == 1, up
     assert "nominal_ns_min" not in up

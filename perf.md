@@ -23,7 +23,7 @@ processor timing coverage according to actual compiler workloads.
 | --- | --- | --- |
 | PDP-6 | Ready for supported workloads | Expand compiler benchmark coverage |
 | KA10 | Ready for sampled compiler workloads; installed nominal model v5 | Extend timing only for relevant additional workloads |
-| KI10 | Partially ready; installed nominal model v2 | Improve discrimination of arithmetic and fetch timing |
+| KI10 | Complete sampled timing coverage; installed nominal model v3 | Refine execution and fetch intervals; fix noncanonical shift semantics |
 | KS10 | Reference validation advanced; production integration incomplete | Implement a dynamic comparison-capable model |
 | KL10 | Reference proxy only | Extend after the preceding processors are usable |
 
@@ -71,10 +71,24 @@ by the installed PCjs CPU; pricing them alone would not fix execution.
 
 ### KI10
 
-The installed p10perf-ki10-v2.cjs model covers ordinary integer
+The installed p10perf-ki10-v3.cjs model covers ordinary integer
 operations and verified byte, BLT, division, floating and double-word
 paths. It preserves DEC's published timing ranges and separately
 models instruction-fetch overlap.
+
+Version 3 extends coverage to ordinary fast-memory and indexed local
+byte pointers, indexed BLT, signed register-result DIV and DIVI, and
+canonical zero-count shifts. The full base-family runtime sweep passed
+all 320 semantic cells and priced all 624,894 executed instructions.
+Within that sweep, 68 of 80 GCC O0/O2 pairs and 37 of 80 KCC noopt/opt
+pairs establish a nominal timing improvement; the other 55 pairs
+remain inconclusive. No pair establishes a timing regression.
+
+An independent control exposed a pre-existing pdp10-js semantic defect:
+LSH with positive noncanonical EA 0400 clears a nonzero accumulator
+instead of performing a zero-count shift (DEC AA-H391A-TK p. 2-40).
+The timing model does not price this path. Correct the emulator and
+validate the whole shift/rotate group before extending those counts.
 
 Broad ranges can make a compiler comparison inconclusive. For
 example, IMUL has a nominal execution range of 3470..6380 ns.
@@ -230,6 +244,7 @@ Relevant documents:
 - P10PERF-KA10-KI10-INTEGRATION-20261202-V2.MD
 - P10PERF-KA10-DYNAMIC-20261203-V4.MD
 - P10PERF-KA10-DYNAMIC-20261203-V5.MD
+- P10PERF-KI10-DYNAMIC-20261203-V3.MD
 - P10PERF-KS10-DSKFA-UNIFORM-V10-20261202-V1.MD
 - P10PERF-KS10-DSKFA-RESULTS-20261202-V3.TSV
 - P10PERF-KS10-TIMEX-FULL-20261202-V1.MD
