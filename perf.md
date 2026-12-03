@@ -73,6 +73,26 @@ memory/overlap variants, AC-field-specific control paths, exceptional
 floating paths and compiler target reachability remain open.
 Do not replace compiler costs with sampled opcode means.
 
+Operand pricing v1 adds 16,208 independently checked samples:
+3,920 ADD/SUB carry cases, 4,344 signed multiply/divide cases and
+7,944 byte pointer cases. The cumulative structured dataset is
+20,120 samples. The ADD/SUB oracle derives the longest generate/
+propagate chain, with extra ticks max(0,20*n-15); the full 36-bit
+chain adds 705 ticks. For the direct unit-indexed immediate case,
+the effective-address addition adds a separate carry term.
+All 3,920 samples match the model formula. A 56-row derived
+manifest records the base and additional terms for the tested
+address configurations, not a universal bound for arbitrary
+indexed/indirect addresses.
+
+The byte tests cover every valid direct position for widths
+6,7,8,9,18,36, plus representative positions with independently
+varied outer and inner indexing/indirection. Signed multiplication
+and division cover ordinary valid-result IMUL/MUL/IDIV/DIV direct
+and one-level indexed/indirect paths. IMUL overflow, divide errors,
+memory-result MUL/DIV modes, arbitrary index values, further
+floating and BLT classes and source reachability remain open.
+
 ### KA10
 
 The installed p10perf-ka10-v6.cjs model supports nominal comparisons
