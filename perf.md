@@ -93,6 +93,24 @@ and one-level indexed/indirect paths. IMUL overflow, divide errors,
 memory-result MUL/DIV modes, arbitrary index values, further
 floating and BLT classes and source reachability remain open.
 
+Integer multiply/divide and exact floating pricing v1 add 47,208
+validated rows: 11,112 multiplication, 5,232 division, and 30,864
+floating samples. The cumulative dataset contains 67,328 sample rows
+(including overlapping configurations across suites). All sixteen
+integer multiply/divide opcode variants are covered, including memory
+and both-result forms. An independent Booth partial-sum oracle checks
+base + sum(165+carry for adds, 365+carry for subtracts) plus the
+applicable EA carry term. The multiplier is the E operand. The
+112-row component table records 56 multiplication fixed paths and
+56 successful division fixed paths. Division still requires observed
+AR subroutine intervals, rather than a static operand-only formula.
+The floating suite checks exactly representable signed/zero results
+for 24 opcodes, including register/memory/both-result modes and four
+outer addressing configurations. Nonrepresentable results, long and
+rounded-immediate forms, exponent exceptions, divide errors and
+arbitrary index values remain outside these new samples. The source
+inventory and scalar compiler cost policy remain unfinished.
+
 ### KA10
 
 The installed p10perf-ka10-v6.cjs model supports nominal comparisons

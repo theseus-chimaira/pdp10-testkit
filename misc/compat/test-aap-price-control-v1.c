@@ -19,6 +19,9 @@ void trace(char *fmt, ...)
     va_start(ap, fmt);
     name = va_arg(ap, const char *);
     va_end(ap);
+#ifdef PRICE_PULSE_HOOK
+    PRICE_PULSE_HOOK(name, current->pulse_clock);
+#endif
     if (strcmp(name, "it0")) return;
     if (++fetches == 1) first = current->pulse_clock;
     else if (fetches == 2) {

@@ -221,6 +221,7 @@ static void byte_samples(void)
     }
 }
 
+#ifndef PRICE_OPERANDS_NO_MAIN
 int threadmain(int argc,char **argv)
 {
     (void)argc; (void)argv;
@@ -231,3 +232,4 @@ int threadmain(int argc,char **argv)
     byte_samples();
     return 0;
 }
+#endif
