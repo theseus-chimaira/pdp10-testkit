@@ -539,10 +539,49 @@ compiler build was not separately performed. Wider division,
 nonregister multiword operands, byte and indirect forms,
 source-complete inventory and deployment gate remain open.
 
+GCC adapter v5 (pdp10-gcc 6356af55) adds scalar execution
+estimates for the 71-bit DIV/MOD/UDIV/UMOD runtime in libgcc1.s
+and simple QImode AC-held byte pointer loads, including
+preincrement and signed extension. The generated v5 header
+imports v4 and uses measured stack, byte and arithmetic
+components. Known positive low35 constant divisors use the
+shorter narrow DIV path estimate; general divisors use the
+71-iteration restoring loop and wrapper estimate, including
+register preservation, call-site copies and signed corrections.
+These are intentionally conservative sequence estimates, not
+calibrated or exhaustive upper bounds. The byte estimate
+accepts only MEMs without scalar or field metadata, with
+subword alignment and a plain register or PRE_INC register
+address. Complex field addressing, stores and arbitrary pointer
+contents remain outside this addition.
+
+Both private v4/v5 builds pass 732 semantic cells with identical
+assembly and metrics: 3,950,178 intervals, 27,641,811,071 ticks,
+390,405 summed object words and 820,033 summed resident words.
+All timing reports have matching model identities. The clean
+source v5 build, excluding the concurrent native-subtraction
+edits, also succeeds and passes all eight focused runtime/byte
+cells. The full paired comparison still includes the concurrent
+edits in both builds. Debugger checks return 10,933,140 ticks
+from the wide runtime helper and 15,863 ticks from the byte
+helper during explicit PDP-6 O2 compilation. Cross-CPU O2/Os
+compilation is unchanged. No further optimization gain is shown.
+
+The expanded timing audit reports 732 complete cells, 126
+executed opcodes and zero unpriced intervals. The lexical
+inventory (source snapshot immediately before the v5 commit)
+contains 324 candidate spellings and 120 generated spellings;
+all generated names are present among the candidates.
+Source-complete reachability is still not established.
+Evidence: HOME/tmp/gcc-pdp6-price-v5.Y06H0HmK.
+Candidate not installed. No KCC changes. Nonregister wider
+arithmetic, remaining byte/indirect and memory-result forms,
+static floating ADD/SUB and the source-complete gate remain open.
+
 ## Development priorities
 
 1. Build the source-complete instruction-form inventory and pricing
-   coverage gate for GCC/KCC and their runtimes. Resolve uncovered forms,
+   coverage gate for GCC and its runtimes; retain KCC as independent timing evidence. Resolve uncovered forms,
    regardless of sampled frequency; prioritize compiler/assembler bugs.
 2. Complete processor-specific inventory, pricing and validation in
    this strict order: PDP-6, KA10, KS10, KI10, KL10. Finish the current
