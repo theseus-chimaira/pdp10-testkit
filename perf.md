@@ -625,6 +625,50 @@ Evidence: HOME/tmp/gcc-pdp6-price-v6.xvaumM3H.
 The private builds include unrelated native subtraction changes;
 the commits exclude them. Candidate not installed. No KCC changes.
 
+The PDP-6 GCC form audit v1 introduces a hash-bound source review
+and a conservative ordinary fixed-address matrix. The review is
+for local native PDP-6 and portable-base pdp10-dec-none GCC
+without arbitrary inline assembly. It distinguishes 19 excluded
+later-CPU mnemonic semantics (including ADJBP/IBP and XMOVEI
+encoding aliases), one terminal HALT case, and the remaining
+eligible GCC lexical/observed names. The HALT-only double
+arithmetic assembly stubs are not selected by t-none; actual
+software D arithmetic comes from the C runtime sources. The
+abort.asm HALT is a separate terminal path, not an ordinary
+IT0-to-IT0 interval.
+
+New independent direct probes LOGIC-ADDRESS and WORD-ADDRESS
+add 6016 and 3600 samples respectively. The former covers every
+Boolean, halfword and test opcode across four fixed outer address
+classes. The latter covers all MOVE-family, EXCH and conditional
+opcodes across those classes, including AC0 no-result forms of
+SKIP/AOS/SOS. Both replay exactly against their checked-in TSVs.
+Cumulative direct measurement rows: 166558.
+
+The GCC-specific audit sees 236 lexical candidates, excludes
+19 by named source review and classifies HALT separately.
+Five observed names absent from the GCC lexical subset (AOJL,
+SKIPG, SOSE, TDNE, TRNA) are included rather than silently
+discarded. The resulting 221 eligible mnemonic names (220
+distinct numeric opcodes) all have direct opcode samples.
+The conservative ordinary matrix has 1324/1324 sampled fixed
+forms, and 32 remaining special mnemonic cases for separate
+domain review. The matrix is retained as
+PDP6-GCC-ORDINARY-FORMS-20261203-V1.tsv. Sample ranges are not
+certified arbitrary-operand execution prices.
+
+The report-only audit succeeds for the reviewed source snapshot;
+the normal deployment gate rejects it as incomplete. Negative
+checks reject stale source hashes and an injected excluded
+ADJBP spelling. The source review includes the existing dirty
+native subtraction edits; source changes require re-review.
+Dynamic lowering/assembler transformations, actual linked
+runtime objects, supported target options, special operand and
+address domains, full static formulas and GCC consumer mappings
+remain open. No GCC cost changes, installation or new CPU work
+in this milestone. Evidence:
+HOME/tmp/pdp6-price-gate-v1.PZgM1Jzg.
+
 ## Development priorities
 
 1. Build the source-complete instruction-form inventory and pricing

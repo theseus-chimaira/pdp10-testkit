@@ -1,0 +1,113 @@
+{
+  "excluded": {
+    "ADJBP": {
+      "opcode_octal": "133",
+      "reason": "pdp10.md: raw ADJBP requires TARGET_KL10up; older pointer adjustment lowers to IBP and software sequences. Not interchangeable with opcode 133 AC0 IBP."
+    },
+    "ADJSP": {
+      "opcode_octal": "105",
+      "reason": "pdp10.md: ADJSP_KL10up uses TARGET_KL10up; ADJSP expander splits local stack adjustments."
+    },
+    "DADD": {
+      "opcode_octal": "114",
+      "reason": "pdp10.md: DADD requires TARGET_71BIT && TARGET_KL10up."
+    },
+    "DDIV": {
+      "opcode_octal": "117",
+      "reason": "pdp10.md: DDIV recognizer condition is 0 && TARGET_71BIT."
+    },
+    "DFAD": {
+      "opcode_octal": "110",
+      "reason": "pdp10.md: DFAD and pdp10_normalize_dfloat require TARGET_KI10up; DFSC expansion FAILs before gen_DFAD on older targets."
+    },
+    "DFDV": {
+      "opcode_octal": "113",
+      "reason": "pdp10.md: DFDV requires TARGET_KI10up."
+    },
+    "DFMP": {
+      "opcode_octal": "112",
+      "reason": "pdp10.md: DFMP requires TARGET_KI10up."
+    },
+    "DFSB": {
+      "opcode_octal": "111",
+      "reason": "pdp10.md: DFSB requires TARGET_KI10up."
+    },
+    "DMOVE": {
+      "opcode_octal": "120",
+      "reason": "pdp10.md: DMOVE/movdf_KI10up require TARGET_KI10up; movdi helper receives have_dmove=0 in local older alternative."
+    },
+    "DMOVEM": {
+      "opcode_octal": "124",
+      "reason": "pdp10.md: movdf_KI10up; pdp10_output_movdi uses have_dmove conditional for paired stores."
+    },
+    "DMOVN": {
+      "opcode_octal": "121",
+      "reason": "pdp10.md: DMOVN and negdf2 require TARGET_KI10up."
+    },
+    "DMOVNM": {
+      "opcode_octal": "125",
+      "reason": "pdp10.md: negdf2 requires TARGET_KI10up."
+    },
+    "DMUL": {
+      "opcode_octal": "116",
+      "reason": "pdp10.md: DMUL requires TARGET_71BIT && TARGET_KL10up."
+    },
+    "DSUB": {
+      "opcode_octal": "115",
+      "reason": "pdp10.md: DSUB requires TARGET_71BIT && TARGET_KL10up."
+    },
+    "EXTEND": {
+      "opcode_octal": "123",
+      "reason": "pdp10.md: hardware EXTEND templates use later-CPU or XKL2 guards; pdp10.c signed byte helpers guard XKL2, postincrement is HAVE_POST_INCREMENT TARGET_XKL2, sign_extract output_bitfield_move callers require TARGET_XKL2."
+    },
+    "FIX": {
+      "opcode_octal": "122",
+      "reason": "pdp10.md: fix_truncsfsi2 hardware pattern requires TARGET_EXTENDED && TARGET_KI10up."
+    },
+    "FLTR": {
+      "opcode_octal": "127",
+      "reason": "pdp10.md: floatsisf2/floatunssisf2 hardware patterns require TARGET_EXTENDED && TARGET_KI10up; local expander uses library calls."
+    },
+    "JFFO": {
+      "opcode_octal": "243",
+      "reason": "pdp10.md: JFFO_branch/JFFO_ac1/JFFO and ffssi2 require TARGET_KA10up; pdp10_init_builtins registers JFFO only if HAVE_JFFO."
+    },
+    "XMOVEI": {
+      "opcode_octal": "415",
+      "reason": "pdp10.md and pdp10.c: XMOVEI outputs are gated by TARGET_EXTENDED. Not interchangeable with Type 166 opcode 415."
+    }
+  },
+  "open_review": [
+    "dynamic mnemonic/assembler rewrites, including AC-specific semantics",
+    "actual installed runtime archive and C runtime reachability",
+    "complete target option matrix",
+    "special operand, address and outcome domains",
+    "static prices and GCC consumer mappings"
+  ],
+  "reviewed_gcc_commit": "3818a4bd3c6277cfecc77d97ea27a8113c86e024",
+  "reviewed_gcc_worktree_status": [
+    " M gcc/config/pdp10/pdp10.h",
+    " M gcc/config/pdp10/pdp10.md"
+  ],
+  "schema": "pdp6-gcc-reachability-review-v1",
+  "scope": "pdp10-dec-none GCC explicit native PDP-6 and portable base, local addressing, ordinary C without arbitrary inline assembly. Only named lexical exclusions; dynamic lowering, supported option combinations and linked object reachability remain open.",
+  "source_sha256": {
+    "das/das.c": "ce27936c58fbfa48099852aaff91afc2a4ea747a69c37f25a7599f46a2c47d72",
+    "pdp10-gcc/gcc/config/pdp10/abort.asm": "3bfbbe9d86235a203ddf119ba371f3cb6bc54420df0069457788ddf9f0e4c656",
+    "pdp10-gcc/gcc/config/pdp10/libgcc1.s": "b290f5b41ce0ccd607ff5e31712f4397e2244da09c1a94f2d140f8fba039f557",
+    "pdp10-gcc/gcc/config/pdp10/pdp10-softdf-div.c": "1d0a1c713d8a3a686572d4f45c797d57a7e652715ef362de2a0543eba18f5ad4",
+    "pdp10-gcc/gcc/config/pdp10/pdp10-softdf-mul.c": "f92e1f7f69b3ad6b67440e80feb7623a5d3995b4e730c20b8c8a58eb482d5968",
+    "pdp10-gcc/gcc/config/pdp10/pdp10-softdf-neg.c": "118c6bf59c949597f4c51e06362d191e974901002eb8de82c92ebd3f52442a01",
+    "pdp10-gcc/gcc/config/pdp10/pdp10-softdf.c": "0ac0eb78e2235e84ad8d71a7e0477a90cf25e362b8188f9e6695bda00d5b0edc",
+    "pdp10-gcc/gcc/config/pdp10/pdp10.c": "ba94857f6768004f565f908eea21830f0195fc1c15e9ebb40f74e4237e2b2e91",
+    "pdp10-gcc/gcc/config/pdp10/pdp10.h": "982aaeaac438002c245c131137e5b90fbea68adf634f957dd4fc0ae8bafc4090",
+    "pdp10-gcc/gcc/config/pdp10/pdp10.md": "235f712196a82cb143c0017872f36dd6ba11d6639287cb4624000edadf2fa25b",
+    "pdp10-gcc/gcc/config/pdp10/t-none": "d2cff968fb22becdfdaec0fd8039dc32f660e66b60321684dd7363fa38035578"
+  },
+  "terminal": {
+    "HALT": {
+      "opcode_octal": "254",
+      "reason": "abort.asm explicitly emits HALT; t-none does not select the HALT-only L_adddf3 etc assembly stubs and instead builds the softdf C sources. Terminal timing is not an IT0-to-IT0 interval."
+    }
+  }
+}
