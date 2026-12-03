@@ -21,10 +21,10 @@ processor timing coverage according to actual compiler workloads.
 
 | Processor | Status | Remaining compiler-oriented work |
 | --- | --- | --- |
-| PDP-6 | Ready for supported workloads | Expand compiler benchmark coverage |
-| KA10 | Ready for sampled compiler workloads; installed nominal model v5 | Extend timing only for relevant additional workloads |
-| KI10 | Ready for sampled compiler workloads; installed nominal model v5 | Refine timing where additional benchmarks require it |
-| KS10 | Opt-in RTL timing backend installed; sampled runtime group passes | Extend larger benchmark coverage as needed |
+| PDP-6 | Complete timing for sampled base/native workloads | Establish compiler-emittable form coverage |
+| KA10 | v6: 190/190 sampled native cells fully priced | Source-complete instruction-form inventory and remaining operand paths |
+| KI10 | v6: 220/220 sampled native cells fully priced | Source-complete instruction-form inventory and remaining operand paths |
+| KS10 | Opt-in RTL timing backend; sampled base/native workloads pass | Establish compiler-emittable form coverage |
 | KL10 | Reference proxy only | Extend after the preceding processors are usable |
 
 ### PDP-6
@@ -40,7 +40,7 @@ that change optimization decisions or expose correctness defects.
 
 ### KA10
 
-The installed p10perf-ka10-v5.cjs model supports nominal comparisons
+The installed p10perf-ka10-v6.cjs model supports nominal comparisons
 with complete timing coverage. Common integer instructions, address
 calculation, multiply/divide, byte operations, BLT, a floating subset,
 JFFO and JRA have verified paths.
@@ -71,7 +71,7 @@ by the installed PCjs CPU; pricing them alone would not fix execution.
 
 ### KI10
 
-The installed p10perf-ki10-v5.cjs model covers ordinary integer
+The installed p10perf-ki10-v6.cjs model covers ordinary integer
 operations and verified byte, BLT, division, floating and double-word
 paths. It preserves DEC's published timing ranges and separately
 models instruction-fetch overlap.
@@ -209,33 +209,128 @@ KI10 timing interval is not a successful speed comparison. Do not
 compare different processor model identities or claim physical
 hardware accuracy from nominal estimates.
 
+## Compiler-emittable coverage audit (2026-12-03)
+
+Portable base-profile runtime sweeps do not establish native instruction
+coverage. Additional existing floating-point, conversion and double-word
+fixtures were run with GCC O0/O2 and KCC noopt/opt. An expanded native
+selection also includes byte-pointer, wide integer and stack-related
+fixtures. All applicable semantic cells passed.
+
+| CPU | Base complete / passed | Base unpriced | Native complete / passed | Native unpriced |
+| --- | ---: | ---: | ---: | ---: |
+| PDP-6 | 24/24 | 0 | 36/36 | 0 |
+| KA10 | 11/24 | 55 | 23/36 | 55 |
+| KI10 | 20/28 | 42 | 3/38 | 2420 |
+| KS10 | 28/28 | 0 | 38/38 | 0 |
+
+KA10 native unpriced opcode counts (octal): 144=7, 146=3,
+147=3, 164=6, 250=36. The EXCH model excludes fast-memory E,
+including compiler-runtime register swaps. The floating model
+only prices restricted positive normalized paths.
+
+KI10 native unpriced opcode counts (octal): 110=63, 111=72,
+112=49, 113=50, 120=1490, 121=9, 124=662, 125=1, 144=13,
+146=6, 154=4, 164=1. DMOVE/DMOVN/DMOVEM/DMOVNM account
+for 2162 unpriced executions. Generated assembly demonstrates
+indexed stack and register-pair forms. The special-cost routine
+excludes indexed paths and fast-memory double-word operands,
+and restricts signed and zero floating-point operands.
+
+PDP-6 and KS10 measure dynamic execution intervals without a
+per-opcode latency whitelist. Their sampled coverage is encouraging,
+not proof of exhaustive compiler-emittable support. Audit native,
+base and pdp10 compiler families, remaining optimization levels,
+runtime/library assembly and relevant addressing/operand forms.
+Exclude arbitrary inline assembly and privileged OS-only operations
+from the ordinary compiler coverage claim.
+
+Evidence: HOME/tmp/p10perf-coverage-audit-v1.OcSkCVfX.
+The KS10 runs used the installed RTL engine through an explicit
+native-runner override, not KLH10 CPU execution. The initial PDP-6
+invocation inherited this override erroneously; only the corrected
+pdp6-v2-aap-v1 base sweep is counted.
+
+## Native coverage v6 (2026-12-03)
+
+The KA10 v6 model prices AC EXCH and additional signed, zero and
+normalized floating arithmetic. KI10 v6 prices indexed and fast-memory
+double transfers and additional floating arithmetic. All previously
+observed native timing gaps in the v5 audit are resolved.
+
+| CPU | Complete native cells | Priced intervals | Observed opcodes |
+| --- | ---: | ---: | ---: |
+| PDP-6 | 36/36 | 400020 | 105 |
+| KA10 | 190/190 | 628121 | 118 |
+| KI10 | 220/220 | 349918 | 130 |
+| KS10 | 38/38 | 169304 | 96 |
+| Total | 484/484 | 1547363 | |
+
+The KA10/KI10 selection contains 88 source names, with applicable
+GCC O0/O2 and KCC noopt/opt cells. PDP-6 and KS10 figures are from
+the preceding native sweep. The installed v6 models match the
+tested candidates. Evidence:
+HOME/tmp/p10perf-native-final-v6.ACgQzdE7/coverage-four-v1.json.
+The earlier audit above is historical, not the current coverage result.
+
+tools/audit-p10perf-coverage-v1.py checks selected cell counts, successful
+semantic results, consistent processor/model identities and complete
+interval accounting. It fails on missing, inconsistent or unpriced
+evidence. The JSON inventory records observed opcodes only and sets
+source_complete=false. It cannot certify unobserved instruction forms.
+
+## Compiler execution price acceptance
+
+The objective is a price for every instruction form emitted by GCC,
+KCC or their linked runtime libraries for each supported target,
+rather than only the instructions reached in sampled programs.
+
+Construct a source-derived inventory of the compiler machine patterns,
+output templates, expansion routines, assembler transformations and
+runtime/library assembly. Include native, base and pdp10 families,
+supported optimization levels and target options. Distinguish opcode
+aliases, AC-field-dependent instructions, EXTEND suboperations and
+address/operand forms (immediate, AC, core memory, indexed, indirect).
+Include relevant operand-dependent parameters such as shifts, byte
+position and width, transfer count, signs and normalization.
+
+Every emitted form requires a documented cost formula or range,
+units, CPU and model identity, and reference/provenance. Where the
+compiler requires a scalar cost, define and validate the selection
+policy explicitly. Do not silently use workload frequency averages
+as general instruction prices. Preserve instruction execution versus
+fetch/cache overlap distinctions. Reject incomplete inventories before
+updating compiler cost tables. Arbitrary user inline assembly and
+privileged OS-only operations outside compiler/runtime output are
+not part of this acceptance criterion.
+
+The current observed-coverage audit is not that source-derived inventory
+or price exporter. Remaining gaps include KA10 signed multiplication,
+negative division and some exceptional/long floating paths; KI10
+conversion addressing and operand restrictions; and unverified emitted
+forms on all four processors. The compiler price tables are unchanged.
+
 ## Development priorities
 
-1. Retain the installed opt-in KS10 RTL backend for larger compiler
-   benchmark runs; proceed to KL10 timing integration.
-2. Run representative GCC and KCC optimization benchmarks on PDP-6,
-   KA10, KI10 and KS10. Use existing registered semantic fixtures
-   and optimization configurations, including arithmetic, bit
-   operations, memory access, calls and stack usage.
-3. Rank unpriced instruction paths by dynamic workload frequency.
-   Extend coverage and timing precision only where they materially
-   affect optimization decisions; prioritize compiler/assembler bugs.
-4. Extend the compiler-oriented CPU timing infrastructure to KL10.
-   Validate representative workloads, instruction accounting and
-   reproducible same-model comparisons on all five processors.
+1. Build the source-complete instruction-form inventory and pricing
+   coverage gate for GCC/KCC and their runtimes. Resolve uncovered forms,
+   regardless of sampled frequency; prioritize compiler/assembler bugs.
+2. Define reproducible per-form cost extraction for PDP-6, KA10, KI10
+   and KS10, including operand-dependent ranges and scalar selection.
+3. Extend the compiler-oriented timing infrastructure to KL10 and
+   complete the same inventory and validation for it.
+4. Update compiler execution prices only after the coverage gate passes.
+   Validate optimization decisions against semantic, provenance, resident
+   RAM and timing gates. Regenerate baselines after model changes.
 5. Generalize the existing optimization-quality auditor to all five
-   processors, preserving semantic, provenance and resident RAM gates.
-   Regenerate comparison baselines whenever model identities change.
+   processors.
 6. Only after CPU timing is complete for all five processors, extend
-   optional guest stack profiling in p10perf to the remaining backends.
-   Add diagnostic memory-access statistics where useful. Neither is a
-   prerequisite for CPU timing completion.
+   optional guest stack profiling to remaining backends. Diagnostic
+   memory-access statistics are optional.
 
-The CPU timing completion criterion is a reproducible compiler
-optimization comparison workflow on supported workloads on all five
-processors, with transparent limitations and actionable size and
-execution results. Optional guest stack profiling follows separately.
-Exhaustive reproduction of historical hardware is not required.
+Exhaustive reproduction of historical hardware is not required, but
+complete coverage of compiler-emittable forms is required for compiler
+execution pricing.
 
 ## Existing workflow
 
@@ -290,3 +385,4 @@ Relevant documents:
 - P10PERF-KS10-DSKFA-RESULTS-20261202-V3.TSV
 - P10PERF-KS10-TIMEX-FULL-20261202-V1.MD
 - P10PERF-KL10-REFERENCE-PROFILE-20261202-V1.MD
+- P10PERF-NATIVE-COVERAGE-20261203-V6.MD

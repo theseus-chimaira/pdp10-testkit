@@ -111,7 +111,11 @@ got: .word 0
 got2: .word 0
 got3: .word 0
 """, ("got=201400000000", "got2=200400000000", "got3=201400000000"))
-    assert not q["complete"] and q["unpriced_intervals"] == 3, q
+    # Float v2 includes the normal single product normalization step.
+    # Rounded subtraction with left normalization and divide by zero
+    # still require their own timing evidence.
+    assert not q["complete"] and q["unpriced_intervals"] == 2, q
+    assert q["opcodes"]["164"]["nominal_ns"] == 8730, q
     print("p10perf-ka10-float-v1: PASS")
 
 
