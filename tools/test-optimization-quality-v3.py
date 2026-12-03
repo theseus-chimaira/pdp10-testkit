@@ -115,6 +115,10 @@ def main():
         assert 'Stack coverage: 2/2 cells' in (result/'summary.txt').read_text()
         assert len(audit.legacy.read_table(result/'opcodes.tsv')) == 2
         report = folder / 'test.report.txt'
+        checkpoint = run / 'cells/opt/status'
+        checkpoint.write_text(checkpoint.read_text().replace(
+            'report=%s' % (run / 'cells/opt/cell.log'), 'report=%s' % report))
+        cli('checkpoint-guest-report-v1', 0)
         original = report.read_text()
         report.write_text(original.replace('P10PERF_STACK_V3 16 3',
                                            'P10PERF_STACK_V3 16 4'))
@@ -129,6 +133,26 @@ def main():
         cli('model-mismatch-v1', 2)
         report.write_text(original.replace('000000000007', '000000000006'))
         cli('wrong-oracle-v1', 2)
+        # AAP reports expectations first and then diagnostic reads,
+        # regardless of option ordering. Diagnostic values need not
+        # match across optimization variants, but records must exist.
+        log = run / 'cells/opt/cell.log'
+        original_log = log.read_text()
+        log.write_text(original_log.replace('--expect got=7', '--examine sink --expect got=7'))
+        extended = original.replace('P10RUN_WORD_V1 1 001101 000000000007\n',
+                                    'P10RUN_WORD_V1 1 001101 000000000007\n'
+                                    'P10RUN_WORD_V1 2 001102 000000123456\n')
+        report.write_text(extended)
+        cli('diagnostic-examine-v1', 0)
+        report.write_text(extended.replace('000000123456', '777777777777'))
+        cli('different-diagnostic-v1', 0)
+        report.write_text(original)
+        cli('missing-examine-v1', 2)
+        report.write_text(extended.replace('P10RUN_WORD_V1 2 ', 'P10RUN_WORD_V1 1 '))
+        cli('duplicate-examine-index-v1', 2)
+        report.write_text(extended.replace('000000123456', 'bad'))
+        cli('malformed-examine-v1', 2)
+        log.write_text(original_log)
         report.write_text(original)
         report.unlink()
         cli('missing-report-v1', 2)

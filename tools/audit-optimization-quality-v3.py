@@ -122,19 +122,31 @@ def read_oracle(log, report):
         raise ValueError('missing or ambiguous archived p10run command')
     cmd = commands[0]
     expected = []
+    examines = []
     for i, word in enumerate(cmd):
         if word == '--expect':
             name, value = cmd[i+1].split('=', 1)
             expected.append((name, int(value, 8)))
+        elif word == '--examine':
+            examines.append(cmd[i+1])
     if not expected or len({n for n, _ in expected}) != len(expected):
         raise ValueError('missing or duplicate oracle labels')
     text = report.read_text()
     if not text.startswith('========== p10run report ==========' ):
         raise ValueError('invalid report')
-    actual = re.findall(r'^P10RUN_WORD_V1 (\d+) [0-7]{6} ([0-7]{12})$',
-                        text, re.M)
-    if [(int(i), int(v, 8)) for i, v in actual] != [
-            (i, v) for i, (_, v) in enumerate(expected)]:
+    # p10run's batch protocol orders all expectations first, then
+    # diagnostic examines, regardless of command-line interleaving.
+    # Require the full ordered record set, but only assertions enter
+    # the semantic oracle digest. Examine values are not expectations.
+    actual = []
+    for line in text.splitlines():
+        if line.startswith('P10RUN_WORD_V1'):
+            match = re.fullmatch(r'P10RUN_WORD_V1 (\d+) [0-7]{6} ([0-7]{12})', line)
+            if not match:
+                raise ValueError('malformed archived word record')
+            actual.append((int(match[1]), int(match[2], 8)))
+    if [i for i, _ in actual] != list(range(len(expected) + len(examines))) or \
+            actual[:len(expected)] != [(i, v) for i, (_, v) in enumerate(expected)]:
         raise ValueError('archived oracle values disagree')
     return hashlib.sha256(json.dumps(sorted(expected),
                           separators=(',', ':')).encode('ascii')).hexdigest()
@@ -191,7 +203,10 @@ def scan_run(run, perf):
             profile = perf.read_report(report)
             if profile['ticks'] <= 0 or profile['intervals'] <= 0:
                 raise ValueError('empty timing profile')
-            oracle = read_oracle(Path(r['report']), report)
+            # The checkpoint's report field may refer to either the
+            # runner log or the guest report. The command is always
+            # archived in the per-cell cell.log (run-tests.py).
+            oracle = read_oracle(status.parent / 'cell.log', report)
             row.update(model=profile['model'], schema=profile['schema'],
                        ticks=profile['ticks'], intervals=profile['intervals'],
                        oracle=oracle, speed_status='measured')
