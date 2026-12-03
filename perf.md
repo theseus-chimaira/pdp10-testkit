@@ -401,6 +401,10 @@ The objective is a price for every instruction form emitted by GCC,
 KCC or their linked runtime libraries for each supported target,
 rather than only the instructions reached in sampled programs.
 
+GCC is the sole compiler price consumer. KCC remains unchanged; its
+existing workloads and instruction inventory remain useful timing
+validation evidence. Do not add a KCC profitability or price interface.
+
 Construct a source-derived inventory of the compiler machine patterns,
 output templates, expansion routines, assembler transformations and
 runtime/library assembly. Include native, base and pdp10 families,
@@ -416,7 +420,7 @@ compiler requires a scalar cost, define and validate the selection
 policy explicitly. Do not silently use workload frequency averages
 as general instruction prices. Preserve instruction execution versus
 fetch/cache overlap distinctions. Reject incomplete inventories before
-updating compiler cost tables. Arbitrary user inline assembly and
+declaring the complete GCC pricing model ready for deployment. Arbitrary user inline assembly and
 privileged OS-only operations outside compiler/runtime output are
 not part of this acceptance criterion.
 
@@ -424,7 +428,28 @@ The current observed-coverage audit is not that source-derived inventory
 or price exporter. Remaining gaps include KA10 signed multiplication,
 negative division and some exceptional/long floating paths; KI10
 conversion addressing and operand restrictions; and unverified emitted
-forms on all four processors. The compiler price tables are unchanged.
+forms on all four processors.
+
+Initial GCC adapter v1 (pdp10-gcc 3976f2c7) is a deliberately
+limited integration milestone, not the complete price table.
+It uses the verified PDP-6 register/immediate ADD/SUB and logical
+costs and constant single-word shift/rotate timing. GCC cost units
+are ceil(4*ticks/4351), relative to measured AC MOVE. The arithmetic
+carry allowance is 705 ticks for unknown operands. Only ordinary
+SImode SET expressions with supported operand shapes qualify.
+Unmodeled forms, portable defaults, other tuning targets and -Os
+retain legacy costs. Existing MULT/DIV selection safeguards are
+unchanged; their full expansions require separate pricing.
+
+Private same-source baseline/candidate builds (including the
+preexisting unrelated native subtraction edits) each pass 372
+GCC semantic cells (32 native, 340 base), with identical assembly,
+1,213,389 intervals and 8,152,406,869 logical ticks per build.
+A debugger check confirms the hook returns a measured cost for
+explicit PDP-6 tuning and declines other profiles and -Os.
+Evidence: HOME/tmp/gcc-pdp6-price-v1.Uz0Xr3xM.
+The candidate was not installed into PDP10_PREFIX; no improvement
+is demonstrated by this sweep.
 
 ## Development priorities
 
@@ -437,9 +462,12 @@ forms on all four processors. The compiler price tables are unchanged.
    Include operand-dependent ranges and scalar selection. KL10 also
    requires a dynamic timing backend.
 3. Keep the shared inventory and price format reusable across CPUs.
-4. Update compiler execution prices only after the coverage gate passes.
-   Validate optimization decisions against semantic, provenance, resident
-   RAM and timing gates. Regenerate baselines after model changes.
+4. Integrate execution prices into GCC only, using the initial adapter
+   as a starting point. Extend only to validated forms; require the full
+   coverage gate before deployment of a completed processor price model.
+   Preserve -Os behavior and semantic expansion constraints. Validate
+   against semantic, provenance, resident RAM and timing gates.
+   Regenerate baselines after model changes.
 5. Generalize the existing optimization-quality auditor to all five
    processors.
 6. Only after CPU timing is complete for all five processors, extend
