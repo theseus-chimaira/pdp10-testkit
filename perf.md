@@ -23,7 +23,7 @@ processor timing coverage according to actual compiler workloads.
 | --- | --- | --- |
 | PDP-6 | Ready for supported workloads | Expand compiler benchmark coverage |
 | KA10 | Ready for sampled compiler workloads; installed nominal model v5 | Extend timing only for relevant additional workloads |
-| KI10 | Complete sampled timing coverage; installed nominal model v4 | Refine residual fetch and byte execution intervals |
+| KI10 | Ready for sampled compiler workloads; installed nominal model v5 | Refine timing where additional benchmarks require it |
 | KS10 | Reference validation advanced; production integration incomplete | Implement a dynamic comparison-capable model |
 | KL10 | Reference proxy only | Extend after the preceding processors are usable |
 
@@ -71,7 +71,7 @@ by the installed PCjs CPU; pricing them alone would not fix execution.
 
 ### KI10
 
-The installed p10perf-ki10-v4.cjs model covers ordinary integer
+The installed p10perf-ki10-v5.cjs model covers ordinary integer
 operations and verified byte, BLT, division, floating and double-word
 paths. It preserves DEC's published timing ranges and separately
 models instruction-fetch overlap.
@@ -100,6 +100,21 @@ improvements increased to 74/80 GCC and 41/80 KCC pairs; 45 pairs
 remain inconclusive. Aggregate nominal interval width decreased from
 470,558,700 ns to 279,997,440 ns. Residual fetch uncertainty dominates;
 byte load/deposit timing is the largest remaining execution uncertainty.
+
+Version 5 uses the documented minimum fetch overlap, late control
+and logical-test triggers, ordinary final core-store intervals,
+and fully overlapped successor fetches for verified LDB/ILDB paths.
+All 320 runtime cells passed again; all 624,894 instructions were
+priced, with execution totals and opcode buckets unchanged from v4.
+Aggregate fetch interval width fell from 235,276,840 ns to
+73,356,526 ns, leaving a combined width of 118,077,126 ns.
+77/80 GCC and 74/80 KCC matched optimization pairs establish a
+timing improvement, with nine inconclusive and no proven regression.
+This completes the current sampled KI10 timing milestone. Retain
+byte execution ranges until the position-count timing stages can
+be reconciled with the published endpoints. The direct DBKAJ
+evidence for the -256 count remains ROT/ROTC; no direct ASHC
+boundary case was located in the bundled KI10 diagnostic images.
 
 Broad ranges can make a compiler comparison inconclusive. For
 example, IMUL has a nominal execution range of 3470..6380 ns.
@@ -257,6 +272,7 @@ Relevant documents:
 - P10PERF-KA10-DYNAMIC-20261203-V5.MD
 - P10PERF-KI10-DYNAMIC-20261203-V3.MD
 - P10PERF-KI10-DYNAMIC-20261203-V4.MD
+- P10PERF-KI10-DYNAMIC-20261203-V5.MD
 - P10PERF-KS10-DSKFA-UNIFORM-V10-20261202-V1.MD
 - P10PERF-KS10-DSKFA-RESULTS-20261202-V3.TSV
 - P10PERF-KS10-TIMEX-FULL-20261202-V1.MD
