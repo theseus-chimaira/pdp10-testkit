@@ -24,7 +24,7 @@ processor timing coverage according to actual compiler workloads.
 | PDP-6 | Ready for supported workloads | Expand compiler benchmark coverage |
 | KA10 | Ready for sampled compiler workloads; installed nominal model v5 | Extend timing only for relevant additional workloads |
 | KI10 | Ready for sampled compiler workloads; installed nominal model v5 | Refine timing where additional benchmarks require it |
-| KS10 | Reference validation advanced; production integration incomplete | Implement a dynamic comparison-capable model |
+| KS10 | Opt-in RTL timing backend installed; sampled runtime group passes | Extend larger benchmark coverage as needed |
 | KL10 | Reference proxy only | Extend after the preceding processors are usable |
 
 ### PDP-6
@@ -133,16 +133,28 @@ historical reference and 118 within 5 percent. The private v11
 experiment also executed the original one-second TIMEX/ITRCLK
 measurement for MOVEI, obtaining 1217 ns versus DEC's 1220 ns.
 
-These results validate the selected experimental RTL configurations,
-not the installed native execution backend. The current p10perf KS10
-reference proxy explicitly refuses elapsed-time comparisons.
+The opt-in KS10 RTL batch v1 backend executes the linked guest using
+the prepared v10 CPU, including the cache, ordinary page refills,
+MOS memory and refresh timing. It measures actual T clocks between
+guest instruction loads, excluding bootstrap and terminal HALT.
+All 320 registered runtime cells passed, with 624,894 instructions
+and 11,263,603 T clocks (150 ns nominal each), 122 opcodes and 899
+arithmetic traps. All 160 matched optimization pairs improved.
+The four-job execution sweep took 81 seconds on the development host.
 
-Transfer the verified timings and relevant operand/address/cache
-semantics into a fast dynamic backend for routine compiler testing.
-Use the private RTL and diagnostic traces as independent validation
-references. Do not treat DSKFA corrected loop averages as universally
-applicable per-instruction costs or silently assume all cache and
-memory configurations are identical.
+p10perf v11 compares complete profiles with identical RTL model
+identifiers. The installed p10run supports explicit --emulator
+ks10-rtl with P10PERF_KS_RTL_BUILD pointing to a prepared build.
+The default emulator and the old KLH10 diagnostic-class proxy are
+unchanged; the latter still refuses elapsed-time comparisons.
+Unsupported RTL paths fail rather than returning a priced profile.
+The optional engine is installed at
+PDP10_PREFIX/share/daimos-tools/ks10-rtl-v1-20261203-01.
+The full runtime sweep used the private candidate build; the installed
+rebuild passed the focused batch and comparison suite. The default
+test matrix does not automatically select this optional backend.
+Evaluate its speed on larger benchmarks before developing a separate
+fast approximate timing engine.
 
 Require actual guest results, reproducible timing, coverage accounting
 and same-workload comparison tests before enabling production
@@ -199,8 +211,8 @@ hardware accuracy from nominal estimates.
 
 ## Development priorities
 
-1. Integrate a comparison-capable KS10 timing model into production
-   p10perf, validated against the existing reference evidence.
+1. Retain the installed opt-in KS10 RTL backend for larger compiler
+   benchmark runs; proceed to KL10 timing integration.
 2. Run representative GCC and KCC optimization benchmarks on PDP-6,
    KA10, KI10 and KS10. Use existing registered semantic fixtures
    and optimization configurations, including arithmetic, bit
@@ -274,6 +286,7 @@ Relevant documents:
 - P10PERF-KI10-DYNAMIC-20261203-V4.MD
 - P10PERF-KI10-DYNAMIC-20261203-V5.MD
 - P10PERF-KS10-DSKFA-UNIFORM-V10-20261202-V1.MD
+- P10PERF-KS10-RTL-BATCH-20261203-V1.MD
 - P10PERF-KS10-DSKFA-RESULTS-20261202-V3.TSV
 - P10PERF-KS10-TIMEX-FULL-20261202-V1.MD
 - P10PERF-KL10-REFERENCE-PROFILE-20261202-V1.MD
