@@ -507,6 +507,38 @@ Evidence: HOME/tmp/gcc-pdp6-price-v3.cE8rYdeo.
 Candidate not installed. No KCC changes. Full coverage and
 deployment remain open.
 
+GCC adapter v4 (pdp10-gcc 6f517f8c, 60f5eebb) prices ordinary
+unsigned SImode DIV/MOD and register-pair 71-bit ADD/SUB/MULT
+and constant shift expansions. The new target legality hook in
+expand_mult_highpart rejects reciprocal high-product expansion
+for explicit PDP-6 speed tuning with 71-bit DImode, independently
+of numerical profitability. Other profiles and -Os retain the
+old guards. The unsigned estimate includes dividend setup,
+positive DIV and high-bit compare paths; wider arithmetic uses
+the emitted templates, conservative carry and branch allowances,
+and potentially necessary register copies. Subtraction prices
+the longer portable complement/add sequence so the integration
+does not depend on concurrent native-template changes. These
+are scalar expansion estimates, not post-reload exact prices.
+
+The v3 baseline and final v4 candidate each pass 724 semantic
+cells from an expanded 171 registered-source selection (four
+unregistered imported sources excluded before execution).
+All 724 paired cells have identical assembly and metrics:
+3,856,461 intervals, 27,133,854,858 ticks, 387,884 summed object
+words and 812,016 summed resident words. A debugger check on the
+first v4 candidate verifies the reciprocal guard returns null
+and the unsigned cost helper returns 93124 ticks. The final
+candidate removes the unrelated native macro dependency and
+repeats the complete regression. The initial cross-CPU O2/Os
+comparison was unchanged. No new optimization gain established.
+Evidence: HOME/tmp/gcc-pdp6-price-v4.MoMj3mr3.
+Candidate not installed. Source snapshots retain the unrelated
+native subtraction work; the commits exclude it. A clean-only
+compiler build was not separately performed. Wider division,
+nonregister multiword operands, byte and indirect forms,
+source-complete inventory and deployment gate remain open.
+
 ## Development priorities
 
 1. Build the source-complete instruction-form inventory and pricing
