@@ -148,5 +148,6 @@ tools/test-920428-das-port-v1.py	delegated	misc/das/check-920428-port-v1.sh	DAS 
 tools/test_dobj3_helpers_v65f.py	module-helper	tools/test-dobj3-native-v65f.py	Independent native DOBJ3 input and expected output generator
 tools/derive-pdp6-addsub-price-v1.py	delegated	misc/compat/test-aap-price-operands-v1.sh	Derives the verified ADD/SUB cost components from the direct operand regression.
 tools/derive-pdp6-transfer-price-v1.py	delegated	misc/compat/test-aap-price-transfer-v2.sh	Checks both transfer timing domains against a static memory and carry model.
+tools/derive-pdp6-callee-blt-price-v18.py	delegated	misc/compat/test-aap-price-callee-blt-v18.sh	Checks callee-save BLT and scalar instruction sequences using the established static timing models.
 tools/derive-pdp6-ea-price-v1.py	delegated	misc/compat/test-aap-price-ea-v1.sh	Checks effective-address stage and whole-instruction timings against the static memory and carry model.
 tools/derive-pdp6-word-price-v1.py	delegated	misc/compat/test-aap-price-word-v2.sh	Checks ordinary word instruction timings using the shared address and memory model.
