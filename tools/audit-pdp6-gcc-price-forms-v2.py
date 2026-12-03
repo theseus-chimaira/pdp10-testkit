@@ -118,8 +118,9 @@ def special_evidence():
     return counts, v1.digest(model)
 
 
-def audit(inventory, root):
-    result = v1.audit(inventory, root, json.loads(v1.REVIEW.read_text(encoding="ascii")))
+def audit(inventory, root, review_path=None):
+    review_path = review_path or v1.REVIEW
+    result = v1.audit(inventory, root, json.loads(review_path.read_text(encoding="ascii")), review_path)
     counts, digest = special_evidence()
     special = {}
     pending = {"BLT", "PUSHJ", "POPJ"}

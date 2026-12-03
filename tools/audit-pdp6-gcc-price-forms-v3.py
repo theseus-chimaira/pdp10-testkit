@@ -24,8 +24,8 @@ transfer = load("transfer_price_v1", "derive-pdp6-transfer-price-v1.py")
 EXTENDED = v2.v1.DATA / "PDP6-PRICE-TRANSFER-20261203-V2.tsv"
 
 
-def audit(inventory, root):
-    result = v2.audit(inventory, root)
+def audit(inventory, root, review_path=None):
+    result = v2.audit(inventory, root, review_path)
     old_count = transfer.check(transfer.OLD)
     new_count = transfer.check(EXTENDED, True)
     counts = collections.Counter()

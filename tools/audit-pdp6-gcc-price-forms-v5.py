@@ -22,8 +22,8 @@ v4 = load("price_audit_v4", "audit-pdp6-gcc-price-forms-v4.py")
 word = load("word_price_v1", "derive-pdp6-word-price-v1.py")
 
 
-def audit(inventory, root):
-    result = v4.audit(inventory, root)
+def audit(inventory, root, review_path=None):
+    result = v4.audit(inventory, root, review_path)
     original = word.check_old()
     extended = word.check_extended(word.MANIFEST)
     ops = sorted({key[1] for key, _ in word.extended_cases()})

@@ -1,0 +1,192 @@
+{
+  "assembler_review": {
+    "complete": false,
+    "known_rewrite_opcodes_octal": [
+      "200",
+      "201",
+      "204",
+      "205",
+      "211",
+      "254",
+      "321",
+      "322",
+      "323",
+      "324",
+      "325",
+      "326",
+      "327",
+      "330",
+      "331",
+      "332",
+      "333",
+      "334",
+      "335",
+      "336",
+      "337",
+      "403",
+      "414",
+      "460",
+      "461",
+      "510",
+      "514",
+      "515",
+      "550",
+      "554",
+      "570",
+      "571"
+    ],
+    "scope": "DAS source encoder and optimizer known families; numeric evidence separate from mnemonic/AC semantics."
+  },
+  "cost_consumers": {
+    "ADDRESS_COST": {
+      "detail": "Legacy fractional costs distinguish simple and indirect forms but do not use validated EA timing. Address-cost units and generic consumers need review before replacing them.",
+      "status": "open"
+    },
+    "BRANCH_COST": {
+      "detail": "Dimensionless generic if-conversion/branch heuristic; do not equate to raw ticks. Actual compare/skip/JRST sequences require separate pricing.",
+      "status": "policy"
+    },
+    "CONST_COSTS": {
+      "detail": "Immediate eligibility and literal-pool penalty are incremental costs, not standalone instruction latency. Keep size and relocation policy separate from expression prices.",
+      "status": "policy"
+    },
+    "MEMORY_MOVE_COST": {
+      "detail": "Measured SI/SF and DI/DF moves; QI/HI spill representation and paired register-move normalization need review.",
+      "status": "partial"
+    },
+    "REGISTER_MOVE_COST": {
+      "detail": "Constant one for every mode; paired moves use two physical words on Type 166.",
+      "status": "open"
+    },
+    "RTX_COSTS ordinary expressions": {
+      "detail": "SI/DI/SF ordinary arithmetic, selected fields, shifts, conversions and memory results priced; DF runtime calls, 72-bit arithmetic, comparisons, explicit pointer/byte UNSPEC and unsupported forms remain.",
+      "status": "partial"
+    },
+    "TARGET_COMBINE_PATTERN_COST": {
+      "detail": "Recognized complete memory-result patterns only; unknown patterns retain original combine policy.",
+      "status": "partial"
+    },
+    "block and callee-save expansion": {
+      "detail": "V12, V17-V19 measured block clearing, copy, callee-save and overlap policy; arbitrary length/alias/allocator outcomes not exhaustively priced.",
+      "status": "bounded"
+    }
+  },
+  "excluded": {
+    "ADJBP": {
+      "opcode_octal": "133",
+      "reason": "pdp10.md: raw ADJBP requires TARGET_KL10up; older pointer adjustment lowers to IBP and software sequences. Not interchangeable with opcode 133 AC0 IBP."
+    },
+    "ADJSP": {
+      "opcode_octal": "105",
+      "reason": "pdp10.md: ADJSP_KL10up uses TARGET_KL10up; ADJSP expander splits local stack adjustments."
+    },
+    "DADD": {
+      "opcode_octal": "114",
+      "reason": "pdp10.md: DADD requires TARGET_71BIT && TARGET_KL10up."
+    },
+    "DDIV": {
+      "opcode_octal": "117",
+      "reason": "pdp10.md: DDIV recognizer condition is 0 && TARGET_71BIT."
+    },
+    "DFAD": {
+      "opcode_octal": "110",
+      "reason": "pdp10.md: DFAD and pdp10_normalize_dfloat require TARGET_KI10up; DFSC expansion FAILs before gen_DFAD on older targets."
+    },
+    "DFDV": {
+      "opcode_octal": "113",
+      "reason": "pdp10.md: DFDV requires TARGET_KI10up."
+    },
+    "DFMP": {
+      "opcode_octal": "112",
+      "reason": "pdp10.md: DFMP requires TARGET_KI10up."
+    },
+    "DFSB": {
+      "opcode_octal": "111",
+      "reason": "pdp10.md: DFSB requires TARGET_KI10up."
+    },
+    "DMOVE": {
+      "opcode_octal": "120",
+      "reason": "pdp10.md: DMOVE/movdf_KI10up require TARGET_KI10up; movdi helper receives have_dmove=0 in local older alternative."
+    },
+    "DMOVEM": {
+      "opcode_octal": "124",
+      "reason": "pdp10.md: movdf_KI10up; pdp10_output_movdi uses have_dmove conditional for paired stores."
+    },
+    "DMOVN": {
+      "opcode_octal": "121",
+      "reason": "pdp10.md: DMOVN and negdf2 require TARGET_KI10up."
+    },
+    "DMOVNM": {
+      "opcode_octal": "125",
+      "reason": "pdp10.md: negdf2 requires TARGET_KI10up."
+    },
+    "DMUL": {
+      "opcode_octal": "116",
+      "reason": "pdp10.md: DMUL requires TARGET_71BIT && TARGET_KL10up."
+    },
+    "DSUB": {
+      "opcode_octal": "115",
+      "reason": "pdp10.md: DSUB requires TARGET_71BIT && TARGET_KL10up."
+    },
+    "EXTEND": {
+      "opcode_octal": "123",
+      "reason": "pdp10.md: hardware EXTEND templates use later-CPU or XKL2 guards; pdp10.c signed byte helpers guard XKL2, postincrement is HAVE_POST_INCREMENT TARGET_XKL2, sign_extract output_bitfield_move callers require TARGET_XKL2."
+    },
+    "FIX": {
+      "opcode_octal": "122",
+      "reason": "pdp10.md: fix_truncsfsi2 hardware pattern requires TARGET_EXTENDED && TARGET_KI10up."
+    },
+    "FLTR": {
+      "opcode_octal": "127",
+      "reason": "pdp10.md: floatsisf2/floatunssisf2 hardware patterns require TARGET_EXTENDED && TARGET_KI10up; local expander uses library calls."
+    },
+    "JFFO": {
+      "opcode_octal": "243",
+      "reason": "pdp10.md: JFFO_branch/JFFO_ac1/JFFO and ffssi2 require TARGET_KA10up; pdp10_init_builtins registers JFFO only if HAVE_JFFO."
+    },
+    "XMOVEI": {
+      "opcode_octal": "415",
+      "reason": "pdp10.md and pdp10.c: XMOVEI outputs are gated by TARGET_EXTENDED. Not interchangeable with Type 166 opcode 415."
+    }
+  },
+  "open_review": [
+    "Remaining exceptional and unrecognized RTL cost forms, including explicit address, native byte, multiply normalization and pair arithmetic forms; distinguish expression cost from multi-instruction lowering.",
+    "Full supported option and 72-bit runtime matrix, including checked arithmetic.",
+    "Dynamic mnemonic generation and assembler rewrite closure beyond observed numeric opcodes; raw instruction words and data classification.",
+    "Exceptional operand, address alias and control outcome domains outside validated fixtures.",
+    "Integrate outstanding native arithmetic changes; clean-source compiler and runtime build, complete regression and installed-tool verification."
+  ],
+  "review_note": "Named exclusions retained after checking current target guards and compiler changes since the original ledger. Hashes bind the current worktree, including the separate uncommitted subtraction/division changes; they do not certify every path in these files.",
+  "reviewed_gcc_commit": "bc12e190e7887b057e22d27cdddc304a2b50a85c",
+  "reviewed_gcc_worktree_status": [
+    " M gcc/config/pdp10/pdp10.h",
+    " M gcc/config/pdp10/pdp10.md"
+  ],
+  "schema": "pdp6-gcc-reachability-review-v1",
+  "scope": "Refreshed conservative GCC lexical exclusion review for native PDP-6 and portable base, local addressing, ordinary C without arbitrary inline assembly. Actual archive selection and observed execution are separately audited. Not a complete reachability proof.",
+  "source_sha256": {
+    "daimos-tools/dlink.c": "c1e6180ca64460255cde5fe0367460e949fd28718df41fd8fc23ed3d92c0693b",
+    "daimos-tools/dobj.c": "e31a7e3a6ba029741aa45fcdd458ed1f46404faed0ab1f600b4fc98f361681ab",
+    "daimos-tools/dobj.h": "f851e49f817988e658177117f13f6f0759b15bfba192ead30979ed6a2a7d3eb4",
+    "daimos-tools/p10run.c": "9307c643884bec69c2e753f1a5f9457960ece125094bce97c7b15857068e29ee",
+    "das/das.c": "ce27936c58fbfa48099852aaff91afc2a4ea747a69c37f25a7599f46a2c47d72",
+    "pdp10-gcc/gcc/config/pdp10/abort.asm": "3bfbbe9d86235a203ddf119ba371f3cb6bc54420df0069457788ddf9f0e4c656",
+    "pdp10-gcc/gcc/config/pdp10/libgcc1.s": "b290f5b41ce0ccd607ff5e31712f4397e2244da09c1a94f2d140f8fba039f557",
+    "pdp10-gcc/gcc/config/pdp10/pdp10-softdf-div.c": "f1566ad7cfbbcfe0d6e0dd8bf3eca25acdfe4f4a35050d03cd5b3c3bf66a7066",
+    "pdp10-gcc/gcc/config/pdp10/pdp10-softdf-mul.c": "71daf45d44f3155eefd612ea718cdee14f4d47a2977102e9c82f9d6a0645233d",
+    "pdp10-gcc/gcc/config/pdp10/pdp10-softdf-neg.c": "118c6bf59c949597f4c51e06362d191e974901002eb8de82c92ebd3f52442a01",
+    "pdp10-gcc/gcc/config/pdp10/pdp10-softdf.c": "0ac0eb78e2235e84ad8d71a7e0477a90cf25e362b8188f9e6695bda00d5b0edc",
+    "pdp10-gcc/gcc/config/pdp10/pdp10.c": "c808d99f08944b0de4f362c77509722857e95b5a2291b86cf42e0c2631caedbb",
+    "pdp10-gcc/gcc/config/pdp10/pdp10.h": "15a06eefa093330c8c5786608702047dd92d11c3f08e6e8272ad5350ee99d3a2",
+    "pdp10-gcc/gcc/config/pdp10/pdp10.md": "2f1296f444ff4c60ad92b6fd5501641f4aade3f4560e7a010e3bb6d332148ef1",
+    "pdp10-gcc/gcc/config/pdp10/t-none": "d2cff968fb22becdfdaec0fd8039dc32f660e66b60321684dd7363fa38035578",
+    "pdp10-gcc/gcc/expr.c": "17bf195c03c5b098ee177005f95f30f96e58cc01178ed7c395ed44bd14c36223",
+    "pdp10-gcc/gcc/libgcc2.c": "fec53463ba3a4393a3c5780e9103177cc342c6c329f8723689f52b7b67370b65"
+  },
+  "terminal": {
+    "HALT": {
+      "opcode_octal": "254",
+      "reason": "abort.asm explicitly emits HALT; t-none does not select the HALT-only L_adddf3 etc assembly stubs and instead builds the softdf C sources. Terminal timing is not an IT0-to-IT0 interval."
+    }
+  }
+}

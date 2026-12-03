@@ -58,8 +58,8 @@ def check_fpadd(path):
     return len(seen), sorted("%03o" % op for op in ops)
 
 
-def audit(inventory, root):
-    result = v5.audit(inventory, root)
+def audit(inventory, root, review_path=None):
+    result = v5.audit(inventory, root, review_path)
     count, ops = check_fpadd(MANIFEST)
     digest = v5.v4.v3.v2.v1.digest
     result.update(schema="pdp6-gcc-price-form-audit-v6",

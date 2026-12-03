@@ -22,8 +22,8 @@ v3 = load("price_audit_v3", "audit-pdp6-gcc-price-forms-v3.py")
 ea = load("ea_price_v1", "derive-pdp6-ea-price-v1.py")
 
 
-def audit(inventory, root):
-    result = v3.audit(inventory, root)
+def audit(inventory, root, review_path=None):
+    result = v3.audit(inventory, root, review_path)
     count = ea.check(ea.MANIFEST)
     digest = v3.v2.v1.digest
     result["schema"] = "pdp6-gcc-price-form-audit-v4"

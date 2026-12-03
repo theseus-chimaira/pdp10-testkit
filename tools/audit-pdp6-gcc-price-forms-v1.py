@@ -88,7 +88,7 @@ def evidence():
     return sampled_ops, samples, hashes
 
 
-def audit(inventory, root, review):
+def audit(inventory, root, review, review_path=REVIEW):
     if inventory.get("schema") != "p10perf-source-candidates-v2":
         raise ValueError("unexpected lexical inventory schema")
     if review.get("schema") != "pdp6-gcc-reachability-review-v1":
@@ -140,7 +140,7 @@ def audit(inventory, root, review):
     missing = sum(f["status"] == "missing" for f in forms)
     return {"schema":"pdp6-gcc-price-form-audit-v1", "source_complete":False,
             "deployment_ready":False, "scope":review["scope"],
-            "review_sha256":digest(REVIEW), "sample_sha256":hashes,
+            "review_sha256":digest(review_path), "sample_sha256":hashes,
             "gcc_candidates":len(gcc), "generated_names":len(emitted),
             "generated_outside_gcc_lexical":outside,
             "excluded":excluded, "terminal":terminal, "eligible":eligible,
