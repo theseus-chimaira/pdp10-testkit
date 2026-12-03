@@ -35,8 +35,24 @@ AC17 stack depth. The optimization-quality v3 auditor combines these
 with object and linked resident sizes and semantic checkpoints.
 
 No immediate additional circuit-level processor modeling is needed.
-Run representative compiler workloads and investigate discrepancies
-that change optimization decisions or expose correctness defects.
+Compiler-price coverage is the current milestone. The expanded base
+and native sweep passed all 720 selected cells (372 GCC, 348 KCC),
+with 2,080,643 priced intervals and 136 observed opcodes. Evidence:
+HOME/tmp/p10perf-pdp6-form-inventory-v1.azcdq9sQ/coverage-v1.json.
+Observed coverage is not source-complete instruction-form coverage.
+
+Direct price-form v1 measures 87 combinations of 18 opcodes with
+register, core, indexed, single-indirect and immediate operands.
+The probe checks the result, operand preservation or store result,
+and the next PC. The committed TSV is a regression baseline for
+the tested operands and memory configuration, not a complete price
+table. The source-derived batch model identity matches the sweep.
+The new source candidate extractor identifies 324 mnemonic spellings
+across compiler targets in 128 hashed files. All 131 mnemonic spellings
+in the 720 generated assembly files appear in that candidate set.
+Target reachability, dynamically constructed mnemonics, assembler
+rewrites, linked runtime objects and full operand-form coverage remain
+open. The extractor explicitly reports source_complete=false.
 
 ### KA10
 
@@ -315,10 +331,12 @@ forms on all four processors. The compiler price tables are unchanged.
 1. Build the source-complete instruction-form inventory and pricing
    coverage gate for GCC/KCC and their runtimes. Resolve uncovered forms,
    regardless of sampled frequency; prioritize compiler/assembler bugs.
-2. Define reproducible per-form cost extraction for PDP-6, KA10, KI10
-   and KS10, including operand-dependent ranges and scalar selection.
-3. Extend the compiler-oriented timing infrastructure to KL10 and
-   complete the same inventory and validation for it.
+2. Complete processor-specific inventory, pricing and validation in
+   this strict order: PDP-6, KA10, KS10, KI10, KL10. Finish the current
+   processor's compiler-emittable price gate before starting the next.
+   Include operand-dependent ranges and scalar selection. KL10 also
+   requires a dynamic timing backend.
+3. Keep the shared inventory and price format reusable across CPUs.
 4. Update compiler execution prices only after the coverage gate passes.
    Validate optimization decisions against semantic, provenance, resident
    RAM and timing gates. Regenerate baselines after model changes.
