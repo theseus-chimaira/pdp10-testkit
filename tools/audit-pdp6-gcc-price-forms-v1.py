@@ -52,11 +52,12 @@ def evidence():
     addressed = {"OPERANDS", "MULDIV", "DIVIDE-WIDE", "FLOAT",
                  "FP166", "ROUND-ADDSUB", "TRANSFER", "LOGIC-ADDRESS",
                  "WORD-ADDRESS"}
+    special = {"SPECIAL", "BYTE-DOMAIN"}
     for path in sorted(DATA.glob(BASE + "*.tsv")):
         name = path.name[len(BASE):].split("-20261203-", 1)[0]
         if name.endswith("-MODEL"):
             continue
-        if name not in addressed | {"CONTROL", "FORMS"}:
+        if name not in addressed | special | {"CONTROL", "FORMS"}:
             raise ValueError("unreviewed sample encoding: " + name)
         hashes[path.name] = digest(path)
         with path.open(encoding="ascii", newline="") as src:
@@ -65,6 +66,8 @@ def evidence():
                 if ticks <= 0 or not 0 <= int(op, 8) <= 0o777:
                     raise ValueError("invalid direct price sample")
                 sampled_ops.add(op)
+                if name in special:
+                    continue
                 af = int(row["parameter"]) % 4 if name in addressed else 0
                 operand = None
                 if name == "FORMS":

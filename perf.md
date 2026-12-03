@@ -669,6 +669,46 @@ remain open. No GCC cost changes, installation or new CPU work
 in this milestone. Evidence:
 HOME/tmp/pdp6-price-gate-v1.PZgM1Jzg.
 
+The PDP-6 GCC special-domain audit v2 extends the prior fixed
+ordinary matrix without changing its 1324/1324 sample coverage.
+Two additional suites replay exactly: SPECIAL (45192 rows) and
+BYTE-DOMAIN (266400 rows). Cumulative direct measurement rows:
+478150, with overlap across suites. All six shift instructions
+cover effective counts -256 through +255, two word/pair patterns,
+and four fixed address classes. Shift price is 4650 or 5550
+(single/pair) plus 75*abs(count), and the fixed EA component.
+FSC covers the same counts, six signed normalized inputs, and
+exponent overflow flag checks; JFCL covers all mask/initial
+sticky flag combinations. JUMP/AOJ/SOJ cover all condition codes
+and representative full carry-chain lengths. The direct bases
+are 4851 (FSC), 4150 (JRST), 3451/4150 (JFCL fallthrough/taken),
+5150 (JUMP), 5215 (AOJ) and 5415 (SOJ). AOJ and SOJ also use
+the independently checked carry term.
+
+All valid byte widths 1..36 and positions for LDB/DPB, and
+initial positions 0..36 for IBP/ILDB/IDPB, are sampled with
+fixed pointer/target residences and inner/outer address forms.
+The offline byte generator calibrates two endpoint widths per
+path and verifies every sample against a compact 400-component
+model: 75*effective_position + max(A+75*(width-1),B).
+IBP uses a constant per pointer/address/rollover path. The
+max term empirically captures memory overlap; no general
+arbitrary-memory proof is claimed. The byte regression checks
+both the full sample manifest and the compact generated table.
+Arbitrary pointer addresses, aliasing, wrap and nonstandard
+width/position semantics are not covered by this model.
+
+The v2 audit independently enumerates the special timing
+keys and formulas and verifies the byte components. Of the 32
+special GCC mnemonic cases, 29 now have fixed-domain formulas.
+BLT (1006 samples), PUSHJ and POPJ (80 each) remain sample-only.
+The normal gate still rejects deployment; stale-source and
+excluded-mnemonic negative checks pass. Source-complete
+reachability, arbitrary operand/address timing, linked runtime
+inventory and full GCC consumer mapping are still open.
+No production compiler/emulator or KCC changes. Evidence:
+HOME/tmp/pdp6-price-special-v1.qOdbfZyw.
+
 ## Development priorities
 
 1. Build the source-complete instruction-form inventory and pricing
