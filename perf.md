@@ -578,6 +578,53 @@ Candidate not installed. No KCC changes. Nonregister wider
 arithmetic, remaining byte/indirect and memory-result forms,
 static floating ADD/SUB and the source-complete gate remain open.
 
+GCC adapter v6 (pdp10-gcc 81ff8fa5) adds one-level ordinary
+indirect word estimates, core-held byte pointer load prices,
+and destination-aware prices for complete SET expressions.
+The generated v6 header distinguishes DPB/IDPB, ADDM/ADDB,
+SUBM/SUBB and logical memory/both-result prices. Both-result
+components are retained for future pattern-aware use; the
+ordinary source-expression hook cannot distinguish destinations.
+The whole SET hook recognizes simple stores and memory-result
+integer arithmetic; its usage by ordinary optimization passes
+has not been established. The register allocator move-cost hook
+uses measured load/store prices for SI/SF (both round to two
+register-move units, as before); other modes retain old costs.
+Indirect estimates assume one ordinary pointer fetch, not
+arbitrary chains or runtime pointer contents. Field/scalar byte
+metadata remains outside the new simple byte cost mapping.
+
+Both v5/v6 private builds pass 740 semantic cells with identical
+assembly and metrics: 3,950,958 intervals, 27,648,258,327 ticks,
+391,483 summed object words and 825,311 summed resident words.
+All observed intervals have a timing price. The cross-CPU O2/Os
+comparison is unchanged. Debugger confirms the move hook is
+called by register allocation, returning two units. No new
+optimization gain is demonstrated.
+
+Source review found the unimplemented fastcall calling convention
+emitted invalid JSP/JRST placeholder assembly. Commit 3818a4bd
+rejects the attribute explicitly and removes those placeholders;
+it does not implement a new ABI. The negative regression passes
+54 cases and 18 normal controls on six architecture profiles
+and three optimization levels. The final combined candidate
+passes all 740 semantic cells with identical assembly and timing
+to the pricing-only candidate. The regression is manual until
+the corrected compiler is installed.
+
+Refreshed lexical inventory: 323 total candidates, 236 GCC
+candidates, 121 generated spellings. All generated spellings
+have direct opcode samples. The accumulated direct datasets
+contain 340 distinct opcodes. Seventeen GCC lexical candidates
+remain without direct samples: ADJSP, DADD, DDIV, DFAD, DFDV,
+DFMP, DFSB, DMOVE, DMOVEM, DMOVN, DMOVNM, DMUL, DSUB, EXTEND,
+FIX, FLTR, JFFO.
+Source-complete reachability, operand forms, dynamic lowerings
+and linked runtime inventory remain unproven.
+Evidence: HOME/tmp/gcc-pdp6-price-v6.xvaumM3H.
+The private builds include unrelated native subtraction changes;
+the commits exclude them. Candidate not installed. No KCC changes.
+
 ## Development priorities
 
 1. Build the source-complete instruction-form inventory and pricing
