@@ -54,6 +54,25 @@ Target reachability, dynamically constructed mnemonics, assembler
 rewrites, linked runtime objects and full operand-form coverage remain
 open. The extractor explicitly reports source_complete=false.
 
+The v2 inventory fixes label-only false matches (DMUL and EQV):
+129 generated instruction spellings, not 131. All 129 have a
+direct timing sample. The new price-control suite adds 3,825
+unique samples covering conditional control, byte operations,
+stack operations, BLT, all Boolean/halfword/logical-test variants,
+shifts/rotations, moves and selected arithmetic/floating paths.
+Together the two structured price manifests contain 3,912 rows
+and 332 distinct opcode numbers. All 136 dynamically observed
+compiler opcodes have direct samples; the 720-cell sweep is unchanged.
+
+The samples are not exhaustive operand-form coverage. In particular
+the new suite uses direct operands for most families, samples exact
+positive floating arithmetic, and has not established signed arithmetic
+and carry-dependent prices across all operands. Byte pointer indexing,
+indirection, intermediate positions, stack address variants, BLT
+memory/overlap variants, AC-field-specific control paths, exceptional
+floating paths and compiler target reachability remain open.
+Do not replace compiler costs with sampled opcode means.
+
 ### KA10
 
 The installed p10perf-ka10-v6.cjs model supports nominal comparisons
