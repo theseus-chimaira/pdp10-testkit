@@ -23,7 +23,7 @@ processor timing coverage according to actual compiler workloads.
 | --- | --- | --- |
 | PDP-6 | Ready for supported workloads | Expand compiler benchmark coverage |
 | KA10 | Ready for sampled compiler workloads; installed nominal model v5 | Extend timing only for relevant additional workloads |
-| KI10 | Complete sampled timing coverage; installed nominal model v3 | Refine execution and fetch intervals; fix noncanonical shift semantics |
+| KI10 | Complete sampled timing coverage; installed nominal model v4 | Refine residual fetch and byte execution intervals |
 | KS10 | Reference validation advanced; production integration incomplete | Implement a dynamic comparison-capable model |
 | KL10 | Reference proxy only | Extend after the preceding processors are usable |
 
@@ -71,7 +71,7 @@ by the installed PCjs CPU; pricing them alone would not fix execution.
 
 ### KI10
 
-The installed p10perf-ki10-v3.cjs model covers ordinary integer
+The installed p10perf-ki10-v4.cjs model covers ordinary integer
 operations and verified byte, BLT, division, floating and double-word
 paths. It preserves DEC's published timing ranges and separately
 models instruction-fetch overlap.
@@ -84,11 +84,22 @@ Within that sweep, 68 of 80 GCC O0/O2 pairs and 37 of 80 KCC noopt/opt
 pairs establish a nominal timing improvement; the other 55 pairs
 remain inconclusive. No pair establishes a timing regression.
 
-An independent control exposed a pre-existing pdp10-js semantic defect:
-LSH with positive noncanonical EA 0400 clears a nonzero accumulator
-instead of performing a zero-count shift (DEC AA-H391A-TK p. 2-40).
-The timing model does not price this path. Correct the emulator and
-validate the whole shift/rotate group before extending those counts.
+The pdp10-js shift decoder now uses the EA sign and low eight count
+bits for all six shift/rotate instructions. DEC DBKAJ explicitly
+checks ROT and ROTC with a count of -256. The corrected core passed
+92,163 direct CPU checks. Other installed backends disagree on ASHC
+at the -256 boundary; reconcile their behavior and the pending shared
+ASHC test oracle separately. The v4 timing model retains its earlier
+canonical count domain rather than extrapolating large-count timings.
+
+Version 4 conditions ordinary shift timing intervals on the D-8/D-9
+loop counts and applies documented early fetch overlap to shifts and
+successful register-result multiply/divide paths. All 320 cells again
+passed, with 624,894/624,894 priced instructions. Conclusive timing
+improvements increased to 74/80 GCC and 41/80 KCC pairs; 45 pairs
+remain inconclusive. Aggregate nominal interval width decreased from
+470,558,700 ns to 279,997,440 ns. Residual fetch uncertainty dominates;
+byte load/deposit timing is the largest remaining execution uncertainty.
 
 Broad ranges can make a compiler comparison inconclusive. For
 example, IMUL has a nominal execution range of 3470..6380 ns.
@@ -245,6 +256,7 @@ Relevant documents:
 - P10PERF-KA10-DYNAMIC-20261203-V4.MD
 - P10PERF-KA10-DYNAMIC-20261203-V5.MD
 - P10PERF-KI10-DYNAMIC-20261203-V3.MD
+- P10PERF-KI10-DYNAMIC-20261203-V4.MD
 - P10PERF-KS10-DSKFA-UNIFORM-V10-20261202-V1.MD
 - P10PERF-KS10-DSKFA-RESULTS-20261202-V3.TSV
 - P10PERF-KS10-TIMEX-FULL-20261202-V1.MD
