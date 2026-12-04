@@ -16,6 +16,8 @@ EXPECT = {
         {'entry': 12, 'image': 17, 'bss': 0, 'relocs': [5, 8, 12, 13]},
         {'entry': 16, 'image': 18, 'bss': 0, 'relocs': [8, 11, 17]},
         {'entry': 18, 'image': 20, 'bss': 0, 'relocs': [8, 13, 19]},
+        # KCC's current KL10-class stack frame and tail-call lowering.
+        {'entry': 19, 'image': 21, 'bss': 0, 'relocs': [9, 14, 20]},
     ],
 }
 
@@ -65,6 +67,13 @@ got = {
     'bss': bss_words,
     'relocs': bits,
 }
+# The 21-word branch profile contains two loop branches and a tail call.
+# Check the actual instruction words as well as the relocation bitmap.
+if name == 'branch' and entry == 19 and image_words == 21:
+    for offset, target in ((9, 15), (14, 6), (20, 0)):
+        if words[2 + offset] != (0o254 << 27) | target:
+            raise SystemExit('branch: wrong JRST target at word %d' % offset)
+
 if got not in EXPECT[name]:
     raise SystemExit('%s: unrecognized compiler-output profile %r' %
                      (name, got))

@@ -6,13 +6,16 @@ HALF = (1 << 18) - 1
 EXPECT = {
     'basic': [
         {'entry': 13, 'image': 27, 'bss': 0, 'relocs': [16, 20]},
+        {'entry': 13, 'image': 26, 'bss': 0, 'relocs': [0, 11, 15, 19]},
     ],
     'data': [
         {'entry': 10, 'image': 21, 'bss': 0, 'relocs': [4, 5, 13, 14]},
         {'entry': 9, 'image': 21, 'bss': 0, 'relocs': [3, 4, 12, 13]},
+        {'entry': 7, 'image': 17, 'bss': 0, 'relocs': [2, 3, 9, 10]},
     ],
     'branch': [
         {'entry': 18, 'image': 30, 'bss': 0, 'relocs': [8, 12, 21, 23]},
+        {'entry': 18, 'image': 29, 'bss': 0, 'relocs': [0, 8, 12, 16, 20, 22]},
     ],
 }
 
@@ -62,6 +65,25 @@ got = {
     'bss': bss_words,
     'relocs': bits,
 }
+# Exact relocated instructions and literal/data words in the current
+# native71 O0 compiler output. Do not accept a wrong relocation merely
+# because its bitmap and image length match.
+CURRENT = {
+    ('basic', 13, 26): {0: 0o270740000031, 11: 0o274740000031,
+                        15: 0o260740000030, 19: 0o260740000000,
+                        25: 0o000004000004},
+    ('data', 7, 17): {2: 0o350000000020, 3: 0o200200000020,
+                       9: 0o260740000017, 10: 0o260740000000,
+                       16: 0o000000000123},
+    ('branch', 18, 29): {0: 0o270740000034, 8: 0o254000000015,
+                          12: 0o254000000006, 16: 0o274740000034,
+                          20: 0o260740000033, 22: 0o260740000000,
+                          28: 0o000004000004},
+}
+for offset, expected in CURRENT.get((name, entry, image_words), {}).items():
+    if words[2 + offset] != expected:
+        raise SystemExit('%s: wrong image word at offset %d' % (name, offset))
+
 if got not in EXPECT[name]:
     raise SystemExit('%s: unrecognized compiler-output profile %r' %
                      (name, got))
