@@ -115,8 +115,8 @@ int main(void)
     return ''.join(lines)
 
 
-def verify(run,archives,symbols,libgcc):
-    report = (run/'raw72-div-v36.report.txt').read_text()
+def verify(run,archives,symbols,libgcc,name='raw72-div-v36'):
+    report = (run/(name+'.report.txt')).read_text()
     fields = dict(l.split('=',1) for l in report.splitlines()
                   if '=' in l and l.split('=',1)[0] in ('libgcc','entry'))
     assert Path(fields['libgcc']).resolve()==libgcc.resolve()
@@ -130,8 +130,8 @@ def verify(run,archives,symbols,libgcc):
     assert all(key=='libgcc' for key,off in selected), 'unexpected libc extraction'
     tw,dw,bw,addr,image = audit.replay_image(objects,defs,0o1000)
     actual = dict((s,int(a,8)) for s,a in (l.split() for l in
-                  (run/'raw72-div-v36.map').read_text().splitlines()))
-    w = audit.words(run/'raw72-div-v36.dxr')
+                  (run/(name+'.map')).read_text().splitlines()))
+    w = audit.words(run/(name+'.dxr'))
     assert addr==actual and w[0]&audit.HALF==0
     assert audit.replay_entry(objects,addr,0o1000,tw+dw)==0o1000
     assert w[2]>>18==tw and w[1]>>18==tw+dw and w[1]&audit.HALF==bw

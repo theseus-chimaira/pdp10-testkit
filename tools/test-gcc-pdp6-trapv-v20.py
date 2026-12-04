@@ -61,7 +61,7 @@ def cases(bits):
 
 
 def literal(value, bits):
-    suffix = 'LL' if bits == 71 else ''
+    suffix = 'LL' if bits in (71, 72) else ''
     if value == -(1 << (bits - 1)):
         return '(-%d%s - 1%s)' % (-value - 1, suffix, suffix)
     return '%d%s' % (value, suffix)
@@ -69,7 +69,7 @@ def literal(value, bits):
 
 def source(bits, case):
     name, a, b, expr, trap, result = case
-    typename = 'long long' if bits == 71 else 'int'
+    typename = 'long long' if bits in (71, 72) else 'int'
     if name.startswith('discard-'):
         body = '(void)(%s); return 0;' % expr
     else:
