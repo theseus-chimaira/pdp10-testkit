@@ -1570,10 +1570,11 @@ def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=Tr
                     and 'P10_SWEEP_TIMEOUT' not in os.environ
                     and 'P10_SWEEP_CELL_TIMEOUT' not in os.environ):
                 p10_timeout, cell_timeout = '60', 62
+            run_name = execution_name(src)
             cmd = [str(bins['p10run']), '--machine', cell['machine'], '--mode', 'deposit', '--exec-mode', 'step',
                    '--step-limit', os.environ.get('P10_SWEEP_STEP_LIMIT', '100000000'),
                    '--timeout', p10_timeout,
-                   '--workdir', str(rdir), '--name', execution_name(src)]
+                   '--workdir', str(rdir), '--name', run_name]
             emulator = cell.get('emulator', 'simh')
             if emulator != 'simh':
                 cmd += ['--emulator', emulator]
@@ -1713,7 +1714,7 @@ def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=Tr
                 status = 'setup_fail'
                 report = str(log_path)
             else:
-                report_path = rdir / (safe_name(src) + '.report.txt')
+                report_path = rdir / (run_name + '.report.txt')
                 runtime_env = compiler_stdlib_env(
                     outroot, PDP10_PREFIX, cell['compiler'])
                 # Never let an ambient override contaminate SIMH evidence.
@@ -1740,7 +1741,7 @@ def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=Tr
                 if status == 'pass' and perf_profile:
                     # Profiling is post-correctness; reject missing/incomplete
                     # counters instead of silently reporting zero instructions.
-                    simh_output = rdir / (execution_name(src) + '.out')
+                    simh_output = rdir / (run_name + '.out')
                     metrics = rdir / 'opcode-profile-v1.json'
                     profile_cmd = [sys.executable, str(ROOT / 'tools/report-pdp6-opcodes-v1.py'),
                                    str(simh_output), '--json', str(metrics)]

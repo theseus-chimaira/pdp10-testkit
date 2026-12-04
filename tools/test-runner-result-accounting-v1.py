@@ -172,6 +172,45 @@ def test_missing_semantic_entry(runner, outroot):
                 'missing entry diagnostic not persisted')
 
 
+def test_semantic_report_name(runner, outroot):
+    """Use the launched run name for both report lookup and timeout classification."""
+    from unittest.mock import patch
+    sources = ('tests/semantic/base/base_shift_defined_edges.c',
+               'tests/semantic/regression/gcc-pdp6-sret-overlap-v19.c')
+    require(len(runner.safe_name(sources[0])) <= 48
+            and len(runner.safe_name(sources[1])) > 48,
+            'report-name fixture must cover both name domains')
+    def compiled(_cell, _src, output, _log, _bins):
+        output.write_text('.text\nmain:\n popj 17,\n', encoding='ascii')
+        return 'pass'
+    for src in sources:
+        for rc in (0,1):
+            cell = {'compiler':'gcc','profile':'report-name-v1-%d'%rc,
+                    'machine':'pdp6','arch':'pdp6','family':'native',
+                    'opt':'-O2','kind':'semantic','emulator':'simh'}
+            target=outroot/'report-name-v1'
+            def run(cmd, _cwd, _log, **kwargs):
+                name=cmd[cmd.index('--name')+1]
+                path=Path(cmd[cmd.index('--workdir')+1])/(name+'.report.txt')
+                require(kwargs['done_report_path']==path, 'waited on wrong report path')
+                path.write_text('========== p10run report ==========\n'
+                                'machine=pdp6\nrc=%d\nresult=%s\n'
+                                '========== simh output ==========\n'%
+                                (124 if rc else 0,'FAIL' if rc else 'PASS'),encoding='ascii')
+                return rc
+            with patch.object(runner,'compile_to_asm',side_effect=compiled), \
+                 patch.object(runner,'run_cmd',side_effect=run), \
+                 patch.object(runner,'compiler_stdlib_env',return_value={}), \
+                 patch.object(runner,'compiler_stdlib_archive',return_value=Path('mock.a')), \
+                 patch.object(runner,'compiler_stdlib_sha256',return_value='a'*64):
+                status=runner.run_semantic_cell(1,1,src,cell,target,
+                                                {'p10run':Path('/unused')},None,announce=False)
+                require(status==('timeout' if rc else 'pass'),'incorrect run classification')
+                row=runner.read_cell_status(target,src,cell)
+                require(row and Path(row['report']).name==runner.execution_name(src)+'.report.txt',
+                        'checkpoint did not preserve actual report path')
+
+
 def test_default_emulator_dispatch(runner):
     from unittest.mock import patch
     matrix = runner.emulator_matrix()
@@ -649,6 +688,7 @@ def main():
         test_restart_and_summary(runner, outroot)
         test_scan_progress(runner, outroot)
         test_missing_semantic_entry(runner, outroot)
+        test_semantic_report_name(runner, outroot)
         test_default_emulator_dispatch(runner)
         test_overall_progress(runner)
         test_terminal_progress(runner)
