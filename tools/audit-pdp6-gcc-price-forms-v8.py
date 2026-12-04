@@ -15,7 +15,7 @@ import importlib.util
 spec = importlib.util.spec_from_file_location('audit_v7', Path(__file__).with_name('audit-pdp6-gcc-price-forms-v7.py'))
 v7 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(v7)
-REVIEW = v7.v1.DATA / 'PDP6-GCC-REACHABILITY-20261204-V5.json'
+REVIEW = v7.v1.DATA / 'PDP6-GCC-REACHABILITY-20261204-V6.json'
 
 
 def audit(root, run, libgcc, libc, review_path):
