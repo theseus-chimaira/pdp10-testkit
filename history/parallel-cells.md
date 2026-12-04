@@ -47,6 +47,23 @@ Skip known failures as well as already-green cells:
 ./run-tests.sh -j 32 --skip-failures
 ```
 
+## Execution time limits
+
+The default compiler timeout is 20 seconds. Semantic execution uses
+18 seconds for p10run and 20 seconds for the outer runner on SIMH and
+other ordinary backends. AAP models PDP-6 at a finer granularity and
+uses 600 seconds for p10run and 602 seconds for the outer runner.
+The existing KCC wrap-test allowance on non-AAP backends is retained.
+The default guest step limit stays at 100000000 for every backend.
+
+To set explicit host-time limits for a particular sweep, set both
+`P10_SWEEP_TIMEOUT` (p10run) and `P10_SWEEP_CELL_TIMEOUT` (outer runner),
+allowing the outer runner enough time to record the final report.
+Explicit overrides take precedence over backend-specific defaults.
+`P10_SWEEP_COMPILE_TIMEOUT` and `P10_SWEEP_STEP_LIMIT` are independent.
+Each semantic cell log records the selected wall limits. A timeout is
+still a failure; increasing host time does not waive guest assertions.
+
 ## Specialized test suites
 
 `run-tests.sh` runs only traditional compiler/CPU/optimization cells from

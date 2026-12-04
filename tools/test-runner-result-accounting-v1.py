@@ -172,6 +172,30 @@ def test_missing_semantic_entry(runner, outroot):
                 'missing entry diagnostic not persisted')
 
 
+def test_semantic_wall_budget(runner):
+    """AAP host-time defaults must not change other budgets or overrides."""
+    from unittest.mock import patch
+    src = 'tests/semantic/upstream/generic/961017-2.c'
+    with patch.dict(os.environ, {}, clear=True), \
+            patch.object(runner, 'P10_TIMEOUT', '18'), \
+            patch.object(runner, 'CELL_TIMEOUT', 20):
+        for compiler in ('gcc', 'kcc'):
+            require(runner.semantic_wall_budget(
+                {'compiler':compiler,'emulator':'aap'}, src)==('600',602),
+                'incorrect AAP wall budget')
+        require(runner.semantic_wall_budget(
+            {'compiler':'gcc','emulator':'simh'},src)==('18',20),
+            'SIMH default changed')
+        require(runner.semantic_wall_budget(
+            {'compiler':'kcc','emulator':'simh'},src)==('60',62),
+            'KCC wrap-test allowance lost')
+        for key in ('P10_SWEEP_TIMEOUT','P10_SWEEP_CELL_TIMEOUT'):
+            with patch.dict(os.environ, {key:'20'}):
+                require(runner.semantic_wall_budget(
+                    {'compiler':'gcc','emulator':'aap'},src)==('18',20),
+                    'AAP ignored explicit wall limit')
+
+
 def test_semantic_report_name(runner, outroot):
     """Use the launched run name for both report lookup and timeout classification."""
     from unittest.mock import patch
@@ -688,6 +712,7 @@ def main():
         test_restart_and_summary(runner, outroot)
         test_scan_progress(runner, outroot)
         test_missing_semantic_entry(runner, outroot)
+        test_semantic_wall_budget(runner)
         test_semantic_report_name(runner, outroot)
         test_default_emulator_dispatch(runner)
         test_overall_progress(runner)

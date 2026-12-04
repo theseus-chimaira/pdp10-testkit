@@ -71,6 +71,25 @@ COMPILE_TIMEOUT = int(os.environ.get('P10_SWEEP_COMPILE_TIMEOUT', '20'))
 CELL_TIMEOUT = int(os.environ.get('P10_SWEEP_CELL_TIMEOUT', '20'))
 P10_TIMEOUT = os.environ.get('P10_SWEEP_TIMEOUT', str(max(1, CELL_TIMEOUT - 2)))
 
+# AAP models the Type 166 at a finer granularity than SIMH. Keep a
+# separate host-time budget; never scale the guest instruction limit.
+AAP_DEFAULT_TIMEOUT = 600
+
+
+def semantic_wall_budget(cell, src):
+    """Return backend and launcher wall limits, honoring explicit overrides."""
+    if ('P10_SWEEP_TIMEOUT' in os.environ
+            or 'P10_SWEEP_CELL_TIMEOUT' in os.environ):
+        return P10_TIMEOUT, CELL_TIMEOUT
+    if cell.get('emulator', 'simh') == 'aap':
+        return str(AAP_DEFAULT_TIMEOUT), AAP_DEFAULT_TIMEOUT + 2
+    # Preserve the existing KCC wrap-test allowance on other backends.
+    if (cell['compiler'] == 'kcc'
+            and src == 'tests/semantic/upstream/generic/961017-2.c'):
+        return '60', 62
+    return P10_TIMEOUT, CELL_TIMEOUT
+
+
 # COMPILER_MATRIX.tsv is the compiler cell matrix.  Everything under workdir is a
 # restart checkpoint or a report for the currently selected cells.
 PASS_STATUSES = set(['pass', 'compile_only', 'ok'])
@@ -1559,17 +1578,7 @@ def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=Tr
             report = str(log_path)
         else:
             upstream_startup = not label_exists(asm_text, '__test_exit')
-            # The 36-bit unsigned-wrap test executes 2**22 iterations.
-            # Its original noopt cells pass serially but can exceed the
-            # default host wall clock under concurrent simulator load.
-            # Do not change the guest instruction budget or assertions.
-            # Explicit caller-supplied wall budgets remain authoritative.
-            p10_timeout, cell_timeout = P10_TIMEOUT, CELL_TIMEOUT
-            if (cell['compiler'] == 'kcc'
-                    and src == 'tests/semantic/upstream/generic/961017-2.c'
-                    and 'P10_SWEEP_TIMEOUT' not in os.environ
-                    and 'P10_SWEEP_CELL_TIMEOUT' not in os.environ):
-                p10_timeout, cell_timeout = '60', 62
+            p10_timeout, cell_timeout = semantic_wall_budget(cell, src)
             run_name = execution_name(src)
             cmd = [str(bins['p10run']), '--machine', cell['machine'], '--mode', 'deposit', '--exec-mode', 'step',
                    '--step-limit', os.environ.get('P10_SWEEP_STEP_LIMIT', '100000000'),
@@ -1721,6 +1730,8 @@ def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=Tr
                 runtime_env['P10RUN_EMULATOR'] = emulator
                 with open(log_path, 'a') as log:
                     log.write('emulator=%s\n' % emulator)
+                    log.write('p10_timeout=%s\ncell_timeout=%s\n' %
+                              (p10_timeout, cell_timeout))
                     log.write('runtime_library_policy=%s\n' %
                               COMPILER_STDLIB_POLICY)
                     log.write('runtime_library_archive=%s\n' %
@@ -2539,8 +2550,10 @@ def main():
         f.write('kcc=%s\n' % bins.get('kcc', 'not-selected'))
         f.write('gcc=%s\n' % bins.get('gcc', 'not-selected'))
         f.write('p10run=%s\n' % bins.get('p10run', 'not-needed'))
+        default_p10_timeout, default_cell_timeout = semantic_wall_budget(
+            {'compiler':'gcc', 'emulator':getattr(args, 'emulator', 'simh')}, '')
         f.write('compile_timeout=%s\ncell_timeout=%s\np10_timeout=%s\n' %
-                (COMPILE_TIMEOUT, CELL_TIMEOUT, P10_TIMEOUT))
+                (COMPILE_TIMEOUT, default_cell_timeout, default_p10_timeout))
         if 'kcc' in needed_compilers:
             f.write('kcc_libdir=%s\n' % (PDP10_PREFIX / 'lib/kcc'))
             for machine in MACHINES:
