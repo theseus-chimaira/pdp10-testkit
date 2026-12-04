@@ -105,7 +105,132 @@ def run(name, cpu, backend, source, expected, result=0, stop=None,
     print(name + ": PASS", flush=True)
     return out
 
+def addsub_carry_flags(cpu, backend, env=None):
+    # DEC processor reference manual, fixed-point arithmetic: CRY0 is
+    # the carry out of the sign bit, CRY1 the carry into it. These are
+    # explicit raw-word oracles, including subtraction of zero and MIN.
+    vectors = (
+        ("add", 0o377777777777, 1, 0o400000000000, 0o100000),
+        ("add", 0o400000000000, 0o400000000000, 0, 0o200000),
+        ("add", 0o777777777777, 1, 0, 0o300000),
+        ("add", 1, 2, 3, 0),
+        ("sub", 0, 0o400000000000, 0o400000000000, 0o100000),
+        ("sub", 0o400000000000, 1, 0o377777777777, 0o200000),
+        ("sub", 1, 2, 0o777777777777, 0),
+        ("sub", 1, 1, 0, 0o300000),
+        ("sub", 0o777777777777, 0, 0o777777777777, 0o300000),
+        ("sub", 0, 0, 0, 0o300000),
+    )
+    text = [".text", ".globl __start"]
+    data = [".data"]
+    checks = []
+    for i in range(len(vectors)):
+        text.extend((".globl result%d" % i, ".globl flags%d" % i))
+    text.append("__start:")
+    for i, (op, a, b, result, flags) in enumerate(vectors):
+        # PDP-6 SUB complements both carry flags relative to the PDP-10.
+        # See 10TO6.TED, Differences in the Subtract Algorithm.
+        if cpu == "pdp6" and op == "sub":
+            flags ^= 0o300000
+        text.extend(("    jfcl 17,clear%d" % i, "clear%d:" % i,
+                     "    move 1,a%d" % i, "    %s 1,b%d" % (op, i),
+                     "    movem 1,result%d" % i, "    jsp 3,saved%d" % i,
+                     "saved%d:" % i, "    hlrz 3,3", "    andi 3,0300000",
+                     "    movem 3,flags%d" % i))
+        data.extend(("a%d: .word 0%012o" % (i, a),
+                     "b%d: .word 0%012o" % (i, b),
+                     "result%d: .word 0" % i, "flags%d: .word 0" % i))
+        checks.extend(("result%d=%o" % (i, result), "flags%d=%o" % (i, flags)))
+    text.append("    jrst 4,0")
+    source = fixture("carry-flags-v2", "\n".join(text + data) + "\n")
+    simh = run(cpu + "-carry-simh", cpu, "simh", source, checks,
+               extra=("--step-limit", "200"), env=env)
+    other = run(backend + "-carry", cpu, backend, source, checks,
+                stop="HALT", extra=("--step-limit", "200"), env=env)
+    assert (simh / "guest.dxr").read_bytes() == (other / "guest.dxr").read_bytes()
+
+
+def pdp6_divide_words(backend, env=None):
+    # DEC Type 166 vol. 2 fig. 4-12, DST0--DST10B:
+    # IDIV loses the sign-bit-only minimum dividend during setup.
+    # Preserve the hardware model and use the complete signed pair
+    # for DIV. The AAP-only raw IDIV check is not a C arithmetic test.
+    source = fixture("pdp6-div-min-v2", """
+.text
+.globl __start
+.globl q2
+.globl r2
+.globl qneg2
+.globl rneg2
+.globl q3
+.globl r3
+.globl qmin
+.globl rmin
+.globl idiv_q
+.globl idiv_r
+__start:
+    move 1,minimum
+    move 2,1
+    ash 1,-43
+    divi 1,2
+    movem 1,q2
+    movem 2,r2
+    move 1,minimum
+    move 2,1
+    ash 1,-43
+    div 1,minus_two
+    movem 1,qneg2
+    movem 2,rneg2
+    move 1,minimum
+    move 2,1
+    ash 1,-43
+    divi 1,3
+    movem 1,q3
+    movem 2,r3
+    move 1,minimum
+    move 2,1
+    ash 1,-43
+    div 1,minimum
+    movem 1,qmin
+    movem 2,rmin
+    move 1,minimum
+    movei 2,123
+    idivi 1,2
+    movem 1,idiv_q
+    movem 2,idiv_r
+    jrst 4,0
+.data
+minimum: .word 0400000000000
+minus_two: .word -2
+q2: .word 0
+r2: .word -1
+qneg2: .word 0
+rneg2: .word -1
+q3: .word 0
+r3: .word 0
+qmin: .word 0
+rmin: .word -1
+idiv_q: .word -1
+idiv_r: .word -1
+""")
+    checks = ("q2=600000000000", "r2=0",
+              "qneg2=200000000000", "rneg2=0",
+              "q3=652525252526", "r3=777777777776",
+              "qmin=1", "rmin=0")
+    if backend == "aap":
+        checks += ("idiv_q=0", "idiv_r=0")
+    return run(backend + "-pdp6-div-min", "pdp6", backend, source,
+               checks, stop=None if backend == "simh" else "HALT", env=env)
+
+
+
 def main():
+    addsub_carry_flags("pdp6", "aap")
+    addsub_carry_flags("ka10", "pcjs")
+    addsub_carry_flags("ki10", "pdp10-js")
+    addsub_carry_flags("ks10", "ts10")
+    pdp6_divide_words("simh")
+    pdp6_divide_words("aap")
     smoke = fixture("smoke-v1", SMOKE)
     loop = fixture("loop-v1", LOOP)
     low = fixture("low-v1", LOW)
