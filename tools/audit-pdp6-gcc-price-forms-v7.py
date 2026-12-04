@@ -64,7 +64,9 @@ def name(w, pos, n):
 
 
 def object_data(w):
-    require(len(w) >= 5 and w[0] == sixbit('DOBJ1 '), 'not DOBJ1')
+    require(len(w) >= 5 and w[0] in (sixbit('DOBJ1 '),sixbit('DOBJ1A')), 'not DOBJ1')
+    abi = w[3] & HALF
+    require(abi in ((71,72) if w[0] == sixbit('DOBJ1A') else (0,)), 'invalid integer ABI tag')
     t, d, b = w[1] >> 18, w[1] & HALF, w[2] >> 18
     ns, nr = w[2] & HALF, w[3] >> 18
     entry = w[4]
@@ -93,7 +95,7 @@ def object_data(w):
                 (typ in (2,4) and 1 <= sym <= ns), 'invalid relocation target')
         rels.append((sec,typ,target,off,sym,add if add <= HALF else add-(1<<36)))
     return {'text':w[5:5+t], 'data':w[5+t:5+t+d], 'bss':b,
-            'symbols':syms, 'relocs':rels, 'entry':entry}
+            'symbols':syms, 'relocs':rels, 'entry':entry, 'integer_abi':abi}
 
 
 def archive(path):
@@ -158,6 +160,8 @@ def resolve(objects, archives):
                 break
         if chosen is None:
             require(not missing,'unresolved symbols: '+', '.join(sorted(missing)))
+            require(len({o.get('integer_abi',0) for o in objects}-{0}) <= 1,
+                    'mixed integer ABI in selected objects')
             return objects,selected,defs
         require(chosen not in selected,'repeated archive extraction')
         selected.append(chosen)

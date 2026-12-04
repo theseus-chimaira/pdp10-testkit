@@ -55,7 +55,8 @@ def acceptance(verdict, rule):
 def read_object(path):
     with path.open('rb') as f:
         h = struct.unpack('<5Q', f.read(40))
-    if h[0] != MAGIC or any(x >> 36 for x in h):
+    abi = h[3] & 0o777777
+    if (h[0], abi) not in ((MAGIC,0),(MAGIC|0o41,71),(MAGIC|0o41,72)) or any(x >> 36 for x in h):
         raise ValueError('invalid DOBJ1 header')
     text, data, bss = h[1] >> 18, h[1] & 0o777777, h[2] >> 18
     if path.stat().st_size < 8 * (5 + text + data):
