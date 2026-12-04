@@ -103,7 +103,7 @@ def main():
                                 '-S', src, '-o', asm], stdout=out,
                                stderr=subprocess.STDOUT, timeout=30, check=True)
                 subprocess.run([prefix / 'bin/p10run', '--machine', cpu,
-                                '--emulator', emu, '--mode', 'deposit',
+                                '--emulator', emu, '--gcc-extra', '-mlong-long-72bit', '--mode', 'deposit',
                                 '--exec-mode', 'step', '--step-limit', '10000000',
                                 '--timeout', '30', '--workdir', path / 'run',
                                 '--name', 'shift72-v24', '--expect', '__test_exit=0',

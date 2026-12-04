@@ -2,7 +2,7 @@
 """Direct raw-72 libgcc arithmetic and checked overflow oracles.
 
 Use real archive providers and independently replay the linked image.
-The private raw ABI prefix is required until production selection exists.
+Require the v39 raw72 multilib and ABI-aware p10run.
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -74,7 +74,7 @@ def main():
     env=dict(os.environ,PDP10_PREFIX=str(active),P10PERF_AAP_V2='1')
     libgcc=Path(subprocess.check_output([prefix/'bin/pdp10-dec-none-gcc',
         '-mlong-long-72bit','-print-libgcc-file-name'],env=env,text=True).strip())
-    archives={'libgcc':audit.archive(libgcc),'libc':audit.archive(active/'lib/libc.a')}
+    archives={'libgcc':audit.archive(libgcc),'libc':audit.archive(libgcc.parent/'freestanding/libp10c-v2.a')}
     print('Evidence:',work,flush=True)
     print('libgcc',archives['libgcc']['sha256'],flush=True)
     rows=cases()
@@ -87,7 +87,7 @@ def main():
         rd=path/'run'
         with (path/'run.log').open('w') as log:
             proc=subprocess.run([prefix/'bin/p10run','--machine',cpu,
-                '--emulator',emu,'--mode','deposit','--exec-mode','step',
+                '--emulator',emu,'--gcc-extra','-mlong-long-72bit','--mode','deposit','--exec-mode','step',
                 '--step-limit','6000000','--timeout','90','--workdir',rd,
                 '--name',NAME,'--expect','__test_exit=0',
                 '--expect','fail_id=0',ROOT/'support/crt0-upstream-v1.s',src],
@@ -111,7 +111,7 @@ def main():
                     print('FAIL compile',path,flush=True); return False
             rd=path/'run'
             proc=subprocess.run([prefix/'bin/p10run','--machine',cpu,
-                '--emulator',emu,'--mode','deposit','--exec-mode','step',
+                '--emulator',emu,'--gcc-extra','-mlong-long-72bit','--mode','deposit','--exec-mode','step',
                 '--step-limit','6000000','--timeout','90','--workdir',rd,
                 '--name',NAME,'--expect','__test_exit='+str(int(trap)),
                 '--expect','trap_seen=1',ROOT/'support/crt0.s',asm],

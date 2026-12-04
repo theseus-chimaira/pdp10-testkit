@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Raw-72 integer division/remainder: exact host word and ABI oracles.
 
-The supplied compiler prefix must select a raw-72 archive. During
-development this may be the isolated division-only candidate prefix.
+The supplied prefix must contain the GCC raw72 multilib and an
+ABI-aware p10run, as integrated in v39. The selected archive and libc
+paths must match the driver's actual selection.
 Verify actual archive extraction, entry, stack and callee-saved ACs.
 """
 import argparse
@@ -118,9 +119,10 @@ int main(void)
 def verify(run,archives,symbols,libgcc,name='raw72-div-v36'):
     report = (run/(name+'.report.txt')).read_text()
     fields = dict(l.split('=',1) for l in report.splitlines()
-                  if '=' in l and l.split('=',1)[0] in ('libgcc','entry'))
+                  if '=' in l and l.split('=',1)[0] in ('libgcc','libc','integer_abi','entry'))
     assert Path(fields['libgcc']).resolve()==libgcc.resolve()
-    assert fields['entry']=='1000'
+    assert fields['entry']=='1000' and fields['integer_abi']=='72'
+    assert Path(fields['libc']).resolve()==(libgcc.parent/'freestanding/libp10c-v2.a').resolve()
     roots = [audit.object_data(audit.words(p))
              for p in sorted(run.glob('p10run-*.dobj'))]
     assert len(roots)==2
@@ -152,7 +154,7 @@ def main():
     libgcc = Path(subprocess.check_output([prefix/'bin/pdp10-dec-none-gcc',
                          '-mlong-long-72bit','-print-libgcc-file-name'],
                          env=env,text=True).strip())
-    archives = {'libc':audit.archive(active/'lib/libc.a'),
+    archives = {'libc':audit.archive(libgcc.parent/'freestanding/libp10c-v2.a'),
                 'libgcc':audit.archive(libgcc)}
     print('Evidence:',work,flush=True)
     print('libgcc',archives['libgcc']['sha256'],flush=True)
@@ -169,7 +171,7 @@ def main():
         run_dir = path/'run'
         with (path/'run.log').open('w') as log:
             proc = subprocess.run([prefix/'bin/p10run','--machine',cpu,
-                '--emulator',emu,'--mode','deposit','--exec-mode','step',
+                '--emulator',emu,'--gcc-extra','-mlong-long-72bit','--mode','deposit','--exec-mode','step',
                 '--step-limit','6000000','--timeout','90','--workdir',run_dir,
                 '--name','raw72-div-v36','--expect','__test_exit=0',
                 '--expect','fail_id=0',ROOT/'support/crt0-upstream-v1.s',src],
@@ -213,7 +215,7 @@ def main():
                 text = asm.read_text(encoding='ascii')
                 assert all(symbol in text for symbol in rows)
                 proc = subprocess.run([prefix/'bin/p10run','--machine',cpu,
-                    '--emulator',emu,'--mode','deposit','--exec-mode','step',
+                    '--emulator',emu,'--gcc-extra','-mlong-long-72bit','--mode','deposit','--exec-mode','step',
                     '--step-limit','6000000','--timeout','90','--workdir',run_dir,
                     '--name','raw72-div-v36','--expect','__test_exit=0',
                     '--expect','fail_id=0',ROOT/'support/crt0-upstream-v1.s',asm],
