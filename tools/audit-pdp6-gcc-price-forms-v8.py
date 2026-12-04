@@ -15,7 +15,7 @@ import importlib.util
 spec = importlib.util.spec_from_file_location('audit_v7', Path(__file__).with_name('audit-pdp6-gcc-price-forms-v7.py'))
 v7 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(v7)
-REVIEW = v7.v1.DATA / 'PDP6-GCC-REACHABILITY-20261204-V3.json'
+REVIEW = v7.v1.DATA / 'PDP6-GCC-REACHABILITY-20261204-V4.json'
 
 
 def audit(root, run, libgcc, libc, review_path):
@@ -59,7 +59,8 @@ def main():
     ap.add_argument('--run-dir',required=True,type=Path)
     ap.add_argument('--libgcc',required=True,type=Path)
     ap.add_argument('--libc',required=True,type=Path)
-    ap.add_argument('--git-root',type=Path,default=Path.home()/'git')
+    ap.add_argument('--git-root',type=Path,default=Path.home()/'git',
+                    help='reviewed source tree (use the exact host DAS revision, not pending native edits)')
     ap.add_argument('--review',type=Path,default=REVIEW)
     ap.add_argument('--json',required=True,type=Path)
     ap.add_argument('--report-only',action='store_true')
