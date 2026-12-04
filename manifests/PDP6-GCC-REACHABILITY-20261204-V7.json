@@ -1,0 +1,370 @@
+{
+  "assembler_review": {
+    "complete": false,
+    "known_rewrite_opcodes_octal": [
+      "200",
+      "201",
+      "204",
+      "205",
+      "211",
+      "254",
+      "321",
+      "322",
+      "323",
+      "324",
+      "325",
+      "326",
+      "327",
+      "330",
+      "331",
+      "332",
+      "333",
+      "334",
+      "335",
+      "336",
+      "337",
+      "403",
+      "414",
+      "460",
+      "461",
+      "510",
+      "514",
+      "515",
+      "550",
+      "554",
+      "570",
+      "571"
+    ],
+    "scope": "DAS source encoder and optimizer known families; numeric evidence separate from mnemonic/AC semantics. v46 layout guard restricts existing rewrites; no new instruction encodings."
+  },
+  "cost_consumers": {
+    "ADDRESS_COST": {
+      "detail": "v33 address ranking experiment rejected on resident size and ticks. Retain separate heuristic units.",
+      "status": "policy"
+    },
+    "BRANCH_COST": {
+      "detail": "Dimensionless generic if-conversion/branch heuristic; do not equate to raw ticks. Actual compare/skip/JRST sequences require separate pricing.",
+      "status": "policy"
+    },
+    "CONST_COSTS": {
+      "detail": "Immediate eligibility and literal-pool penalty are incremental costs, not standalone instruction latency. Keep size and relocation policy separate from expression prices.",
+      "status": "policy"
+    },
+    "MEMORY_MOVE_COST": {
+      "detail": "Ordinary spill/reload word and pair prices; packed byte memory not equivalent to spill.",
+      "status": "bounded"
+    },
+    "REGISTER_MOVE_COST": {
+      "detail": "v33 DI/DF two physical words; scalar one.",
+      "status": "bounded"
+    },
+    "RTX_COSTS ordinary expressions": {
+      "detail": "v34-v45 ordinary comparisons, conversions, DF, raw arithmetic and explicit bounded UNSPEC. Unsigned/wide comparisons expand through separate SI operations or libcalls; branch/skip context remains policy.",
+      "status": "bounded"
+    },
+    "TARGET_COMBINE_PATTERN_COST": {
+      "detail": "Recognized complete memory-result patterns only; unknown patterns retain original combine policy.",
+      "status": "partial"
+    },
+    "block and callee-save expansion": {
+      "detail": "V12, V17-V19 measured block clearing, copy, callee-save and overlap policy; arbitrary length/alias/allocator outcomes not exhaustively priced.",
+      "status": "bounded"
+    }
+  },
+  "exceptional_rtl": {
+    "UNSPEC_ADDRESS": {
+      "detail": "MOVEI, MOVSI, HRRI/HRLI, ADDI and nested forms depend on destination and address; not one expression price.",
+      "status": "context"
+    },
+    "UNSPEC_ADJBP": {
+      "detail": "Raw hardware ADJBP is later CPU; local byte adjustment uses IBP/software and separate expansion.",
+      "status": "context"
+    },
+    "UNSPEC_ADJSP": {
+      "detail": "Stack adjustment: ADD/SUB literal or three-instruction scratch sequence; prologue/epilogue policy.",
+      "status": "context"
+    },
+    "UNSPEC_ASH71": {
+      "detail": "Declared constant; no other references in current target C/header/MD.",
+      "status": "unused"
+    },
+    "UNSPEC_ASHC": {
+      "detail": "v24 raw DI immediate forms.",
+      "status": "bounded"
+    },
+    "UNSPEC_BLT_SETUP": {
+      "detail": "Coupled with BLT and peephole; block expansion policy.",
+      "status": "context"
+    },
+    "UNSPEC_CMPBP": {
+      "detail": "TARGET_XKL2 EXTEND branch sequence.",
+      "status": "excluded"
+    },
+    "UNSPEC_DF_NORMALIZE": {
+      "detail": "TARGET_KI10up and not G-format DFAD.",
+      "status": "excluded"
+    },
+    "UNSPEC_DIVDI_BIAS": {
+      "detail": "v42 raw signed small power-of-two bias register/immediate.",
+      "status": "bounded"
+    },
+    "UNSPEC_FFO": {
+      "detail": "JFFO requires KA10up.",
+      "status": "excluded"
+    },
+    "UNSPEC_FSC": {
+      "detail": "SF ordinary register/immediate or index scale priced v26; DF and unusual forms fallback.",
+      "status": "bounded"
+    },
+    "UNSPEC_GLOBAL_RELOC": {
+      "detail": "Relocation metadata and extended address representation; not standalone instruction.",
+      "status": "context"
+    },
+    "UNSPEC_LSHC": {
+      "detail": "v24 native DI ordinary forms; raw ordinary shifts priced separately.",
+      "status": "bounded"
+    },
+    "UNSPEC_MUL71": {
+      "detail": "v45 hardware signed SI x SI pair MUL; guarded operand shapes; not general DI multiply.",
+      "status": "bounded"
+    },
+    "UNSPEC_MULSI_LOW": {
+      "detail": "v34 low-word correction; separate from actual MUL.",
+      "status": "bounded"
+    },
+    "UNSPEC_NATIVE_BYTE": {
+      "detail": "v34 register truncation; architectural LDB/DPB memory pointer provenance and store context retain fallback.",
+      "status": "bounded"
+    },
+    "UNSPEC_POINTER_INTEGER": {
+      "detail": "v34 register materialization allowance.",
+      "status": "bounded"
+    },
+    "UNSPEC_REAL_ASHIFT": {
+      "detail": "v24 SI and native DI hardware shifts.",
+      "status": "bounded"
+    },
+    "UNSPEC_SHIFT": {
+      "detail": "v45 standalone SI register and K immediate ASH; nested cancellation stays context-dependent.",
+      "status": "bounded"
+    },
+    "UNSPEC_SHIFTRT": {
+      "detail": "v45 standalone SI register and negated K immediate ASH; nested cancellation stays context-dependent.",
+      "status": "bounded"
+    },
+    "UNSPEC_SIGN_EXTEND": {
+      "detail": "v28 ordinary register conversions.",
+      "status": "bounded"
+    },
+    "UNSPEC_SUBBP": {
+      "detail": "TARGET_XKL2 EXTEND sequence.",
+      "status": "excluded"
+    },
+    "UNSPEC_TLNE_TLZA_TLO": {
+      "detail": "v34 explicit register/test sequence.",
+      "status": "bounded"
+    },
+    "UNSPEC_TRNE_TLO": {
+      "detail": "v34 explicit register test sequence.",
+      "status": "bounded"
+    },
+    "UNSPEC_TRUNCATE": {
+      "detail": "v28 ordinary register conversions.",
+      "status": "bounded"
+    },
+    "UNSPEC_ZERO_EXTEND": {
+      "detail": "v28 ordinary register conversions.",
+      "status": "bounded"
+    },
+    "VUNSPEC_BLOCKAGE": {
+      "detail": "Scheduling barrier, no instruction.",
+      "status": "context"
+    },
+    "VUNSPEC_BLT": {
+      "detail": "Block copy, length and overlap-dependent v12/v17-v19 policy.",
+      "status": "context"
+    },
+    "VUNSPEC_CMPS": {
+      "detail": "Later EXTEND string comparison.",
+      "status": "excluded"
+    },
+    "VUNSPEC_MOVSLJ": {
+      "detail": "Later EXTEND string operation.",
+      "status": "excluded"
+    },
+    "VUNSPEC_MOVST": {
+      "detail": "Later EXTEND string operation.",
+      "status": "excluded"
+    },
+    "VUNSPEC_XBLT": {
+      "detail": "Later extended block transfer.",
+      "status": "excluded"
+    }
+  },
+  "excluded": {
+    "ADJBP": {
+      "opcode_octal": "133",
+      "reason": "pdp10.md: raw ADJBP requires TARGET_KL10up; older pointer adjustment lowers to IBP and software sequences. Not interchangeable with opcode 133 AC0 IBP."
+    },
+    "ADJSP": {
+      "opcode_octal": "105",
+      "reason": "pdp10.md: ADJSP_KL10up uses TARGET_KL10up; ADJSP expander splits local stack adjustments."
+    },
+    "DADD": {
+      "opcode_octal": "114",
+      "reason": "pdp10.md: DADD requires TARGET_71BIT && TARGET_KL10up."
+    },
+    "DDIV": {
+      "opcode_octal": "117",
+      "reason": "pdp10.md: DDIV recognizer condition is 0 && TARGET_71BIT."
+    },
+    "DFAD": {
+      "opcode_octal": "110",
+      "reason": "pdp10.md: DFAD and pdp10_normalize_dfloat require TARGET_KI10up; DFSC expansion FAILs before gen_DFAD on older targets."
+    },
+    "DFDV": {
+      "opcode_octal": "113",
+      "reason": "pdp10.md: DFDV requires TARGET_KI10up."
+    },
+    "DFMP": {
+      "opcode_octal": "112",
+      "reason": "pdp10.md: DFMP requires TARGET_KI10up."
+    },
+    "DFSB": {
+      "opcode_octal": "111",
+      "reason": "pdp10.md: DFSB requires TARGET_KI10up."
+    },
+    "DMOVE": {
+      "opcode_octal": "120",
+      "reason": "pdp10.md: DMOVE/movdf_KI10up require TARGET_KI10up; movdi helper receives have_dmove=0 in local older alternative."
+    },
+    "DMOVEM": {
+      "opcode_octal": "124",
+      "reason": "pdp10.md: movdf_KI10up; pdp10_output_movdi uses have_dmove conditional for paired stores."
+    },
+    "DMOVN": {
+      "opcode_octal": "121",
+      "reason": "pdp10.md: DMOVN and negdf2 require TARGET_KI10up."
+    },
+    "DMOVNM": {
+      "opcode_octal": "125",
+      "reason": "pdp10.md: negdf2 requires TARGET_KI10up."
+    },
+    "DMUL": {
+      "opcode_octal": "116",
+      "reason": "pdp10.md: DMUL requires TARGET_71BIT && TARGET_KL10up."
+    },
+    "DSUB": {
+      "opcode_octal": "115",
+      "reason": "pdp10.md: DSUB requires TARGET_71BIT && TARGET_KL10up."
+    },
+    "EXTEND": {
+      "opcode_octal": "123",
+      "reason": "pdp10.md: hardware EXTEND templates use later-CPU or XKL2 guards; pdp10.c signed byte helpers guard XKL2, postincrement is HAVE_POST_INCREMENT TARGET_XKL2, sign_extract output_bitfield_move callers require TARGET_XKL2."
+    },
+    "FIX": {
+      "opcode_octal": "122",
+      "reason": "pdp10.md: fix_truncsfsi2 hardware pattern requires TARGET_EXTENDED && TARGET_KI10up."
+    },
+    "FLTR": {
+      "opcode_octal": "127",
+      "reason": "pdp10.md: floatsisf2/floatunssisf2 hardware patterns require TARGET_EXTENDED && TARGET_KI10up; local expander uses library calls."
+    },
+    "JFFO": {
+      "opcode_octal": "243",
+      "reason": "pdp10.md: JFFO_branch/JFFO_ac1/JFFO and ffssi2 require TARGET_KA10up; pdp10_init_builtins registers JFFO only if HAVE_JFFO."
+    },
+    "XMOVEI": {
+      "opcode_octal": "415",
+      "reason": "pdp10.md and pdp10.c: XMOVEI outputs are gated by TARGET_EXTENDED. Not interchangeable with Type 166 opcode 415."
+    }
+  },
+  "open_review": [
+    "Natural use and unsupported operand shapes of bounded cost adapters; no general expression-cost completeness claim.",
+    "Original 8810-cell GCC AAP selection closed by retained passes and targeted replays in v48; no fresh full sweep of the published driver. Supported-option gate remains outstanding.",
+    "Dynamic mnemonic and assembler rewrite closure beyond observed numeric opcodes; raw instruction words and data classification.",
+    "Exceptional operand, address alias and control outcome domains outside validated fixtures.",
+    "Scoped coordinated installation verified in v48. SIMH/AAP IDIV minimum-dividend mismatch resolved in v49 for tested forms; physical MIN/-1 overflow policy remains unverified."
+  ],
+  "review_note": "v48: bare driver prefix lookup and installation link changes only; retained v47 code-generation, runtime and DAS review. Driver source now bound; all runtime archives reproduced byte-identically. v49: SIMH Type 166 IDIV minimum dividend semantics corrected; no change to GCC, AAP, or instruction encodings. v50: non-PDP6 shift count correction and alternate backend consolidation; no change to GCC, host DAS, AAP, or PDP-6 instruction encodings.",
+  "reviewed_das_commit": "3af8215e2900355d9503ebd0b3f5983ea73196f8",
+  "reviewed_gcc_commit": "6744f6024b7dc5f25c0133fe0112fbcd5ac58359",
+  "reviewed_gcc_worktree_status": "clean",
+  "reviewed_simh_commit": "264563eaae20164c5971e5bc88a5acdd35ff6dc1",
+  "schema": "pdp6-gcc-reachability-review-v1",
+  "scope": "Refreshed conservative GCC lexical exclusion review for native PDP-6 and portable base, local addressing, ordinary C without arbitrary inline assembly. Actual archive selection and observed execution are separately audited. Not a complete reachability proof.",
+  "source_sha256": {
+    "daimos-tools/darc.c": "795926c4ef100a2bd662240e07ac407d4308fafc7594a6f4a7ef4b4200482eaa",
+    "daimos-tools/dlink.c": "ce6e83f85f6b7f98bc67af542853b1bf5c2da41451c5c76cc63258df592061d4",
+    "daimos-tools/dobj.c": "ad42faf7eca4960f77dfcc9f694dd0b1953fce99dcd703bf878e8f900cba7cba",
+    "daimos-tools/dobj.h": "85f580eb0ab6596ed0f5a9e2f53605e24d2b25c66794a2bc144617798fb756bc",
+    "daimos-tools/p10run.c": "792a5f0e00681a45a640ce284b4b4dd269936f2ff704337635145ab3896446e7",
+    "das/das.c": "34dbbfc16dae45e8fb94858e23b2dc9bc3fe95e0237cb016e6d5fb71455c4adc",
+    "kcc/runtime/libc/p10heap-arena-v1.c": "5b9ec81e01477cacce431cdcf86261e39b761aaad45122d037c9329d20006a8a",
+    "kcc/runtime/libc/p10math-errno-v1.c": "ece84af6810de791ca348f27015c9ac789df600f3ab53c9f6b3cc5c1d3bec951",
+    "kcc/runtime/libc/p10math-floor-v1.c": "e01d9d0f5acdc8986064945871fbede5bd11850c0740e5d257b64abe6b2999c0",
+    "kcc/runtime/libc/p10math-pow-v1.c": "c660545c24379a78a2b39c7f6630b13a2e888be6808d35b5cc501cecbc31cf81",
+    "kcc/runtime/libc/p10stdio-float-v3.h": "485014c25989d288351669a0f919bc4c3e3745fe94eb880a83e4c8e506cbcb79",
+    "kcc/runtime/libc/p10stdio-format-v2.c": "c9e3ac8ca5c3edbdde2eaf8583eaa825340934223052a1df83ef13da92d412fb",
+    "kcc/runtime/libc/p10stdio-format-v3.c": "f5596f794930b872716376ee8918fc594ae441df6dfb89a52950819fa7232caf",
+    "pdp10-gcc/build.sh": "e2acb3c8f7db5196763ef6bd744284ad4237a911f902e74f3339681723ebeea9",
+    "pdp10-gcc/gcc/config/pdp10/abort.asm": "d50b6a83389e888910430703cae98648e499b420e351f604764b2234a0d12c1e",
+    "pdp10-gcc/gcc/config/pdp10/freestanding/build-archive-v2.sh": "71807c3ce502a7fa9bd29a40cb8ee3c116488d7088cd5cc70871605eb88803b3",
+    "pdp10-gcc/gcc/config/pdp10/freestanding/build-heap-archive-v1.sh": "41ed776786dcd6f64c41ba93375353c681838cfbb4a5edee93582349d1c39268",
+    "pdp10-gcc/gcc/config/pdp10/freestanding/build-math-archive-v1.sh": "2887fb011fe9737e5ab7e8308f850eb72950bd52b0373df93243272c3a13bbde",
+    "pdp10-gcc/gcc/config/pdp10/freestanding/build-raw72-libc-v39.sh": "0507cfa8064291022d34de690adfc80d05d0cce5affee15939b97306b0eeca89",
+    "pdp10-gcc/gcc/config/pdp10/freestanding/build-raw72-optional-v46.sh": "d55d62503e63da6c435015ba4211a61d41362b1888307ea666d6f4c33bd35ecd",
+    "pdp10-gcc/gcc/config/pdp10/freestanding/build-shared-archives-v1.sh": "df40f4fc1e5841d5c7904fc97156a9642ca080a7f6c361a81d0ca708b3518c49",
+    "pdp10-gcc/gcc/config/pdp10/freestanding/build-stdio-archive-v1.sh": "1f02ba19e91714162fae0bb618d6ce340475bfb79dfb84a4ef54dc508626bf42",
+    "pdp10-gcc/gcc/config/pdp10/freestanding/build-stdio-archive-v2.sh": "f83f9edec6c74cff1a3d32fc1bce60dc76737d4201cd113343fddb438a1d5d98",
+    "pdp10-gcc/gcc/config/pdp10/freestanding/build-stdio-archive-v3.sh": "d437e7dd2bd9d0e0053324e2cd467b823ab8dbf0d81676be152b82fd3bc263ec",
+    "pdp10-gcc/gcc/config/pdp10/freestanding/p10stdio-daimos-console-v1.c": "90c4b2c4f8e29e92bdb5759876966040f079682cda0cf5455198889a6cedc344",
+    "pdp10-gcc/gcc/config/pdp10/freestanding/p10stdio-format-v1.c": "16ce4d29fa51d96ee4aab3b0ac4b9cf9dcd5317f9d7494a78d5fa9b57554730d",
+    "pdp10-gcc/gcc/config/pdp10/libgcc1.s": "5aa0e7c92da46a75e209be00462b58d075860d21be5174860d71f2a64aaa31a3",
+    "pdp10-gcc/gcc/config/pdp10/none.h": "1493c85b7ff02fb820462ebb2fa1ebd00fa7250899b42b272118a2d2572baaee",
+    "pdp10-gcc/gcc/config/pdp10/pdp10-raw72-div-v36.s": "0b9f06b8af12a6e23b30e2b967c5d0df658e72bb44b231daf534d66797dc06f1",
+    "pdp10-gcc/gcc/config/pdp10/pdp10-raw72-fixdf-v37.s": "d575e356411657e365928ccff5fa130e4bf9844f5213d088b14bd7ab11d22c00",
+    "pdp10-gcc/gcc/config/pdp10/pdp10-raw72-fixsf-v37.s": "3ac71e5890bed9c28ccf08b88afebc9e93996700f52d73b7cb32210800222f68",
+    "pdp10-gcc/gcc/config/pdp10/pdp10-raw72-floatdf-v37.s": "3d2c5c9783aadd5238a85230f9312521bc39b6d290c11539754848dfd092a437",
+    "pdp10-gcc/gcc/config/pdp10/pdp10-raw72-floatsf-v37.s": "d08eb1d439fce1274fe08b8154ef371eb6ab09486b97dd1b73dc87ee4708e6a6",
+    "pdp10-gcc/gcc/config/pdp10/pdp10-softdf-div.c": "f1566ad7cfbbcfe0d6e0dd8bf3eca25acdfe4f4a35050d03cd5b3c3bf66a7066",
+    "pdp10-gcc/gcc/config/pdp10/pdp10-softdf-mul.c": "71daf45d44f3155eefd612ea718cdee14f4d47a2977102e9c82f9d6a0645233d",
+    "pdp10-gcc/gcc/config/pdp10/pdp10-softdf-neg.c": "2424e6868b9c189c506273aad29795663fe78c3e7e82bea3e593f988771a5848",
+    "pdp10-gcc/gcc/config/pdp10/pdp10-softdf.c": "22c9aacd0ed87dae0203b434640e9b5110c93e00728240f0b4ab248e027fb60d",
+    "pdp10-gcc/gcc/config/pdp10/pdp10.c": "b9060f9c8144e8a565ae79484a296197ad4990dab992c9f943427b591fcd7e49",
+    "pdp10-gcc/gcc/config/pdp10/pdp10.h": "ee8a05bbf629265b4f5527235c76ec6d9c678bddd2f51d12265cde64e7d86e80",
+    "pdp10-gcc/gcc/config/pdp10/pdp10.md": "a6feef59827b3cb8f37572d544b85662bb9f24f4c474ebc86434a984f20d605c",
+    "pdp10-gcc/gcc/config/pdp10/pdp6-prices-v10.h": "61ed5a94e737b469fdaef05798ef7af6da8779da3dba5d9deec96bef6a5c0f55",
+    "pdp10-gcc/gcc/config/pdp10/pdp6-prices-v12.h": "80fdfea3d459a2171a8d2ce99b7a7ec950359a230b47be83abf2f71282edc7a7",
+    "pdp10-gcc/gcc/config/pdp10/pdp6-prices-v13.h": "65591c5b6641b1a3a79696a651b6fe1fc9eb7c64d541df35465cc52521d32275",
+    "pdp10-gcc/gcc/config/pdp10/pdp6-prices-v14.h": "f476857ded7524ac3cb0b628df5287277273327c3cb20082e5ac092c6a0f8b54",
+    "pdp10-gcc/gcc/config/pdp10/pdp6-prices-v15.h": "51b1ef2d7c311b11c90d0631900f2cfeff712953498f2a27753b6b9073d5d317",
+    "pdp10-gcc/gcc/config/pdp10/pdp6-prices-v2.h": "bbc5fde7993fb7b552fa9762a9dc19905f37da1e7a015b802a85bfe0a1f98e5c",
+    "pdp10-gcc/gcc/config/pdp10/pdp6-prices-v22.h": "9d90cfe81c11ee7d098cc8c973728a9ca94e5fb3d62036695d0d4cfae2acbbf2",
+    "pdp10-gcc/gcc/config/pdp10/pdp6-prices-v23.h": "a74c623cd463b8eeb9fe0cbcea991fd027404aefea76c0df13fc801aede9ac56",
+    "pdp10-gcc/gcc/config/pdp10/pdp6-prices-v26.h": "9962664570af8e4c7ea3258063cf6e246a7b5a3c8125f0dc7f664f1a2dfccddb",
+    "pdp10-gcc/gcc/config/pdp10/pdp6-prices-v3.h": "9f0ebe9eac01d8b494aa6604e9ed4a5dd96ed7c81bd5fff4391cb93eb6e5a4dd",
+    "pdp10-gcc/gcc/config/pdp10/pdp6-prices-v34.h": "d4e1d1fba01255cdb93fb20f4b79eb37dd4b5f88f21b40d314337e301b5495d7",
+    "pdp10-gcc/gcc/config/pdp10/pdp6-prices-v4.h": "c035da8392ae6557bb374b330fdfdfa1de0584567fd2fdb48de4d2f2d0436568",
+    "pdp10-gcc/gcc/config/pdp10/pdp6-prices-v42.h": "22eff4fd008f9c37f91733d2b5eb6db586049a6a9b3e2c5519932b17a7fb78b4",
+    "pdp10-gcc/gcc/config/pdp10/pdp6-prices-v43.h": "64eb39a322dcd6cc10e3c3e6dd2a3bcf78d6e62e12bf9969498b9bd93a77afd8",
+    "pdp10-gcc/gcc/config/pdp10/pdp6-prices-v5.h": "32d0af57a5344aeebec4a502402bc2c9382554bba15b6a8408366bf62c33201a",
+    "pdp10-gcc/gcc/config/pdp10/pdp6-prices-v6.h": "7a9b40be636204e65ec3ff53271e8907ab276cbc724369c322a6eddffc934475",
+    "pdp10-gcc/gcc/config/pdp10/pdp6-prices-v7.h": "b7d37e774a66aa030a7ec80948898d5d6a66833c783b577861931e47681b1c08",
+    "pdp10-gcc/gcc/config/pdp10/pdp6-prices-v8.h": "65f796e07f431ffcfecbc72aff2ec5c2bb0dbde090a7d39e647df9c5e1ae45e9",
+    "pdp10-gcc/gcc/config/pdp10/t-none": "abf176e130e26c00dfe63646e6c702bcdda2d9c6d0e6ba22888b974b37417dd1",
+    "pdp10-gcc/gcc/config/pdp10/t-pdp10": "09cbb94fd99971f0132e343ea151b0809a6f9f79fe07c6585d468b78618fbc44",
+    "pdp10-gcc/gcc/expmed.c": "ba2b1bddfdd5277dfd950276c99b66e5b0e0d5f6cfaf99b6a08c1b9785a795ac",
+    "pdp10-gcc/gcc/expr.c": "17bf195c03c5b098ee177005f95f30f96e58cc01178ed7c395ed44bd14c36223",
+    "pdp10-gcc/gcc/gcc.c": "a180ff3e3b478370afe5735bc12a68502bf53cdda3fae3fd5637bf6c0fd48e01",
+    "pdp10-gcc/gcc/libgcc2.c": "4cf46cfb1d4236d09e8f0953544a36045f333f1f3ff37c14a2e793eca747ba1a",
+    "pdp10-gcc/gcc/mklibgcc.in": "b4e08d3eac78ade6ffee81bf2dce81670b90961189a1d3b3b0d7acf8cd099913",
+    "sims/PDP10/kx10_cpu.c": "6e07d9ee77cc4768dca1443407b001463ba45e87bc1eb12177445524d5d5cf31"
+  },
+  "terminal": {
+    "HALT": {
+      "opcode_octal": "254",
+      "reason": "abort.asm explicitly emits HALT; t-none does not select the HALT-only L_adddf3 etc assembly stubs and instead builds the softdf C sources. Terminal timing is not an IT0-to-IT0 interval."
+    }
+  }
+}
