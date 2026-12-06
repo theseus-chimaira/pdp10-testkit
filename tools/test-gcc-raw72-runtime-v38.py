@@ -72,16 +72,15 @@ def main():
     work=Path(tempfile.mkdtemp(prefix='gcc-raw72-runtime-v38.',dir=tmp))
     active=prepare_script_prefix(work,prefix,'gcc')
     env=dict(os.environ,PDP10_PREFIX=str(active),P10PERF_AAP_V2='1')
-    libgcc=Path(subprocess.check_output([prefix/'bin/pdp10-dec-none-gcc',
-        '-mlong-long-72bit','-print-libgcc-file-name'],env=env,text=True).strip())
-    archives={'libgcc':audit.archive(libgcc),'libc':audit.archive(libgcc.parent/'freestanding/libp10c-v2.a')}
+    variants=ref['raw72_archives'](prefix,env)
     print('Evidence:',work,flush=True)
-    print('libgcc',archives['libgcc']['sha256'],flush=True)
+    print('libgcc',{k:a['libgcc']['sha256'] for k,(_,a) in variants.items()},flush=True)
     rows=cases()
     tasks=[(sym,cpu,emu) for sym in rows for cpu,emu in BACKENDS]
 
     def run(task):
         sym,cpu,emu=task
+        libgcc,archives=variants['pdp6' if cpu=='pdp6' else 'base']
         path=work/('-'.join(task)); path.mkdir()
         src=path/'oracle-v38.s'; src.write_text(assembly(sym,rows[sym]),encoding='ascii')
         rd=path/'run'
@@ -99,6 +98,8 @@ def main():
         return True
     def checked_run(task):
         tag,cpu,emu,src,trap,symbols,opt,arch = task
+        arch=arch or cpu
+        libgcc,archives=variants['pdp6' if arch=='pdp6' else 'base']
         path=work/tag; path.mkdir()
         asm=src
         with (path/'run.log').open('w') as log:
@@ -111,7 +112,7 @@ def main():
                     print('FAIL compile',path,flush=True); return False
             rd=path/'run'
             proc=subprocess.run([prefix/'bin/p10run','--machine',cpu,
-                '--emulator',emu,'--gcc-extra','-mlong-long-72bit','--mode','deposit','--exec-mode','step',
+                '--emulator',emu,'--gcc-extra','-mlong-long-72bit','--gcc-extra','-march='+arch,'--mode','deposit','--exec-mode','step',
                 '--step-limit','6000000','--timeout','90','--workdir',rd,
                 '--name',NAME,'--expect','__test_exit='+str(int(trap)),
                 '--expect','trap_seen=1',ROOT/'support/crt0.s',asm],

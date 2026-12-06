@@ -1,0 +1,4278 @@
+{
+  "cc1_sha256": "62b520292fc1c418723901700f0093704da26da89ed5f328763b1434239931f8",
+  "deployment_ready": false,
+  "guest_runs": 208,
+  "links": 104,
+  "old_cc1_sha256": "7997107ae1d4d161a25bcc6c2ec7632a0b9ec13c4f893daf3a52c84c8151cec2",
+  "old_source_sha256": "7c1dfe7af5a3a6f2cd404fb583081095b80dc21adbe573f1fc0948c7adf6eb0f",
+  "parent_sha256": "b34aa99ca3dee98402e5f076322649f555b735e1b9784869b6bb4d128ed93bcd",
+  "rows": [
+    {
+      "aap_log_sha256": "c03d0326fbda7b9327ebb2fd3172cac638bf6e63f6abaa7ea32ba32002fa3162",
+      "arch": "base",
+      "assembly_sha256": "e0a778ca3413c7f75c75f920115cdc0411d4c277007407c6c243a2d38473e96d",
+      "bits": 71,
+      "fixture": "gcc-pdp6-scalar-domain-v172.c",
+      "image_sha256": "ef0d30a300ed1f64b5550140e37d260656bd342e1b282324bdddc2f9f72e567b",
+      "input_sha256": "3f57bc2b7c3fe056d53addc4a2a36924ce6a39166e790142c03f4201cdaf1b1f",
+      "map_sha256": "6998cc76a886fe9e94adf360804a94ab7d5309058f7236dc9a687738c64b6a11",
+      "memory_modes": {
+        "HI": 10,
+        "QI": 10,
+        "SI": 1298
+      },
+      "object_sha256": "bdf4ecedf6a743641da7b59d3456cf1612ed0fa56d1eb63226374268ce817f24",
+      "opcodes": {
+        "andi": 63,
+        "dpb": 156,
+        "hrlm": 2,
+        "hrre": 9,
+        "hrrm": 42,
+        "hrrz": 38,
+        "hrrzm": 2,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 171,
+        "move": 737,
+        "movem": 346
+      },
+      "opt": "O0",
+      "rtl_sha256": "9258a8693ca832c79a28b7e1faf90e90c6fd0fdbb826643ce7ffdcfbb4d97885",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "d928b997bad9e058334c94e7540657b35896ef32af84c8c096d14d870bec6f16"
+    },
+    {
+      "aap_log_sha256": "b5cccf0917e33bb2574b5c4b9c00e673bf2c6816e7973f1c6697e7d9ce3da425",
+      "arch": "base",
+      "assembly_sha256": "c842297fd533522153cc6404dafeac0941c3bf64a8cd7fe4aaad4e0ee4d51c6a",
+      "bits": 71,
+      "fixture": "gcc-pdp6-scalar-domain-v172.c",
+      "image_sha256": "d1ff6496f355c1dcfecc72c98fe198674e74ffc233a08e15a2b984c9ab19f3c6",
+      "input_sha256": "3f57bc2b7c3fe056d53addc4a2a36924ce6a39166e790142c03f4201cdaf1b1f",
+      "map_sha256": "b9fc9207a85d95bc59c120110beadd521840794248e65adadd63dd609b7ddf70",
+      "memory_modes": {
+        "HI": 10,
+        "QI": 10,
+        "SI": 100
+      },
+      "object_sha256": "ea286a89ea0eccc763c218627db063f8112ca7ad10415ef636fbf6da13d0e2e1",
+      "opcodes": {
+        "andi": 64,
+        "dpb": 156,
+        "hrlm": 2,
+        "hrre": 10,
+        "hrrm": 2,
+        "hrrz": 20,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 151,
+        "move": 509,
+        "movem": 69
+      },
+      "opt": "O1",
+      "rtl_sha256": "723ca2b74c85d7f528ec140d0d73b28ae545921b62e78465ccf216a673c53473",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "68f622f0f634f6b8a459256035faf94ee3427cc55552ba6b3c0b4d3dfb2989e3"
+    },
+    {
+      "aap_log_sha256": "9e980cecbccfea72d2e4c5295c542d3c73aa8057e625df7a4d8587abacf980ba",
+      "arch": "base",
+      "assembly_sha256": "2d7892f0483cecfe34352f0b67421e5ab0750aae2a0452918ca038c58dbf58ae",
+      "bits": 71,
+      "fixture": "gcc-pdp6-scalar-domain-v172.c",
+      "image_sha256": "24796b573429a695c698fe7369afa14e2d7e4bd8a9afac8199b95aa40a6140dc",
+      "input_sha256": "3f57bc2b7c3fe056d53addc4a2a36924ce6a39166e790142c03f4201cdaf1b1f",
+      "map_sha256": "910a4832d3e14419c737e26fc4afda92d6c593c4c48eef26c6532f282cf62321",
+      "memory_modes": {
+        "HI": 16,
+        "QI": 16,
+        "SI": 77
+      },
+      "object_sha256": "0ea91c2b86aa8be36bfdf7de06a62b32965f1ba344fc0c88bcf12718043e19ac",
+      "opcodes": {
+        "andi": 56,
+        "dpb": 156,
+        "hrlm": 2,
+        "hrre": 9,
+        "hrrm": 2,
+        "hrrz": 20,
+        "hrrzm": 1,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 151,
+        "move": 497,
+        "movem": 56
+      },
+      "opt": "O2",
+      "rtl_sha256": "1b4d233c090887e1de20150749f0c66019f59f8cc500172bd4897223a65f267c",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "637bf2ed69cba4205e754f8059f584ffe701c64b611ce83466f381e545d6c18d"
+    },
+    {
+      "aap_log_sha256": "df7415bfa49731354d27250a9d570e4675628fc423b4051d4d5bb54b343ab5f5",
+      "arch": "base",
+      "assembly_sha256": "34b7350b1455ab3b65bfba7c64c5866e63e543d6538b87347ec2edd6c7d0a294",
+      "bits": 71,
+      "fixture": "gcc-pdp6-scalar-domain-v172.c",
+      "image_sha256": "233b76c69dfc201d2eddd567379fe77c21f3b62271bbcd0088265312bedb1149",
+      "input_sha256": "3f57bc2b7c3fe056d53addc4a2a36924ce6a39166e790142c03f4201cdaf1b1f",
+      "map_sha256": "58a5849d42ad5f0ed5a88f24b77a10760b7b0eda6d01fdee15259469ce0273eb",
+      "memory_modes": {
+        "HI": 16,
+        "QI": 16,
+        "SI": 77
+      },
+      "object_sha256": "b2800197d6b08a6468a04f0775a2852f367aac3484a5404e38b4047a428c1a4b",
+      "opcodes": {
+        "andi": 56,
+        "dpb": 156,
+        "hrlm": 2,
+        "hrre": 10,
+        "hrrm": 2,
+        "hrrz": 20,
+        "hrrzm": 1,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 151,
+        "move": 468,
+        "movem": 53
+      },
+      "opt": "Os",
+      "rtl_sha256": "bdc792cd7440d374925521d488861b2c378376ac4f9f755f347d82fd9ccbdc5c",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "a3f25de09552240c32e0b63749bfd6c322c23b60cd30d118ed9df392f5fa5788"
+    },
+    {
+      "aap_log_sha256": "d8c4742eef6bd976416f195206a0e0e608398427fa2a97a903dc9c9acfa41ab5",
+      "arch": "base",
+      "assembly_sha256": "7d92c6efea35cc85f2787f2bcd6b525b096f44e26e919d2d0c9eea78571a7595",
+      "bits": 71,
+      "fixture": "gcc-pdp6-scalar-store-v138.c",
+      "image_sha256": "793c3b336d28db24e369da4fc52eb168646a3be5e0b4a42c856321ef80c59506",
+      "input_sha256": "18aebdd029cee17a2bd3148ac12116b2036091e3b671494b4d1adb3a99d538ba",
+      "map_sha256": "18d01116d028af8cd0c9704481120776c0a4010ef425c94008a09de80f9a0e11",
+      "memory_modes": {
+        "HI": 5,
+        "QI": 5,
+        "SI": 290
+      },
+      "object_sha256": "97bd924f2db69f31f3da56dc194f50052e76486c28d9ea860ec8940996ea3b74",
+      "opcodes": {
+        "andi": 14,
+        "dpb": 43,
+        "hrlm": 2,
+        "hrre": 0,
+        "hrrm": 9,
+        "hrrz": 20,
+        "hrrzm": 1,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 40,
+        "move": 146,
+        "movem": 102
+      },
+      "opt": "O0",
+      "rtl_sha256": "7393ee11c879b8fc79ba0f0ba40783e76c50da0afa4f3bd89a02a72e92f7c197",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "52c6370f5f3443695f2c0885d83c5f4614b503dbbb513609b2fdc57fcdda4e6d"
+    },
+    {
+      "aap_log_sha256": "fcab25a3c7f618a5a19188455cf1284311d17769339ff05a9e00f8729848bdf8",
+      "arch": "base",
+      "assembly_sha256": "9fe62889219745376c3ec80ca74b92ffa22a333e81117322bbe3270147c23fbf",
+      "bits": 71,
+      "fixture": "gcc-pdp6-scalar-store-v138.c",
+      "image_sha256": "95a4d8f9a1d4174e97cc054388988a67cda3956690f26910696b99099e250329",
+      "input_sha256": "18aebdd029cee17a2bd3148ac12116b2036091e3b671494b4d1adb3a99d538ba",
+      "map_sha256": "62411a5c5e668f9a9893f1e391a18c7ffe55c1e8257c207349b2ca17f70c261e",
+      "memory_modes": {
+        "HI": 5,
+        "QI": 5,
+        "SI": 29
+      },
+      "object_sha256": "9e2999111f06d55fbf7d4776b097af4ef5b3e2b0d7ac90e7aba330f56cad5afc",
+      "opcodes": {
+        "andi": 24,
+        "dpb": 38,
+        "hrlm": 1,
+        "hrre": 0,
+        "hrrm": 3,
+        "hrrz": 6,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 21,
+        "move": 88,
+        "movem": 25
+      },
+      "opt": "O1",
+      "rtl_sha256": "f1d31fab6e36340cfac62726f227a32453a5b1e8673b9e0a4049f44e19f2ab71",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "3df03e0f9165ff9fd9d2df8a4e5507a3e5add29191b4059aaf7a493da3a00b41"
+    },
+    {
+      "aap_log_sha256": "41fb216dfedadd4defda0f545950c419a4df9a2cf8375926d878afb11b538ba2",
+      "arch": "base",
+      "assembly_sha256": "69f92cf5a413f49db5bd1828926ed5b7cb28a55f589ad54f906ecb2db5889b6c",
+      "bits": 71,
+      "fixture": "gcc-pdp6-scalar-store-v138.c",
+      "image_sha256": "67d93bbbf6f84550223279c45231a1d79fdec70476733a21d1301921d14bdf48",
+      "input_sha256": "18aebdd029cee17a2bd3148ac12116b2036091e3b671494b4d1adb3a99d538ba",
+      "map_sha256": "7e2e6f077e06fda654734b26db82fc3708a5d1953230a28eb1662f8c25923664",
+      "memory_modes": {
+        "HI": 7,
+        "QI": 7,
+        "SI": 28
+      },
+      "object_sha256": "00a5cdd2937c8a77c7e2ecffedb78c855f2b9f71a6680e4c6b56b3dcc5cf7760",
+      "opcodes": {
+        "andi": 22,
+        "dpb": 39,
+        "hrlm": 2,
+        "hrre": 0,
+        "hrrm": 3,
+        "hrrz": 6,
+        "hrrzm": 3,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 23,
+        "move": 79,
+        "movem": 22
+      },
+      "opt": "O2",
+      "rtl_sha256": "0c7b3ad0c6c0d1790810dfe5f3c7b3d91f2361707a7f53c34a2d0125ce846463",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "a84c4c5b81dc32d3b748508a1c8c4c4afd66e317ec34bfa15029148710ebafeb"
+    },
+    {
+      "aap_log_sha256": "7c09344b554b88f027679f14332b085095dec9593b89db3a5f9a10032be44107",
+      "arch": "base",
+      "assembly_sha256": "45524cf4c90329ddd1c45af08784ad639fe1aeae67a058bd473bbd8fbc51aafd",
+      "bits": 71,
+      "fixture": "gcc-pdp6-scalar-store-v138.c",
+      "image_sha256": "42a62616cbe93ddceaa41862e173120d85c5028318d902030aab47f114331165",
+      "input_sha256": "18aebdd029cee17a2bd3148ac12116b2036091e3b671494b4d1adb3a99d538ba",
+      "map_sha256": "7461829d943f2d1b0a75fc9df0d0c5ce3a418c5cc2e54a6e1311b2d370bb90c9",
+      "memory_modes": {
+        "HI": 7,
+        "QI": 7,
+        "SI": 28
+      },
+      "object_sha256": "ea9c19c138019e559790f82e568916a792a51b7c5d7f26325f5f0a04c39c3ae2",
+      "opcodes": {
+        "andi": 24,
+        "dpb": 39,
+        "hrlm": 2,
+        "hrre": 0,
+        "hrrm": 3,
+        "hrrz": 6,
+        "hrrzm": 3,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 21,
+        "move": 81,
+        "movem": 22
+      },
+      "opt": "Os",
+      "rtl_sha256": "2c5d4fa2debef8f6e77ef49494991ad82ac8b03b7be68692efebb6fa6e773d99",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "e25fc9ef821e508a7eecc5437a53e96e89ca840bd98f25c7312897fdc79bca90"
+    },
+    {
+      "aap_log_sha256": "1f51d995656fbc84579c748ddf521cd03029de5db7945a8deb383f01759017f4",
+      "arch": "base",
+      "assembly_sha256": "fcf4b0a6ee0f4dc58263decac8d30a07ab391f9b702fc3c48935057d54f837e5",
+      "bits": 71,
+      "fixture": "gcc-addressed-stack-parm-v60m.c",
+      "image_sha256": "045c7e695a1cf8cbaf01c541e15fef4775923975a0f0e6d90530a28ab9c6a557",
+      "input_sha256": "d526679cb21ceb136e5f1c4ac3a9a8a216dd53f365537d066d1d911a43f67513",
+      "map_sha256": "9d554a6d613a444c00c04ecd52ce7d35b46cb7651c827fdf6519f6d05673e9ad",
+      "memory_modes": {
+        "HI": 1,
+        "QI": 1,
+        "SI": 34
+      },
+      "object_sha256": "fd9fcc7f5b03693f0a954fcfa1189286a36ef2b5f9c67b5f896034d6a665a170",
+      "opcodes": {
+        "andi": 4,
+        "dpb": 19,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 1,
+        "hrrz": 3,
+        "hrrzm": 2,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 0,
+        "move": 31,
+        "movem": 11
+      },
+      "opt": "O2",
+      "rtl_sha256": "88d677d4410bd59ff1c4894141f8966d88b55c5ac505eb028a327625d5374489",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "83ea2cd0c2db244ce3926d77622a9ccd088848a48bc05a995c546ed30e8c247d"
+    },
+    {
+      "aap_log_sha256": "1f51d995656fbc84579c748ddf521cd03029de5db7945a8deb383f01759017f4",
+      "arch": "base",
+      "assembly_sha256": "fcf4b0a6ee0f4dc58263decac8d30a07ab391f9b702fc3c48935057d54f837e5",
+      "bits": 71,
+      "fixture": "gcc-addressed-stack-parm-v60m.c",
+      "image_sha256": "045c7e695a1cf8cbaf01c541e15fef4775923975a0f0e6d90530a28ab9c6a557",
+      "input_sha256": "d526679cb21ceb136e5f1c4ac3a9a8a216dd53f365537d066d1d911a43f67513",
+      "map_sha256": "9d554a6d613a444c00c04ecd52ce7d35b46cb7651c827fdf6519f6d05673e9ad",
+      "memory_modes": {
+        "HI": 1,
+        "QI": 1,
+        "SI": 34
+      },
+      "object_sha256": "fd9fcc7f5b03693f0a954fcfa1189286a36ef2b5f9c67b5f896034d6a665a170",
+      "opcodes": {
+        "andi": 4,
+        "dpb": 19,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 1,
+        "hrrz": 3,
+        "hrrzm": 2,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 0,
+        "move": 31,
+        "movem": 11
+      },
+      "opt": "Os",
+      "rtl_sha256": "e900631854df37c63ba1eb253eca03f0d482cecdb9f4357b9e67c3558b586f52",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "83ea2cd0c2db244ce3926d77622a9ccd088848a48bc05a995c546ed30e8c247d"
+    },
+    {
+      "aap_log_sha256": "21125710ba2c2de1c2dba1639ca4f58786d6219863fa09f033ed330a7a959d85",
+      "arch": "base",
+      "assembly_sha256": "8c6532f15f8bb7a353ec2a96f7e586aafd1bed1c0c8ff2b8b907a0bdce6c9b06",
+      "bits": 71,
+      "fixture": "gcc-narrow-register-truncation-v1.c",
+      "image_sha256": "8c87298c85e08559b333d6696f18d9aeb84abbe99db0159728e913fb103c119a",
+      "input_sha256": "c39219c98505b2eac1c57e4c8d85cd10ff70a5e430d34360641b7083672e9562",
+      "map_sha256": "cea66732d8fad63828ce4a41305ccfc104a489cbfa9d63a9bdeea4a2b03e66fc",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 0,
+        "SI": 9
+      },
+      "object_sha256": "f1ff1899279d3561e1d96ab7bb8e421a88eff0d6cee9838797273cc3bc8374db",
+      "opcodes": {
+        "andi": 3,
+        "dpb": 0,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 3,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 0,
+        "move": 24,
+        "movem": 4
+      },
+      "opt": "O2",
+      "rtl_sha256": "7b2c0b19f88a9cd1dc581e68024d0f067238f53dff9e3b570b0ff7f5153b779f",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "a6656a5e8dd1cc998b831d132eb77b5325522351e5ae528cab0e95649ec1d0fc"
+    },
+    {
+      "aap_log_sha256": "d979bc28d4cf9f1a52071303ba209d0a6b79e54c6e4a1e26f5ccfb2f75978e08",
+      "arch": "base",
+      "assembly_sha256": "9ec998bcff56faf73a98712b08ee2c2efd4d5c3e17cfcf5893ef876fa3d61c3e",
+      "bits": 71,
+      "fixture": "gcc-narrow-register-truncation-v1.c",
+      "image_sha256": "e965274365eda7b93279daac39307821e7c47116cde82b3667ed966f6383e51f",
+      "input_sha256": "c39219c98505b2eac1c57e4c8d85cd10ff70a5e430d34360641b7083672e9562",
+      "map_sha256": "c3b2497a0c9e188082ca61d9a1cef5d13ee8228bdbdf774cb444ffe64398777c",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 0,
+        "SI": 9
+      },
+      "object_sha256": "5b6b6325f8b40cf4a6a8e16f7ed37f59ff0146dc7c633bf33b37f4828ff99b22",
+      "opcodes": {
+        "andi": 3,
+        "dpb": 0,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 5,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 0,
+        "move": 24,
+        "movem": 4
+      },
+      "opt": "Os",
+      "rtl_sha256": "a326eadfb1930ec354c542b17060b9498749e4b47f24559b328f3217b3321270",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "4cd30bd94479d7fe1cfaa44525b1014bfe14448e3c25c0652154969bff301ee0"
+    },
+    {
+      "aap_log_sha256": "d65e1e9ce31a9744608d0a403fdcec53458132fffd52130dd5751884f5ae871b",
+      "arch": "base",
+      "assembly_sha256": "d772651ba4c0e81e3e4e867007e2d8189d7d3d60151385bda1d9342ebde5e74c",
+      "bits": 71,
+      "fixture": "gcc-scalar-extract-v60l.c",
+      "image_sha256": "c0b256f43779783271e193f4288220a7b4cf146fbf634ae9f2b0d98bce736edc",
+      "input_sha256": "066a9b0ba5c8913ac131e37f0aa9c073dea4150a966d203141f830d27ab531f5",
+      "map_sha256": "f6cb5308dec7d0645327ec005ca4bf07bd0adc5aa396dffe3e73c60bad3b3e3e",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 0,
+        "SI": 26
+      },
+      "object_sha256": "371328e8363062c6292a74e663cdf92bf49da93c829e501f674ca3b36263b4fe",
+      "opcodes": {
+        "andi": 2,
+        "dpb": 0,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 2,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 0,
+        "move": 9,
+        "movem": 13
+      },
+      "opt": "O2",
+      "rtl_sha256": "b144de23174c62bc0ad1a20430498b4b92a5aa66897a35a27301b7058a920e5a",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "ac4030fba3aaee6193adecffbd478768a266fd7ecb86a9114028bdfc60286d81"
+    },
+    {
+      "aap_log_sha256": "d65e1e9ce31a9744608d0a403fdcec53458132fffd52130dd5751884f5ae871b",
+      "arch": "base",
+      "assembly_sha256": "d772651ba4c0e81e3e4e867007e2d8189d7d3d60151385bda1d9342ebde5e74c",
+      "bits": 71,
+      "fixture": "gcc-scalar-extract-v60l.c",
+      "image_sha256": "c0b256f43779783271e193f4288220a7b4cf146fbf634ae9f2b0d98bce736edc",
+      "input_sha256": "066a9b0ba5c8913ac131e37f0aa9c073dea4150a966d203141f830d27ab531f5",
+      "map_sha256": "f6cb5308dec7d0645327ec005ca4bf07bd0adc5aa396dffe3e73c60bad3b3e3e",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 0,
+        "SI": 26
+      },
+      "object_sha256": "371328e8363062c6292a74e663cdf92bf49da93c829e501f674ca3b36263b4fe",
+      "opcodes": {
+        "andi": 2,
+        "dpb": 0,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 2,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 0,
+        "move": 9,
+        "movem": 13
+      },
+      "opt": "Os",
+      "rtl_sha256": "8439ad2df6b6a1adbd476b593f9c34981b0fed383ed99bcda48a4ffca5c0ee25",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "ac4030fba3aaee6193adecffbd478768a266fd7ecb86a9114028bdfc60286d81"
+    },
+    {
+      "aap_log_sha256": "126974941ffd52eb3c89579cf4c4932fae0e6c2c58c59b7e63dadc8529ebab08",
+      "arch": "base",
+      "assembly_sha256": "6007da81afc45060c1e31eb8927dd95ac6e1fcf2964823e0f86fb257bf576cfe",
+      "bits": 71,
+      "fixture": "gcc-dynamic-scalar-member-v1.c",
+      "image_sha256": "39008f9c4c50622569ced681b81bfe04caf164503d6b48c81eb4a6b3ef046358",
+      "input_sha256": "b0460e3c69f1678e27b7e944c905298f3b71db4e85f14b7b60a80f6627d05dce",
+      "map_sha256": "06837a5c832c465f179c563f5464f5e59773e75e86437f3b04f1a78503ca86db",
+      "memory_modes": {
+        "HI": 4,
+        "QI": 4,
+        "SI": 48
+      },
+      "object_sha256": "33c2132461b1f63660ee340118bab17d0c5c4749279098d99fc4568cb3154300",
+      "opcodes": {
+        "andi": 8,
+        "dpb": 16,
+        "hrlm": 2,
+        "hrre": 4,
+        "hrrm": 3,
+        "hrrz": 3,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 6,
+        "move": 67,
+        "movem": 23
+      },
+      "opt": "O2",
+      "rtl_sha256": "edda44dff31f0658b0e59e0fe3f555bcbce0eff2ad87254e9182a0744db5277b",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "a907b911cfa2d8883996a5b490d8c5e65ab7ebf2900716e25aba42bc68cb49a0"
+    },
+    {
+      "aap_log_sha256": "3729d3036590c48ee6c99cd4acb2e83060e96b50de39530a0bf0b11d990821d5",
+      "arch": "base",
+      "assembly_sha256": "f9b7880597e8ac79fb57da17f499d5da4de9d928948d2ad26fda2c15b466619d",
+      "bits": 71,
+      "fixture": "gcc-dynamic-scalar-member-v1.c",
+      "image_sha256": "fb05ab6362470aab3cdb81659c74799eadee612b481066b554dde37889882e3c",
+      "input_sha256": "b0460e3c69f1678e27b7e944c905298f3b71db4e85f14b7b60a80f6627d05dce",
+      "map_sha256": "9056be3ba5f0c61a15939c466c27a65140ec076274b369320217706d77c3525f",
+      "memory_modes": {
+        "HI": 4,
+        "QI": 4,
+        "SI": 44
+      },
+      "object_sha256": "1ddd42f8beb6b2b37f87deb0df0775dff33f1a7dfe17a397a23ef6574a509b32",
+      "opcodes": {
+        "andi": 8,
+        "dpb": 16,
+        "hrlm": 2,
+        "hrre": 4,
+        "hrrm": 3,
+        "hrrz": 3,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 6,
+        "move": 63,
+        "movem": 17
+      },
+      "opt": "Os",
+      "rtl_sha256": "809522d930b2e4addf350b10db9856ad1693eae4f272689b72782f50f6b3492d",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "32793f229da438610fb5a7f43301c898574982f6d2e7afaaf5249a111463a3c4"
+    },
+    {
+      "aap_log_sha256": "3986895a577e466c93d664ae9a7ec9a52784b56212cac58b4f3f70cc0d181f47",
+      "arch": "base",
+      "assembly_sha256": "a81c722c441449260341efe5af8d72d3aa7c2b5d661252bcfdb6b39895400b7a",
+      "bits": 71,
+      "fixture": "gcc-pdp6-halfword-member-array-v172a.c",
+      "image_sha256": "d5bdb66639fb3d8c5d34173d2ef2d95b1f5081f53d98ba1c0a719b379a7bb471",
+      "input_sha256": "e4b8b8ccc3c584fa63bfab454deeb7e9b6a9e1fbcf585b0ca7ef66c3ca58e119",
+      "map_sha256": "b18294ac92ba4785a952d1c90c4c7a1cef457bccf4387ea89b8d39bd2154dfaf",
+      "memory_modes": {
+        "HI": 4,
+        "QI": 0,
+        "SI": 102
+      },
+      "object_sha256": "67630d98c4cee03234ec8e3ec705e4388d916cc3e8ccb12a1c3dfbd8ee8f267e",
+      "opcodes": {
+        "andi": 4,
+        "dpb": 2,
+        "hrlm": 3,
+        "hrre": 0,
+        "hrrm": 6,
+        "hrrz": 7,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 2,
+        "move": 52,
+        "movem": 44
+      },
+      "opt": "O0",
+      "rtl_sha256": "8278d66b079862d3acc521ba6d9553d5923521c2b9ca8f18be5efc0c7f5e88a1",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "b177a7b03dc5e0c817ed35613f537f3486a7c355deea6276b74e04649423f543"
+    },
+    {
+      "aap_log_sha256": "8e2a6c6ce37db6a7d3d0c552bcd066daa21899510e7982f7ee9387409f449386",
+      "arch": "base",
+      "assembly_sha256": "d86fd81ea307617b577db430309c1d5e7806df4a555b458487525fc8efbd59da",
+      "bits": 71,
+      "fixture": "gcc-pdp6-halfword-member-array-v172a.c",
+      "image_sha256": "5d1935b27a5c8ff07231cd0e1429f7fc1073a0227c042975852d8562cb57607c",
+      "input_sha256": "e4b8b8ccc3c584fa63bfab454deeb7e9b6a9e1fbcf585b0ca7ef66c3ca58e119",
+      "map_sha256": "69e64b9c75bdb38da696dc745a8a176cceb370a4ae6b56937b928309c0d1c191",
+      "memory_modes": {
+        "HI": 4,
+        "QI": 0,
+        "SI": 5
+      },
+      "object_sha256": "21b4300bde7cc6da1857b8a3cfee5fd8e51b9e6fae15aa05a65b2f499189a465",
+      "opcodes": {
+        "andi": 4,
+        "dpb": 2,
+        "hrlm": 3,
+        "hrre": 0,
+        "hrrm": 2,
+        "hrrz": 5,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 2,
+        "move": 30,
+        "movem": 14
+      },
+      "opt": "O1",
+      "rtl_sha256": "b29f4285dc13cb26b495dcf4d9831507e0c6b19e8d3ea55bc5208a1dca79ea1f",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "5271d68a8842002de9f6fe20ae4901b11f55792a1deb76a5419b2c6809a06716"
+    },
+    {
+      "aap_log_sha256": "88e1812d8c125d090763002f11331957a53b1a54928e1db5064039b49793f7a7",
+      "arch": "base",
+      "assembly_sha256": "9398f8580a2a2a9d055bd5cf02644d6034e98d903fc0846ea463d01e9cf21107",
+      "bits": 71,
+      "fixture": "gcc-pdp6-halfword-member-array-v172a.c",
+      "image_sha256": "3af2d8b8193f51aa4fb9e790c06ed5f814070bcc773cd1716874f7260a15c051",
+      "input_sha256": "e4b8b8ccc3c584fa63bfab454deeb7e9b6a9e1fbcf585b0ca7ef66c3ca58e119",
+      "map_sha256": "92753e9fb0d39e35ba63b9bb27059aeb9bd361fa067f38930387461c2d5022f0",
+      "memory_modes": {
+        "HI": 4,
+        "QI": 0,
+        "SI": 5
+      },
+      "object_sha256": "33e52cdad7337e8d804fd292c0fda4be0eba796622cc1640ac1e1fcad2344401",
+      "opcodes": {
+        "andi": 4,
+        "dpb": 2,
+        "hrlm": 3,
+        "hrre": 0,
+        "hrrm": 2,
+        "hrrz": 5,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 2,
+        "move": 30,
+        "movem": 14
+      },
+      "opt": "O2",
+      "rtl_sha256": "a415589684d64b1b55b8a4e83b90980dc16e27f8075d1c4c06d3bcb8f9b192e2",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "8b662192f297efe8f7908a7e73a08274698fb9f0187e20d6b244f266d918ba82"
+    },
+    {
+      "aap_log_sha256": "a819c0cd4acf7d92f5a907a86f6786580ff4110e2dbdb062c9651dabb2992be7",
+      "arch": "base",
+      "assembly_sha256": "11209ffbaba63bb71999769354a04714480440949a7ad4049e77df9f5fe7e507",
+      "bits": 71,
+      "fixture": "gcc-pdp6-halfword-member-array-v172a.c",
+      "image_sha256": "68ba5643775baab7a3c49cac7513515c086df89f36f107c8b2bd987ebd18c0b1",
+      "input_sha256": "e4b8b8ccc3c584fa63bfab454deeb7e9b6a9e1fbcf585b0ca7ef66c3ca58e119",
+      "map_sha256": "92753e9fb0d39e35ba63b9bb27059aeb9bd361fa067f38930387461c2d5022f0",
+      "memory_modes": {
+        "HI": 4,
+        "QI": 0,
+        "SI": 5
+      },
+      "object_sha256": "4d72e85a813e56d699b4e685aa77e546fc4945d460e8c2c3df6e9dab343581e8",
+      "opcodes": {
+        "andi": 4,
+        "dpb": 2,
+        "hrlm": 3,
+        "hrre": 0,
+        "hrrm": 2,
+        "hrrz": 5,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 2,
+        "move": 30,
+        "movem": 14
+      },
+      "opt": "Os",
+      "rtl_sha256": "9c6c5cc9b38f4f02c359e6958a9180d265712e712a505b5a4baf1ebf8bd03eff",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "8fb3482ecba120311de3fc2c84eefb099adf49527d304e0a95e6017713c2a906"
+    },
+    {
+      "aap_log_sha256": "3ebd23b05dfe004ac0ea39726ad0d116508dcec710528d644c6aa8222b9ca4e9",
+      "arch": "base",
+      "assembly_sha256": "147c47b7e0dff2920b21f2aa26f62d7fecc310530b13ceee31174eeb6e6b6962",
+      "bits": 71,
+      "fixture": "gcc-stack-narrow-array-v1.c",
+      "image_sha256": "606cf4248af94fa84ae4089e7ed43e9145a31846e02281ff8a4d5b90fd541887",
+      "input_sha256": "24e50f1a06ee5764ca6b3bcd9dd6881be7cf40a79d72b31b860820b8cab19fd4",
+      "map_sha256": "c0055f006e062c74e736035804727b168894fca0465d33fda2931ac199c6694a",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 42,
+        "SI": 64
+      },
+      "object_sha256": "7fb0a7471370d1ff154dd801035cf574a588ce4cc649d8f233a1f181a93a6634",
+      "opcodes": {
+        "andi": 20,
+        "dpb": 31,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 7,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 26,
+        "move": 129,
+        "movem": 67
+      },
+      "opt": "O2",
+      "rtl_sha256": "788657843bba26c7503b96933da701e5c93d328fcf9906f8dbf521dd19dbc8f1",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "f5495aedfb681e5161fdb4f073c006537c2e2d7ffb81f97b1631df6654d3be31"
+    },
+    {
+      "aap_log_sha256": "54bcb6fb8105a51c03e5c98f7ef27a63bfc9fe496986084bb69faf8e6e4fed0b",
+      "arch": "base",
+      "assembly_sha256": "f92c1a6821aa270a641d9f26ca1e5a71e1949b29820c5dd5f33ed32ea841d509",
+      "bits": 71,
+      "fixture": "gcc-stack-narrow-array-v1.c",
+      "image_sha256": "a34d6a7736b57f9fe15fb5d1181f37c12e832523e02a256de226f468c2dfac64",
+      "input_sha256": "24e50f1a06ee5764ca6b3bcd9dd6881be7cf40a79d72b31b860820b8cab19fd4",
+      "map_sha256": "51d639545027b67d9a29f7a95e55e1380980477ea1e1701ba23f6a5c6a96be80",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 42,
+        "SI": 68
+      },
+      "object_sha256": "d85bc08a5744b0cee2b3fcbd1f9f4c38a1c7853fe6add79f0dd83932f9bf9b9a",
+      "opcodes": {
+        "andi": 20,
+        "dpb": 31,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 7,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 26,
+        "move": 129,
+        "movem": 69
+      },
+      "opt": "Os",
+      "rtl_sha256": "2f1191ecae57b27abc6277aff7424db5a2cb634ffd660ee3ebba7204bf3e9e43",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "aa18c30d6d872c0511b706c72d30df9110eda010c44088b55041d0c88250da62"
+    },
+    {
+      "aap_log_sha256": "bffe0569b04b077d47a1bd0998842a3fcb220dbfc6faebd2e1323e21e1a06f34",
+      "arch": "base",
+      "assembly_sha256": "7fa827f1cf95bbbe3cebe8069b3201c0714bc8f1d59ec50a8b507f0af54a3f59",
+      "bits": 71,
+      "fixture": "gcc-stack-narrow-reloc-v1.c",
+      "image_sha256": "1ccb629697de50fcf7ad14cacc79842dd862362668977333e05e9db93f63ee53",
+      "input_sha256": "8d73460134a1a953e28726a268400eaecabe8346407cd5ed8bd011dc243bdaa3",
+      "map_sha256": "58fbcf24d471b61021d2e3e90a2b140b503d161abccf7f7bd945e74f15a4060a",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 2,
+        "SI": 9
+      },
+      "object_sha256": "2fac2d84fcabaf862ff294ff90d929817ea654e366365d3c75b92d326159d9fc",
+      "opcodes": {
+        "andi": 1,
+        "dpb": 1,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 0,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 2,
+        "move": 7,
+        "movem": 3
+      },
+      "opt": "O2",
+      "rtl_sha256": "c001df3eedcde13129e96a77f5a09219c9ce59ecf6b94cd1d4f5232b17be6076",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "1e6927b3eb542c68b9d1cdd40f5568981c0757d252fa410a441e7428e0a60729"
+    },
+    {
+      "aap_log_sha256": "215a4053e85189bfde436f1ab706ab87fda34315dc0978be7663bfa385ff3f20",
+      "arch": "base",
+      "assembly_sha256": "cf569e020f4e7b959aa201fa76724a3ae33cdfd2f7e674a82cf0557676bbcc55",
+      "bits": 71,
+      "fixture": "gcc-stack-narrow-reloc-v1.c",
+      "image_sha256": "a56fb66678b0eb0156317bdca4d6642b645b5d618b706b9c685df58e1604b73b",
+      "input_sha256": "8d73460134a1a953e28726a268400eaecabe8346407cd5ed8bd011dc243bdaa3",
+      "map_sha256": "f9a456ca6380410667c57b2f3f7232d8f47e07df3797f97e4dc56c6176973566",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 2,
+        "SI": 9
+      },
+      "object_sha256": "7a6e41c58acfa64c5ce0ca56a59a4b362edbfd3d2d83e2cfe3cfd24ff777a620",
+      "opcodes": {
+        "andi": 1,
+        "dpb": 1,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 0,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 2,
+        "move": 7,
+        "movem": 3
+      },
+      "opt": "Os",
+      "rtl_sha256": "00f7b52adc2382d15bc511b102a88c8fd7915a92adddc2f2ace6af5666ff0176",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "afb1067c80f1f0e92afe86d349e701db13859e1bcc081517e04570c0834eeb3c"
+    },
+    {
+      "aap_log_sha256": "7aea36308f83a3e48071ba3aa90763450e007c993aeef0bbbebf7cf46d72b07c",
+      "arch": "base",
+      "assembly_sha256": "3b60f6c6541c5e8dedd917bc98c13b2a211b64a105b6279cb9db210e9d16c022",
+      "bits": 71,
+      "fixture": "pdp10-packed-union-identifier-v1.c",
+      "image_sha256": "ca1621579865f683554a61f79015b6b51e6474dd42f70f62c5e90847e4f89398",
+      "input_sha256": "17c2ee03973c774bcf8b5fc39fae19ea8e7117913b0b355521879fa05319001e",
+      "map_sha256": "9f5b8f9aa2d04aaf2dede03bca6eedbaf6c5d0bae5e3f201970dff728b3531cd",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 7,
+        "SI": 16
+      },
+      "object_sha256": "6b1a1e18e1a73bf9f899e82b395dcc366680915aa5f6de92ea946d1ab5d9e037",
+      "opcodes": {
+        "andi": 3,
+        "dpb": 2,
+        "hrlm": 2,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 0,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 5,
+        "move": 13,
+        "movem": 3
+      },
+      "opt": "O2",
+      "rtl_sha256": "9c776d718362a55019ecc0666a5b5c18143b838f05ddb7d63a33b99d12de1a4e",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "cc0bd3d05db797ec7a2540937569ac5b9b8732adb6789629f66170c493a53e2c"
+    },
+    {
+      "aap_log_sha256": "621d56ef09d228e91c70fff9db353b5b2766ecaa18f7f9eb11a1bfb791822550",
+      "arch": "base",
+      "assembly_sha256": "d43c77c3dad145e53439dae4c2eab0774b19bedcb6a86872cbfbaffd6d4eb204",
+      "bits": 71,
+      "fixture": "pdp10-packed-union-identifier-v1.c",
+      "image_sha256": "b8c06e7dbd0dbe647c33ccc129bd0fe3dd0797abffe9c4c66b1ac0d5b30227cc",
+      "input_sha256": "17c2ee03973c774bcf8b5fc39fae19ea8e7117913b0b355521879fa05319001e",
+      "map_sha256": "a5745714dc67ae8205eb50cb4661933953c8f512465fa4e7f8b1a9fee4df245e",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 7,
+        "SI": 16
+      },
+      "object_sha256": "038de85378ede8f3691befe6eef3fe8366187bf73c0a68030ecdd9b58b486ea8",
+      "opcodes": {
+        "andi": 3,
+        "dpb": 2,
+        "hrlm": 2,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 0,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 5,
+        "move": 17,
+        "movem": 3
+      },
+      "opt": "Os",
+      "rtl_sha256": "646cab6e58a0ecc8155bacfbd0adf427353ce9248bf11bed7153432c621888be",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "2a12be99e69d1c94b8ad6c6048ea5f95fd0ea488f011503ad28531d77a538edc"
+    },
+    {
+      "aap_log_sha256": "c03d0326fbda7b9327ebb2fd3172cac638bf6e63f6abaa7ea32ba32002fa3162",
+      "arch": "pdp6",
+      "assembly_sha256": "e0a778ca3413c7f75c75f920115cdc0411d4c277007407c6c243a2d38473e96d",
+      "bits": 71,
+      "fixture": "gcc-pdp6-scalar-domain-v172.c",
+      "image_sha256": "ef0d30a300ed1f64b5550140e37d260656bd342e1b282324bdddc2f9f72e567b",
+      "input_sha256": "3f57bc2b7c3fe056d53addc4a2a36924ce6a39166e790142c03f4201cdaf1b1f",
+      "map_sha256": "6998cc76a886fe9e94adf360804a94ab7d5309058f7236dc9a687738c64b6a11",
+      "memory_modes": {
+        "HI": 10,
+        "QI": 10,
+        "SI": 1298
+      },
+      "object_sha256": "bdf4ecedf6a743641da7b59d3456cf1612ed0fa56d1eb63226374268ce817f24",
+      "opcodes": {
+        "andi": 63,
+        "dpb": 156,
+        "hrlm": 2,
+        "hrre": 9,
+        "hrrm": 42,
+        "hrrz": 38,
+        "hrrzm": 2,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 171,
+        "move": 737,
+        "movem": 346
+      },
+      "opt": "O0",
+      "rtl_sha256": "5d0f54766af7c6e7e4b3351ffbf72f80fde7a0dcbc6af814407ec73e1a2e0f02",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "d928b997bad9e058334c94e7540657b35896ef32af84c8c096d14d870bec6f16"
+    },
+    {
+      "aap_log_sha256": "b5cccf0917e33bb2574b5c4b9c00e673bf2c6816e7973f1c6697e7d9ce3da425",
+      "arch": "pdp6",
+      "assembly_sha256": "ebaca62a95eb0a0904a6529cf1ba6d1459c6c937d53fb5c264e8d77653f67803",
+      "bits": 71,
+      "fixture": "gcc-pdp6-scalar-domain-v172.c",
+      "image_sha256": "f40f2176b7d38382033d599fd3dceac435353ce4bf07311b30b9989649bd69f5",
+      "input_sha256": "3f57bc2b7c3fe056d53addc4a2a36924ce6a39166e790142c03f4201cdaf1b1f",
+      "map_sha256": "b9fc9207a85d95bc59c120110beadd521840794248e65adadd63dd609b7ddf70",
+      "memory_modes": {
+        "HI": 10,
+        "QI": 10,
+        "SI": 100
+      },
+      "object_sha256": "a6946318a6d865fdbfc4467de77479a16d71c30a81445438fb627e21ab852d44",
+      "opcodes": {
+        "andi": 64,
+        "dpb": 156,
+        "hrlm": 2,
+        "hrre": 10,
+        "hrrm": 2,
+        "hrrz": 20,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 151,
+        "move": 509,
+        "movem": 69
+      },
+      "opt": "O1",
+      "rtl_sha256": "4fd38d60347c31d1cca655fdb38cc3e1cab0244f1292be4d4204f3ace53c5acb",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "68f622f0f634f6b8a459256035faf94ee3427cc55552ba6b3c0b4d3dfb2989e3"
+    },
+    {
+      "aap_log_sha256": "9e980cecbccfea72d2e4c5295c542d3c73aa8057e625df7a4d8587abacf980ba",
+      "arch": "pdp6",
+      "assembly_sha256": "4daf23828e6a7345224bf6db08490a536d61077b2a2732ac363b8c803887ebe0",
+      "bits": 71,
+      "fixture": "gcc-pdp6-scalar-domain-v172.c",
+      "image_sha256": "153d4010bcf22ba252d0d79648f102cbd6ae42417e53bde678a805b9e5dd2c5a",
+      "input_sha256": "3f57bc2b7c3fe056d53addc4a2a36924ce6a39166e790142c03f4201cdaf1b1f",
+      "map_sha256": "910a4832d3e14419c737e26fc4afda92d6c593c4c48eef26c6532f282cf62321",
+      "memory_modes": {
+        "HI": 16,
+        "QI": 16,
+        "SI": 77
+      },
+      "object_sha256": "8a71419a3d983ff05caf609da48108194ae962fe6d0be395399e4b1b91c0f947",
+      "opcodes": {
+        "andi": 56,
+        "dpb": 156,
+        "hrlm": 2,
+        "hrre": 9,
+        "hrrm": 2,
+        "hrrz": 20,
+        "hrrzm": 1,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 151,
+        "move": 497,
+        "movem": 56
+      },
+      "opt": "O2",
+      "rtl_sha256": "13d19be7ab70b459109b12de0cdae80629766f8cad401aad0c5b7d353a749f78",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "637bf2ed69cba4205e754f8059f584ffe701c64b611ce83466f381e545d6c18d"
+    },
+    {
+      "aap_log_sha256": "df7415bfa49731354d27250a9d570e4675628fc423b4051d4d5bb54b343ab5f5",
+      "arch": "pdp6",
+      "assembly_sha256": "34b7350b1455ab3b65bfba7c64c5866e63e543d6538b87347ec2edd6c7d0a294",
+      "bits": 71,
+      "fixture": "gcc-pdp6-scalar-domain-v172.c",
+      "image_sha256": "233b76c69dfc201d2eddd567379fe77c21f3b62271bbcd0088265312bedb1149",
+      "input_sha256": "3f57bc2b7c3fe056d53addc4a2a36924ce6a39166e790142c03f4201cdaf1b1f",
+      "map_sha256": "58a5849d42ad5f0ed5a88f24b77a10760b7b0eda6d01fdee15259469ce0273eb",
+      "memory_modes": {
+        "HI": 16,
+        "QI": 16,
+        "SI": 77
+      },
+      "object_sha256": "b2800197d6b08a6468a04f0775a2852f367aac3484a5404e38b4047a428c1a4b",
+      "opcodes": {
+        "andi": 56,
+        "dpb": 156,
+        "hrlm": 2,
+        "hrre": 10,
+        "hrrm": 2,
+        "hrrz": 20,
+        "hrrzm": 1,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 151,
+        "move": 468,
+        "movem": 53
+      },
+      "opt": "Os",
+      "rtl_sha256": "e6567caf5de73f49087275baafe4909421da54eb88df63bb81376bc43057e0b7",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "a3f25de09552240c32e0b63749bfd6c322c23b60cd30d118ed9df392f5fa5788"
+    },
+    {
+      "aap_log_sha256": "d8c4742eef6bd976416f195206a0e0e608398427fa2a97a903dc9c9acfa41ab5",
+      "arch": "pdp6",
+      "assembly_sha256": "7d92c6efea35cc85f2787f2bcd6b525b096f44e26e919d2d0c9eea78571a7595",
+      "bits": 71,
+      "fixture": "gcc-pdp6-scalar-store-v138.c",
+      "image_sha256": "793c3b336d28db24e369da4fc52eb168646a3be5e0b4a42c856321ef80c59506",
+      "input_sha256": "18aebdd029cee17a2bd3148ac12116b2036091e3b671494b4d1adb3a99d538ba",
+      "map_sha256": "18d01116d028af8cd0c9704481120776c0a4010ef425c94008a09de80f9a0e11",
+      "memory_modes": {
+        "HI": 5,
+        "QI": 5,
+        "SI": 290
+      },
+      "object_sha256": "97bd924f2db69f31f3da56dc194f50052e76486c28d9ea860ec8940996ea3b74",
+      "opcodes": {
+        "andi": 14,
+        "dpb": 43,
+        "hrlm": 2,
+        "hrre": 0,
+        "hrrm": 9,
+        "hrrz": 20,
+        "hrrzm": 1,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 40,
+        "move": 146,
+        "movem": 102
+      },
+      "opt": "O0",
+      "rtl_sha256": "9fe28347df132c6f9398cf6a94e150123cbf854e50163dd025f5cd4ea4c98f9d",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "52c6370f5f3443695f2c0885d83c5f4614b503dbbb513609b2fdc57fcdda4e6d"
+    },
+    {
+      "aap_log_sha256": "fcab25a3c7f618a5a19188455cf1284311d17769339ff05a9e00f8729848bdf8",
+      "arch": "pdp6",
+      "assembly_sha256": "9fe62889219745376c3ec80ca74b92ffa22a333e81117322bbe3270147c23fbf",
+      "bits": 71,
+      "fixture": "gcc-pdp6-scalar-store-v138.c",
+      "image_sha256": "95a4d8f9a1d4174e97cc054388988a67cda3956690f26910696b99099e250329",
+      "input_sha256": "18aebdd029cee17a2bd3148ac12116b2036091e3b671494b4d1adb3a99d538ba",
+      "map_sha256": "62411a5c5e668f9a9893f1e391a18c7ffe55c1e8257c207349b2ca17f70c261e",
+      "memory_modes": {
+        "HI": 5,
+        "QI": 5,
+        "SI": 29
+      },
+      "object_sha256": "9e2999111f06d55fbf7d4776b097af4ef5b3e2b0d7ac90e7aba330f56cad5afc",
+      "opcodes": {
+        "andi": 24,
+        "dpb": 38,
+        "hrlm": 1,
+        "hrre": 0,
+        "hrrm": 3,
+        "hrrz": 6,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 21,
+        "move": 88,
+        "movem": 25
+      },
+      "opt": "O1",
+      "rtl_sha256": "9027b36ada5394d494d3a97e9c76e712245d391423c52e5ad256b66f18d98903",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "3df03e0f9165ff9fd9d2df8a4e5507a3e5add29191b4059aaf7a493da3a00b41"
+    },
+    {
+      "aap_log_sha256": "41fb216dfedadd4defda0f545950c419a4df9a2cf8375926d878afb11b538ba2",
+      "arch": "pdp6",
+      "assembly_sha256": "69f92cf5a413f49db5bd1828926ed5b7cb28a55f589ad54f906ecb2db5889b6c",
+      "bits": 71,
+      "fixture": "gcc-pdp6-scalar-store-v138.c",
+      "image_sha256": "67d93bbbf6f84550223279c45231a1d79fdec70476733a21d1301921d14bdf48",
+      "input_sha256": "18aebdd029cee17a2bd3148ac12116b2036091e3b671494b4d1adb3a99d538ba",
+      "map_sha256": "7e2e6f077e06fda654734b26db82fc3708a5d1953230a28eb1662f8c25923664",
+      "memory_modes": {
+        "HI": 7,
+        "QI": 7,
+        "SI": 28
+      },
+      "object_sha256": "00a5cdd2937c8a77c7e2ecffedb78c855f2b9f71a6680e4c6b56b3dcc5cf7760",
+      "opcodes": {
+        "andi": 22,
+        "dpb": 39,
+        "hrlm": 2,
+        "hrre": 0,
+        "hrrm": 3,
+        "hrrz": 6,
+        "hrrzm": 3,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 23,
+        "move": 79,
+        "movem": 22
+      },
+      "opt": "O2",
+      "rtl_sha256": "a76289026b493e90c26777e8e7c21e84479f16c66b7e080a8fdfc1a17c5cd54e",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "a84c4c5b81dc32d3b748508a1c8c4c4afd66e317ec34bfa15029148710ebafeb"
+    },
+    {
+      "aap_log_sha256": "7c09344b554b88f027679f14332b085095dec9593b89db3a5f9a10032be44107",
+      "arch": "pdp6",
+      "assembly_sha256": "45524cf4c90329ddd1c45af08784ad639fe1aeae67a058bd473bbd8fbc51aafd",
+      "bits": 71,
+      "fixture": "gcc-pdp6-scalar-store-v138.c",
+      "image_sha256": "42a62616cbe93ddceaa41862e173120d85c5028318d902030aab47f114331165",
+      "input_sha256": "18aebdd029cee17a2bd3148ac12116b2036091e3b671494b4d1adb3a99d538ba",
+      "map_sha256": "7461829d943f2d1b0a75fc9df0d0c5ce3a418c5cc2e54a6e1311b2d370bb90c9",
+      "memory_modes": {
+        "HI": 7,
+        "QI": 7,
+        "SI": 28
+      },
+      "object_sha256": "ea9c19c138019e559790f82e568916a792a51b7c5d7f26325f5f0a04c39c3ae2",
+      "opcodes": {
+        "andi": 24,
+        "dpb": 39,
+        "hrlm": 2,
+        "hrre": 0,
+        "hrrm": 3,
+        "hrrz": 6,
+        "hrrzm": 3,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 21,
+        "move": 81,
+        "movem": 22
+      },
+      "opt": "Os",
+      "rtl_sha256": "9cc242ba31c5c5ea5bb4e630de8fb85467b03f104cd61271865415aafb286b27",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "e25fc9ef821e508a7eecc5437a53e96e89ca840bd98f25c7312897fdc79bca90"
+    },
+    {
+      "aap_log_sha256": "1f51d995656fbc84579c748ddf521cd03029de5db7945a8deb383f01759017f4",
+      "arch": "pdp6",
+      "assembly_sha256": "fcf4b0a6ee0f4dc58263decac8d30a07ab391f9b702fc3c48935057d54f837e5",
+      "bits": 71,
+      "fixture": "gcc-addressed-stack-parm-v60m.c",
+      "image_sha256": "045c7e695a1cf8cbaf01c541e15fef4775923975a0f0e6d90530a28ab9c6a557",
+      "input_sha256": "d526679cb21ceb136e5f1c4ac3a9a8a216dd53f365537d066d1d911a43f67513",
+      "map_sha256": "9d554a6d613a444c00c04ecd52ce7d35b46cb7651c827fdf6519f6d05673e9ad",
+      "memory_modes": {
+        "HI": 1,
+        "QI": 1,
+        "SI": 34
+      },
+      "object_sha256": "fd9fcc7f5b03693f0a954fcfa1189286a36ef2b5f9c67b5f896034d6a665a170",
+      "opcodes": {
+        "andi": 4,
+        "dpb": 19,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 1,
+        "hrrz": 3,
+        "hrrzm": 2,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 0,
+        "move": 31,
+        "movem": 11
+      },
+      "opt": "O2",
+      "rtl_sha256": "bdfe646e3761d5a1f81dd8e2e75a2c4a8a8a9974a98e3901bdcb35e8c4c744e6",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "83ea2cd0c2db244ce3926d77622a9ccd088848a48bc05a995c546ed30e8c247d"
+    },
+    {
+      "aap_log_sha256": "1f51d995656fbc84579c748ddf521cd03029de5db7945a8deb383f01759017f4",
+      "arch": "pdp6",
+      "assembly_sha256": "fcf4b0a6ee0f4dc58263decac8d30a07ab391f9b702fc3c48935057d54f837e5",
+      "bits": 71,
+      "fixture": "gcc-addressed-stack-parm-v60m.c",
+      "image_sha256": "045c7e695a1cf8cbaf01c541e15fef4775923975a0f0e6d90530a28ab9c6a557",
+      "input_sha256": "d526679cb21ceb136e5f1c4ac3a9a8a216dd53f365537d066d1d911a43f67513",
+      "map_sha256": "9d554a6d613a444c00c04ecd52ce7d35b46cb7651c827fdf6519f6d05673e9ad",
+      "memory_modes": {
+        "HI": 1,
+        "QI": 1,
+        "SI": 34
+      },
+      "object_sha256": "fd9fcc7f5b03693f0a954fcfa1189286a36ef2b5f9c67b5f896034d6a665a170",
+      "opcodes": {
+        "andi": 4,
+        "dpb": 19,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 1,
+        "hrrz": 3,
+        "hrrzm": 2,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 0,
+        "move": 31,
+        "movem": 11
+      },
+      "opt": "Os",
+      "rtl_sha256": "63904ce6d967374706678b41e678d69fcea20c50e689b55dabf023c7e2070b0b",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "83ea2cd0c2db244ce3926d77622a9ccd088848a48bc05a995c546ed30e8c247d"
+    },
+    {
+      "aap_log_sha256": "21125710ba2c2de1c2dba1639ca4f58786d6219863fa09f033ed330a7a959d85",
+      "arch": "pdp6",
+      "assembly_sha256": "8c6532f15f8bb7a353ec2a96f7e586aafd1bed1c0c8ff2b8b907a0bdce6c9b06",
+      "bits": 71,
+      "fixture": "gcc-narrow-register-truncation-v1.c",
+      "image_sha256": "8c87298c85e08559b333d6696f18d9aeb84abbe99db0159728e913fb103c119a",
+      "input_sha256": "c39219c98505b2eac1c57e4c8d85cd10ff70a5e430d34360641b7083672e9562",
+      "map_sha256": "cea66732d8fad63828ce4a41305ccfc104a489cbfa9d63a9bdeea4a2b03e66fc",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 0,
+        "SI": 9
+      },
+      "object_sha256": "f1ff1899279d3561e1d96ab7bb8e421a88eff0d6cee9838797273cc3bc8374db",
+      "opcodes": {
+        "andi": 3,
+        "dpb": 0,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 3,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 0,
+        "move": 24,
+        "movem": 4
+      },
+      "opt": "O2",
+      "rtl_sha256": "97115419bc1b4be868981c9a663f49e6413e706baf21505084fad44cc22c5cc6",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "a6656a5e8dd1cc998b831d132eb77b5325522351e5ae528cab0e95649ec1d0fc"
+    },
+    {
+      "aap_log_sha256": "d979bc28d4cf9f1a52071303ba209d0a6b79e54c6e4a1e26f5ccfb2f75978e08",
+      "arch": "pdp6",
+      "assembly_sha256": "9ec998bcff56faf73a98712b08ee2c2efd4d5c3e17cfcf5893ef876fa3d61c3e",
+      "bits": 71,
+      "fixture": "gcc-narrow-register-truncation-v1.c",
+      "image_sha256": "e965274365eda7b93279daac39307821e7c47116cde82b3667ed966f6383e51f",
+      "input_sha256": "c39219c98505b2eac1c57e4c8d85cd10ff70a5e430d34360641b7083672e9562",
+      "map_sha256": "c3b2497a0c9e188082ca61d9a1cef5d13ee8228bdbdf774cb444ffe64398777c",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 0,
+        "SI": 9
+      },
+      "object_sha256": "5b6b6325f8b40cf4a6a8e16f7ed37f59ff0146dc7c633bf33b37f4828ff99b22",
+      "opcodes": {
+        "andi": 3,
+        "dpb": 0,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 5,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 0,
+        "move": 24,
+        "movem": 4
+      },
+      "opt": "Os",
+      "rtl_sha256": "62665bb2cc3ea463a269f84926496e7377e2aee72181181f87eb8c894ee50b07",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "4cd30bd94479d7fe1cfaa44525b1014bfe14448e3c25c0652154969bff301ee0"
+    },
+    {
+      "aap_log_sha256": "d65e1e9ce31a9744608d0a403fdcec53458132fffd52130dd5751884f5ae871b",
+      "arch": "pdp6",
+      "assembly_sha256": "d772651ba4c0e81e3e4e867007e2d8189d7d3d60151385bda1d9342ebde5e74c",
+      "bits": 71,
+      "fixture": "gcc-scalar-extract-v60l.c",
+      "image_sha256": "c0b256f43779783271e193f4288220a7b4cf146fbf634ae9f2b0d98bce736edc",
+      "input_sha256": "066a9b0ba5c8913ac131e37f0aa9c073dea4150a966d203141f830d27ab531f5",
+      "map_sha256": "f6cb5308dec7d0645327ec005ca4bf07bd0adc5aa396dffe3e73c60bad3b3e3e",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 0,
+        "SI": 26
+      },
+      "object_sha256": "371328e8363062c6292a74e663cdf92bf49da93c829e501f674ca3b36263b4fe",
+      "opcodes": {
+        "andi": 2,
+        "dpb": 0,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 2,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 0,
+        "move": 9,
+        "movem": 13
+      },
+      "opt": "O2",
+      "rtl_sha256": "4c21efbd22bc1755b8b24ff2d788d60eff51e23b1c30f07f1acb2a217a10b43c",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "ac4030fba3aaee6193adecffbd478768a266fd7ecb86a9114028bdfc60286d81"
+    },
+    {
+      "aap_log_sha256": "d65e1e9ce31a9744608d0a403fdcec53458132fffd52130dd5751884f5ae871b",
+      "arch": "pdp6",
+      "assembly_sha256": "d772651ba4c0e81e3e4e867007e2d8189d7d3d60151385bda1d9342ebde5e74c",
+      "bits": 71,
+      "fixture": "gcc-scalar-extract-v60l.c",
+      "image_sha256": "c0b256f43779783271e193f4288220a7b4cf146fbf634ae9f2b0d98bce736edc",
+      "input_sha256": "066a9b0ba5c8913ac131e37f0aa9c073dea4150a966d203141f830d27ab531f5",
+      "map_sha256": "f6cb5308dec7d0645327ec005ca4bf07bd0adc5aa396dffe3e73c60bad3b3e3e",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 0,
+        "SI": 26
+      },
+      "object_sha256": "371328e8363062c6292a74e663cdf92bf49da93c829e501f674ca3b36263b4fe",
+      "opcodes": {
+        "andi": 2,
+        "dpb": 0,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 2,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 0,
+        "move": 9,
+        "movem": 13
+      },
+      "opt": "Os",
+      "rtl_sha256": "86af93c2b5c08d7d0c74758c2add8cc1c316690cf2bf8fd1bc86a1e4a6f1ba7c",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "ac4030fba3aaee6193adecffbd478768a266fd7ecb86a9114028bdfc60286d81"
+    },
+    {
+      "aap_log_sha256": "126974941ffd52eb3c89579cf4c4932fae0e6c2c58c59b7e63dadc8529ebab08",
+      "arch": "pdp6",
+      "assembly_sha256": "565bd93290773e0c6034010b5c01eb834caccfb282c699a5b402f0c2b9138a84",
+      "bits": 71,
+      "fixture": "gcc-dynamic-scalar-member-v1.c",
+      "image_sha256": "d0c7152660ca0e13400573a64c6ed943959e3a8231a6b101875b94dce1a4a6ed",
+      "input_sha256": "b0460e3c69f1678e27b7e944c905298f3b71db4e85f14b7b60a80f6627d05dce",
+      "map_sha256": "06837a5c832c465f179c563f5464f5e59773e75e86437f3b04f1a78503ca86db",
+      "memory_modes": {
+        "HI": 4,
+        "QI": 4,
+        "SI": 48
+      },
+      "object_sha256": "becbcf378a7cb8be3d1c9a27c405a8909b8493f878fe1e36041b8722de03872b",
+      "opcodes": {
+        "andi": 8,
+        "dpb": 16,
+        "hrlm": 2,
+        "hrre": 4,
+        "hrrm": 3,
+        "hrrz": 3,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 6,
+        "move": 67,
+        "movem": 23
+      },
+      "opt": "O2",
+      "rtl_sha256": "f986ca713b78830fe9bd5131572c655ffdaecc92db4888db6b0cea38152fbccc",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "a907b911cfa2d8883996a5b490d8c5e65ab7ebf2900716e25aba42bc68cb49a0"
+    },
+    {
+      "aap_log_sha256": "3729d3036590c48ee6c99cd4acb2e83060e96b50de39530a0bf0b11d990821d5",
+      "arch": "pdp6",
+      "assembly_sha256": "f9b7880597e8ac79fb57da17f499d5da4de9d928948d2ad26fda2c15b466619d",
+      "bits": 71,
+      "fixture": "gcc-dynamic-scalar-member-v1.c",
+      "image_sha256": "fb05ab6362470aab3cdb81659c74799eadee612b481066b554dde37889882e3c",
+      "input_sha256": "b0460e3c69f1678e27b7e944c905298f3b71db4e85f14b7b60a80f6627d05dce",
+      "map_sha256": "9056be3ba5f0c61a15939c466c27a65140ec076274b369320217706d77c3525f",
+      "memory_modes": {
+        "HI": 4,
+        "QI": 4,
+        "SI": 44
+      },
+      "object_sha256": "1ddd42f8beb6b2b37f87deb0df0775dff33f1a7dfe17a397a23ef6574a509b32",
+      "opcodes": {
+        "andi": 8,
+        "dpb": 16,
+        "hrlm": 2,
+        "hrre": 4,
+        "hrrm": 3,
+        "hrrz": 3,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 6,
+        "move": 63,
+        "movem": 17
+      },
+      "opt": "Os",
+      "rtl_sha256": "5215de60c2994472fe332c53a3ce5af32efa571a4296c57ea74bd3a832dcfebc",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "32793f229da438610fb5a7f43301c898574982f6d2e7afaaf5249a111463a3c4"
+    },
+    {
+      "aap_log_sha256": "3986895a577e466c93d664ae9a7ec9a52784b56212cac58b4f3f70cc0d181f47",
+      "arch": "pdp6",
+      "assembly_sha256": "a81c722c441449260341efe5af8d72d3aa7c2b5d661252bcfdb6b39895400b7a",
+      "bits": 71,
+      "fixture": "gcc-pdp6-halfword-member-array-v172a.c",
+      "image_sha256": "d5bdb66639fb3d8c5d34173d2ef2d95b1f5081f53d98ba1c0a719b379a7bb471",
+      "input_sha256": "e4b8b8ccc3c584fa63bfab454deeb7e9b6a9e1fbcf585b0ca7ef66c3ca58e119",
+      "map_sha256": "b18294ac92ba4785a952d1c90c4c7a1cef457bccf4387ea89b8d39bd2154dfaf",
+      "memory_modes": {
+        "HI": 4,
+        "QI": 0,
+        "SI": 102
+      },
+      "object_sha256": "67630d98c4cee03234ec8e3ec705e4388d916cc3e8ccb12a1c3dfbd8ee8f267e",
+      "opcodes": {
+        "andi": 4,
+        "dpb": 2,
+        "hrlm": 3,
+        "hrre": 0,
+        "hrrm": 6,
+        "hrrz": 7,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 2,
+        "move": 52,
+        "movem": 44
+      },
+      "opt": "O0",
+      "rtl_sha256": "8278d66b079862d3acc521ba6d9553d5923521c2b9ca8f18be5efc0c7f5e88a1",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "b177a7b03dc5e0c817ed35613f537f3486a7c355deea6276b74e04649423f543"
+    },
+    {
+      "aap_log_sha256": "8e2a6c6ce37db6a7d3d0c552bcd066daa21899510e7982f7ee9387409f449386",
+      "arch": "pdp6",
+      "assembly_sha256": "d86fd81ea307617b577db430309c1d5e7806df4a555b458487525fc8efbd59da",
+      "bits": 71,
+      "fixture": "gcc-pdp6-halfword-member-array-v172a.c",
+      "image_sha256": "5d1935b27a5c8ff07231cd0e1429f7fc1073a0227c042975852d8562cb57607c",
+      "input_sha256": "e4b8b8ccc3c584fa63bfab454deeb7e9b6a9e1fbcf585b0ca7ef66c3ca58e119",
+      "map_sha256": "69e64b9c75bdb38da696dc745a8a176cceb370a4ae6b56937b928309c0d1c191",
+      "memory_modes": {
+        "HI": 4,
+        "QI": 0,
+        "SI": 5
+      },
+      "object_sha256": "21b4300bde7cc6da1857b8a3cfee5fd8e51b9e6fae15aa05a65b2f499189a465",
+      "opcodes": {
+        "andi": 4,
+        "dpb": 2,
+        "hrlm": 3,
+        "hrre": 0,
+        "hrrm": 2,
+        "hrrz": 5,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 2,
+        "move": 30,
+        "movem": 14
+      },
+      "opt": "O1",
+      "rtl_sha256": "b29f4285dc13cb26b495dcf4d9831507e0c6b19e8d3ea55bc5208a1dca79ea1f",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "3750f87cd33d27e01c4d687ac9b7011e392a505ef3c593ba57d53eff13eb2750"
+    },
+    {
+      "aap_log_sha256": "88e1812d8c125d090763002f11331957a53b1a54928e1db5064039b49793f7a7",
+      "arch": "pdp6",
+      "assembly_sha256": "7be1dbf04f01aaf5e6fe6a1e5b54dcb037c23ff498db8bc1f82de32f8b9b1329",
+      "bits": 71,
+      "fixture": "gcc-pdp6-halfword-member-array-v172a.c",
+      "image_sha256": "88a6ccb4c9fdc8d47528c411a11ddcbb832514e556b2fd0bc72e363b90a1a828",
+      "input_sha256": "e4b8b8ccc3c584fa63bfab454deeb7e9b6a9e1fbcf585b0ca7ef66c3ca58e119",
+      "map_sha256": "92753e9fb0d39e35ba63b9bb27059aeb9bd361fa067f38930387461c2d5022f0",
+      "memory_modes": {
+        "HI": 4,
+        "QI": 0,
+        "SI": 5
+      },
+      "object_sha256": "5bc145ee2ac2f493391c090ea8623dca83c4d97e15cbf3182b443dfffb7b5547",
+      "opcodes": {
+        "andi": 4,
+        "dpb": 2,
+        "hrlm": 3,
+        "hrre": 0,
+        "hrrm": 2,
+        "hrrz": 5,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 2,
+        "move": 30,
+        "movem": 14
+      },
+      "opt": "O2",
+      "rtl_sha256": "d0d83d77e52899576bda9dc63f5533055f661cb2961e80d4da6e5d9943910581",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "8b662192f297efe8f7908a7e73a08274698fb9f0187e20d6b244f266d918ba82"
+    },
+    {
+      "aap_log_sha256": "a819c0cd4acf7d92f5a907a86f6786580ff4110e2dbdb062c9651dabb2992be7",
+      "arch": "pdp6",
+      "assembly_sha256": "11209ffbaba63bb71999769354a04714480440949a7ad4049e77df9f5fe7e507",
+      "bits": 71,
+      "fixture": "gcc-pdp6-halfword-member-array-v172a.c",
+      "image_sha256": "68ba5643775baab7a3c49cac7513515c086df89f36f107c8b2bd987ebd18c0b1",
+      "input_sha256": "e4b8b8ccc3c584fa63bfab454deeb7e9b6a9e1fbcf585b0ca7ef66c3ca58e119",
+      "map_sha256": "92753e9fb0d39e35ba63b9bb27059aeb9bd361fa067f38930387461c2d5022f0",
+      "memory_modes": {
+        "HI": 4,
+        "QI": 0,
+        "SI": 5
+      },
+      "object_sha256": "4d72e85a813e56d699b4e685aa77e546fc4945d460e8c2c3df6e9dab343581e8",
+      "opcodes": {
+        "andi": 4,
+        "dpb": 2,
+        "hrlm": 3,
+        "hrre": 0,
+        "hrrm": 2,
+        "hrrz": 5,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 2,
+        "move": 30,
+        "movem": 14
+      },
+      "opt": "Os",
+      "rtl_sha256": "9c6c5cc9b38f4f02c359e6958a9180d265712e712a505b5a4baf1ebf8bd03eff",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "8b662192f297efe8f7908a7e73a08274698fb9f0187e20d6b244f266d918ba82"
+    },
+    {
+      "aap_log_sha256": "3ebd23b05dfe004ac0ea39726ad0d116508dcec710528d644c6aa8222b9ca4e9",
+      "arch": "pdp6",
+      "assembly_sha256": "147c47b7e0dff2920b21f2aa26f62d7fecc310530b13ceee31174eeb6e6b6962",
+      "bits": 71,
+      "fixture": "gcc-stack-narrow-array-v1.c",
+      "image_sha256": "606cf4248af94fa84ae4089e7ed43e9145a31846e02281ff8a4d5b90fd541887",
+      "input_sha256": "24e50f1a06ee5764ca6b3bcd9dd6881be7cf40a79d72b31b860820b8cab19fd4",
+      "map_sha256": "c0055f006e062c74e736035804727b168894fca0465d33fda2931ac199c6694a",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 42,
+        "SI": 64
+      },
+      "object_sha256": "7fb0a7471370d1ff154dd801035cf574a588ce4cc649d8f233a1f181a93a6634",
+      "opcodes": {
+        "andi": 20,
+        "dpb": 31,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 7,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 26,
+        "move": 129,
+        "movem": 67
+      },
+      "opt": "O2",
+      "rtl_sha256": "08f74c86afc55d7321161bad5e18acb1ece39ccdc1a6822f4eadfd1e239ceb1c",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "f5495aedfb681e5161fdb4f073c006537c2e2d7ffb81f97b1631df6654d3be31"
+    },
+    {
+      "aap_log_sha256": "54bcb6fb8105a51c03e5c98f7ef27a63bfc9fe496986084bb69faf8e6e4fed0b",
+      "arch": "pdp6",
+      "assembly_sha256": "f92c1a6821aa270a641d9f26ca1e5a71e1949b29820c5dd5f33ed32ea841d509",
+      "bits": 71,
+      "fixture": "gcc-stack-narrow-array-v1.c",
+      "image_sha256": "a34d6a7736b57f9fe15fb5d1181f37c12e832523e02a256de226f468c2dfac64",
+      "input_sha256": "24e50f1a06ee5764ca6b3bcd9dd6881be7cf40a79d72b31b860820b8cab19fd4",
+      "map_sha256": "51d639545027b67d9a29f7a95e55e1380980477ea1e1701ba23f6a5c6a96be80",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 42,
+        "SI": 68
+      },
+      "object_sha256": "d85bc08a5744b0cee2b3fcbd1f9f4c38a1c7853fe6add79f0dd83932f9bf9b9a",
+      "opcodes": {
+        "andi": 20,
+        "dpb": 31,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 7,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 26,
+        "move": 129,
+        "movem": 69
+      },
+      "opt": "Os",
+      "rtl_sha256": "f99163691a4f47a7c64c90f424373fb31bad0f0d5912bdd8ca099964031e0eb0",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "aa18c30d6d872c0511b706c72d30df9110eda010c44088b55041d0c88250da62"
+    },
+    {
+      "aap_log_sha256": "bffe0569b04b077d47a1bd0998842a3fcb220dbfc6faebd2e1323e21e1a06f34",
+      "arch": "pdp6",
+      "assembly_sha256": "7fa827f1cf95bbbe3cebe8069b3201c0714bc8f1d59ec50a8b507f0af54a3f59",
+      "bits": 71,
+      "fixture": "gcc-stack-narrow-reloc-v1.c",
+      "image_sha256": "1ccb629697de50fcf7ad14cacc79842dd862362668977333e05e9db93f63ee53",
+      "input_sha256": "8d73460134a1a953e28726a268400eaecabe8346407cd5ed8bd011dc243bdaa3",
+      "map_sha256": "58fbcf24d471b61021d2e3e90a2b140b503d161abccf7f7bd945e74f15a4060a",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 2,
+        "SI": 9
+      },
+      "object_sha256": "2fac2d84fcabaf862ff294ff90d929817ea654e366365d3c75b92d326159d9fc",
+      "opcodes": {
+        "andi": 1,
+        "dpb": 1,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 0,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 2,
+        "move": 7,
+        "movem": 3
+      },
+      "opt": "O2",
+      "rtl_sha256": "c001df3eedcde13129e96a77f5a09219c9ce59ecf6b94cd1d4f5232b17be6076",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "a36be3dfd2ce90e2710d95c4b2ea237de613a5227596b6c54c73c806a094fd00"
+    },
+    {
+      "aap_log_sha256": "215a4053e85189bfde436f1ab706ab87fda34315dc0978be7663bfa385ff3f20",
+      "arch": "pdp6",
+      "assembly_sha256": "cf569e020f4e7b959aa201fa76724a3ae33cdfd2f7e674a82cf0557676bbcc55",
+      "bits": 71,
+      "fixture": "gcc-stack-narrow-reloc-v1.c",
+      "image_sha256": "a56fb66678b0eb0156317bdca4d6642b645b5d618b706b9c685df58e1604b73b",
+      "input_sha256": "8d73460134a1a953e28726a268400eaecabe8346407cd5ed8bd011dc243bdaa3",
+      "map_sha256": "f9a456ca6380410667c57b2f3f7232d8f47e07df3797f97e4dc56c6176973566",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 2,
+        "SI": 9
+      },
+      "object_sha256": "7a6e41c58acfa64c5ce0ca56a59a4b362edbfd3d2d83e2cfe3cfd24ff777a620",
+      "opcodes": {
+        "andi": 1,
+        "dpb": 1,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 0,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 2,
+        "move": 7,
+        "movem": 3
+      },
+      "opt": "Os",
+      "rtl_sha256": "00f7b52adc2382d15bc511b102a88c8fd7915a92adddc2f2ace6af5666ff0176",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "afb1067c80f1f0e92afe86d349e701db13859e1bcc081517e04570c0834eeb3c"
+    },
+    {
+      "aap_log_sha256": "7aea36308f83a3e48071ba3aa90763450e007c993aeef0bbbebf7cf46d72b07c",
+      "arch": "pdp6",
+      "assembly_sha256": "3b60f6c6541c5e8dedd917bc98c13b2a211b64a105b6279cb9db210e9d16c022",
+      "bits": 71,
+      "fixture": "pdp10-packed-union-identifier-v1.c",
+      "image_sha256": "ca1621579865f683554a61f79015b6b51e6474dd42f70f62c5e90847e4f89398",
+      "input_sha256": "17c2ee03973c774bcf8b5fc39fae19ea8e7117913b0b355521879fa05319001e",
+      "map_sha256": "9f5b8f9aa2d04aaf2dede03bca6eedbaf6c5d0bae5e3f201970dff728b3531cd",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 7,
+        "SI": 16
+      },
+      "object_sha256": "6b1a1e18e1a73bf9f899e82b395dcc366680915aa5f6de92ea946d1ab5d9e037",
+      "opcodes": {
+        "andi": 3,
+        "dpb": 2,
+        "hrlm": 2,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 0,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 5,
+        "move": 13,
+        "movem": 3
+      },
+      "opt": "O2",
+      "rtl_sha256": "a8c927ec7a37a903dead5363b4248e4c0444276998129b4464171055a5b060df",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "cc0bd3d05db797ec7a2540937569ac5b9b8732adb6789629f66170c493a53e2c"
+    },
+    {
+      "aap_log_sha256": "621d56ef09d228e91c70fff9db353b5b2766ecaa18f7f9eb11a1bfb791822550",
+      "arch": "pdp6",
+      "assembly_sha256": "d43c77c3dad145e53439dae4c2eab0774b19bedcb6a86872cbfbaffd6d4eb204",
+      "bits": 71,
+      "fixture": "pdp10-packed-union-identifier-v1.c",
+      "image_sha256": "b8c06e7dbd0dbe647c33ccc129bd0fe3dd0797abffe9c4c66b1ac0d5b30227cc",
+      "input_sha256": "17c2ee03973c774bcf8b5fc39fae19ea8e7117913b0b355521879fa05319001e",
+      "map_sha256": "a5745714dc67ae8205eb50cb4661933953c8f512465fa4e7f8b1a9fee4df245e",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 7,
+        "SI": 16
+      },
+      "object_sha256": "038de85378ede8f3691befe6eef3fe8366187bf73c0a68030ecdd9b58b486ea8",
+      "opcodes": {
+        "andi": 3,
+        "dpb": 2,
+        "hrlm": 2,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 0,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 5,
+        "move": 17,
+        "movem": 3
+      },
+      "opt": "Os",
+      "rtl_sha256": "646cab6e58a0ecc8155bacfbd0adf427353ce9248bf11bed7153432c621888be",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "2a12be99e69d1c94b8ad6c6048ea5f95fd0ea488f011503ad28531d77a538edc"
+    },
+    {
+      "aap_log_sha256": "c03d0326fbda7b9327ebb2fd3172cac638bf6e63f6abaa7ea32ba32002fa3162",
+      "arch": "base",
+      "assembly_sha256": "630c030d5c2261a14331c45d2d655df4ca69d66b9416b68f4293fbba150cd0db",
+      "bits": 72,
+      "fixture": "gcc-pdp6-scalar-domain-v172.c",
+      "image_sha256": "ef0d30a300ed1f64b5550140e37d260656bd342e1b282324bdddc2f9f72e567b",
+      "input_sha256": "3f57bc2b7c3fe056d53addc4a2a36924ce6a39166e790142c03f4201cdaf1b1f",
+      "map_sha256": "6998cc76a886fe9e94adf360804a94ab7d5309058f7236dc9a687738c64b6a11",
+      "memory_modes": {
+        "HI": 10,
+        "QI": 10,
+        "SI": 1298
+      },
+      "object_sha256": "d7f664e9b7fff1af2fb961e95e766f8039e88bd0ceb5ba6ef3088a8571b3d874",
+      "opcodes": {
+        "andi": 63,
+        "dpb": 156,
+        "hrlm": 2,
+        "hrre": 9,
+        "hrrm": 42,
+        "hrrz": 38,
+        "hrrzm": 2,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 171,
+        "move": 737,
+        "movem": 346
+      },
+      "opt": "O0",
+      "rtl_sha256": "02125fa5e4cbedebb9dd38ef9d508d023bec182e1e818841fca972aec45e0ae3",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "d928b997bad9e058334c94e7540657b35896ef32af84c8c096d14d870bec6f16"
+    },
+    {
+      "aap_log_sha256": "b5cccf0917e33bb2574b5c4b9c00e673bf2c6816e7973f1c6697e7d9ce3da425",
+      "arch": "base",
+      "assembly_sha256": "a9a2bf3735488a9acf058ee480ae69c94bc8f419da4679d37a70868904cf4970",
+      "bits": 72,
+      "fixture": "gcc-pdp6-scalar-domain-v172.c",
+      "image_sha256": "d1ff6496f355c1dcfecc72c98fe198674e74ffc233a08e15a2b984c9ab19f3c6",
+      "input_sha256": "3f57bc2b7c3fe056d53addc4a2a36924ce6a39166e790142c03f4201cdaf1b1f",
+      "map_sha256": "b9fc9207a85d95bc59c120110beadd521840794248e65adadd63dd609b7ddf70",
+      "memory_modes": {
+        "HI": 10,
+        "QI": 10,
+        "SI": 100
+      },
+      "object_sha256": "ee50676f68e7fb658c9cab8e59e5c37068e15d29561fdf692800306f6d31f5f2",
+      "opcodes": {
+        "andi": 64,
+        "dpb": 156,
+        "hrlm": 2,
+        "hrre": 10,
+        "hrrm": 2,
+        "hrrz": 20,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 151,
+        "move": 509,
+        "movem": 69
+      },
+      "opt": "O1",
+      "rtl_sha256": "1dfa9e6facb93237ebee3d008216b8fb860ca23e0dd5313a49a7be11d164a3f2",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "68f622f0f634f6b8a459256035faf94ee3427cc55552ba6b3c0b4d3dfb2989e3"
+    },
+    {
+      "aap_log_sha256": "9e980cecbccfea72d2e4c5295c542d3c73aa8057e625df7a4d8587abacf980ba",
+      "arch": "base",
+      "assembly_sha256": "a28b611b0dd9448c6ff8d9b831394bb9180a7b120e16b82a5c1c038f823b26fa",
+      "bits": 72,
+      "fixture": "gcc-pdp6-scalar-domain-v172.c",
+      "image_sha256": "24796b573429a695c698fe7369afa14e2d7e4bd8a9afac8199b95aa40a6140dc",
+      "input_sha256": "3f57bc2b7c3fe056d53addc4a2a36924ce6a39166e790142c03f4201cdaf1b1f",
+      "map_sha256": "910a4832d3e14419c737e26fc4afda92d6c593c4c48eef26c6532f282cf62321",
+      "memory_modes": {
+        "HI": 16,
+        "QI": 16,
+        "SI": 77
+      },
+      "object_sha256": "c533db79c6283611f7b07e8a5f7df10822d0cc6fb99ef70d91e636dbd0f19060",
+      "opcodes": {
+        "andi": 56,
+        "dpb": 156,
+        "hrlm": 2,
+        "hrre": 9,
+        "hrrm": 2,
+        "hrrz": 20,
+        "hrrzm": 1,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 151,
+        "move": 497,
+        "movem": 56
+      },
+      "opt": "O2",
+      "rtl_sha256": "96ccfb3fc295f63fb7ac5150a44395f99ccb681f7dcd81f868d1356ade7ef570",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "637bf2ed69cba4205e754f8059f584ffe701c64b611ce83466f381e545d6c18d"
+    },
+    {
+      "aap_log_sha256": "df7415bfa49731354d27250a9d570e4675628fc423b4051d4d5bb54b343ab5f5",
+      "arch": "base",
+      "assembly_sha256": "210ab3be307f992b2467d17b38306d37c89459a5f8cb10733cb283cea085fe87",
+      "bits": 72,
+      "fixture": "gcc-pdp6-scalar-domain-v172.c",
+      "image_sha256": "233b76c69dfc201d2eddd567379fe77c21f3b62271bbcd0088265312bedb1149",
+      "input_sha256": "3f57bc2b7c3fe056d53addc4a2a36924ce6a39166e790142c03f4201cdaf1b1f",
+      "map_sha256": "58a5849d42ad5f0ed5a88f24b77a10760b7b0eda6d01fdee15259469ce0273eb",
+      "memory_modes": {
+        "HI": 16,
+        "QI": 16,
+        "SI": 77
+      },
+      "object_sha256": "229743a31940f62d035110bf13a29aedb9ce241e72c5465a4e2e676f4702c607",
+      "opcodes": {
+        "andi": 56,
+        "dpb": 156,
+        "hrlm": 2,
+        "hrre": 10,
+        "hrrm": 2,
+        "hrrz": 20,
+        "hrrzm": 1,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 151,
+        "move": 468,
+        "movem": 53
+      },
+      "opt": "Os",
+      "rtl_sha256": "9b7c02a428e40cf0e7e2990a8168be4e519288fb7764c8683e9696ffeb979d83",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "a3f25de09552240c32e0b63749bfd6c322c23b60cd30d118ed9df392f5fa5788"
+    },
+    {
+      "aap_log_sha256": "d8c4742eef6bd976416f195206a0e0e608398427fa2a97a903dc9c9acfa41ab5",
+      "arch": "base",
+      "assembly_sha256": "99c0487c05558352fba28c2a783704823b9c78d1e4f445551a70e7033230127a",
+      "bits": 72,
+      "fixture": "gcc-pdp6-scalar-store-v138.c",
+      "image_sha256": "793c3b336d28db24e369da4fc52eb168646a3be5e0b4a42c856321ef80c59506",
+      "input_sha256": "18aebdd029cee17a2bd3148ac12116b2036091e3b671494b4d1adb3a99d538ba",
+      "map_sha256": "18d01116d028af8cd0c9704481120776c0a4010ef425c94008a09de80f9a0e11",
+      "memory_modes": {
+        "HI": 5,
+        "QI": 5,
+        "SI": 290
+      },
+      "object_sha256": "77a6a56b2595ab1311d146e3e0683bf5d5f42175ce034532cc6757b86db6fdd6",
+      "opcodes": {
+        "andi": 14,
+        "dpb": 43,
+        "hrlm": 2,
+        "hrre": 0,
+        "hrrm": 9,
+        "hrrz": 20,
+        "hrrzm": 1,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 40,
+        "move": 146,
+        "movem": 102
+      },
+      "opt": "O0",
+      "rtl_sha256": "29665164a302fa4cd3cdecc1f18dc567406ab82a1ac6b5b8524c9a1efb03cb81",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "52c6370f5f3443695f2c0885d83c5f4614b503dbbb513609b2fdc57fcdda4e6d"
+    },
+    {
+      "aap_log_sha256": "fcab25a3c7f618a5a19188455cf1284311d17769339ff05a9e00f8729848bdf8",
+      "arch": "base",
+      "assembly_sha256": "399e32756c2d83467d78321e587b31870e732d38a399cdffa4d9f293f6e2eafd",
+      "bits": 72,
+      "fixture": "gcc-pdp6-scalar-store-v138.c",
+      "image_sha256": "95a4d8f9a1d4174e97cc054388988a67cda3956690f26910696b99099e250329",
+      "input_sha256": "18aebdd029cee17a2bd3148ac12116b2036091e3b671494b4d1adb3a99d538ba",
+      "map_sha256": "62411a5c5e668f9a9893f1e391a18c7ffe55c1e8257c207349b2ca17f70c261e",
+      "memory_modes": {
+        "HI": 5,
+        "QI": 5,
+        "SI": 29
+      },
+      "object_sha256": "5fc61783a17e9360f599c1f82c61b54ee75e502f9bda84bfca6b0b25c9a63c95",
+      "opcodes": {
+        "andi": 24,
+        "dpb": 38,
+        "hrlm": 1,
+        "hrre": 0,
+        "hrrm": 3,
+        "hrrz": 6,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 21,
+        "move": 88,
+        "movem": 25
+      },
+      "opt": "O1",
+      "rtl_sha256": "0c22870cf5fd04819a1030dab3afbbfaf8ed852739dcb6880ef5c5a4ad7e2415",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "3df03e0f9165ff9fd9d2df8a4e5507a3e5add29191b4059aaf7a493da3a00b41"
+    },
+    {
+      "aap_log_sha256": "41fb216dfedadd4defda0f545950c419a4df9a2cf8375926d878afb11b538ba2",
+      "arch": "base",
+      "assembly_sha256": "02c35d9e0b08c9ebcc0292c9eac81e47ec26c01fcc56e85e3e5deb62fbdfab69",
+      "bits": 72,
+      "fixture": "gcc-pdp6-scalar-store-v138.c",
+      "image_sha256": "67d93bbbf6f84550223279c45231a1d79fdec70476733a21d1301921d14bdf48",
+      "input_sha256": "18aebdd029cee17a2bd3148ac12116b2036091e3b671494b4d1adb3a99d538ba",
+      "map_sha256": "7e2e6f077e06fda654734b26db82fc3708a5d1953230a28eb1662f8c25923664",
+      "memory_modes": {
+        "HI": 7,
+        "QI": 7,
+        "SI": 28
+      },
+      "object_sha256": "5207e25909fe0517532380da71fda679abf406291117f4623cc452a4019689af",
+      "opcodes": {
+        "andi": 22,
+        "dpb": 39,
+        "hrlm": 2,
+        "hrre": 0,
+        "hrrm": 3,
+        "hrrz": 6,
+        "hrrzm": 3,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 23,
+        "move": 79,
+        "movem": 22
+      },
+      "opt": "O2",
+      "rtl_sha256": "2077682c95ed999530375f823227a9ad7672ada3407befcf18be868e2856e6d5",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "a84c4c5b81dc32d3b748508a1c8c4c4afd66e317ec34bfa15029148710ebafeb"
+    },
+    {
+      "aap_log_sha256": "7c09344b554b88f027679f14332b085095dec9593b89db3a5f9a10032be44107",
+      "arch": "base",
+      "assembly_sha256": "c654f92e57654ccc34b5db4621a3410be11893101d2fc92741bdbfb8e33d0c00",
+      "bits": 72,
+      "fixture": "gcc-pdp6-scalar-store-v138.c",
+      "image_sha256": "42a62616cbe93ddceaa41862e173120d85c5028318d902030aab47f114331165",
+      "input_sha256": "18aebdd029cee17a2bd3148ac12116b2036091e3b671494b4d1adb3a99d538ba",
+      "map_sha256": "7461829d943f2d1b0a75fc9df0d0c5ce3a418c5cc2e54a6e1311b2d370bb90c9",
+      "memory_modes": {
+        "HI": 7,
+        "QI": 7,
+        "SI": 28
+      },
+      "object_sha256": "8c7c41fcda2f5dd2bbd38cf4e7bea8aa63fe4349798967913b8ce47284d6665a",
+      "opcodes": {
+        "andi": 24,
+        "dpb": 39,
+        "hrlm": 2,
+        "hrre": 0,
+        "hrrm": 3,
+        "hrrz": 6,
+        "hrrzm": 3,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 21,
+        "move": 81,
+        "movem": 22
+      },
+      "opt": "Os",
+      "rtl_sha256": "41ba9e385c7384c431963c3e97bd92adc5e38110735e541cba72b7baad635a4b",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "e25fc9ef821e508a7eecc5437a53e96e89ca840bd98f25c7312897fdc79bca90"
+    },
+    {
+      "aap_log_sha256": "1f51d995656fbc84579c748ddf521cd03029de5db7945a8deb383f01759017f4",
+      "arch": "base",
+      "assembly_sha256": "45611c54b9f841337a18ecdbdd6f043c0d581df9d8f435f3ab3c478cf2362352",
+      "bits": 72,
+      "fixture": "gcc-addressed-stack-parm-v60m.c",
+      "image_sha256": "045c7e695a1cf8cbaf01c541e15fef4775923975a0f0e6d90530a28ab9c6a557",
+      "input_sha256": "d526679cb21ceb136e5f1c4ac3a9a8a216dd53f365537d066d1d911a43f67513",
+      "map_sha256": "9d554a6d613a444c00c04ecd52ce7d35b46cb7651c827fdf6519f6d05673e9ad",
+      "memory_modes": {
+        "HI": 1,
+        "QI": 1,
+        "SI": 34
+      },
+      "object_sha256": "f1d9ccadb36659d92eec9562e4baeae31dbe6158f52f01e8b759edfd93e40ba6",
+      "opcodes": {
+        "andi": 4,
+        "dpb": 19,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 1,
+        "hrrz": 3,
+        "hrrzm": 2,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 0,
+        "move": 31,
+        "movem": 11
+      },
+      "opt": "O2",
+      "rtl_sha256": "e5d48cc5315dab85da9ce14381497cf2a8f5458c10b6e977e70c4f91eb3f5936",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "83ea2cd0c2db244ce3926d77622a9ccd088848a48bc05a995c546ed30e8c247d"
+    },
+    {
+      "aap_log_sha256": "1f51d995656fbc84579c748ddf521cd03029de5db7945a8deb383f01759017f4",
+      "arch": "base",
+      "assembly_sha256": "45611c54b9f841337a18ecdbdd6f043c0d581df9d8f435f3ab3c478cf2362352",
+      "bits": 72,
+      "fixture": "gcc-addressed-stack-parm-v60m.c",
+      "image_sha256": "045c7e695a1cf8cbaf01c541e15fef4775923975a0f0e6d90530a28ab9c6a557",
+      "input_sha256": "d526679cb21ceb136e5f1c4ac3a9a8a216dd53f365537d066d1d911a43f67513",
+      "map_sha256": "9d554a6d613a444c00c04ecd52ce7d35b46cb7651c827fdf6519f6d05673e9ad",
+      "memory_modes": {
+        "HI": 1,
+        "QI": 1,
+        "SI": 34
+      },
+      "object_sha256": "f1d9ccadb36659d92eec9562e4baeae31dbe6158f52f01e8b759edfd93e40ba6",
+      "opcodes": {
+        "andi": 4,
+        "dpb": 19,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 1,
+        "hrrz": 3,
+        "hrrzm": 2,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 0,
+        "move": 31,
+        "movem": 11
+      },
+      "opt": "Os",
+      "rtl_sha256": "7d87f416c66497133f25f210b397f2bce47cd0c2a6692b9ebd48eeb8afbf94c3",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "83ea2cd0c2db244ce3926d77622a9ccd088848a48bc05a995c546ed30e8c247d"
+    },
+    {
+      "aap_log_sha256": "21125710ba2c2de1c2dba1639ca4f58786d6219863fa09f033ed330a7a959d85",
+      "arch": "base",
+      "assembly_sha256": "ca8171ff4dec28399c04bc287c16e9dae62c9924df90cdb0c54278996b524e7e",
+      "bits": 72,
+      "fixture": "gcc-narrow-register-truncation-v1.c",
+      "image_sha256": "8c87298c85e08559b333d6696f18d9aeb84abbe99db0159728e913fb103c119a",
+      "input_sha256": "c39219c98505b2eac1c57e4c8d85cd10ff70a5e430d34360641b7083672e9562",
+      "map_sha256": "cea66732d8fad63828ce4a41305ccfc104a489cbfa9d63a9bdeea4a2b03e66fc",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 0,
+        "SI": 9
+      },
+      "object_sha256": "833a3098af98ee61fae67f5b0321fe3e18361d506c20edf64a773d01e19da4af",
+      "opcodes": {
+        "andi": 3,
+        "dpb": 0,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 3,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 0,
+        "move": 24,
+        "movem": 4
+      },
+      "opt": "O2",
+      "rtl_sha256": "792696cc38889aeefcd241917ee83c26b1a2e23b104ca65ba270c7a99e308471",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "a6656a5e8dd1cc998b831d132eb77b5325522351e5ae528cab0e95649ec1d0fc"
+    },
+    {
+      "aap_log_sha256": "d979bc28d4cf9f1a52071303ba209d0a6b79e54c6e4a1e26f5ccfb2f75978e08",
+      "arch": "base",
+      "assembly_sha256": "a8eec31282ae9c4bd3011a20d372a20911744f11d3209ce2f401c7934d72c999",
+      "bits": 72,
+      "fixture": "gcc-narrow-register-truncation-v1.c",
+      "image_sha256": "e965274365eda7b93279daac39307821e7c47116cde82b3667ed966f6383e51f",
+      "input_sha256": "c39219c98505b2eac1c57e4c8d85cd10ff70a5e430d34360641b7083672e9562",
+      "map_sha256": "c3b2497a0c9e188082ca61d9a1cef5d13ee8228bdbdf774cb444ffe64398777c",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 0,
+        "SI": 9
+      },
+      "object_sha256": "9b91e6471f3767370f87fd68b0227bd3b054f8cd4aebcb6283d58f69c41bee38",
+      "opcodes": {
+        "andi": 3,
+        "dpb": 0,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 5,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 0,
+        "move": 24,
+        "movem": 4
+      },
+      "opt": "Os",
+      "rtl_sha256": "c6c2fc07835ec904d7cff9ff8cd5d2218b238fa1fe6167d38d69095005efc889",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "4cd30bd94479d7fe1cfaa44525b1014bfe14448e3c25c0652154969bff301ee0"
+    },
+    {
+      "aap_log_sha256": "d65e1e9ce31a9744608d0a403fdcec53458132fffd52130dd5751884f5ae871b",
+      "arch": "base",
+      "assembly_sha256": "59bd257fcb5719f505a33475be362715b5ccfd82b71999aabcfb8f097dc39e5f",
+      "bits": 72,
+      "fixture": "gcc-scalar-extract-v60l.c",
+      "image_sha256": "c0b256f43779783271e193f4288220a7b4cf146fbf634ae9f2b0d98bce736edc",
+      "input_sha256": "066a9b0ba5c8913ac131e37f0aa9c073dea4150a966d203141f830d27ab531f5",
+      "map_sha256": "f6cb5308dec7d0645327ec005ca4bf07bd0adc5aa396dffe3e73c60bad3b3e3e",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 0,
+        "SI": 26
+      },
+      "object_sha256": "dd38749caa7ef668cd72c31b40fa54415943a5fabdc9077735fe49b365b19f05",
+      "opcodes": {
+        "andi": 2,
+        "dpb": 0,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 2,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 0,
+        "move": 9,
+        "movem": 13
+      },
+      "opt": "O2",
+      "rtl_sha256": "a6a30f77e8fdcf031b756c3de9330898e664245a029b31d774ed0c71082dccdb",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "ac4030fba3aaee6193adecffbd478768a266fd7ecb86a9114028bdfc60286d81"
+    },
+    {
+      "aap_log_sha256": "d65e1e9ce31a9744608d0a403fdcec53458132fffd52130dd5751884f5ae871b",
+      "arch": "base",
+      "assembly_sha256": "59bd257fcb5719f505a33475be362715b5ccfd82b71999aabcfb8f097dc39e5f",
+      "bits": 72,
+      "fixture": "gcc-scalar-extract-v60l.c",
+      "image_sha256": "c0b256f43779783271e193f4288220a7b4cf146fbf634ae9f2b0d98bce736edc",
+      "input_sha256": "066a9b0ba5c8913ac131e37f0aa9c073dea4150a966d203141f830d27ab531f5",
+      "map_sha256": "f6cb5308dec7d0645327ec005ca4bf07bd0adc5aa396dffe3e73c60bad3b3e3e",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 0,
+        "SI": 26
+      },
+      "object_sha256": "dd38749caa7ef668cd72c31b40fa54415943a5fabdc9077735fe49b365b19f05",
+      "opcodes": {
+        "andi": 2,
+        "dpb": 0,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 2,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 0,
+        "move": 9,
+        "movem": 13
+      },
+      "opt": "Os",
+      "rtl_sha256": "2b7e3d1b8ddc62a3033bc1d61101c89ad5197bb852a2b2c3e60fd33365d547f2",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "ac4030fba3aaee6193adecffbd478768a266fd7ecb86a9114028bdfc60286d81"
+    },
+    {
+      "aap_log_sha256": "126974941ffd52eb3c89579cf4c4932fae0e6c2c58c59b7e63dadc8529ebab08",
+      "arch": "base",
+      "assembly_sha256": "a2d1e4e77eedc76ef7fc5e3c8acf28e4be4713a888f403109cc72093e996891b",
+      "bits": 72,
+      "fixture": "gcc-dynamic-scalar-member-v1.c",
+      "image_sha256": "39008f9c4c50622569ced681b81bfe04caf164503d6b48c81eb4a6b3ef046358",
+      "input_sha256": "b0460e3c69f1678e27b7e944c905298f3b71db4e85f14b7b60a80f6627d05dce",
+      "map_sha256": "06837a5c832c465f179c563f5464f5e59773e75e86437f3b04f1a78503ca86db",
+      "memory_modes": {
+        "HI": 4,
+        "QI": 4,
+        "SI": 48
+      },
+      "object_sha256": "e7a727dccaf612e4a55ccbb88208da913cb7d3127df411001fca35e5e4dbf1b1",
+      "opcodes": {
+        "andi": 8,
+        "dpb": 16,
+        "hrlm": 2,
+        "hrre": 4,
+        "hrrm": 3,
+        "hrrz": 3,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 6,
+        "move": 67,
+        "movem": 23
+      },
+      "opt": "O2",
+      "rtl_sha256": "75c8b2b824a6d2a0df96c28192299d1be27da8edda4f042a4c56294366dcb26a",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "a907b911cfa2d8883996a5b490d8c5e65ab7ebf2900716e25aba42bc68cb49a0"
+    },
+    {
+      "aap_log_sha256": "3729d3036590c48ee6c99cd4acb2e83060e96b50de39530a0bf0b11d990821d5",
+      "arch": "base",
+      "assembly_sha256": "8141f61ff7aba126a7268c9fb576a449f18d59ace6bc7058eba99797b418b855",
+      "bits": 72,
+      "fixture": "gcc-dynamic-scalar-member-v1.c",
+      "image_sha256": "fb05ab6362470aab3cdb81659c74799eadee612b481066b554dde37889882e3c",
+      "input_sha256": "b0460e3c69f1678e27b7e944c905298f3b71db4e85f14b7b60a80f6627d05dce",
+      "map_sha256": "9056be3ba5f0c61a15939c466c27a65140ec076274b369320217706d77c3525f",
+      "memory_modes": {
+        "HI": 4,
+        "QI": 4,
+        "SI": 44
+      },
+      "object_sha256": "a222b73dad4d2838b79b994de6025e6958d14cf38200df290df16a454add5386",
+      "opcodes": {
+        "andi": 8,
+        "dpb": 16,
+        "hrlm": 2,
+        "hrre": 4,
+        "hrrm": 3,
+        "hrrz": 3,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 6,
+        "move": 63,
+        "movem": 17
+      },
+      "opt": "Os",
+      "rtl_sha256": "9efaf0d3744c211cd3a71d568cd24e86a029a83fad7863862ce58a0d2882eb9d",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "32793f229da438610fb5a7f43301c898574982f6d2e7afaaf5249a111463a3c4"
+    },
+    {
+      "aap_log_sha256": "3986895a577e466c93d664ae9a7ec9a52784b56212cac58b4f3f70cc0d181f47",
+      "arch": "base",
+      "assembly_sha256": "90c5a184389f482a5c8351c6a4a03c0ff9abab1659dba0be057a63dce5d4e8f8",
+      "bits": 72,
+      "fixture": "gcc-pdp6-halfword-member-array-v172a.c",
+      "image_sha256": "d5bdb66639fb3d8c5d34173d2ef2d95b1f5081f53d98ba1c0a719b379a7bb471",
+      "input_sha256": "e4b8b8ccc3c584fa63bfab454deeb7e9b6a9e1fbcf585b0ca7ef66c3ca58e119",
+      "map_sha256": "b18294ac92ba4785a952d1c90c4c7a1cef457bccf4387ea89b8d39bd2154dfaf",
+      "memory_modes": {
+        "HI": 4,
+        "QI": 0,
+        "SI": 102
+      },
+      "object_sha256": "6a85505e293e4847e6050ab85a9068b85af415ef250939c2261bf0047009905a",
+      "opcodes": {
+        "andi": 4,
+        "dpb": 2,
+        "hrlm": 3,
+        "hrre": 0,
+        "hrrm": 6,
+        "hrrz": 7,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 2,
+        "move": 52,
+        "movem": 44
+      },
+      "opt": "O0",
+      "rtl_sha256": "8278d66b079862d3acc521ba6d9553d5923521c2b9ca8f18be5efc0c7f5e88a1",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "b177a7b03dc5e0c817ed35613f537f3486a7c355deea6276b74e04649423f543"
+    },
+    {
+      "aap_log_sha256": "8e2a6c6ce37db6a7d3d0c552bcd066daa21899510e7982f7ee9387409f449386",
+      "arch": "base",
+      "assembly_sha256": "26ecb291f46b2469055dae256e61b46bdf8f09769e997e19fc73f6e64c3eb6a6",
+      "bits": 72,
+      "fixture": "gcc-pdp6-halfword-member-array-v172a.c",
+      "image_sha256": "5d1935b27a5c8ff07231cd0e1429f7fc1073a0227c042975852d8562cb57607c",
+      "input_sha256": "e4b8b8ccc3c584fa63bfab454deeb7e9b6a9e1fbcf585b0ca7ef66c3ca58e119",
+      "map_sha256": "69e64b9c75bdb38da696dc745a8a176cceb370a4ae6b56937b928309c0d1c191",
+      "memory_modes": {
+        "HI": 4,
+        "QI": 0,
+        "SI": 5
+      },
+      "object_sha256": "0304f879d143959340d8ce42001aa34c07a46c17f7e020e82b9b9a9c8d79158d",
+      "opcodes": {
+        "andi": 4,
+        "dpb": 2,
+        "hrlm": 3,
+        "hrre": 0,
+        "hrrm": 2,
+        "hrrz": 5,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 2,
+        "move": 30,
+        "movem": 14
+      },
+      "opt": "O1",
+      "rtl_sha256": "b29f4285dc13cb26b495dcf4d9831507e0c6b19e8d3ea55bc5208a1dca79ea1f",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "5271d68a8842002de9f6fe20ae4901b11f55792a1deb76a5419b2c6809a06716"
+    },
+    {
+      "aap_log_sha256": "88e1812d8c125d090763002f11331957a53b1a54928e1db5064039b49793f7a7",
+      "arch": "base",
+      "assembly_sha256": "3d2863926807df0b5f17b7de04cdffd68c4b8c5963c28005cf31f8c0c4ec30fa",
+      "bits": 72,
+      "fixture": "gcc-pdp6-halfword-member-array-v172a.c",
+      "image_sha256": "3af2d8b8193f51aa4fb9e790c06ed5f814070bcc773cd1716874f7260a15c051",
+      "input_sha256": "e4b8b8ccc3c584fa63bfab454deeb7e9b6a9e1fbcf585b0ca7ef66c3ca58e119",
+      "map_sha256": "92753e9fb0d39e35ba63b9bb27059aeb9bd361fa067f38930387461c2d5022f0",
+      "memory_modes": {
+        "HI": 4,
+        "QI": 0,
+        "SI": 5
+      },
+      "object_sha256": "4e0406dfe46cd51ec144783bd7c5775eb9f7901b177e2caefcc55fd79961bf56",
+      "opcodes": {
+        "andi": 4,
+        "dpb": 2,
+        "hrlm": 3,
+        "hrre": 0,
+        "hrrm": 2,
+        "hrrz": 5,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 2,
+        "move": 30,
+        "movem": 14
+      },
+      "opt": "O2",
+      "rtl_sha256": "a415589684d64b1b55b8a4e83b90980dc16e27f8075d1c4c06d3bcb8f9b192e2",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "8b662192f297efe8f7908a7e73a08274698fb9f0187e20d6b244f266d918ba82"
+    },
+    {
+      "aap_log_sha256": "a819c0cd4acf7d92f5a907a86f6786580ff4110e2dbdb062c9651dabb2992be7",
+      "arch": "base",
+      "assembly_sha256": "d28ab08111b45875e96a01afa7c68029e1c00cba8aa483f2b3905d484fa1b279",
+      "bits": 72,
+      "fixture": "gcc-pdp6-halfword-member-array-v172a.c",
+      "image_sha256": "68ba5643775baab7a3c49cac7513515c086df89f36f107c8b2bd987ebd18c0b1",
+      "input_sha256": "e4b8b8ccc3c584fa63bfab454deeb7e9b6a9e1fbcf585b0ca7ef66c3ca58e119",
+      "map_sha256": "92753e9fb0d39e35ba63b9bb27059aeb9bd361fa067f38930387461c2d5022f0",
+      "memory_modes": {
+        "HI": 4,
+        "QI": 0,
+        "SI": 5
+      },
+      "object_sha256": "506943e61ea8cf4ce3e7f9a7bb5b7d72a02cd2263c07da8c563331bc78d751e6",
+      "opcodes": {
+        "andi": 4,
+        "dpb": 2,
+        "hrlm": 3,
+        "hrre": 0,
+        "hrrm": 2,
+        "hrrz": 5,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 2,
+        "move": 30,
+        "movem": 14
+      },
+      "opt": "Os",
+      "rtl_sha256": "9c6c5cc9b38f4f02c359e6958a9180d265712e712a505b5a4baf1ebf8bd03eff",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "8b662192f297efe8f7908a7e73a08274698fb9f0187e20d6b244f266d918ba82"
+    },
+    {
+      "aap_log_sha256": "3ebd23b05dfe004ac0ea39726ad0d116508dcec710528d644c6aa8222b9ca4e9",
+      "arch": "base",
+      "assembly_sha256": "a4d25f2b81bdc3c3b15978ec390884813fa4a5a34c6f866cf1f53d51fbb0a64d",
+      "bits": 72,
+      "fixture": "gcc-stack-narrow-array-v1.c",
+      "image_sha256": "606cf4248af94fa84ae4089e7ed43e9145a31846e02281ff8a4d5b90fd541887",
+      "input_sha256": "24e50f1a06ee5764ca6b3bcd9dd6881be7cf40a79d72b31b860820b8cab19fd4",
+      "map_sha256": "c0055f006e062c74e736035804727b168894fca0465d33fda2931ac199c6694a",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 42,
+        "SI": 64
+      },
+      "object_sha256": "dd0801e3e2bf80d132f8e3647e0788a240eb21ac551fcb8911712f1bc9b5c0f1",
+      "opcodes": {
+        "andi": 20,
+        "dpb": 31,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 7,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 26,
+        "move": 129,
+        "movem": 67
+      },
+      "opt": "O2",
+      "rtl_sha256": "d195687b0fc4dc90845da9bfa1f9278f4a1ad2c63dafa5798d57e3d0dfff5d86",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "f5495aedfb681e5161fdb4f073c006537c2e2d7ffb81f97b1631df6654d3be31"
+    },
+    {
+      "aap_log_sha256": "54bcb6fb8105a51c03e5c98f7ef27a63bfc9fe496986084bb69faf8e6e4fed0b",
+      "arch": "base",
+      "assembly_sha256": "9adbba69a83842d504d32a849d1307e3c8e5070de7f026e467f894e729e0f776",
+      "bits": 72,
+      "fixture": "gcc-stack-narrow-array-v1.c",
+      "image_sha256": "a34d6a7736b57f9fe15fb5d1181f37c12e832523e02a256de226f468c2dfac64",
+      "input_sha256": "24e50f1a06ee5764ca6b3bcd9dd6881be7cf40a79d72b31b860820b8cab19fd4",
+      "map_sha256": "51d639545027b67d9a29f7a95e55e1380980477ea1e1701ba23f6a5c6a96be80",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 42,
+        "SI": 68
+      },
+      "object_sha256": "596b59d223bbce139bd6c58e2d3514b4737f4c06c0d8eb9dd9951d2dc3370864",
+      "opcodes": {
+        "andi": 20,
+        "dpb": 31,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 7,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 26,
+        "move": 129,
+        "movem": 69
+      },
+      "opt": "Os",
+      "rtl_sha256": "ab7f67086ce4041ddde91cdca15c3af0baa80a751f940d09c3fdd8c2620d6556",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "aa18c30d6d872c0511b706c72d30df9110eda010c44088b55041d0c88250da62"
+    },
+    {
+      "aap_log_sha256": "bffe0569b04b077d47a1bd0998842a3fcb220dbfc6faebd2e1323e21e1a06f34",
+      "arch": "base",
+      "assembly_sha256": "0bc9b9d26f582c6dccefb1bb880caa6b4c6b9b740fae2d588f91d0aec5bcb3d1",
+      "bits": 72,
+      "fixture": "gcc-stack-narrow-reloc-v1.c",
+      "image_sha256": "1ccb629697de50fcf7ad14cacc79842dd862362668977333e05e9db93f63ee53",
+      "input_sha256": "8d73460134a1a953e28726a268400eaecabe8346407cd5ed8bd011dc243bdaa3",
+      "map_sha256": "58fbcf24d471b61021d2e3e90a2b140b503d161abccf7f7bd945e74f15a4060a",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 2,
+        "SI": 9
+      },
+      "object_sha256": "73e9761747dba364ed1f94daf70e65c656ffadf8c6ea263b300a2f82936d5034",
+      "opcodes": {
+        "andi": 1,
+        "dpb": 1,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 0,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 2,
+        "move": 7,
+        "movem": 3
+      },
+      "opt": "O2",
+      "rtl_sha256": "c001df3eedcde13129e96a77f5a09219c9ce59ecf6b94cd1d4f5232b17be6076",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "1e6927b3eb542c68b9d1cdd40f5568981c0757d252fa410a441e7428e0a60729"
+    },
+    {
+      "aap_log_sha256": "215a4053e85189bfde436f1ab706ab87fda34315dc0978be7663bfa385ff3f20",
+      "arch": "base",
+      "assembly_sha256": "6ce09b8a1ea79dbedd8e09fbb67f8c7e2dc0b3a08089a4ef8f7f71e46edeb531",
+      "bits": 72,
+      "fixture": "gcc-stack-narrow-reloc-v1.c",
+      "image_sha256": "a56fb66678b0eb0156317bdca4d6642b645b5d618b706b9c685df58e1604b73b",
+      "input_sha256": "8d73460134a1a953e28726a268400eaecabe8346407cd5ed8bd011dc243bdaa3",
+      "map_sha256": "f9a456ca6380410667c57b2f3f7232d8f47e07df3797f97e4dc56c6176973566",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 2,
+        "SI": 9
+      },
+      "object_sha256": "4456f2b78ec8dfc6055f70549324332feb132b1af63e3c56efaec71c8ca5a25f",
+      "opcodes": {
+        "andi": 1,
+        "dpb": 1,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 0,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 2,
+        "move": 7,
+        "movem": 3
+      },
+      "opt": "Os",
+      "rtl_sha256": "00f7b52adc2382d15bc511b102a88c8fd7915a92adddc2f2ace6af5666ff0176",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "afb1067c80f1f0e92afe86d349e701db13859e1bcc081517e04570c0834eeb3c"
+    },
+    {
+      "aap_log_sha256": "7aea36308f83a3e48071ba3aa90763450e007c993aeef0bbbebf7cf46d72b07c",
+      "arch": "base",
+      "assembly_sha256": "6e3f065a4936eb76beac77b678036448a94c57c2c8a38ee18edf361a3f4347d9",
+      "bits": 72,
+      "fixture": "pdp10-packed-union-identifier-v1.c",
+      "image_sha256": "ca1621579865f683554a61f79015b6b51e6474dd42f70f62c5e90847e4f89398",
+      "input_sha256": "17c2ee03973c774bcf8b5fc39fae19ea8e7117913b0b355521879fa05319001e",
+      "map_sha256": "9f5b8f9aa2d04aaf2dede03bca6eedbaf6c5d0bae5e3f201970dff728b3531cd",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 7,
+        "SI": 16
+      },
+      "object_sha256": "0dacc1cb266691fc22968062cf2a6de700171e9a2674ac931fa8b25151f2fb29",
+      "opcodes": {
+        "andi": 3,
+        "dpb": 2,
+        "hrlm": 2,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 0,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 5,
+        "move": 13,
+        "movem": 3
+      },
+      "opt": "O2",
+      "rtl_sha256": "9c776d718362a55019ecc0666a5b5c18143b838f05ddb7d63a33b99d12de1a4e",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "cc0bd3d05db797ec7a2540937569ac5b9b8732adb6789629f66170c493a53e2c"
+    },
+    {
+      "aap_log_sha256": "621d56ef09d228e91c70fff9db353b5b2766ecaa18f7f9eb11a1bfb791822550",
+      "arch": "base",
+      "assembly_sha256": "4ddfe5b538daf552b4bddb3efc474e4f3f1b203a19fb2623fafc85c328e9d511",
+      "bits": 72,
+      "fixture": "pdp10-packed-union-identifier-v1.c",
+      "image_sha256": "b8c06e7dbd0dbe647c33ccc129bd0fe3dd0797abffe9c4c66b1ac0d5b30227cc",
+      "input_sha256": "17c2ee03973c774bcf8b5fc39fae19ea8e7117913b0b355521879fa05319001e",
+      "map_sha256": "a5745714dc67ae8205eb50cb4661933953c8f512465fa4e7f8b1a9fee4df245e",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 7,
+        "SI": 16
+      },
+      "object_sha256": "aa0054cbde3e1910593ed4ed2930441277af7b2a6ab12cd72ea2fa71339bdcf2",
+      "opcodes": {
+        "andi": 3,
+        "dpb": 2,
+        "hrlm": 2,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 0,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 5,
+        "move": 17,
+        "movem": 3
+      },
+      "opt": "Os",
+      "rtl_sha256": "646cab6e58a0ecc8155bacfbd0adf427353ce9248bf11bed7153432c621888be",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "2a12be99e69d1c94b8ad6c6048ea5f95fd0ea488f011503ad28531d77a538edc"
+    },
+    {
+      "aap_log_sha256": "c03d0326fbda7b9327ebb2fd3172cac638bf6e63f6abaa7ea32ba32002fa3162",
+      "arch": "pdp6",
+      "assembly_sha256": "630c030d5c2261a14331c45d2d655df4ca69d66b9416b68f4293fbba150cd0db",
+      "bits": 72,
+      "fixture": "gcc-pdp6-scalar-domain-v172.c",
+      "image_sha256": "ef0d30a300ed1f64b5550140e37d260656bd342e1b282324bdddc2f9f72e567b",
+      "input_sha256": "3f57bc2b7c3fe056d53addc4a2a36924ce6a39166e790142c03f4201cdaf1b1f",
+      "map_sha256": "6998cc76a886fe9e94adf360804a94ab7d5309058f7236dc9a687738c64b6a11",
+      "memory_modes": {
+        "HI": 10,
+        "QI": 10,
+        "SI": 1298
+      },
+      "object_sha256": "d7f664e9b7fff1af2fb961e95e766f8039e88bd0ceb5ba6ef3088a8571b3d874",
+      "opcodes": {
+        "andi": 63,
+        "dpb": 156,
+        "hrlm": 2,
+        "hrre": 9,
+        "hrrm": 42,
+        "hrrz": 38,
+        "hrrzm": 2,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 171,
+        "move": 737,
+        "movem": 346
+      },
+      "opt": "O0",
+      "rtl_sha256": "763178983bc0f99b36b9ae07bc79aa0d8c1b6a6473f6ca4826d0770b914970c5",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "d374a9ecd7399f4aeff8c164a2953aec7354b56efedc6613b454a1ecab803ee7"
+    },
+    {
+      "aap_log_sha256": "b5cccf0917e33bb2574b5c4b9c00e673bf2c6816e7973f1c6697e7d9ce3da425",
+      "arch": "pdp6",
+      "assembly_sha256": "9fd5b9b35df4c7326582ab9a6927c6eb9e0cf685c9bbfb0a7871e524d7116ab5",
+      "bits": 72,
+      "fixture": "gcc-pdp6-scalar-domain-v172.c",
+      "image_sha256": "f40f2176b7d38382033d599fd3dceac435353ce4bf07311b30b9989649bd69f5",
+      "input_sha256": "3f57bc2b7c3fe056d53addc4a2a36924ce6a39166e790142c03f4201cdaf1b1f",
+      "map_sha256": "b9fc9207a85d95bc59c120110beadd521840794248e65adadd63dd609b7ddf70",
+      "memory_modes": {
+        "HI": 10,
+        "QI": 10,
+        "SI": 100
+      },
+      "object_sha256": "b12e49ace27aee047db5f200295053e851ab8f0d913be5631ef720901c21f299",
+      "opcodes": {
+        "andi": 64,
+        "dpb": 156,
+        "hrlm": 2,
+        "hrre": 10,
+        "hrrm": 2,
+        "hrrz": 20,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 151,
+        "move": 509,
+        "movem": 69
+      },
+      "opt": "O1",
+      "rtl_sha256": "da309bc5b1e142f66bf4c3ef7f9d5328d9942412b213096e8926ff041f585502",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "68f622f0f634f6b8a459256035faf94ee3427cc55552ba6b3c0b4d3dfb2989e3"
+    },
+    {
+      "aap_log_sha256": "9e980cecbccfea72d2e4c5295c542d3c73aa8057e625df7a4d8587abacf980ba",
+      "arch": "pdp6",
+      "assembly_sha256": "fa75b337ef6627f77876c072737edf6ad7c59a1f2abf8f8dad0950e789a24293",
+      "bits": 72,
+      "fixture": "gcc-pdp6-scalar-domain-v172.c",
+      "image_sha256": "153d4010bcf22ba252d0d79648f102cbd6ae42417e53bde678a805b9e5dd2c5a",
+      "input_sha256": "3f57bc2b7c3fe056d53addc4a2a36924ce6a39166e790142c03f4201cdaf1b1f",
+      "map_sha256": "910a4832d3e14419c737e26fc4afda92d6c593c4c48eef26c6532f282cf62321",
+      "memory_modes": {
+        "HI": 16,
+        "QI": 16,
+        "SI": 77
+      },
+      "object_sha256": "827332b464a6033b884c1f0b9ab6c3619bdab2d998feff4e5f5f5cbb38ed32c4",
+      "opcodes": {
+        "andi": 56,
+        "dpb": 156,
+        "hrlm": 2,
+        "hrre": 9,
+        "hrrm": 2,
+        "hrrz": 20,
+        "hrrzm": 1,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 151,
+        "move": 497,
+        "movem": 56
+      },
+      "opt": "O2",
+      "rtl_sha256": "92e42494564df85f72c5ce9cf2f6a018e0f0e097d0a966814ce060995fa9e9ff",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "637bf2ed69cba4205e754f8059f584ffe701c64b611ce83466f381e545d6c18d"
+    },
+    {
+      "aap_log_sha256": "df7415bfa49731354d27250a9d570e4675628fc423b4051d4d5bb54b343ab5f5",
+      "arch": "pdp6",
+      "assembly_sha256": "210ab3be307f992b2467d17b38306d37c89459a5f8cb10733cb283cea085fe87",
+      "bits": 72,
+      "fixture": "gcc-pdp6-scalar-domain-v172.c",
+      "image_sha256": "233b76c69dfc201d2eddd567379fe77c21f3b62271bbcd0088265312bedb1149",
+      "input_sha256": "3f57bc2b7c3fe056d53addc4a2a36924ce6a39166e790142c03f4201cdaf1b1f",
+      "map_sha256": "58a5849d42ad5f0ed5a88f24b77a10760b7b0eda6d01fdee15259469ce0273eb",
+      "memory_modes": {
+        "HI": 16,
+        "QI": 16,
+        "SI": 77
+      },
+      "object_sha256": "229743a31940f62d035110bf13a29aedb9ce241e72c5465a4e2e676f4702c607",
+      "opcodes": {
+        "andi": 56,
+        "dpb": 156,
+        "hrlm": 2,
+        "hrre": 10,
+        "hrrm": 2,
+        "hrrz": 20,
+        "hrrzm": 1,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 151,
+        "move": 468,
+        "movem": 53
+      },
+      "opt": "Os",
+      "rtl_sha256": "e6747f269c4eb9261cdc73486ca37b62e473f4e6d3fdd4606a54bfb49f0712b8",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "a3f25de09552240c32e0b63749bfd6c322c23b60cd30d118ed9df392f5fa5788"
+    },
+    {
+      "aap_log_sha256": "d8c4742eef6bd976416f195206a0e0e608398427fa2a97a903dc9c9acfa41ab5",
+      "arch": "pdp6",
+      "assembly_sha256": "99c0487c05558352fba28c2a783704823b9c78d1e4f445551a70e7033230127a",
+      "bits": 72,
+      "fixture": "gcc-pdp6-scalar-store-v138.c",
+      "image_sha256": "793c3b336d28db24e369da4fc52eb168646a3be5e0b4a42c856321ef80c59506",
+      "input_sha256": "18aebdd029cee17a2bd3148ac12116b2036091e3b671494b4d1adb3a99d538ba",
+      "map_sha256": "18d01116d028af8cd0c9704481120776c0a4010ef425c94008a09de80f9a0e11",
+      "memory_modes": {
+        "HI": 5,
+        "QI": 5,
+        "SI": 290
+      },
+      "object_sha256": "77a6a56b2595ab1311d146e3e0683bf5d5f42175ce034532cc6757b86db6fdd6",
+      "opcodes": {
+        "andi": 14,
+        "dpb": 43,
+        "hrlm": 2,
+        "hrre": 0,
+        "hrrm": 9,
+        "hrrz": 20,
+        "hrrzm": 1,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 40,
+        "move": 146,
+        "movem": 102
+      },
+      "opt": "O0",
+      "rtl_sha256": "8c5d6b159d0059f7e36593d2ee3c2b3b5a764de5274bb2d788c72f8e59e537b1",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "52c6370f5f3443695f2c0885d83c5f4614b503dbbb513609b2fdc57fcdda4e6d"
+    },
+    {
+      "aap_log_sha256": "fcab25a3c7f618a5a19188455cf1284311d17769339ff05a9e00f8729848bdf8",
+      "arch": "pdp6",
+      "assembly_sha256": "399e32756c2d83467d78321e587b31870e732d38a399cdffa4d9f293f6e2eafd",
+      "bits": 72,
+      "fixture": "gcc-pdp6-scalar-store-v138.c",
+      "image_sha256": "95a4d8f9a1d4174e97cc054388988a67cda3956690f26910696b99099e250329",
+      "input_sha256": "18aebdd029cee17a2bd3148ac12116b2036091e3b671494b4d1adb3a99d538ba",
+      "map_sha256": "62411a5c5e668f9a9893f1e391a18c7ffe55c1e8257c207349b2ca17f70c261e",
+      "memory_modes": {
+        "HI": 5,
+        "QI": 5,
+        "SI": 29
+      },
+      "object_sha256": "5fc61783a17e9360f599c1f82c61b54ee75e502f9bda84bfca6b0b25c9a63c95",
+      "opcodes": {
+        "andi": 24,
+        "dpb": 38,
+        "hrlm": 1,
+        "hrre": 0,
+        "hrrm": 3,
+        "hrrz": 6,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 21,
+        "move": 88,
+        "movem": 25
+      },
+      "opt": "O1",
+      "rtl_sha256": "4748fb6a55bacb63041552c76d96513b4347dbe4b41d76a16beb623e86145c08",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "3df03e0f9165ff9fd9d2df8a4e5507a3e5add29191b4059aaf7a493da3a00b41"
+    },
+    {
+      "aap_log_sha256": "41fb216dfedadd4defda0f545950c419a4df9a2cf8375926d878afb11b538ba2",
+      "arch": "pdp6",
+      "assembly_sha256": "02c35d9e0b08c9ebcc0292c9eac81e47ec26c01fcc56e85e3e5deb62fbdfab69",
+      "bits": 72,
+      "fixture": "gcc-pdp6-scalar-store-v138.c",
+      "image_sha256": "67d93bbbf6f84550223279c45231a1d79fdec70476733a21d1301921d14bdf48",
+      "input_sha256": "18aebdd029cee17a2bd3148ac12116b2036091e3b671494b4d1adb3a99d538ba",
+      "map_sha256": "7e2e6f077e06fda654734b26db82fc3708a5d1953230a28eb1662f8c25923664",
+      "memory_modes": {
+        "HI": 7,
+        "QI": 7,
+        "SI": 28
+      },
+      "object_sha256": "5207e25909fe0517532380da71fda679abf406291117f4623cc452a4019689af",
+      "opcodes": {
+        "andi": 22,
+        "dpb": 39,
+        "hrlm": 2,
+        "hrre": 0,
+        "hrrm": 3,
+        "hrrz": 6,
+        "hrrzm": 3,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 23,
+        "move": 79,
+        "movem": 22
+      },
+      "opt": "O2",
+      "rtl_sha256": "ece1afb3ede8cfed6c0965b8c13e32243711286042a9c548dcf7b304350340c1",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "a84c4c5b81dc32d3b748508a1c8c4c4afd66e317ec34bfa15029148710ebafeb"
+    },
+    {
+      "aap_log_sha256": "7c09344b554b88f027679f14332b085095dec9593b89db3a5f9a10032be44107",
+      "arch": "pdp6",
+      "assembly_sha256": "c654f92e57654ccc34b5db4621a3410be11893101d2fc92741bdbfb8e33d0c00",
+      "bits": 72,
+      "fixture": "gcc-pdp6-scalar-store-v138.c",
+      "image_sha256": "42a62616cbe93ddceaa41862e173120d85c5028318d902030aab47f114331165",
+      "input_sha256": "18aebdd029cee17a2bd3148ac12116b2036091e3b671494b4d1adb3a99d538ba",
+      "map_sha256": "7461829d943f2d1b0a75fc9df0d0c5ce3a418c5cc2e54a6e1311b2d370bb90c9",
+      "memory_modes": {
+        "HI": 7,
+        "QI": 7,
+        "SI": 28
+      },
+      "object_sha256": "8c7c41fcda2f5dd2bbd38cf4e7bea8aa63fe4349798967913b8ce47284d6665a",
+      "opcodes": {
+        "andi": 24,
+        "dpb": 39,
+        "hrlm": 2,
+        "hrre": 0,
+        "hrrm": 3,
+        "hrrz": 6,
+        "hrrzm": 3,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 21,
+        "move": 81,
+        "movem": 22
+      },
+      "opt": "Os",
+      "rtl_sha256": "285a567da99429d54256fb35806ebb57f846d8106fb2bdf25b860c150b82410e",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "e25fc9ef821e508a7eecc5437a53e96e89ca840bd98f25c7312897fdc79bca90"
+    },
+    {
+      "aap_log_sha256": "1f51d995656fbc84579c748ddf521cd03029de5db7945a8deb383f01759017f4",
+      "arch": "pdp6",
+      "assembly_sha256": "45611c54b9f841337a18ecdbdd6f043c0d581df9d8f435f3ab3c478cf2362352",
+      "bits": 72,
+      "fixture": "gcc-addressed-stack-parm-v60m.c",
+      "image_sha256": "045c7e695a1cf8cbaf01c541e15fef4775923975a0f0e6d90530a28ab9c6a557",
+      "input_sha256": "d526679cb21ceb136e5f1c4ac3a9a8a216dd53f365537d066d1d911a43f67513",
+      "map_sha256": "9d554a6d613a444c00c04ecd52ce7d35b46cb7651c827fdf6519f6d05673e9ad",
+      "memory_modes": {
+        "HI": 1,
+        "QI": 1,
+        "SI": 34
+      },
+      "object_sha256": "f1d9ccadb36659d92eec9562e4baeae31dbe6158f52f01e8b759edfd93e40ba6",
+      "opcodes": {
+        "andi": 4,
+        "dpb": 19,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 1,
+        "hrrz": 3,
+        "hrrzm": 2,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 0,
+        "move": 31,
+        "movem": 11
+      },
+      "opt": "O2",
+      "rtl_sha256": "406b4be4cf61828a21b683853f83bd902bfca0c69988886a84bf52a91e644ce4",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "83ea2cd0c2db244ce3926d77622a9ccd088848a48bc05a995c546ed30e8c247d"
+    },
+    {
+      "aap_log_sha256": "1f51d995656fbc84579c748ddf521cd03029de5db7945a8deb383f01759017f4",
+      "arch": "pdp6",
+      "assembly_sha256": "45611c54b9f841337a18ecdbdd6f043c0d581df9d8f435f3ab3c478cf2362352",
+      "bits": 72,
+      "fixture": "gcc-addressed-stack-parm-v60m.c",
+      "image_sha256": "045c7e695a1cf8cbaf01c541e15fef4775923975a0f0e6d90530a28ab9c6a557",
+      "input_sha256": "d526679cb21ceb136e5f1c4ac3a9a8a216dd53f365537d066d1d911a43f67513",
+      "map_sha256": "9d554a6d613a444c00c04ecd52ce7d35b46cb7651c827fdf6519f6d05673e9ad",
+      "memory_modes": {
+        "HI": 1,
+        "QI": 1,
+        "SI": 34
+      },
+      "object_sha256": "f1d9ccadb36659d92eec9562e4baeae31dbe6158f52f01e8b759edfd93e40ba6",
+      "opcodes": {
+        "andi": 4,
+        "dpb": 19,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 1,
+        "hrrz": 3,
+        "hrrzm": 2,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 0,
+        "move": 31,
+        "movem": 11
+      },
+      "opt": "Os",
+      "rtl_sha256": "b9e7b0e944f8cb5b6fc0b35a7c40bb1900c3b68b9a5279668e7ec1efa019b808",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "83ea2cd0c2db244ce3926d77622a9ccd088848a48bc05a995c546ed30e8c247d"
+    },
+    {
+      "aap_log_sha256": "21125710ba2c2de1c2dba1639ca4f58786d6219863fa09f033ed330a7a959d85",
+      "arch": "pdp6",
+      "assembly_sha256": "ca8171ff4dec28399c04bc287c16e9dae62c9924df90cdb0c54278996b524e7e",
+      "bits": 72,
+      "fixture": "gcc-narrow-register-truncation-v1.c",
+      "image_sha256": "8c87298c85e08559b333d6696f18d9aeb84abbe99db0159728e913fb103c119a",
+      "input_sha256": "c39219c98505b2eac1c57e4c8d85cd10ff70a5e430d34360641b7083672e9562",
+      "map_sha256": "cea66732d8fad63828ce4a41305ccfc104a489cbfa9d63a9bdeea4a2b03e66fc",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 0,
+        "SI": 9
+      },
+      "object_sha256": "833a3098af98ee61fae67f5b0321fe3e18361d506c20edf64a773d01e19da4af",
+      "opcodes": {
+        "andi": 3,
+        "dpb": 0,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 3,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 0,
+        "move": 24,
+        "movem": 4
+      },
+      "opt": "O2",
+      "rtl_sha256": "cbb92902a2a4745181cfb558fd6cbc7c05840e451e966993cf89b0116343dfdb",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "a6656a5e8dd1cc998b831d132eb77b5325522351e5ae528cab0e95649ec1d0fc"
+    },
+    {
+      "aap_log_sha256": "d979bc28d4cf9f1a52071303ba209d0a6b79e54c6e4a1e26f5ccfb2f75978e08",
+      "arch": "pdp6",
+      "assembly_sha256": "a8eec31282ae9c4bd3011a20d372a20911744f11d3209ce2f401c7934d72c999",
+      "bits": 72,
+      "fixture": "gcc-narrow-register-truncation-v1.c",
+      "image_sha256": "e965274365eda7b93279daac39307821e7c47116cde82b3667ed966f6383e51f",
+      "input_sha256": "c39219c98505b2eac1c57e4c8d85cd10ff70a5e430d34360641b7083672e9562",
+      "map_sha256": "c3b2497a0c9e188082ca61d9a1cef5d13ee8228bdbdf774cb444ffe64398777c",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 0,
+        "SI": 9
+      },
+      "object_sha256": "9b91e6471f3767370f87fd68b0227bd3b054f8cd4aebcb6283d58f69c41bee38",
+      "opcodes": {
+        "andi": 3,
+        "dpb": 0,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 5,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 0,
+        "move": 24,
+        "movem": 4
+      },
+      "opt": "Os",
+      "rtl_sha256": "503067f6c6520939f12171dd30adac00291625827665c8a38ede763ba21c5195",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "4cd30bd94479d7fe1cfaa44525b1014bfe14448e3c25c0652154969bff301ee0"
+    },
+    {
+      "aap_log_sha256": "d65e1e9ce31a9744608d0a403fdcec53458132fffd52130dd5751884f5ae871b",
+      "arch": "pdp6",
+      "assembly_sha256": "59bd257fcb5719f505a33475be362715b5ccfd82b71999aabcfb8f097dc39e5f",
+      "bits": 72,
+      "fixture": "gcc-scalar-extract-v60l.c",
+      "image_sha256": "c0b256f43779783271e193f4288220a7b4cf146fbf634ae9f2b0d98bce736edc",
+      "input_sha256": "066a9b0ba5c8913ac131e37f0aa9c073dea4150a966d203141f830d27ab531f5",
+      "map_sha256": "f6cb5308dec7d0645327ec005ca4bf07bd0adc5aa396dffe3e73c60bad3b3e3e",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 0,
+        "SI": 26
+      },
+      "object_sha256": "dd38749caa7ef668cd72c31b40fa54415943a5fabdc9077735fe49b365b19f05",
+      "opcodes": {
+        "andi": 2,
+        "dpb": 0,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 2,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 0,
+        "move": 9,
+        "movem": 13
+      },
+      "opt": "O2",
+      "rtl_sha256": "095fd588801ea9648763981f711b0e462b06f4441ec033e8caddc24f3a738082",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "ac4030fba3aaee6193adecffbd478768a266fd7ecb86a9114028bdfc60286d81"
+    },
+    {
+      "aap_log_sha256": "d65e1e9ce31a9744608d0a403fdcec53458132fffd52130dd5751884f5ae871b",
+      "arch": "pdp6",
+      "assembly_sha256": "59bd257fcb5719f505a33475be362715b5ccfd82b71999aabcfb8f097dc39e5f",
+      "bits": 72,
+      "fixture": "gcc-scalar-extract-v60l.c",
+      "image_sha256": "c0b256f43779783271e193f4288220a7b4cf146fbf634ae9f2b0d98bce736edc",
+      "input_sha256": "066a9b0ba5c8913ac131e37f0aa9c073dea4150a966d203141f830d27ab531f5",
+      "map_sha256": "f6cb5308dec7d0645327ec005ca4bf07bd0adc5aa396dffe3e73c60bad3b3e3e",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 0,
+        "SI": 26
+      },
+      "object_sha256": "dd38749caa7ef668cd72c31b40fa54415943a5fabdc9077735fe49b365b19f05",
+      "opcodes": {
+        "andi": 2,
+        "dpb": 0,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 2,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 0,
+        "move": 9,
+        "movem": 13
+      },
+      "opt": "Os",
+      "rtl_sha256": "655c01de66116d9de9bad7454d0695f89691bfd0c75dca6f3c973ae5a08d1c17",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "ac4030fba3aaee6193adecffbd478768a266fd7ecb86a9114028bdfc60286d81"
+    },
+    {
+      "aap_log_sha256": "126974941ffd52eb3c89579cf4c4932fae0e6c2c58c59b7e63dadc8529ebab08",
+      "arch": "pdp6",
+      "assembly_sha256": "660b51e3de3bf8ef52d1fcdc999ea7f4fc8e31b9d433761c8c59aa922a70352c",
+      "bits": 72,
+      "fixture": "gcc-dynamic-scalar-member-v1.c",
+      "image_sha256": "d0c7152660ca0e13400573a64c6ed943959e3a8231a6b101875b94dce1a4a6ed",
+      "input_sha256": "b0460e3c69f1678e27b7e944c905298f3b71db4e85f14b7b60a80f6627d05dce",
+      "map_sha256": "06837a5c832c465f179c563f5464f5e59773e75e86437f3b04f1a78503ca86db",
+      "memory_modes": {
+        "HI": 4,
+        "QI": 4,
+        "SI": 48
+      },
+      "object_sha256": "377d247af9392dc89a4a17432b41c4eb4b1777b97fc810376c7f577790d45bd9",
+      "opcodes": {
+        "andi": 8,
+        "dpb": 16,
+        "hrlm": 2,
+        "hrre": 4,
+        "hrrm": 3,
+        "hrrz": 3,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 6,
+        "move": 67,
+        "movem": 23
+      },
+      "opt": "O2",
+      "rtl_sha256": "eb5c1e9022ea368168aed46a805465e9d2df3a816486dca53fd7d5f487a22b85",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "a907b911cfa2d8883996a5b490d8c5e65ab7ebf2900716e25aba42bc68cb49a0"
+    },
+    {
+      "aap_log_sha256": "3729d3036590c48ee6c99cd4acb2e83060e96b50de39530a0bf0b11d990821d5",
+      "arch": "pdp6",
+      "assembly_sha256": "8141f61ff7aba126a7268c9fb576a449f18d59ace6bc7058eba99797b418b855",
+      "bits": 72,
+      "fixture": "gcc-dynamic-scalar-member-v1.c",
+      "image_sha256": "fb05ab6362470aab3cdb81659c74799eadee612b481066b554dde37889882e3c",
+      "input_sha256": "b0460e3c69f1678e27b7e944c905298f3b71db4e85f14b7b60a80f6627d05dce",
+      "map_sha256": "9056be3ba5f0c61a15939c466c27a65140ec076274b369320217706d77c3525f",
+      "memory_modes": {
+        "HI": 4,
+        "QI": 4,
+        "SI": 44
+      },
+      "object_sha256": "a222b73dad4d2838b79b994de6025e6958d14cf38200df290df16a454add5386",
+      "opcodes": {
+        "andi": 8,
+        "dpb": 16,
+        "hrlm": 2,
+        "hrre": 4,
+        "hrrm": 3,
+        "hrrz": 3,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 6,
+        "move": 63,
+        "movem": 17
+      },
+      "opt": "Os",
+      "rtl_sha256": "2adfb54f512571cd442ea485fd46c6ec639ff4ec81ece8bcce0602b4abe16f41",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "32793f229da438610fb5a7f43301c898574982f6d2e7afaaf5249a111463a3c4"
+    },
+    {
+      "aap_log_sha256": "3986895a577e466c93d664ae9a7ec9a52784b56212cac58b4f3f70cc0d181f47",
+      "arch": "pdp6",
+      "assembly_sha256": "90c5a184389f482a5c8351c6a4a03c0ff9abab1659dba0be057a63dce5d4e8f8",
+      "bits": 72,
+      "fixture": "gcc-pdp6-halfword-member-array-v172a.c",
+      "image_sha256": "d5bdb66639fb3d8c5d34173d2ef2d95b1f5081f53d98ba1c0a719b379a7bb471",
+      "input_sha256": "e4b8b8ccc3c584fa63bfab454deeb7e9b6a9e1fbcf585b0ca7ef66c3ca58e119",
+      "map_sha256": "b18294ac92ba4785a952d1c90c4c7a1cef457bccf4387ea89b8d39bd2154dfaf",
+      "memory_modes": {
+        "HI": 4,
+        "QI": 0,
+        "SI": 102
+      },
+      "object_sha256": "6a85505e293e4847e6050ab85a9068b85af415ef250939c2261bf0047009905a",
+      "opcodes": {
+        "andi": 4,
+        "dpb": 2,
+        "hrlm": 3,
+        "hrre": 0,
+        "hrrm": 6,
+        "hrrz": 7,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 2,
+        "move": 52,
+        "movem": 44
+      },
+      "opt": "O0",
+      "rtl_sha256": "8278d66b079862d3acc521ba6d9553d5923521c2b9ca8f18be5efc0c7f5e88a1",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "b177a7b03dc5e0c817ed35613f537f3486a7c355deea6276b74e04649423f543"
+    },
+    {
+      "aap_log_sha256": "8e2a6c6ce37db6a7d3d0c552bcd066daa21899510e7982f7ee9387409f449386",
+      "arch": "pdp6",
+      "assembly_sha256": "26ecb291f46b2469055dae256e61b46bdf8f09769e997e19fc73f6e64c3eb6a6",
+      "bits": 72,
+      "fixture": "gcc-pdp6-halfword-member-array-v172a.c",
+      "image_sha256": "5d1935b27a5c8ff07231cd0e1429f7fc1073a0227c042975852d8562cb57607c",
+      "input_sha256": "e4b8b8ccc3c584fa63bfab454deeb7e9b6a9e1fbcf585b0ca7ef66c3ca58e119",
+      "map_sha256": "69e64b9c75bdb38da696dc745a8a176cceb370a4ae6b56937b928309c0d1c191",
+      "memory_modes": {
+        "HI": 4,
+        "QI": 0,
+        "SI": 5
+      },
+      "object_sha256": "0304f879d143959340d8ce42001aa34c07a46c17f7e020e82b9b9a9c8d79158d",
+      "opcodes": {
+        "andi": 4,
+        "dpb": 2,
+        "hrlm": 3,
+        "hrre": 0,
+        "hrrm": 2,
+        "hrrz": 5,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 2,
+        "move": 30,
+        "movem": 14
+      },
+      "opt": "O1",
+      "rtl_sha256": "b29f4285dc13cb26b495dcf4d9831507e0c6b19e8d3ea55bc5208a1dca79ea1f",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "3750f87cd33d27e01c4d687ac9b7011e392a505ef3c593ba57d53eff13eb2750"
+    },
+    {
+      "aap_log_sha256": "88e1812d8c125d090763002f11331957a53b1a54928e1db5064039b49793f7a7",
+      "arch": "pdp6",
+      "assembly_sha256": "8607db13f28d7c99fd3ad862417d0b2d53e88e264df9c7d5a0a08b6573a813bd",
+      "bits": 72,
+      "fixture": "gcc-pdp6-halfword-member-array-v172a.c",
+      "image_sha256": "88a6ccb4c9fdc8d47528c411a11ddcbb832514e556b2fd0bc72e363b90a1a828",
+      "input_sha256": "e4b8b8ccc3c584fa63bfab454deeb7e9b6a9e1fbcf585b0ca7ef66c3ca58e119",
+      "map_sha256": "92753e9fb0d39e35ba63b9bb27059aeb9bd361fa067f38930387461c2d5022f0",
+      "memory_modes": {
+        "HI": 4,
+        "QI": 0,
+        "SI": 5
+      },
+      "object_sha256": "20c19514e24249e722d295627e3f640d869adf352b55d26602eb6324d031c8bc",
+      "opcodes": {
+        "andi": 4,
+        "dpb": 2,
+        "hrlm": 3,
+        "hrre": 0,
+        "hrrm": 2,
+        "hrrz": 5,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 2,
+        "move": 30,
+        "movem": 14
+      },
+      "opt": "O2",
+      "rtl_sha256": "d0d83d77e52899576bda9dc63f5533055f661cb2961e80d4da6e5d9943910581",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "8b662192f297efe8f7908a7e73a08274698fb9f0187e20d6b244f266d918ba82"
+    },
+    {
+      "aap_log_sha256": "a819c0cd4acf7d92f5a907a86f6786580ff4110e2dbdb062c9651dabb2992be7",
+      "arch": "pdp6",
+      "assembly_sha256": "d28ab08111b45875e96a01afa7c68029e1c00cba8aa483f2b3905d484fa1b279",
+      "bits": 72,
+      "fixture": "gcc-pdp6-halfword-member-array-v172a.c",
+      "image_sha256": "68ba5643775baab7a3c49cac7513515c086df89f36f107c8b2bd987ebd18c0b1",
+      "input_sha256": "e4b8b8ccc3c584fa63bfab454deeb7e9b6a9e1fbcf585b0ca7ef66c3ca58e119",
+      "map_sha256": "92753e9fb0d39e35ba63b9bb27059aeb9bd361fa067f38930387461c2d5022f0",
+      "memory_modes": {
+        "HI": 4,
+        "QI": 0,
+        "SI": 5
+      },
+      "object_sha256": "506943e61ea8cf4ce3e7f9a7bb5b7d72a02cd2263c07da8c563331bc78d751e6",
+      "opcodes": {
+        "andi": 4,
+        "dpb": 2,
+        "hrlm": 3,
+        "hrre": 0,
+        "hrrm": 2,
+        "hrrz": 5,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 2,
+        "move": 30,
+        "movem": 14
+      },
+      "opt": "Os",
+      "rtl_sha256": "9c6c5cc9b38f4f02c359e6958a9180d265712e712a505b5a4baf1ebf8bd03eff",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "8b662192f297efe8f7908a7e73a08274698fb9f0187e20d6b244f266d918ba82"
+    },
+    {
+      "aap_log_sha256": "3ebd23b05dfe004ac0ea39726ad0d116508dcec710528d644c6aa8222b9ca4e9",
+      "arch": "pdp6",
+      "assembly_sha256": "a4d25f2b81bdc3c3b15978ec390884813fa4a5a34c6f866cf1f53d51fbb0a64d",
+      "bits": 72,
+      "fixture": "gcc-stack-narrow-array-v1.c",
+      "image_sha256": "606cf4248af94fa84ae4089e7ed43e9145a31846e02281ff8a4d5b90fd541887",
+      "input_sha256": "24e50f1a06ee5764ca6b3bcd9dd6881be7cf40a79d72b31b860820b8cab19fd4",
+      "map_sha256": "c0055f006e062c74e736035804727b168894fca0465d33fda2931ac199c6694a",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 42,
+        "SI": 64
+      },
+      "object_sha256": "dd0801e3e2bf80d132f8e3647e0788a240eb21ac551fcb8911712f1bc9b5c0f1",
+      "opcodes": {
+        "andi": 20,
+        "dpb": 31,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 7,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 26,
+        "move": 129,
+        "movem": 67
+      },
+      "opt": "O2",
+      "rtl_sha256": "71e7bbf7da53d439162741dd6976e5fb065e008013aff1c3652c65dd752105f0",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "f5495aedfb681e5161fdb4f073c006537c2e2d7ffb81f97b1631df6654d3be31"
+    },
+    {
+      "aap_log_sha256": "54bcb6fb8105a51c03e5c98f7ef27a63bfc9fe496986084bb69faf8e6e4fed0b",
+      "arch": "pdp6",
+      "assembly_sha256": "9adbba69a83842d504d32a849d1307e3c8e5070de7f026e467f894e729e0f776",
+      "bits": 72,
+      "fixture": "gcc-stack-narrow-array-v1.c",
+      "image_sha256": "a34d6a7736b57f9fe15fb5d1181f37c12e832523e02a256de226f468c2dfac64",
+      "input_sha256": "24e50f1a06ee5764ca6b3bcd9dd6881be7cf40a79d72b31b860820b8cab19fd4",
+      "map_sha256": "51d639545027b67d9a29f7a95e55e1380980477ea1e1701ba23f6a5c6a96be80",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 42,
+        "SI": 68
+      },
+      "object_sha256": "596b59d223bbce139bd6c58e2d3514b4737f4c06c0d8eb9dd9951d2dc3370864",
+      "opcodes": {
+        "andi": 20,
+        "dpb": 31,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 7,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 26,
+        "move": 129,
+        "movem": 69
+      },
+      "opt": "Os",
+      "rtl_sha256": "62bdb275a76b7eae084a4bd69120fd5ac78e00f826770f2ea006aea6c01021d5",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "aa18c30d6d872c0511b706c72d30df9110eda010c44088b55041d0c88250da62"
+    },
+    {
+      "aap_log_sha256": "bffe0569b04b077d47a1bd0998842a3fcb220dbfc6faebd2e1323e21e1a06f34",
+      "arch": "pdp6",
+      "assembly_sha256": "0bc9b9d26f582c6dccefb1bb880caa6b4c6b9b740fae2d588f91d0aec5bcb3d1",
+      "bits": 72,
+      "fixture": "gcc-stack-narrow-reloc-v1.c",
+      "image_sha256": "1ccb629697de50fcf7ad14cacc79842dd862362668977333e05e9db93f63ee53",
+      "input_sha256": "8d73460134a1a953e28726a268400eaecabe8346407cd5ed8bd011dc243bdaa3",
+      "map_sha256": "58fbcf24d471b61021d2e3e90a2b140b503d161abccf7f7bd945e74f15a4060a",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 2,
+        "SI": 9
+      },
+      "object_sha256": "73e9761747dba364ed1f94daf70e65c656ffadf8c6ea263b300a2f82936d5034",
+      "opcodes": {
+        "andi": 1,
+        "dpb": 1,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 0,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 2,
+        "move": 7,
+        "movem": 3
+      },
+      "opt": "O2",
+      "rtl_sha256": "c001df3eedcde13129e96a77f5a09219c9ce59ecf6b94cd1d4f5232b17be6076",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "a36be3dfd2ce90e2710d95c4b2ea237de613a5227596b6c54c73c806a094fd00"
+    },
+    {
+      "aap_log_sha256": "215a4053e85189bfde436f1ab706ab87fda34315dc0978be7663bfa385ff3f20",
+      "arch": "pdp6",
+      "assembly_sha256": "6ce09b8a1ea79dbedd8e09fbb67f8c7e2dc0b3a08089a4ef8f7f71e46edeb531",
+      "bits": 72,
+      "fixture": "gcc-stack-narrow-reloc-v1.c",
+      "image_sha256": "a56fb66678b0eb0156317bdca4d6642b645b5d618b706b9c685df58e1604b73b",
+      "input_sha256": "8d73460134a1a953e28726a268400eaecabe8346407cd5ed8bd011dc243bdaa3",
+      "map_sha256": "f9a456ca6380410667c57b2f3f7232d8f47e07df3797f97e4dc56c6176973566",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 2,
+        "SI": 9
+      },
+      "object_sha256": "4456f2b78ec8dfc6055f70549324332feb132b1af63e3c56efaec71c8ca5a25f",
+      "opcodes": {
+        "andi": 1,
+        "dpb": 1,
+        "hrlm": 0,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 0,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 2,
+        "move": 7,
+        "movem": 3
+      },
+      "opt": "Os",
+      "rtl_sha256": "00f7b52adc2382d15bc511b102a88c8fd7915a92adddc2f2ace6af5666ff0176",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "afb1067c80f1f0e92afe86d349e701db13859e1bcc081517e04570c0834eeb3c"
+    },
+    {
+      "aap_log_sha256": "7aea36308f83a3e48071ba3aa90763450e007c993aeef0bbbebf7cf46d72b07c",
+      "arch": "pdp6",
+      "assembly_sha256": "6e3f065a4936eb76beac77b678036448a94c57c2c8a38ee18edf361a3f4347d9",
+      "bits": 72,
+      "fixture": "pdp10-packed-union-identifier-v1.c",
+      "image_sha256": "ca1621579865f683554a61f79015b6b51e6474dd42f70f62c5e90847e4f89398",
+      "input_sha256": "17c2ee03973c774bcf8b5fc39fae19ea8e7117913b0b355521879fa05319001e",
+      "map_sha256": "9f5b8f9aa2d04aaf2dede03bca6eedbaf6c5d0bae5e3f201970dff728b3531cd",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 7,
+        "SI": 16
+      },
+      "object_sha256": "0dacc1cb266691fc22968062cf2a6de700171e9a2674ac931fa8b25151f2fb29",
+      "opcodes": {
+        "andi": 3,
+        "dpb": 2,
+        "hrlm": 2,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 0,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 5,
+        "move": 13,
+        "movem": 3
+      },
+      "opt": "O2",
+      "rtl_sha256": "a8c927ec7a37a903dead5363b4248e4c0444276998129b4464171055a5b060df",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "85649a48c67302d26b9ad54c84e180509b4555d39646368b63525dad06af2c62"
+    },
+    {
+      "aap_log_sha256": "621d56ef09d228e91c70fff9db353b5b2766ecaa18f7f9eb11a1bfb791822550",
+      "arch": "pdp6",
+      "assembly_sha256": "4ddfe5b538daf552b4bddb3efc474e4f3f1b203a19fb2623fafc85c328e9d511",
+      "bits": 72,
+      "fixture": "pdp10-packed-union-identifier-v1.c",
+      "image_sha256": "b8c06e7dbd0dbe647c33ccc129bd0fe3dd0797abffe9c4c66b1ac0d5b30227cc",
+      "input_sha256": "17c2ee03973c774bcf8b5fc39fae19ea8e7117913b0b355521879fa05319001e",
+      "map_sha256": "a5745714dc67ae8205eb50cb4661933953c8f512465fa4e7f8b1a9fee4df245e",
+      "memory_modes": {
+        "HI": 0,
+        "QI": 7,
+        "SI": 16
+      },
+      "object_sha256": "aa0054cbde3e1910593ed4ed2930441277af7b2a6ab12cd72ea2fa71339bdcf2",
+      "opcodes": {
+        "andi": 3,
+        "dpb": 2,
+        "hrlm": 2,
+        "hrre": 0,
+        "hrrm": 0,
+        "hrrz": 0,
+        "hrrzm": 0,
+        "idpb": 0,
+        "ildb": 0,
+        "ldb": 5,
+        "move": 17,
+        "movem": 3
+      },
+      "opt": "Os",
+      "rtl_sha256": "646cab6e58a0ecc8155bacfbd0adf427353ce9248bf11bed7153432c621888be",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "826db8482cd9ac63e3026783caf9e7fd729524a747648bbe1d7ac524026692af"
+    }
+  ],
+  "schema": "gcc-pdp6-scalar-domain-g5a1-v172a",
+  "source_complete": false,
+  "source_sha256": {
+    "DAIMOS/system/kernel/mm/mres_reloc.h": "0a1cca15f86c18574fc78d0bb6974990931e70911401db4d29b52a8611010a8a",
+    "DAIMOS/system/kernel/proc/exec.h": "5af5b5cea350fba59ae0ffbaa9071b7e7b7536306479d3eedeccffd145029ee4",
+    "DAIMOS/system/kernel/proc/exec_load.s": "a7cae01ee3851697cb4a14b34e77221138e5087124d89ffc24ba06760d2de7d7",
+    "DAIMOS/system/kernel/proc/syscall_dispatch_pdp6.s": "10c6349780bf79e141de6e439fc81860285d3f6f25de9f203ee21f746cc87701",
+    "DAIMOS/tools/host/Makefile": "6f61c3c3b38f87685679b30d829de7f0bd8f336d112f8e842cc4ff40d640fda6",
+    "DAIMOS/tools/host/darc.c": "795926c4ef100a2bd662240e07ac407d4308fafc7594a6f4a7ef4b4200482eaa",
+    "DAIMOS/tools/host/dlink.c": "54543235858bd0a8cc2486238580d0ad81bc55f77e3cc28ff59c614180301639",
+    "DAIMOS/tools/host/dobj.c": "6447757e02f452a2b1169baed2b20699d1b7d3203a6e37267a3907d5efcba0a5",
+    "DAIMOS/tools/host/dobj.h": "fdbb81eb877ad9965fb3873d95cfa6cc0c79a3c05ed422559c427dea8e2be5c8",
+    "DAIMOS/tools/host/p10fold.c": "e39b7c026b3789c588d6ea4acb39db1e1cc38a50da28d315dcf6848083065d68",
+    "DAIMOS/tools/host/p10super.c": "5a1cfdc090b7d77197d96dcafe52c929fa978be93a45db989b7caff5405ab799",
+    "DAIMOS/tools/host/pdp10-objdump.c": "f49368fd8a0b253b9cf5b2e4513f0559ee7e7fefd7ca53b73feacaf94e76cb55",
+    "DAIMOS/userland/Makefile": "43d74533dfd551218fc70ec61c74bce5414fd5c87a26c2e39fa0e1ecf66fc666",
+    "DAIMOS/userland/libc/memcpy.s": "e74eacda4da672dfc7a4af5262e753924a83efd6c715e7650a50af4e9c9151f4",
+    "DAIMOS/userland/libc/memset-v1.s": "eec4b7d4d4b40b649df70a23d3ebc9b3fc1f9929db14ff50fa82f3f4c4164f3c",
+    "DAIMOS/userland/libc/stdlib.c": "032754c596b3bdc3de73f0a726539721aaa62acdde67cf15c0e06cd8735c12ee",
+    "DAIMOS/userland/libc/syscall.s": "6072e7c7d80fe5d80fbc2a6b48806d16f8777e45fbf22ae9f730f1483d7f8359",
+    "DAIMOS/userland/libc/u.c": "e648afee5260104d72b6da9997378669739b39116b091060bc9c009a21b9846b",
+    "DAIMOS/userland/libc/u.h": "373e5788d51700bd8d87b29dc5abd0c96b6e61e245f47ea6f81bc35b666c86b0",
+    "DAIMOS/userland/manual/DLINK.SIXMD": "96d7f9efea61f820587d91bbdb823ef7dc135a068078193d40f44f9ca32cfa8e",
+    "DAIMOS/userland/toolchain/darc.c": "0d6ea92946e0da64c209361b5679a9d8a5c3fcbf1cea8ff157a5cf706e37626a",
+    "DAIMOS/userland/toolchain/dlink.c": "98e3501068aee4ffe4a2e4ae6a21bf17ed3662e56b0fcf2dee9f19e2febaccb3",
+    "DAIMOS/userland/toolchain/dobj.c": "0ae54b3e4f945383e4d184093afd82dda1baf2127813e786b88eaece8ee70b62",
+    "DAIMOS/userland/toolchain/dobj.h": "c4f470dd9ce90fb3b596321708c401ab56180b3b7d3032e0105a10babc560dc9",
+    "daimos-tools/Makefile": "66aa30ad5b8ddfa1247ffb78b7c3ae498e410e2e7d38a344f3d5385d984f6515",
+    "daimos-tools/darc.c": "795926c4ef100a2bd662240e07ac407d4308fafc7594a6f4a7ef4b4200482eaa",
+    "daimos-tools/dlink.c": "ce6e83f85f6b7f98bc67af542853b1bf5c2da41451c5c76cc63258df592061d4",
+    "daimos-tools/dobj.c": "ad42faf7eca4960f77dfcc9f694dd0b1953fce99dcd703bf878e8f900cba7cba",
+    "daimos-tools/dobj.h": "85f580eb0ab6596ed0f5a9e2f53605e24d2b25c66794a2bc144617798fb756bc",
+    "daimos-tools/p10fold.c": "095d45ab03cf14c2c8b91a4fd1ffbc60c535e34303b788a6de64a28d19cfcaf5",
+    "daimos-tools/p10run.c": "fbf01326cf1febbdb2b04af6b80acf09981d0bb6d8c07a113324f18131d11506",
+    "das/DAS.SIXMD": "957abc0240e16dc7c2f79c1014b31888dec984bb0b9c6de1508436a7847daf59",
+    "das/Makefile": "ab708999ee77e59d456faeeb4dfd430ae01a68f192c8d7d02e9a9320f6a993d4",
+    "das/das.c": "2679ab2d71c740b4975e6e99213a4ffd50b671c2a1c26372209f100a764dcd5b",
+    "das/das_native1.c": "fd1e4658f32a7313845e2d0043cc7f9e7ffa9c318fdff25a03618d670758b3d7",
+    "das/das_native2.c": "b1627fd6e7296069abcc9530fa69eecf6391d669b53ad126c0a158c25dfcd8e5",
+    "das/das_native_driver.c": "0a0b69624e95cda2c8f8ac45215a4c1cfe5e37a4b06ecd8ba7aaa8f9d169a944",
+    "das/das_native_runtime.h": "e12204786148c67d3f1a13aa5d0bd5b172c544ada4c20a899ed3c135fe33d854",
+    "das/dxrcheck.c": "44c80c014915100609928223a9a3132d29f5d559b1277c63a1f7c647c7e69ffe",
+    "das/dxrconvert.c": "b05d26ac1340221c8334865e96ac36703a8d37d4549894d877a207609706a761",
+    "kcc/runtime/libc/build-core-v3.sh": "874e9df3fa35812322c963a0fbeebc8fdfea3d8d2deb8ccf7653bb2ac0175627",
+    "kcc/runtime/libc/install-core-v3.sh": "40cf7f1a319b2cb96f54aff3f8080ce41f5587ec5f2ba8563e0748c316ca6206",
+    "kcc/runtime/libc/kcc-libc-ctype-c-locale-v1.s": "2b010cf9591dd57c508cbd233be05ddb7744ea817db51a291c780e7ee954cc23",
+    "kcc/runtime/libc/kcc-libc-dimode-float-pdp6-v1.s": "a13abb7c36a66283df7e69c310a7816b4da51c9539a03c29c364b3e19de7ff45",
+    "kcc/runtime/libc/kcc-libc-fp36-pdp6-v1.s": "69eaf3c43297b67955adcb77bdde3b54ea785900102bbf9850ea226296dfa6b4",
+    "kcc/runtime/libc/kcc-libc-fp36-signed-df-pdp6-v1.s": "1ad2e2550bef270389322654cba02cf548972ca7aec4c060e4e590ae04117459",
+    "kcc/runtime/libc/kcc-libc-memcmp-v1.s": "d271b5d31d2a8310f01943293402d5ac14c070ad0b1aae21a9c9672e1e33ebd1",
+    "kcc/runtime/libc/kcc-libc-memcmp-v2.s": "0e2d94d795b0e1204ef8eefc6b43182bfcd8252b788a0bcdf3c6d818cdfa197c",
+    "kcc/runtime/libc/kcc-libc-memcpy-v1.s": "8cdde717372db10c331b9f84601231ab28031d8fa86448ea9e9dc0c6289d8e9c",
+    "kcc/runtime/libc/kcc-libc-memmove-v1.s": "59e16d7be3b4fb4481e1370ea07efbf010d4b52c7fdd63859ac019efc010afd5",
+    "kcc/runtime/libc/kcc-libc-memset-v1.s": "68182a56f59bfc8d52db50511985b90ee4f783ec44a7c5481183cadfb6099479",
+    "kcc/runtime/libc/kcc-libc-strcmp-v1.s": "0db7d6cd7f73559bacba7fe830895712ad82e0c4770802a23850b9f0bc10c36a",
+    "kcc/runtime/libc/kcc-libc-string-v1.c": "7186166fad1432498d076836a99b35f5891c5f1e96177a4d9fc1021d577426c6",
+    "kcc/runtime/libc/kcc-libc-strlen-v1.s": "491e5b0aeeacee2bc5aa9ee1b4bf6f0d897ea4bbc9a71e722d2fd1da55a9378d",
+    "kcc/runtime/libc/kcc-libc-strncmp-v1.s": "9aa6332ec19ec7fe2b0fbcb10ed3c23d42e107393111f09303fb001d0531e477",
+    "kcc/runtime/libc/kcc-libc-strpbrk-v1.s": "25e22132303fcb4e0a5c44ea58f89ab03b6bd7df6c503e9b5b65d803a82be8ad",
+    "kcc/runtime/libc/kcc-libc-strspn-v1.s": "042053b31e90cd1eaed26d7cfd7bd482c0e9b76cda8494f4596db6ec1e07b254",
+    "kcc/runtime/libc/kcc-libc-strstr-v1.s": "6fb4ccf6b9991c75d5366f4324e7fe4a8fedfbdb9a88efb11e391eae2672a146",
+    "kcc/runtime/libc/p10bytes-v1.s": "efa8b9ae68e65c5576e79f99dcac93e0aa3607435298d9a04a0ad9048ca08d3e",
+    "kcc/runtime/libc/p10bytes-v2.s": "df99d0548d190f84810cd6c8a76c0d57a6533248903edbfd56591cc683362593",
+    "kcc/runtime/libc/p10heap-arena-v1.c": "5b9ec81e01477cacce431cdcf86261e39b761aaad45122d037c9329d20006a8a",
+    "kcc/runtime/libc/p10math-df-v1.h": "9387c72e9b61d7fe33acb8ae5e09ef9e1b6a7f62e1c033ea4a2c4a3bcfc3a82c",
+    "kcc/runtime/libc/p10math-errno-v1.c": "ece84af6810de791ca348f27015c9ac789df600f3ab53c9f6b3cc5c1d3bec951",
+    "kcc/runtime/libc/p10math-floor-v1.c": "e01d9d0f5acdc8986064945871fbede5bd11850c0740e5d257b64abe6b2999c0",
+    "kcc/runtime/libc/p10math-pow-v1.c": "c660545c24379a78a2b39c7f6630b13a2e888be6808d35b5cc501cecbc31cf81",
+    "kcc/runtime/libc/p10stdio-float-v3.h": "485014c25989d288351669a0f919bc4c3e3745fe94eb880a83e4c8e506cbcb79",
+    "kcc/runtime/libc/p10stdio-format-v2.c": "c9e3ac8ca5c3edbdde2eaf8583eaa825340934223052a1df83ef13da92d412fb",
+    "kcc/runtime/libc/p10stdio-format-v3.c": "f5596f794930b872716376ee8918fc594ae441df6dfb89a52950819fa7232caf",
+    "kcc/self/include/ctype.h": "86373c9fd4eff0762b5248eb53c47af3866f764f9f7673fab879f34388823b2f",
+    "kcc/self/include/errno.h": "8c93bfa5b79b9482dddf476bc8103ceb4c7d941e7415061a779e8f1cf1f3260d",
+    "kcc/self/include/float.h": "29d42cf4b1cbda7c6b286f0cc21672915051d3028ee7796c38682c4c837c6f8e",
+    "kcc/self/include/iso646.h": "adf8ad916f0000a2bd807644e4863695b75c63f6f86875ff5372533463fbbc14",
+    "kcc/self/include/limits.h": "c5bcd573d41f2d1b5cc8f2527b190ee541a5258a0e47dc6984eb7af9be452865",
+    "kcc/self/include/math.h": "63d05b7088e9c8266f9e1c7fd4fb46d68866ba549c93446e57d3aec0526c6e4d",
+    "kcc/self/include/muuo.h": "cc3bed76bf92ef22b326b712bbe404cf01dd162db6f9f04e4f857bb01eb660a2",
+    "kcc/self/include/p10bytes-v2.h": "5eff9436a8aeac659554ac016fd94a60d3b8f460b0721d5e64e639b716d0f32d",
+    "kcc/self/include/p10heap-arena-v1.h": "77a30c6f9bbd26306b5f28de0d3246887b92761d90e8c29f8f318c7f0140f709",
+    "kcc/self/include/stdarg.h": "d10a7be9023aa36c72488c354d0d67cdeba4d60408da30063c5aed50ff59f8e0",
+    "kcc/self/include/stdbool.h": "042fadead9673f9cd1ddaea1a8c0cb039af221921a5496d08bf308ce39a12c1c",
+    "kcc/self/include/stddef.h": "dfd8a4a25c4ec13e67001b1424a5d46e488b6395db116cc579cfd5a533a93172",
+    "kcc/self/include/stdint.h": "c1c90aed6c69eb49e90a2bcb08ed401a36b279f1eee900c180c0297b1d2d6163",
+    "kcc/self/include/stdio.h": "2c3e5a1f5ab4af04ba3c3856351838f985a73c143c3b766990cd49aefe89d2a2",
+    "kcc/self/include/stdlib.h": "66675fafb890a7940c32a3a35d699f7930340e26e137cd7005e58112db9e2c3a",
+    "kcc/self/include/string.h": "03dde18937b7f82050140897e7ee1c3a4b9d2c3bf68273cba600f473641e8e8a",
+    "kcc/self/include/sys/file.h": "5b2b9fd80d9989622133c29ecdb13ec3115a08ef94a9c1c5184b10bab93c70b7",
+    "kcc/self/include/sys/stat.h": "800d91159a38eea47679fc535d4ab53366e4db78739d473cc252abd4fec72cf2",
+    "kcc/self/include/sys/types.h": "8ac7353f50b2dadc7ce53b326992cc9e6cd14d41ce86269ff28350bcc9b2dcf6",
+    "kcc/self/include/time.h": "735814b8e44337023af7259a34e8d7a2f917319613caf91f6c25b1919840213e",
+    "pdp10-gcc/build.sh": "84d892c7b6f56c2f4bd006f985cebeb8f3c3568c9aad91927dfd3b20cc7c2759",
+    "pdp10-gcc/gcc/config/pdp10/abort.asm": "d50b6a83389e888910430703cae98648e499b420e351f604764b2234a0d12c1e",
+    "pdp10-gcc/gcc/config/pdp10/freestanding/build-archive-v2.sh": "71807c3ce502a7fa9bd29a40cb8ee3c116488d7088cd5cc70871605eb88803b3",
+    "pdp10-gcc/gcc/config/pdp10/freestanding/build-heap-archive-v1.sh": "41ed776786dcd6f64c41ba93375353c681838cfbb4a5edee93582349d1c39268",
+    "pdp10-gcc/gcc/config/pdp10/freestanding/build-math-archive-v1.sh": "2887fb011fe9737e5ab7e8308f850eb72950bd52b0373df93243272c3a13bbde",
+    "pdp10-gcc/gcc/config/pdp10/freestanding/build-raw72-libc-v39.sh": "0507cfa8064291022d34de690adfc80d05d0cce5affee15939b97306b0eeca89",
+    "pdp10-gcc/gcc/config/pdp10/freestanding/build-raw72-optional-v46.sh": "d55d62503e63da6c435015ba4211a61d41362b1888307ea666d6f4c33bd35ecd",
+    "pdp10-gcc/gcc/config/pdp10/freestanding/build-shared-archives-v1.sh": "df40f4fc1e5841d5c7904fc97156a9642ca080a7f6c361a81d0ca708b3518c49",
+    "pdp10-gcc/gcc/config/pdp10/freestanding/build-stdio-archive-v1.sh": "1f02ba19e91714162fae0bb618d6ce340475bfb79dfb84a4ef54dc508626bf42",
+    "pdp10-gcc/gcc/config/pdp10/freestanding/build-stdio-archive-v2.sh": "f83f9edec6c74cff1a3d32fc1bce60dc76737d4201cd113343fddb438a1d5d98",
+    "pdp10-gcc/gcc/config/pdp10/freestanding/build-stdio-archive-v3.sh": "d437e7dd2bd9d0e0053324e2cd467b823ab8dbf0d81676be152b82fd3bc263ec",
+    "pdp10-gcc/gcc/config/pdp10/freestanding/include/errno.h": "277eb305eb0cf74bc08201983409eeae7e4a8c9dbbfbc7afc810557bd2f28097",
+    "pdp10-gcc/gcc/config/pdp10/freestanding/include/p10stdio-daimos-v1.h": "d05ee8b107247072cdd797cb1f4ca5a8d0209426a3230c73ebfb91649e86a444",
+    "pdp10-gcc/gcc/config/pdp10/freestanding/include/stdio.h": "a5e1e6e1a4faf46640c7215f9cc5b443494ac8a9e7b7518ad489ba5569ac7f78",
+    "pdp10-gcc/gcc/config/pdp10/freestanding/include/string.h": "2321c9ca502e0b46aedfff5437ac3f70f43024c0b2db1b25773aa885fa6a5d78",
+    "pdp10-gcc/gcc/config/pdp10/freestanding/p10stdio-daimos-console-v1.c": "90c4b2c4f8e29e92bdb5759876966040f079682cda0cf5455198889a6cedc344",
+    "pdp10-gcc/gcc/config/pdp10/freestanding/p10stdio-format-v1.c": "16ce4d29fa51d96ee4aab3b0ac4b9cf9dcd5317f9d7494a78d5fa9b57554730d",
+    "pdp10-gcc/gcc/config/pdp10/gas.h": "63ebc195f5d070bd36a4b5f2ca767e52aef944430b69655da19559df0e9e176b",
+    "pdp10-gcc/gcc/config/pdp10/libgcc1.s": "c4b938fc97fae63353b4a84e7cf38ff71400bc1bb01cb8b5f17feacd928ec9b8",
+    "pdp10-gcc/gcc/config/pdp10/none.h": "acdc31edae47e6f6167382a16b734bf2d837470eb49a2afc06c491365d9197bc",
+    "pdp10-gcc/gcc/config/pdp10/pdp10-166-df-addneg-v88.s": "a1b04de5dcfd5655faecd07d21f727baefac0f4d76af81be967c2e424b21ffdd",
+    "pdp10-gcc/gcc/config/pdp10/pdp10-166-df-muldiv-v86.s": "84a40f4310d2f7109d6853c34800a01c26f782227f47657a74fcb21dea4795de",
+    "pdp10-gcc/gcc/config/pdp10/pdp10-raw72-div-v36.s": "0b9f06b8af12a6e23b30e2b967c5d0df658e72bb44b231daf534d66797dc06f1",
+    "pdp10-gcc/gcc/config/pdp10/pdp10-raw72-fixdf-v37.s": "d575e356411657e365928ccff5fa130e4bf9844f5213d088b14bd7ab11d22c00",
+    "pdp10-gcc/gcc/config/pdp10/pdp10-raw72-fixsf-v37.s": "3ac71e5890bed9c28ccf08b88afebc9e93996700f52d73b7cb32210800222f68",
+    "pdp10-gcc/gcc/config/pdp10/pdp10-raw72-floatdf-v37.s": "3d2c5c9783aadd5238a85230f9312521bc39b6d290c11539754848dfd092a437",
+    "pdp10-gcc/gcc/config/pdp10/pdp10-raw72-floatsf-v37.s": "d08eb1d439fce1274fe08b8154ef371eb6ab09486b97dd1b73dc87ee4708e6a6",
+    "pdp10-gcc/gcc/config/pdp10/pdp10-softdf-div.c": "75863dc487e0e8b081c1b65cdefe5f6039031d11da49de3279dd822d124a599b",
+    "pdp10-gcc/gcc/config/pdp10/pdp10-softdf-mul.c": "232428fd7480dc8934115c75ad2a06b79307c33b7d5d234c1359b2e796a54852",
+    "pdp10-gcc/gcc/config/pdp10/pdp10-softdf-neg.c": "2424e6868b9c189c506273aad29795663fe78c3e7e82bea3e593f988771a5848",
+    "pdp10-gcc/gcc/config/pdp10/pdp10-softdf.c": "debd3eafcf90115fdc1ed34a4b7a4a202a2f819c0354c4ed1e235de7f24e6714",
+    "pdp10-gcc/gcc/config/pdp10/pdp10.c": "64e9c85e6084b732bca45af8e4ed053ea04c84245665b86e0f8c07914802ba07",
+    "pdp10-gcc/gcc/config/pdp10/pdp10.h": "6e6231cbddd2a248b13237f3b65beb5133165ba23346c1847457b9f4607b1f50",
+    "pdp10-gcc/gcc/config/pdp10/t-none": "9b8734f31c00b70ddad905131a2d7315500ce7737790a68f9e6839033a33fb99",
+    "pdp10-gcc/gcc/defaults.h": "e25679e53be56115feda1b0734cf852fe87d92ca219ef68f0722e8213acfaf5b",
+    "pdp10-gcc/gcc/gbl-ctors.h": "7e14387b3e00b4ec23ce4621c13c337a44014a26636f9f4dd8f823e9db0da085",
+    "pdp10-gcc/gcc/libgcc2.c": "4cf46cfb1d4236d09e8f0953544a36045f333f1f3ff37c14a2e793eca747ba1a",
+    "pdp10-gcc/gcc/libgcc2.h": "24550aef0f947387f5b4fd02e47379ae76cf5a82ccc06b830fb291bc965e7fd7",
+    "pdp10-gcc/gcc/longlong.h": "8492601e7e14862cdd34ab252c5c975ad9920e3d7bb3d1c6038f8ff7a3a12875",
+    "pdp10-gcc/gcc/machmode.def": "5ddbe3d49b8f811099939bf778053ef901bc7227eb7332aecb7f739f90ceb12f",
+    "pdp10-gcc/gcc/machmode.h": "254a98361c01391f45a4d29d5c7905613724ee784106a6c9ae119be9d2b8e37c",
+    "pdp10-gcc/gcc/mklibgcc.in": "6d079c5d166fe1677e81c9d8e9446731528e6e2b9678db7275755920ac60a7d7",
+    "pdp10-gcc/gcc/tsystem.h": "d9f6907fd3af7b678e302f597f349847193235574c93035aaeee77a2eac9375e",
+    "pdp10-gcc/include/ansidecl.h": "0afd24d6755d3daa968c1af0f7c72b822cb56c7fffffd323bcbccccfbda644d6",
+    "pdp10-testkit/misc/compat/gcc-p10heap-arena-v1.c": "b0dbc24719db9e0213f39c603add13f8ac3999d6a214ca4181ac7cd40bcd896d",
+    "pdp10-testkit/misc/compat/gcc-p10stdio-daimos-link-v1.c": "52c24f28daf9b59cef4a28f5ec3ff75f2d16eb45a28da69143dfd97cb9ddca26",
+    "pdp10-testkit/misc/compat/gcc-p10stdio-memory-v1.c": "39038a39e463ff62ea3641a80f97e4e08da083b990f943b6bfdb834a64a972b0",
+    "pdp10-testkit/misc/compat/gcc-pdp6-archive-string-v31.c": "9dee343e64e68383bcbb99c956227b6679abfb3a806c396651583807081a5f7c",
+    "pdp10-testkit/misc/compat/gcc-pdp6-runtime-console-v171.c": "18e5ff5c3dfd7e28fb5ee0f12e93bff30017d92bd9683f79649bf91ebfa2f38a",
+    "pdp10-testkit/misc/compat/gcc-pdp6-runtime-helpers-v32.c": "bed3e7ae16994a068fa8c89ccf88ff48bd4f79e74558aadb12b017ccf73fe6d0",
+    "pdp10-testkit/misc/compat/gcc-pdp6-runtime-search-v170a.c": "ff5777a15f95c486cf8e3ba0b11ac7e4a5f5d05686a5174f5d2c7258414bd698",
+    "pdp10-testkit/misc/compat/gcc-pdp6-runtime-sink-v171.c": "4671f0669468d469e91df477bf183974feb530cb74fded1fad0e84845f37022b",
+    "pdp10-testkit/misc/compat/pdp6-libc-memory-v58.c": "14db2c98891e13326bcdcb879285bed73327811a7653f11475d5c61578519645",
+    "pdp10-testkit/misc/compat/test-gcc-wide-divider-v59m.py": "89778269b6c64eb68a5d47c278cac042d750b61ec899d1db000ce00113753665",
+    "pdp10-testkit/misc/compat/test-wide-float-abi-v59s.py": "b1c0daa7c22c7e2640c82789828176bb1c650e9fa9850cf6641e88c4ed68232f",
+    "pdp10-testkit/misc/tools/darc-writer-native-v163.c": "1e0f19d1b1e4d4cb766c424bd9f7aba0ce4dbfd2cae9f734749d162fa78bb66b",
+    "pdp10-testkit/misc/tools/dlink-darc-framing-native-v162.c": "1dee4075fa8ae7ed708bf80cd7979574fbf86ca4aa9210e8caa53da9e34e93da",
+    "pdp10-testkit/misc/tools/dlink-darc-index-native-v163.c": "3bdea3d15053b3ddb493ca865e7d3d6b0e9b5ee54d1326763006a5c8120799e7",
+    "pdp10-testkit/misc/tools/dlink-dxr-limits-native-v160.c": "034ea101d68d9c73f2512c795bfc7cf7c83e694827a13837eb2b56287262ea51",
+    "pdp10-testkit/misc/tools/dlink-pure-relocation-native-v157.c": "4504cac54306187bf0c547da8879eecbec36e759182fa9c7495df7eecf566ae6",
+    "pdp10-testkit/misc/tools/dlink-uuo-paired-native-v159.c": "45a9632d34e77303d53a88b177dd2fc7792c509fed15a56a1a09852b6fed9d8e",
+    "pdp10-testkit/misc/tools/dlink-uuo-references-native-v158.c": "cc4325676213cf696202d9d4ea7f164eb1ece9d4bc9057055868113d79d9cb6b",
+    "pdp10-testkit/misc/tools/p10fold-link-test.c": "e684354a056211430dc6c178c54d91ccc57e2515cabdfd363b3ce5bc02bc6f3d",
+    "pdp10-testkit/misc/tools/p10fold-link-test.sh": "42845288c3b6992fd9bbbace63b9736d8bb80d2226a778b39c75ac0b6ea8722a",
+    "pdp10-testkit/support/abort-v1.s": "bcb80573d72a67a8d9533bc6ae34f7c2f67978e88cf8a977242974967eb8b664",
+    "pdp10-testkit/support/crt0-upstream-v1.s": "fceee2e5cf975594417e0b471e366b4ac3f1b079c46ee637028d971f79b61041",
+    "pdp10-testkit/support/include/stdlib.h": "596ef47654ab5082aaac10d44d8eedad692c9dabe9c81c66bcbdef998e90c635",
+    "pdp10-testkit/tests/semantic/kcc-libc-blt-v3.c": "9dc0cd832321631b64a087bb6ecb70d7027e58433cb383a560075c852f75d9e4",
+    "pdp10-testkit/tests/semantic/kcc-libc-freestanding-v1.c": "297449cecb5f50fcfa0c4c35233793cde817b26c7d7ac4e1384c5bfe090c4f1b",
+    "pdp10-testkit/tests/semantic/p10-byte-pointer-widths-v2.s": "027bb5d649210c7bffdb25f9ccdf95b2fd4c480131977e11c3a4d0ae1a774eda",
+    "pdp10-testkit/tests/semantic/p10bytes-api-c-v2.c": "5fb1f57a0f84daceb399d94a898f95b6186e7240a85c4dc97d6b180c74ce3a74",
+    "pdp10-testkit/tests/semantic/regression/gcc-addressed-stack-parm-v60m.c": "d526679cb21ceb136e5f1c4ac3a9a8a216dd53f365537d066d1d911a43f67513",
+    "pdp10-testkit/tests/semantic/regression/gcc-dynamic-scalar-member-v1.c": "b0460e3c69f1678e27b7e944c905298f3b71db4e85f14b7b60a80f6627d05dce",
+    "pdp10-testkit/tests/semantic/regression/gcc-math-finite-v1.c": "acb3dd924d9894cfce570792349d859b751856699030733ced6560950c244fcf",
+    "pdp10-testkit/tests/semantic/regression/gcc-narrow-register-truncation-v1.c": "c39219c98505b2eac1c57e4c8d85cd10ff70a5e430d34360641b7083672e9562",
+    "pdp10-testkit/tests/semantic/regression/gcc-pdp6-halfword-member-array-v172a.c": "e4b8b8ccc3c584fa63bfab454deeb7e9b6a9e1fbcf585b0ca7ef66c3ca58e119",
+    "pdp10-testkit/tests/semantic/regression/gcc-pdp6-scalar-domain-v172.c": "3f57bc2b7c3fe056d53addc4a2a36924ce6a39166e790142c03f4201cdaf1b1f",
+    "pdp10-testkit/tests/semantic/regression/gcc-pdp6-scalar-store-v138.c": "18aebdd029cee17a2bd3148ac12116b2036091e3b671494b4d1adb3a99d538ba",
+    "pdp10-testkit/tests/semantic/regression/gcc-scalar-extract-v60l.c": "066a9b0ba5c8913ac131e37f0aa9c073dea4150a966d203141f830d27ab531f5",
+    "pdp10-testkit/tests/semantic/regression/gcc-stack-narrow-array-v1.c": "24e50f1a06ee5764ca6b3bcd9dd6881be7cf40a79d72b31b860820b8cab19fd4",
+    "pdp10-testkit/tests/semantic/regression/gcc-stack-narrow-reloc-v1.c": "8d73460134a1a953e28726a268400eaecabe8346407cd5ed8bd011dc243bdaa3",
+    "pdp10-testkit/tests/semantic/regression/pdp10-buffer-float-oracle-v59v.c": "f6f1635769c4d7f9216df94bfa273965acccb92782ff2ea31845952ba7340c0a",
+    "pdp10-testkit/tests/semantic/regression/pdp10-ctype-c-locale-exhaustive-v1.c": "016959400ed5b9a57d4b984fd800d3d2cc856d682a1c60e5245856bb36c2cb78",
+    "pdp10-testkit/tests/semantic/regression/pdp10-packed-union-identifier-v1.c": "17c2ee03973c774bcf8b5fc39fae19ea8e7117913b0b355521879fa05319001e",
+    "pdp10-testkit/tools/audit-gcc-pdp6-runtime-deps-v166.py": "23a78f80d040ca955b0bc6ebf96fe32227fe214b44a20fd63284059895a060b8",
+    "pdp10-testkit/tools/audit-gcc-pdp6-runtime-final-v171a.py": "45cca9c3337a6d9da2a2f9ed6f42e7e142ba5c77909da1758a24c6e93426aa95",
+    "pdp10-testkit/tools/audit-pdp6-gcc-price-forms-v7.py": "142e8d453ffa9de759b9e00be83ab997f2b385c533488aa271eb1cd7a25677da",
+    "pdp10-testkit/tools/test-gcc-pdp6-constants-v74.py": "b154bc72730ef427c25993ee3274b5b6f22fa0f7b05151ee1106e71577c97bc5",
+    "pdp10-testkit/tools/test-gcc-pdp6-conversion-archives-v104.py": "ed606c734d3128618b3d8376b1423c2bbafbf32e521523cdd7120461663a529d",
+    "pdp10-testkit/tools/test-gcc-pdp6-df-narrow-v79.py": "09faa68d65e1dd216419f0cd1b771c6036f95c0d126567e6a1d83c72291e7da0",
+    "pdp10-testkit/tools/test-gcc-pdp6-library-abi-v103.py": "6c3242cc6d87370cd0151f35dda22c559ed4b1e511379b5f6b4922ffe252f3a8",
+    "pdp10-testkit/tools/test-gcc-pdp6-native-addneg-v88.py": "1cb4a095472df2a4353a289e665f8c5c51bbec4a72d313936e7b03b79b59c446",
+    "pdp10-testkit/tools/test-gcc-pdp6-native-muldiv-v86.py": "a3aad007f67551c51c21186aee04f11f7b0a00607f645c59e3dd492f40aedfe8",
+    "pdp10-testkit/tools/test-gcc-pdp6-runtime-abi-v30.py": "43345f6e7fbe17d4e6e620b16d478f56eb5038f810e899baf019dc29a598a076",
+    "pdp10-testkit/tools/test-gcc-pdp6-runtime-compat-v169.py": "ce5fd2c4c0d8b8ca659dda660df7e92a3f0928c81460c3ead3f40ae7c3e34a3d",
+    "pdp10-testkit/tools/test-gcc-pdp6-runtime-console-link-v171a.py": "a1a177c736f70171bf7df224fa0d3441864bc7889cac64807898391821ad882b",
+    "pdp10-testkit/tools/test-gcc-pdp6-runtime-core-v170a.py": "a5ae41d956578833dd42fab4a4075644b6911f4be4ee92835c8bd2f7756a7c5b",
+    "pdp10-testkit/tools/test-gcc-pdp6-runtime-float-v168.py": "4334199d9561ee58e34f8877ca370b3c64b4199fe6381b313538bd697b2278d4",
+    "pdp10-testkit/tools/test-gcc-pdp6-runtime-integer-v167.py": "c58a384010fa6ea7fea797fde52789f2f042d4718933ee4c2c8fdb8cd8d49fc0",
+    "pdp10-testkit/tools/test-gcc-pdp6-runtime-optional-v171a.py": "b0402dc2512f88648f814bef409af7a7a862c240c74ae3a84e29b7b407c0d1a4",
+    "pdp10-testkit/tools/test-gcc-pdp6-runtime-tables-v32.py": "9ebba516f36b433d152d6e34e0ad7f76146094ca944ec9583617336c0cea2ec1",
+    "pdp10-testkit/tools/test-gcc-pdp6-scalar-domain-v172a.py": "6d9be9af91122eac14699adf05e60c46a82fcdb7b8ef7edf49f542e53ee0b06a",
+    "pdp10-testkit/tools/test-gcc-raw72-div-v36.py": "44be4febde22748305233e07bc34e6083f4e85b2cd22ddab54e072e72bbd5a8a",
+    "pdp10-testkit/tools/test-gcc-raw72-float-v37.py": "7745a6bd65148dec8543c4046ef58a397d165dc0f7a6869cf0a150b9b2838662",
+    "pdp10-testkit/tools/test-gcc-raw72-runtime-v38.py": "9dda921826db58856871fc9dc067f34dcc713936db9bac4d5e9b633d58e76dd7",
+    "pdp10-testkit/tools/test-pdp6-df-rounded-v69.py": "28fcd826ec24999cc33d58db6f7f0c8028c50184798df686589fc75993570b78",
+    "pdp6/emu/apr.c": "9515d0821e00ff2fc5ec560a915db1bfc729dbceadffe60a24a554f164d839c3",
+    "sims/PDP10/kx10_cpu.c": "ac4ca13a0a1c6f80f7fd25712517ab1dcb11ff9fab94d17e44abf93d7dfde8fd"
+  },
+  "tools_sha256": {
+    "darc": "8049fddabdba144e5612469f5d043dfd651eab6c4987b0bec02892973bd4d5ad",
+    "das": "0bc84969235ff64ce95f801f586040c22c1b508d604bb1c3f096a86f0db0baf9",
+    "das2": "f80b7a0347b06145e445a9b2ff84aa11feb900919273e056fd3c7a876804d0f6",
+    "dlink": "c5f26ce41ad6c533eb0585fb143201701144b983d5c5894ccb7e12bd9abcc133",
+    "dxrconvert": "3052044bfc1155a647a2c205d4a8645ed286d72bb0739f59f336a9e65327be91",
+    "kcc": "40b45efa3df376f79cdd03e169d6aea8ee72387c64aec599bc0d5870092da328",
+    "pdp10-dec-none-gcc": "fdd5bd63186db75aff544361f0984187d11db398b504cba77fe3edfe636ff39d",
+    "pdp6": "17c73389d9d30ae64baa996fc8c86810f99e7b1cbe72710030e6d5a26a2ac5a3",
+    "pdp6-aap-batch-v1": "9fdceeba26e5cf3bd563a3dba1773428e24e7a0c3940969c41a45c21229f9b09"
+  }
+}

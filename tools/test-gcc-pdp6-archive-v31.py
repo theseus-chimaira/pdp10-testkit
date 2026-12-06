@@ -71,11 +71,14 @@ def main():
     active=prepare_script_prefix(work,prefix,'gcc')
     env=dict(os.environ,PDP10_PREFIX=str(active),P10PERF_AAP_V2='1')
     gcc=prefix/'bin/pdp10-dec-none-gcc'
-    libgcc=Path(subprocess.check_output([gcc,'-print-libgcc-file-name'],env=env,text=True).strip())
-    archives={'libc':audit.archive(active/'lib/libc.a'),'libgcc':audit.archive(libgcc)}
+    variants={}
+    for arch in ('base','pdp6'):
+        libgcc=Path(subprocess.check_output([gcc,'-march='+arch,'-print-libgcc-file-name'],env=env,text=True).strip())
+        variants[arch]={'libc':audit.archive(active/'lib/libc.a'),'libgcc':audit.archive(libgcc)}
     print('Evidence:',work,flush=True)
-    for key,a in archives.items():
-        print(key,a['sha256'],flush=True)
+    for arch,archives in variants.items():
+        for key,a in archives.items():
+            print(arch,key,a['sha256'],flush=True)
     tasks=[]
     if args.kind!='libc':
         for bits in (36,71):
@@ -106,14 +109,14 @@ def main():
             proc=subprocess.run([gcc,'-march='+cpu,'-'+opt,*flags,'-S',src,'-o',asm],env=env,stdout=log,stderr=subprocess.STDOUT)
             if not proc.returncode:
                 expect=['--expect','trap_seen=1'] if checked else []
-                proc=subprocess.run([prefix/'bin/p10run','--machine','pdp6','--emulator','aap','--mode','deposit','--exec-mode','step','--step-limit','10000000','--timeout','120','--workdir',path/'run','--name','archive-v31','--expect','__test_exit='+str(int(trap)),*expect,ROOT/'support'/('crt0.s' if checked else 'crt0-upstream-v1.s'),asm],env=env,stdout=log,stderr=subprocess.STDOUT)
+                proc=subprocess.run([prefix/'bin/p10run','--machine','pdp6','--emulator','aap','--mode','deposit','--exec-mode','step','--step-limit','10000000','--timeout','120','--workdir',path/'run','--name','archive-v31','--gcc-extra','-march='+cpu,'--expect','__test_exit='+str(int(trap)),*expect,ROOT/'support'/('crt0.s' if checked else 'crt0-upstream-v1.s'),asm],env=env,stdout=log,stderr=subprocess.STDOUT)
         if proc.returncode:
             print('FAIL',path,flush=True)
-            return False,checked,[]
-        selected=verify_link(path/'run',archives,checked)
+            return False,checked,cpu,[]
+        selected=verify_link(path/'run',variants[cpu],checked)
         report=(path/'run/archive-v31.report.txt').read_text()
         audit.require('\nentry=1000\n' in report,'wrong executed entry')
-        return True,checked,selected
+        return True,checked,cpu,selected
 
     with ThreadPoolExecutor(max_workers=args.jobs) as ex:
         results=list(ex.map(run,tasks))
@@ -121,9 +124,10 @@ def main():
         group=[r for r in results if r[1]==checked]
         if group:
             print('%s: %d/%d PASS'%('checked' if checked else 'libc',sum(r[0] for r in group),len(group)))
-    for key,a in archives.items():
-        selected={off for ok,_,members in results if ok for k,off in members if k==key}
-        print('%s: %d/%d extracted members'%(key,len(selected),len(a['members'])))
+    for arch,archives in variants.items():
+        for key,a in archives.items():
+            selected={off for ok,_,cpu,members in results if ok and cpu==arch for k,off in members if k==key}
+            print('%s %s: %d/%d extracted members'%(arch,key,len(selected),len(a['members'])))
     return int(not all(r[0] for r in results))
 
 

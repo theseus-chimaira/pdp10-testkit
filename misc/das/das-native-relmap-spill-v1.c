@@ -225,10 +225,15 @@ static int check_word36(void)
     c.object_mode = 1;
     c.loc[DAS_SEC_TEXT] = 2U;
     c.loc[DAS_SEC_DATA] = 2U;
+    /* pass2_line normally supplies the section identity of dot.
+     * Direct parser calls must establish the same context. */
+    c.eval_section = DAS_SEC_DATA;
     if (output_begin_object(&out, &output, &c, 4U) != 0 ||
         parse_data_word(&c, data_expr, 2U, &word, &reloc) != 0 ||
-        output_emit(&out, 2U, word, reloc) != 0 ||
-        parse_data_word(&c, text_expr, 1U, &word, &reloc) != 0 ||
+        output_emit(&out, 2U, word, reloc) != 0)
+        return 30;
+    c.eval_section = DAS_SEC_TEXT;
+    if (parse_data_word(&c, text_expr, 1U, &word, &reloc) != 0 ||
         output_emit(&out, 1U, word, reloc) != 0 ||
         output_emit(&out, 3U, DAS_W(0), 0) != 0 ||
         output_finish_object(&out) != 0)

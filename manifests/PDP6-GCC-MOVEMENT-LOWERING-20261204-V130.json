@@ -1,0 +1,2643 @@
+{
+  "cc1_sha256": "3281f1a8a6a818ca66c824d80ec08303812bfc1dc9d4bf6637c1f1d2ea049e1b",
+  "deployment_ready": false,
+  "generated_emit_sha256": "c21a3f6ccb50cf4ee54cb67e3e2a68f9f47f02188eb2d5e1331a3c620a65ba82",
+  "generic_pointer_calls": [
+    {
+      "arguments": "unsigned_char_type_node,\n                                         gen_reg_rtx (Pmode), ptr, delta",
+      "function": "pdp10_expand_addbp_elements",
+      "line": 4677
+    },
+    {
+      "arguments": "unsigned_char_type_node, gen_reg_rtx (Pmode),\n                                      ptr, GEN_INT (pos / BITS_PER_UNIT)",
+      "function": "pdp10_expand_addbp_elements",
+      "line": 4682
+    },
+    {
+      "arguments": "TREE_TYPE (to), temp, addr,\n\t\t\t\t\t      offset_rtx",
+      "function": "pdp10_expand_addbp3",
+      "line": 5733
+    },
+    {
+      "arguments": "TREE_TYPE (exp), NULL_RTX,\n                                              ptr, idx",
+      "function": "pdp10_expand_addbp_elements",
+      "line": 9753
+    },
+    {
+      "arguments": "TREE_TYPE (exp), temp, addr,\n\t\t\t\t\t    offset_rtx",
+      "function": "pdp10_expand_addbp3",
+      "line": 10373
+    },
+    {
+      "arguments": "TREE_TYPE (type),\n                         NULL_RTX, op1, constant_part",
+      "function": "pdp10_expand_addbp_elements",
+      "line": 11179
+    },
+    {
+      "arguments": "TREE_TYPE (type),\n                         NULL_RTX, op0, constant_part",
+      "function": "pdp10_expand_addbp_elements",
+      "line": 11225
+    },
+    {
+      "arguments": "TREE_TYPE (type), NULL_RTX, op0, op1",
+      "function": "pdp10_expand_addbp3",
+      "line": 11309
+    },
+    {
+      "arguments": "TREE_TYPE (type),\n                                           NULL_RTX, op0, op1",
+      "function": "pdp10_expand_addbp_elements",
+      "line": 11313
+    },
+    {
+      "arguments": "Pmode, old, op1",
+      "function": "gen_rtx_ADJBP",
+      "line": 11392
+    },
+    {
+      "arguments": "Pmode, old, op1",
+      "function": "gen_rtx_ADJBP",
+      "line": 11400
+    },
+    {
+      "arguments": "TREE_TYPE (type), temp, old, op1",
+      "function": "pdp10_expand_addbp3",
+      "line": 11407
+    },
+    {
+      "arguments": "TREE_TYPE (type), NULL_RTX,\n                                           op0, GEN_INT (-INTVAL (op1))",
+      "function": "pdp10_expand_addbp3",
+      "line": 11446
+    },
+    {
+      "arguments": "Pmode, op0,\n\t\t\t\t\t\tGEN_INT (- INTVAL (op1))",
+      "function": "gen_rtx_ADJBP",
+      "line": 11451
+    },
+    {
+      "arguments": "TREE_TYPE (type), NULL_RTX,\n                                           op0, GEN_INT (-INTVAL (op1))",
+      "function": "pdp10_expand_addbp_elements",
+      "line": 11460
+    }
+  ],
+  "helpers": {
+    "expand_add_or_sub_pointer": {
+      "body": "expand_add_or_sub_pointer (target, op0, type0, op1, type1, add)\n     rtx target;\n     rtx op0;\n     tree type0;\n     rtx op1;\n     tree type1;\n     int add;\n{\n  int neg = 0;\n  tree type;\n\n  if (!add && GET_CODE (op0) == CONST_INT)\n    {\n      rtx tmp = GEN_INT (-INTVAL (op0));\n      op0 = op1;\n      op1 = tmp;\n      neg = 1;\n      add = 1;\n    }\n\n  type = TREE_TYPE (POINTER_TYPE_P (type0) ? type0 : type1);\n\n  /* Exact32 pointer increments arrive in word/element units, since\n     the front end uses the ordinary four-C-byte object extent. */\n  if (pdp10_exact32_type_p (type)\n      && (!CONSTANT_P (op0) || pdp10_const_logical_bit_pointer_p (op0))\n      && !neg)\n    {\n      if (!add)\n        {\n          if (TARGET_EXTENDED && GET_CODE (op1) == CONST_INT)\n            op1 = GEN_INT (-INTVAL (op1));\n          else\n            op1 = expand_simple_unop (Pmode, NEG, op1, NULL_RTX, 0);\n        }\n      return pdp10_expand_addbp_elements (type, target, op0, op1);\n    }\n\n  if (TARGET_EXTENDED && !neg && WORD_TYPE_P (type)\n      && GET_CODE (op1) == CONST_INT && CONSTANT_ADDRESS_P (op0))\n    {\n      rtx folded = pdp10_global_native_symbolic_add\n        (op0, add ? INTVAL (op1) : -INTVAL (op1), 36);\n      if (folded) return folded;\n    }\n\n  /* A static pointer initializer has no active function in which to\n     allocate a pseudo register.  Constant word-pointer arithmetic is\n     already representable as a symbolic address expression.  */\n  if (!target && !neg && WORD_TYPE_P (type)\n      && GET_CODE (op1) == CONST_INT && CONSTANT_ADDRESS_P (op0))\n    return plus_constant (op0, add ? INTVAL (op1) : -INTVAL (op1));\n\n  /* Apply constant local byte-pointer arithmetic to the encoded P/S\n     selector and its word address together.  Reusing the target's\n     ADJBP simplifier preserves byte positions and the signed word carry,\n     without emitting instructions during static-data construction.  */\n  if (!target && !neg && !TARGET_EXTENDED && !WORD_TYPE_P (type)\n      && GET_CODE (op1) == CONST_INT\n      && pdp10_const_word36_byte_pointer_p (op0))\n    {\n      HOST_WIDE_INT n = add ? INTVAL (op1) : -INTVAL (op1);\n      int adjust;\n\n      /* The generic front end expresses constant short16 subscripts\n         in 9-bit C units, two per physical 16-bit PDP-10 byte.  The\n         early symbolic-pointer fold must use the same element-count\n         normalization as pdp10_expand_addbp3 below; otherwise\n         &a[3] becomes POINT 16,a+3,15 instead of a+1,31.\n         Leave already-unscaled odd counts intact.  */\n      if (pdp10_bytesize (type) == 16 && n % 2 == 0)\n        n /= 2;\n      if (pdp10_bytesize (type) == 16\n          && pdp10_const_logical_bit_pointer_p (op0))\n        n *= 16;\n\n      adjust = (int) n;\n\n      if ((HOST_WIDE_INT) adjust == n)\n        {\n          rtx expr = gen_rtx_UNSPEC\n            (Pmode, gen_rtvec (2, op0, GEN_INT (n)), UNSPEC_ADJBP);\n          rtx folded = pdp10_simplify_unspec (expr, NULL_RTX);\n\n          if (folded != NULL_RTX)\n            return folded;\n        }\n    }\n\n  if (!target)\n    target = gen_reg_rtx (Pmode);\n\n  if (WORD_TYPE_P (type))\n    {\n      /* Add to a word pointer by first dividing the increment by the\n         number of storage units per word, which is always four.\n         Then, add the increment to the pointer.  */\n\n      rtx increment;\n\n      if (UNITS_PER_WORD != 4)\n\tabort ();\n\n      if (GET_CODE (op1) == CONST_INT)\n\t{\n\t  HOST_WIDE_INT i = INTVAL (op1);\n\t  HOST_WIDE_INT sign = TARGET_EXTENDED ?\n\t    (HWINT (1) << 29) : (HWINT (1) << 17);\n\n\t  if (CONSTANT_ADDRESS_P (op0))\n\t    {\n\t      emit_move_insn (target, plus_constant (op0, add ? i : -i));\n\t      if (neg)\n\t\ttarget = gen_rtx_NEG (Pmode, target);\n\t      return target;\n\t    }\n\n\t  i &= ADDRESS_MASK;\n\t  i = (i ^ sign) - sign;\n\t  if (!add)\n\t    {\n\t      i = -i;\n\t      add = 1;\n\t    }\n\t  increment = GEN_INT (i);\n\t}\n      else\n\tincrement = op1;\n\n      /* Make sure that the first operand is a register, if possible.  */\n      if (add && GET_CODE (op0) != REG && GET_CODE (op1) == REG)\n\t{\n\t  rtx tmp = op0;\n\t  op0 = increment;\n\t  increment = tmp;\n\t}\n\n      if (!register_operand (op0, Pmode))\n\top0 = force_reg (Pmode, op0);\n      if (!reg_or_mem_operand (increment, Pmode))\n\tincrement = force_reg (Pmode, increment);\n\n      if (add)\n\temit_insn (gen_addsi3 (target, op0, increment));\n      else\n\temit_insn (gen_subsi3 (target, op0, increment));\n    }\n  else\n    {\n      /* Add to a byte pointer by first dividing the increment by the\n         number of bytes per word, which depends on the byte size.\n         Then, use an IBP or ADJBP instruction.  */\n\n      rtx increment = op1;\n\n      if (!add)\n\t{\n\t  if (GET_CODE (increment) == CONST_INT)\n\t    increment = GEN_INT (-INTVAL (increment));\n\t  else\n\t    {\n\t      rtx temp = gen_reg_rtx (Pmode);\n\t      emit_insn (gen_negsi2 (temp, increment));\n\t      increment = temp;\n\t    }\n\t}\n\n      target = pdp10_expand_addbp3 (type, target, op0, increment);\n    }\n\n  /* This is to fool GCC into not generating a REG_EQUAL note for this\n     sequence.  */\n  avoid_reg_equal (op0, op1);\n\n  if (neg)\n    return expand_simple_unop (Pmode, NEG, target, NULL_RTX, 0);\n\n  return target;\n}",
+      "calls": [
+        {
+          "arguments": "target, op0, type0, op1, type1, add",
+          "function": "expand_add_or_sub_pointer",
+          "line": 1
+        },
+        {
+          "arguments": "type",
+          "function": "pdp10_exact32_type_p",
+          "line": 25
+        },
+        {
+          "arguments": "op0",
+          "function": "pdp10_const_logical_bit_pointer_p",
+          "line": 26
+        },
+        {
+          "arguments": "Pmode, NEG, op1, NULL_RTX, 0",
+          "function": "expand_simple_unop",
+          "line": 34
+        },
+        {
+          "arguments": "type, target, op0, op1",
+          "function": "pdp10_expand_addbp_elements",
+          "line": 36
+        },
+        {
+          "arguments": "op0, add ? INTVAL (op1) : -INTVAL (op1), 36",
+          "function": "pdp10_global_native_symbolic_add",
+          "line": 42
+        },
+        {
+          "arguments": "op0",
+          "function": "pdp10_const_word36_byte_pointer_p",
+          "line": 60
+        },
+        {
+          "arguments": "type",
+          "function": "pdp10_bytesize",
+          "line": 71
+        },
+        {
+          "arguments": "type",
+          "function": "pdp10_bytesize",
+          "line": 73
+        },
+        {
+          "arguments": "op0",
+          "function": "pdp10_const_logical_bit_pointer_p",
+          "line": 74
+        },
+        {
+          "arguments": "Pmode, gen_rtvec (2, op0, GEN_INT (n)), UNSPEC_ADJBP",
+          "function": "gen_rtx_UNSPEC",
+          "line": 81
+        },
+        {
+          "arguments": "2, op0, GEN_INT (n)",
+          "function": "gen_rtvec",
+          "line": 82
+        },
+        {
+          "arguments": "expr, NULL_RTX",
+          "function": "pdp10_simplify_unspec",
+          "line": 83
+        },
+        {
+          "arguments": "Pmode",
+          "function": "gen_reg_rtx",
+          "line": 91
+        },
+        {
+          "arguments": "target, plus_constant (op0, add ? i : -i)",
+          "function": "emit_move_insn",
+          "line": 112
+        },
+        {
+          "arguments": "Pmode, target",
+          "function": "gen_rtx_NEG",
+          "line": 114
+        },
+        {
+          "arguments": "Pmode, op0",
+          "function": "force_reg",
+          "line": 139
+        },
+        {
+          "arguments": "Pmode, increment",
+          "function": "force_reg",
+          "line": 141
+        },
+        {
+          "arguments": "gen_addsi3 (target, op0, increment)",
+          "function": "emit_insn",
+          "line": 144
+        },
+        {
+          "arguments": "target, op0, increment",
+          "function": "gen_addsi3",
+          "line": 144
+        },
+        {
+          "arguments": "gen_subsi3 (target, op0, increment)",
+          "function": "emit_insn",
+          "line": 146
+        },
+        {
+          "arguments": "target, op0, increment",
+          "function": "gen_subsi3",
+          "line": 146
+        },
+        {
+          "arguments": "Pmode",
+          "function": "gen_reg_rtx",
+          "line": 162
+        },
+        {
+          "arguments": "gen_negsi2 (temp, increment)",
+          "function": "emit_insn",
+          "line": 163
+        },
+        {
+          "arguments": "temp, increment",
+          "function": "gen_negsi2",
+          "line": 163
+        },
+        {
+          "arguments": "type, target, op0, increment",
+          "function": "pdp10_expand_addbp3",
+          "line": 168
+        },
+        {
+          "arguments": "Pmode, NEG, target, NULL_RTX, 0",
+          "function": "expand_simple_unop",
+          "line": 176
+        }
+      ],
+      "description": "Normalize signed pointer increments; distinguish exact32, static symbolic folding, word pointers and typed byte pointers. Full function retained; other type/cast branches not independently qualified.",
+      "line": 16128,
+      "sha256": "76f3c5b6290dd11dd7147b0f0731895cc3722d202d318d828388392f9c9dee7b"
+    },
+    "expand_adjust_byte_pointer_size": {
+      "body": "expand_adjust_byte_pointer_size (byte_size, target, op0, op1)\n     int byte_size;\n     rtx target;\n     rtx op0;\n     rtx op1;\n{\n  int bytes_per_word;\n  int shift;\n  int i;\n  rtx words, rem;\n  rtx loop_label, nonpos_label, neg_loop_label, done_label;\n\n  bytes_per_word = BITS_PER_WORD / byte_size;\n\n  /* This is the non-KL10up fallback for dynamic byte-pointer\n     adjustment.  KL10up targets use ADJBP instead.\n\n     For power-of-two byte counts per word, decompose the byte count N\n     as:\n\n       words = floor (N / bytes_per_word)\n       rem   = N mod bytes_per_word\n\n     using an arithmetic right shift and a low-bit mask.  This is also\n     correct for negative N in two's complement; for example, with\n     9-bit bytes, -1 becomes words = -1 and rem = 3, i.e. back one\n     word and then IBP forward three byte positions.\n\n     Non-power-of-two byte counts, such as 6-bit and 7-bit PDP-10 byte\n     pointers, cannot use a cheap shift/mask split.  Do those with a\n     correctness-first byte-step loop.  This avoids depending on IDIV\n     while the integer division patterns are still being stabilized.  */\n  switch (bytes_per_word)\n    {\n    case 2:\n      shift = 1;\n      break;\n    case 4:\n      shift = 2;\n      break;\n    default:\n      shift = 0;\n      break;\n    }\n\n  if (!target || !register_operand (target, Pmode)\n      || reg_overlap_mentioned_p (target, op1))\n    target = gen_reg_rtx (Pmode);\n\n  if (!general_operand (op0, Pmode))\n    op0 = force_reg (Pmode, op0);\n  if (!register_operand (op1, Pmode))\n    op1 = force_reg (Pmode, op1);\n\n  emit_move_insn (target, op0);\n\n  if (shift != 0)\n    {\n      words = gen_reg_rtx (Pmode);\n      rem = gen_reg_rtx (Pmode);\n      emit_move_insn (words, op1);\n      emit_move_insn (rem, op1);\n\n      emit_insn (gen_andsi3 (rem, rem, GEN_INT (bytes_per_word - 1)));\n      emit_insn (gen_ashrsi3_pointer (words, words, GEN_INT (shift)));\n      emit_insn (gen_addsi3 (target, target, words));\n\n      loop_label = gen_label_rtx ();\n      done_label = gen_label_rtx ();\n\n      emit_cmp_and_jump_insn_1 (rem, CONST0_RTX (SImode), SImode, EQ, 0,\n\t\t\t\tdone_label);\n      emit_label (loop_label);\n      pdp10_emit_ibp1 (target, target);\n      emit_insn (gen_addsi3 (rem, rem, constm1_rtx));\n      emit_cmp_and_jump_insn_1 (rem, CONST0_RTX (SImode), SImode, NE, 0,\n\t\t\t\tloop_label);\n      emit_label (done_label);\n\n      return target;\n    }\n\n  /* Slow but general fallback for 5-, 6-, and other non-power-of-two\n     byte counts per word.  Positive N is just N applications of IBP.\n\n     Negative N is implemented as repeated one-byte decrements.  A\n     single one-byte decrement is:\n       word address -= 1\n       IBP byte_pointer, repeated bytes_per_word - 1 times\n     which lands on the previous byte while preserving the byte-pointer\n     P/S fields.  */\n  rem = gen_reg_rtx (Pmode);\n  emit_move_insn (rem, op1);\n\n  loop_label = gen_label_rtx ();\n  nonpos_label = gen_label_rtx ();\n  neg_loop_label = gen_label_rtx ();\n  done_label = gen_label_rtx ();\n\n  emit_cmp_and_jump_insn_1 (rem, CONST0_RTX (SImode), SImode, LE, 0,\n\t\t\t    nonpos_label);\n\n  emit_label (loop_label);\n  pdp10_emit_ibp1 (target, target);\n  emit_insn (gen_addsi3 (rem, rem, constm1_rtx));\n  emit_cmp_and_jump_insn_1 (rem, CONST0_RTX (SImode), SImode, GT, 0,\n\t\t\t    loop_label);\n\n  emit_label (nonpos_label);\n  emit_cmp_and_jump_insn_1 (rem, CONST0_RTX (SImode), SImode, EQ, 0,\n\t\t\t    done_label);\n\n  emit_label (neg_loop_label);\n  emit_insn (gen_addsi3 (target, target, constm1_rtx));\n  for (i = 1; i < bytes_per_word; i++)\n    pdp10_emit_ibp1 (target, target);\n  emit_insn (gen_addsi3 (rem, rem, GEN_INT (1)));\n  emit_cmp_and_jump_insn_1 (rem, CONST0_RTX (SImode), SImode, LT, 0,\n\t\t\t    neg_loop_label);\n\n  emit_label (done_label);\n\n  return target;\n}",
+      "calls": [
+        {
+          "arguments": "byte_size, target, op0, op1",
+          "function": "expand_adjust_byte_pointer_size",
+          "line": 1
+        },
+        {
+          "arguments": "Pmode",
+          "function": "gen_reg_rtx",
+          "line": 48
+        },
+        {
+          "arguments": "Pmode, op0",
+          "function": "force_reg",
+          "line": 51
+        },
+        {
+          "arguments": "Pmode, op1",
+          "function": "force_reg",
+          "line": 53
+        },
+        {
+          "arguments": "target, op0",
+          "function": "emit_move_insn",
+          "line": 55
+        },
+        {
+          "arguments": "Pmode",
+          "function": "gen_reg_rtx",
+          "line": 59
+        },
+        {
+          "arguments": "Pmode",
+          "function": "gen_reg_rtx",
+          "line": 60
+        },
+        {
+          "arguments": "words, op1",
+          "function": "emit_move_insn",
+          "line": 61
+        },
+        {
+          "arguments": "rem, op1",
+          "function": "emit_move_insn",
+          "line": 62
+        },
+        {
+          "arguments": "gen_andsi3 (rem, rem, GEN_INT (bytes_per_word - 1))",
+          "function": "emit_insn",
+          "line": 64
+        },
+        {
+          "arguments": "rem, rem, GEN_INT (bytes_per_word - 1)",
+          "function": "gen_andsi3",
+          "line": 64
+        },
+        {
+          "arguments": "gen_ashrsi3_pointer (words, words, GEN_INT (shift))",
+          "function": "emit_insn",
+          "line": 65
+        },
+        {
+          "arguments": "words, words, GEN_INT (shift)",
+          "function": "gen_ashrsi3_pointer",
+          "line": 65
+        },
+        {
+          "arguments": "gen_addsi3 (target, target, words)",
+          "function": "emit_insn",
+          "line": 66
+        },
+        {
+          "arguments": "target, target, words",
+          "function": "gen_addsi3",
+          "line": 66
+        },
+        {
+          "arguments": "",
+          "function": "gen_label_rtx",
+          "line": 68
+        },
+        {
+          "arguments": "",
+          "function": "gen_label_rtx",
+          "line": 69
+        },
+        {
+          "arguments": "rem, CONST0_RTX (SImode), SImode, EQ, 0,\n\t\t\t\tdone_label",
+          "function": "emit_cmp_and_jump_insn_1",
+          "line": 71
+        },
+        {
+          "arguments": "loop_label",
+          "function": "emit_label",
+          "line": 73
+        },
+        {
+          "arguments": "target, target",
+          "function": "pdp10_emit_ibp1",
+          "line": 74
+        },
+        {
+          "arguments": "gen_addsi3 (rem, rem, constm1_rtx)",
+          "function": "emit_insn",
+          "line": 75
+        },
+        {
+          "arguments": "rem, rem, constm1_rtx",
+          "function": "gen_addsi3",
+          "line": 75
+        },
+        {
+          "arguments": "rem, CONST0_RTX (SImode), SImode, NE, 0,\n\t\t\t\tloop_label",
+          "function": "emit_cmp_and_jump_insn_1",
+          "line": 76
+        },
+        {
+          "arguments": "done_label",
+          "function": "emit_label",
+          "line": 78
+        },
+        {
+          "arguments": "Pmode",
+          "function": "gen_reg_rtx",
+          "line": 92
+        },
+        {
+          "arguments": "rem, op1",
+          "function": "emit_move_insn",
+          "line": 93
+        },
+        {
+          "arguments": "",
+          "function": "gen_label_rtx",
+          "line": 95
+        },
+        {
+          "arguments": "",
+          "function": "gen_label_rtx",
+          "line": 96
+        },
+        {
+          "arguments": "",
+          "function": "gen_label_rtx",
+          "line": 97
+        },
+        {
+          "arguments": "",
+          "function": "gen_label_rtx",
+          "line": 98
+        },
+        {
+          "arguments": "rem, CONST0_RTX (SImode), SImode, LE, 0,\n\t\t\t    nonpos_label",
+          "function": "emit_cmp_and_jump_insn_1",
+          "line": 100
+        },
+        {
+          "arguments": "loop_label",
+          "function": "emit_label",
+          "line": 103
+        },
+        {
+          "arguments": "target, target",
+          "function": "pdp10_emit_ibp1",
+          "line": 104
+        },
+        {
+          "arguments": "gen_addsi3 (rem, rem, constm1_rtx)",
+          "function": "emit_insn",
+          "line": 105
+        },
+        {
+          "arguments": "rem, rem, constm1_rtx",
+          "function": "gen_addsi3",
+          "line": 105
+        },
+        {
+          "arguments": "rem, CONST0_RTX (SImode), SImode, GT, 0,\n\t\t\t    loop_label",
+          "function": "emit_cmp_and_jump_insn_1",
+          "line": 106
+        },
+        {
+          "arguments": "nonpos_label",
+          "function": "emit_label",
+          "line": 109
+        },
+        {
+          "arguments": "rem, CONST0_RTX (SImode), SImode, EQ, 0,\n\t\t\t    done_label",
+          "function": "emit_cmp_and_jump_insn_1",
+          "line": 110
+        },
+        {
+          "arguments": "neg_loop_label",
+          "function": "emit_label",
+          "line": 113
+        },
+        {
+          "arguments": "gen_addsi3 (target, target, constm1_rtx)",
+          "function": "emit_insn",
+          "line": 114
+        },
+        {
+          "arguments": "target, target, constm1_rtx",
+          "function": "gen_addsi3",
+          "line": 114
+        },
+        {
+          "arguments": "target, target",
+          "function": "pdp10_emit_ibp1",
+          "line": 116
+        },
+        {
+          "arguments": "gen_addsi3 (rem, rem, GEN_INT (1))",
+          "function": "emit_insn",
+          "line": 117
+        },
+        {
+          "arguments": "rem, rem, GEN_INT (1)",
+          "function": "gen_addsi3",
+          "line": 117
+        },
+        {
+          "arguments": "rem, CONST0_RTX (SImode), SImode, LT, 0,\n\t\t\t    neg_loop_label",
+          "function": "emit_cmp_and_jump_insn_1",
+          "line": 118
+        },
+        {
+          "arguments": "done_label",
+          "function": "emit_label",
+          "line": 121
+        }
+      ],
+      "description": "Two/four bytes per word: signed floor quotient and mask remainder; other sizes: explicit positive/negative counted RTL loops; not hidden raw ADJBP.",
+      "line": 15133,
+      "sha256": "26303a1dc10630011a688ab28893e110ab72797aee058f66108f69952b7d0780"
+    },
+    "maybe_expand_ibp": {
+      "body": "maybe_expand_ibp (byte_size, op0, op1, increment)\n     int byte_size;\n     rtx op0;\n     rtx op1;\n     int increment;\n{\n  if (increment == 0)\n    return 1;\n\n  if (TARGET_KL10up && increment != 1)\n    return 0;\n\n  {\n    int bytes_per_word;\n    int addi, ibp;\n    int i;\n\n    bytes_per_word = BITS_PER_WORD / byte_size;\n\n    if (increment > 0)\n      addi = increment / bytes_per_word;\n    else\n      addi = (increment - bytes_per_word + 1) / bytes_per_word;\n    ibp = increment - bytes_per_word * addi;\n \n   if (addi != 0)\n      {\n        /* OP1 may be a constant local byte pointer.  Adding a whole-word\n           offset to such a pointer must adjust only the 18-bit Y address\n           field and must preserve the P,S selector bits.  A plain\n           plus_constant/gen_addsi3 on the full 36-bit constant can borrow\n           through the low address field and corrupt S, producing examples\n           like POINT 5,foo-1,35 from POINT 6,foo,35 plus -1. */\n        if (CONSTANT_P (op1) && pdp10_const_word36_byte_pointer_p (op1))\n          {\n            rtx base;\n            pdp10_word36 offset;\n            pdp10_word36 high;\n            pdp10_word36 addr;\n            rtx adjusted;\n\n            if (!pdp10_decompose_symbolic_word36 (op1, &base, &offset))\n              abort ();\n\n            high = offset & ~((pdp10_word36) ADDRESS_MASK);\n            addr = (offset + (pdp10_word36) addi) & (pdp10_word36) ADDRESS_MASK;\n            offset = (high | addr) & PDP10_WORD36_MASK;\n\n            if (base != NULL_RTX)\n              adjusted = gen_rtx_CONST (Pmode,\n                                        gen_rtx_PLUS (Pmode, base,\n                                                      pdp10_gen_word36_constant (offset)));\n            else\n              adjusted = pdp10_gen_word36_constant (offset);\n\n            emit_move_insn (op0, adjusted);\n          }\n        else\n          {\n            rtx tmp;\n\n            /* This is byte-pointer arithmetic, not plain integer\n               arithmetic.  A local PDP-10 byte pointer stores its byte\n               selector in the left half and the word address in the right\n               half.  A normal 36-bit ADDI/SUBI may borrow/carry through the\n               18-bit Y field and corrupt the P,S selector, e.g. turning\n               POINT 6,foo+1,35 plus -2 into POINT 5,foo-1,35.\n\n               Preserve OP0's left half, compute the adjusted right half in a\n               scratch register, then copy only that right half back.  */\n            if (!rtx_equal_p (op0, op1))\n              emit_move_insn (op0, op1);\n\n            tmp = gen_reg_rtx (Pmode);\n            emit_move_insn (tmp, op0);\n            emit_insn (gen_addsi3 (tmp, tmp, GEN_INT (addi)));\n            emit_insn (gen_HRR (op0, tmp));\n          }\n      }\n    else\n      {\n\tif (!reg_or_mem_operand (op1, Pmode))\n\t  op1 = force_reg (Pmode, op1);\n\tpdp10_emit_ibp1 (op0, op1);\n\tibp--;\n      }\n\n    for (i = 0; i < ibp; i++)\n      pdp10_emit_ibp1 (op0, op0);\n  }\n\n  return 1;\n}",
+      "calls": [
+        {
+          "arguments": "byte_size, op0, op1, increment",
+          "function": "maybe_expand_ibp",
+          "line": 1
+        },
+        {
+          "arguments": "op1",
+          "function": "pdp10_const_word36_byte_pointer_p",
+          "line": 34
+        },
+        {
+          "arguments": "op1, &base, &offset",
+          "function": "pdp10_decompose_symbolic_word36",
+          "line": 42
+        },
+        {
+          "arguments": "Pmode,\n                                        gen_rtx_PLUS (Pmode, base,\n                                                      pdp10_gen_word36_constant (offset))",
+          "function": "gen_rtx_CONST",
+          "line": 50
+        },
+        {
+          "arguments": "Pmode, base,\n                                                      pdp10_gen_word36_constant (offset)",
+          "function": "gen_rtx_PLUS",
+          "line": 51
+        },
+        {
+          "arguments": "offset",
+          "function": "pdp10_gen_word36_constant",
+          "line": 52
+        },
+        {
+          "arguments": "offset",
+          "function": "pdp10_gen_word36_constant",
+          "line": 54
+        },
+        {
+          "arguments": "op0, adjusted",
+          "function": "emit_move_insn",
+          "line": 56
+        },
+        {
+          "arguments": "op0, op1",
+          "function": "emit_move_insn",
+          "line": 72
+        },
+        {
+          "arguments": "Pmode",
+          "function": "gen_reg_rtx",
+          "line": 74
+        },
+        {
+          "arguments": "tmp, op0",
+          "function": "emit_move_insn",
+          "line": 75
+        },
+        {
+          "arguments": "gen_addsi3 (tmp, tmp, GEN_INT (addi))",
+          "function": "emit_insn",
+          "line": 76
+        },
+        {
+          "arguments": "tmp, tmp, GEN_INT (addi)",
+          "function": "gen_addsi3",
+          "line": 76
+        },
+        {
+          "arguments": "gen_HRR (op0, tmp)",
+          "function": "emit_insn",
+          "line": 77
+        },
+        {
+          "arguments": "op0, tmp",
+          "function": "gen_HRR",
+          "line": 77
+        },
+        {
+          "arguments": "Pmode, op1",
+          "function": "force_reg",
+          "line": 83
+        },
+        {
+          "arguments": "op0, op1",
+          "function": "pdp10_emit_ibp1",
+          "line": 84
+        },
+        {
+          "arguments": "op0, op0",
+          "function": "pdp10_emit_ibp1",
+          "line": 89
+        }
+      ],
+      "description": "Constant split into word adjustment and nonnegative IBPs; preserve symbolic Y and register RH when using addi path.",
+      "line": 15304,
+      "sha256": "3b8870c9c8ccc37a338dd68eb5442b6438ec7663bb37f5d6ba4ff6654a0e88e1"
+    },
+    "normalize_bitfield_mem": {
+      "body": "normalize_bitfield_mem (rtx *x, int *pos)\n{\n  rtx y;\n\n  if (GET_CODE (*x) != MEM)\n    return;\n\n  y = XEXP (*x, 0);\n  if (GET_CODE (y) == CONST)\n    y = XEXP (y, 0);\n\n  if (GET_CODE (y) == PLUS)\n    {\n      HOST_WIDE_INT i = INTVAL (XEXP (y, 1));\n      HOST_WIDE_INT j = i % UNITS_PER_WORD;\n\n      if (j != 0)\n\t{\n\t  if (j < 0)\n\t    j += UNITS_PER_WORD;\n\n\t  *x = gen_rtx_MEM (GET_MODE (*x), \n\t\t\t    plus_constant (XEXP (y, 0), i - j));\n\t  *pos += BITS_PER_UNIT * j;\n\t}\n    }\n}",
+      "calls": [
+        {
+          "arguments": "rtx *x, int *pos",
+          "function": "normalize_bitfield_mem",
+          "line": 1
+        },
+        {
+          "arguments": "GET_MODE (*x), \n\t\t\t    plus_constant (XEXP (y, 0), i - j)",
+          "function": "gen_rtx_MEM",
+          "line": 22
+        }
+      ],
+      "description": "Normalize constant byte offset with nonnegative remainder and add bit displacement.",
+      "line": 11084,
+      "sha256": "a2f36bc674a15bba02ce40e6bb0661651ff45f04f4736cb26e1c4c6767259b14"
+    },
+    "pdp10_const_logical_bit_pointer_p": {
+      "body": "pdp10_const_logical_bit_pointer_p (x)\n     rtx x;\n{\n  rtx base;\n  pdp10_word36 offset;\n  int ps;\n  int p;\n  int s;\n\n  if (TARGET_EXTENDED)\n    {\n      int tag;\n      long long addend;\n      if (pdp10_wide_global_reloc (x, &base, &tag, &addend))\n        return tag >= 1 && tag <= 044;\n    }\n\n  if (!pdp10_decompose_symbolic_word36 (x, &base, &offset)\n      || base == NULL_RTX)\n    return 0;\n\n  if (TARGET_EXTENDED)\n    return (offset >> 30) >= 1 && (offset >> 30) <= 044;\n  ps = (offset >> 24) & 07777;\n  if (ps >= 04600 || decode_ps (ps, &p, &s) != 0)\n    return 0;\n\n  return s == 1 && p >= 0 && p < BITS_PER_WORD;\n}",
+      "calls": [
+        {
+          "arguments": "x",
+          "function": "pdp10_const_logical_bit_pointer_p",
+          "line": 1
+        },
+        {
+          "arguments": "x, &base, &tag, &addend",
+          "function": "pdp10_wide_global_reloc",
+          "line": 14
+        },
+        {
+          "arguments": "x, &base, &offset",
+          "function": "pdp10_decompose_symbolic_word36",
+          "line": 18
+        }
+      ],
+      "description": "Local symbolic word decomposition and S=1 selector recognition; extended tags excluded.",
+      "line": 5826,
+      "sha256": "5cec689a7193b404af07560d4632d722e6e4d1678617640b5dc524fc365868f8"
+    },
+    "pdp10_emit_ibp1": {
+      "body": "pdp10_emit_ibp1 (op0, op1)\n     rtx op0;\n     rtx op1;\n{\n  if (GET_CODE (op0) == MEM)\n    {\n      rtx tmp;\n\n      if (!reg_or_mem_operand (op1, Pmode))\n\top1 = force_reg (Pmode, op1);\n\n      tmp = gen_reg_rtx (Pmode);\n      emit_move_insn (tmp, op1);\n      emit_insn (gen_IBP (tmp, tmp));\n      emit_move_insn (op0, tmp);\n      return;\n    }\n\n  emit_insn (gen_IBP (op0, op1));\n}",
+      "calls": [
+        {
+          "arguments": "op0, op1",
+          "function": "pdp10_emit_ibp1",
+          "line": 1
+        },
+        {
+          "arguments": "Pmode, op1",
+          "function": "force_reg",
+          "line": 10
+        },
+        {
+          "arguments": "Pmode",
+          "function": "gen_reg_rtx",
+          "line": 12
+        },
+        {
+          "arguments": "tmp, op1",
+          "function": "emit_move_insn",
+          "line": 13
+        },
+        {
+          "arguments": "gen_IBP (tmp, tmp)",
+          "function": "emit_insn",
+          "line": 14
+        },
+        {
+          "arguments": "tmp, tmp",
+          "function": "gen_IBP",
+          "line": 14
+        },
+        {
+          "arguments": "op0, tmp",
+          "function": "emit_move_insn",
+          "line": 15
+        },
+        {
+          "arguments": "gen_IBP (op0, op1)",
+          "function": "emit_insn",
+          "line": 19
+        },
+        {
+          "arguments": "op0, op1",
+          "function": "gen_IBP",
+          "line": 19
+        }
+      ],
+      "description": "If memory destination, materialize temp then tied IBP and store; otherwise gen_IBP.",
+      "line": 15280,
+      "sha256": "df63e3b50ea36215699a10cae5444998f26b5f5d6fac276a4453f7bf0f0e81f2"
+    },
+    "pdp10_expand_addbp3": {
+      "body": "pdp10_expand_addbp3 (type, target, op0, op1)\n     tree type;\n     rtx target;\n     rtx op0;\n     rtx op1;\n{\n  int byte_size = pdp10_bytesize (type);\n  int units_per_byte = (byte_size + BITS_PER_UNIT - 1) / BITS_PER_UNIT;\n\n  /* Generic ARRAY_REF expansion represents a dynamic short16 index as\n     INDEX * TYPE_SIZE_UNIT, i.e. INDEX * 2 in 9-bit C storage units.  The\n     PDP-10 byte-pointer adjuster below needs a count of 16-bit bytes instead.\n\n     Backend-specific packed ARRAY_REF lowering also calls this routine, but\n     passes its dynamic element index unscaled.  Normalize only the explicit\n     multiply/shift forms produced by the generic expander so those direct\n     packed paths remain unchanged.  */\n  if (byte_size == 16 && GET_CODE (op1) == MULT)\n    {\n      rtx a = XEXP (op1, 0);\n      rtx b = XEXP (op1, 1);\n\n      if (GET_CODE (b) == CONST_INT && INTVAL (b) == units_per_byte)\n        op1 = a;\n      else if (GET_CODE (a) == CONST_INT && INTVAL (a) == units_per_byte)\n        op1 = b;\n    }\n  else if (byte_size == 16 && GET_CODE (op1) == ASHIFT\n           && GET_CODE (XEXP (op1, 1)) == CONST_INT\n           && INTVAL (XEXP (op1, 1)) == 1)\n    op1 = XEXP (op1, 0);\n\n  /* Some constant pointer adjustments arrive from GCC already scaled in\n     addressable C storage units rather than PDP-10 byte-pointer units.  For\n     short16/short18, TYPE_SIZE_UNIT is 2 while one array element occupies\n     one PDP-10 byte.  Fold those constant multiples back to a PDP-10 byte\n     count before doing IBP/ADJBP decomposition.\n\n     Do not apply the same division blindly to dynamic OP1.  Dynamic ARRAY_REF\n     expansion for short18 fields such as p->h[i] reaches this routine with\n     OP1 as the element/byte index i, not as i * TYPE_SIZE_UNIT.  Shifting the\n     dynamic value here makes the later halfword decomposition shift it a\n     second time, so i=0 and i=1 address the same halfword.  The regression is\n     visible as h[0] being read back as h[1].  */\n  if (units_per_byte > 1 && GET_CODE (op1) == CONST_INT)\n    {\n      HOST_WIDE_INT n = INTVAL (op1);\n\n      /* GCC's PDP-10 subword address paths are not uniform here.\n\n         short18 direct address-taking has already been seen to reach this\n         routine as a PDP-10 byte count: &a[2] must advance two halfwords,\n         not one.  Keep the existing conservative rule for 18-bit\n         halfwords.\n\n         short16, however, reaches this path scaled in C storage units.\n         A short16 object is two 9-bit chars but one PDP-10 16-bit byte.\n         Leaving &a[1] as increment 2 makes the later bytes_per_word==2\n         decomposition treat it as one whole word instead of one IBP.  */\n      if (byte_size != 18)\n        {\n          if (n % units_per_byte == 0)\n            op1 = GEN_INT (n / units_per_byte);\n        }\n    }\n\n  return pdp10_expand_addbp_elements (type, target, op0, op1);\n}",
+      "calls": [
+        {
+          "arguments": "type, target, op0, op1",
+          "function": "pdp10_expand_addbp3",
+          "line": 1
+        },
+        {
+          "arguments": "type",
+          "function": "pdp10_bytesize",
+          "line": 7
+        },
+        {
+          "arguments": "type, target, op0, op1",
+          "function": "pdp10_expand_addbp_elements",
+          "line": 67
+        }
+      ],
+      "description": "Normalize explicit short16 scaled index forms and selected constant C-unit multiples; do not divide already element-scaled short18.",
+      "line": 15402,
+      "sha256": "4abebdc3f3ea42ca02f32fed662178820eea3b1fdc2c509b4d3acd046e7d3dc6"
+    },
+    "pdp10_expand_addbp_elements": {
+      "body": "pdp10_expand_addbp_elements (type, target, op0, op1)\n     tree type;\n     rtx target;\n     rtx op0;\n     rtx op1;\n{\n  int byte_size = pdp10_bytesize (type);\n  int exact32 = pdp10_exact32_type_p (type);\n  int logical_width = exact32 ? 32 : byte_size;\n\n  if (TARGET_EXTENDED && exact32)\n    return pdp10_global_exact32_add (op0, op1);\n  if (TARGET_EXTENDED && byte_size == 16)\n    return pdp10_global_exact16_add (op0, op1);\n\n  /* ushort16 pointers are self-describing at the KCC/GCC ABI boundary:\n     native objects use S=16, while non-byte-aligned packed arrays decay to\n     a continuous S=1 logical pointer.  A constant S=1 pointer is already\n     known to use the logical representation, so scale an exact16 element\n     step to sixteen one-bit pointer positions before generic byte-pointer\n     lowering can mistake it for one architectural 16-bit byte.  */\n  if ((byte_size == 16 || exact32)\n      && CONSTANT_P (op0)\n      && pdp10_const_logical_bit_pointer_p (op0))\n    {\n      rtx scaled;\n\n      if (GET_CODE (op1) == CONST_INT)\n        scaled = GEN_INT (INTVAL (op1) * logical_width);\n      else\n        {\n          if (!register_operand (op1, Pmode))\n            op1 = force_reg (Pmode, op1);\n          scaled = gen_reg_rtx (Pmode);\n          emit_insn (gen_mulsi3 (scaled, op1, GEN_INT (logical_width)));\n        }\n\n      {\n        rtx adjusted = gen_rtx_ADJBP (Pmode, op0, scaled);\n\n        /* Fold constant logical-pointer adjustments before recog.  The\n           non-KL10 raw ADJBP fallback intentionally accepts register/memory\n           bases; a symbolic S=1 pointer is better represented by the exact\n           adjusted POINT constant.  */\n        if (GET_CODE (scaled) == CONST_INT)\n          {\n            rtx folded = pdp10_simplify_unspec (adjusted, NULL_RTX);\n            if (folded != NULL_RTX)\n              return folded;\n          }\n\n        if (!target || !register_operand (target, Pmode)\n            || reg_overlap_mentioned_p (target, op1))\n          target = gen_reg_rtx (Pmode);\n        emit_insn (gen_rtx_SET (VOIDmode, target, adjusted));\n      }\n      return target;\n    }\n\n  /* For a reloaded pointer the representation is only known at run time.\n     Inspect S and select the physical element stride accordingly.  */\n  if ((byte_size == 16 || exact32) && !CONSTANT_P (op0))\n    {\n      rtx selector = gen_reg_rtx (Pmode);\n      rtx scaled;\n      rtx native_label = gen_label_rtx ();\n      rtx done_label = gen_label_rtx ();\n\n      /* Both S=1 and native S=16 branches must write the same result.\n         The native helper allocates a new register if TARGET aliases\n         OP0 (ADJBP needs the original pointer), and its return value\n         was previously ignored here.  Optimized in-place subtraction\n         then used the unmodified input pointer on the native branch.\n         Choose a non-overlapping result before splitting the paths.  */\n      if (!target || !register_operand (target, Pmode)\n          || reg_overlap_mentioned_p (target, op0)\n          || reg_overlap_mentioned_p (target, op1))\n        target = gen_reg_rtx (Pmode);\n      if (!register_operand (op0, Pmode))\n        op0 = force_reg (Pmode, op0);\n\n      emit_move_insn (selector, op0);\n      emit_insn (gen_lshrsi3 (selector, selector, GEN_INT (24)));\n      emit_insn (gen_andsi3 (selector, selector, GEN_INT (077)));\n      emit_cmp_and_jump_insn_1 (selector, GEN_INT (1), Pmode, NE, 0,\n                                native_label);\n\n      if (GET_CODE (op1) == CONST_INT)\n        scaled = GEN_INT (INTVAL (op1) * logical_width);\n      else\n        {\n          scaled = gen_reg_rtx (Pmode);\n          emit_insn (gen_mulsi3 (scaled, op1, GEN_INT (logical_width)));\n        }\n      if (!register_operand (scaled, Pmode) && GET_CODE (scaled) != CONST_INT)\n        scaled = force_reg (Pmode, scaled);\n      /* The S=1 branch is a *typed* bit-pointer adjustment.  Do not\n         emit a raw, untyped ADJBP here on pre-KL10 machines.  Its\n         assembler fallback hides a potentially unbounded reverse-IBP\n         search inside a single RTL SET.  The optimizer can speculate\n         that nominally side-effect-free SET ahead of this branch,\n         executing the search even when OP0 is a native S=16 pointer.\n\n         Emit the real one-bit arithmetic as RTL instead.  In particular,\n         constant offsets divisible by 36 become direct right-half word\n         adjustments, preserving the P/S selector without a byte loop.\n         Dynamic offsets use the existing explicit RTL loop, whose\n         control flow remains visible to the optimizer.  */\n      if (TARGET_KL10up)\n        emit_insn (gen_rtx_SET (VOIDmode, target,\n                                gen_rtx_ADJBP (Pmode, op0, scaled)));\n      else if (GET_CODE (scaled) == CONST_INT\n               && (HOST_WIDE_INT) (int) INTVAL (scaled)\n                  == INTVAL (scaled))\n        {\n          if (INTVAL (scaled) == 0)\n            emit_move_insn (target, op0);\n          else if (!maybe_expand_ibp (1, target, op0,\n                                      (int) INTVAL (scaled)))\n            abort ();\n        }\n      else\n        /* The constant IBP helper takes a host int.  Larger PDP-10\n           counts must retain their full width in the general RTL\n           adjustment rather than silently truncating on the host.  */\n        expand_adjust_byte_pointer_size (1, target, op0, scaled);\n      emit_jump_insn (gen_jump (done_label));\n      emit_barrier ();\n\n      emit_label (native_label);\n      if (exact32)\n        emit_insn (gen_addsi3 (target, op0, force_reg (Pmode, op1)));\n      else\n        pdp10_expand_addbp_units (byte_size, target, op0, op1);\n      emit_label (done_label);\n      return target;\n    }\n\n  return pdp10_expand_addbp_units (byte_size, target, op0, op1);\n}",
+      "calls": [
+        {
+          "arguments": "type, target, op0, op1",
+          "function": "pdp10_expand_addbp_elements",
+          "line": 1
+        },
+        {
+          "arguments": "type",
+          "function": "pdp10_bytesize",
+          "line": 7
+        },
+        {
+          "arguments": "type",
+          "function": "pdp10_exact32_type_p",
+          "line": 8
+        },
+        {
+          "arguments": "op0, op1",
+          "function": "pdp10_global_exact32_add",
+          "line": 12
+        },
+        {
+          "arguments": "op0, op1",
+          "function": "pdp10_global_exact16_add",
+          "line": 14
+        },
+        {
+          "arguments": "op0",
+          "function": "pdp10_const_logical_bit_pointer_p",
+          "line": 24
+        },
+        {
+          "arguments": "Pmode, op1",
+          "function": "force_reg",
+          "line": 33
+        },
+        {
+          "arguments": "Pmode",
+          "function": "gen_reg_rtx",
+          "line": 34
+        },
+        {
+          "arguments": "gen_mulsi3 (scaled, op1, GEN_INT (logical_width))",
+          "function": "emit_insn",
+          "line": 35
+        },
+        {
+          "arguments": "scaled, op1, GEN_INT (logical_width)",
+          "function": "gen_mulsi3",
+          "line": 35
+        },
+        {
+          "arguments": "Pmode, op0, scaled",
+          "function": "gen_rtx_ADJBP",
+          "line": 39
+        },
+        {
+          "arguments": "adjusted, NULL_RTX",
+          "function": "pdp10_simplify_unspec",
+          "line": 47
+        },
+        {
+          "arguments": "Pmode",
+          "function": "gen_reg_rtx",
+          "line": 54
+        },
+        {
+          "arguments": "gen_rtx_SET (VOIDmode, target, adjusted)",
+          "function": "emit_insn",
+          "line": 55
+        },
+        {
+          "arguments": "VOIDmode, target, adjusted",
+          "function": "gen_rtx_SET",
+          "line": 55
+        },
+        {
+          "arguments": "Pmode",
+          "function": "gen_reg_rtx",
+          "line": 64
+        },
+        {
+          "arguments": "",
+          "function": "gen_label_rtx",
+          "line": 66
+        },
+        {
+          "arguments": "",
+          "function": "gen_label_rtx",
+          "line": 67
+        },
+        {
+          "arguments": "Pmode",
+          "function": "gen_reg_rtx",
+          "line": 78
+        },
+        {
+          "arguments": "Pmode, op0",
+          "function": "force_reg",
+          "line": 80
+        },
+        {
+          "arguments": "selector, op0",
+          "function": "emit_move_insn",
+          "line": 82
+        },
+        {
+          "arguments": "gen_lshrsi3 (selector, selector, GEN_INT (24))",
+          "function": "emit_insn",
+          "line": 83
+        },
+        {
+          "arguments": "selector, selector, GEN_INT (24)",
+          "function": "gen_lshrsi3",
+          "line": 83
+        },
+        {
+          "arguments": "gen_andsi3 (selector, selector, GEN_INT (077))",
+          "function": "emit_insn",
+          "line": 84
+        },
+        {
+          "arguments": "selector, selector, GEN_INT (077)",
+          "function": "gen_andsi3",
+          "line": 84
+        },
+        {
+          "arguments": "selector, GEN_INT (1), Pmode, NE, 0,\n                                native_label",
+          "function": "emit_cmp_and_jump_insn_1",
+          "line": 85
+        },
+        {
+          "arguments": "Pmode",
+          "function": "gen_reg_rtx",
+          "line": 92
+        },
+        {
+          "arguments": "gen_mulsi3 (scaled, op1, GEN_INT (logical_width))",
+          "function": "emit_insn",
+          "line": 93
+        },
+        {
+          "arguments": "scaled, op1, GEN_INT (logical_width)",
+          "function": "gen_mulsi3",
+          "line": 93
+        },
+        {
+          "arguments": "Pmode, scaled",
+          "function": "force_reg",
+          "line": 96
+        },
+        {
+          "arguments": "gen_rtx_SET (VOIDmode, target,\n                                gen_rtx_ADJBP (Pmode, op0, scaled))",
+          "function": "emit_insn",
+          "line": 110
+        },
+        {
+          "arguments": "VOIDmode, target,\n                                gen_rtx_ADJBP (Pmode, op0, scaled)",
+          "function": "gen_rtx_SET",
+          "line": 110
+        },
+        {
+          "arguments": "Pmode, op0, scaled",
+          "function": "gen_rtx_ADJBP",
+          "line": 111
+        },
+        {
+          "arguments": "target, op0",
+          "function": "emit_move_insn",
+          "line": 117
+        },
+        {
+          "arguments": "1, target, op0,\n                                      (int) INTVAL (scaled)",
+          "function": "maybe_expand_ibp",
+          "line": 118
+        },
+        {
+          "arguments": "1, target, op0, scaled",
+          "function": "expand_adjust_byte_pointer_size",
+          "line": 126
+        },
+        {
+          "arguments": "gen_jump (done_label)",
+          "function": "emit_jump_insn",
+          "line": 127
+        },
+        {
+          "arguments": "done_label",
+          "function": "gen_jump",
+          "line": 127
+        },
+        {
+          "arguments": "",
+          "function": "emit_barrier",
+          "line": 128
+        },
+        {
+          "arguments": "native_label",
+          "function": "emit_label",
+          "line": 130
+        },
+        {
+          "arguments": "gen_addsi3 (target, op0, force_reg (Pmode, op1))",
+          "function": "emit_insn",
+          "line": 132
+        },
+        {
+          "arguments": "target, op0, force_reg (Pmode, op1)",
+          "function": "gen_addsi3",
+          "line": 132
+        },
+        {
+          "arguments": "Pmode, op1",
+          "function": "force_reg",
+          "line": 132
+        },
+        {
+          "arguments": "byte_size, target, op0, op1",
+          "function": "pdp10_expand_addbp_units",
+          "line": 134
+        },
+        {
+          "arguments": "done_label",
+          "function": "emit_label",
+          "line": 135
+        },
+        {
+          "arguments": "byte_size, target, op0, op1",
+          "function": "pdp10_expand_addbp_units",
+          "line": 139
+        }
+      ],
+      "description": "Constant S=1 exact16/32 scale by logical width, fold constant UNSPEC or emit raw signed ADJBP; runtime S selection emits typed one-bit arithmetic or native word/byte adjustment with common nonoverlapping result.",
+      "line": 15882,
+      "sha256": "1ba4a538054370e95d02d06a9b283e2c3e8b00506561acb284ee3093f2eba173"
+    },
+    "pdp10_expand_addbp_units": {
+      "body": "pdp10_expand_addbp_units (byte_size, target, op0, op1)\n     int byte_size;\n     rtx target;\n     rtx op0;\n     rtx op1;\n{\n  int bytes_per_word = BITS_PER_WORD / byte_size;\n  HOST_WIDE_INT increment;\n\n  /* First, try to use ADDI or SUBI.  On KS10/KL10-class machines,\n     prefer ADJBP for non-one byte-pointer increments, even when the\n     increment is a whole number of PDP-10 words.  Adding to the word\n     address part of a byte pointer is only a local optimization; ADJBP\n     is the canonical and fully general byte-pointer operation there.  */\n  if (GET_CODE (op1) == CONST_INT)\n    {\n      increment = INTVAL (op1);\n\n      if (TARGET_EXTENDED && VALID_OWGBP_SELECTOR_BYTE_SIZE_P (byte_size)\n          && CONSTANT_P (op0))\n        {\n          rtx base;\n          int tag;\n          long long address;\n          if (pdp10_global_reloc_parts (op0, &base, &tag, &address)\n              && (increment <= -01000000 || increment >= 01000000\n                  || address <= -01000000 || address >= 01000000))\n            {\n              rtx folded = pdp10_global_native_symbolic_add\n                (op0, increment, byte_size);\n              if (folded) return folded;\n            }\n        }\n\n      if (!(TARGET_KL10up && increment != 0 && increment != 1)\n\t  && increment % bytes_per_word == 0)\n\t{\n\t  int n = increment / bytes_per_word;\n\t  if (CONSTANT_P (op0))\n\t    {\n\t      /* OP0 may be a symbolic local byte pointer.  Adjusting a\n\t         whole-word byte-pointer increment must change only the Y\n\t         address field.  A plain plus_constant on the whole 36-bit\n\t         byte pointer can borrow into the P/S field for negative\n\t         offsets, corrupting e.g. POINT 6,foo,35 + -1 into\n\t         POINT 5,foo-1,35.  */\n\t      if (pdp10_const_word36_byte_pointer_p (op0))\n\t        {\n\t          rtx base;\n\t          pdp10_word36 offset;\n\t          pdp10_word36 high;\n\t          pdp10_word36 addr;\n\n\t          if (!pdp10_decompose_symbolic_word36 (op0, &base, &offset))\n\t            abort ();\n\n\t          high = offset & ~((pdp10_word36) ADDRESS_MASK);\n\t          addr = (offset + (pdp10_word36) n) & (pdp10_word36) ADDRESS_MASK;\n\t          offset = (high | addr) & PDP10_WORD36_MASK;\n\n\t          return base != NULL_RTX\n\t            ? pdp10_plus_constant_word36 (base, offset)\n\t            : pdp10_gen_word36_constant (offset);\n\t        }\n\t      return plus_constant (op0, n);\n\t    }\n\t  else\n\t    emit_insn (gen_addsi3 (target, op0, GEN_INT (n)));\n\t  return target;\n\t}\n\n      /* Second, try to use IBP.  For KS10/KL10 this deliberately\n\t accepts only the single-byte case; larger constant adjustments\n\t fall through to ADJBP below.  */\n      if (maybe_expand_ibp (byte_size, target, op0, increment))\n\treturn target;\n    }\n\n  /* If we get here, either the increment is not a constant, or a\n     sequence of IBP instructions is too costly.  */\n\n  if (TARGET_KL10up)\n    {\n      if (target == op0)\n\ttarget = gen_reg_rtx (Pmode);\n      else\n\ttarget = force_reg (Pmode, target);\n      if (!general_operand (op1, Pmode))\n\top1 = force_reg (Pmode, op1);\n      emit_move_insn (target, op1);\n      if (!general_operand (op0, Pmode))\n\top0 = force_reg (Pmode, op0);\n      emit_insn (gen_ADJBP (target, op0, target));\n      return target;\n    }\n  else\n    {\n      /* Emit sequence to adjust a byte pointer without ADJBP.  */\n      return expand_adjust_byte_pointer_size (byte_size, target, op0, op1);\n    }\n}",
+      "calls": [
+        {
+          "arguments": "byte_size, target, op0, op1",
+          "function": "pdp10_expand_addbp_units",
+          "line": 1
+        },
+        {
+          "arguments": "op0, &base, &tag, &address",
+          "function": "pdp10_global_reloc_parts",
+          "line": 25
+        },
+        {
+          "arguments": "op0, increment, byte_size",
+          "function": "pdp10_global_native_symbolic_add",
+          "line": 29
+        },
+        {
+          "arguments": "op0",
+          "function": "pdp10_const_word36_byte_pointer_p",
+          "line": 47
+        },
+        {
+          "arguments": "op0, &base, &offset",
+          "function": "pdp10_decompose_symbolic_word36",
+          "line": 54
+        },
+        {
+          "arguments": "base, offset",
+          "function": "pdp10_plus_constant_word36",
+          "line": 62
+        },
+        {
+          "arguments": "offset",
+          "function": "pdp10_gen_word36_constant",
+          "line": 63
+        },
+        {
+          "arguments": "gen_addsi3 (target, op0, GEN_INT (n))",
+          "function": "emit_insn",
+          "line": 68
+        },
+        {
+          "arguments": "target, op0, GEN_INT (n)",
+          "function": "gen_addsi3",
+          "line": 68
+        },
+        {
+          "arguments": "byte_size, target, op0, increment",
+          "function": "maybe_expand_ibp",
+          "line": 75
+        },
+        {
+          "arguments": "Pmode",
+          "function": "gen_reg_rtx",
+          "line": 85
+        },
+        {
+          "arguments": "Pmode, target",
+          "function": "force_reg",
+          "line": 87
+        },
+        {
+          "arguments": "Pmode, op1",
+          "function": "force_reg",
+          "line": 89
+        },
+        {
+          "arguments": "target, op1",
+          "function": "emit_move_insn",
+          "line": 90
+        },
+        {
+          "arguments": "Pmode, op0",
+          "function": "force_reg",
+          "line": 92
+        },
+        {
+          "arguments": "gen_ADJBP (target, op0, target)",
+          "function": "emit_insn",
+          "line": 93
+        },
+        {
+          "arguments": "target, op0, target",
+          "function": "gen_ADJBP",
+          "line": 93
+        },
+        {
+          "arguments": "byte_size, target, op0, op1",
+          "function": "expand_adjust_byte_pointer_size",
+          "line": 99
+        }
+      ],
+      "description": "Constant whole-word symbolic Y update or ordinary ADD; try small IBP decomposition; otherwise typed pre-KL10 fallback.",
+      "line": 16024,
+      "sha256": "497fa3a10fe7765e9b095440d0060e4810ccaef22962b99a460950968f28fbef"
+    },
+    "pdp10_expand_dmove": {
+      "body": "pdp10_expand_dmove (destination, source)\n     rtx destination;\n     rtx source;\n{\n  rtx destination0, destination1;\n  rtx source0, source1;\n  enum machine_mode mode0 = SImode;\n  enum machine_mode mode1 = SImode;\n\n  /* Many moves can be done in a single RTX insn that expands to two\n     machine instructions.  Non-KI10 targets, however, lower DImode\n     memory moves as two ordinary word moves using %Z for the second\n     word.  That requires an offsettable memory operand.  If reload has\n     produced a legitimate but non-offsettable address such as\n     SYMBOL(REG), split the double move here so each word gets its own\n     normal SImode address.  */\n  if ((GET_CODE (destination) != MEM\n       || (GET_CODE (XEXP (destination, 0)) != MEM\n\t   && offsettable_memref_p (destination)))\n      && (GET_CODE (source) != MEM\n\t  || (GET_CODE (XEXP (source, 0)) != MEM\n\t      && offsettable_memref_p (source))))\n    return 0;\n\n  if (GET_CODE (destination) == MEM)\n    {\n      destination0 = gen_rtx_MEM (mode0, XEXP (destination, 0));\n      destination1 = gen_rtx_MEM (mode1,\n\t\t\t\t  plus_constant (XEXP (destination, 0), 1));\n    }\n  else\n    {\n      destination0 = gen_rtx_SUBREG (mode0, destination, 0);\n      destination1 = gen_rtx_SUBREG (mode1, destination, UNITS_PER_WORD);\n    }\n\n  if (GET_CODE (source) == CONST_INT || GET_CODE (source) == CONST_DOUBLE)\n    {\n      unsigned HOST_WIDE_INT high, low;\n\n      if (GET_CODE (source) == CONST_INT\n\t  || (GET_CODE (source) == CONST_DOUBLE\n\t      && GET_MODE (source) == VOIDmode))\n\tpdp10_split_integer_double (source, &high, &low);\n      else\n\t{\n\t  REAL_VALUE_TYPE r;\n\t  long y[3];\n\n\t  REAL_VALUE_FROM_CONST_DOUBLE (r, source);\n\t  REAL_VALUE_TO_TARGET_DOUBLE (r, y);\n\n\t  high = (((HOST_WIDE_INT)y[0] << 4)\n\t\t  + (HOST_WIDE_INT)((y[1] >> 28) & 0xfUL));\n\t  low = ((((HOST_WIDE_INT)y[1] << 8) & (HOST_WIDE_INT) PDP10_WORD36_MASK)\n\t\t + (HOST_WIDE_INT)((y[2] >> 24) & 0xffUL));\n\t}\n\n      source0 = gen_int_mode (high, SImode);\n      source1 = gen_int_mode (low, SImode);\n    }\n  else if (GET_CODE (source) == MEM)\n    {\n      source0 = gen_rtx_MEM (mode0, XEXP (source, 0));\n      source1 = gen_rtx_MEM (mode1,\n\t\t\t     plus_constant (XEXP (source, 0), 1));\n    }\n  else\n    {\n      if (GET_CODE (destination0) == SUBREG)\n\tabort (); /*return 0;*/\n      source0 = gen_rtx_SUBREG (mode0, source, 0);\n      source1 = gen_rtx_SUBREG (mode1, source, 4);\n    }\n\n  /* Reload may allocate the input address to the high destination AC\n     when reloading a tied DI/DF operand.  Do not destroy that address\n     before evaluating the second source word.  Decide here, while\n     the two scalar moves still describe a single pair transfer. */\n  if (pdp10_pair_load_low_first_v14 (destination, source))\n    {\n      emit_move_insn (destination1, source1);\n      emit_move_insn (destination0, source0);\n    }\n  else\n    {\n      emit_move_insn (destination0, source0);\n      emit_move_insn (destination1, source1);\n    }\n\n  return 1;\n}",
+      "calls": [
+        {
+          "arguments": "destination, source",
+          "function": "pdp10_expand_dmove",
+          "line": 1
+        },
+        {
+          "arguments": "mode0, XEXP (destination, 0)",
+          "function": "gen_rtx_MEM",
+          "line": 27
+        },
+        {
+          "arguments": "mode1,\n\t\t\t\t  plus_constant (XEXP (destination, 0), 1)",
+          "function": "gen_rtx_MEM",
+          "line": 28
+        },
+        {
+          "arguments": "mode0, destination, 0",
+          "function": "gen_rtx_SUBREG",
+          "line": 33
+        },
+        {
+          "arguments": "mode1, destination, UNITS_PER_WORD",
+          "function": "gen_rtx_SUBREG",
+          "line": 34
+        },
+        {
+          "arguments": "source, &high, &low",
+          "function": "pdp10_split_integer_double",
+          "line": 44
+        },
+        {
+          "arguments": "high, SImode",
+          "function": "gen_int_mode",
+          "line": 59
+        },
+        {
+          "arguments": "low, SImode",
+          "function": "gen_int_mode",
+          "line": 60
+        },
+        {
+          "arguments": "mode0, XEXP (source, 0)",
+          "function": "gen_rtx_MEM",
+          "line": 64
+        },
+        {
+          "arguments": "mode1,\n\t\t\t     plus_constant (XEXP (source, 0), 1)",
+          "function": "gen_rtx_MEM",
+          "line": 65
+        },
+        {
+          "arguments": "mode0, source, 0",
+          "function": "gen_rtx_SUBREG",
+          "line": 72
+        },
+        {
+          "arguments": "mode1, source, 4",
+          "function": "gen_rtx_SUBREG",
+          "line": 73
+        },
+        {
+          "arguments": "destination, source",
+          "function": "pdp10_pair_load_low_first_v14",
+          "line": 80
+        },
+        {
+          "arguments": "destination1, source1",
+          "function": "emit_move_insn",
+          "line": 82
+        },
+        {
+          "arguments": "destination0, source0",
+          "function": "emit_move_insn",
+          "line": 83
+        },
+        {
+          "arguments": "destination0, source0",
+          "function": "emit_move_insn",
+          "line": 87
+        },
+        {
+          "arguments": "destination1, source1",
+          "function": "emit_move_insn",
+          "line": 88
+        }
+      ],
+      "description": "Retain offsettable pairs; split nonoffsettable/indirect memory into SI components, integer or DF constants into physical words; order low first if high destination overlaps source address.",
+      "line": 13758,
+      "sha256": "eca34806bc7fdfc6f2fc41084954c67d8f540b40d66c6c8ac26e918a81928851"
+    },
+    "pdp10_expand_extv": {
+      "body": "pdp10_expand_extv (operands)\n     rtx *operands;\n{\n  int len = INTVAL (operands[2]);\n  int pos = INTVAL (operands[3]);\n  rtx op1 = copy_rtx (operands[1]);\n\n  if (len == 18 && (pos == 0 || pos == 18))\n    return 0;\n\n  if (GET_CODE (op1) == MEM)\n    normalize_bitfield_mem (&op1, &pos);\n  PUT_MODE (op1, SImode);\n\n  if (len == 32 && pos == 0)\n    {\n      expand_extv_32++;\n      emit_move_insn (operands[0], op1);\n      emit_insn (gen_ashrsi3 (operands[0], operands[0], GEN_INT (4)));\n      return 1;\n    }\n\n  return 0;\n}",
+      "calls": [
+        {
+          "arguments": "operands",
+          "function": "pdp10_expand_extv",
+          "line": 1
+        },
+        {
+          "arguments": "&op1, &pos",
+          "function": "normalize_bitfield_mem",
+          "line": 12
+        },
+        {
+          "arguments": "operands[0], op1",
+          "function": "emit_move_insn",
+          "line": 18
+        },
+        {
+          "arguments": "gen_ashrsi3 (operands[0], operands[0], GEN_INT (4))",
+          "function": "emit_insn",
+          "line": 19
+        },
+        {
+          "arguments": "operands[0], operands[0], GEN_INT (4)",
+          "function": "gen_ashrsi3",
+          "line": 19
+        }
+      ],
+      "description": "Halfword decline; normalize memory; 32-bit high field MOVE/ASH; otherwise leave SIGN_EXTRACT.",
+      "line": 11054,
+      "sha256": "572acef9f50644c7a988ebd8f274100be5b081a8f7d0b0d7234e381132add26c"
+    },
+    "pdp10_expand_extzv": {
+      "body": "pdp10_expand_extzv (operands)\n     rtx *operands;\n{\n  rtx op1 = copy_rtx (operands[1]);\n  int len = INTVAL (operands[2]);\n  int pos = INTVAL (operands[3]);\n\n  PUT_MODE (op1, SImode);\n\n  if (pos == 0) /* && len == 32) */\n    {\n      rtx temp = gen_reg_rtx (SImode);\n      if (len == 32)\n\texpand_extzv_32++;\n      emit_move_insn (temp, op1);\n      emit_insn (gen_lshrsi3 (temp, temp, GEN_INT (BITS_PER_WORD - len)));\n      emit_move_insn (operands[0], temp);\n      return 1;\n    }\n  else if (pos + len == BITS_PER_WORD)\n    {\n      HOST_WIDE_INT mask = ((HOST_WIDE_INT) 1 << len) - 1;\n      emit_move_insn (operands[0], op1);\n      emit_insn (gen_andsi3 (operands[0], operands[0],\n\t\t\t     gen_int_mode (mask, SImode)));\n      return 1;\n    }\n\n  return 0;\n}",
+      "calls": [
+        {
+          "arguments": "operands",
+          "function": "pdp10_expand_extzv",
+          "line": 1
+        },
+        {
+          "arguments": "SImode",
+          "function": "gen_reg_rtx",
+          "line": 12
+        },
+        {
+          "arguments": "temp, op1",
+          "function": "emit_move_insn",
+          "line": 15
+        },
+        {
+          "arguments": "gen_lshrsi3 (temp, temp, GEN_INT (BITS_PER_WORD - len))",
+          "function": "emit_insn",
+          "line": 16
+        },
+        {
+          "arguments": "temp, temp, GEN_INT (BITS_PER_WORD - len)",
+          "function": "gen_lshrsi3",
+          "line": 16
+        },
+        {
+          "arguments": "operands[0], temp",
+          "function": "emit_move_insn",
+          "line": 17
+        },
+        {
+          "arguments": "operands[0], op1",
+          "function": "emit_move_insn",
+          "line": 23
+        },
+        {
+          "arguments": "gen_andsi3 (operands[0], operands[0],\n\t\t\t     gen_int_mode (mask, SImode))",
+          "function": "emit_insn",
+          "line": 24
+        },
+        {
+          "arguments": "operands[0], operands[0],\n\t\t\t     gen_int_mode (mask, SImode)",
+          "function": "gen_andsi3",
+          "line": 24
+        },
+        {
+          "arguments": "mask, SImode",
+          "function": "gen_int_mode",
+          "line": 25
+        }
+      ],
+      "description": "High field MOVE/LSH; low field MOVE/AND; interior extraction left to MD.",
+      "line": 11020,
+      "sha256": "8b940a39fa808a8bec07cca75fe7970aa09bfca9f99c8b47aac837a738f9c44b"
+    },
+    "pdp10_expand_packed_parm_byte_load": {
+      "body": "pdp10_expand_packed_parm_byte_load (dst, src)\n     rtx dst;\n     rtx src;\n{\n  int pos = pdp10_packed_parm_byte_position (src);\n  rtx word;\n\n  if (pos < 0)\n    return 0;\n\n  word = gen_rtx_MEM (SImode, copy_rtx (XEXP (src, 0)));\n  set_mem_align (word, BITS_PER_WORD);\n  MEM_VOLATILE_P (word) = MEM_VOLATILE_P (src);\n  if (TREE_UNSIGNED (TREE_TYPE (MEM_EXPR (src))))\n    emit_insn (gen_extzv (dst, word, GEN_INT (BITS_PER_UNIT),\n                          GEN_INT (pos)));\n  else\n    emit_insn (gen_extv (dst, word, GEN_INT (BITS_PER_UNIT),\n                         GEN_INT (pos)));\n  return 1;\n}",
+      "calls": [
+        {
+          "arguments": "dst, src",
+          "function": "pdp10_expand_packed_parm_byte_load",
+          "line": 1
+        },
+        {
+          "arguments": "src",
+          "function": "pdp10_packed_parm_byte_position",
+          "line": 5
+        },
+        {
+          "arguments": "SImode, copy_rtx (XEXP (src, 0))",
+          "function": "gen_rtx_MEM",
+          "line": 11
+        },
+        {
+          "arguments": "gen_extzv (dst, word, GEN_INT (BITS_PER_UNIT),\n                          GEN_INT (pos))",
+          "function": "emit_insn",
+          "line": 15
+        },
+        {
+          "arguments": "dst, word, GEN_INT (BITS_PER_UNIT),\n                          GEN_INT (pos)",
+          "function": "gen_extzv",
+          "line": 15
+        },
+        {
+          "arguments": "gen_extv (dst, word, GEN_INT (BITS_PER_UNIT),\n                         GEN_INT (pos))",
+          "function": "emit_insn",
+          "line": 18
+        },
+        {
+          "arguments": "dst, word, GEN_INT (BITS_PER_UNIT),\n                         GEN_INT (pos)",
+          "function": "gen_extv",
+          "line": 18
+        }
+      ],
+      "description": "Build containing-word SI MEM, conservative alias identity and preserved volatility; dispatch signed/unsigned extract.",
+      "line": 12889,
+      "sha256": "f87c27f9b1f5fa7a84bfb6908f58808885e3532170652613962a81ad56c8a95c"
+    },
+    "pdp10_frame_address_p": {
+      "body": "pdp10_frame_address_p (x)\n     rtx x;\n{\n  switch (GET_CODE (x))\n    {\n    case REG:\n      {\n\tunsigned int regno = REGNO (x);\n\n\t/* REGNO_PTR_FRAME_P does not include the real stack pointer on\n\t   this GCC, but stack slots have been eliminated to SP by the\n\t   time the old peephole pass and final output see them.  Accept\n\t   both the real frame/stack registers and the virtual frame\n\t   registers used before elimination.  */\n\treturn regno == STACK_POINTER_REGNUM\n\t       || regno == HARD_FRAME_POINTER_REGNUM\n\t       || regno == FRAME_POINTER_REGNUM\n\t       || regno == ARG_POINTER_REGNUM\n\t       || REGNO_PTR_FRAME_P (regno);\n      }\n\n    case SUBREG:\n      return pdp10_frame_address_p (SUBREG_REG (x));\n\n    case ADDRESSOF:\n      if (GET_CODE (XEXP (x, 0)) == MEM)\n\treturn pdp10_frame_address_p (XEXP (XEXP (x, 0), 0));\n\n      /* ADDRESSOF of a register pseudo denotes an automatic object that\n\t GCC has kept in a pseudo until the addressof pass assigns its stack\n\t slot.  Treat it as frame-based now: burying the ADDRESSOF inside a\n\t PDP-10 literal byte-pointer CONST prevents the addressof/frame\n\t elimination passes from rewriting it and eventually leaks <fp> into\n\t final assembly.  */\n      if (GET_CODE (XEXP (x, 0)) == REG)\n\treturn 1;\n\n      return pdp10_frame_address_p (XEXP (x, 0));\n\n    case PLUS:\n      return pdp10_frame_address_p (XEXP (x, 0))\n\t     || pdp10_frame_address_p (XEXP (x, 1));\n\n    case CONST:\n      x = XEXP (x, 0);\n      if (GET_CODE (x) == PLUS)\n\treturn pdp10_frame_address_p (XEXP (x, 0))\n\t       || pdp10_frame_address_p (XEXP (x, 1));\n      return 0;\n\n    default:\n      return 0;\n    }\n}",
+      "calls": [
+        {
+          "arguments": "x",
+          "function": "pdp10_frame_address_p",
+          "line": 1
+        },
+        {
+          "arguments": "SUBREG_REG (x)",
+          "function": "pdp10_frame_address_p",
+          "line": 23
+        },
+        {
+          "arguments": "XEXP (XEXP (x, 0), 0)",
+          "function": "pdp10_frame_address_p",
+          "line": 27
+        },
+        {
+          "arguments": "XEXP (x, 0)",
+          "function": "pdp10_frame_address_p",
+          "line": 38
+        },
+        {
+          "arguments": "XEXP (x, 0)",
+          "function": "pdp10_frame_address_p",
+          "line": 41
+        },
+        {
+          "arguments": "XEXP (x, 1)",
+          "function": "pdp10_frame_address_p",
+          "line": 42
+        },
+        {
+          "arguments": "XEXP (x, 0)",
+          "function": "pdp10_frame_address_p",
+          "line": 47
+        },
+        {
+          "arguments": "XEXP (x, 1)",
+          "function": "pdp10_frame_address_p",
+          "line": 48
+        }
+      ],
+      "description": "Classify real/virtual frame, argument and stack pointer addresses.",
+      "line": 7392,
+      "sha256": "bc2ad41fc77a9b0430f3ea51e9f8d27ed06b5ec307089c66e51a89b4506e439c"
+    },
+    "pdp10_packed_parm_byte_position": {
+      "body": "pdp10_packed_parm_byte_position (mem)\n     rtx mem;\n{\n  tree expr, base, field, type;\n  rtx size;\n  HOST_WIDE_INT pos;\n\n  if (GET_CODE (mem) != MEM || GET_MODE (mem) != SImode\n      || !MEM_IN_STRUCT_P (mem)\n      || MEM_ALIGN (mem) > BITS_PER_UNIT\n      || !pdp10_frame_address_p (XEXP (mem, 0)))\n    return -1;\n\n  size = MEM_SIZE (mem);\n  if (size == 0 || GET_CODE (size) != CONST_INT\n      || INTVAL (size) != 1)\n    return -1;\n\n  expr = MEM_EXPR (mem);\n  if (expr == 0 || TREE_CODE (expr) != COMPONENT_REF)\n    return -1;\n  base = TREE_OPERAND (expr, 0);\n  field = TREE_OPERAND (expr, 1);\n  type = TREE_TYPE (expr);\n  if (base == 0 || TREE_CODE (base) != PARM_DECL\n      || field == 0 || TREE_CODE (field) != FIELD_DECL\n      || type == 0 || TREE_CODE (type) != INTEGER_TYPE\n      || TYPE_PRECISION (type) != BITS_PER_UNIT)\n    return -1;\n\n  pos = int_bit_position (field) % BITS_PER_WORD;\n  if (pos < 0 || pos + BITS_PER_UNIT > BITS_PER_WORD)\n    return -1;\n  return (int) pos;\n}",
+      "calls": [
+        {
+          "arguments": "mem",
+          "function": "pdp10_packed_parm_byte_position",
+          "line": 1
+        },
+        {
+          "arguments": "XEXP (mem, 0)",
+          "function": "pdp10_frame_address_p",
+          "line": 11
+        }
+      ],
+      "description": "Recognize promoted SI MEM of one byte, frame address, actual packed formal parameter field; derive in-word position or decline.",
+      "line": 12832,
+      "sha256": "4c8ac86a6b2f629df526e66f9a905306e937cbf208f29f91a6266c167e70da38"
+    },
+    "pdp10_pair_load_low_first_v14": {
+      "body": "pdp10_pair_load_low_first_v14 (rtx dest, rtx src)\n{\n  rtx high;\n  if (GET_CODE (src) != MEM\n      || (GET_CODE (dest) != REG && GET_CODE (dest) != SUBREG))\n    return 0;\n  high = simplify_gen_subreg (SImode, dest, GET_MODE (dest), 0);\n  return high != NULL_RTX\n    && (REG_P (high)\n        || (GET_CODE (high) == SUBREG && REG_P (SUBREG_REG (high))))\n    && reg_overlap_mentioned_p (high, XEXP (src, 0));\n}",
+      "calls": [
+        {
+          "arguments": "rtx dest, rtx src",
+          "function": "pdp10_pair_load_low_first_v14",
+          "line": 1
+        }
+      ],
+      "description": "Test high destination subreg overlap with memory source address.",
+      "line": 9788,
+      "sha256": "1cac27cf1897cd64bc7bda746037ca905e374cc31f827ffee18c7ca6d8701141"
+    },
+    "pdp10_scalar_mem_p": {
+      "body": "pdp10_scalar_mem_p (op)\n     rtx op;\n{\n  if (GET_CODE (op) != MEM)\n    return 0;\n\n  /* MEM(MEM(frame+offset)) dereferences a byte pointer stored in a\n     stack slot.  It is not the scalar local *at* that frame address.\n     Treating it as one causes KS10's signed-byte load expander to\n     replace LDB with a whole-word MOVE/ASH and lose the P/S byte\n     selector.  Frame reachability alone does not prove the accessed\n     object is a word-promoted scalar.  */\n  if (GET_CODE (XEXP (op, 0)) == MEM)\n    return 0;\n\n  /* A local byte-pointer variable can have subword alignment in its MEM\n     attributes because it points at byte objects.  The storage slot itself\n     is still a full PDP-10 pointer word, not a scalar QI/HI object.  Do not\n     let halfword scalar-store patterns rewrite pointer-address updates as\n     HRLM; byte-pointer arithmetic needs to update the right-half address\n     field with HRRM.  */\n  if (MEM_EXPR (op) != 0 && POINTER_TYPE_P (TREE_TYPE (MEM_EXPR (op))))\n    return 0;\n\n  if (MEM_SCALAR_P (op))\n    return 1;\n\n  if (!pdp10_frame_address_p (XEXP (op, 0)))\n    return 0;\n\n  /* A QI/HI MEM without a source object is not proof of a scalar\n     stack slot.  After reload its address can be an arbitrary byte\n     pointer in the physical register normally used for a frame\n     address.  In particular, KS10 can put q=&arr_c9[11] in AC16;\n     treating (mem:QI (reg 016)) as an aligned local then turns its\n     LDB into a whole-word MOVE/ASH.  Require actual source identity\n     for the fallback.  MEM_SCALAR_P above still covers scalar slots\n     whose source expression was lost.  */\n  if ((GET_MODE (op) == QImode || GET_MODE (op) == HImode)\n      && MEM_EXPR (op) == 0)\n    return 0;\n\n  if (GET_MODE (op) == QImode || GET_MODE (op) == HImode)\n    return 1;\n\n  if (GET_MODE (op) == SImode && MEM_ALIGN (op) < BITS_PER_WORD)\n    return 1;\n\n  return 0;\n}",
+      "calls": [
+        {
+          "arguments": "op",
+          "function": "pdp10_scalar_mem_p",
+          "line": 1
+        },
+        {
+          "arguments": "XEXP (op, 0)",
+          "function": "pdp10_frame_address_p",
+          "line": 28
+        }
+      ],
+      "description": "Reject nested MEM and pointer storage; scalar metadata or qualifying frame-slot fallback; no unproven narrow frame register identity.",
+      "line": 7592,
+      "sha256": "a03a783cfaeb45696444eb5cce9883322a00c7a7e86ea8dc590b764468bbb5dd"
+    },
+    "pdp10_split_integer_double": {
+      "body": "pdp10_split_integer_double (x, word0p, word1p)\n     rtx x;\n     unsigned HOST_WIDE_INT *word0p;\n     unsigned HOST_WIDE_INT *word1p;\n{\n  unsigned HOST_WIDE_INT high;\n  unsigned HOST_WIDE_INT low;\n  unsigned HOST_WIDE_INT word0;\n  unsigned HOST_WIDE_INT word1;\n\n  if (GET_CODE (x) == CONST_INT)\n    {\n      /* Shift while signed so a negative host-sized constant keeps the\n         sign bits required by the high PDP-10 word.  */\n      word0 = (unsigned HOST_WIDE_INT) (INTVAL (x) >> 36) & WORD_MASK;\n      word1 = (unsigned HOST_WIDE_INT) INTVAL (x) & WORD_MASK;\n    }\n  else if (GET_CODE (x) == CONST_DOUBLE && GET_MODE (x) == VOIDmode)\n    {\n      high = (unsigned HOST_WIDE_INT) CONST_DOUBLE_HIGH (x);\n      low = (unsigned HOST_WIDE_INT) CONST_DOUBLE_LOW (x);\n\n      word0 = ((high << (HOST_BITS_PER_WIDE_INT - 36))\n\t       + (low >> 36)) & WORD_MASK;\n      word1 = low & WORD_MASK;\n    }\n  else\n    abort ();\n\n  *word0p = word0 & WORD_MASK;\n  *word1p = word1 & WORD_MASK;\n}",
+      "calls": [
+        {
+          "arguments": "x, word0p, word1p",
+          "function": "pdp10_split_integer_double",
+          "line": 1
+        }
+      ],
+      "description": "Integer constants to physical high/low words with native71 versus raw72 layout.",
+      "line": 312,
+      "sha256": "beedecd8208f14d762a090b3d846b408ba2f27a42a6dc79fdf43a590a9f5a763"
+    }
+  },
+  "negative_controls": {
+    "duplicate-root": "movement root domain mismatch",
+    "omitted-root": "movement root domain mismatch",
+    "unknown-output": "unknown output family unreviewed_output_v130"
+  },
+  "parents": {
+    "PDP6-GCC-COMPARE-LOWERING-20261204-V129.json": "8019e2e92ef53f771a19f3eeabe45de4e71f773c4c0397a62d34103b249445b8",
+    "PDP6-GCC-CONTROL-EMISSION-20261204-V128.json": "9474702828569fe7664baa76133f39c39316004ac2da4bef026fc05939a1c128",
+    "PDP6-GCC-EMISSION-20261204-V123.json": "5f03ce24ad29ccb0a4501e75a9a7ab62f44f3d3395927c075722df1180126cf1",
+    "PDP6-GCC-MD-INVENTORY-20261204-V128.json": "515507f1605cd0b543ab8a8a1fe23819552cad8582f0e478ec6de499277c61bc"
+  },
+  "pointer_output_ids": [
+    "define_insn:*ADJBP_0",
+    "define_insn:*ADJBP_noKL10up_const",
+    "define_insn:*ADJBP_noKL10up_dynamic",
+    "define_insn:*ADJBP_noKL10up_minus_one",
+    "define_insn:*addsi3",
+    "define_insn:*andsi3",
+    "define_insn:*movsi_nocache",
+    "define_insn:HRR",
+    "define_insn:IBP",
+    "define_insn:LSH_right",
+    "define_insn:ashrsi3_pointer",
+    "define_insn:cbranchsi",
+    "define_insn:jump"
+  ],
+  "remaining_lowering_roots": [
+    "define_expand:movstrsi",
+    "define_expand:clrstrsi",
+    "define_expand:addsi3",
+    "define_expand:adddi3",
+    "define_expand:subsi3",
+    "define_expand:subdi3",
+    "define_expand:mulsi3",
+    "define_expand:mulsidi3",
+    "define_expand:muldi3",
+    "define_expand:divsi3",
+    "define_expand:modsi3",
+    "define_expand:udivmodsi4",
+    "define_expand:udivsi3",
+    "define_expand:umodsi3",
+    "define_expand:negdi2",
+    "define_expand:umaxsi3",
+    "define_expand:uminsi3",
+    "define_expand:divdi3",
+    "define_expand:ashlhi3",
+    "define_expand:lshrhi3",
+    "define_expand:ashrhi3",
+    "define_expand:lshrsi3",
+    "define_expand:lshrdi3",
+    "define_expand:ashrsi3",
+    "define_expand:ashldi3",
+    "define_expand:ashrdi3",
+    "define_expand:rotrsi3",
+    "define_expand:rotrdi3",
+    "define_expand:andsi3",
+    "define_expand:DFSC",
+    "define_expand:fix_truncsfsi2",
+    "define_expand:fixuns_truncsfsi2",
+    "define_expand:floatsisf2",
+    "define_expand:floatunssisf2",
+    "define_expand:floatunsdisf2",
+    "define_expand:floatunsdidf2",
+    "define_expand:floatunssidf2",
+    "define_expand:extendsfdf2",
+    "define_expand:truncdfsf2",
+    "define_expand:indirect_jump",
+    "define_expand:call",
+    "define_expand:call_value",
+    "define_expand:untyped_call",
+    "define_expand:casesi",
+    "define_expand:prologue",
+    "define_expand:epilogue",
+    "define_expand:sibcall_epilogue",
+    "define_expand:allocate_stack",
+    "define_expand:ADJSP",
+    "define_peephole2:859917304f195068",
+    "define_peephole2:7f7213bd8e62a957",
+    "define_peephole2:a3dd9e4b51b925fc",
+    "define_peephole2:85558f49ddee89f0",
+    "define_peephole2:052a5e87c09752ef",
+    "define_peephole2:744b8700b335b75b",
+    "define_peephole2:485d2ffba601f396",
+    "define_peephole2:dff5bab0a6844763"
+  ],
+  "roots": [
+    {
+      "branches": [
+        "dead zero-extension temporary, low QI subreg to scalar SI MEM; replace with whole-word store"
+      ],
+      "candidate_output_ids": [
+        "define_insn:*movsi_nocache"
+      ],
+      "code": 436,
+      "generated_body_sha256": "3ba6efec4b880dc7a332e329ac497a890d9f45941e0eedad9367c3f8311e7707",
+      "generated_calls": [
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\toperand2,\n\toperand1)",
+          "function": "emit_insn",
+          "line": 11
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand2,\n\toperand1",
+          "function": "gen_rtx_SET",
+          "line": 11
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 14
+        }
+      ],
+      "guard": "GET_MODE (operands[2]) == SImode\n   && pdp10_scalar_mem_p (operands[2])\n   && peep2_reg_dead_p (2, operands[0])",
+      "id": "define_peephole2:442ad10497a9aa88",
+      "line": 730,
+      "md_sha256": "442ad10497a9aa88f9b65d731074a75b103b46242252300fef6ddf5e1f982b83",
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "dead zero-extension temporary, low HI subreg to scalar SI MEM; replace with whole-word store"
+      ],
+      "candidate_output_ids": [
+        "define_insn:*movsi_nocache"
+      ],
+      "code": 439,
+      "generated_body_sha256": "3ba6efec4b880dc7a332e329ac497a890d9f45941e0eedad9367c3f8311e7707",
+      "generated_calls": [
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\toperand2,\n\toperand1)",
+          "function": "emit_insn",
+          "line": 11
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand2,\n\toperand1",
+          "function": "gen_rtx_SET",
+          "line": 11
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 14
+        }
+      ],
+      "guard": "GET_MODE (operands[2]) == SImode\n   && pdp10_scalar_mem_p (operands[2])\n   && peep2_reg_dead_p (2, operands[0])",
+      "id": "define_peephole2:8a247775208a1fab",
+      "line": 819,
+      "md_sha256": "8a247775208a1fabf07a8fbfb96e6c2b7a4308b7d201e83ca8b1f50f52399cbf",
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "SUBREG of ZERO_EXTRACT destination: unwrap low-QI source register or convert to SI; emit insertion and DONE",
+        "no_new_pseudos: widen constant register destination only",
+        "before reload: extracted source or constant through SI temporary, QI subreg offset 3; memory destination forces QI register",
+        "ordinary QI SET"
+      ],
+      "candidate_output_ids": [
+        "define_insn:*DPBqi",
+        "define_insn:*HxLM",
+        "define_insn:*HxRM",
+        "define_insn:*LDBqi",
+        "define_insn:*LDBzqi",
+        "define_insn:*extv_mem",
+        "define_insn:*extv_memsi",
+        "define_insn:*extv_reg",
+        "define_insn:*extzv_mem",
+        "define_insn:*extzv_mem_sequence",
+        "define_insn:*extzv_memsi",
+        "define_insn:*extzv_memsi_sequence",
+        "define_insn:*extzv_reg",
+        "define_insn:*extzv_reg_sequence",
+        "define_insn:*insv_mem",
+        "define_insn:*insv_memblk",
+        "define_insn:*insv_memsi",
+        "define_insn:*insv_memsi_32",
+        "define_insn:*insv_reg",
+        "define_insn:*move_dpb",
+        "define_insn:*move_dpb2",
+        "define_insn:*movqi_reg",
+        "define_insn:*movqi_subreg",
+        "define_insn:*movsi_nocache",
+        "define_insn:*native_qi_reg_load",
+        "define_insn:*native_qi_reg_store",
+        "define_insn:*scalar_hi_extzv_memsi",
+        "define_insn:*scalar_qi_extzv_memsi",
+        "define_insn:HRR",
+        "define_insn:truncsiqi2"
+      ],
+      "code": 441,
+      "generated_body_sha256": "e185ba76872979fb53a6bc66a317db04a8f9d8d4e2863e5e8ed5cd0e86ccbdff",
+      "generated_calls": [
+        {
+          "arguments": "insv, val",
+          "function": "emit_move_insn",
+          "line": 40
+        },
+        {
+          "arguments": "SImode, REGNO (operands[0])",
+          "function": "gen_rtx_REG",
+          "line": 47
+        },
+        {
+          "arguments": "SImode",
+          "function": "gen_reg_rtx",
+          "line": 54
+        },
+        {
+          "arguments": "temp, SUBREG_REG (operands[1])",
+          "function": "emit_move_insn",
+          "line": 55
+        },
+        {
+          "arguments": "QImode, temp, 3",
+          "function": "gen_rtx_SUBREG",
+          "line": 56
+        },
+        {
+          "arguments": "SImode",
+          "function": "gen_reg_rtx",
+          "line": 60
+        },
+        {
+          "arguments": "gen_movsi (temp, operands[1])",
+          "function": "emit_insn",
+          "line": 61
+        },
+        {
+          "arguments": "temp, operands[1]",
+          "function": "gen_movsi",
+          "line": 61
+        },
+        {
+          "arguments": "QImode, temp, 3",
+          "function": "gen_rtx_SUBREG",
+          "line": 62
+        },
+        {
+          "arguments": "QImode, operands[1]",
+          "function": "force_reg",
+          "line": 65
+        },
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\toperand0,\n\toperand1)",
+          "function": "emit_insn",
+          "line": 70
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0,\n\toperand1",
+          "function": "gen_rtx_SET",
+          "line": 70
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 73
+        }
+      ],
+      "guard": "",
+      "id": "define_expand:movqi",
+      "line": 1157,
+      "md_sha256": "95c3ba75daf56d45cc91747c83dcc6053e8ea859f061b86b49356a39bc705a89",
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "no_new_pseudos: widen constant register destination",
+        "SUBREG extract destination: low aligned 18-bit scalar MEM becomes full-word store; otherwise preserve insertion",
+        "extracted or constant source through SI temporary, HI subreg offset 2; force memory-store source to HI register",
+        "ordinary HI SET"
+      ],
+      "candidate_output_ids": [
+        "define_insn:*HxLM",
+        "define_insn:*HxRM",
+        "define_insn:*extv_mem",
+        "define_insn:*extv_memsi",
+        "define_insn:*extv_reg",
+        "define_insn:*extzv_mem",
+        "define_insn:*extzv_mem_sequence",
+        "define_insn:*extzv_memsi",
+        "define_insn:*extzv_memsi_sequence",
+        "define_insn:*extzv_reg",
+        "define_insn:*extzv_reg_sequence",
+        "define_insn:*insv_mem",
+        "define_insn:*insv_memblk",
+        "define_insn:*insv_memsi",
+        "define_insn:*insv_memsi_32",
+        "define_insn:*insv_reg",
+        "define_insn:*loadhi",
+        "define_insn:*move_dpb",
+        "define_insn:*move_dpb2",
+        "define_insn:*movhi",
+        "define_insn:*movsi_nocache",
+        "define_insn:*native_hi_reg_load",
+        "define_insn:*native_hi_reg_store",
+        "define_insn:*scalar_hi_extzv_memsi",
+        "define_insn:*scalar_qi_extzv_memsi",
+        "define_insn:*sloadhi_1",
+        "define_insn:*sloadhi_2",
+        "define_insn:*sstorehi",
+        "define_insn:*zloadhi",
+        "define_insn:*zstorehi",
+        "define_insn:HRR",
+        "define_insn:storehi",
+        "define_insn:truncsihi2"
+      ],
+      "code": 442,
+      "generated_body_sha256": "c20d7ac6de4e89dc683c8a46d21ac2b364eadc3063f4013997c87911843d8b77",
+      "generated_calls": [
+        {
+          "arguments": "SImode, REGNO (operands[0])",
+          "function": "gen_rtx_REG",
+          "line": 10
+        },
+        {
+          "arguments": "XEXP (SUBREG_REG (operands[0]), 0)",
+          "function": "pdp10_scalar_mem_p",
+          "line": 23
+        },
+        {
+          "arguments": "XEXP (SUBREG_REG (operands[0]), 0),\n\t\t\t     convert_to_mode (SImode, operands[1], 1)",
+          "function": "emit_move_insn",
+          "line": 24
+        },
+        {
+          "arguments": "SUBREG_REG (operands[0]),\n\t\t\t     convert_to_mode (SImode, operands[1], 1)",
+          "function": "emit_move_insn",
+          "line": 27
+        },
+        {
+          "arguments": "SImode",
+          "function": "gen_reg_rtx",
+          "line": 34
+        },
+        {
+          "arguments": "temp, XEXP (operands[1], 0)",
+          "function": "emit_move_insn",
+          "line": 35
+        },
+        {
+          "arguments": "HImode, temp, 2",
+          "function": "gen_rtx_SUBREG",
+          "line": 36
+        },
+        {
+          "arguments": "SImode",
+          "function": "gen_reg_rtx",
+          "line": 40
+        },
+        {
+          "arguments": "gen_movsi (reg, operands[1])",
+          "function": "emit_insn",
+          "line": 41
+        },
+        {
+          "arguments": "reg, operands[1]",
+          "function": "gen_movsi",
+          "line": 41
+        },
+        {
+          "arguments": "HImode, reg, 2",
+          "function": "gen_rtx_SUBREG",
+          "line": 42
+        },
+        {
+          "arguments": "HImode, operands[1]",
+          "function": "force_reg",
+          "line": 45
+        },
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\toperand0,\n\toperand1)",
+          "function": "emit_insn",
+          "line": 50
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0,\n\toperand1",
+          "function": "gen_rtx_SET",
+          "line": 50
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 53
+        }
+      ],
+      "guard": "",
+      "id": "define_expand:movhi",
+      "line": 1326,
+      "md_sha256": "8cfb79a1cda42c9af90a4e5d9cfcfde1122fda0645aeacf59bedc4152e5758e9",
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "field exceeds word: FAIL",
+        "pre-XKL2: aligned halfword remains extract; normalize memory position; 32-bit pos0 becomes MOVE and ASH right 4",
+        "other signed extract continues to MD SET"
+      ],
+      "candidate_output_ids": [
+        "define_insn:*extv_mem",
+        "define_insn:*extv_memsi",
+        "define_insn:*extv_reg",
+        "define_insn:*extzv_mem",
+        "define_insn:*extzv_mem_sequence",
+        "define_insn:*extzv_memsi",
+        "define_insn:*extzv_memsi_sequence",
+        "define_insn:*extzv_reg",
+        "define_insn:*extzv_reg_sequence",
+        "define_insn:*movsi_nocache",
+        "define_insn:*scalar_hi_extzv_memsi",
+        "define_insn:*scalar_qi_extzv_memsi",
+        "define_insn:ASH_right"
+      ],
+      "code": 443,
+      "generated_body_sha256": "d8763ba0ecb8b3cf01d200b65b8e73da5cb2c1dba3cb90a644967a728a2f8efa",
+      "generated_calls": [
+        {
+          "arguments": "operands",
+          "function": "pdp10_expand_extv",
+          "line": 13
+        },
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\toperand0,\n\tgen_rtx_SIGN_EXTRACT (SImode,\n\toperand1,\n\toperand2,\n\toperand3))",
+          "function": "emit_insn",
+          "line": 21
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0,\n\tgen_rtx_SIGN_EXTRACT (SImode,\n\toperand1,\n\toperand2,\n\toperand3)",
+          "function": "gen_rtx_SET",
+          "line": 21
+        },
+        {
+          "arguments": "SImode,\n\toperand1,\n\toperand2,\n\toperand3",
+          "function": "gen_rtx_SIGN_EXTRACT",
+          "line": 23
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 27
+        }
+      ],
+      "guard": "",
+      "id": "define_expand:extv",
+      "line": 1711,
+      "md_sha256": "e1a16c23604b0adc20d8866a8725aa4af1bc867cc16d9418780d05da5d617bb7",
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "field exceeds word: FAIL",
+        "pos0: word MOVE then logical right shift 36-len",
+        "right-aligned field: MOVE then AND low mask",
+        "other position: keep ZERO_EXTRACT RTL"
+      ],
+      "candidate_output_ids": [
+        "define_insn:*andsi3",
+        "define_insn:*extv_mem",
+        "define_insn:*extv_memsi",
+        "define_insn:*extv_reg",
+        "define_insn:*extzv_mem",
+        "define_insn:*extzv_mem_sequence",
+        "define_insn:*extzv_memsi",
+        "define_insn:*extzv_memsi_sequence",
+        "define_insn:*extzv_reg",
+        "define_insn:*extzv_reg_sequence",
+        "define_insn:*movsi_nocache",
+        "define_insn:*scalar_hi_extzv_memsi",
+        "define_insn:*scalar_qi_extzv_memsi",
+        "define_insn:LSH_right"
+      ],
+      "code": 444,
+      "generated_body_sha256": "21df161c6d8fe2f5cb8d1ff4e59db69aacd93fe289b2aeaa096b2187d9ef4274",
+      "generated_calls": [
+        {
+          "arguments": "operands",
+          "function": "pdp10_expand_extzv",
+          "line": 11
+        },
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\toperand0,\n\tgen_rtx_ZERO_EXTRACT (SImode,\n\toperand1,\n\toperand2,\n\toperand3))",
+          "function": "emit_insn",
+          "line": 18
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0,\n\tgen_rtx_ZERO_EXTRACT (SImode,\n\toperand1,\n\toperand2,\n\toperand3)",
+          "function": "gen_rtx_SET",
+          "line": 18
+        },
+        {
+          "arguments": "SImode,\n\toperand1,\n\toperand2,\n\toperand3",
+          "function": "gen_rtx_ZERO_EXTRACT",
+          "line": 20
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 24
+        }
+      ],
+      "guard": "",
+      "id": "define_expand:extzv",
+      "line": 1776,
+      "md_sha256": "44f1d1a3aa7246baf1b5a9a898e0f015c630537bb8f9f5faed69691f1350b10f",
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "before reload: adjust DI memory to second SI word by UNITS_PER_WORD; bit63 maps to bit27, length9"
+      ],
+      "candidate_output_ids": [
+        "define_insn:*extv_mem",
+        "define_insn:*extv_memsi",
+        "define_insn:*extv_reg",
+        "define_insn:*extzv_mem",
+        "define_insn:*extzv_mem_sequence",
+        "define_insn:*extzv_memsi",
+        "define_insn:*extzv_memsi_sequence",
+        "define_insn:*extzv_reg",
+        "define_insn:*extzv_reg_sequence",
+        "define_insn:*scalar_hi_extzv_memsi",
+        "define_insn:*scalar_qi_extzv_memsi"
+      ],
+      "code": 445,
+      "generated_body_sha256": "2c012d50ee2d57aaaee5e2eea8ab67b74c503ac01fabaec0a0c9bc039b2e25f9",
+      "generated_calls": [
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\toperand0,\n\tgen_rtx_ZERO_EXTRACT (SImode,\n\toperand2,\n\tGEN_INT (9),\n\tGEN_INT (27)))",
+          "function": "emit_insn",
+          "line": 10
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0,\n\tgen_rtx_ZERO_EXTRACT (SImode,\n\toperand2,\n\tGEN_INT (9),\n\tGEN_INT (27))",
+          "function": "gen_rtx_SET",
+          "line": 10
+        },
+        {
+          "arguments": "SImode,\n\toperand2,\n\tGEN_INT (9),\n\tGEN_INT (27)",
+          "function": "gen_rtx_ZERO_EXTRACT",
+          "line": 12
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 16
+        }
+      ],
+      "guard": "",
+      "id": "define_insn_and_split:*extzv_di_mem_low9/split",
+      "line": 1887,
+      "md_sha256": "ff354647ebf118a987b540ebfdfd3097abd6be2a2ce782b1cb19b1ba7f9f9db0",
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "field exceeds word: FAIL",
+        "true 36-bit pos0 register-address MEM: full-word move and DONE",
+        "partial field including 32-bit insert: retain ZERO_EXTRACT destination and preserve neighbors"
+      ],
+      "candidate_output_ids": [
+        "define_insn:*HxLM",
+        "define_insn:*HxRM",
+        "define_insn:*insv_mem",
+        "define_insn:*insv_memblk",
+        "define_insn:*insv_memsi",
+        "define_insn:*insv_memsi_32",
+        "define_insn:*insv_reg",
+        "define_insn:*move_dpb",
+        "define_insn:*move_dpb2",
+        "define_insn:*movsi_nocache",
+        "define_insn:HRR"
+      ],
+      "code": 446,
+      "generated_body_sha256": "a2c04cedb31ac02e4307c2db0290ee3580760f081ea3791377757e5b5db6604d",
+      "generated_calls": [
+        {
+          "arguments": "gen_rtx_MEM (SImode, XEXP (operands[0], 0)),\n\t\t       operands[3]",
+          "function": "emit_move_insn",
+          "line": 22
+        },
+        {
+          "arguments": "SImode, XEXP (operands[0], 0)",
+          "function": "gen_rtx_MEM",
+          "line": 22
+        },
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\tgen_rtx_ZERO_EXTRACT (SImode,\n\toperand0,\n\toperand1,\n\toperand2),\n\toperand3)",
+          "function": "emit_insn",
+          "line": 31
+        },
+        {
+          "arguments": "VOIDmode,\n\tgen_rtx_ZERO_EXTRACT (SImode,\n\toperand0,\n\toperand1,\n\toperand2),\n\toperand3",
+          "function": "gen_rtx_SET",
+          "line": 31
+        },
+        {
+          "arguments": "SImode,\n\toperand0,\n\toperand1,\n\toperand2",
+          "function": "gen_rtx_ZERO_EXTRACT",
+          "line": 32
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 37
+        }
+      ],
+      "guard": "",
+      "id": "define_expand:insv",
+      "line": 1926,
+      "md_sha256": "e33463386a4146a2ae18911c456077c9b756ab17f8f5bf4ad09caeb0fc3cac56",
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "promoted packed 9-bit parameter source: extract before CSE, use temporary when destination is not REG",
+        "canonicalize CONST_INT to signed 36-bit representation",
+        "ZERO_EXTRACT destination forces register source",
+        "ordinary SI SET"
+      ],
+      "candidate_output_ids": [
+        "define_insn:*HxLM",
+        "define_insn:*HxRM",
+        "define_insn:*MOVEI_const_plus_reg",
+        "define_insn:*extv_mem",
+        "define_insn:*extv_memsi",
+        "define_insn:*extv_reg",
+        "define_insn:*extzv_mem",
+        "define_insn:*extzv_mem_sequence",
+        "define_insn:*extzv_memsi",
+        "define_insn:*extzv_memsi_sequence",
+        "define_insn:*extzv_reg",
+        "define_insn:*extzv_reg_sequence",
+        "define_insn:*insv_mem",
+        "define_insn:*insv_memblk",
+        "define_insn:*insv_memsi",
+        "define_insn:*insv_memsi_32",
+        "define_insn:*insv_reg",
+        "define_insn:*move_dpb",
+        "define_insn:*move_dpb2",
+        "define_insn:*move_from_sp",
+        "define_insn:*movsi_nocache",
+        "define_insn:*scalar_hi_extzv_memsi",
+        "define_insn:*scalar_qi_extzv_memsi",
+        "define_insn:HRR",
+        "define_insn:MOVEI",
+        "define_insn:MOVEI_sp"
+      ],
+      "code": 447,
+      "generated_body_sha256": "be2e124b936c0208ebcb5cfb08b34279cd25aee048457cb3ba60e6118b757476",
+      "generated_calls": [
+        {
+          "arguments": "operands[1]",
+          "function": "pdp10_packed_parm_byte_position",
+          "line": 11
+        },
+        {
+          "arguments": "SImode",
+          "function": "gen_reg_rtx",
+          "line": 13
+        },
+        {
+          "arguments": "target, operands[1]",
+          "function": "pdp10_expand_packed_parm_byte_load",
+          "line": 14
+        },
+        {
+          "arguments": "operands[0], target",
+          "function": "emit_move_insn",
+          "line": 17
+        },
+        {
+          "arguments": "SImode, operands[1]",
+          "function": "force_reg",
+          "line": 29
+        },
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\toperand0,\n\toperand1)",
+          "function": "emit_insn",
+          "line": 33
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0,\n\toperand1",
+          "function": "gen_rtx_SET",
+          "line": 33
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 36
+        }
+      ],
+      "guard": "",
+      "id": "define_expand:movsi",
+      "line": 2078,
+      "md_sha256": "0e790358e0c38d18d1fb9606869d3f861defcbe278244a9a55eef17dfc2c2913",
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "native71 pre-KI10 negative small constant before reload: materialize positive magnitude then negate pair; copy destination if necessary",
+        "nonoffsettable or indirect memory: split to two SI transfers",
+        "otherwise keep DI SET for pair emitter"
+      ],
+      "candidate_output_ids": [
+        "define_insn:*movdi",
+        "define_insn:*movsi_nocache",
+        "define_insn:*negdi2_71_no_dmovn"
+      ],
+      "code": 448,
+      "generated_body_sha256": "05b4752393292e49531d76a3e47dba3a899528ebd3f164d7202341cea57762f9",
+      "generated_calls": [
+        {
+          "arguments": "DImode",
+          "function": "gen_reg_rtx",
+          "line": 20
+        },
+        {
+          "arguments": "DImode",
+          "function": "gen_reg_rtx",
+          "line": 23
+        },
+        {
+          "arguments": "tmp, GEN_INT (-value)",
+          "function": "emit_move_insn",
+          "line": 25
+        },
+        {
+          "arguments": "gen_negdi2 (dst, tmp)",
+          "function": "emit_insn",
+          "line": 26
+        },
+        {
+          "arguments": "dst, tmp",
+          "function": "gen_negdi2",
+          "line": 26
+        },
+        {
+          "arguments": "operands[0], dst",
+          "function": "emit_move_insn",
+          "line": 29
+        },
+        {
+          "arguments": "operands[0], operands[1]",
+          "function": "pdp10_expand_dmove",
+          "line": 34
+        },
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\toperand0,\n\toperand1)",
+          "function": "emit_insn",
+          "line": 40
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0,\n\toperand1",
+          "function": "gen_rtx_SET",
+          "line": 40
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 43
+        }
+      ],
+      "guard": "",
+      "id": "define_expand:movdi",
+      "line": 2219,
+      "md_sha256": "683adfd463cc6bbb70dc6bc5d7c872f4ece3f04781760c9a3ebf01d7fccc9ef3",
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "nonoffsettable or indirect memory: split DF pair to SI moves",
+        "otherwise retain DF SET; no native DMOVE on PDP6"
+      ],
+      "candidate_output_ids": [
+        "define_insn:*movdf_notKI10up",
+        "define_insn:*movsi_nocache"
+      ],
+      "code": 450,
+      "generated_body_sha256": "822043fa6f0d9ad674f3668abb20e58106c10528a8bda17eee4b3cfec42c2781",
+      "generated_calls": [
+        {
+          "arguments": "operands[0], operands[1]",
+          "function": "pdp10_expand_dmove",
+          "line": 7
+        },
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\toperand0,\n\toperand1)",
+          "function": "emit_insn",
+          "line": 12
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0,\n\toperand1",
+          "function": "gen_rtx_SET",
+          "line": 12
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 15
+        }
+      ],
+      "guard": "",
+      "id": "define_expand:movdf",
+      "line": 2293,
+      "md_sha256": "6b0dabddd095f375901250080e88774a13587f6a587fd555acde3a9e8aeea963",
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "signed QI extension constructor; register source"
+      ],
+      "candidate_output_ids": [
+        "define_insn:*extendqisi2",
+        "define_insn:*extendqisi2_reg"
+      ],
+      "code": 483,
+      "generated_body_sha256": "621921f646e6f2c271bfab3f23fc5460a56b71999266eb2c23581dfc6f150803",
+      "generated_calls": [
+        {
+          "arguments": "VOIDmode,\n\toperand0,\n\tgen_rtx_SIGN_EXTEND (SImode,\n\toperand1)",
+          "function": "gen_rtx_SET",
+          "line": 1
+        },
+        {
+          "arguments": "SImode,\n\toperand1",
+          "function": "gen_rtx_SIGN_EXTEND",
+          "line": 3
+        }
+      ],
+      "guard": "",
+      "id": "define_expand:extendqisi2",
+      "line": 4149,
+      "md_sha256": "e5a88af30439ddb84c605ac4208a21e71e057f124cce1e7adcbb3f5cb7ad80fa",
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "native71 only: force pair into register, take low word, reconstruct bit35 from high word bit0, copy result"
+      ],
+      "candidate_output_ids": [
+        "define_insn:*movsi_nocache",
+        "define_insn:canonicalize_mulsi_low"
+      ],
+      "code": 484,
+      "generated_body_sha256": "d67c84085d17f1ed45eca92d4e36230ac4e2a722fd3f2417e6526bae6626e3d3",
+      "generated_calls": [
+        {
+          "arguments": "DImode, operands[1]",
+          "function": "force_reg",
+          "line": 8
+        },
+        {
+          "arguments": "SImode, pair, 0",
+          "function": "gen_rtx_SUBREG",
+          "line": 9
+        },
+        {
+          "arguments": "SImode, pair, UNITS_PER_WORD",
+          "function": "gen_rtx_SUBREG",
+          "line": 10
+        },
+        {
+          "arguments": "SImode",
+          "function": "gen_reg_rtx",
+          "line": 11
+        },
+        {
+          "arguments": "result, low",
+          "function": "emit_move_insn",
+          "line": 12
+        },
+        {
+          "arguments": "gen_canonicalize_mulsi_low (result, result, high)",
+          "function": "emit_insn",
+          "line": 13
+        },
+        {
+          "arguments": "result, result, high",
+          "function": "gen_canonicalize_mulsi_low",
+          "line": 13
+        },
+        {
+          "arguments": "operands[0], result",
+          "function": "emit_move_insn",
+          "line": 14
+        },
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\toperand0,\n\tgen_rtx_TRUNCATE (SImode,\n\toperand1))",
+          "function": "emit_insn",
+          "line": 20
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0,\n\tgen_rtx_TRUNCATE (SImode,\n\toperand1)",
+          "function": "gen_rtx_SET",
+          "line": 20
+        },
+        {
+          "arguments": "SImode,\n\toperand1",
+          "function": "gen_rtx_TRUNCATE",
+          "line": 22
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 24
+        }
+      ],
+      "guard": "TARGET_71BIT",
+      "id": "define_expand:truncdisi2",
+      "line": 4242,
+      "md_sha256": "8ed2b9cf09dc84f37b701b76f645077cf796aa44f6e3ec820249bb417d651bd3",
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "three-way swap, REG_DEAD temporary and at least one register operand; order operands for EXCH"
+      ],
+      "candidate_output_ids": [
+        "define_insn:*EXCH"
+      ],
+      "code": 541,
+      "generated_body_sha256": "1921e7be2508f8d7bad882d6dcfe00c1ade78506d2c6192707f005293fe99f76",
+      "generated_calls": [
+        {
+          "arguments": "VOIDmode,\n\tgen_rtvec (2,\n\t\tgen_rtx_SET (VOIDmode,\n\toperand1,\n\toperand2),\n\t\tgen_rtx_SET (VOIDmode,\n\tcopy_rtx (operand2),\n\tcopy_rtx (operand1)))",
+          "function": "gen_rtx_PARALLEL",
+          "line": 17
+        },
+        {
+          "arguments": "2,\n\t\tgen_rtx_SET (VOIDmode,\n\toperand1,\n\toperand2),\n\t\tgen_rtx_SET (VOIDmode,\n\tcopy_rtx (operand2),\n\tcopy_rtx (operand1))",
+          "function": "gen_rtvec",
+          "line": 18
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand1,\n\toperand2",
+          "function": "gen_rtx_SET",
+          "line": 19
+        },
+        {
+          "arguments": "VOIDmode,\n\tcopy_rtx (operand2),\n\tcopy_rtx (operand1)",
+          "function": "gen_rtx_SET",
+          "line": 22
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 25
+        }
+      ],
+      "guard": "find_reg_note (next_nonnote_insn (next_nonnote_insn (insn)),\n\t\t  REG_DEAD, operands[0])\n   && (register_operand (operands[1], SImode)\n       || register_operand (operands[2], SImode))",
+      "id": "define_peephole2:dbf406304825a6f0",
+      "line": 7691,
+      "md_sha256": "dbf406304825a6f018f7edc3506ea10fdf8bf5131bc472ff1be5b6beb7de7bb6",
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "two zero assignments, at least one register operand; order register as second destination"
+      ],
+      "candidate_output_ids": [
+        "define_insn:*SETZB"
+      ],
+      "code": 542,
+      "generated_body_sha256": "37df21aea3b3317a511e0b562514d0b67e26e99db2b62b7414f595058973fe4d",
+      "generated_calls": [
+        {
+          "arguments": "VOIDmode,\n\tgen_rtvec (2,\n\t\tgen_rtx_SET (VOIDmode,\n\toperand0,\n\tconst0_rtx),\n\t\tgen_rtx_SET (VOIDmode,\n\toperand1,\n\tconst0_rtx))",
+          "function": "gen_rtx_PARALLEL",
+          "line": 15
+        },
+        {
+          "arguments": "2,\n\t\tgen_rtx_SET (VOIDmode,\n\toperand0,\n\tconst0_rtx),\n\t\tgen_rtx_SET (VOIDmode,\n\toperand1,\n\tconst0_rtx)",
+          "function": "gen_rtvec",
+          "line": 16
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0,\n\tconst0_rtx",
+          "function": "gen_rtx_SET",
+          "line": 17
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand1,\n\tconst0_rtx",
+          "function": "gen_rtx_SET",
+          "line": 20
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 23
+        }
+      ],
+      "guard": "register_operand (operands[0], SImode)\n   || register_operand (operands[1], SImode)",
+      "id": "define_peephole2:3338675a0457160d",
+      "line": 7713,
+      "md_sha256": "3338675a0457160d887e3c3ecafcbc6c68141ea9fd4f2c8286756deba27b6f7c",
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "two UNSPEC_ADDRESS constants with left-half insertion: compose IOR of shifted address and low address"
+      ],
+      "candidate_output_ids": [
+        "define_insn:move_two_halves"
+      ],
+      "code": 544,
+      "generated_body_sha256": "3afa78074320f13f75ab0330a747c1ed17e4ddfe6365dd5231c488f268d20a4d",
+      "generated_calls": [
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\toperand0,\n\tgen_rtx_IOR (SImode,\n\tgen_rtx_ASHIFT (SImode,\n\toperand2,\n\tGEN_INT (18)),\n\toperand1))",
+          "function": "emit_insn",
+          "line": 11
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0,\n\tgen_rtx_IOR (SImode,\n\tgen_rtx_ASHIFT (SImode,\n\toperand2,\n\tGEN_INT (18)),\n\toperand1)",
+          "function": "gen_rtx_SET",
+          "line": 11
+        },
+        {
+          "arguments": "SImode,\n\tgen_rtx_ASHIFT (SImode,\n\toperand2,\n\tGEN_INT (18)),\n\toperand1",
+          "function": "gen_rtx_IOR",
+          "line": 13
+        },
+        {
+          "arguments": "SImode,\n\toperand2,\n\tGEN_INT (18)",
+          "function": "gen_rtx_ASHIFT",
+          "line": 14
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 18
+        }
+      ],
+      "guard": "",
+      "id": "define_peephole2:02c1aab2042e3c14",
+      "line": 7781,
+      "md_sha256": "02c1aab2042e3c1445f0b23bd5b23d0c26e663bca792025f7f315fb3f8b166b8",
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "dead_or_set address temporary, build adjacent address pair as two symbolic halves"
+      ],
+      "candidate_output_ids": [
+        "define_insn:move_two_halves"
+      ],
+      "code": 545,
+      "generated_body_sha256": "81fa37c7d3d67239dff18301bd4f9618258621712d7901145020a94e9fea7886",
+      "generated_calls": [
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\toperand2,\n\tgen_rtx_IOR (SImode,\n\tgen_rtx_ASHIFT (SImode,\n\toperand1,\n\tGEN_INT (18)),\n\tgen_rtx_CONST (SImode,\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand1),\n\tconst1_rtx))))",
+          "function": "emit_insn",
+          "line": 11
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand2,\n\tgen_rtx_IOR (SImode,\n\tgen_rtx_ASHIFT (SImode,\n\toperand1,\n\tGEN_INT (18)),\n\tgen_rtx_CONST (SImode,\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand1),\n\tconst1_rtx)))",
+          "function": "gen_rtx_SET",
+          "line": 11
+        },
+        {
+          "arguments": "SImode,\n\tgen_rtx_ASHIFT (SImode,\n\toperand1,\n\tGEN_INT (18)),\n\tgen_rtx_CONST (SImode,\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand1),\n\tconst1_rtx))",
+          "function": "gen_rtx_IOR",
+          "line": 13
+        },
+        {
+          "arguments": "SImode,\n\toperand1,\n\tGEN_INT (18)",
+          "function": "gen_rtx_ASHIFT",
+          "line": 14
+        },
+        {
+          "arguments": "SImode,\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand1),\n\tconst1_rtx)",
+          "function": "gen_rtx_CONST",
+          "line": 17
+        },
+        {
+          "arguments": "SImode,\n\tcopy_rtx (operand1),\n\tconst1_rtx",
+          "function": "gen_rtx_PLUS",
+          "line": 18
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 21
+        }
+      ],
+      "guard": "dead_or_set_p (insn, operands[0])",
+      "id": "define_peephole2:4dd97b793d1d39c7",
+      "line": 7794,
+      "md_sha256": "4dd97b793d1d39c799a2c86ab262dcafa2c03d98427915f3d3d4c77d09cdbfb9",
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "size-only local SI load/copy/decrement: construct parallel POP-shaped RTL"
+      ],
+      "candidate_output_ids": [
+        "define_insn:*popsi_combine"
+      ],
+      "code": 547,
+      "generated_body_sha256": "10b7933a131c3a48508bf0e4088f55bd746122abc868e449b17fc3a8a02a865f",
+      "generated_calls": [
+        {
+          "arguments": "VOIDmode,\n\tgen_rtvec (2,\n\t\tgen_rtx_SET (VOIDmode,\n\toperand2,\n\tgen_rtx_MEM (SImode,\n\toperand1)),\n\t\tgen_rtx_SET (VOIDmode,\n\tcopy_rtx (operand1),\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand1),\n\tconstm1_rtx)))",
+          "function": "gen_rtx_PARALLEL",
+          "line": 11
+        },
+        {
+          "arguments": "2,\n\t\tgen_rtx_SET (VOIDmode,\n\toperand2,\n\tgen_rtx_MEM (SImode,\n\toperand1)),\n\t\tgen_rtx_SET (VOIDmode,\n\tcopy_rtx (operand1),\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand1),\n\tconstm1_rtx))",
+          "function": "gen_rtvec",
+          "line": 12
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand2,\n\tgen_rtx_MEM (SImode,\n\toperand1)",
+          "function": "gen_rtx_SET",
+          "line": 13
+        },
+        {
+          "arguments": "SImode,\n\toperand1",
+          "function": "gen_rtx_MEM",
+          "line": 15
+        },
+        {
+          "arguments": "VOIDmode,\n\tcopy_rtx (operand1),\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand1),\n\tconstm1_rtx)",
+          "function": "gen_rtx_SET",
+          "line": 17
+        },
+        {
+          "arguments": "SImode,\n\tcopy_rtx (operand1),\n\tconstm1_rtx",
+          "function": "gen_rtx_PLUS",
+          "line": 19
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 22
+        }
+      ],
+      "guard": "optimize_size && !TARGET_EXTENDED",
+      "id": "define_peephole2:a86a209a66bc226c",
+      "line": 7831,
+      "md_sha256": "a86a209a66bc226cc18bfd45c9342092bb4961e65aa3f8685eec50f9a68d077f",
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "size-only local SF load/copy/decrement: construct parallel POP-shaped RTL"
+      ],
+      "candidate_output_ids": [
+        "define_insn:*popsf_combine"
+      ],
+      "code": 548,
+      "generated_body_sha256": "2dd78d15349b2e2ec9b3f60ae0965020aeaf243e31e313b4931002605ff8a7c9",
+      "generated_calls": [
+        {
+          "arguments": "VOIDmode,\n\tgen_rtvec (2,\n\t\tgen_rtx_SET (VOIDmode,\n\toperand2,\n\tgen_rtx_MEM (SFmode,\n\toperand1)),\n\t\tgen_rtx_SET (VOIDmode,\n\tcopy_rtx (operand1),\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand1),\n\tconstm1_rtx)))",
+          "function": "gen_rtx_PARALLEL",
+          "line": 11
+        },
+        {
+          "arguments": "2,\n\t\tgen_rtx_SET (VOIDmode,\n\toperand2,\n\tgen_rtx_MEM (SFmode,\n\toperand1)),\n\t\tgen_rtx_SET (VOIDmode,\n\tcopy_rtx (operand1),\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand1),\n\tconstm1_rtx))",
+          "function": "gen_rtvec",
+          "line": 12
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand2,\n\tgen_rtx_MEM (SFmode,\n\toperand1)",
+          "function": "gen_rtx_SET",
+          "line": 13
+        },
+        {
+          "arguments": "SFmode,\n\toperand1",
+          "function": "gen_rtx_MEM",
+          "line": 15
+        },
+        {
+          "arguments": "VOIDmode,\n\tcopy_rtx (operand1),\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand1),\n\tconstm1_rtx)",
+          "function": "gen_rtx_SET",
+          "line": 17
+        },
+        {
+          "arguments": "SImode,\n\tcopy_rtx (operand1),\n\tconstm1_rtx",
+          "function": "gen_rtx_PLUS",
+          "line": 19
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 22
+        }
+      ],
+      "guard": "optimize_size && !TARGET_EXTENDED",
+      "id": "define_peephole2:6282ab6e1ad2ef61",
+      "line": 7844,
+      "md_sha256": "6282ab6e1ad2ef6192720b944257c5069dd17c638158889ff41cad8a1738fff2",
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "local SP or SP+offset address temporary dead after copy: retarget UNSPEC_ADDRESS directly"
+      ],
+      "candidate_output_ids": [
+        "define_insn:*MOVEI_const_plus_reg",
+        "define_insn:*move_from_sp",
+        "define_insn:MOVEI",
+        "define_insn:MOVEI_sp"
+      ],
+      "code": 549,
+      "generated_body_sha256": "5dd2ca18b20875da20ee7bf1119edb330407b8e27999c4a5c1ec577349290fe8",
+      "generated_calls": [
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\toperand0,\n\tgen_rtx_UNSPEC (SImode,\n\tgen_rtvec (1,\n\t\toperand2),\n\t2))",
+          "function": "emit_insn",
+          "line": 11
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0,\n\tgen_rtx_UNSPEC (SImode,\n\tgen_rtvec (1,\n\t\toperand2),\n\t2)",
+          "function": "gen_rtx_SET",
+          "line": 11
+        },
+        {
+          "arguments": "SImode,\n\tgen_rtvec (1,\n\t\toperand2),\n\t2",
+          "function": "gen_rtx_UNSPEC",
+          "line": 13
+        },
+        {
+          "arguments": "1,\n\t\toperand2",
+          "function": "gen_rtvec",
+          "line": 14
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 17
+        }
+      ],
+      "guard": "!TARGET_EXTENDED\n   && (rtx_equal_p (operands[2], stack_pointer_rtx)\n       || (GET_CODE (operands[2]) == PLUS\n           && rtx_equal_p (XEXP (operands[2], 0), stack_pointer_rtx)))\n   && peep2_reg_dead_p (2, operands[1])",
+      "id": "define_peephole2:9b4c8215e584e73c",
+      "line": 7861,
+      "md_sha256": "9b4c8215e584e73c795af4dd0062b9960c7a7c63e54b162f162d04d6d7896971",
+      "status": "reviewed-source-lowering"
+    }
+  ],
+  "schema": "gcc-pdp6-movement-lowering-v130",
+  "scope": "source-constructor family links; no exhaustive generic lowering/peephole equivalence; non-MD writer inventory unchanged",
+  "semantic_obligations": [
+    {
+      "codes": [
+        436,
+        439
+      ],
+      "question": "Prove scalar slot invariant permits whole source word instead of masked QI/HI value."
+    },
+    {
+      "codes": [
+        547,
+        548
+      ],
+      "question": "Check temp liveness, source/destination address overlap, and whether POP left-half update is unobservable. No explicit guards for these in these two peepholes."
+    },
+    {
+      "codes": [
+        541,
+        542,
+        544,
+        545
+      ],
+      "question": "Verify alias, ordering and liveness for combined assignments."
+    },
+    {
+      "codes": [
+        448,
+        450
+      ],
+      "question": "Check split MEM metadata/volatility and address-unit correctness for nonoffsettable pair moves."
+    },
+    {
+      "helper": "expand_adjust_byte_pointer_size",
+      "question": "Typed word adjustment uses full ADD; raw address wrap differs from RH-only update. Prove defined C object domain or repair if reachable."
+    },
+    {
+      "helper": "pdp10_simplify_unspec",
+      "question": "Review constant fold count narrowing and general expr.c producer domains in G2.3/G5."
+    }
+  ],
+  "source_complete": false,
+  "source_sha256": {
+    "pdp10-gcc/gcc/config/pdp10/pdp10.c": "a772406f1e150519de48d33fe546d3d60ef7a347651b76a133a3ae3fae603355",
+    "pdp10-gcc/gcc/config/pdp10/pdp10.md": "0caa5ef9583d22ba17b8e632d6c608aba7ee8009a4f7ffc708f0c8eeebca93a6",
+    "pdp10-gcc/gcc/expr.c": "8e28afeb509805e90a2b91d765e6e3f10af11d8c87d6394768122ad18779e7f0"
+  },
+  "test_result_sha256": "534f637145dc30e7ea83cadf7a800a1c99ca9c6992a51801892180356eab8bce",
+  "tool_sha256": "c299bcf9e4a51c8298dc4f9833164fbf67cb4f735f410294bd3b4b090dc6eb05"
+}

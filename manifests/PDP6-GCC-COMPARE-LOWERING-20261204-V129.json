@@ -1,0 +1,1991 @@
+{
+  "cc1_sha256": "3281f1a8a6a818ca66c824d80ec08303812bfc1dc9d4bf6637c1f1d2ea049e1b",
+  "deployment_ready": false,
+  "dispatch": {
+    "bcc": {
+      "EQ": "beq",
+      "GE": "bge",
+      "GEU": "bgeu",
+      "GT": "bgt",
+      "GTU": "bgtu",
+      "LE": "ble",
+      "LEU": "bleu",
+      "LT": "blt",
+      "LTU": "bltu",
+      "NE": "bne"
+    },
+    "cmp": {
+      "DFmode": "cmpdf",
+      "SFmode": "cmpsf",
+      "SImode": "cmpsi"
+    },
+    "setcc": {
+      "EQ": "seq",
+      "GE": "sge",
+      "GEU": "sgeu",
+      "GT": "sgt",
+      "GTU": "sgtu",
+      "LE": "sle",
+      "LEU": "sleu",
+      "LT": "slt",
+      "LTU": "sltu",
+      "NE": "sne"
+    }
+  },
+  "generated_emit_sha256": "c21a3f6ccb50cf4ee54cb67e3e2a68f9f47f02188eb2d5e1331a3c620a65ba82",
+  "generated_optab_sha256": "66db7f89660976ceaf095f8d7252accf672ef55f2ed5d43cad6152653cfb4da5",
+  "helpers": {
+    "comparison_operator": {
+      "body": "comparison_operator (op, mode)\n    rtx op;\n    enum machine_mode mode;\n{\n  return ((mode == VOIDmode || GET_MODE (op) == mode)\n\t  && GET_RTX_CLASS (GET_CODE (op)) == '<');\n}",
+      "line": 1407,
+      "sha256": "427a64a31e4e7db06be38495f99429fc1b2651c1f5c243d953f9c48b8286b275",
+      "source": "pdp10-gcc/gcc/recog.c"
+    },
+    "condition_string": {
+      "body": "condition_string (condition)\n     enum rtx_code condition;\n{\n  static const char *upper[] = { \"\", \"L\", \"E\", \"LE\", \"A\", \"GE\", \"N\", \"G\" };\n  static const char *lower[] = { \"\", \"l\", \"e\", \"le\", \"a\", \"ge\", \"n\", \"g\" };\n  const char **string = target_flags & ASM_UPPER ? upper : lower;\n\n  switch (condition)\n    {\n   /* never: return string[0]; */\n    case LT: return string[1];\n    case EQ: return string[2];\n    case LE: return string[3];\n  /* always: return string[4]; */\n    case GE: return string[5];\n    case NE: return string[6];\n    case GT: return string[7];\n    default: abort ();\n    }\n}",
+      "line": 4508,
+      "sha256": "897e1b020711e5f450ad02cebf43d6c0faf7fba944bc53b61e1536f7a8b6e493",
+      "source": "pdp10-gcc/gcc/config/pdp10/pdp10.c"
+    },
+    "emit_cmp_and_jump_insn_1": {
+      "body": "emit_cmp_and_jump_insn_1 (x, y, mode, comparison, unsignedp, label)\n     rtx x, y;\n     enum machine_mode mode;\n     enum rtx_code comparison;\n     int unsignedp;\n     rtx label;\n{\n  rtx test = gen_rtx_fmt_ee (comparison, mode, x, y);\n  enum mode_class class = GET_MODE_CLASS (mode);\n  enum machine_mode wider_mode = mode;\n\n  /* Try combined insns first.  */\n  do\n    {\n      enum insn_code icode;\n      PUT_MODE (test, wider_mode);\n\n      if (label)\n\t{\t  \n\t  icode = cbranch_optab->handlers[(int)wider_mode].insn_code;\n\t  \n\t  if (icode != CODE_FOR_nothing\n\t      && (*insn_data[icode].operand[0].predicate) (test, wider_mode))\n\t    {\n\t      x = prepare_operand (icode, x, 1, mode, wider_mode, unsignedp);\n\t      y = prepare_operand (icode, y, 2, mode, wider_mode, unsignedp);\n\t      emit_jump_insn (GEN_FCN (icode) (test, x, y, label));\n\t      return;\n\t    }\n\t}\n\n      /* Handle some compares against zero.  */\n      icode = (int) tst_optab->handlers[(int) wider_mode].insn_code;\n      if (y == CONST0_RTX (mode) && icode != CODE_FOR_nothing)\n\t{\n\t  x = prepare_operand (icode, x, 0, mode, wider_mode, unsignedp);\n\t  emit_insn (GEN_FCN (icode) (x));\n\t  if (label)\n\t    emit_jump_insn ((*bcc_gen_fctn[(int) comparison]) (label));\n\t  return;\n\t}\n\n      /* Handle compares for which there is a directly suitable insn.  */\n\n      icode = (int) cmp_optab->handlers[(int) wider_mode].insn_code;\n      if (icode != CODE_FOR_nothing)\n\t{\n\t  x = prepare_operand (icode, x, 0, mode, wider_mode, unsignedp);\n\t  y = prepare_operand (icode, y, 1, mode, wider_mode, unsignedp);\n\t  emit_insn (GEN_FCN (icode) (x, y));\n\t  if (label)\n\t    emit_jump_insn ((*bcc_gen_fctn[(int) comparison]) (label));\n\t  return;\n\t}\n\n      if (class != MODE_INT && class != MODE_FLOAT\n\t  && class != MODE_COMPLEX_FLOAT)\n\tbreak;\n\n      wider_mode = GET_MODE_WIDER_MODE (wider_mode);\n    } while (wider_mode != VOIDmode);\n\n  abort ();\n}",
+      "line": 3299,
+      "sha256": "d2fe7b7d2082e9d000d07935c068b24550ccef63b0d6d12a2e5f20ab00ad988c",
+      "source": "pdp10-gcc/gcc/optabs.c"
+    },
+    "pdp10_compare_and_jump": {
+      "body": "pdp10_compare_and_jump (exp, op0, op1, code, unsignedp, mode, size,\n\t\t\tif_false_label, if_true_label)\n     tree exp;\n     rtx op0, op1;\n     enum rtx_code code;\n     int unsignedp;\n     enum machine_mode mode;\n     rtx size;\n     rtx if_false_label, if_true_label;\n{\n  rtx tem;\n  int dummy_true_label = 0;\n\n  if (!POINTER_TYPE_P (TREE_TYPE (TREE_OPERAND (exp, 0))))\n    {\n      do_compare_rtx_and_jump (op0, op1, code, unsignedp, mode, size,\n\t\t\t       if_false_label, if_true_label);\n      return;\n    }\n\n  /* No need to make pointer comparisons unsigned.  */\n  code = signed_condition (code);\n\n  /* Reverse the comparison if that is safe and we want to jump if it is\n     false.  */\n  if (!if_true_label && !FLOAT_MODE_P (mode))\n    {\n      if_true_label = if_false_label;\n      if_false_label = 0;\n      code = reverse_condition (code);\n    }\n\n  /* If one operand is constant, make it the second one.  Only do this\n     if the other operand is not constant as well.  */\n\n  if (swap_commutative_operands_p (op0, op1))\n    {\n      tem = op0;\n      op0 = op1;\n      op1 = tem;\n      code = swap_condition (code);\n    }\n\n  if (flag_force_mem)\n    {\n      op0 = force_not_mem (op0);\n      op1 = force_not_mem (op1);\n    }\n\n  do_pending_stack_adjust ();\n\n  if (GET_CODE (op0) == CONST_INT && GET_CODE (op1) == CONST_INT\n      && !(TARGET_EXTENDED && !(target_flags & OPT_VOIDP)\n           && VOID_TYPE_P (TREE_TYPE (TREE_TYPE (TREE_OPERAND (exp, 0)))))\n      && !(TARGET_EXTENDED && code != EQ && code != NE\n           && (pdp10_exact32_type_p (TREE_TYPE (TREE_TYPE (TREE_OPERAND (exp, 0))))\n          || pdp10_bytesize (TREE_TYPE (TREE_TYPE (TREE_OPERAND (exp, 0)))) == 16))\n      && (tem = simplify_relational_operation (code, mode, op0, op1)) != 0)\n    {\n      if (tem == const_true_rtx)\n\t{\n\t  if (if_true_label)\n\t    emit_jump (if_true_label);\n\t}\n      else\n\t{\n\t  if (if_false_label)\n\t    emit_jump (if_false_label);\n\t}\n      return;\n    }\n\n#if 0\n  /* There's no need to do this now that combine.c can eliminate lots of\n     sign extensions.  This can be less efficient in certain cases on other\n     machines.  */\n\n  /* If this is a signed equality comparison, we can do it as an\n     unsigned comparison since zero-extension is cheaper than sign\n     extension and comparisons with zero are done as unsigned.  This is\n     the case even on machines that can do fast sign extension, since\n     zero-extension is easier to combine with other operations than\n     sign-extension is.  If we are comparing against a constant, we must\n     convert it to what it would look like unsigned.  */\n  if ((code == EQ || code == NE) && !unsignedp\n      && GET_MODE_BITSIZE (GET_MODE (op0)) <= HOST_BITS_PER_WIDE_INT)\n    {\n      if (GET_CODE (op1) == CONST_INT\n\t  && (INTVAL (op1) & GET_MODE_MASK (GET_MODE (op0))) != INTVAL (op1))\n\top1 = GEN_INT (INTVAL (op1) & GET_MODE_MASK (GET_MODE (op0)));\n      unsignedp = 1;\n    }\n#endif\n\n  if (!if_true_label)\n    {\n      dummy_true_label = 1;\n      if_true_label = gen_label_rtx ();\n    }\n\n  pdp10_emit_cmp_and_jump_insns (exp, op0, op1, code, size, mode, unsignedp,\n                                 if_true_label);\n\n  if (if_false_label)\n    emit_jump (if_false_label);\n  if (dummy_true_label)\n    emit_label (if_true_label);\n  }",
+      "line": 21833,
+      "sha256": "6b2f83f9477d5abe2b755fe877401dd69a017798723ee4e39675a070d57ca6b1",
+      "source": "pdp10-gcc/gcc/config/pdp10/pdp10.c"
+    },
+    "pdp10_comparison_operator": {
+      "body": "pdp10_comparison_operator (op, mode)\n     rtx op;\n     enum machine_mode mode ATTRIBUTE_UNUSED;\n{\n  switch (GET_CODE (op))\n    {\n    case EQ:\n    case NE:\n    case LT:\n    case LE:\n    case GT:\n    case GE:\n      return 1;\n    default:\n      return 0;\n    }\n}",
+      "line": 7225,
+      "sha256": "36f736da5de7d73e2733192026b1e3bd1628d98b801a7bd9ef554ae925389941",
+      "source": "pdp10-gcc/gcc/config/pdp10/pdp10.c"
+    },
+    "pdp10_emit_cmp_and_jump_insns": {
+      "body": "pdp10_emit_cmp_and_jump_insns (exp, x, y, comparison, size, mode, unsignedp,\n\t\t\t       label)\n     tree exp;\n     rtx x, y;\n     enum rtx_code comparison;\n     rtx size;\n     enum machine_mode mode;\n     int unsignedp;\n     rtx label;\n{\n  rtx op0 = x, op1 = y;\n\n  /* Swap operands and condition to ensure canonical RTL.  */\n  if (swap_commutative_operands_p (x, y))\n    {\n      /* If we're not emitting a branch, this means some caller\n         is out of sync.  */\n      if (!label)\n\tabort ();\n\n      op0 = y, op1 = x;\n      comparison = swap_condition (comparison);\n    }\n\n#ifdef HAVE_cc0\n  /* If OP0 is still a constant, then both X and Y must be constants.  Force\n     X into a register to avoid aborting in emit_cmp_insn due to non-canonical\n     RTL.  */\n  if (CONSTANT_P (op0))\n    op0 = force_reg (mode, op0);\n#endif\n\n  if (TARGET_EXTENDED && !(target_flags & OPT_VOIDP)\n      && VOID_TYPE_P (TREE_TYPE (TREE_TYPE (TREE_OPERAND (exp, 0))))\n      && op0 != const0_rtx && op1 != const0_rtx)\n    {\n      op0 = pdp10_global_void_compare (op0);\n      op1 = pdp10_global_void_compare (op1);\n      if (comparison != EQ && comparison != NE)\n        {\n          op0 = pdp10_global_exact32_order (op0);\n          op1 = pdp10_global_exact32_order (op1);\n        }\n      emit_queue ();\n      emit_cmp_and_jump_insn_1 (op0, op1, mode, signed_condition (comparison),\n                                0, label);\n      return;\n    }\n  emit_queue ();\n  prepare_cmp_insn (&op0, &op1, &comparison, size, &mode, &unsignedp,\n\t\t    ccp_jump);\n\n  if (TARGET_EXTENDED\n      && (pdp10_exact32_type_p (TREE_TYPE (TREE_TYPE (TREE_OPERAND (exp, 0))))\n          || !WORD_TYPE_P (TREE_TYPE (TREE_TYPE (TREE_OPERAND (exp, 0)))))\n      && comparison != EQ && comparison != NE)\n    {\n      rtx a = pdp10_global_exact32_order (op0);\n      rtx b = pdp10_global_exact32_order (op1);\n      emit_cmp_and_jump_insn_1 (a, b, mode, signed_condition (comparison),\n                                0, label);\n    }\n  else if (WORD_TYPE_P (TREE_TYPE (TREE_TYPE (TREE_OPERAND (exp, 0))))\n      || comparison == EQ || comparison == NE)\n    emit_cmp_and_jump_insn_1 (op0, op1, mode, comparison, unsignedp, label);\n  else if (HAVE_CMPBP)\n    {\n      rtx comparison_rtx = gen_rtx_fmt_ee (comparison, VOIDmode, 0, 0);\n      if (!register_operand (op0, Pmode))\n\top0 = force_reg (Pmode, op0);\n      if (!reg_or_mem_operand (op1, Pmode))\n\top1 = force_reg (Pmode, op1);\n      emit_jump_insn (gen_CMPBP (comparison_rtx, op0, op1, label));\n    }\n  else\n    {\n      rtx temp0, temp1;\n\n      if (TARGET_EXTENDED)\n\t{\n\t  rtx temp0a = force_reg (Pmode, op0);\n\t  rtx temp1a = force_reg (Pmode, op1);\n\t  temp0 = gen_reg_rtx (Pmode);\n\t  temp1 = gen_reg_rtx (Pmode);\n\t  emit_insn (gen_rotlsi3 (temp0, temp0a, GEN_INT (6)));\n\t  emit_insn (gen_rotlsi3 (temp1, temp1a, GEN_INT (6)));\n\t}\n      else\n\t{\n\t  temp0 = pdp10_unextended_pointer_compare_operand (op0);\n\t  temp1 = pdp10_unextended_pointer_compare_operand (op1);\n\t}\n\n      emit_cmp_and_jump_insn_1 (temp0, temp1, mode, comparison, unsignedp,\n\t\t\t\tlabel);\n    }\n}",
+      "line": 21734,
+      "sha256": "67ac560ed4d402f73c5da0367332dc320a8ec914f8f00e2ea878e0f97fdbc2ce",
+      "source": "pdp10-gcc/gcc/config/pdp10/pdp10.c"
+    },
+    "pdp10_flip_sign_bit": {
+      "body": "pdp10_flip_sign_bit (x)\n     rtx x;\n{\n  if (GET_CODE (x) == CONST_INT)\n    return gen_int_mode (INTVAL (x) ^ SIGN_BIT, SImode);\n  else\n    {\n      rtx y = gen_reg_rtx (SImode);\n      if (GET_MODE (x) == DImode)\n\tx = gen_rtx_SUBREG (SImode, x, 0);\n      else if (!register_operand (x, SImode))\n\tx = force_reg (SImode, x);\n      emit_insn (gen_xorsi3 (y, x, gen_int_mode (SIGN_BIT, SImode)));\n      return y;\n    }\n}",
+      "line": 16857,
+      "sha256": "c4ad3bcd484120a5d0b634c0873137a6a1505cf301ab3ca068c91073b6c5bf5a",
+      "source": "pdp10-gcc/gcc/config/pdp10/pdp10.c"
+    },
+    "pdp10_generate_cbranchdi": {
+      "body": "pdp10_generate_cbranchdi (code, op0, op1)\n     enum rtx_code code;\n     rtx op0, op1;\n{\n  return 0;\n}",
+      "line": 16709,
+      "sha256": "56ff2e57839d31ed6822fa680ab0b722665afde6f6de8b6afb6a6b37892d74c2",
+      "source": "pdp10-gcc/gcc/config/pdp10/pdp10.c"
+    },
+    "pdp10_unextended_pointer_compare_operand": {
+      "body": "pdp10_unextended_pointer_compare_operand (operand)\n     rtx operand;\n{\n  rtx mask = gen_int_mode (HWINT (077) << 30, SImode);\n  rtx temp;\n  rtx result;\n\n  if (GET_CODE (operand) == CONST_INT)\n    {\n      temp = simplify_binary_operation (XOR, SImode, operand, mask);\n      if (temp != NULL_RTX)\n\t{\n\t  result = simplify_binary_operation (ROTATE, SImode, temp,\n\t\t\t\t\t      GEN_INT (6));\n\t  if (result != NULL_RTX)\n\t    return force_reg (Pmode, result);\n\t}\n    }\n\n  if (!reg_or_mem_operand (operand, Pmode))\n    operand = force_reg (Pmode, operand);\n\n  temp = gen_reg_rtx (Pmode);\n  result = gen_reg_rtx (Pmode);\n  emit_insn (gen_xorsi3 (temp, operand, mask));\n  emit_insn (gen_rotlsi3 (result, temp, GEN_INT (6)));\n  return result;\n}",
+      "line": 21689,
+      "sha256": "617739743f39decc94ca6cbe5bd38d4fe28b88a1b11a4a3d3536366d5c49f1c3",
+      "source": "pdp10-gcc/gcc/config/pdp10/pdp10.c"
+    }
+  },
+  "negative_controls": {
+    "duplicate-root": "comparison lowering domain mismatch",
+    "missing-sign-flip": "unexpected sign transform bgeu",
+    "omitted-root": "comparison lowering domain mismatch"
+  },
+  "observed_final_relations": {
+    "eq": 64,
+    "ge": 64,
+    "gt": 40,
+    "le": 60,
+    "lt": 40,
+    "ne": 72
+  },
+  "parents": {
+    "PDP6-GCC-CONTROL-EMISSION-20261204-V128.json": "9474702828569fe7664baa76133f39c39316004ac2da4bef026fc05939a1c128",
+    "PDP6-GCC-EMISSION-20261204-V123.json": "5f03ce24ad29ccb0a4501e75a9a7ab62f44f3d3395927c075722df1180126cf1",
+    "PDP6-GCC-MD-INVENTORY-20261204-V128.json": "515507f1605cd0b543ab8a8a1fe23819552cad8582f0e478ec6de499277c61bc"
+  },
+  "remaining_lowering_roots": [
+    "define_peephole2:442ad10497a9aa88",
+    "define_peephole2:8a247775208a1fab",
+    "define_expand:movqi",
+    "define_expand:movhi",
+    "define_expand:extv",
+    "define_expand:extzv",
+    "define_insn_and_split:*extzv_di_mem_low9/split",
+    "define_expand:insv",
+    "define_expand:movsi",
+    "define_expand:movdi",
+    "define_expand:movdf",
+    "define_expand:movstrsi",
+    "define_expand:clrstrsi",
+    "define_expand:addsi3",
+    "define_expand:adddi3",
+    "define_expand:subsi3",
+    "define_expand:subdi3",
+    "define_expand:mulsi3",
+    "define_expand:mulsidi3",
+    "define_expand:muldi3",
+    "define_expand:divsi3",
+    "define_expand:modsi3",
+    "define_expand:udivmodsi4",
+    "define_expand:udivsi3",
+    "define_expand:umodsi3",
+    "define_expand:negdi2",
+    "define_expand:umaxsi3",
+    "define_expand:uminsi3",
+    "define_expand:extendqisi2",
+    "define_expand:truncdisi2",
+    "define_expand:divdi3",
+    "define_expand:ashlhi3",
+    "define_expand:lshrhi3",
+    "define_expand:ashrhi3",
+    "define_expand:lshrsi3",
+    "define_expand:lshrdi3",
+    "define_expand:ashrsi3",
+    "define_expand:ashldi3",
+    "define_expand:ashrdi3",
+    "define_expand:rotrsi3",
+    "define_expand:rotrdi3",
+    "define_expand:andsi3",
+    "define_expand:DFSC",
+    "define_expand:fix_truncsfsi2",
+    "define_expand:fixuns_truncsfsi2",
+    "define_expand:floatsisf2",
+    "define_expand:floatunssisf2",
+    "define_expand:floatunsdisf2",
+    "define_expand:floatunsdidf2",
+    "define_expand:floatunssidf2",
+    "define_expand:extendsfdf2",
+    "define_expand:truncdfsf2",
+    "define_expand:indirect_jump",
+    "define_expand:call",
+    "define_expand:call_value",
+    "define_expand:untyped_call",
+    "define_expand:casesi",
+    "define_expand:prologue",
+    "define_expand:epilogue",
+    "define_expand:sibcall_epilogue",
+    "define_expand:allocate_stack",
+    "define_expand:ADJSP",
+    "define_peephole2:859917304f195068",
+    "define_peephole2:7f7213bd8e62a957",
+    "define_peephole2:dbf406304825a6f0",
+    "define_peephole2:3338675a0457160d",
+    "define_peephole2:a3dd9e4b51b925fc",
+    "define_peephole2:02c1aab2042e3c14",
+    "define_peephole2:4dd97b793d1d39c7",
+    "define_peephole2:a86a209a66bc226c",
+    "define_peephole2:6282ab6e1ad2ef61",
+    "define_peephole2:9b4c8215e584e73c",
+    "define_peephole2:85558f49ddee89f0",
+    "define_peephole2:052a5e87c09752ef",
+    "define_peephole2:744b8700b335b75b",
+    "define_peephole2:485d2ffba601f396",
+    "define_peephole2:dff5bab0a6844763"
+  ],
+  "roots": [
+    {
+      "branches": [
+        "reuse compare operands and construct EQ RTL",
+        "DF compare state: FAIL, generic expansion may use branch instead"
+      ],
+      "candidate_output_ids": [
+        "define_insn:*snesi",
+        "define_insn:*sgesi",
+        "define_insn:*sccsi",
+        "define_insn:*snesf",
+        "define_insn:*sltsf",
+        "define_insn:*sgesf",
+        "define_insn:*sccsf",
+        "define_insn:*snedf",
+        "define_insn:*sltdf",
+        "define_insn:*sgedf"
+      ],
+      "code": 453,
+      "generated_body_sha256": "e30f9b958255f9f118b86ab6e66c16d509a8ac8502445126dd0cba2623d8ba02",
+      "generated_calls": [
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\toperand0,\n\tgen_rtx_EQ (SImode,\n\toperand1,\n\toperand2))",
+          "function": "emit_insn",
+          "line": 16
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0,\n\tgen_rtx_EQ (SImode,\n\toperand1,\n\toperand2)",
+          "function": "gen_rtx_SET",
+          "line": 16
+        },
+        {
+          "arguments": "SImode,\n\toperand1,\n\toperand2",
+          "function": "gen_rtx_EQ",
+          "line": 18
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 21
+        }
+      ],
+      "generated_function": "gen_seq",
+      "id": "define_expand:seq",
+      "line": 2417,
+      "md_sha256": "f1be13ede986cb9548ed3b67d969154a108a231dbda71533ad52400f2ff49227",
+      "runtime_symbols": [],
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "reuse compare operands and construct NE RTL",
+        "DF compare state: FAIL, generic expansion may use branch instead"
+      ],
+      "candidate_output_ids": [
+        "define_insn:*snesi",
+        "define_insn:*sgesi",
+        "define_insn:*sccsi",
+        "define_insn:*snesf",
+        "define_insn:*sltsf",
+        "define_insn:*sgesf",
+        "define_insn:*sccsf",
+        "define_insn:*snedf",
+        "define_insn:*sltdf",
+        "define_insn:*sgedf"
+      ],
+      "code": 454,
+      "generated_body_sha256": "5f1feca387e8e793da317e67143a66f958ad59d6a7348ea0ff0b96ccaa3a7d48",
+      "generated_calls": [
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\toperand0,\n\tgen_rtx_NE (SImode,\n\toperand1,\n\toperand2))",
+          "function": "emit_insn",
+          "line": 16
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0,\n\tgen_rtx_NE (SImode,\n\toperand1,\n\toperand2)",
+          "function": "gen_rtx_SET",
+          "line": 16
+        },
+        {
+          "arguments": "SImode,\n\toperand1,\n\toperand2",
+          "function": "gen_rtx_NE",
+          "line": 18
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 21
+        }
+      ],
+      "generated_function": "gen_sne",
+      "id": "define_expand:sne",
+      "line": 2426,
+      "md_sha256": "700834842928a9982f21f77fff91027782f1539c77abc2d51283ef25c4980e42",
+      "runtime_symbols": [],
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "reuse compare operands and construct LT RTL",
+        "DF compare state: FAIL, generic expansion may use branch instead"
+      ],
+      "candidate_output_ids": [
+        "define_insn:*snesi",
+        "define_insn:*sgesi",
+        "define_insn:*sccsi",
+        "define_insn:*snesf",
+        "define_insn:*sltsf",
+        "define_insn:*sgesf",
+        "define_insn:*sccsf",
+        "define_insn:*snedf",
+        "define_insn:*sltdf",
+        "define_insn:*sgedf"
+      ],
+      "code": 455,
+      "generated_body_sha256": "9c5b82b16aa382b24d6b3907345497e4696fae5814384a100de753b8cbba7284",
+      "generated_calls": [
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\toperand0,\n\tgen_rtx_LT (SImode,\n\toperand1,\n\toperand2))",
+          "function": "emit_insn",
+          "line": 16
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0,\n\tgen_rtx_LT (SImode,\n\toperand1,\n\toperand2)",
+          "function": "gen_rtx_SET",
+          "line": 16
+        },
+        {
+          "arguments": "SImode,\n\toperand1,\n\toperand2",
+          "function": "gen_rtx_LT",
+          "line": 18
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 21
+        }
+      ],
+      "generated_function": "gen_slt",
+      "id": "define_expand:slt",
+      "line": 2435,
+      "md_sha256": "2f38470ff99cac196bb4e73f01650a6d1380a45eb763b04e140bfd1a1917123a",
+      "runtime_symbols": [],
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "reuse compare operands and construct GT RTL",
+        "DF compare state: FAIL, generic expansion may use branch instead"
+      ],
+      "candidate_output_ids": [
+        "define_insn:*snesi",
+        "define_insn:*sgesi",
+        "define_insn:*sccsi",
+        "define_insn:*snesf",
+        "define_insn:*sltsf",
+        "define_insn:*sgesf",
+        "define_insn:*sccsf",
+        "define_insn:*snedf",
+        "define_insn:*sltdf",
+        "define_insn:*sgedf"
+      ],
+      "code": 456,
+      "generated_body_sha256": "890b40a81a3f1402e637245b3b2ec709ebf6e0cb3f3ec00b5e09dc3dc42edbfe",
+      "generated_calls": [
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\toperand0,\n\tgen_rtx_GT (SImode,\n\toperand1,\n\toperand2))",
+          "function": "emit_insn",
+          "line": 16
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0,\n\tgen_rtx_GT (SImode,\n\toperand1,\n\toperand2)",
+          "function": "gen_rtx_SET",
+          "line": 16
+        },
+        {
+          "arguments": "SImode,\n\toperand1,\n\toperand2",
+          "function": "gen_rtx_GT",
+          "line": 18
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 21
+        }
+      ],
+      "generated_function": "gen_sgt",
+      "id": "define_expand:sgt",
+      "line": 2444,
+      "md_sha256": "2b89d9142281c6bf3e69f5d9ea29385ac140c8b9227cd2f7ce8af9d7e335580a",
+      "runtime_symbols": [],
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "reuse compare operands and construct LE RTL",
+        "DF compare state: FAIL, generic expansion may use branch instead"
+      ],
+      "candidate_output_ids": [
+        "define_insn:*snesi",
+        "define_insn:*sgesi",
+        "define_insn:*sccsi",
+        "define_insn:*snesf",
+        "define_insn:*sltsf",
+        "define_insn:*sgesf",
+        "define_insn:*sccsf",
+        "define_insn:*snedf",
+        "define_insn:*sltdf",
+        "define_insn:*sgedf"
+      ],
+      "code": 457,
+      "generated_body_sha256": "90439f658c9ea6967b35cb9e86c03108b8f309ec994c3a44ef2e767620277d10",
+      "generated_calls": [
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\toperand0,\n\tgen_rtx_LE (SImode,\n\toperand1,\n\toperand2))",
+          "function": "emit_insn",
+          "line": 16
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0,\n\tgen_rtx_LE (SImode,\n\toperand1,\n\toperand2)",
+          "function": "gen_rtx_SET",
+          "line": 16
+        },
+        {
+          "arguments": "SImode,\n\toperand1,\n\toperand2",
+          "function": "gen_rtx_LE",
+          "line": 18
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 21
+        }
+      ],
+      "generated_function": "gen_sle",
+      "id": "define_expand:sle",
+      "line": 2453,
+      "md_sha256": "82bb7bde5d059dddecf85d4bfed03c1041c936f58ffbef953054f072f09dd325",
+      "runtime_symbols": [],
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "reuse compare operands and construct GE RTL",
+        "DF compare state: FAIL, generic expansion may use branch instead"
+      ],
+      "candidate_output_ids": [
+        "define_insn:*snesi",
+        "define_insn:*sgesi",
+        "define_insn:*sccsi",
+        "define_insn:*snesf",
+        "define_insn:*sltsf",
+        "define_insn:*sgesf",
+        "define_insn:*sccsf",
+        "define_insn:*snedf",
+        "define_insn:*sltdf",
+        "define_insn:*sgedf"
+      ],
+      "code": 458,
+      "generated_body_sha256": "bc29cc95926433bb30133c91efa1b85538ff6359d887b2dc2b16071ae66c73b8",
+      "generated_calls": [
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\toperand0,\n\tgen_rtx_GE (SImode,\n\toperand1,\n\toperand2))",
+          "function": "emit_insn",
+          "line": 16
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0,\n\tgen_rtx_GE (SImode,\n\toperand1,\n\toperand2)",
+          "function": "gen_rtx_SET",
+          "line": 16
+        },
+        {
+          "arguments": "SImode,\n\toperand1,\n\toperand2",
+          "function": "gen_rtx_GE",
+          "line": 18
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 21
+        }
+      ],
+      "generated_function": "gen_sge",
+      "id": "define_expand:sge",
+      "line": 2462,
+      "md_sha256": "e1498f8b8d15bfc9c3163f4b3787e87178070a987cd26176b69a6b142cd52fce",
+      "runtime_symbols": [],
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "XOR bit35 of each operand before signed LT RTL; constants fold, other operands use XOR emitter"
+      ],
+      "candidate_output_ids": [
+        "define_insn:xorsi3",
+        "define_insn:*sgeu",
+        "define_insn:*sgeu_plus",
+        "define_insn:*sltu",
+        "define_insn:*sltu_plus",
+        "define_insn:*snesi",
+        "define_insn:*sgesi",
+        "define_insn:*sccsi",
+        "define_insn:*snesf",
+        "define_insn:*sltsf",
+        "define_insn:*sgesf",
+        "define_insn:*sccsf",
+        "define_insn:*snedf",
+        "define_insn:*sltdf",
+        "define_insn:*sgedf"
+      ],
+      "code": 459,
+      "generated_body_sha256": "c49e52a29e22f58567c81316c2451e824714cf688a17e7fe04fd589a5eaa7d9d",
+      "generated_calls": [
+        {
+          "arguments": "pdp10_compare_op0",
+          "function": "pdp10_flip_sign_bit",
+          "line": 8
+        },
+        {
+          "arguments": "pdp10_compare_op1",
+          "function": "pdp10_flip_sign_bit",
+          "line": 9
+        },
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\toperand0,\n\tgen_rtx_LT (SImode,\n\toperand1,\n\toperand2))",
+          "function": "emit_insn",
+          "line": 14
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0,\n\tgen_rtx_LT (SImode,\n\toperand1,\n\toperand2)",
+          "function": "gen_rtx_SET",
+          "line": 14
+        },
+        {
+          "arguments": "SImode,\n\toperand1,\n\toperand2",
+          "function": "gen_rtx_LT",
+          "line": 16
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 19
+        }
+      ],
+      "generated_function": "gen_sltu",
+      "id": "define_expand:sltu",
+      "line": 2471,
+      "md_sha256": "e5f390c532601e308445857e19f3f2ca2c95e7c4c47280010190bbc493e27d00",
+      "runtime_symbols": [],
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "XOR bit35 of each operand before signed GT RTL; constants fold, other operands use XOR emitter"
+      ],
+      "candidate_output_ids": [
+        "define_insn:xorsi3",
+        "define_insn:*sgeu",
+        "define_insn:*sgeu_plus",
+        "define_insn:*sltu",
+        "define_insn:*sltu_plus",
+        "define_insn:*snesi",
+        "define_insn:*sgesi",
+        "define_insn:*sccsi",
+        "define_insn:*snesf",
+        "define_insn:*sltsf",
+        "define_insn:*sgesf",
+        "define_insn:*sccsf",
+        "define_insn:*snedf",
+        "define_insn:*sltdf",
+        "define_insn:*sgedf"
+      ],
+      "code": 460,
+      "generated_body_sha256": "ee3843d4944257a64bb666d94eeae5bfe879ffda50b95faa41d2336e42f92676",
+      "generated_calls": [
+        {
+          "arguments": "pdp10_compare_op0",
+          "function": "pdp10_flip_sign_bit",
+          "line": 8
+        },
+        {
+          "arguments": "pdp10_compare_op1",
+          "function": "pdp10_flip_sign_bit",
+          "line": 9
+        },
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\toperand0,\n\tgen_rtx_GT (SImode,\n\toperand1,\n\toperand2))",
+          "function": "emit_insn",
+          "line": 14
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0,\n\tgen_rtx_GT (SImode,\n\toperand1,\n\toperand2)",
+          "function": "gen_rtx_SET",
+          "line": 14
+        },
+        {
+          "arguments": "SImode,\n\toperand1,\n\toperand2",
+          "function": "gen_rtx_GT",
+          "line": 16
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 19
+        }
+      ],
+      "generated_function": "gen_sgtu",
+      "id": "define_expand:sgtu",
+      "line": 2478,
+      "md_sha256": "3886c1985988cd4c2ac869eeaaf3023cf652349d099b4bf0b56284d1ecae5e43",
+      "runtime_symbols": [],
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "XOR bit35 of each operand before signed LE RTL; constants fold, other operands use XOR emitter"
+      ],
+      "candidate_output_ids": [
+        "define_insn:xorsi3",
+        "define_insn:*sgeu",
+        "define_insn:*sgeu_plus",
+        "define_insn:*sltu",
+        "define_insn:*sltu_plus",
+        "define_insn:*snesi",
+        "define_insn:*sgesi",
+        "define_insn:*sccsi",
+        "define_insn:*snesf",
+        "define_insn:*sltsf",
+        "define_insn:*sgesf",
+        "define_insn:*sccsf",
+        "define_insn:*snedf",
+        "define_insn:*sltdf",
+        "define_insn:*sgedf"
+      ],
+      "code": 461,
+      "generated_body_sha256": "8b284425eb444c17b5fe1f34d0d090987ec7418b727881bbd2d3325d1fcef51b",
+      "generated_calls": [
+        {
+          "arguments": "pdp10_compare_op0",
+          "function": "pdp10_flip_sign_bit",
+          "line": 8
+        },
+        {
+          "arguments": "pdp10_compare_op1",
+          "function": "pdp10_flip_sign_bit",
+          "line": 9
+        },
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\toperand0,\n\tgen_rtx_LE (SImode,\n\toperand1,\n\toperand2))",
+          "function": "emit_insn",
+          "line": 14
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0,\n\tgen_rtx_LE (SImode,\n\toperand1,\n\toperand2)",
+          "function": "gen_rtx_SET",
+          "line": 14
+        },
+        {
+          "arguments": "SImode,\n\toperand1,\n\toperand2",
+          "function": "gen_rtx_LE",
+          "line": 16
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 19
+        }
+      ],
+      "generated_function": "gen_sleu",
+      "id": "define_expand:sleu",
+      "line": 2485,
+      "md_sha256": "f174cf0f37eaa37352c0bfc50c407b9b928289287e76eb48db9f5f636ace28f0",
+      "runtime_symbols": [],
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "XOR bit35 of each operand before signed GE RTL; constants fold, other operands use XOR emitter"
+      ],
+      "candidate_output_ids": [
+        "define_insn:xorsi3",
+        "define_insn:*sgeu",
+        "define_insn:*sgeu_plus",
+        "define_insn:*sltu",
+        "define_insn:*sltu_plus",
+        "define_insn:*snesi",
+        "define_insn:*sgesi",
+        "define_insn:*sccsi",
+        "define_insn:*snesf",
+        "define_insn:*sltsf",
+        "define_insn:*sgesf",
+        "define_insn:*sccsf",
+        "define_insn:*snedf",
+        "define_insn:*sltdf",
+        "define_insn:*sgedf"
+      ],
+      "code": 462,
+      "generated_body_sha256": "5110b89a4e5b409f1e3ddae6dfb1dc6bb1028bfa67ca518ce5cc2e8e7909e989",
+      "generated_calls": [
+        {
+          "arguments": "pdp10_compare_op0",
+          "function": "pdp10_flip_sign_bit",
+          "line": 8
+        },
+        {
+          "arguments": "pdp10_compare_op1",
+          "function": "pdp10_flip_sign_bit",
+          "line": 9
+        },
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\toperand0,\n\tgen_rtx_GE (SImode,\n\toperand1,\n\toperand2))",
+          "function": "emit_insn",
+          "line": 14
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0,\n\tgen_rtx_GE (SImode,\n\toperand1,\n\toperand2)",
+          "function": "gen_rtx_SET",
+          "line": 14
+        },
+        {
+          "arguments": "SImode,\n\toperand1,\n\toperand2",
+          "function": "gen_rtx_GE",
+          "line": 16
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 19
+        }
+      ],
+      "generated_function": "gen_sgeu",
+      "id": "define_expand:sgeu",
+      "line": 2492,
+      "md_sha256": "0c08186706602a7b0f13011834d6f97143b21838f245637afbb34aa26c21568b",
+      "runtime_symbols": [],
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "save compare operands; DONE; no instruction emitted"
+      ],
+      "candidate_output_ids": [],
+      "code": 521,
+      "generated_body_sha256": "057e953a933db96892f0d43d307cbcc8c24136dab685b15c4963f7de42ce7747",
+      "generated_calls": [
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\tcc0_rtx,\n\tgen_rtx_COMPARE (VOIDmode,\n\toperand0,\n\toperand1))",
+          "function": "emit_insn",
+          "line": 13
+        },
+        {
+          "arguments": "VOIDmode,\n\tcc0_rtx,\n\tgen_rtx_COMPARE (VOIDmode,\n\toperand0,\n\toperand1)",
+          "function": "gen_rtx_SET",
+          "line": 13
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0,\n\toperand1",
+          "function": "gen_rtx_COMPARE",
+          "line": 15
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 18
+        }
+      ],
+      "generated_function": "gen_cmpsi",
+      "id": "define_expand:cmpsi",
+      "line": 6727,
+      "md_sha256": "9a6fc6fc20da594d0c55776815d9dc4a190d7bd09010db56bd2506893c77b1cc",
+      "runtime_symbols": [],
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "save compare operands; DONE; no instruction emitted"
+      ],
+      "candidate_output_ids": [],
+      "code": 522,
+      "generated_body_sha256": "057e953a933db96892f0d43d307cbcc8c24136dab685b15c4963f7de42ce7747",
+      "generated_calls": [
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\tcc0_rtx,\n\tgen_rtx_COMPARE (VOIDmode,\n\toperand0,\n\toperand1))",
+          "function": "emit_insn",
+          "line": 13
+        },
+        {
+          "arguments": "VOIDmode,\n\tcc0_rtx,\n\tgen_rtx_COMPARE (VOIDmode,\n\toperand0,\n\toperand1)",
+          "function": "gen_rtx_SET",
+          "line": 13
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0,\n\toperand1",
+          "function": "gen_rtx_COMPARE",
+          "line": 15
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 18
+        }
+      ],
+      "generated_function": "gen_cmpsf",
+      "id": "define_expand:cmpsf",
+      "line": 6743,
+      "md_sha256": "1b709c65b53ed79225f0408a32e31450fb6119efccfee3d388d0ee0540579cd4",
+      "runtime_symbols": [],
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "DF zero: save comparison against CONST0_RTX (DFmode); no instruction",
+        "nonzero DF: pre-KI10 __cmpdf2 call with two DF arguments; compare signed SI result against zero",
+        "later-CPU subtract DF branch excluded by all v128 profiles"
+      ],
+      "candidate_output_ids": [
+        "define_insn:cbranchsi",
+        "define_insn:*cbranchdf",
+        "define_insn:*sccsi"
+      ],
+      "code": 523,
+      "generated_body_sha256": "5ac1f967219732105141fb19a7a1424e7337f3e1f60c000a1e77e3e282538b11",
+      "generated_calls": [
+        {
+          "arguments": "operands[1], DFmode",
+          "function": "pdp10_const_double_0_operand",
+          "line": 7
+        },
+        {
+          "arguments": "SImode",
+          "function": "gen_reg_rtx",
+          "line": 16
+        },
+        {
+          "arguments": "DFmode, operands[0]",
+          "function": "force_reg",
+          "line": 17
+        },
+        {
+          "arguments": "DFmode, operands[1]",
+          "function": "force_reg",
+          "line": 18
+        },
+        {
+          "arguments": "gen_rtx_SYMBOL_REF (Pmode, \"__cmpdf2\"),\n                                pdp10_compare_op0, LCT_NORMAL, SImode, 2,\n                                op0, DFmode, op1, DFmode",
+          "function": "emit_library_call_value",
+          "line": 19
+        },
+        {
+          "arguments": "Pmode, \"__cmpdf2\"",
+          "function": "gen_rtx_SYMBOL_REF",
+          "line": 19
+        },
+        {
+          "arguments": "DFmode",
+          "function": "gen_reg_rtx",
+          "line": 28
+        },
+        {
+          "arguments": "DFmode, operands[0]",
+          "function": "force_reg",
+          "line": 29
+        },
+        {
+          "arguments": "DFmode, operands[1]",
+          "function": "force_reg",
+          "line": 30
+        },
+        {
+          "arguments": "gen_subdf3 (pdp10_compare_op0, op0, op1)",
+          "function": "emit_insn",
+          "line": 31
+        },
+        {
+          "arguments": "pdp10_compare_op0, op0, op1",
+          "function": "gen_subdf3",
+          "line": 31
+        },
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\tcc0_rtx,\n\tgen_rtx_COMPARE (VOIDmode,\n\toperand0,\n\toperand1))",
+          "function": "emit_insn",
+          "line": 38
+        },
+        {
+          "arguments": "VOIDmode,\n\tcc0_rtx,\n\tgen_rtx_COMPARE (VOIDmode,\n\toperand0,\n\toperand1)",
+          "function": "gen_rtx_SET",
+          "line": 38
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0,\n\toperand1",
+          "function": "gen_rtx_COMPARE",
+          "line": 40
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 43
+        }
+      ],
+      "generated_function": "gen_cmpdf",
+      "id": "define_expand:cmpdf",
+      "line": 6786,
+      "md_sha256": "7a21bc8540715697f77c1d03990be2347cc28e43b60a6a4162cb94738af59394",
+      "runtime_symbols": [
+        "__cmpdf2"
+      ],
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "reuse compare operands and construct NE RTL",
+        "pdp10_generate_cbranchdi currently returns 0; DONE path not taken"
+      ],
+      "candidate_output_ids": [
+        "define_insn:cbranchsi",
+        "define_insn:*cbranchsf",
+        "define_insn:*cbranchdf",
+        "define_insn:*CAI_reg",
+        "define_insn:*CAI_const_plus_reg",
+        "define_insn:*move_and_skipsi",
+        "define_insn:*move_and_skipsf",
+        "define_insn:test_and_skip",
+        "define_insn:test_extract_skip",
+        "define_insn:TLZN",
+        "define_insn:jump"
+      ],
+      "code": 524,
+      "generated_body_sha256": "064e35a7c6ee6ec2ee0d889c77c132740eb70bae8a21fadd9d7c08f36474d545",
+      "generated_calls": [
+        {
+          "arguments": "NE, pdp10_compare_op0, pdp10_compare_op1",
+          "function": "pdp10_generate_cbranchdi",
+          "line": 8
+        },
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx_NE (VOIDmode,\n\toperand1,\n\toperand2),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand0),\n\tpc_rtx))",
+          "function": "emit_jump_insn",
+          "line": 16
+        },
+        {
+          "arguments": "VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx_NE (VOIDmode,\n\toperand1,\n\toperand2),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand0),\n\tpc_rtx)",
+          "function": "gen_rtx_SET",
+          "line": 16
+        },
+        {
+          "arguments": "VOIDmode,\n\tgen_rtx_NE (VOIDmode,\n\toperand1,\n\toperand2),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand0),\n\tpc_rtx",
+          "function": "gen_rtx_IF_THEN_ELSE",
+          "line": 18
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand1,\n\toperand2",
+          "function": "gen_rtx_NE",
+          "line": 19
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0",
+          "function": "gen_rtx_LABEL_REF",
+          "line": 22
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 25
+        }
+      ],
+      "generated_function": "gen_bne",
+      "id": "define_expand:bne",
+      "line": 6902,
+      "md_sha256": "948dec4ec4ec0041acb8802656b9610b4f47eebdf618fdab6a4557ae77044519",
+      "runtime_symbols": [],
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "reuse compare operands and construct EQ RTL"
+      ],
+      "candidate_output_ids": [
+        "define_insn:cbranchsi",
+        "define_insn:*cbranchsf",
+        "define_insn:*cbranchdf",
+        "define_insn:*CAI_reg",
+        "define_insn:*CAI_const_plus_reg",
+        "define_insn:*move_and_skipsi",
+        "define_insn:*move_and_skipsf",
+        "define_insn:test_and_skip",
+        "define_insn:test_extract_skip",
+        "define_insn:TLZN",
+        "define_insn:jump"
+      ],
+      "code": 525,
+      "generated_body_sha256": "84c0a33258cffee13d6dfa4ad48555423b0a4a02048afa91a0c89d8038766ff4",
+      "generated_calls": [
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx_EQ (VOIDmode,\n\toperand1,\n\toperand2),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand0),\n\tpc_rtx))",
+          "function": "emit_jump_insn",
+          "line": 14
+        },
+        {
+          "arguments": "VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx_EQ (VOIDmode,\n\toperand1,\n\toperand2),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand0),\n\tpc_rtx)",
+          "function": "gen_rtx_SET",
+          "line": 14
+        },
+        {
+          "arguments": "VOIDmode,\n\tgen_rtx_EQ (VOIDmode,\n\toperand1,\n\toperand2),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand0),\n\tpc_rtx",
+          "function": "gen_rtx_IF_THEN_ELSE",
+          "line": 16
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand1,\n\toperand2",
+          "function": "gen_rtx_EQ",
+          "line": 17
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0",
+          "function": "gen_rtx_LABEL_REF",
+          "line": 20
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 23
+        }
+      ],
+      "generated_function": "gen_beq",
+      "id": "define_expand:beq",
+      "line": 6913,
+      "md_sha256": "a513f0a1ccf31111c9b3212bd42f38704bd6d58b11d189a9a8267172815bb716",
+      "runtime_symbols": [],
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "reuse compare operands and construct GE RTL"
+      ],
+      "candidate_output_ids": [
+        "define_insn:cbranchsi",
+        "define_insn:*cbranchsf",
+        "define_insn:*cbranchdf",
+        "define_insn:*CAI_reg",
+        "define_insn:*CAI_const_plus_reg",
+        "define_insn:*move_and_skipsi",
+        "define_insn:*move_and_skipsf",
+        "define_insn:test_and_skip",
+        "define_insn:test_extract_skip",
+        "define_insn:TLZN",
+        "define_insn:jump"
+      ],
+      "code": 526,
+      "generated_body_sha256": "cece0cb67c425880dead7f7f1bffc348b3b9024cba1f6307d884984f010d697e",
+      "generated_calls": [
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx_GE (VOIDmode,\n\toperand1,\n\toperand2),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand0),\n\tpc_rtx))",
+          "function": "emit_jump_insn",
+          "line": 14
+        },
+        {
+          "arguments": "VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx_GE (VOIDmode,\n\toperand1,\n\toperand2),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand0),\n\tpc_rtx)",
+          "function": "gen_rtx_SET",
+          "line": 14
+        },
+        {
+          "arguments": "VOIDmode,\n\tgen_rtx_GE (VOIDmode,\n\toperand1,\n\toperand2),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand0),\n\tpc_rtx",
+          "function": "gen_rtx_IF_THEN_ELSE",
+          "line": 16
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand1,\n\toperand2",
+          "function": "gen_rtx_GE",
+          "line": 17
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0",
+          "function": "gen_rtx_LABEL_REF",
+          "line": 20
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 23
+        }
+      ],
+      "generated_function": "gen_bge",
+      "id": "define_expand:bge",
+      "line": 6922,
+      "md_sha256": "a2832693b4fd5e4b1be08d8e72e8a18966931caee21c9c30fe13720c7f5d680c",
+      "runtime_symbols": [],
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "reuse compare operands and construct GT RTL"
+      ],
+      "candidate_output_ids": [
+        "define_insn:cbranchsi",
+        "define_insn:*cbranchsf",
+        "define_insn:*cbranchdf",
+        "define_insn:*CAI_reg",
+        "define_insn:*CAI_const_plus_reg",
+        "define_insn:*move_and_skipsi",
+        "define_insn:*move_and_skipsf",
+        "define_insn:test_and_skip",
+        "define_insn:test_extract_skip",
+        "define_insn:TLZN",
+        "define_insn:jump"
+      ],
+      "code": 527,
+      "generated_body_sha256": "2d02774d7ec6defc4863bbea741d94e3427700a19dba1454da0a677537ab65c3",
+      "generated_calls": [
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx_GT (VOIDmode,\n\toperand1,\n\toperand2),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand0),\n\tpc_rtx))",
+          "function": "emit_jump_insn",
+          "line": 14
+        },
+        {
+          "arguments": "VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx_GT (VOIDmode,\n\toperand1,\n\toperand2),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand0),\n\tpc_rtx)",
+          "function": "gen_rtx_SET",
+          "line": 14
+        },
+        {
+          "arguments": "VOIDmode,\n\tgen_rtx_GT (VOIDmode,\n\toperand1,\n\toperand2),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand0),\n\tpc_rtx",
+          "function": "gen_rtx_IF_THEN_ELSE",
+          "line": 16
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand1,\n\toperand2",
+          "function": "gen_rtx_GT",
+          "line": 17
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0",
+          "function": "gen_rtx_LABEL_REF",
+          "line": 20
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 23
+        }
+      ],
+      "generated_function": "gen_bgt",
+      "id": "define_expand:bgt",
+      "line": 6931,
+      "md_sha256": "f982da6a22adb8eb3ac5d7bca798faacb1a4a63e73c38c4f858b123fd3d077ce",
+      "runtime_symbols": [],
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "reuse compare operands and construct LE RTL"
+      ],
+      "candidate_output_ids": [
+        "define_insn:cbranchsi",
+        "define_insn:*cbranchsf",
+        "define_insn:*cbranchdf",
+        "define_insn:*CAI_reg",
+        "define_insn:*CAI_const_plus_reg",
+        "define_insn:*move_and_skipsi",
+        "define_insn:*move_and_skipsf",
+        "define_insn:test_and_skip",
+        "define_insn:test_extract_skip",
+        "define_insn:TLZN",
+        "define_insn:jump"
+      ],
+      "code": 528,
+      "generated_body_sha256": "4bb9ef62a08a8a32562d07305154ab8623ffbb1aa3ad8effbdd378f9c19a9ce3",
+      "generated_calls": [
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx_LE (VOIDmode,\n\toperand1,\n\toperand2),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand0),\n\tpc_rtx))",
+          "function": "emit_jump_insn",
+          "line": 14
+        },
+        {
+          "arguments": "VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx_LE (VOIDmode,\n\toperand1,\n\toperand2),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand0),\n\tpc_rtx)",
+          "function": "gen_rtx_SET",
+          "line": 14
+        },
+        {
+          "arguments": "VOIDmode,\n\tgen_rtx_LE (VOIDmode,\n\toperand1,\n\toperand2),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand0),\n\tpc_rtx",
+          "function": "gen_rtx_IF_THEN_ELSE",
+          "line": 16
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand1,\n\toperand2",
+          "function": "gen_rtx_LE",
+          "line": 17
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0",
+          "function": "gen_rtx_LABEL_REF",
+          "line": 20
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 23
+        }
+      ],
+      "generated_function": "gen_ble",
+      "id": "define_expand:ble",
+      "line": 6940,
+      "md_sha256": "9e3824a48fbc16667588db0861a885df48010cbc30ba4e90c75f239ad19d720d",
+      "runtime_symbols": [],
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "reuse compare operands and construct LT RTL"
+      ],
+      "candidate_output_ids": [
+        "define_insn:cbranchsi",
+        "define_insn:*cbranchsf",
+        "define_insn:*cbranchdf",
+        "define_insn:*CAI_reg",
+        "define_insn:*CAI_const_plus_reg",
+        "define_insn:*move_and_skipsi",
+        "define_insn:*move_and_skipsf",
+        "define_insn:test_and_skip",
+        "define_insn:test_extract_skip",
+        "define_insn:TLZN",
+        "define_insn:jump"
+      ],
+      "code": 529,
+      "generated_body_sha256": "e7774ac64db3f0f01694b539761e7b3d2f7c9542e4d93f41aca57952a1632fc8",
+      "generated_calls": [
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx_LT (VOIDmode,\n\toperand1,\n\toperand2),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand0),\n\tpc_rtx))",
+          "function": "emit_jump_insn",
+          "line": 14
+        },
+        {
+          "arguments": "VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx_LT (VOIDmode,\n\toperand1,\n\toperand2),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand0),\n\tpc_rtx)",
+          "function": "gen_rtx_SET",
+          "line": 14
+        },
+        {
+          "arguments": "VOIDmode,\n\tgen_rtx_LT (VOIDmode,\n\toperand1,\n\toperand2),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand0),\n\tpc_rtx",
+          "function": "gen_rtx_IF_THEN_ELSE",
+          "line": 16
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand1,\n\toperand2",
+          "function": "gen_rtx_LT",
+          "line": 17
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0",
+          "function": "gen_rtx_LABEL_REF",
+          "line": 20
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 23
+        }
+      ],
+      "generated_function": "gen_blt",
+      "id": "define_expand:blt",
+      "line": 6949,
+      "md_sha256": "313dbab39d0d600d4a7daea8cacdffc7bd5194423a51026b632f0831e87ee6a5",
+      "runtime_symbols": [],
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "XOR bit35 of each operand before signed GE RTL; constants fold, other operands use XOR emitter"
+      ],
+      "candidate_output_ids": [
+        "define_insn:xorsi3",
+        "define_insn:*cbranchgeu",
+        "define_insn:*cbranchgeu_mem",
+        "define_insn:*cbranchgeu_plus",
+        "define_insn:*cbranchltu",
+        "define_insn:*cbranchltu_mem",
+        "define_insn:*cbranchltu_plus",
+        "define_insn:cbranchsi",
+        "define_insn:*cbranchsf",
+        "define_insn:*cbranchdf",
+        "define_insn:*CAI_reg",
+        "define_insn:*CAI_const_plus_reg",
+        "define_insn:*move_and_skipsi",
+        "define_insn:*move_and_skipsf",
+        "define_insn:test_and_skip",
+        "define_insn:test_extract_skip",
+        "define_insn:TLZN",
+        "define_insn:jump"
+      ],
+      "code": 530,
+      "generated_body_sha256": "320a075298aa1deac0ca83f5328d261bdc0592b86118bfad3e7d1682388fc673",
+      "generated_calls": [
+        {
+          "arguments": "pdp10_compare_op0",
+          "function": "pdp10_flip_sign_bit",
+          "line": 8
+        },
+        {
+          "arguments": "pdp10_compare_op1",
+          "function": "pdp10_flip_sign_bit",
+          "line": 9
+        },
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx_GE (VOIDmode,\n\toperand1,\n\toperand2),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand0),\n\tpc_rtx))",
+          "function": "emit_jump_insn",
+          "line": 14
+        },
+        {
+          "arguments": "VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx_GE (VOIDmode,\n\toperand1,\n\toperand2),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand0),\n\tpc_rtx)",
+          "function": "gen_rtx_SET",
+          "line": 14
+        },
+        {
+          "arguments": "VOIDmode,\n\tgen_rtx_GE (VOIDmode,\n\toperand1,\n\toperand2),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand0),\n\tpc_rtx",
+          "function": "gen_rtx_IF_THEN_ELSE",
+          "line": 16
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand1,\n\toperand2",
+          "function": "gen_rtx_GE",
+          "line": 17
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0",
+          "function": "gen_rtx_LABEL_REF",
+          "line": 20
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 23
+        }
+      ],
+      "generated_function": "gen_bgeu",
+      "id": "define_expand:bgeu",
+      "line": 6958,
+      "md_sha256": "bd8004e4e4a2bb30f49bf8fcf1ee393855e95a8dc55606ec4c84db2b1f7c7d1b",
+      "runtime_symbols": [],
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "XOR bit35 of each operand before signed GT RTL; constants fold, other operands use XOR emitter"
+      ],
+      "candidate_output_ids": [
+        "define_insn:xorsi3",
+        "define_insn:*cbranchgeu",
+        "define_insn:*cbranchgeu_mem",
+        "define_insn:*cbranchgeu_plus",
+        "define_insn:*cbranchltu",
+        "define_insn:*cbranchltu_mem",
+        "define_insn:*cbranchltu_plus",
+        "define_insn:cbranchsi",
+        "define_insn:*cbranchsf",
+        "define_insn:*cbranchdf",
+        "define_insn:*CAI_reg",
+        "define_insn:*CAI_const_plus_reg",
+        "define_insn:*move_and_skipsi",
+        "define_insn:*move_and_skipsf",
+        "define_insn:test_and_skip",
+        "define_insn:test_extract_skip",
+        "define_insn:TLZN",
+        "define_insn:jump"
+      ],
+      "code": 531,
+      "generated_body_sha256": "a50b799d631eba44e9d166f0904091874862a170fd61c4831ef38a23df54c627",
+      "generated_calls": [
+        {
+          "arguments": "pdp10_compare_op0",
+          "function": "pdp10_flip_sign_bit",
+          "line": 8
+        },
+        {
+          "arguments": "pdp10_compare_op1",
+          "function": "pdp10_flip_sign_bit",
+          "line": 9
+        },
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx_GT (VOIDmode,\n\toperand1,\n\toperand2),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand0),\n\tpc_rtx))",
+          "function": "emit_jump_insn",
+          "line": 14
+        },
+        {
+          "arguments": "VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx_GT (VOIDmode,\n\toperand1,\n\toperand2),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand0),\n\tpc_rtx)",
+          "function": "gen_rtx_SET",
+          "line": 14
+        },
+        {
+          "arguments": "VOIDmode,\n\tgen_rtx_GT (VOIDmode,\n\toperand1,\n\toperand2),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand0),\n\tpc_rtx",
+          "function": "gen_rtx_IF_THEN_ELSE",
+          "line": 16
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand1,\n\toperand2",
+          "function": "gen_rtx_GT",
+          "line": 17
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0",
+          "function": "gen_rtx_LABEL_REF",
+          "line": 20
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 23
+        }
+      ],
+      "generated_function": "gen_bgtu",
+      "id": "define_expand:bgtu",
+      "line": 6967,
+      "md_sha256": "bca7cc20078e6c77f4ef167db3e3d2ebfd2458b816ba3660fbaab7bd194c42ec",
+      "runtime_symbols": [],
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "XOR bit35 of each operand before signed LE RTL; constants fold, other operands use XOR emitter"
+      ],
+      "candidate_output_ids": [
+        "define_insn:xorsi3",
+        "define_insn:*cbranchgeu",
+        "define_insn:*cbranchgeu_mem",
+        "define_insn:*cbranchgeu_plus",
+        "define_insn:*cbranchltu",
+        "define_insn:*cbranchltu_mem",
+        "define_insn:*cbranchltu_plus",
+        "define_insn:cbranchsi",
+        "define_insn:*cbranchsf",
+        "define_insn:*cbranchdf",
+        "define_insn:*CAI_reg",
+        "define_insn:*CAI_const_plus_reg",
+        "define_insn:*move_and_skipsi",
+        "define_insn:*move_and_skipsf",
+        "define_insn:test_and_skip",
+        "define_insn:test_extract_skip",
+        "define_insn:TLZN",
+        "define_insn:jump"
+      ],
+      "code": 532,
+      "generated_body_sha256": "d87d042b554396e4e937944053b0e8becdf3e09a4c191fba52c3b6b7ae36e5aa",
+      "generated_calls": [
+        {
+          "arguments": "pdp10_compare_op0",
+          "function": "pdp10_flip_sign_bit",
+          "line": 8
+        },
+        {
+          "arguments": "pdp10_compare_op1",
+          "function": "pdp10_flip_sign_bit",
+          "line": 9
+        },
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx_LE (VOIDmode,\n\toperand1,\n\toperand2),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand0),\n\tpc_rtx))",
+          "function": "emit_jump_insn",
+          "line": 14
+        },
+        {
+          "arguments": "VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx_LE (VOIDmode,\n\toperand1,\n\toperand2),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand0),\n\tpc_rtx)",
+          "function": "gen_rtx_SET",
+          "line": 14
+        },
+        {
+          "arguments": "VOIDmode,\n\tgen_rtx_LE (VOIDmode,\n\toperand1,\n\toperand2),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand0),\n\tpc_rtx",
+          "function": "gen_rtx_IF_THEN_ELSE",
+          "line": 16
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand1,\n\toperand2",
+          "function": "gen_rtx_LE",
+          "line": 17
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0",
+          "function": "gen_rtx_LABEL_REF",
+          "line": 20
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 23
+        }
+      ],
+      "generated_function": "gen_bleu",
+      "id": "define_expand:bleu",
+      "line": 6976,
+      "md_sha256": "72833f2699790a2e1d517745f44c0a8873cf682f763a6ca8d61283928c8f8139",
+      "runtime_symbols": [],
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "XOR bit35 of each operand before signed LT RTL; constants fold, other operands use XOR emitter"
+      ],
+      "candidate_output_ids": [
+        "define_insn:xorsi3",
+        "define_insn:*cbranchgeu",
+        "define_insn:*cbranchgeu_mem",
+        "define_insn:*cbranchgeu_plus",
+        "define_insn:*cbranchltu",
+        "define_insn:*cbranchltu_mem",
+        "define_insn:*cbranchltu_plus",
+        "define_insn:cbranchsi",
+        "define_insn:*cbranchsf",
+        "define_insn:*cbranchdf",
+        "define_insn:*CAI_reg",
+        "define_insn:*CAI_const_plus_reg",
+        "define_insn:*move_and_skipsi",
+        "define_insn:*move_and_skipsf",
+        "define_insn:test_and_skip",
+        "define_insn:test_extract_skip",
+        "define_insn:TLZN",
+        "define_insn:jump"
+      ],
+      "code": 533,
+      "generated_body_sha256": "187b13e1dc11038092ab65f53f8d5176408d1d0fb5ec8397a3235f1ff4ed4bf2",
+      "generated_calls": [
+        {
+          "arguments": "pdp10_compare_op0",
+          "function": "pdp10_flip_sign_bit",
+          "line": 8
+        },
+        {
+          "arguments": "pdp10_compare_op1",
+          "function": "pdp10_flip_sign_bit",
+          "line": 9
+        },
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx_LT (VOIDmode,\n\toperand1,\n\toperand2),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand0),\n\tpc_rtx))",
+          "function": "emit_jump_insn",
+          "line": 14
+        },
+        {
+          "arguments": "VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx_LT (VOIDmode,\n\toperand1,\n\toperand2),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand0),\n\tpc_rtx)",
+          "function": "gen_rtx_SET",
+          "line": 14
+        },
+        {
+          "arguments": "VOIDmode,\n\tgen_rtx_LT (VOIDmode,\n\toperand1,\n\toperand2),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand0),\n\tpc_rtx",
+          "function": "gen_rtx_IF_THEN_ELSE",
+          "line": 16
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand1,\n\toperand2",
+          "function": "gen_rtx_LT",
+          "line": 17
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0",
+          "function": "gen_rtx_LABEL_REF",
+          "line": 20
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 23
+        }
+      ],
+      "generated_function": "gen_bltu",
+      "id": "define_expand:bltu",
+      "line": 6985,
+      "md_sha256": "dc2bc2d234d17a86810e584d2525f8077d8d2d1235a070f9a1b7e3e8b7f78321",
+      "runtime_symbols": [],
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "increment then compare new value against zero; retain label and relation from input RTL"
+      ],
+      "candidate_output_ids": [
+        "define_insn:*AOJ"
+      ],
+      "code": 562,
+      "generated_body_sha256": "4fe064a8b206425b34d532607fc4892b8002883efeba9755e3baa43cae14b74b",
+      "generated_calls": [
+        {
+          "arguments": "gen_rtx_PARALLEL (VOIDmode,\n\tgen_rtvec (2,\n\t\tgen_rtx_SET (VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx (GET_CODE (operand2), GET_MODE (operand2),\n\t\tgen_rtx_PLUS (SImode,\n\toperand0,\n\tconst1_rtx),\n\t\tconst0_rtx),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand1),\n\tpc_rtx)),\n\t\tgen_rtx_SET (VOIDmode,\n\tcopy_rtx (operand0),\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand0),\n\tconst1_rtx))))",
+          "function": "emit_jump_insn",
+          "line": 11
+        },
+        {
+          "arguments": "VOIDmode,\n\tgen_rtvec (2,\n\t\tgen_rtx_SET (VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx (GET_CODE (operand2), GET_MODE (operand2),\n\t\tgen_rtx_PLUS (SImode,\n\toperand0,\n\tconst1_rtx),\n\t\tconst0_rtx),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand1),\n\tpc_rtx)),\n\t\tgen_rtx_SET (VOIDmode,\n\tcopy_rtx (operand0),\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand0),\n\tconst1_rtx)))",
+          "function": "gen_rtx_PARALLEL",
+          "line": 11
+        },
+        {
+          "arguments": "2,\n\t\tgen_rtx_SET (VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx (GET_CODE (operand2), GET_MODE (operand2),\n\t\tgen_rtx_PLUS (SImode,\n\toperand0,\n\tconst1_rtx),\n\t\tconst0_rtx),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand1),\n\tpc_rtx)),\n\t\tgen_rtx_SET (VOIDmode,\n\tcopy_rtx (operand0),\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand0),\n\tconst1_rtx))",
+          "function": "gen_rtvec",
+          "line": 12
+        },
+        {
+          "arguments": "VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx (GET_CODE (operand2), GET_MODE (operand2),\n\t\tgen_rtx_PLUS (SImode,\n\toperand0,\n\tconst1_rtx),\n\t\tconst0_rtx),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand1),\n\tpc_rtx)",
+          "function": "gen_rtx_SET",
+          "line": 13
+        },
+        {
+          "arguments": "VOIDmode,\n\tgen_rtx (GET_CODE (operand2), GET_MODE (operand2),\n\t\tgen_rtx_PLUS (SImode,\n\toperand0,\n\tconst1_rtx),\n\t\tconst0_rtx),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand1),\n\tpc_rtx",
+          "function": "gen_rtx_IF_THEN_ELSE",
+          "line": 15
+        },
+        {
+          "arguments": "GET_CODE (operand2), GET_MODE (operand2),\n\t\tgen_rtx_PLUS (SImode,\n\toperand0,\n\tconst1_rtx),\n\t\tconst0_rtx",
+          "function": "gen_rtx",
+          "line": 16
+        },
+        {
+          "arguments": "SImode,\n\toperand0,\n\tconst1_rtx",
+          "function": "gen_rtx_PLUS",
+          "line": 17
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand1",
+          "function": "gen_rtx_LABEL_REF",
+          "line": 21
+        },
+        {
+          "arguments": "VOIDmode,\n\tcopy_rtx (operand0),\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand0),\n\tconst1_rtx)",
+          "function": "gen_rtx_SET",
+          "line": 24
+        },
+        {
+          "arguments": "SImode,\n\tcopy_rtx (operand0),\n\tconst1_rtx",
+          "function": "gen_rtx_PLUS",
+          "line": 26
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 29
+        }
+      ],
+      "generated_function": "gen_peephole2_562",
+      "id": "define_peephole2:d7846ab8b7802128",
+      "line": 8085,
+      "md_sha256": "d7846ab8b780212889f5557894a8270e25d7a8ea284a0e29e451c4774e28ec7d",
+      "runtime_symbols": [],
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "decrement then compare new value against zero; retain label and relation from input RTL"
+      ],
+      "candidate_output_ids": [
+        "define_insn:decrement_and_branch_until_zero"
+      ],
+      "code": 563,
+      "generated_body_sha256": "e8ec8a5d724e94bc4ffbe1392cdf13801944e687a00b43a50d44bc0c3a93c7c9",
+      "generated_calls": [
+        {
+          "arguments": "gen_rtx_PARALLEL (VOIDmode,\n\tgen_rtvec (2,\n\t\tgen_rtx_SET (VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx (GET_CODE (operand2), GET_MODE (operand2),\n\t\tgen_rtx_PLUS (SImode,\n\toperand0,\n\tconstm1_rtx),\n\t\tconst0_rtx),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand1),\n\tpc_rtx)),\n\t\tgen_rtx_SET (VOIDmode,\n\tcopy_rtx (operand0),\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand0),\n\tconstm1_rtx))))",
+          "function": "emit_jump_insn",
+          "line": 11
+        },
+        {
+          "arguments": "VOIDmode,\n\tgen_rtvec (2,\n\t\tgen_rtx_SET (VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx (GET_CODE (operand2), GET_MODE (operand2),\n\t\tgen_rtx_PLUS (SImode,\n\toperand0,\n\tconstm1_rtx),\n\t\tconst0_rtx),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand1),\n\tpc_rtx)),\n\t\tgen_rtx_SET (VOIDmode,\n\tcopy_rtx (operand0),\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand0),\n\tconstm1_rtx)))",
+          "function": "gen_rtx_PARALLEL",
+          "line": 11
+        },
+        {
+          "arguments": "2,\n\t\tgen_rtx_SET (VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx (GET_CODE (operand2), GET_MODE (operand2),\n\t\tgen_rtx_PLUS (SImode,\n\toperand0,\n\tconstm1_rtx),\n\t\tconst0_rtx),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand1),\n\tpc_rtx)),\n\t\tgen_rtx_SET (VOIDmode,\n\tcopy_rtx (operand0),\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand0),\n\tconstm1_rtx))",
+          "function": "gen_rtvec",
+          "line": 12
+        },
+        {
+          "arguments": "VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx (GET_CODE (operand2), GET_MODE (operand2),\n\t\tgen_rtx_PLUS (SImode,\n\toperand0,\n\tconstm1_rtx),\n\t\tconst0_rtx),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand1),\n\tpc_rtx)",
+          "function": "gen_rtx_SET",
+          "line": 13
+        },
+        {
+          "arguments": "VOIDmode,\n\tgen_rtx (GET_CODE (operand2), GET_MODE (operand2),\n\t\tgen_rtx_PLUS (SImode,\n\toperand0,\n\tconstm1_rtx),\n\t\tconst0_rtx),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand1),\n\tpc_rtx",
+          "function": "gen_rtx_IF_THEN_ELSE",
+          "line": 15
+        },
+        {
+          "arguments": "GET_CODE (operand2), GET_MODE (operand2),\n\t\tgen_rtx_PLUS (SImode,\n\toperand0,\n\tconstm1_rtx),\n\t\tconst0_rtx",
+          "function": "gen_rtx",
+          "line": 16
+        },
+        {
+          "arguments": "SImode,\n\toperand0,\n\tconstm1_rtx",
+          "function": "gen_rtx_PLUS",
+          "line": 17
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand1",
+          "function": "gen_rtx_LABEL_REF",
+          "line": 21
+        },
+        {
+          "arguments": "VOIDmode,\n\tcopy_rtx (operand0),\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand0),\n\tconstm1_rtx)",
+          "function": "gen_rtx_SET",
+          "line": 24
+        },
+        {
+          "arguments": "SImode,\n\tcopy_rtx (operand0),\n\tconstm1_rtx",
+          "function": "gen_rtx_PLUS",
+          "line": 26
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 29
+        }
+      ],
+      "generated_function": "gen_peephole2_563",
+      "id": "define_peephole2:655da588e502d5b3",
+      "line": 8110,
+      "md_sha256": "655da588e502d5b304bdb77c895e90e00d0ecba0313ad493df057c1ab3b6123c",
+      "runtime_symbols": [],
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "increment, copy new value and compare; destination AC nonzero; retain label and relation from input RTL"
+      ],
+      "candidate_output_ids": [
+        "define_insn:*AOSx_and_move"
+      ],
+      "code": 564,
+      "generated_body_sha256": "9e5f7a3b84122e465fb84bd9ac16aaaee9142801fcf4e42b949c751f20a50d30",
+      "generated_calls": [
+        {
+          "arguments": "gen_rtx_PARALLEL (VOIDmode,\n\tgen_rtvec (3,\n\t\tgen_rtx_SET (VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx (GET_CODE (operand3), GET_MODE (operand3),\n\t\tgen_rtx_PLUS (SImode,\n\toperand0,\n\tconst1_rtx),\n\t\tconst0_rtx),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand1),\n\tpc_rtx)),\n\t\tgen_rtx_SET (VOIDmode,\n\tcopy_rtx (operand0),\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand0),\n\tconst1_rtx)),\n\t\tgen_rtx_SET (VOIDmode,\n\toperand2,\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand0),\n\tconst1_rtx))))",
+          "function": "emit_jump_insn",
+          "line": 13
+        },
+        {
+          "arguments": "VOIDmode,\n\tgen_rtvec (3,\n\t\tgen_rtx_SET (VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx (GET_CODE (operand3), GET_MODE (operand3),\n\t\tgen_rtx_PLUS (SImode,\n\toperand0,\n\tconst1_rtx),\n\t\tconst0_rtx),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand1),\n\tpc_rtx)),\n\t\tgen_rtx_SET (VOIDmode,\n\tcopy_rtx (operand0),\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand0),\n\tconst1_rtx)),\n\t\tgen_rtx_SET (VOIDmode,\n\toperand2,\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand0),\n\tconst1_rtx)))",
+          "function": "gen_rtx_PARALLEL",
+          "line": 13
+        },
+        {
+          "arguments": "3,\n\t\tgen_rtx_SET (VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx (GET_CODE (operand3), GET_MODE (operand3),\n\t\tgen_rtx_PLUS (SImode,\n\toperand0,\n\tconst1_rtx),\n\t\tconst0_rtx),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand1),\n\tpc_rtx)),\n\t\tgen_rtx_SET (VOIDmode,\n\tcopy_rtx (operand0),\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand0),\n\tconst1_rtx)),\n\t\tgen_rtx_SET (VOIDmode,\n\toperand2,\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand0),\n\tconst1_rtx))",
+          "function": "gen_rtvec",
+          "line": 14
+        },
+        {
+          "arguments": "VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx (GET_CODE (operand3), GET_MODE (operand3),\n\t\tgen_rtx_PLUS (SImode,\n\toperand0,\n\tconst1_rtx),\n\t\tconst0_rtx),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand1),\n\tpc_rtx)",
+          "function": "gen_rtx_SET",
+          "line": 15
+        },
+        {
+          "arguments": "VOIDmode,\n\tgen_rtx (GET_CODE (operand3), GET_MODE (operand3),\n\t\tgen_rtx_PLUS (SImode,\n\toperand0,\n\tconst1_rtx),\n\t\tconst0_rtx),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand1),\n\tpc_rtx",
+          "function": "gen_rtx_IF_THEN_ELSE",
+          "line": 17
+        },
+        {
+          "arguments": "GET_CODE (operand3), GET_MODE (operand3),\n\t\tgen_rtx_PLUS (SImode,\n\toperand0,\n\tconst1_rtx),\n\t\tconst0_rtx",
+          "function": "gen_rtx",
+          "line": 18
+        },
+        {
+          "arguments": "SImode,\n\toperand0,\n\tconst1_rtx",
+          "function": "gen_rtx_PLUS",
+          "line": 19
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand1",
+          "function": "gen_rtx_LABEL_REF",
+          "line": 23
+        },
+        {
+          "arguments": "VOIDmode,\n\tcopy_rtx (operand0),\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand0),\n\tconst1_rtx)",
+          "function": "gen_rtx_SET",
+          "line": 26
+        },
+        {
+          "arguments": "SImode,\n\tcopy_rtx (operand0),\n\tconst1_rtx",
+          "function": "gen_rtx_PLUS",
+          "line": 28
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand2,\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand0),\n\tconst1_rtx)",
+          "function": "gen_rtx_SET",
+          "line": 31
+        },
+        {
+          "arguments": "SImode,\n\tcopy_rtx (operand0),\n\tconst1_rtx",
+          "function": "gen_rtx_PLUS",
+          "line": 33
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 36
+        }
+      ],
+      "generated_function": "gen_peephole2_564",
+      "id": "define_peephole2:6a148dfa6132af52",
+      "line": 8135,
+      "md_sha256": "6a148dfa6132af5282a2e25585f104b02522d260664f7b481e0bce9abbfd65a3",
+      "runtime_symbols": [],
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "decrement, copy new value and compare; destination AC nonzero; retain label and relation from input RTL"
+      ],
+      "candidate_output_ids": [
+        "define_insn:*SOSx_and_move"
+      ],
+      "code": 565,
+      "generated_body_sha256": "ce56288e84de4a27bebe746464364dbe9819c8d3be4bd0b6f59c624a66f69e3f",
+      "generated_calls": [
+        {
+          "arguments": "gen_rtx_PARALLEL (VOIDmode,\n\tgen_rtvec (3,\n\t\tgen_rtx_SET (VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx (GET_CODE (operand3), GET_MODE (operand3),\n\t\tgen_rtx_PLUS (SImode,\n\toperand0,\n\tconstm1_rtx),\n\t\tconst0_rtx),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand1),\n\tpc_rtx)),\n\t\tgen_rtx_SET (VOIDmode,\n\tcopy_rtx (operand0),\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand0),\n\tconstm1_rtx)),\n\t\tgen_rtx_SET (VOIDmode,\n\toperand2,\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand0),\n\tconstm1_rtx))))",
+          "function": "emit_jump_insn",
+          "line": 13
+        },
+        {
+          "arguments": "VOIDmode,\n\tgen_rtvec (3,\n\t\tgen_rtx_SET (VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx (GET_CODE (operand3), GET_MODE (operand3),\n\t\tgen_rtx_PLUS (SImode,\n\toperand0,\n\tconstm1_rtx),\n\t\tconst0_rtx),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand1),\n\tpc_rtx)),\n\t\tgen_rtx_SET (VOIDmode,\n\tcopy_rtx (operand0),\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand0),\n\tconstm1_rtx)),\n\t\tgen_rtx_SET (VOIDmode,\n\toperand2,\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand0),\n\tconstm1_rtx)))",
+          "function": "gen_rtx_PARALLEL",
+          "line": 13
+        },
+        {
+          "arguments": "3,\n\t\tgen_rtx_SET (VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx (GET_CODE (operand3), GET_MODE (operand3),\n\t\tgen_rtx_PLUS (SImode,\n\toperand0,\n\tconstm1_rtx),\n\t\tconst0_rtx),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand1),\n\tpc_rtx)),\n\t\tgen_rtx_SET (VOIDmode,\n\tcopy_rtx (operand0),\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand0),\n\tconstm1_rtx)),\n\t\tgen_rtx_SET (VOIDmode,\n\toperand2,\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand0),\n\tconstm1_rtx))",
+          "function": "gen_rtvec",
+          "line": 14
+        },
+        {
+          "arguments": "VOIDmode,\n\tpc_rtx,\n\tgen_rtx_IF_THEN_ELSE (VOIDmode,\n\tgen_rtx (GET_CODE (operand3), GET_MODE (operand3),\n\t\tgen_rtx_PLUS (SImode,\n\toperand0,\n\tconstm1_rtx),\n\t\tconst0_rtx),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand1),\n\tpc_rtx)",
+          "function": "gen_rtx_SET",
+          "line": 15
+        },
+        {
+          "arguments": "VOIDmode,\n\tgen_rtx (GET_CODE (operand3), GET_MODE (operand3),\n\t\tgen_rtx_PLUS (SImode,\n\toperand0,\n\tconstm1_rtx),\n\t\tconst0_rtx),\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand1),\n\tpc_rtx",
+          "function": "gen_rtx_IF_THEN_ELSE",
+          "line": 17
+        },
+        {
+          "arguments": "GET_CODE (operand3), GET_MODE (operand3),\n\t\tgen_rtx_PLUS (SImode,\n\toperand0,\n\tconstm1_rtx),\n\t\tconst0_rtx",
+          "function": "gen_rtx",
+          "line": 18
+        },
+        {
+          "arguments": "SImode,\n\toperand0,\n\tconstm1_rtx",
+          "function": "gen_rtx_PLUS",
+          "line": 19
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand1",
+          "function": "gen_rtx_LABEL_REF",
+          "line": 23
+        },
+        {
+          "arguments": "VOIDmode,\n\tcopy_rtx (operand0),\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand0),\n\tconstm1_rtx)",
+          "function": "gen_rtx_SET",
+          "line": 26
+        },
+        {
+          "arguments": "SImode,\n\tcopy_rtx (operand0),\n\tconstm1_rtx",
+          "function": "gen_rtx_PLUS",
+          "line": 28
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand2,\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand0),\n\tconstm1_rtx)",
+          "function": "gen_rtx_SET",
+          "line": 31
+        },
+        {
+          "arguments": "SImode,\n\tcopy_rtx (operand0),\n\tconstm1_rtx",
+          "function": "gen_rtx_PLUS",
+          "line": 33
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 36
+        }
+      ],
+      "generated_function": "gen_peephole2_565",
+      "id": "define_peephole2:4603a6a241b90c57",
+      "line": 8165,
+      "md_sha256": "4603a6a241b90c5752644d757498e0b5824efccbd4fc7db00efd0e84cd06d7eb",
+      "runtime_symbols": [],
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "increment AC and unconditional transfer; retain label and relation from input RTL"
+      ],
+      "candidate_output_ids": [
+        "define_insn:*AOJA"
+      ],
+      "code": 566,
+      "generated_body_sha256": "64eccb654412cb18553f2d137a23a622063374540f0569dac29cfaddb5b024a7",
+      "generated_calls": [
+        {
+          "arguments": "gen_rtx_PARALLEL (VOIDmode,\n\tgen_rtvec (2,\n\t\tgen_rtx_SET (VOIDmode,\n\tpc_rtx,\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand1)),\n\t\tgen_rtx_SET (VOIDmode,\n\toperand0,\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand0),\n\tconst1_rtx))))",
+          "function": "emit_jump_insn",
+          "line": 9
+        },
+        {
+          "arguments": "VOIDmode,\n\tgen_rtvec (2,\n\t\tgen_rtx_SET (VOIDmode,\n\tpc_rtx,\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand1)),\n\t\tgen_rtx_SET (VOIDmode,\n\toperand0,\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand0),\n\tconst1_rtx)))",
+          "function": "gen_rtx_PARALLEL",
+          "line": 9
+        },
+        {
+          "arguments": "2,\n\t\tgen_rtx_SET (VOIDmode,\n\tpc_rtx,\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand1)),\n\t\tgen_rtx_SET (VOIDmode,\n\toperand0,\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand0),\n\tconst1_rtx))",
+          "function": "gen_rtvec",
+          "line": 10
+        },
+        {
+          "arguments": "VOIDmode,\n\tpc_rtx,\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand1)",
+          "function": "gen_rtx_SET",
+          "line": 11
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand1",
+          "function": "gen_rtx_LABEL_REF",
+          "line": 13
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0,\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand0),\n\tconst1_rtx)",
+          "function": "gen_rtx_SET",
+          "line": 15
+        },
+        {
+          "arguments": "SImode,\n\tcopy_rtx (operand0),\n\tconst1_rtx",
+          "function": "gen_rtx_PLUS",
+          "line": 17
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 20
+        }
+      ],
+      "generated_function": "gen_peephole2_566",
+      "id": "define_peephole2:8e70db3421bebad5",
+      "line": 8197,
+      "md_sha256": "8e70db3421bebad5b3cfa845d9bd9bf4a68a8b69c34419c973948ae9fdf08cdd",
+      "runtime_symbols": [],
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "decrement AC and unconditional transfer; retain label and relation from input RTL"
+      ],
+      "candidate_output_ids": [
+        "define_insn:*SOJA"
+      ],
+      "code": 568,
+      "generated_body_sha256": "23426581770aa1e28a8df02002227b658b9da52704de873ca0dcfa1eecf8d0e0",
+      "generated_calls": [
+        {
+          "arguments": "gen_rtx_PARALLEL (VOIDmode,\n\tgen_rtvec (2,\n\t\tgen_rtx_SET (VOIDmode,\n\tpc_rtx,\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand1)),\n\t\tgen_rtx_SET (VOIDmode,\n\toperand0,\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand0),\n\tconstm1_rtx))))",
+          "function": "emit_jump_insn",
+          "line": 9
+        },
+        {
+          "arguments": "VOIDmode,\n\tgen_rtvec (2,\n\t\tgen_rtx_SET (VOIDmode,\n\tpc_rtx,\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand1)),\n\t\tgen_rtx_SET (VOIDmode,\n\toperand0,\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand0),\n\tconstm1_rtx)))",
+          "function": "gen_rtx_PARALLEL",
+          "line": 9
+        },
+        {
+          "arguments": "2,\n\t\tgen_rtx_SET (VOIDmode,\n\tpc_rtx,\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand1)),\n\t\tgen_rtx_SET (VOIDmode,\n\toperand0,\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand0),\n\tconstm1_rtx))",
+          "function": "gen_rtvec",
+          "line": 10
+        },
+        {
+          "arguments": "VOIDmode,\n\tpc_rtx,\n\tgen_rtx_LABEL_REF (VOIDmode,\n\toperand1)",
+          "function": "gen_rtx_SET",
+          "line": 11
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand1",
+          "function": "gen_rtx_LABEL_REF",
+          "line": 13
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0,\n\tgen_rtx_PLUS (SImode,\n\tcopy_rtx (operand0),\n\tconstm1_rtx)",
+          "function": "gen_rtx_SET",
+          "line": 15
+        },
+        {
+          "arguments": "SImode,\n\tcopy_rtx (operand0),\n\tconstm1_rtx",
+          "function": "gen_rtx_PLUS",
+          "line": 17
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 20
+        }
+      ],
+      "generated_function": "gen_peephole2_568",
+      "id": "define_peephole2:f1ea0d8e245c40cf",
+      "line": 8223,
+      "md_sha256": "f1ea0d8e245c40cf78f28adf542e6352080db9f4b4cd14e1676668344b699bbf",
+      "runtime_symbols": [],
+      "status": "reviewed-source-lowering"
+    }
+  ],
+  "schema": "gcc-pdp6-compare-lowering-v129",
+  "scope": "comparison and conditional peephole source mappings; candidate output IDs not exhaustive optimizer reachability; generic cbranchsi predicate broader than condition printer; G5 universal exclusion remains unproved; non-MD writer inventory unchanged",
+  "source_complete": false,
+  "source_sha256": {
+    "pdp10-gcc/gcc/config/pdp10/pdp10.c": "a772406f1e150519de48d33fe546d3d60ef7a347651b76a133a3ae3fae603355",
+    "pdp10-gcc/gcc/optabs.c": "d0ada10446b2ffaf8707f85dfab3ed515e815a99e9ef2b7e2ebd3b8d49f3bf84",
+    "pdp10-gcc/gcc/recog.c": "cfd67a1d35ddc6933b76a20e51fcad925d01dbfc07c6f7fac7bb3aced2fed7c5"
+  },
+  "test_result_sha256": "d235bb6006a7b5f9ea03485d393118e9ff0242c020608faa1d535f60ce37c0b1",
+  "tool_sha256": "ca74d36f26e9520f1bfbbc7a4f8eb2b6a35f57bb7e627bb2e94bbc8cb02812c5"
+}

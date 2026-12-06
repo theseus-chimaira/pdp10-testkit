@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run actual independently replayed archive images on the Type 166 AAP.
+"""Run actual independently replayed archive images on AAP and SIMH.
 
 The native and raw builds share C sources, but the object tags must match
 clients. Keep optional libraries separate from default libc and libgcc.
@@ -27,6 +27,8 @@ CASES = (
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--jobs',type=int,default=3)
+    ap.add_argument('--arch',choices=('base','pdp6'),default='pdp6')
+    ap.add_argument('--emulator',choices=('aap','simh','both'),default='both')
     ap.add_argument('--native-dir',type=Path,help='qualify a private staged native archive directory')
     ap.add_argument('--raw-dir',type=Path,help='qualify a private staged raw archive directory')
     args=ap.parse_args()
@@ -35,10 +37,13 @@ def main():
     tmp=Path(os.environ.get('TMPDIR') or Path.home()/'tmp');tmp.mkdir(parents=True,exist_ok=True)
     work=Path(tempfile.mkdtemp(prefix='gcc-raw72-optional-v46.',dir=tmp))
     print('Evidence:',work,flush=True)
-    libs={}; dirs={}; archives={}
+    libs={}; dirs={}; archives={}; libcs={}
     for bits in (71,72):
         lib=Path(subprocess.check_output([gcc,'-mlong-long-%dbit'%bits,'-print-libgcc-file-name'],text=True).strip())
-        libs[bits]=lib;dirs[bits]=lib.parent/'freestanding';archives[bits]={'libc':audit['archive'](dirs[bits]/'libp10c-v2.a'),'libgcc':audit['archive'](lib)}
+        dirs[bits]=lib.parent/'freestanding'
+        libs[bits]=Path(subprocess.check_output([gcc,'-march='+args.arch,'-mlong-long-%dbit'%bits,'-print-libgcc-file-name'],text=True).strip())
+        libcs[bits]=dirs[bits]/'libp10c-v2.a'
+        archives[bits]={'libc':audit['archive'](libcs[bits]),'libgcc':audit['archive'](libs[bits])}
     if args.native_dir: dirs[71]=args.native_dir
     if args.raw_dir: dirs[72]=args.raw_dir
     for _,name,_,_ in CASES:
@@ -59,9 +64,9 @@ def main():
         def command(argv,log):
             with (path/log).open('w') as f:
                 return subprocess.run(argv,stdout=f,stderr=subprocess.STDOUT,timeout=120).returncode
-        assert command([gcc,'-std=c99','-ffreestanding','-fno-builtin','-fno-common','-march=166','-mlong-long-%dbit'%bits,'-'+opt,'-I',prefix/'pdp10-dec-none/include','-I',ROOT/'support/include','-S',ROOT/source,'-o',asm],'compile.log')==0,path
+        assert command([gcc,'-std=c99','-ffreestanding','-fno-builtin','-fno-common','-march='+args.arch,'-mlong-long-%dbit'%bits,'-'+opt,'-I',prefix/'pdp10-dec-none/include','-I',ROOT/'support/include','-S',ROOT/source,'-o',asm],'compile.log')==0,path
         assert command([das,'-F','-C','-O',obj,asm],'assemble.log')==0,path
-        optional=dirs[bits]/archive;libc=libs[bits].parent/'freestanding/libp10c-v2.a'
+        optional=dirs[bits]/archive;libc=libcs[bits]
         roots=[crt,obj,support];dxr=path/'guest.dxr';mapping=path/'guest.map'
         def linkargs(extra,out,mapfile):
             return [link,'--integer-abi=%d'%bits,'-b','01000','-o',out,'-M',mapfile,*roots,*extra,libc,libs[bits]]
@@ -74,19 +79,35 @@ def main():
         w=audit['words'](dxr)
         assert actual==addr and w[2]>>18==tw and w[1]>>18==tw+dw and w[1]&audit['HALF']==bw and list(w[3:3+tw+dw])==image
         entry=audit['replay_entry'](objects,addr,0o1000,tw+dw);assert entry==0o1000 and w[0]&audit['HALF']==0
-        request=path/'batch-v46.txt';labels=['__test_exit','fail_id'];request.write_text('P10RUN_BATCH_V1\n%s\n1000\n%o\n100000000\n%s\n'%(dxr,entry,'\n'.join('%o'%addr[s] for s in labels)),encoding='ascii')
-        assert command([bin/'pdp6-aap-batch-v1',request],'guest.log')==0,path
-        result=(path/'guest.log').read_text().splitlines();assert re.fullmatch(r'P10RUN_STOP_V1 HALT [0-7]{6} [1-9][0-9]*',result[0]),(path,result[:3])
-        for i,s in enumerate(labels):assert 'P10RUN_WORD_V1 %d %06o 000000000000'%(i,addr[s])==result[i+1],(path,result[:3])
+        labels=['__test_exit','fail_id']
+        if args.emulator in ('aap','both'):
+            request=path/'batch-v46.txt';request.write_text('P10RUN_BATCH_V1\n%s\n1000\n%o\n100000000\n%s\n'%(dxr,entry,'\n'.join('%o'%addr[s] for s in labels)),encoding='ascii')
+            assert command([bin/'pdp6-aap-batch-v1',request],'guest.log')==0,path
+            result=(path/'guest.log').read_text().splitlines();assert re.fullmatch(r'P10RUN_STOP_V1 HALT [0-7]{6} [1-9][0-9]*',result[0]),(path,result[:3])
+            for i,s in enumerate(labels):assert 'P10RUN_WORD_V1 %d %06o 000000000000'%(i,addr[s])==result[i+1],(path,result[:3])
+        if args.emulator in ('simh','both'):
+            # Execute exactly the independently replayed archive image.
+            # Do not reassemble a library source in place of its member.
+            image=path/'guest-v101.simh';script=path/'guest-v101.ini'
+            assert command([bin/'dxrconvert','--simh','-b','1000','--no-go',dxr,image],'convert.log')==0,path
+            lines=['do '+str(image),'break 20','deposit PC 1000','step 100000000']
+            for label in labels:
+                lines+=['echo CHECK '+label,'examine %o'%addr[label]]
+            lines+=['quit'];script.write_text('\n'.join(lines)+'\n',encoding='ascii')
+            assert command([os.environ.get('SIMH_PDP6',str(bin/'pdp6')),script],'simh-v101.log')==0,path
+            output=(path/'simh-v101.log').read_text()
+            assert 'HALT instruction, PC: 000000' in output,(path,output[-500:])
+            for label in labels:
+                assert re.search(r'^CHECK '+label+r'\s*\n0*%o:\s+000000000000\s*$'%addr[label],output,re.M),(path,label,output[-500:])
         if opt=='O0':
             assert command(linkargs([],path/'missing.dxr',path/'missing.map'),'missing.log')!=0,path
             assert command(linkargs([dirs[143-bits]/archive],path/'wrong.dxr',path/'wrong.map'),'wrong.log')!=0,path
             assert 'ABI' in (path/'wrong.log').read_text(),path
         print('PASS',bits,opt,name,flush=True)
         return True
-    tasks=[(bits,opt,case) for bits in (71,72) for opt in ('O0','O2','Os') for case in CASES]
+    tasks=[(bits,opt,case) for bits in (71,72) for opt in ('O0','O1','O2','Os') for case in CASES]
     with ThreadPoolExecutor(max_workers=args.jobs) as ex: results=list(ex.map(run,tasks))
-    print('%d/%d real archive guest configurations PASS; 20 negative links rejected'%(sum(results),len(tasks)),flush=True)
+    print('%d/%d archive configurations PASS (%s); 20 negative links rejected'%(sum(results),len(tasks),args.emulator),flush=True)
     return int(not all(results))
 
 

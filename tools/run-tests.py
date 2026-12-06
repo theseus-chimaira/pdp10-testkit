@@ -1608,8 +1608,17 @@ def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=Tr
                     cmd += ['--examine', label]
             stub_exclude = set()
             if cell['compiler'] == 'gcc':
-                # p10run links the canonical GCC libgcc archive automatically.
-                # __main is owned there; do not manufacture a testkit stub.
+                # The assembly was compiled separately. Select libgcc using
+                # its compiler architecture, not the emulator's machine.
+                # Preserve source-specific architecture/ABI overrides in
+                # the same order as compile_to_asm.
+                link_options = ['-march=' + cell['arch']]
+                link_options += [flag for flag in directives(ROOT / src).get(
+                    'codegen-gcc-extra', []) if flag.startswith((
+                        '-march=', '-mcpu=', '-mtune=', '-mlong-long-'))]
+                for flag in link_options:
+                    cmd += ['--gcc-extra', flag]
+                # __main is owned by libgcc, not a testkit stub.
                 stub_exclude.add('__main')
             startup = ('support/crt0-upstream-v1.s' if upstream_startup
                        else 'support/crt0.s')

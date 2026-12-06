@@ -1,0 +1,84 @@
+{
+  "cc1_sha256": "7997107ae1d4d161a25bcc6c2ec7632a0b9ec13c4f893daf3a52c84c8151cec2",
+  "fixture_sha256": "8b35eab49e638157041e1f47b7f39ea949044d590a44a826021a169a05d09d9d",
+  "generated_output_sha256": "00c5c240afc8a0176215387e5dfcddb6fe165a9ee97f602f24f8a77dc73eb07b",
+  "results": [
+    {
+      "assembly_sha256": "9e2d1e78177e5669db58ac9f71042e34630526a0880a1d8adb2a8172e0d2cd50",
+      "name": "templates-pdp6-aap-fixed",
+      "status": "PASS"
+    },
+    {
+      "assembly_sha256": "9e2d1e78177e5669db58ac9f71042e34630526a0880a1d8adb2a8172e0d2cd50",
+      "name": "templates-pdp6-simh-fixed",
+      "status": "PASS"
+    },
+    {
+      "assembly_sha256": "0e7f3d93fa2a6c174b0a8a8eae74430558ae1b7f0f81b666576b5fc53efe13a0",
+      "name": "c-base-aap-O0",
+      "status": "PASS"
+    },
+    {
+      "assembly_sha256": "06c26cfff28e741ed5c34121566f7b764ed8ee521e3f8f43759c6856e4e25062",
+      "name": "c-base-aap-O2",
+      "status": "PASS"
+    },
+    {
+      "assembly_sha256": "d382146599be0a561904212b36d3e10bd6754238bcb8943bd530c561e182dd7c",
+      "name": "c-base-aap-Os",
+      "status": "PASS"
+    },
+    {
+      "assembly_sha256": "0e7f3d93fa2a6c174b0a8a8eae74430558ae1b7f0f81b666576b5fc53efe13a0",
+      "name": "c-base-simh-O0",
+      "status": "PASS"
+    },
+    {
+      "assembly_sha256": "06c26cfff28e741ed5c34121566f7b764ed8ee521e3f8f43759c6856e4e25062",
+      "name": "c-base-simh-O2",
+      "status": "PASS"
+    },
+    {
+      "assembly_sha256": "d382146599be0a561904212b36d3e10bd6754238bcb8943bd530c561e182dd7c",
+      "name": "c-base-simh-Os",
+      "status": "PASS"
+    },
+    {
+      "assembly_sha256": "0e7f3d93fa2a6c174b0a8a8eae74430558ae1b7f0f81b666576b5fc53efe13a0",
+      "name": "c-pdp6-aap-O0",
+      "status": "PASS"
+    },
+    {
+      "assembly_sha256": "06c26cfff28e741ed5c34121566f7b764ed8ee521e3f8f43759c6856e4e25062",
+      "name": "c-pdp6-aap-O2",
+      "status": "PASS"
+    },
+    {
+      "assembly_sha256": "d382146599be0a561904212b36d3e10bd6754238bcb8943bd530c561e182dd7c",
+      "name": "c-pdp6-aap-Os",
+      "status": "PASS"
+    },
+    {
+      "assembly_sha256": "0e7f3d93fa2a6c174b0a8a8eae74430558ae1b7f0f81b666576b5fc53efe13a0",
+      "name": "c-pdp6-simh-O0",
+      "status": "PASS"
+    },
+    {
+      "assembly_sha256": "06c26cfff28e741ed5c34121566f7b764ed8ee521e3f8f43759c6856e4e25062",
+      "name": "c-pdp6-simh-O2",
+      "status": "PASS"
+    },
+    {
+      "assembly_sha256": "d382146599be0a561904212b36d3e10bd6754238bcb8943bd530c561e182dd7c",
+      "name": "c-pdp6-simh-Os",
+      "status": "PASS"
+    }
+  ],
+  "schema": "gcc-pdp6-dynamic-adjbp-v128",
+  "template_cases": 3407,
+  "templates": [
+    "move %0,%1\\n\\tpush 17,0\\n\\tmove 0,%2\\n\\tjumpg 0,.+30\\n\\tjumpe 0,.+31\\n\\tpush 17,0\\n\\tpush 17,%0\\n\\tldb 0,[POINT 6,%0,11]\\n\\tldb %0,[POINT 6,%0,5]\\n\\tadd %0,0\\n\\tadd %0,0\\n\\tcaig %0,044\\n\\tjrst .+10\\n\\tsub %0,0\\n\\tcaml %0,0\\n\\tjrst .-2\\n\\thrrz 0,(17)\\n\\tsubi 0,1\\n\\thrrm 0,(17)\\n\\tjrst .+2\\n\\tsub %0,0\\n\\tdpb %0,[POINT 6,(17),5]\\n\\tpop 17,%0\\n\\taosge (17)\\n\\tjrst .-22\\n\\tpop 17,0\\n\\tjrst .+3\\n\\tibp %0\\n\\tsojg 0,.-1\\n\\tpop 17,0",
+    "move %0,[%1]\\n\\tpush 17,0\\n\\tmove 0,%2\\n\\tjumpg 0,.+30\\n\\tjumpe 0,.+31\\n\\tpush 17,0\\n\\tpush 17,%0\\n\\tldb 0,[POINT 6,%0,11]\\n\\tldb %0,[POINT 6,%0,5]\\n\\tadd %0,0\\n\\tadd %0,0\\n\\tcaig %0,044\\n\\tjrst .+10\\n\\tsub %0,0\\n\\tcaml %0,0\\n\\tjrst .-2\\n\\thrrz 0,(17)\\n\\tsubi 0,1\\n\\thrrm 0,(17)\\n\\tjrst .+2\\n\\tsub %0,0\\n\\tdpb %0,[POINT 6,(17),5]\\n\\tpop 17,%0\\n\\taosge (17)\\n\\tjrst .-22\\n\\tpop 17,0\\n\\tjrst .+3\\n\\tibp %0\\n\\tsojg 0,.-1\\n\\tpop 17,0"
+  ],
+  "test_sha256": "5ec34420aac9e667fce7ebc549e3832e80db00ae61e94b2ea6de10683453638f"
+}

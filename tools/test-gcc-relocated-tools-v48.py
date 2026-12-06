@@ -60,14 +60,16 @@ def main():
         assert actual.samefile(override/name),(name,actual)
     src=work/'probe-v48.c'
     src.write_text('long long divide(long long a, long long b) { return a/b; }\nint main(void) { return 0; }\n',encoding='ascii')
-    for bits,dir in ((71,lib),(72,lib/'raw72')):
-        flag='-mlong-long-%dbit'%bits
-        assert Path(run(flag,'-print-libgcc-file-name')).samefile(dir/'libgcc.a')
-        obj=work/('probe-%d.dobj'%bits);image=work/('probe-%d.dxr'%bits)
-        run(flag,'-march=166','-O2','-c',src,'-o',obj)
-        run(flag,obj,'-o',image)
-        assert obj.stat().st_size>0 and image.stat().st_size>0
-    print('PASS relocated assembler, linker, cc1, explicit -B, and both ABI links')
+    for arch in ('base','166'):
+        for bits in (71,72):
+            directory=lib/('pdp6' if arch=='166' else '.')/('raw72' if bits==72 else '.')
+            flags=('-march='+arch,'-mlong-long-%dbit'%bits)
+            assert Path(run(*flags,'-print-libgcc-file-name')).samefile(directory/'libgcc.a')
+            obj=work/('probe-%s-%d.dobj'%(arch,bits));image=work/('probe-%s-%d.dxr'%(arch,bits))
+            run(*flags,'-O2','-c',src,'-o',obj)
+            run(*flags,obj,'-o',image)
+            assert obj.stat().st_size>0 and image.stat().st_size>0
+    print('PASS relocated assembler, linker, cc1, explicit -B, and all four architecture/ABI links')
 
 
 if __name__=='__main__':

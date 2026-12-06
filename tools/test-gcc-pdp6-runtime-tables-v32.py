@@ -162,7 +162,7 @@ def main():
     active = prepare_script_prefix(work,prefix,'gcc')
     env = dict(os.environ,PDP10_PREFIX=str(active),P10PERF_AAP_V2='1')
     gcc = prefix/'bin/pdp10-dec-none-gcc'
-    libgcc = Path(subprocess.check_output([gcc,'-print-libgcc-file-name'],
+    libgcc = Path(subprocess.check_output([gcc,'-march=pdp6','-print-libgcc-file-name'],
                                          env=env,text=True).strip())
     archives = {'libc':audit.archive(active/'lib/libc.a'),
                 'libgcc':audit.archive(libgcc)}

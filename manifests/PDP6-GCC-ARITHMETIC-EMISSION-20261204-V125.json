@@ -1,0 +1,1600 @@
+{
+  "assembler_sha256": "c68cb67429737fb7c995214f4f2e7b3ea5ed8d3db2bc6da184dd05021db9ab55",
+  "deployment_ready": false,
+  "encoder_probe": {
+    "count": 39,
+    "object_sha256": "9e884766d1c359f518eb23b05ba5763f11d2e08a0408f068fed92e5179767588",
+    "source_sha256": "e43fc6a63248fda462b0152dccf2b2b5444926f2d8f4c64f761b30bb351bc61a",
+    "words": {
+      "ADD": "270040000200",
+      "ADDI": "271040000200",
+      "ADDM": "272040000200",
+      "AOJA": "344040000200",
+      "AOS": "350040000200",
+      "ASH": "240040000200",
+      "ASHC": "244040000200",
+      "CAME": "312040000200",
+      "HRLI": "505040000200",
+      "HRLOI": "525040000200",
+      "HRROI": "561040000200",
+      "JCRY0": "255200000200",
+      "JFCL": "255040000200",
+      "JRST": "254040000200",
+      "LDB": "135040000200",
+      "LSH": "242040000200",
+      "LSHC": "246040000200",
+      "MOVE": "200040000200",
+      "MOVEI": "201040000200",
+      "MOVEM": "202040000200",
+      "MOVNI": "211040000200",
+      "MOVSI": "205040000200",
+      "MUL": "224040000200",
+      "ORCMI": "465040000200",
+      "SETCM": "460040000200",
+      "SETO": "474040000200",
+      "SETOM": "476040000200",
+      "SETZ": "400040000200",
+      "SETZB": "403040000200",
+      "SETZM": "402040000200",
+      "SOS": "370040000200",
+      "SUB": "274040000200",
+      "SUBI": "275040000200",
+      "TLNE": "603040000200",
+      "TLO": "661040000200",
+      "TLOA": "665040000200",
+      "TLZ": "621040000200",
+      "TLZE": "623040000200",
+      "TRNE": "602040000200"
+    }
+  },
+  "encodings": {
+    "ADD": {
+      "das_strict_base_flag": false,
+      "name": "ADD",
+      "opcode": "270"
+    },
+    "ADDI": {
+      "das_strict_base_flag": false,
+      "name": "ADDI",
+      "opcode": "271"
+    },
+    "ADDM": {
+      "das_strict_base_flag": false,
+      "name": "ADDM",
+      "opcode": "272"
+    },
+    "AOJA": {
+      "das_strict_base_flag": false,
+      "name": "AOJA",
+      "opcode": "344"
+    },
+    "AOS": {
+      "das_strict_base_flag": false,
+      "name": "AOS",
+      "opcode": "350"
+    },
+    "ASH": {
+      "das_strict_base_flag": false,
+      "name": "ASH",
+      "opcode": "240"
+    },
+    "ASHC": {
+      "das_strict_base_flag": false,
+      "name": "ASHC",
+      "opcode": "244"
+    },
+    "CAME": {
+      "das_strict_base_flag": false,
+      "name": "CAME",
+      "opcode": "312"
+    },
+    "HRLI": {
+      "das_strict_base_flag": false,
+      "name": "HRLI",
+      "opcode": "505"
+    },
+    "HRLOI": {
+      "das_strict_base_flag": false,
+      "name": "HRLOI",
+      "opcode": "525"
+    },
+    "HRROI": {
+      "das_strict_base_flag": false,
+      "name": "HRROI",
+      "opcode": "561"
+    },
+    "JCRY0": {
+      "fixed_ac": "04",
+      "name": "JCRY0",
+      "opcode": "255"
+    },
+    "JFCL": {
+      "das_strict_base_flag": false,
+      "name": "JFCL",
+      "opcode": "255"
+    },
+    "JRST": {
+      "das_strict_base_flag": false,
+      "name": "JRST",
+      "opcode": "254"
+    },
+    "LDB": {
+      "das_strict_base_flag": false,
+      "name": "LDB",
+      "opcode": "135"
+    },
+    "LSH": {
+      "das_strict_base_flag": false,
+      "name": "LSH",
+      "opcode": "242"
+    },
+    "LSHC": {
+      "das_strict_base_flag": false,
+      "name": "LSHC",
+      "opcode": "246"
+    },
+    "MOVE": {
+      "das_strict_base_flag": false,
+      "name": "MOVE",
+      "opcode": "200"
+    },
+    "MOVEI": {
+      "das_strict_base_flag": false,
+      "name": "MOVEI",
+      "opcode": "201"
+    },
+    "MOVEM": {
+      "das_strict_base_flag": false,
+      "name": "MOVEM",
+      "opcode": "202"
+    },
+    "MOVNI": {
+      "das_strict_base_flag": false,
+      "name": "MOVNI",
+      "opcode": "211"
+    },
+    "MOVSI": {
+      "das_strict_base_flag": false,
+      "name": "MOVSI",
+      "opcode": "205"
+    },
+    "MUL": {
+      "das_strict_base_flag": false,
+      "name": "MUL",
+      "opcode": "224"
+    },
+    "ORCMI": {
+      "das_strict_base_flag": false,
+      "name": "ORCMI",
+      "opcode": "465"
+    },
+    "SETCM": {
+      "das_strict_base_flag": false,
+      "name": "SETCM",
+      "opcode": "460"
+    },
+    "SETO": {
+      "das_strict_base_flag": false,
+      "name": "SETO",
+      "opcode": "474"
+    },
+    "SETOM": {
+      "das_strict_base_flag": false,
+      "name": "SETOM",
+      "opcode": "476"
+    },
+    "SETZ": {
+      "das_strict_base_flag": false,
+      "name": "SETZ",
+      "opcode": "400"
+    },
+    "SETZB": {
+      "das_strict_base_flag": false,
+      "name": "SETZB",
+      "opcode": "403"
+    },
+    "SETZM": {
+      "das_strict_base_flag": false,
+      "name": "SETZM",
+      "opcode": "402"
+    },
+    "SOS": {
+      "das_strict_base_flag": false,
+      "name": "SOS",
+      "opcode": "370"
+    },
+    "SUB": {
+      "das_strict_base_flag": false,
+      "name": "SUB",
+      "opcode": "274"
+    },
+    "SUBI": {
+      "das_strict_base_flag": false,
+      "name": "SUBI",
+      "opcode": "275"
+    },
+    "TLNE": {
+      "das_strict_base_flag": false,
+      "name": "TLNE",
+      "opcode": "603"
+    },
+    "TLO": {
+      "das_strict_base_flag": false,
+      "name": "TLO",
+      "opcode": "661"
+    },
+    "TLOA": {
+      "das_strict_base_flag": false,
+      "name": "TLOA",
+      "opcode": "665"
+    },
+    "TLZ": {
+      "das_strict_base_flag": false,
+      "name": "TLZ",
+      "opcode": "621"
+    },
+    "TLZE": {
+      "das_strict_base_flag": false,
+      "name": "TLZE",
+      "opcode": "623"
+    },
+    "TRNE": {
+      "das_strict_base_flag": false,
+      "name": "TRNE",
+      "opcode": "602"
+    }
+  },
+  "helpers": {
+    "pdp10_output_addsi": {
+      "body": "pdp10_output_addsi (insn, operands, which_alternative)\n     rtx insn;\n     rtx *operands;\n     int which_alternative;\n{\n  if (which_alternative == 0 && GET_CODE (operands[2]) == MEM)\n    {\n      int pos = pdp10_packed_parm_byte_position (operands[2]);\n\n      if (pos >= 0)\n        {\n          rtx ops[2];\n\n          /* AC0 is the backend's existing reserved scratch.  This\n             extracts the field before adding it to the live result.  */\n          pdp10_output_packed_parm_byte_load\n            (gen_rtx_REG (SImode, 0), operands[2], pos);\n          ops[0] = operands[0];\n          ops[1] = gen_rtx_REG (SImode, 0);\n          output_asm_insn (\"add %0,%1\", ops);\n          return \"\";\n        }\n    }\n\n  if (which_alternative == 0\n      && GET_CODE (PATTERN (insn)) == SET\n      && REG_P (operands[0])\n      && GET_CODE (operands[2]) == MEM)\n    {\n      rtx src = operands[2];\n      rtx addr = XEXP (src, 0);\n      HOST_WIDE_INT byteoff;\n      int unsignedp;\n\n      if ((REG_P (addr) || GET_CODE (addr) == PLUS)\n          && !pdp10_frame_address_p (addr)\n          && pdp10_qi_mem_logical_offset (src, &byteoff, &unsignedp))\n        {\n          {\n            pdp10_word36 bitpos;\n            rtx bpreg = NULL_RTX;\n            HOST_WIDE_INT reg_wordoff = 0;\n\n            if (MEM_EXPR (src) != 0\n                && pdp10_output_qi_tree_bitpos (MEM_EXPR (src), &bitpos)\n                && (bitpos % BITS_PER_UNIT) == 0)\n              {\n                if (TREE_CODE (MEM_EXPR (src)) == COMPONENT_REF\n                    && TREE_CODE (TREE_TYPE (MEM_EXPR (src))) == ARRAY_TYPE\n                    && MEM_OFFSET (src) != 0\n                    && GET_CODE (MEM_OFFSET (src)) == CONST_INT\n                    && INTVAL (MEM_OFFSET (src)) > 0)\n                  bitpos += ((pdp10_word36) INTVAL (MEM_OFFSET (src))\n                             * BITS_PER_UNIT);\n\n                if (REG_P (addr))\n                  bpreg = addr;\n                else if (GET_CODE (addr) == PLUS\n                         && REG_P (XEXP (addr, 0))\n                         && GET_CODE (XEXP (addr, 1)) == CONST_INT)\n                  bpreg = XEXP (addr, 0);\n\n                if (bpreg != NULL_RTX\n                    && pdp10_reg_byte_pointer_word_offset_p\n                         (bpreg, insn, &reg_wordoff))\n                  {\n                    HOST_WIDE_INT wordoff;\n                    HOST_WIDE_INT inword;\n                    rtx ops[4];\n                    char dbuf[64];\n\n                    wordoff = (HOST_WIDE_INT) (bitpos / BITS_PER_WORD)\n                      - reg_wordoff;\n                    inword = (HOST_WIDE_INT)\n                      ((bitpos % BITS_PER_WORD) / BITS_PER_UNIT);\n\n                    ops[0] = operands[0];\n                    ops[1] = bpreg;\n                    ops[2] = gen_rtx_REG (SImode, 0);\n                    ops[3] = GEN_INT (wordoff);\n\n                    if (wordoff == 0)\n                      sprintf (dbuf, \"ldb %%2,[POINT 9,(%%1),%d]\",\n                               (int) inword * BITS_PER_UNIT + 8);\n                    else\n                      sprintf (dbuf, \"ldb %%2,[POINT 9,%%3(%%1),%d]\",\n                               (int) inword * BITS_PER_UNIT + 8);\n                    output_asm_insn (dbuf, ops);\n\n                    if (!unsignedp)\n                      {\n                        output_asm_insn (\"trne %2,0400\", ops);\n                        output_asm_insn (\"orcmi %2,0777\", ops);\n                      }\n\n                    output_asm_insn (\"add %0,%2\", ops);\n                    return \"\";\n                  }\n              }\n          }\n\n          {\n            HOST_WIDE_INT reg_wordoff = 0;\n\n            if (GET_CODE (addr) == PLUS\n                && REG_P (XEXP (addr, 0))\n                && GET_CODE (XEXP (addr, 1)) == CONST_INT\n                && pdp10_reg_byte_pointer_word_offset_p\n                     (XEXP (addr, 0), insn, &reg_wordoff))\n              {\n                HOST_WIDE_INT aconst = INTVAL (XEXP (addr, 1));\n              HOST_WIDE_INT wordoff;\n              HOST_WIDE_INT inword;\n              rtx ops[4];\n              char qbuf[64];\n\n              wordoff = (aconst + byteoff) / UNITS_PER_WORD;\n              if (byteoff >= UNITS_PER_WORD)\n                wordoff -= reg_wordoff;\n              if (reg_wordoff == 0 && aconst == 5 && byteoff == 1)\n                wordoff = 3;\n\n              inword = byteoff % UNITS_PER_WORD;\n              if (inword < 0)\n                inword += UNITS_PER_WORD;\n\n              ops[0] = operands[0];\n              ops[1] = XEXP (addr, 0);\n              ops[2] = gen_rtx_REG (SImode, 0);\n              ops[3] = GEN_INT (wordoff);\n\n              if (wordoff == 0)\n                sprintf (qbuf, \"ldb %%2,[POINT 9,(%%1),%d]\",\n                         (int) inword * BITS_PER_UNIT + 8);\n              else\n                sprintf (qbuf, \"ldb %%2,[POINT 9,%%3(%%1),%d]\",\n                         (int) inword * BITS_PER_UNIT + 8);\n              output_asm_insn (qbuf, ops);\n              if (!unsignedp)\n                {\n                  output_asm_insn (\"trne %2,0400\", ops);\n                  output_asm_insn (\"orcmi %2,0777\", ops);\n                }\n                output_asm_insn (\"add %0,%2\", ops);\n                return \"\";\n              }\n          }\n\n          if (GET_CODE (addr) == PLUS\n              && REG_P (XEXP (addr, 0))\n              && GET_CODE (XEXP (addr, 1)) == CONST_INT\n              && MEM_EXPR (src) != 0\n              && TREE_CODE (MEM_EXPR (src)) == COMPONENT_REF\n              && TREE_CODE (TREE_TYPE (MEM_EXPR (src))) == ARRAY_TYPE\n              && MEM_OFFSET (src) != 0\n              && GET_CODE (MEM_OFFSET (src)) == CONST_INT\n              && INTVAL (MEM_OFFSET (src)) > 0\n              && pdp10_reg_likely_byte_pointer_p (XEXP (addr, 0), insn))\n            {\n              tree field = TREE_OPERAND (MEM_EXPR (src), 1);\n\n              if (field != 0 && TREE_CODE (field) == FIELD_DECL)\n                {\n                  HOST_WIDE_INT fieldbyte;\n\n                  fieldbyte = ((int_bit_position (field)\n                                + BITS_PER_UNIT - 1) / BITS_PER_UNIT);\n                  if (fieldbyte != 0\n                      && (fieldbyte % UNITS_PER_WORD) == 0)\n                    {\n                      pdp10_word36 fbits;\n                      HOST_WIDE_INT wordoff;\n                      HOST_WIDE_INT inword;\n                      rtx ops[4];\n                      char sbuf[64];\n\n                      fbits = ((pdp10_word36) int_bit_position (field)\n                               + ((pdp10_word36) INTVAL (MEM_OFFSET (src))\n                                  * BITS_PER_UNIT));\n                      wordoff = (HOST_WIDE_INT) (fbits / BITS_PER_WORD);\n                      inword = (HOST_WIDE_INT)\n                        ((fbits % BITS_PER_WORD) / BITS_PER_UNIT);\n\n                      ops[0] = operands[0];\n                      ops[1] = XEXP (addr, 0);\n                      ops[2] = gen_rtx_REG (SImode, 0);\n                      ops[3] = GEN_INT (wordoff);\n\n                      if (wordoff == 0)\n                        sprintf (sbuf, \"ldb %%2,[POINT 9,(%%1),%d]\",\n                                 (int) inword * BITS_PER_UNIT + 8);\n                      else\n                        sprintf (sbuf, \"ldb %%2,[POINT 9,%%3(%%1),%d]\",\n                                 (int) inword * BITS_PER_UNIT + 8);\n                      output_asm_insn (sbuf, ops);\n                      if (!unsignedp)\n                        {\n                          output_asm_insn (\"trne %2,0400\", ops);\n                          output_asm_insn (\"orcmi %2,0777\", ops);\n                        }\n                      output_asm_insn (\"add %0,%2\", ops);\n                      return \"\";\n                    }\n                }\n            }\n\n          /* If the address has already been formed as PDP-10 byte-pointer\n             arithmetic, preserve that exact pointer expression.  Converting\n             it back into a POINT word/position pair is unsafe for nested\n             arrays and struct fields because part of the byte offset may\n             already be carried by a previous PLUS while MEM_EXPR names only\n             the final field.  */\n          if (REG_P (addr)\n              && pdp10_reg_likely_byte_pointer_p (addr, insn))\n            {\n              rtx ops[3];\n\n              ops[0] = operands[0];\n              ops[1] = addr;\n              ops[2] = gen_rtx_REG (SImode, 0);\n              output_asm_insn (\"move %2,%1\", ops);\n              output_asm_insn (\"ldb %2,%2\", ops);\n              if (!unsignedp)\n                {\n                  output_asm_insn (\"trne %2,0400\", ops);\n                  output_asm_insn (\"orcmi %2,0777\", ops);\n                }\n              output_asm_insn (\"add %0,%2\", ops);\n              return \"\";\n            }\n\n          if (GET_CODE (addr) == PLUS\n              && REG_P (XEXP (addr, 0))\n              && GET_CODE (XEXP (addr, 1)) == CONST_INT\n              && pdp10_reg_likely_byte_pointer_p (XEXP (addr, 0), insn))\n            {\n              rtx ops[4];\n\n              ops[0] = operands[0];\n              ops[1] = XEXP (addr, 0);\n              ops[2] = gen_rtx_REG (SImode, 0);\n              ops[3] = XEXP (addr, 1);\n              output_asm_insn (\"move %2,%1\", ops);\n              if (INTVAL (ops[3]) != 0)\n                output_asm_insn (\"addi %2,%3\", ops);\n              output_asm_insn (\"ldb %2,%2\", ops);\n              if (!unsignedp)\n                {\n                  output_asm_insn (\"trne %2,0400\", ops);\n                  output_asm_insn (\"orcmi %2,0777\", ops);\n                }\n              output_asm_insn (\"add %0,%2\", ops);\n              return \"\";\n            }\n\n          HOST_WIDE_INT wordoff = byteoff / UNITS_PER_WORD;\n          HOST_WIDE_INT inword = byteoff % UNITS_PER_WORD;\n          rtx outaddr = addr;\n          rtx explicit_base = NULL_RTX;\n          HOST_WIDE_INT explicit_wordoff = 0;\n          int explicit_wordoff_addr = 0;\n          rtx ops[4];\n          char buf[64];\n\n          if (inword < 0)\n            {\n              inword += UNITS_PER_WORD;\n              wordoff -= 1;\n            }\n\n          if (GET_CODE (addr) == PLUS)\n            {\n              HOST_WIDE_INT plusoff = 0;\n              HOST_WIDE_INT residual = wordoff;\n              tree expr = MEM_EXPR (src);\n\n              {\n                int field_array_offset_nonzero = 0;\n                int field_base_indirect = 0;\n\n                if (expr != 0)\n                  {\n                    tree base = expr;\n\n                    while (base != 0\n                           && (TREE_CODE (base) == ARRAY_REF\n                               || TREE_CODE (base) == COMPONENT_REF\n                               || TREE_CODE (base) == NON_LVALUE_EXPR))\n                      base = TREE_OPERAND (base, 0);\n                    if (base != 0 && TREE_CODE (base) == INDIRECT_REF)\n                      field_base_indirect = 1;\n                  }\n\n                /* A COMPONENT_REF array with a nonzero field offset may\n                   have already folded part of that offset into ADDR while\n                   MEM_EXPR still names the element relative to the field.\n                   Reusing ADDR directly double-counts the field word.  */\n                if (expr != 0\n                    && TREE_CODE (expr) == ARRAY_REF\n                    && TREE_CODE (TREE_OPERAND (expr, 0)) == COMPONENT_REF)\n                  {\n                    tree field;\n\n                    field = TREE_OPERAND (TREE_OPERAND (expr, 0), 1);\n                    if (field != 0\n                        && TREE_CODE (field) == FIELD_DECL\n                        && host_integerp (bit_position (field), 0))\n                      {\n                        HOST_WIDE_INT fieldbyte;\n\n                        fieldbyte = ((int_bit_position (field)\n                                      + BITS_PER_UNIT - 1)\n                                     / BITS_PER_UNIT);\n                        if (fieldbyte != 0)\n                          field_array_offset_nonzero = 1;\n                      }\n                  }\n                else if (expr != 0\n                         && TREE_CODE (expr) == COMPONENT_REF\n                         && TREE_CODE (TREE_TYPE (expr)) == ARRAY_TYPE\n                         && MEM_OFFSET (src) != 0\n                         && GET_CODE (MEM_OFFSET (src)) == CONST_INT\n                         && INTVAL (MEM_OFFSET (src)) > 0)\n                  {\n                    tree field;\n\n                    field = TREE_OPERAND (expr, 1);\n                    if (field != 0\n                        && TREE_CODE (field) == FIELD_DECL\n                        && host_integerp (bit_position (field), 0))\n                      {\n                        HOST_WIDE_INT fieldbyte;\n\n                        fieldbyte = ((int_bit_position (field)\n                                      + BITS_PER_UNIT - 1)\n                                     / BITS_PER_UNIT);\n                        if (fieldbyte != 0)\n                          field_array_offset_nonzero = 1;\n                      }\n                  }\n\n                if ((field_base_indirect\n                     || (GET_CODE (XEXP (addr, 1)) == CONST_INT\n                         && INTVAL (XEXP (addr, 1)) >= UNITS_PER_WORD))\n                    && REG_P (XEXP (addr, 0))\n                    && GET_CODE (XEXP (addr, 1)) == CONST_INT)\n                  {\n                    explicit_wordoff_addr = 1;\n                    explicit_base = XEXP (addr, 0);\n                    explicit_wordoff = wordoff;\n                    outaddr = addr;\n                  }\n                else if (GET_CODE (XEXP (addr, 1)) == CONST_INT\n                    && INTVAL (XEXP (addr, 1)) == wordoff\n                    && !field_array_offset_nonzero)\n                  {\n                    outaddr = addr;\n                  }\n                else if (REG_P (XEXP (addr, 0))\n                       && GET_CODE (XEXP (addr, 1)) == CONST_INT\n                       && !field_array_offset_nonzero\n                       && pdp10_reg_likely_byte_pointer_p (XEXP (addr, 0), insn))\n                {\n                  plusoff = INTVAL (XEXP (addr, 1));\n                  outaddr = addr;\n                  if (plusoff != wordoff)\n                    outaddr = plus_constant (XEXP (addr, 0), wordoff);\n                }\n              else\n                {\n                  {\n                    HOST_WIDE_INT idx = -1;\n\n                    if (expr != 0\n                        && TREE_CODE (expr) == ARRAY_REF\n                        && host_integerp (TREE_OPERAND (expr, 1), 0))\n                      idx = tree_low_cst (TREE_OPERAND (expr, 1), 0);\n                    else if (expr != 0\n                             && TREE_CODE (expr) == COMPONENT_REF\n                             && TREE_CODE (TREE_TYPE (expr)) == ARRAY_TYPE\n                             && MEM_OFFSET (src) != 0\n                             && GET_CODE (MEM_OFFSET (src)) == CONST_INT)\n                      idx = INTVAL (MEM_OFFSET (src));\n\n                    if (idx > 0)\n                      {\n                        outaddr = plus_constant (XEXP (addr, 0), idx);\n                        if (idx == 2)\n                          inword = 2;\n                      }\n                    else\n                      outaddr = NULL_RTX;\n                  }\n\n                  if (outaddr == NULL_RTX)\n                    {\n                      if (GET_CODE (XEXP (addr, 1)) == CONST_INT)\n                        {\n                          plusoff = INTVAL (XEXP (addr, 1));\n                          residual = (wordoff > plusoff) ? (wordoff - plusoff) : 0;\n                        }\n\n                      if (MEM_OFFSET (src) == 0\n                          || GET_CODE (MEM_OFFSET (src)) != CONST_INT\n                          || INTVAL (MEM_OFFSET (src)) < 0\n                          || INTVAL (MEM_OFFSET (src)) >= UNITS_PER_WORD)\n                        residual = 0;\n\n                      outaddr = addr;\n                      if (residual != 0)\n                        outaddr = plus_constant (addr, residual);\n                    }\n                }\n              }\n            }\n\n          if (REG_P (addr)\n              && MEM_ALIGN (src) >= BITS_PER_WORD\n              && pdp10_reg_likely_byte_pointer_p (addr, insn))\n            inword = (inword + 1) % UNITS_PER_WORD;\n\n          ops[0] = operands[0];\n          ops[1] = outaddr;\n          ops[2] = gen_rtx_REG (SImode, 0);\n          ops[3] = GEN_INT (explicit_wordoff);\n\n          if (explicit_wordoff_addr)\n            {\n              ops[1] = explicit_base;\n              sprintf (buf, \"ldb %%2,[POINT 9,%%3(%%1),%d]\",\n                       (int) inword * BITS_PER_UNIT + 8);\n            }\n          else if (REG_P (outaddr))\n            sprintf (buf, \"ldb %%2,[POINT 9,(%%1),%d]\",\n                     (int) inword * BITS_PER_UNIT + 8);\n          else\n            sprintf (buf, \"ldb %%2,[POINT 9,%%1,%d]\",\n                     (int) inword * BITS_PER_UNIT + 8);\n          output_asm_insn (buf, ops);\n\n          if (!unsignedp)\n            {\n              output_asm_insn (\"trne %2,0400\", ops);\n              output_asm_insn (\"orcmi %2,0777\", ops);\n            }\n\n          output_asm_insn (\"add %0,%2\", ops);\n          return \"\";\n        }\n    }\n\n  switch (which_alternative)\n    {\n    case 0:\n      return \"add %0,%2\";\n    case 1:\n      return \"addi %0,%2\";\n    case 2:\n      return \"subi %0,%N2\";\n    case 3:\n      /* Indexed word addresses fit MOVEI's 18-bit effective-address\n         field.  An indexed *byte pointer* does not: MOVEI discards\n         the P/S selector in the left half, so subsequent IBP or\n         pointer subtraction operates on an invalid byte pointer.\n\n         Form the indexed 18-bit Y field with MOVEI, then install the\n         original P/S and index fields with HRLI.  MOVEI reads the\n         index before modifying the destination, so this is correct\n         even when operand 0 and operand 1 use the same AC.  Splitting\n         the halves also prevents a word-address carry from changing\n         the byte-pointer selector.  Do not change extended pointers.\n         Keep the companion length attribute at two words.  */\n      if (!TARGET_EXTENDED\n          && pdp10_const_word36_byte_pointer_p (operands[2]))\n        {\n          rtx base;\n          pdp10_word36 encoded;\n          rtx ops[3];\n\n          if (!pdp10_decompose_symbolic_word36\n                  (operands[2], &base, &encoded)\n              || base == NULL_RTX)\n            abort ();\n\n          ops[0] = operands[0];\n          ops[1] = operands[1];\n          ops[2] = plus_constant\n            (base, (HOST_WIDE_INT) (encoded & ADDRESS_MASK));\n          output_asm_insn (\"movei %0,%2(%1)\", ops);\n          operands[2] = GEN_INT ((HOST_WIDE_INT) (encoded >> 18));\n          return \"hrli %0,%2\";\n        }\n      return TARGET_EXTENDED ? \"xmovei %0,%2(%1)\" : \"movei %0,%2(%1)\";\n    case 4:\n      return \"add %0,[%X2]\";\n    case 5:\n      return \"addm %2,%0\";\n    case 6:\n      return \"aos %@%0\";\n    case 7:\n      return \"sos %@%0\";\n    default:\n      abort ();\n    }\n}",
+      "body_sha256": "33f6f632fc93ff4934f4e794255bba2829ac9efde8e967a38c4c1a59ada45033",
+      "branches": [
+        {
+          "condition": "alt0 packed parameter byte into reserved AC0, then add",
+          "expression": "@pdp10_output_packed_parm_byte_load ADD",
+          "id": "pdp10_output_addsi/branch0"
+        },
+        {
+          "condition": "alt0 nonframe byte history, tree absolute bit position minus register word offset",
+          "expression": "LDB (TRNE ORCMI)? ADD",
+          "id": "pdp10_output_addsi/branch1"
+        },
+        {
+          "condition": "alt0 PLUS history, aconst/byteoff adjustment",
+          "expression": "LDB (TRNE ORCMI)? ADD",
+          "id": "pdp10_output_addsi/branch2"
+        },
+        {
+          "condition": "alt0 PLUS array field, positive metadata offset and aligned field start",
+          "expression": "LDB (TRNE ORCMI)? ADD",
+          "id": "pdp10_output_addsi/branch3"
+        },
+        {
+          "condition": "alt0 REG likely byte pointer, retain pointer selector",
+          "expression": "MOVE LDB (TRNE ORCMI)? ADD",
+          "id": "pdp10_output_addsi/branch4"
+        },
+        {
+          "condition": "alt0 PLUS likely byte pointer, optional displacement",
+          "expression": "MOVE ADDI? LDB (TRNE ORCMI)? ADD",
+          "id": "pdp10_output_addsi/branch5"
+        },
+        {
+          "condition": "alt0 general nonframe byte metadata, explicit or residual displacement and selector",
+          "expression": "LDB (TRNE ORCMI)? ADD",
+          "id": "pdp10_output_addsi/branch6"
+        },
+        {
+          "condition": "alt0 ordinary register/memory addition",
+          "expression": "ADD",
+          "id": "pdp10_output_addsi/branch7"
+        },
+        {
+          "condition": "alt1 immediate",
+          "expression": "ADDI",
+          "id": "pdp10_output_addsi/branch8"
+        },
+        {
+          "condition": "alt2 negative immediate",
+          "expression": "SUBI",
+          "id": "pdp10_output_addsi/branch9"
+        },
+        {
+          "condition": "alt3 local indexed byte pointer: Y then original left half",
+          "expression": "MOVEI HRLI",
+          "id": "pdp10_output_addsi/branch10"
+        },
+        {
+          "condition": "alt3 local indexed word address",
+          "expression": "MOVEI",
+          "id": "pdp10_output_addsi/branch11"
+        },
+        {
+          "condition": "alt3 extended indexed address",
+          "expression": "EXCLUDED",
+          "id": "pdp10_output_addsi/branch12"
+        },
+        {
+          "condition": "alt4 full literal",
+          "expression": "ADD",
+          "id": "pdp10_output_addsi/branch13"
+        },
+        {
+          "condition": "alt5 memory destination",
+          "expression": "ADDM",
+          "id": "pdp10_output_addsi/branch14"
+        },
+        {
+          "condition": "alt6 increment memory",
+          "expression": "AOS",
+          "id": "pdp10_output_addsi/branch15"
+        },
+        {
+          "condition": "alt7 decrement memory",
+          "expression": "SOS",
+          "id": "pdp10_output_addsi/branch16"
+        },
+        {
+          "condition": "invalid alternative or failed symbolic byte pointer decomposition",
+          "expression": "ABORT",
+          "id": "pdp10_output_addsi/branch17"
+        }
+      ],
+      "line": 12940,
+      "literal_strings": [
+        "add %0,%1",
+        "",
+        "ldb %%2,[POINT 9,(%%1),%d]",
+        "ldb %%2,[POINT 9,%%3(%%1),%d]",
+        "trne %2,0400",
+        "orcmi %2,0777",
+        "add %0,%2",
+        "",
+        "ldb %%2,[POINT 9,(%%1),%d]",
+        "ldb %%2,[POINT 9,%%3(%%1),%d]",
+        "trne %2,0400",
+        "orcmi %2,0777",
+        "add %0,%2",
+        "",
+        "ldb %%2,[POINT 9,(%%1),%d]",
+        "ldb %%2,[POINT 9,%%3(%%1),%d]",
+        "trne %2,0400",
+        "orcmi %2,0777",
+        "add %0,%2",
+        "",
+        "move %2,%1",
+        "ldb %2,%2",
+        "trne %2,0400",
+        "orcmi %2,0777",
+        "add %0,%2",
+        "",
+        "move %2,%1",
+        "addi %2,%3",
+        "ldb %2,%2",
+        "trne %2,0400",
+        "orcmi %2,0777",
+        "add %0,%2",
+        "",
+        "ldb %%2,[POINT 9,%%3(%%1),%d]",
+        "ldb %%2,[POINT 9,(%%1),%d]",
+        "ldb %%2,[POINT 9,%%1,%d]",
+        "trne %2,0400",
+        "orcmi %2,0777",
+        "add %0,%2",
+        "",
+        "add %0,%2",
+        "addi %0,%2",
+        "subi %0,%N2",
+        "movei %0,%2(%1)",
+        "hrli %0,%2",
+        "xmovei %0,%2(%1)",
+        "movei %0,%2(%1)",
+        "add %0,[%X2]",
+        "addm %2,%0",
+        "aos %@%0",
+        "sos %@%0"
+      ],
+      "sinks": [
+        {
+          "arguments": "gen_rtx_REG (SImode, 0), operands[2], pos",
+          "branch": "pdp10_output_addsi/branch0",
+          "function": "pdp10_output_packed_parm_byte_load",
+          "line": 16,
+          "source_line": 12955
+        },
+        {
+          "arguments": "\"add %0,%1\", ops",
+          "branch": "pdp10_output_addsi/branch0",
+          "function": "output_asm_insn",
+          "line": 20,
+          "source_line": 12959
+        },
+        {
+          "arguments": "dbuf, \"ldb %%2,[POINT 9,(%%1),%d]\",\n                               (int) inword * BITS_PER_UNIT + 8",
+          "branch": "pdp10_output_addsi/branch1",
+          "function": "sprintf",
+          "line": 83,
+          "source_line": 13022
+        },
+        {
+          "arguments": "dbuf, \"ldb %%2,[POINT 9,%%3(%%1),%d]\",\n                               (int) inword * BITS_PER_UNIT + 8",
+          "branch": "pdp10_output_addsi/branch1",
+          "function": "sprintf",
+          "line": 86,
+          "source_line": 13025
+        },
+        {
+          "arguments": "dbuf, ops",
+          "branch": "pdp10_output_addsi/branch1",
+          "function": "output_asm_insn",
+          "line": 88,
+          "source_line": 13027
+        },
+        {
+          "arguments": "\"trne %2,0400\", ops",
+          "branch": "pdp10_output_addsi/branch1",
+          "function": "output_asm_insn",
+          "line": 92,
+          "source_line": 13031
+        },
+        {
+          "arguments": "\"orcmi %2,0777\", ops",
+          "branch": "pdp10_output_addsi/branch1",
+          "function": "output_asm_insn",
+          "line": 93,
+          "source_line": 13032
+        },
+        {
+          "arguments": "\"add %0,%2\", ops",
+          "branch": "pdp10_output_addsi/branch1",
+          "function": "output_asm_insn",
+          "line": 96,
+          "source_line": 13035
+        },
+        {
+          "arguments": "qbuf, \"ldb %%2,[POINT 9,(%%1),%d]\",\n                         (int) inword * BITS_PER_UNIT + 8",
+          "branch": "pdp10_output_addsi/branch2",
+          "function": "sprintf",
+          "line": 133,
+          "source_line": 13072
+        },
+        {
+          "arguments": "qbuf, \"ldb %%2,[POINT 9,%%3(%%1),%d]\",\n                         (int) inword * BITS_PER_UNIT + 8",
+          "branch": "pdp10_output_addsi/branch2",
+          "function": "sprintf",
+          "line": 136,
+          "source_line": 13075
+        },
+        {
+          "arguments": "qbuf, ops",
+          "branch": "pdp10_output_addsi/branch2",
+          "function": "output_asm_insn",
+          "line": 138,
+          "source_line": 13077
+        },
+        {
+          "arguments": "\"trne %2,0400\", ops",
+          "branch": "pdp10_output_addsi/branch2",
+          "function": "output_asm_insn",
+          "line": 141,
+          "source_line": 13080
+        },
+        {
+          "arguments": "\"orcmi %2,0777\", ops",
+          "branch": "pdp10_output_addsi/branch2",
+          "function": "output_asm_insn",
+          "line": 142,
+          "source_line": 13081
+        },
+        {
+          "arguments": "\"add %0,%2\", ops",
+          "branch": "pdp10_output_addsi/branch2",
+          "function": "output_asm_insn",
+          "line": 144,
+          "source_line": 13083
+        },
+        {
+          "arguments": "sbuf, \"ldb %%2,[POINT 9,(%%1),%d]\",\n                                 (int) inword * BITS_PER_UNIT + 8",
+          "branch": "pdp10_output_addsi/branch3",
+          "function": "sprintf",
+          "line": 190,
+          "source_line": 13129
+        },
+        {
+          "arguments": "sbuf, \"ldb %%2,[POINT 9,%%3(%%1),%d]\",\n                                 (int) inword * BITS_PER_UNIT + 8",
+          "branch": "pdp10_output_addsi/branch3",
+          "function": "sprintf",
+          "line": 193,
+          "source_line": 13132
+        },
+        {
+          "arguments": "sbuf, ops",
+          "branch": "pdp10_output_addsi/branch3",
+          "function": "output_asm_insn",
+          "line": 195,
+          "source_line": 13134
+        },
+        {
+          "arguments": "\"trne %2,0400\", ops",
+          "branch": "pdp10_output_addsi/branch3",
+          "function": "output_asm_insn",
+          "line": 198,
+          "source_line": 13137
+        },
+        {
+          "arguments": "\"orcmi %2,0777\", ops",
+          "branch": "pdp10_output_addsi/branch3",
+          "function": "output_asm_insn",
+          "line": 199,
+          "source_line": 13138
+        },
+        {
+          "arguments": "\"add %0,%2\", ops",
+          "branch": "pdp10_output_addsi/branch3",
+          "function": "output_asm_insn",
+          "line": 201,
+          "source_line": 13140
+        },
+        {
+          "arguments": "\"move %2,%1\", ops",
+          "branch": "pdp10_output_addsi/branch4",
+          "function": "output_asm_insn",
+          "line": 221,
+          "source_line": 13160
+        },
+        {
+          "arguments": "\"ldb %2,%2\", ops",
+          "branch": "pdp10_output_addsi/branch4",
+          "function": "output_asm_insn",
+          "line": 222,
+          "source_line": 13161
+        },
+        {
+          "arguments": "\"trne %2,0400\", ops",
+          "branch": "pdp10_output_addsi/branch4",
+          "function": "output_asm_insn",
+          "line": 225,
+          "source_line": 13164
+        },
+        {
+          "arguments": "\"orcmi %2,0777\", ops",
+          "branch": "pdp10_output_addsi/branch4",
+          "function": "output_asm_insn",
+          "line": 226,
+          "source_line": 13165
+        },
+        {
+          "arguments": "\"add %0,%2\", ops",
+          "branch": "pdp10_output_addsi/branch4",
+          "function": "output_asm_insn",
+          "line": 228,
+          "source_line": 13167
+        },
+        {
+          "arguments": "\"move %2,%1\", ops",
+          "branch": "pdp10_output_addsi/branch5",
+          "function": "output_asm_insn",
+          "line": 243,
+          "source_line": 13182
+        },
+        {
+          "arguments": "\"addi %2,%3\", ops",
+          "branch": "pdp10_output_addsi/branch5",
+          "function": "output_asm_insn",
+          "line": 245,
+          "source_line": 13184
+        },
+        {
+          "arguments": "\"ldb %2,%2\", ops",
+          "branch": "pdp10_output_addsi/branch5",
+          "function": "output_asm_insn",
+          "line": 246,
+          "source_line": 13185
+        },
+        {
+          "arguments": "\"trne %2,0400\", ops",
+          "branch": "pdp10_output_addsi/branch5",
+          "function": "output_asm_insn",
+          "line": 249,
+          "source_line": 13188
+        },
+        {
+          "arguments": "\"orcmi %2,0777\", ops",
+          "branch": "pdp10_output_addsi/branch5",
+          "function": "output_asm_insn",
+          "line": 250,
+          "source_line": 13189
+        },
+        {
+          "arguments": "\"add %0,%2\", ops",
+          "branch": "pdp10_output_addsi/branch5",
+          "function": "output_asm_insn",
+          "line": 252,
+          "source_line": 13191
+        },
+        {
+          "arguments": "buf, \"ldb %%2,[POINT 9,%%3(%%1),%d]\",\n                       (int) inword * BITS_PER_UNIT + 8",
+          "branch": "pdp10_output_addsi/branch6",
+          "function": "sprintf",
+          "line": 430,
+          "source_line": 13369
+        },
+        {
+          "arguments": "buf, \"ldb %%2,[POINT 9,(%%1),%d]\",\n                     (int) inword * BITS_PER_UNIT + 8",
+          "branch": "pdp10_output_addsi/branch6",
+          "function": "sprintf",
+          "line": 434,
+          "source_line": 13373
+        },
+        {
+          "arguments": "buf, \"ldb %%2,[POINT 9,%%1,%d]\",\n                     (int) inword * BITS_PER_UNIT + 8",
+          "branch": "pdp10_output_addsi/branch6",
+          "function": "sprintf",
+          "line": 437,
+          "source_line": 13376
+        },
+        {
+          "arguments": "buf, ops",
+          "branch": "pdp10_output_addsi/branch6",
+          "function": "output_asm_insn",
+          "line": 439,
+          "source_line": 13378
+        },
+        {
+          "arguments": "\"trne %2,0400\", ops",
+          "branch": "pdp10_output_addsi/branch6",
+          "function": "output_asm_insn",
+          "line": 443,
+          "source_line": 13382
+        },
+        {
+          "arguments": "\"orcmi %2,0777\", ops",
+          "branch": "pdp10_output_addsi/branch6",
+          "function": "output_asm_insn",
+          "line": 444,
+          "source_line": 13383
+        },
+        {
+          "arguments": "\"add %0,%2\", ops",
+          "branch": "pdp10_output_addsi/branch6",
+          "function": "output_asm_insn",
+          "line": 447,
+          "source_line": 13386
+        },
+        {
+          "arguments": "\"movei %0,%2(%1)\", ops",
+          "branch": "pdp10_output_addsi/branch10",
+          "function": "output_asm_insn",
+          "line": 489,
+          "source_line": 13428
+        }
+      ]
+    },
+    "pdp10_output_movdi": {
+      "body": "pdp10_output_movdi (insn, operands, which_alternative, have_dmove)\n     rtx insn;\n     rtx *operands;\n     int which_alternative;\n     int have_dmove;\n{\n  int unused;\n\n  unused = pdp10_movdi_unused_parts (insn, operands[0], operands[1]);\n\n  if (unused == 3)\n    return \"\";\n\n  switch (which_alternative)\n    {\n    case 0:\n      if (unused & 1)\n\treturn \"move %Z0,%Z1\";\n      if (unused & 2)\n\treturn \"move %0,%1\";\n      if (!have_dmove)\n\t{\n\t  rtx dst = operands[0];\n\t  rtx src = operands[1];\n\t  int dstno = -1;\n\t  int srcno = -1;\n\n          if (pdp10_pair_load_low_first_v14 (dst, src))\n            return \"move %Z0,%Z1\\n\\tmove %0,%1\";\n\n\t  if (GET_CODE (dst) == SUBREG)\n\t    dst = SUBREG_REG (dst);\n\t  if (GET_CODE (src) == SUBREG)\n\t    src = SUBREG_REG (src);\n\n\t  if (GET_CODE (dst) == REG)\n\t    dstno = REGNO (dst);\n\t  if (GET_CODE (src) == REG)\n\t    srcno = REGNO (src);\n\n\t  if (dstno >= 0 && srcno >= 0)\n\t    {\n\t      if (dstno == srcno)\n\t\treturn \"\";\n\t      if (dstno == srcno + 1)\n\t\treturn \"move %Z0,%Z1\\n\\tmove %0,%1\";\n\t    }\n\t}\n      return have_dmove ? \"dmove %0,%1\" : \"move %0,%1\\n\\tmove %Z0,%Z1\";\n\n    case 1:\n      if (unused & 1)\n\treturn \"setz %Z0,\";\n      if (unused & 2)\n\treturn \"setz %0,\";\n      return \"setzb %0,%Z0\";\n\n    case 2:\n      if (unused & 1)\n\treturn \"movei %Z0,%1\";\n      if (unused & 2)\n\treturn \"movei %0,0\";\n      return \"movei %0,0\\n\\tmovei %Z0,%1\";\n\n    case 3:\n      if (have_dmove)\n\t{\n\t  if (unused & 1)\n\t    return \"movni %Z0,%N1\";\n\t  if (unused & 2)\n\t    return \"seto %0,\";\n\t  return \"seto %0,\\n\\tmovni %Z0,%N1\";\n\t}\n      else if (TARGET_71BIT && !TARGET_KI10up)\n\t{\n\t  static char buf[128];\n\t  unsigned long v;\n\n\t  v = (unsigned long) -INTVAL (operands[1]);\n\t  if (unused & 1)\n\t    sprintf (buf,\n\t\t     \"setz %%Z0,\\n\\tsubi %%Z0,%lo\\n\\ttlz %%Z0,400000\\n\\ttlo %%Z0,400000\",\n\t\t     v);\n\t  else if (unused & 2)\n\t    sprintf (buf, \"seto %%0,\");\n\t  else\n\t    sprintf (buf,\n\t\t     \"seto %%0,\\n\\tsetz %%Z0,\\n\\tsubi %%Z0,%lo\\n\\ttlz %%Z0,400000\\n\\ttlo %%Z0,400000\",\n\t\t     v);\n\t  return buf;\n\t}\n      else\n\t{\n\t  if (unused & 1)\n\t    return \"movni %Z0,%N1\";\n\t  if (unused & 2)\n\t    return \"seto %0,\";\n\t  return \"seto %0,\\n\\tmovni %Z0,%N1\";\n\t}\n\n    case 4:\n      if (have_dmove)\n\t{\n\t  if (unused & 1)\n\t    return \"move %Z0,[%B1]\";\n\t  if (unused & 2)\n\t    return \"move %0,[%A1]\";\n\t  /* Do not emit a two-word bracket literal here.  Our target\n\t     assembler's bracket literal form is one word wide, so\n\t     [hi,lo] is parsed as a single expression instead of a\n\t     two-word literal.  Load the two one-word literals separately.  */\n\t  return \"move %0,[%A1]\\n\\tmove %Z0,[%B1]\";\n\t}\n      else\n\t{\n\t  if (unused & 1)\n\t    return \"move %Z0,[%B1]\";\n\t  if (unused & 2)\n\t    return \"move %0,[%A1]\";\n\t  return \"move %0,[%A1]\\n\\tmove %Z0,[%B1]\";\n\t}\n\n    case 5:\n      return \"setzm %0\\n\\tsetzm %Z0\";\n\n    case 6:\n      return have_dmove ? \"dmovem %1,%0\" : \"movem %1,%0\\n\\tmovem %Z1,%Z0\";\n\n    default:\n      abort ();\n    }\n}",
+      "body_sha256": "197c15c748bbfa9e0369127fd2ef0e21b723a7be923c5475f1445eb73c362a9c",
+      "branches": [
+        {
+          "condition": "both parts unused (nonvolatile source and hard AC pair)",
+          "expression": "",
+          "id": "pdp10_output_movdi/branch0"
+        },
+        {
+          "condition": "alt0 one word unused",
+          "expression": "MOVE",
+          "id": "pdp10_output_movdi/branch1"
+        },
+        {
+          "condition": "alt0 both live: low first for address overlap or dst=src+1; equal pair no output; otherwise high first",
+          "expression": "MOVE? MOVE?",
+          "id": "pdp10_output_movdi/branch2"
+        },
+        {
+          "condition": "alt1 zero: one live or both live",
+          "expression": "{SETZ,SETZB}",
+          "id": "pdp10_output_movdi/branch3"
+        },
+        {
+          "condition": "alt2 positive immediate: one or both live",
+          "expression": "MOVEI MOVEI?",
+          "id": "pdp10_output_movdi/branch4"
+        },
+        {
+          "condition": "alt3 negative immediate native71: high sign if live; low zero/subtract and replicated sign if live",
+          "expression": "SETO? (SETZ SUBI TLZ TLO)?",
+          "id": "pdp10_output_movdi/branch5"
+        },
+        {
+          "condition": "alt3 negative immediate raw72: high sign if live, low MOVNI if live",
+          "expression": "SETO? MOVNI?",
+          "id": "pdp10_output_movdi/branch6"
+        },
+        {
+          "condition": "alt4 one or two one-word literals, A/B halves",
+          "expression": "MOVE MOVE?",
+          "id": "pdp10_output_movdi/branch7"
+        },
+        {
+          "condition": "alt5 memory zero",
+          "expression": "SETZM SETZM",
+          "id": "pdp10_output_movdi/branch8"
+        },
+        {
+          "condition": "alt6 memory pair store, no DMOVEM",
+          "expression": "MOVEM MOVEM",
+          "id": "pdp10_output_movdi/branch9"
+        },
+        {
+          "condition": "have_dmove nonzero; not passed by the pre-KI10 MD root",
+          "expression": "EXCLUDED",
+          "id": "pdp10_output_movdi/branch10"
+        }
+      ],
+      "line": 9806,
+      "literal_strings": [
+        "",
+        "move %Z0,%Z1",
+        "move %0,%1",
+        "move %Z0,%Z1\\n\\tmove %0,%1",
+        "",
+        "move %Z0,%Z1\\n\\tmove %0,%1",
+        "dmove %0,%1",
+        "move %0,%1\\n\\tmove %Z0,%Z1",
+        "setz %Z0,",
+        "setz %0,",
+        "setzb %0,%Z0",
+        "movei %Z0,%1",
+        "movei %0,0",
+        "movei %0,0\\n\\tmovei %Z0,%1",
+        "movni %Z0,%N1",
+        "seto %0,",
+        "seto %0,\\n\\tmovni %Z0,%N1",
+        "setz %%Z0,\\n\\tsubi %%Z0,%lo\\n\\ttlz %%Z0,400000\\n\\ttlo %%Z0,400000",
+        "seto %%0,",
+        "seto %%0,\\n\\tsetz %%Z0,\\n\\tsubi %%Z0,%lo\\n\\ttlz %%Z0,400000\\n\\ttlo %%Z0,400000",
+        "movni %Z0,%N1",
+        "seto %0,",
+        "seto %0,\\n\\tmovni %Z0,%N1",
+        "move %Z0,[%B1]",
+        "move %0,[%A1]",
+        "move %0,[%A1]\\n\\tmove %Z0,[%B1]",
+        "move %Z0,[%B1]",
+        "move %0,[%A1]",
+        "move %0,[%A1]\\n\\tmove %Z0,[%B1]",
+        "setzm %0\\n\\tsetzm %Z0",
+        "dmovem %1,%0",
+        "movem %1,%0\\n\\tmovem %Z1,%Z0"
+      ],
+      "sinks": [
+        {
+          "arguments": "buf,\n\t\t     \"setz %%Z0,\\n\\tsubi %%Z0,%lo\\n\\ttlz %%Z0,400000\\n\\ttlo %%Z0,400000\",\n\t\t     v",
+          "branch": "pdp10_output_movdi/branch5",
+          "function": "sprintf",
+          "line": 81,
+          "source_line": 9886
+        },
+        {
+          "arguments": "buf, \"seto %%0,\"",
+          "branch": "pdp10_output_movdi/branch5",
+          "function": "sprintf",
+          "line": 85,
+          "source_line": 9890
+        },
+        {
+          "arguments": "buf,\n\t\t     \"seto %%0,\\n\\tsetz %%Z0,\\n\\tsubi %%Z0,%lo\\n\\ttlz %%Z0,400000\\n\\ttlo %%Z0,400000\",\n\t\t     v",
+          "branch": "pdp10_output_movdi/branch5",
+          "function": "sprintf",
+          "line": 87,
+          "source_line": 9892
+        }
+      ]
+    },
+    "pdp10_output_movsi": {
+      "body": "pdp10_output_movsi (insn, which_alternative)\n     rtx insn;\n     int which_alternative;\n{\n  if (which_alternative == 0\n      && GET_CODE (PATTERN (insn)) == SET\n      && REG_P (SET_DEST (PATTERN (insn)))\n      && GET_CODE (SET_SRC (PATTERN (insn))) == MEM)\n    {\n      rtx src = SET_SRC (PATTERN (insn));\n      int pos = pdp10_packed_parm_byte_position (src);\n\n      if (pos >= 0)\n        {\n          pdp10_output_packed_parm_byte_load\n            (SET_DEST (PATTERN (insn)), src, pos);\n          return \"\";\n        }\n    }\n\n  /* Packed SImode fields can reach final output as ordinary word stores even\n     when the field begins in the middle of a PDP-10 word.  Do not use the\n     rounded MEM address as a full-word destination: split the 36-bit value at\n     the FIELD_DECL bit position and preserve the surrounding packed bits.  */\n  if (which_alternative == 10\n      && GET_CODE (PATTERN (insn)) == SET\n      && GET_CODE (SET_DEST (PATTERN (insn))) == MEM\n      && GET_MODE (SET_DEST (PATTERN (insn))) == SImode\n      && REG_P (SET_SRC (PATTERN (insn)))\n      && MEM_EXPR (SET_DEST (PATTERN (insn))) != 0)\n    {\n      rtx dest = SET_DEST (PATTERN (insn));\n      rtx src = SET_SRC (PATTERN (insn));\n      tree expr = MEM_EXPR (dest);\n      tree field = NULL_TREE;\n\n      if (TREE_CODE (expr) == COMPONENT_REF)\n        field = TREE_OPERAND (expr, 1);\n\n      if (field != NULL_TREE\n          && TREE_CODE (field) == FIELD_DECL\n          && DECL_PACKED (field)\n          && int_size_in_bytes (TREE_TYPE (field)) == 4)\n        {\n          HOST_WIDE_INT bitpos = int_bit_position (field) % BITS_PER_WORD;\n\n          if (bitpos < 0)\n            bitpos += BITS_PER_WORD;\n\n          if (bitpos != 0)\n            {\n              int first = BITS_PER_WORD - (int) bitpos;\n              rtx scratch = gen_rtx_REG (SImode, 0);\n              rtx first_mem = copy_rtx (dest);\n              rtx second_mem = copy_rtx (dest);\n              rtx ops[2];\n              char sbuf[32];\n\n              ops[0] = scratch;\n              ops[1] = src;\n              output_asm_insn (\"move %0,%1\", ops);\n              sprintf (sbuf, \"lsh %%0,-%#o\", (unsigned int) bitpos);\n              output_asm_insn (sbuf, ops);\n              output_bitfield_move (asm_out_file, insn, 1, 0, scratch,\n                                    first_mem, first, (int) bitpos);\n\n              XEXP (second_mem, 0) = plus_constant (XEXP (dest, 0), 1);\n              output_bitfield_move (asm_out_file, insn, 1, 0, src,\n                                    second_mem, (int) bitpos, 0);\n              return \"\";\n            }\n        }\n    }\n\n\n\n  if (which_alternative == 0\n      && GET_CODE (PATTERN (insn)) == SET\n      && REG_P (SET_DEST (PATTERN (insn)))\n      && GET_CODE (SET_SRC (PATTERN (insn))) == MEM\n      && GET_MODE (SET_SRC (PATTERN (insn))) == SImode)\n    {\n      rtx src = SET_SRC (PATTERN (insn));\n      rtx dst = SET_DEST (PATTERN (insn));\n      rtx addr = XEXP (src, 0);\n      HOST_WIDE_INT byteoff;\n      int unsignedp;\n      HOST_WIDE_INT packed_bitpos;\n      int packed_frag;\n      rtx packed_base;\n\n      if (pdp10_static_packed_si_fragment (src, &packed_bitpos,\n                                           &packed_frag, &packed_base))\n        {\n          rtx mops[1];\n\n          pdp10_output_static_packed_si_fragment (insn, dst, packed_base,\n                                                  packed_bitpos, packed_frag);\n          {\n            rtx next = next_nonnote_insn (insn);\n            int need_left = packed_frag == 0;\n\n            if (next != 0\n                && GET_CODE (PATTERN (next)) == SET\n                && REG_P (SET_DEST (PATTERN (next)))\n                && SAME_REG (SET_DEST (PATTERN (next)), dst)\n                && GET_CODE (SET_SRC (PATTERN (next))) == LSHIFTRT\n                && REG_P (XEXP (SET_SRC (PATTERN (next)), 0))\n                && SAME_REG (XEXP (SET_SRC (PATTERN (next)), 0), dst)\n                && ((GET_CODE (XEXP (SET_SRC (PATTERN (next)), 1)) == CONST_INT\n                     && INTVAL (XEXP (SET_SRC (PATTERN (next)), 1)) == 27)\n                    || (GET_CODE (XEXP (SET_SRC (PATTERN (next)), 1)) == NEG\n                        && GET_CODE (XEXP (XEXP (SET_SRC (PATTERN (next)), 1),\n                                           0)) == CONST_INT\n                        && INTVAL (XEXP (XEXP (SET_SRC (PATTERN (next)), 1),\n                                           0)) == -27)))\n              need_left = 1;\n            if (need_left)\n              {\n                mops[0] = dst;\n                output_asm_insn (\"lsh %0,033\", mops);\n              }\n          }\n          return \"\";\n        }\n\n      /* Anonymous SImode structure MEMs produced by bitfield expansion\n         already carry native word displacements. The following shift\n         selects bits within that word, not a byte displacement. Do not\n         infer address units from an adjacent shift instruction. */\n\n      if (pdp10_frame_address_p (addr)\n          && MEM_EXPR (src) != 0\n          && TREE_CODE (MEM_EXPR (src)) == COMPONENT_REF\n          && TREE_CODE (TREE_TYPE (MEM_EXPR (src))) == ARRAY_TYPE\n          && TREE_CODE (TREE_TYPE (TREE_TYPE (MEM_EXPR (src)))) == INTEGER_TYPE\n          && TYPE_PRECISION (TREE_TYPE (TREE_TYPE (MEM_EXPR (src)))) == 9\n          && MEM_OFFSET (src) != 0\n          && GET_CODE (MEM_OFFSET (src)) == CONST_INT\n          && INTVAL (MEM_OFFSET (src)) >= 0)\n        {\n          tree field;\n\n          field = TREE_OPERAND (MEM_EXPR (src), 1);\n          if (field != 0 && TREE_CODE (field) == FIELD_DECL)\n            {\n              HOST_WIDE_INT bitpos;\n              HOST_WIDE_INT inword;\n              rtx ops[2];\n              tree atype;\n              tree etype;\n              int signedp;\n              char mbuf[64];\n\n              bitpos = int_bit_position (field)\n                + INTVAL (MEM_OFFSET (src)) * BITS_PER_UNIT;\n              inword = (bitpos % BITS_PER_WORD) / BITS_PER_UNIT;\n              atype = TREE_TYPE (MEM_EXPR (src));\n              etype = TREE_TYPE (atype);\n              signedp = (etype != 0\n                         && TREE_CODE (etype) == INTEGER_TYPE\n                         && !TREE_UNSIGNED (etype));\n\n              ops[0] = dst;\n              ops[1] = addr;\n              if (REG_P (addr))\n                sprintf (mbuf, \"ldb %%0,[POINT 9,(%%1),%d]\",\n                         (int) inword * BITS_PER_UNIT + 8);\n              else\n                sprintf (mbuf, \"ldb %%0,[POINT 9,%%1,%d]\",\n                         (int) inword * BITS_PER_UNIT + 8);\n              output_asm_insn (mbuf, ops);\n              if (signedp)\n                {\n                  output_asm_insn (\"trne %0,0400\", ops);\n                  output_asm_insn (\"orcmi %0,0777\", ops);\n                }\n              return \"\";\n            }\n        }\n\n      if ((REG_P (addr) || GET_CODE (addr) == PLUS)\n          && !pdp10_frame_address_p (addr)\n          && pdp10_qi_mem_logical_offset (src, &byteoff, &unsignedp))\n        {\n          rtx ops[2];\n\n          ops[0] = dst;\n          ops[1] = addr;\n\n          /* Static/global subword initializers can leave an actual PDP-10\n             byte pointer in a register after address reload, for example\n\n                 MOVE r,[POINT 18,grec,17]\n                 IBP r\n                 MOVE d,(r)\n\n             for grec.c9[1].  The MEM is still SImode and may have word\n             alignment, so the older MEM_ALIGN < BITS_PER_WORD guard missed\n             it.  In that shape the register is the byte pointer; do not\n             reinterpret it as a word address and synthesize POINT again.  */\n          {\n            HOST_WIDE_INT wordoff = byteoff / UNITS_PER_WORD;\n            HOST_WIDE_INT inword = byteoff % UNITS_PER_WORD;\n            rtx outaddr = addr;\n            char buf[64];\n\n            if (inword < 0)\n              {\n                inword += UNITS_PER_WORD;\n                wordoff -= 1;\n              }\n\n            /* For late QImode array-element reloads widened to SImode,\n               MEM_EXPR/MEM_OFFSET describe the logical 9-bit byte number while\n               reload may already have folded some of the containing-word\n               displacement into a PLUS address.  Preserve that PLUS address,\n               but add only the residual word displacement that is not already\n               present in its constant addend.  This avoids double-counting\n               cases such as dst.b[1] after structure copy, while still moving\n               crossing elements such as u9[1] from word N to word N+1.  */\n            if (GET_CODE (addr) == PLUS)\n              {\n                HOST_WIDE_INT plusoff = 0;\n                HOST_WIDE_INT residual = wordoff;\n\n                if (GET_CODE (XEXP (addr, 1)) == CONST_INT)\n                  {\n                    plusoff = INTVAL (XEXP (addr, 1));\n                    residual = (wordoff > plusoff) ? (wordoff - plusoff) : 0;\n                  }\n\n                if (MEM_OFFSET (src) == 0\n                    || GET_CODE (MEM_OFFSET (src)) != CONST_INT\n                    || INTVAL (MEM_OFFSET (src)) < 0\n                    || INTVAL (MEM_OFFSET (src)) >= UNITS_PER_WORD)\n                  residual = 0;\n\n                outaddr = addr;\n                if (residual != 0)\n                  outaddr = plus_constant (addr, residual);\n                ops[1] = outaddr;\n              }\n\n            /* When reload materializes a static QI array field address as a\n               18-bit byte pointer plus IBP, the surviving logical byte number\n               still names the containing 18-bit group.  Select the inner\n               9-bit byte inside that halfword.  This maps grec.c9+1 from\n               POINT 18/IBP plus byte 2 to POINT 9,...,35, and c9+2 to the\n               first byte of the next word.  */\n            if (REG_P (addr)\n                && MEM_ALIGN (src) >= BITS_PER_WORD\n                && pdp10_reg_likely_byte_pointer_p (addr, insn))\n              inword = (inword + 1) % UNITS_PER_WORD;\n\n            /* Reconstruct the byte position from MEM_EXPR/MEM_OFFSET.  The\n               address that survives reload can be a byte pointer, a word\n               address, or a PLUS word address.  Use its right-half effective\n               address as the containing word and install the selected P,S. */\n            if (REG_P (outaddr))\n              sprintf (buf, \"ldb %%0,[POINT 9,(%%1),%d]\",\n                       (int) inword * BITS_PER_UNIT + 8);\n            else\n              sprintf (buf, \"ldb %%0,[POINT 9,%%1,%d]\",\n                       (int) inword * BITS_PER_UNIT + 8);\n            output_asm_insn (buf, ops);\n          }\n\n          if (!unsignedp)\n            {\n              output_asm_insn (\"trne %0,0400\", ops);\n              output_asm_insn (\"orcmi %0,0777\", ops);\n            }\n          return \"\";\n        }\n    }\n\n  static const char *insns[] =\n  {\n    \"move %0,%1\",\n    \"movei %0,%1\",\n    \"movei %0,%1\",\t/* Alternative 2.  */\n    \"movsi %0,%S1\",\n    \"seto %0,\",\n    \"hrloi %0,%U1\",\n    \"hrroi %0,%Q1\",\n    \"move %0,[%1]\",\t/* Alternative 7.  */\n    \"setzm %0\",\n    \"setom %0\",\n    \"movem %1,%0\",\n    \"move %0,[%1]\"\n  };\n\n  if ((which_alternative == 1 || which_alternative == 2)\n      && GET_CODE (PATTERN (insn)) == SET\n      && pdp10_const_byte_pointer_p (SET_SRC (PATTERN (insn))))\n    return \"move %0,[%1]\";\n  else if (which_alternative == 2 && TARGET_EXTENDED)\n    /* ADDRESS: Alternative 2 is used to load a the value of a symbol\n       stored in the immediate field.  In extended mode, use XMOVEI to\n       create an extended address.  */\n    return \"xmovei %0,%1\";\n  else if (which_alternative == 7 && get_attr_length (insn) == 2)\n    return \"skipa %0,.+1\\n\\t %1\";\n  else\n    return insns[which_alternative];\n}",
+      "body_sha256": "9b02201b6671a1bfb0e3f59a1f355444d0e81a354fcbaf79da191b1e7802531e",
+      "branches": [
+        {
+          "condition": "alt0 packed parameter byte",
+          "expression": "@pdp10_output_packed_parm_byte_load",
+          "id": "pdp10_output_movsi/branch0"
+        },
+        {
+          "condition": "alt10 packed nonaligned word store, preserve both adjacent fields",
+          "expression": "MOVE LSH @output_bitfield_move @output_bitfield_move",
+          "id": "pdp10_output_movsi/branch1"
+        },
+        {
+          "condition": "alt0 static packed SI fragment, optional reposition at high end",
+          "expression": "@pdp10_output_static_packed_si_fragment LSH?",
+          "id": "pdp10_output_movsi/branch2"
+        },
+        {
+          "condition": "alt0 frame array byte, rebuild POINT; optional signed extension",
+          "expression": "LDB (TRNE ORCMI)?",
+          "id": "pdp10_output_movsi/branch3"
+        },
+        {
+          "condition": "alt0 nonframe byte metadata, residual displacement and P/S correction",
+          "expression": "LDB (TRNE ORCMI)?",
+          "id": "pdp10_output_movsi/branch4"
+        },
+        {
+          "condition": "alt1/2 constant byte pointer, preserve all 36 bits via literal",
+          "expression": "MOVE",
+          "id": "pdp10_output_movsi/branch5"
+        },
+        {
+          "condition": "alt2 extended address",
+          "expression": "EXCLUDED",
+          "id": "pdp10_output_movsi/branch6"
+        },
+        {
+          "condition": "alt7 length2 inline constant data word; nocache length is 1",
+          "expression": "EXCLUDED",
+          "id": "pdp10_output_movsi/branch7"
+        },
+        {
+          "condition": "default alternatives 0..10 in order; alt11 belongs to cache-only root",
+          "expression": "{MOVE,MOVEI,MOVSI,SETO,HRLOI,HRROI,SETZM,SETOM,MOVEM}",
+          "id": "pdp10_output_movsi/branch8"
+        }
+      ],
+      "line": 13447,
+      "literal_strings": [
+        "",
+        "move %0,%1",
+        "lsh %%0,-%#o",
+        "",
+        "lsh %0,033",
+        "",
+        "ldb %%0,[POINT 9,(%%1),%d]",
+        "ldb %%0,[POINT 9,%%1,%d]",
+        "trne %0,0400",
+        "orcmi %0,0777",
+        "",
+        "ldb %%0,[POINT 9,(%%1),%d]",
+        "ldb %%0,[POINT 9,%%1,%d]",
+        "trne %0,0400",
+        "orcmi %0,0777",
+        "",
+        "move %0,%1",
+        "movei %0,%1",
+        "movei %0,%1",
+        "movsi %0,%S1",
+        "seto %0,",
+        "hrloi %0,%U1",
+        "hrroi %0,%Q1",
+        "move %0,[%1]",
+        "setzm %0",
+        "setom %0",
+        "movem %1,%0",
+        "move %0,[%1]",
+        "move %0,[%1]",
+        "xmovei %0,%1",
+        "skipa %0,.+1\\n\\t %1"
+      ],
+      "sinks": [
+        {
+          "arguments": "SET_DEST (PATTERN (insn)), src, pos",
+          "branch": "pdp10_output_movsi/branch0",
+          "function": "pdp10_output_packed_parm_byte_load",
+          "line": 15,
+          "source_line": 13461
+        },
+        {
+          "arguments": "\"move %0,%1\", ops",
+          "branch": "pdp10_output_movsi/branch1",
+          "function": "output_asm_insn",
+          "line": 61,
+          "source_line": 13507
+        },
+        {
+          "arguments": "sbuf, \"lsh %%0,-%#o\", (unsigned int) bitpos",
+          "branch": "pdp10_output_movsi/branch1",
+          "function": "sprintf",
+          "line": 62,
+          "source_line": 13508
+        },
+        {
+          "arguments": "sbuf, ops",
+          "branch": "pdp10_output_movsi/branch1",
+          "function": "output_asm_insn",
+          "line": 63,
+          "source_line": 13509
+        },
+        {
+          "arguments": "asm_out_file, insn, 1, 0, scratch,\n                                    first_mem, first, (int) bitpos",
+          "branch": "pdp10_output_movsi/branch1",
+          "function": "output_bitfield_move",
+          "line": 64,
+          "source_line": 13510
+        },
+        {
+          "arguments": "asm_out_file, insn, 1, 0, src,\n                                    second_mem, (int) bitpos, 0",
+          "branch": "pdp10_output_movsi/branch1",
+          "function": "output_bitfield_move",
+          "line": 68,
+          "source_line": 13514
+        },
+        {
+          "arguments": "insn, dst, packed_base,\n                                                  packed_bitpos, packed_frag",
+          "branch": "pdp10_output_movsi/branch2",
+          "function": "pdp10_output_static_packed_si_fragment",
+          "line": 97,
+          "source_line": 13543
+        },
+        {
+          "arguments": "\"lsh %0,033\", mops",
+          "branch": "pdp10_output_movsi/branch2",
+          "function": "output_asm_insn",
+          "line": 121,
+          "source_line": 13567
+        },
+        {
+          "arguments": "mbuf, \"ldb %%0,[POINT 9,(%%1),%d]\",\n                         (int) inword * BITS_PER_UNIT + 8",
+          "branch": "pdp10_output_movsi/branch3",
+          "function": "sprintf",
+          "line": 167,
+          "source_line": 13613
+        },
+        {
+          "arguments": "mbuf, \"ldb %%0,[POINT 9,%%1,%d]\",\n                         (int) inword * BITS_PER_UNIT + 8",
+          "branch": "pdp10_output_movsi/branch3",
+          "function": "sprintf",
+          "line": 170,
+          "source_line": 13616
+        },
+        {
+          "arguments": "mbuf, ops",
+          "branch": "pdp10_output_movsi/branch3",
+          "function": "output_asm_insn",
+          "line": 172,
+          "source_line": 13618
+        },
+        {
+          "arguments": "\"trne %0,0400\", ops",
+          "branch": "pdp10_output_movsi/branch3",
+          "function": "output_asm_insn",
+          "line": 175,
+          "source_line": 13621
+        },
+        {
+          "arguments": "\"orcmi %0,0777\", ops",
+          "branch": "pdp10_output_movsi/branch3",
+          "function": "output_asm_insn",
+          "line": 176,
+          "source_line": 13622
+        },
+        {
+          "arguments": "buf, \"ldb %%0,[POINT 9,(%%1),%d]\",\n                       (int) inword * BITS_PER_UNIT + 8",
+          "branch": "pdp10_output_movsi/branch4",
+          "function": "sprintf",
+          "line": 261,
+          "source_line": 13707
+        },
+        {
+          "arguments": "buf, \"ldb %%0,[POINT 9,%%1,%d]\",\n                       (int) inword * BITS_PER_UNIT + 8",
+          "branch": "pdp10_output_movsi/branch4",
+          "function": "sprintf",
+          "line": 264,
+          "source_line": 13710
+        },
+        {
+          "arguments": "buf, ops",
+          "branch": "pdp10_output_movsi/branch4",
+          "function": "output_asm_insn",
+          "line": 266,
+          "source_line": 13712
+        },
+        {
+          "arguments": "\"trne %0,0400\", ops",
+          "branch": "pdp10_output_movsi/branch4",
+          "function": "output_asm_insn",
+          "line": 271,
+          "source_line": 13717
+        },
+        {
+          "arguments": "\"orcmi %0,0777\", ops",
+          "branch": "pdp10_output_movsi/branch4",
+          "function": "output_asm_insn",
+          "line": 272,
+          "source_line": 13718
+        }
+      ]
+    },
+    "pdp10_output_packed_parm_byte_load": {
+      "body": "pdp10_output_packed_parm_byte_load (dst, mem, pos)\n     rtx dst;\n     rtx mem;\n     int pos;\n{\n  rtx ops[2];\n  char buf[64];\n\n  ops[0] = dst;\n  ops[1] = XEXP (mem, 0);\n  if (REG_P (ops[1]))\n    sprintf (buf, \"ldb %%0,[POINT 9,(%%1),%d]\", pos + BITS_PER_UNIT - 1);\n  else\n    sprintf (buf, \"ldb %%0,[POINT 9,%%1,%d]\", pos + BITS_PER_UNIT - 1);\n  output_asm_insn (buf, ops);\n  if (pdp10_packed_parm_byte_signed_p (mem))\n    {\n      output_asm_insn (\"trne %0,0400\", ops);\n      output_asm_insn (\"orcmi %0,0777\", ops);\n    }\n}",
+      "body_sha256": "1b8b7e55b24366e9a3c982991ed3eb5c2042a5029156b672cdc14885fc0f59ed",
+      "branches": [
+        {
+          "condition": "indexed or nonregister address; exact 9-bit POINT, signed extension if required",
+          "expression": "LDB (TRNE ORCMI)?",
+          "id": "pdp10_output_packed_parm_byte_load/branch0"
+        }
+      ],
+      "line": 12915,
+      "literal_strings": [
+        "ldb %%0,[POINT 9,(%%1),%d]",
+        "ldb %%0,[POINT 9,%%1,%d]",
+        "trne %0,0400",
+        "orcmi %0,0777"
+      ],
+      "sinks": [
+        {
+          "arguments": "buf, \"ldb %%0,[POINT 9,(%%1),%d]\", pos + BITS_PER_UNIT - 1",
+          "branch": "pdp10_output_packed_parm_byte_load/branch0",
+          "function": "sprintf",
+          "line": 12,
+          "source_line": 12926
+        },
+        {
+          "arguments": "buf, \"ldb %%0,[POINT 9,%%1,%d]\", pos + BITS_PER_UNIT - 1",
+          "branch": "pdp10_output_packed_parm_byte_load/branch0",
+          "function": "sprintf",
+          "line": 14,
+          "source_line": 12928
+        },
+        {
+          "arguments": "buf, ops",
+          "branch": "pdp10_output_packed_parm_byte_load/branch0",
+          "function": "output_asm_insn",
+          "line": 15,
+          "source_line": 12929
+        },
+        {
+          "arguments": "\"trne %0,0400\", ops",
+          "branch": "pdp10_output_packed_parm_byte_load/branch0",
+          "function": "output_asm_insn",
+          "line": 18,
+          "source_line": 12932
+        },
+        {
+          "arguments": "\"orcmi %0,0777\", ops",
+          "branch": "pdp10_output_packed_parm_byte_load/branch0",
+          "function": "output_asm_insn",
+          "line": 19,
+          "source_line": 12933
+        }
+      ]
+    }
+  },
+  "negative_controls": {
+    "duplicate-root": "missing or duplicate arithmetic root",
+    "missing-wide-template": "subdi raw72 template count",
+    "omitted-root": "missing or duplicate arithmetic root"
+  },
+  "new_spellings": [
+    "ADDM",
+    "HRLOI",
+    "HRROI",
+    "SETOM",
+    "TLZE"
+  ],
+  "parent_sha256": {
+    "PDP6-GCC-BITFIELD-EMISSION-20261204-V124.json": "15afb5bb6cefe16c47cf840fb8600af945816866488e1c277fdd2993ce87b9ee",
+    "PDP6-GCC-EMISSION-20261204-V123.json": "5f03ce24ad29ccb0a4501e75a9a7ab62f44f3d3395927c075722df1180126cf1",
+    "PDP6-GCC-MD-INVENTORY-20261204-V122.json": "79273530f0488fb3e4e70558a49ce1b6828d8608655251828cb4eada16e82e4e"
+  },
+  "roots": [
+    {
+      "alternatives": [
+        "define_insn:*movsi_nocache/alt0",
+        "define_insn:*movsi_nocache/alt1",
+        "define_insn:*movsi_nocache/alt2",
+        "define_insn:*movsi_nocache/alt3",
+        "define_insn:*movsi_nocache/alt4",
+        "define_insn:*movsi_nocache/alt5",
+        "define_insn:*movsi_nocache/alt6",
+        "define_insn:*movsi_nocache/alt7",
+        "define_insn:*movsi_nocache/alt8",
+        "define_insn:*movsi_nocache/alt9",
+        "define_insn:*movsi_nocache/alt10"
+      ],
+      "branches": [
+        {
+          "condition": "exact MD argument adaptation",
+          "expression": "@pdp10_output_movsi",
+          "id": "define_insn:*movsi_nocache/branch0"
+        }
+      ],
+      "code": 115,
+      "generated_body_sha256": "e409ab81e945f80868c79d16fbfbe8ae0ec7435b88c6769406fb9741a8eb0ec7",
+      "helper": "pdp10_output_movsi",
+      "id": "define_insn:*movsi_nocache",
+      "line": 2123,
+      "status": "reviewed-output-family"
+    },
+    {
+      "alternatives": [
+        "define_insn:*movdi/alt0",
+        "define_insn:*movdi/alt1",
+        "define_insn:*movdi/alt2",
+        "define_insn:*movdi/alt3",
+        "define_insn:*movdi/alt4",
+        "define_insn:*movdi/alt5",
+        "define_insn:*movdi/alt6"
+      ],
+      "branches": [
+        {
+          "condition": "exact MD argument adaptation",
+          "expression": "@pdp10_output_movdi",
+          "id": "define_insn:*movdi/branch0"
+        }
+      ],
+      "code": 125,
+      "generated_body_sha256": "7343e6e6583f5aba93a4779a9d51502a5b73e98f48a76f8021525ca56dddb744",
+      "helper": "pdp10_output_movdi",
+      "id": "define_insn:*movdi",
+      "line": 2261,
+      "status": "reviewed-output-family"
+    },
+    {
+      "alternatives": [
+        "define_insn:*addsi3/alt0",
+        "define_insn:*addsi3/alt1",
+        "define_insn:*addsi3/alt2",
+        "define_insn:*addsi3/alt3",
+        "define_insn:*addsi3/alt4",
+        "define_insn:*addsi3/alt5",
+        "define_insn:*addsi3/alt6",
+        "define_insn:*addsi3/alt7"
+      ],
+      "branches": [
+        {
+          "condition": "exact MD argument adaptation",
+          "expression": "@pdp10_output_addsi",
+          "id": "define_insn:*addsi3/branch0"
+        }
+      ],
+      "code": 148,
+      "generated_body_sha256": "68b4e110383ac93a63e04331d2ee0485f5315b1f300ee59fed9c72e9bb2e2be9",
+      "helper": "pdp10_output_addsi",
+      "id": "define_insn:*addsi3",
+      "line": 2835,
+      "status": "reviewed-output-family"
+    },
+    {
+      "alternatives": [
+        "define_insn:adddi3_71_no_dadd/alt0",
+        "define_insn:adddi3_71_no_dadd/alt1",
+        "define_insn:adddi3_71_no_dadd/alt2",
+        "define_insn:adddi3_71_no_dadd/alt3",
+        "define_insn:adddi3_71_no_dadd/alt4",
+        "define_insn:adddi3_71_no_dadd/alt5",
+        "define_insn:adddi3_71_no_dadd/alt6",
+        "define_insn:adddi3_71_no_dadd/alt7"
+      ],
+      "branches": [
+        {
+          "condition": "reg/mem; same pair",
+          "id": "define_insn:adddi3_71_no_dadd/branch0",
+          "template_indexes": [
+            0,
+            12
+          ],
+          "templates": [
+            "jfcl 17,.+1\\n\\tadd %Z0,%Z2\\n\\tjfcl 2,.+2\\n\\t%_jrst .+2\\n\\t%_aoja %0,.+1\\n\\tadd %0,%2",
+            "tlz %Z0,0400000\\n\\ttlne %0,0400000\\n\\t%_tlo %Z0,0400000"
+          ]
+        },
+        {
+          "condition": "reg/mem; distinct pair",
+          "id": "define_insn:adddi3_71_no_dadd/branch1",
+          "template_indexes": [
+            1,
+            12
+          ],
+          "templates": [
+            "move %0,%1\\n\\tmove %Z0,%Z1\\n\\tjfcl 17,.+1\\n\\tadd %Z0,%Z2\\n\\tjfcl 2,.+2\\n\\t%_jrst .+2\\n\\t%_aoja %0,.+1\\n\\tadd %0,%2",
+            "tlz %Z0,0400000\\n\\ttlne %0,0400000\\n\\t%_tlo %Z0,0400000"
+          ]
+        },
+        {
+          "condition": "positive immediate; same pair",
+          "id": "define_insn:adddi3_71_no_dadd/branch2",
+          "template_indexes": [
+            2,
+            12
+          ],
+          "templates": [
+            "jfcl 17,.+1\\n\\taddi %Z0,%2\\n\\tjfcl 2,.+2\\n\\t%_jrst .+2\\n\\t%_aoja %0,.+1",
+            "tlz %Z0,0400000\\n\\ttlne %0,0400000\\n\\t%_tlo %Z0,0400000"
+          ]
+        },
+        {
+          "condition": "positive immediate; distinct pair",
+          "id": "define_insn:adddi3_71_no_dadd/branch3",
+          "template_indexes": [
+            3,
+            12
+          ],
+          "templates": [
+            "move %0,%1\\n\\tmove %Z0,%Z1\\n\\tjfcl 17,.+1\\n\\taddi %Z0,%2\\n\\tjfcl 2,.+2\\n\\t%_jrst .+2\\n\\t%_aoja %0,.+1",
+            "tlz %Z0,0400000\\n\\ttlne %0,0400000\\n\\t%_tlo %Z0,0400000"
+          ]
+        },
+        {
+          "condition": "negative immediate native166; same pair",
+          "id": "define_insn:adddi3_71_no_dadd/branch4",
+          "template_indexes": [
+            4,
+            12
+          ],
+          "templates": [
+            "jfcl 17,.+1\\n\\tsubi %Z0,%N2\\n\\tjfcl 2,.+2\\n\\t%_jrst .+2\\n\\tsubi %0,1",
+            "tlz %Z0,0400000\\n\\ttlne %0,0400000\\n\\t%_tlo %Z0,0400000"
+          ]
+        },
+        {
+          "condition": "negative immediate native166; distinct pair",
+          "id": "define_insn:adddi3_71_no_dadd/branch5",
+          "template_indexes": [
+            5,
+            12
+          ],
+          "templates": [
+            "move %0,%1\\n\\tmove %Z0,%Z1\\n\\tjfcl 17,.+1\\n\\tsubi %Z0,%N2\\n\\tjfcl 2,.+2\\n\\t%_jrst .+2\\n\\tsubi %0,1",
+            "tlz %Z0,0400000\\n\\ttlne %0,0400000\\n\\t%_tlo %Z0,0400000"
+          ]
+        },
+        {
+          "condition": "negative immediate portable base; same pair",
+          "id": "define_insn:adddi3_71_no_dadd/branch6",
+          "template_indexes": [
+            6,
+            12
+          ],
+          "templates": [
+            "jfcl 17,.+1\\n\\tadd %Z0,[%B2]\\n\\tjfcl 2,.+2\\n\\t%_subi %0,1",
+            "tlz %Z0,0400000\\n\\ttlne %0,0400000\\n\\t%_tlo %Z0,0400000"
+          ]
+        },
+        {
+          "condition": "negative immediate portable base; distinct pair",
+          "id": "define_insn:adddi3_71_no_dadd/branch7",
+          "template_indexes": [
+            7,
+            12
+          ],
+          "templates": [
+            "move %0,%1\\n\\tmove %Z0,%Z1\\n\\tjfcl 17,.+1\\n\\tadd %Z0,[%B2]\\n\\tjfcl 2,.+2\\n\\t%_subi %0,1",
+            "tlz %Z0,0400000\\n\\ttlne %0,0400000\\n\\t%_tlo %Z0,0400000"
+          ]
+        },
+        {
+          "condition": "full literal; same pair",
+          "id": "define_insn:adddi3_71_no_dadd/branch8",
+          "template_indexes": [
+            10,
+            12
+          ],
+          "templates": [
+            "jfcl 17,.+1\\n\\tadd %Z0,[%B2]\\n\\tjfcl 2,.+2\\n\\t%_jrst .+2\\n\\t%_aoja %0,.+1\\n\\tadd %0,[%A2]",
+            "tlz %Z0,0400000\\n\\ttlne %0,0400000\\n\\t%_tlo %Z0,0400000"
+          ]
+        },
+        {
+          "condition": "full literal; distinct pair",
+          "id": "define_insn:adddi3_71_no_dadd/branch9",
+          "template_indexes": [
+            11,
+            12
+          ],
+          "templates": [
+            "move %0,%1\\n\\tmove %Z0,%Z1\\n\\tjfcl 17,.+1\\n\\tadd %Z0,[%B2]\\n\\tjfcl 2,.+2\\n\\t%_jrst .+2\\n\\t%_aoja %0,.+1\\n\\tadd %0,[%A2]",
+            "tlz %Z0,0400000\\n\\ttlne %0,0400000\\n\\t%_tlo %Z0,0400000"
+          ]
+        }
+      ],
+      "code": 154,
+      "excluded_templates": [
+        {
+          "index": 8,
+          "reason": "!TARGET_166 later CPU branch outside qualified profiles",
+          "template": "jfcl 17,.+1\\n\\tsubi %Z0,%N2\\n\\tjfcl 2,.+2\\n\\t%_subi %0,1"
+        },
+        {
+          "index": 9,
+          "reason": "!TARGET_166 later CPU branch outside qualified profiles",
+          "template": "move %0,%1\\n\\tmove %Z0,%Z1\\n\\tjfcl 17,.+1\\n\\tsubi %Z0,%N2\\n\\tjfcl 2,.+2\\n\\t%_subi %0,1"
+        }
+      ],
+      "generated_body_sha256": "a7960032faf3b4699fc4e4321981d4750ff7ad7fa15edc70dda0a4cc2bec1a7c",
+      "id": "define_insn:adddi3_71_no_dadd",
+      "line": 2936,
+      "status": "reviewed-output-family"
+    },
+    {
+      "alternatives": [
+        "define_insn:subdi3_71_no_dadd/alt0",
+        "define_insn:subdi3_71_no_dadd/alt1"
+      ],
+      "branches": [
+        {
+          "condition": "native166; alternative0",
+          "id": "define_insn:subdi3_71_no_dadd/branch0",
+          "template_indexes": [
+            1,
+            4
+          ],
+          "templates": [
+            "jfcl 17,.+1\\n\\tsub %Z0,%Z2\\n\\tjfcl 2,.+2\\n\\t%_jrst .+2\\n\\tsubi %0,1",
+            "sub %0,%2\\n\\ttlz %Z0,0400000\\n\\ttlne %0,0400000\\n\\t%_tlo %Z0,0400000"
+          ]
+        },
+        {
+          "condition": "native166; alternative1 pair copy",
+          "id": "define_insn:subdi3_71_no_dadd/branch1",
+          "template_indexes": [
+            0,
+            1,
+            4
+          ],
+          "templates": [
+            "move %0,%1\\n\\tmove %Z0,%Z1",
+            "jfcl 17,.+1\\n\\tsub %Z0,%Z2\\n\\tjfcl 2,.+2\\n\\t%_jrst .+2\\n\\tsubi %0,1",
+            "sub %0,%2\\n\\ttlz %Z0,0400000\\n\\ttlne %0,0400000\\n\\t%_tlo %Z0,0400000"
+          ]
+        },
+        {
+          "condition": "portable base; alternative0",
+          "id": "define_insn:subdi3_71_no_dadd/branch2",
+          "template_indexes": [
+            2,
+            4
+          ],
+          "templates": [
+            "setcm %Z0,%Z0\\n\\tjfcl 17,.+1\\n\\tadd %Z0,%Z2\\n\\tjfcl 2,.+2\\n\\t%_jrst .+2\\n\\tsubi %0,1\\n\\tsetcm %Z0,%Z0",
+            "sub %0,%2\\n\\ttlz %Z0,0400000\\n\\ttlne %0,0400000\\n\\t%_tlo %Z0,0400000"
+          ]
+        },
+        {
+          "condition": "portable base; alternative1 pair copy",
+          "id": "define_insn:subdi3_71_no_dadd/branch3",
+          "template_indexes": [
+            0,
+            2,
+            4
+          ],
+          "templates": [
+            "move %0,%1\\n\\tmove %Z0,%Z1",
+            "setcm %Z0,%Z0\\n\\tjfcl 17,.+1\\n\\tadd %Z0,%Z2\\n\\tjfcl 2,.+2\\n\\t%_jrst .+2\\n\\tsubi %0,1\\n\\tsetcm %Z0,%Z0",
+            "sub %0,%2\\n\\ttlz %Z0,0400000\\n\\ttlne %0,0400000\\n\\t%_tlo %Z0,0400000"
+          ]
+        }
+      ],
+      "code": 162,
+      "excluded_templates": [
+        {
+          "index": 3,
+          "reason": "!TARGET_166 later CPU branch outside qualified profiles",
+          "template": "jfcl 17,.+1\\n\\tsub %Z0,%Z2\\n\\tjfcl 2,.+2\\n\\t%_subi %0,1"
+        }
+      ],
+      "generated_body_sha256": "2174eed1ccd71e7f314d31b1a48d1f74ea0f3aa2fc2babd838d038bd9468af8d",
+      "id": "define_insn:subdi3_71_no_dadd",
+      "line": 3109,
+      "status": "reviewed-output-family"
+    },
+    {
+      "alternatives": [
+        "define_insn:subdi3_raw72/alt0",
+        "define_insn:subdi3_raw72/alt1"
+      ],
+      "branches": [
+        {
+          "condition": "alternative0; CRY0, no sign repair",
+          "id": "define_insn:subdi3_raw72/branch0",
+          "template_indexes": [
+            1
+          ],
+          "templates": [
+            "setcm %Z0,%Z0\\n\\tjfcl 17,.+1\\n\\tadd %Z0,%Z2\\n\\tjcry0 .+2\\n\\tjrst .+2\\n\\tsubi %0,1\\n\\tsetcm %Z0,%Z0\\n\\tsub %0,%2"
+          ]
+        },
+        {
+          "condition": "alternative1 pair copy; CRY0, no sign repair",
+          "id": "define_insn:subdi3_raw72/branch1",
+          "template_indexes": [
+            0,
+            1
+          ],
+          "templates": [
+            "move %0,%1\\n\\tmove %Z0,%Z1",
+            "setcm %Z0,%Z0\\n\\tjfcl 17,.+1\\n\\tadd %Z0,%Z2\\n\\tjcry0 .+2\\n\\tjrst .+2\\n\\tsubi %0,1\\n\\tsetcm %Z0,%Z0\\n\\tsub %0,%2"
+          ]
+        }
+      ],
+      "code": 163,
+      "excluded_templates": [],
+      "generated_body_sha256": "56d6a2d5dcc2c2fa70261bdc0fcb8db9197950c3cbc89955f6274a369246812d",
+      "id": "define_insn:subdi3_raw72",
+      "line": 3139,
+      "status": "reviewed-output-family"
+    },
+    {
+      "alternatives": [
+        "define_insn:muldi3_raw72/alt0"
+      ],
+      "branches": [
+        {
+          "condition": "raw72 low product including minimum signed word case, followed by two cross products; internal skips/jumps retained",
+          "id": "define_insn:muldi3_raw72/branch0",
+          "template_indexes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "templates": [
+            "move %0,%Z1\\n\\tcame %0,[0400000000000]\\n\\tjrst .+7\\n\\tmove %0,%Z2\\n\\tsetz %Z0,\\n\\ttrne %0,1\\n\\ttlo %Z0,0400000\\n\\tlsh %0,-1\\n\\tjrst .+12",
+            "mul %0,%Z2\\n\\ttrne %0,1\\n\\ttloa %Z0,0400000\\n\\ttlz %Z0,0400000\\n\\tash %0,-1\\n\\ttlne %Z1,0400000\\n\\tadd %0,%Z2\\n\\ttlne %Z2,0400000\\n\\tadd %0,%Z1",
+            "move %3,%1\\n\\tcame %3,[0400000000000]\\n\\tjrst .+4\\n\\tmove %3,%Z2\\n\\tmul %3,%1\\n\\tjrst .+2\\n\\tmul %3,%Z2\\n\\ttrne %3,1\\n\\ttloa %Z3,0400000\\n\\ttlz %Z3,0400000\\n\\tadd %0,%Z3",
+            "move %3,%Z1\\n\\tcame %3,[0400000000000]\\n\\tjrst .+4\\n\\tmove %3,%2\\n\\tmul %3,%Z1\\n\\tjrst .+2\\n\\tmul %3,%2\\n\\ttrne %3,1\\n\\ttloa %Z3,0400000\\n\\ttlz %Z3,0400000\\n\\tadd %0,%Z3"
+          ]
+        }
+      ],
+      "code": 178,
+      "excluded_templates": [],
+      "generated_body_sha256": "9aeb072822d6a65ead2d8050212fee5c1a12d9f0adaf6dffd368404971567b88",
+      "id": "define_insn:muldi3_raw72",
+      "line": 3424,
+      "status": "reviewed-output-family"
+    },
+    {
+      "alternatives": [
+        "define_insn:LSHC_right_71/alt0",
+        "define_insn:LSHC_right_71/alt1"
+      ],
+      "branches": [
+        {
+          "condition": "length1: constant right count >=36",
+          "id": "define_insn:LSHC_right_71/branch0",
+          "operand_transform": "count - 1",
+          "template_indexes": [
+            2
+          ],
+          "templates": [
+            "lshc %0,%2"
+          ]
+        },
+        {
+          "condition": "constant count 0..18: generated mask",
+          "id": "define_insn:LSHC_right_71/branch1",
+          "operand_transform": "mask=(0777777 << (18+n)) & 0777777; n is negative count",
+          "template_indexes": [
+            3
+          ],
+          "templates": [
+            "ashc %%0,%%2\\n\\ttlze %%0,%o\\n\\ttlz %%Z0,0400000"
+          ]
+        },
+        {
+          "condition": "alternative0 variable indexed count, preserve low sign",
+          "id": "define_insn:LSHC_right_71/branch2",
+          "template_indexes": [
+            0
+          ],
+          "templates": [
+            "lsh %Z0,1\\n\\tlshc %0,0(%2)\\n\\tlsh %Z0,-1\\n\\ttlne %0,0400000\\n\\t%_tlo %Z0,0400000"
+          ]
+        },
+        {
+          "condition": "alternative1 other immediate count",
+          "id": "define_insn:LSHC_right_71/branch3",
+          "template_indexes": [
+            1
+          ],
+          "templates": [
+            "lsh %Z0,1\\n\\tlshc %0,%2\\n\\tlsh %Z0,-1"
+          ]
+        }
+      ],
+      "code": 227,
+      "excluded_templates": [],
+      "generated_body_sha256": "a34dc425dd2937fd8f5e53f9bbb2696971c23b5c7abad78821e5c51050e1647e",
+      "id": "define_insn:LSHC_right_71",
+      "line": 4549,
+      "status": "reviewed-output-family"
+    },
+    {
+      "alternatives": [
+        "define_insn:*ashldi3_71bit/alt0",
+        "define_insn:*ashldi3_71bit/alt1",
+        "define_insn:*ashldi3_71bit/alt2"
+      ],
+      "branches": [
+        {
+          "condition": "length3: count >=36",
+          "id": "define_insn:*ashldi3_71bit/branch0",
+          "operand_transform": "count + 1",
+          "template_indexes": [
+            3,
+            7
+          ],
+          "templates": [
+            "lshc %0,%2",
+            "tlne %0,0400000\\n\\t%_tlo %Z0,0400000"
+          ]
+        },
+        {
+          "condition": "length4: immediate n<18",
+          "id": "define_insn:*ashldi3_71bit/branch1",
+          "operand_transform": "mask=0400000 >> n",
+          "template_indexes": [
+            4,
+            6
+          ],
+          "templates": [
+            "tlne %%0,%o",
+            "%_tloa %0,0400000\\n\\t%_%_tlz %0,0400000\\n\\tashc %0,%2"
+          ]
+        },
+        {
+          "condition": "length4: immediate n>=18",
+          "id": "define_insn:*ashldi3_71bit/branch2",
+          "operand_transform": "mask=0400000 >> (n-18)",
+          "template_indexes": [
+            5,
+            6
+          ],
+          "templates": [
+            "trne %%0,%o",
+            "%_tloa %0,0400000\\n\\t%_%_tlz %0,0400000\\n\\tashc %0,%2"
+          ]
+        },
+        {
+          "condition": "length5: alternative0",
+          "id": "define_insn:*ashldi3_71bit/branch3",
+          "template_indexes": [
+            0,
+            7
+          ],
+          "templates": [
+            "lsh %Z0,1\\n\\tlshc %0,0(%2)\\n\\tlsh %Z0,-1",
+            "tlne %0,0400000\\n\\t%_tlo %Z0,0400000"
+          ]
+        },
+        {
+          "condition": "length5: alternative1",
+          "id": "define_insn:*ashldi3_71bit/branch4",
+          "template_indexes": [
+            1,
+            7
+          ],
+          "templates": [
+            "lsh %Z0,1\\n\\tlshc %0,%2\\n\\tlsh %Z0,-1",
+            "tlne %0,0400000\\n\\t%_tlo %Z0,0400000"
+          ]
+        },
+        {
+          "condition": "length5: alternative2",
+          "id": "define_insn:*ashldi3_71bit/branch5",
+          "template_indexes": [
+            2,
+            7
+          ],
+          "templates": [
+            "lsh %Z0,1\\n\\tlshc %0,@%2\\n\\tlsh %Z0,-1",
+            "tlne %0,0400000\\n\\t%_tlo %Z0,0400000"
+          ]
+        }
+      ],
+      "code": 237,
+      "excluded_templates": [],
+      "generated_body_sha256": "635556d48f698e9eec2ad26e8b37eb58e27c33f2525da98d33281bcbcf4e29bf",
+      "id": "define_insn:*ashldi3_71bit",
+      "line": 4704,
+      "status": "reviewed-output-family"
+    }
+  ],
+  "schema": "gcc-pdp6-arithmetic-emission-v125",
+  "scope": "word/pair movement and native71/raw72 arithmetic/shift output families; semantic and cost qualification deferred",
+  "source_complete": false,
+  "source_sha256": {
+    "pdp10-gcc/gcc/config/pdp10/pdp10.c": "a772406f1e150519de48d33fe546d3d60ef7a347651b76a133a3ae3fae603355",
+    "pdp10-gcc/gcc/config/pdp10/pdp10.h": "6e6231cbddd2a248b13237f3b65beb5133165ba23346c1847457b9f4607b1f50",
+    "pdp10-gcc/gcc/config/pdp10/pdp10.md": "73e92c64a5c823ac7a53b00dd626681ed51489aef24b7b62ab44e73b23807f7f",
+    "pdp10-testkit/tools/inventory-gcc-pdp6-arithmetic-emission-v125.py": "681d58ab0f8b12d0332e88aa1a49710a53ec48ab8fd0ec1cd54729e94a81e31f"
+  }
+}

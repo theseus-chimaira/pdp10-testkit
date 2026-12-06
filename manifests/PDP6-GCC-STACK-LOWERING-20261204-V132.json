@@ -1,0 +1,671 @@
+{
+  "cc1_sha256": "3c077a7b9a41128d166a9644d869b371a01fb796d0b41282e20b1cb4d61e9a56",
+  "deployment_ready": false,
+  "dynamic_adjust_occurrences": 16,
+  "frame_pop_occurrences": 52,
+  "generated_emit_sha256": "1841be4c29784a259450a9e57192fa1c93b337923a17c623f2815ad28ed64f44",
+  "helpers": {
+    "allocate_dynamic_stack_space": {
+      "body": "allocate_dynamic_stack_space (size, target, known_align)\n     rtx size;\n     rtx target;\n     int known_align;\n{\n#ifdef SETJMP_VIA_SAVE_AREA\n  rtx setjmpless_size = NULL_RTX;\n#endif\n\n  /* If we're asking for zero bytes, it doesn't matter what we point\n     to since we can't dereference it.  But return a reasonable\n     address anyway.  */\n  if (size == const0_rtx)\n    return virtual_stack_dynamic_rtx;\n\n  /* Otherwise, show we're calling alloca or equivalent.  */\n  current_function_calls_alloca = 1;\n\n  /* Ensure the size is in the proper mode.  */\n  if (GET_MODE (size) != VOIDmode && GET_MODE (size) != Pmode)\n    size = convert_to_mode (Pmode, size, 1);\n\n  /* We can't attempt to minimize alignment necessary, because we don't\n     know the final value of preferred_stack_boundary yet while executing\n     this code.  */\n  cfun->preferred_stack_boundary = PREFERRED_STACK_BOUNDARY;\n\n  /* We will need to ensure that the address we return is aligned to\n     BIGGEST_ALIGNMENT.  If STACK_DYNAMIC_OFFSET is defined, we don't\n     always know its final value at this point in the compilation (it\n     might depend on the size of the outgoing parameter lists, for\n     example), so we must align the value to be returned in that case.\n     (Note that STACK_DYNAMIC_OFFSET will have a default non-zero value if\n     STACK_POINTER_OFFSET or ACCUMULATE_OUTGOING_ARGS are defined).\n     We must also do an alignment operation on the returned value if\n     the stack pointer alignment is less strict that BIGGEST_ALIGNMENT.\n\n     If we have to align, we must leave space in SIZE for the hole\n     that might result from the alignment operation.  */\n\n#if defined (STACK_DYNAMIC_OFFSET) || defined (STACK_POINTER_OFFSET)\n#define MUST_ALIGN 1\n#else\n#define MUST_ALIGN (PREFERRED_STACK_BOUNDARY < BIGGEST_ALIGNMENT)\n#endif\n\n  if (MUST_ALIGN)\n    size\n      = force_operand (plus_constant (size,\n\t\t\t\t      BIGGEST_ALIGNMENT / BITS_PER_UNIT - 1),\n\t\t       NULL_RTX);\n\n#ifdef SETJMP_VIA_SAVE_AREA\n  /* If setjmp restores regs from a save area in the stack frame,\n     avoid clobbering the reg save area.  Note that the offset of\n     virtual_incoming_args_rtx includes the preallocated stack args space.\n     It would be no problem to clobber that, but it's on the wrong side\n     of the old save area.  */\n  {\n    rtx dynamic_offset\n      = expand_binop (Pmode, sub_optab, virtual_stack_dynamic_rtx,\n\t\t      stack_pointer_rtx, NULL_RTX, 1, OPTAB_LIB_WIDEN);\n\n    if (!current_function_calls_setjmp)\n      {\n\tint align = PREFERRED_STACK_BOUNDARY / BITS_PER_UNIT;\n\n\t/* See optimize_save_area_alloca to understand what is being\n\t   set up here.  */\n\n\t/* ??? Code below assumes that the save area needs maximal\n\t   alignment.  This constraint may be too strong.  */\n\tif (PREFERRED_STACK_BOUNDARY != BIGGEST_ALIGNMENT)\n\t  abort ();\n\n\tif (GET_CODE (size) == CONST_INT)\n\t  {\n\t    HOST_WIDE_INT new = INTVAL (size) / align * align;\n\n\t    if (INTVAL (size) != new)\n\t      setjmpless_size = GEN_INT (new);\n\t    else\n\t      setjmpless_size = size;\n\t  }\n\telse\n\t  {\n\t    /* Since we know overflow is not possible, we avoid using\n\t       CEIL_DIV_EXPR and use TRUNC_DIV_EXPR instead.  */\n\t    setjmpless_size = expand_divmod (0, TRUNC_DIV_EXPR, Pmode, size,\n\t\t\t\t\t     GEN_INT (align), NULL_RTX, 1);\n\t    setjmpless_size = expand_mult (Pmode, setjmpless_size,\n\t\t\t\t\t   GEN_INT (align), NULL_RTX, 1);\n\t  }\n\t/* Our optimization works based upon being able to perform a simple\n\t   transformation of this RTL into a (set REG REG) so make sure things\n\t   did in fact end up in a REG.  */\n\tif (!register_operand (setjmpless_size, Pmode))\n\t  setjmpless_size = force_reg (Pmode, setjmpless_size);\n      }\n\n    size = expand_binop (Pmode, add_optab, size, dynamic_offset,\n\t\t\t NULL_RTX, 1, OPTAB_LIB_WIDEN);\n  }\n#endif /* SETJMP_VIA_SAVE_AREA */\n\n  /* Round the size to a multiple of the required stack alignment.\n     Since the stack if presumed to be rounded before this allocation,\n     this will maintain the required alignment.\n\n     If the stack grows downward, we could save an insn by subtracting\n     SIZE from the stack pointer and then aligning the stack pointer.\n     The problem with this is that the stack pointer may be unaligned\n     between the execution of the subtraction and alignment insns and\n     some machines do not allow this.  Even on those that do, some\n     signal handlers malfunction if a signal should occur between those\n     insns.  Since this is an extremely rare event, we have no reliable\n     way of knowing which systems have this problem.  So we avoid even\n     momentarily mis-aligning the stack.  */\n\n  /* If we added a variable amount to SIZE,\n     we can no longer assume it is aligned.  */\n#if !defined (SETJMP_VIA_SAVE_AREA)\n  if (MUST_ALIGN || known_align % PREFERRED_STACK_BOUNDARY != 0)\n#endif\n    size = round_push (size);\n\n  do_pending_stack_adjust ();\n\n /* We ought to be called always on the toplevel and stack ought to be aligned\n    properly.  */\n  if (stack_pointer_delta % (PREFERRED_STACK_BOUNDARY / BITS_PER_UNIT))\n    abort ();\n\n  /* If needed, check that we have the required amount of stack.  Take into\n     account what has already been checked.  */\n  if (flag_stack_check && ! STACK_CHECK_BUILTIN)\n    probe_stack_range (STACK_CHECK_MAX_FRAME_SIZE + STACK_CHECK_PROTECT, size);\n\n  /* Don't use a TARGET that isn't a pseudo or is the wrong mode.  */\n  if (target == 0 || GET_CODE (target) != REG\n      || REGNO (target) < FIRST_PSEUDO_REGISTER\n      || GET_MODE (target) != Pmode)\n    target = gen_reg_rtx (Pmode);\n\n  mark_reg_pointer (target, known_align);\n\n  /* Perform the required allocation from the stack.  Some systems do\n     this differently than simply incrementing/decrementing from the\n     stack pointer, such as acquiring the space by calling malloc().  */\n#ifdef HAVE_allocate_stack\n  if (HAVE_allocate_stack)\n    {\n      enum machine_mode mode = STACK_SIZE_MODE;\n      insn_operand_predicate_fn pred;\n\n      /* We don't have to check against the predicate for operand 0 since\n\t TARGET is known to be a pseudo of the proper mode, which must\n\t be valid for the operand.  For operand 1, convert to the\n\t proper mode and validate.  */\n      if (mode == VOIDmode)\n\tmode = insn_data[(int) CODE_FOR_allocate_stack].operand[1].mode;\n\n      pred = insn_data[(int) CODE_FOR_allocate_stack].operand[1].predicate;\n      if (pred && ! ((*pred) (size, mode)))\n\tsize = copy_to_mode_reg (mode, size);\n\n      emit_insn (gen_allocate_stack (target, size));\n    }\n  else\n#endif\n    {\n#ifndef STACK_GROWS_DOWNWARD\n      emit_move_insn (target, virtual_stack_dynamic_rtx);\n#endif\n\n      /* Check stack bounds if necessary.  */\n      if (current_function_limit_stack)\n\t{\n\t  rtx available;\n\t  rtx space_available = gen_label_rtx ();\n#ifdef STACK_GROWS_DOWNWARD\n\t  available = expand_binop (Pmode, sub_optab,\n\t\t\t\t    stack_pointer_rtx, stack_limit_rtx,\n\t\t\t\t    NULL_RTX, 1, OPTAB_WIDEN);\n#else\n\t  available = expand_binop (Pmode, sub_optab,\n\t\t\t\t    stack_limit_rtx, stack_pointer_rtx,\n\t\t\t\t    NULL_RTX, 1, OPTAB_WIDEN);\n#endif\n\t  emit_cmp_and_jump_insns (available, size, GEU, NULL_RTX, Pmode, 1,\n\t\t\t\t   space_available);\n#ifdef HAVE_trap\n\t  if (HAVE_trap)\n\t    emit_insn (gen_trap ());\n\t  else\n#endif\n\t    error (\"stack limits not supported on this target\");\n\t  emit_barrier ();\n\t  emit_label (space_available);\n\t}\n\n      anti_adjust_stack (size);\n#ifdef SETJMP_VIA_SAVE_AREA\n      if (setjmpless_size != NULL_RTX)\n\t{\n \t  rtx note_target = get_last_insn ();\n\n\t  REG_NOTES (note_target)\n\t    = gen_rtx_EXPR_LIST (REG_SAVE_AREA, setjmpless_size,\n\t\t\t\t REG_NOTES (note_target));\n\t}\n#endif /* SETJMP_VIA_SAVE_AREA */\n\n#ifdef STACK_GROWS_DOWNWARD\n      emit_move_insn (target, virtual_stack_dynamic_rtx);\n#endif\n    }\n\n  if (MUST_ALIGN)\n    {\n#ifdef ALIGN_STACK_POINTER\n      target = ALIGN_STACK_POINTER (target, BIGGEST_ALIGNMENT / BITS_PER_UNIT);\n#else\n      /* CEIL_DIV_EXPR needs to worry about the addition overflowing,\n\t but we know it can't.  So add ourselves and then do\n\t TRUNC_DIV_EXPR.  */\n      target = expand_binop (Pmode, add_optab, target,\n\t\t\t     GEN_INT (BIGGEST_ALIGNMENT / BITS_PER_UNIT - 1),\n\t\t\t     NULL_RTX, 1, OPTAB_LIB_WIDEN);\n      target = expand_divmod (0, TRUNC_DIV_EXPR, Pmode, target,\n\t\t\t      GEN_INT (BIGGEST_ALIGNMENT / BITS_PER_UNIT),\n\t\t\t      NULL_RTX, 1);\n      target = expand_mult (Pmode, target,\n\t\t\t    GEN_INT (BIGGEST_ALIGNMENT / BITS_PER_UNIT),\n\t\t\t    NULL_RTX, 1);\n#endif\n    }\n\n  /* Some systems require a particular insn to refer to the stack\n     to make the pages exist.  */\n#ifdef HAVE_probe\n  if (HAVE_probe)\n    emit_insn (gen_probe ());\n#endif\n\n  /* Record the new stack level for nonlocal gotos.  */\n  if (nonlocal_goto_handler_slots != 0)\n    emit_stack_save (SAVE_NONLOCAL, &nonlocal_goto_stack_level, NULL_RTX);\n\n  return target;\n}",
+      "line": 1173,
+      "sha256": "f7534d9eadf46c1d93ab35a64d108b6070484180b9b30e25c64585bb515b734e",
+      "source": "pdp10-gcc/gcc/explow.c"
+    },
+    "clobbered_regs": {
+      "body": "clobbered_regs (clobbered)\n     int *clobbered;\n{\n  int i, n;\n\n  for (i = 0; i < FIRST_PSEUDO_REGISTER; i++)\n    clobbered[i] = regs_ever_live[i] && !call_used_regs[i];\n\n  clobbered[STACK_POINTER_REGNUM] = 0;\n\n  n = 0;\n  for (i = 0; i < FIRST_PSEUDO_REGISTER; i++)\n    {\n      if (clobbered[i])\n\tn += UNITS_PER_WORD;\n    }\n\n  return n;\n}",
+      "line": 16935,
+      "sha256": "135e678a25e67b5e5119fe73c5e6bd3f4358a38f8d784a04e12121f3e5db7141",
+      "source": "pdp10-gcc/gcc/config/pdp10/pdp10.c"
+    },
+    "expand_save_or_restore_regs": {
+      "body": "expand_save_or_restore_regs (save, clobbered, clobbered_size, push_pop)\n     int save;\n     int *clobbered;\n     int clobbered_size;\n     int push_pop;\n{\n  int fp_clobbered = 0;\n  int go_back = 1;\n  int max_move;\n  int min_blt;\n  int offset;\n  int regs;\n  int i, j, k;\n\n  if (clobbered_size == 0)\n    return;\n\n  /* On PDP-6/KA10, a pure callee-save frame of up to three words is\n     smaller with one PUSH/POP per register than with an explicit stack\n     adjustment plus MOVE/MOVEM pairs.  Save the hard frame pointer\n     first, as the fixed-slot path does, and restore in exact reverse\n     order.  */\n  if (push_pop)\n    {\n      rtx stack;\n\n      if (save)\n\t{\n\t  if (clobbered[HARD_FRAME_POINTER_REGNUM])\n\t    {\n\t      stack = gen_rtx_PRE_INC (Pmode, stack_pointer_rtx);\n\t      emit_frame_insn\n\t\t(gen_PUSH (gen_rtx_MEM (SImode, stack),\n\t\t\t   gen_rtx_REG (SImode, HARD_FRAME_POINTER_REGNUM)));\n\t    }\n\n\t  for (i = 0; i < 16; i++)\n\t    if (i != HARD_FRAME_POINTER_REGNUM && clobbered[i])\n\t      {\n\t\tstack = gen_rtx_PRE_INC (Pmode, stack_pointer_rtx);\n\t\temit_frame_insn\n\t\t  (gen_PUSH (gen_rtx_MEM (SImode, stack),\n\t\t\t     gen_rtx_REG (SImode, i)));\n\t      }\n\t}\n      else\n\t{\n\t  for (i = 15; i >= 0; i--)\n\t    if (i != HARD_FRAME_POINTER_REGNUM && clobbered[i])\n\t      {\n\t\tstack = gen_rtx_POST_DEC (Pmode, stack_pointer_rtx);\n\t\temit_frame_insn\n\t\t  (gen_POP (gen_rtx_REG (SImode, i),\n\t\t\t    gen_rtx_MEM (SImode, stack)));\n\t      }\n\n\t  if (clobbered[HARD_FRAME_POINTER_REGNUM])\n\t    {\n\t      stack = gen_rtx_POST_DEC (Pmode, stack_pointer_rtx);\n\t      emit_frame_insn\n\t\t(gen_POP (gen_rtx_REG (SImode, HARD_FRAME_POINTER_REGNUM),\n\t\t\t  gen_rtx_MEM (SImode, stack)));\n\t    }\n\t}\n      return;\n    }\n\n  offset = -((current_function_outgoing_args_size +\n\t      get_frame_size () +\n\t      clobbered_size)\n\t     / UNITS_PER_WORD) + 1;\n\n  max_move = MOVE_MAX / UNITS_PER_WORD;\n\n  /* ADDRESS: Don't use BLT when generating multi-section code.\n     Otherwise, use BLT if using (D)MOVE instructions would generate\n     more code.  */\n  if (TARGET_EXTENDED)\n    min_blt = 1000;\n  else\n    min_blt = 3 * max_move + 1;\n\n  /* Start with the frame pointer.  */\n  for (i = HARD_FRAME_POINTER_REGNUM; i < 16;\n       (i == HARD_FRAME_POINTER_REGNUM && go_back) ? (i = go_back = 0) : (i += regs))\n    {\n      regs = 1;\n      if (!clobbered[i])\n\tcontinue;\n      if (save && !TARGET_EXTENDED && current_function_needs_context\n          && i == STATIC_CHAIN_REGNUM)\n        {\n          /* Already saved before AC0 was available as scratch. */\n          ++offset;\n          continue;\n        }\n\n      /* Find a consecutive block of clobbered registers.\n\n\t ADDRESS: When extended addressing is in use, the stack can\n\t span multiple sections, so BLT can't be used.  In this case,\n\t the search is limited to just examine the next register.  */\n      if (i == HARD_FRAME_POINTER_REGNUM)\n\t{\n\t  k = i + 1;\n\t  fp_clobbered = 1;\n\t  clobbered[i] = 0;\n\t}\n      else if (TARGET_EXTENDED\n\t  && !TARGET_SMALLISH\n\t  && i <= FIRST_PSEUDO_REGISTER - 2)\n\tk = i + 2;\n      else\n\tk = FIRST_PSEUDO_REGISTER;\n\n      for (j = i + 1; j < k; j++)\n\t{\n          if (save && !TARGET_EXTENDED && current_function_needs_context\n              && j == STATIC_CHAIN_REGNUM)\n            break;\n\t  if (clobbered[j])\n\t    regs++;\n\t  else\n\t    break;\n\t}\n      \n      if (regs >= min_blt)\n\t{\n\t  /* Use a BLT instruction.  */\n\n\t  rtx from_start, to_start, to_end;\n\n\t  if (save)\n\t    {\n\t      from_start = GEN_INT (i);\n\t      to_start = plus_constant (stack_pointer_rtx, offset);\n\t      to_end\n\t\t= GEN_MEM_SP_PLUS (BLKmode, offset + regs - 1);\n\t    }\n\t  else\n\t    {\n\t      from_start = plus_constant (stack_pointer_rtx, offset);\n\t      to_start = GEN_INT (i);\n\t      to_end\n\t\t= gen_rtx_MEM (BLKmode, GEN_INT (i + regs - 1));\n\t    }\n\n#define REG0 gen_rtx_REG (Pmode, 0)\n\t  emit_frame_insn (gen_pdp10_blt_setup (REG0, from_start, to_start));\n\t  emit_frame_insn (gen_BLT (REG0, to_end));\n#undef REG0\n\t}\n      else\n\t{\n\t  /* Use a single MOVE or DMOVE instruction.  */\n\n\t  enum machine_mode mode;\n\t  rtx insn;\n\n\t  if (regs > max_move)\n\t    regs = max_move;\n\t  mode = (regs == 1 ? SImode : DImode);\n\n\t  if (save)\n\t    insn = emit_move_insn (GEN_MEM_SP_PLUS (mode, offset),\n\t\t\t\t   gen_rtx_REG (mode, i));\n\t  else\n\t    insn = emit_move_insn (gen_rtx_REG (mode, i),\n\t\t\t\t   GEN_MEM_SP_PLUS (mode, offset));\n\t  RTX_FRAME_RELATED_P (insn) = 1;\n\t}\n\n      offset += regs;\n    }\n\n  clobbered[HARD_FRAME_POINTER_REGNUM] = fp_clobbered;\n}",
+      "line": 16997,
+      "sha256": "ebb85de779530dd8a01fdfbacdbcb82e2cbc2613b6cbe611516ff9d11c684efe",
+      "source": "pdp10-gcc/gcc/config/pdp10/pdp10.c"
+    },
+    "expand_save_or_restore_return_address": {
+      "body": "expand_save_or_restore_return_address (save, clobbered_size)\n     int save;\n     int clobbered_size;\n{\n  int offset1, offset2;\n\n  if (!current_function_pretend_args_size)\n    return;\n\n  /* If we need to store pretend args, move the return address out of\n     their way.  */\n\n  offset1 = - (current_function_outgoing_args_size +\n\t       get_frame_size () +\n\t       clobbered_size +\n\t       current_function_pretend_args_size) / UNITS_PER_WORD;\n  offset2 = - (current_function_outgoing_args_size +\n\t       get_frame_size () +\n\t       clobbered_size) / UNITS_PER_WORD;\n\n  if (!save)\n    {\n      int tmp = offset1;\n      offset1 = offset2;\n      offset2 = tmp;\n    }\n\n  emit_move_insn (gen_rtx_REG (SImode, 0),\n\t\t  GEN_MEM_SP_PLUS (SImode, offset1));\n  emit_move_insn (GEN_MEM_SP_PLUS (SImode, offset2),\n\t\t  gen_rtx_REG (SImode, 0));\n}",
+      "line": 16959,
+      "sha256": "1defb7bbf9ce0a1c40e7c36b2a8bf0e7b18707cd9d395044bfaa2e54bceec4f3",
+      "source": "pdp10-gcc/gcc/config/pdp10/pdp10.c"
+    },
+    "expand_set_up_frame_pointer": {
+      "body": "expand_set_up_frame_pointer (void)\n{\n  int offset;\n\n  if (!frame_pointer_needed)\n    return;\n\n  INITIAL_ELIMINATION_OFFSET (HARD_FRAME_POINTER_REGNUM, STACK_POINTER_REGNUM,\n\t\t\t      offset);\n  emit_frame_insn (gen_MOVEI (hard_frame_pointer_rtx,\n\t\t\t      plus_constant (stack_pointer_rtx, offset)));\n}",
+      "line": 17177,
+      "sha256": "49535b27a52074a37ee2532d653aa6a1be8211c48e17f5c65d1c9b5d8462d5da",
+      "source": "pdp10-gcc/gcc/config/pdp10/pdp10.c"
+    },
+    "pdp10_expand_epilogue": {
+      "body": "pdp10_expand_epilogue (popj)\n     int popj;\n{\n  int clobbered[FIRST_PSEUDO_REGISTER];\n  int clobbered_size;\n  int stack_adjust;\n  int push_pop;\n\n  clobbered_size = clobbered_regs (clobbered);\n\n  push_pop =\n    clobbered_size > 0\n    && clobbered_size <= 3 * UNITS_PER_WORD\n    && !TARGET_EXTENDED\n    && !current_function_needs_context\n    && current_function_outgoing_args_size == 0\n    && current_function_pretend_args_size == 0\n    && get_frame_size () == 0\n    && (clobbered_size == UNITS_PER_WORD\n\t|| (optimize_size && MOVE_MAX == UNITS_PER_WORD));\n\n  expand_save_or_restore_regs (RESTORE, clobbered, clobbered_size, push_pop);\n  expand_save_or_restore_return_address (RESTORE, clobbered_size);\n\n  stack_adjust =\n    current_function_outgoing_args_size\n    + get_frame_size ()\n    + clobbered_size\n    + current_function_pretend_args_size;\n  if (!push_pop && stack_adjust > 0)\n    emit_frame_insn (pdp10_gen_stack_adjust (GEN_INT (-stack_adjust / 4)));\n\n  if (popj)\n    emit_jump_insn (gen_POPJ_17 ());\n}",
+      "line": 17290,
+      "sha256": "8513ef610b86f73438be9a6635a9e8980b1d18baa29473b335bef4443d766b83",
+      "source": "pdp10-gcc/gcc/config/pdp10/pdp10.c"
+    },
+    "pdp10_expand_prologue": {
+      "body": "pdp10_expand_prologue ()\n{\n  int clobbered[FIRST_PSEUDO_REGISTER];\n  int clobbered_size;\n  int stack_adjust;\n  int push_pop;\n\n  clobbered_size = clobbered_regs (clobbered);\n\n  /* A one-word pure save frame always fits one PUSH.  At -Os, use\n     PUSH/POP for two- and three-word pure save frames on PDP-6/KA10 as\n     well; those CPUs have no doubleword move, so this saves exactly the\n     two explicit stack-adjust instructions.  */\n  push_pop =\n    clobbered_size > 0\n    && clobbered_size <= 3 * UNITS_PER_WORD\n    && !TARGET_EXTENDED\n    && !current_function_needs_context\n    && current_function_outgoing_args_size == 0\n    && current_function_pretend_args_size == 0\n    && get_frame_size () == 0\n    && (clobbered_size == UNITS_PER_WORD\n\t|| (optimize_size && MOVE_MAX == UNITS_PER_WORD));\n\n  stack_adjust =\n    current_function_outgoing_args_size\n    + get_frame_size ()\n    + clobbered_size\n    + current_function_pretend_args_size;\n  if (!push_pop && stack_adjust > 0)\n    emit_frame_insn (pdp10_gen_stack_adjust (GEN_INT (stack_adjust / 4)));\n\n  if (!TARGET_EXTENDED && current_function_needs_context\n      && clobbered[STATIC_CHAIN_REGNUM])\n    {\n      int i;\n      int offset = -((current_function_outgoing_args_size\n                      + get_frame_size () + clobbered_size)\n                     / UNITS_PER_WORD) + 1;\n      rtx insn;\n\n      /* The fixed-slot saver visits the frame pointer first, then the\n         remaining registers in ascending order.  Preserve AC14 in its\n         normal slot, before a BLT or varargs relocation may use AC0.\n         No extra save area is needed. */\n      if (clobbered[HARD_FRAME_POINTER_REGNUM])\n        ++offset;\n      for (i = 0; i < STATIC_CHAIN_REGNUM; ++i)\n        if (clobbered[i])\n          ++offset;\n      insn = emit_move_insn (GEN_MEM_SP_PLUS (SImode, offset),\n                            gen_rtx_REG (SImode, STATIC_CHAIN_REGNUM));\n      RTX_FRAME_RELATED_P (insn) = 1;\n      insn = emit_move_insn (gen_rtx_REG (Pmode, STATIC_CHAIN_REGNUM),\n                            gen_rtx_REG (Pmode, 0));\n      RTX_FRAME_RELATED_P (insn) = 1;\n      /* AC14 can be allocated to an unrelated local even if all reads\n         of the incoming context disappeared.  In that case the copy\n         (but not the ordinary callee save/restore) is dead. */\n      REG_NOTES (insn) = gen_rtx_EXPR_LIST (REG_MAYBE_DEAD, NULL_RTX,\n                                           REG_NOTES (insn));\n    }\n\n  expand_save_or_restore_return_address (SAVE, clobbered_size);\n  expand_save_or_restore_regs (SAVE, clobbered, clobbered_size, push_pop);\n  expand_set_up_frame_pointer ();\n}",
+      "line": 17219,
+      "sha256": "9ae5473f8fd5e957c154b41c1e834c21d6bda87edab086c9dba321db9966ee49",
+      "source": "pdp10-gcc/gcc/config/pdp10/pdp10.c"
+    },
+    "pdp10_function_profiler": {
+      "body": "pdp10_function_profiler (file, labelno)\n     FILE *file ATTRIBUTE_UNUSED;\n     int labelno ATTRIBUTE_UNUSED;\n{\n}",
+      "line": 1422,
+      "sha256": "702521e74e6006a329d7490ed581660a4506e73e594b546876946e56dad576d9",
+      "source": "pdp10-gcc/gcc/config/pdp10/pdp10.c"
+    },
+    "pdp10_gen_stack_adjust": {
+      "body": "pdp10_gen_stack_adjust (adjust)\n     rtx adjust;\n{\n  rtx insn;\n\n  /* ADDRESS: Use addition in extended mode, ADJSP otherwise.  */\n  if (TARGET_EXTENDED)\n    {\n      if (GET_CODE (adjust) == CONST_INT)\n\tinsn = gen_MOVEI (stack_pointer_rtx,\n\t\t\t  gen_rtx_PLUS (Pmode, stack_pointer_rtx, adjust));\n      else\n\tinsn = gen_addsi3 (stack_pointer_rtx,\n\t\t\t   stack_pointer_rtx,\n\t\t\t   adjust);\n    }\n  else\n    {\n      insn = gen_ADJSP (stack_pointer_rtx, adjust);\n    }\n\n  return insn;\n}",
+      "line": 17193,
+      "sha256": "3b80d7841ca3783c2d3781226b1a1c2ec1c5643468be6b65bc3644631e259ed9",
+      "source": "pdp10-gcc/gcc/config/pdp10/pdp10.c"
+    },
+    "pdp10_output_func_epilogue": {
+      "body": "pdp10_output_func_epilogue (f, frame_size)\n     FILE *f;\n     HOST_WIDE_INT frame_size ATTRIBUTE_UNUSED;\n{\n  fputc ('\\n', f);\n}",
+      "line": 1413,
+      "sha256": "58010b951cee26860fa9d04cbcc37f02b89c1add5f394d5c35a0b5cfd667b84f",
+      "source": "pdp10-gcc/gcc/config/pdp10/pdp10.c"
+    },
+    "pdp10_output_func_prologue": {
+      "body": "pdp10_output_func_prologue (stream, frame_size)\n     FILE *stream;\n     HOST_WIDE_INT frame_size ATTRIBUTE_UNUSED;\n{\n  /* The local trampoline enters one word past the direct entry.\n     Keep this single instruction ahead of the common RTL prologue. */\n  if (!TARGET_EXTENDED && current_function_needs_context)\n    fputs (\"\\tmove 0,014\\n\", stream);\n}",
+      "line": 1401,
+      "sha256": "569feebeb4d6eb5da8bf106cb7eda1ecaf563b8f3e5a299af001a31b8182d331",
+      "source": "pdp10-gcc/gcc/config/pdp10/pdp10.c"
+    },
+    "pdp10_output_maybe_bitptr_hi": {
+      "body": "pdp10_output_maybe_bitptr_hi (operands, sign_extend)\n     rtx *operands;\n     int sign_extend;\n{\n  int store = GET_CODE (operands[0]) == MEM;\n  rtx mem = store ? operands[0] : operands[1];\n  rtx addr;\n  rtx ptrsrc;\n  int ptrsrc_word = 0;\n  int known_logical_bitptr = 0;\n  rtx reg;\n  int scratchno;\n  rtx scratch;\n  char l_native[64], l_done[64];\n  int n = pdp10_bitptr_labelno++;\n  int i;\n  rtx ops[3];\n\n  /* OWGBP encodes the width in its six-bit selector, not a local\n     P/S field.  Native extended HImode loads and stores use the\n     normal LDB/DPB path; the local S=1 stream helper assumes an\n     IOWD stack and cannot represent arbitrary global bit positions.\n     Extended exact-width packed pointers need their own representation. */\n  if (TARGET_EXTENDED || GET_CODE (mem) != MEM || GET_MODE (mem) != HImode)\n    return NULL;\n  addr = XEXP (mem, 0);\n  if (REG_P (addr))\n    ptrsrc = addr;\n  else if (GET_CODE (addr) == PLUS)\n    {\n      ptrsrc = gen_rtx_MEM (SImode, addr);\n      ptrsrc_word = 1;\n    }\n  else if (GET_CODE (addr) == MEM)\n    {\n      ptrsrc = gen_rtx_MEM (SImode, XEXP (addr, 0));\n      ptrsrc_word = 1;\n    }\n  else if (CONSTANT_P (addr) && pdp10_const_logical_bit_pointer_p (addr))\n    {\n      ptrsrc = addr;\n      known_logical_bitptr = 1;\n    }\n  else\n    return NULL;\n\n  reg = store ? operands[1] : operands[0];\n  if (!REG_P (reg))\n    return NULL;\n\n  scratchno = REGNO (reg) == 0 ? 1 : 0;\n  scratch = gen_rtx_REG (SImode, scratchno);\n  ASM_GENERATE_INTERNAL_LABEL (l_native, \"BPN\", n);\n  ASM_GENERATE_INTERNAL_LABEL (l_done, \"BPD\", n);\n\n  ops[0] = scratch;\n  /* A saved scratch word changes SP-relative parameter addresses.\n     Read the pointer exactly once, using its adjusted stack slot.\n     Subsequent selector inspection uses the saved pointer at 0(SP). */\n  if (ptrsrc_word\n      && reg_mentioned_p (stack_pointer_rtx, XEXP (ptrsrc, 0)))\n    ptrsrc = gen_rtx_MEM (SImode,\n                          plus_constant (XEXP (ptrsrc, 0), -1));\n  ops[1] = ptrsrc;\n  output_asm_insn (\"push 017,%0\", ops);\n  if (ptrsrc_word)\n    {\n      output_asm_insn (\"push 017,%W1\", ops);\n      output_asm_insn (\"move %0,0(017)\", ops);\n    }\n  else if (known_logical_bitptr)\n    {\n      /* A literal byte pointer needs memory-literal syntax in a MOVE.\n         Materialize it in the saved scratch AC before pushing the pointer\n         word used by the bit-stream loop.  */\n      output_asm_insn (\"move %0,[%1]\", ops);\n      output_asm_insn (\"push 017,%0\", ops);\n    }\n  else\n    {\n      output_asm_insn (\"push 017,%1\", ops);\n      output_asm_insn (\"move %0,%1\", ops);\n    }\n\n  if (!known_logical_bitptr)\n    {\n      output_asm_insn (\"lsh %0,-030\", ops);\n      output_asm_insn (\"andi %0,077\", ops);\n      output_asm_insn (\"caie %0,1\", ops);\n      fprintf (asm_out_file, \"\\tJRST\\t%s\\n\", l_native + 1);\n    }\n\n  if (!store)\n    {\n      ops[0] = reg;\n      output_asm_insn (\"setz %0,\", ops);\n      for (i = 0; i < 16; ++i)\n        {\n          output_asm_insn (\"lsh %0,1\", ops);\n          ops[0] = scratch;\n          output_asm_insn (\"ldb %0,0(017)\", ops);\n          ops[0] = reg;\n          ops[1] = scratch;\n          output_asm_insn (\"ior %0,%1\", ops);\n          if (i != 15)\n            output_asm_insn (\"ibp 0(017)\", ops);\n        }\n      if (sign_extend)\n        {\n          ops[0] = reg;\n          output_asm_insn (\"lsh %0,020\", ops);\n          output_asm_insn (\"ash %0,-020\", ops);\n        }\n    }\n  else\n    {\n      for (i = 15; i >= 0; --i)\n        {\n          ops[0] = scratch;\n          ops[1] = reg;\n          output_asm_insn (\"move %0,%1\", ops);\n          if (i != 0)\n            {\n              ops[2] = GEN_INT (-i);\n              output_asm_insn (\"lsh %0,%2\", ops);\n            }\n          output_asm_insn (\"dpb %0,0(017)\", ops);\n          if (i != 0)\n            output_asm_insn (\"ibp 0(017)\", ops);\n        }\n    }\n\n  ops[0] = scratch;\n  output_asm_insn (\"sub 017,[1,,1]\", ops);\n  output_asm_insn (\"pop 017,%0\", ops);\n  if (known_logical_bitptr)\n    return \"\";\n\n  fprintf (asm_out_file, \"\\tJRST\\t%s\\n\", l_done + 1);\n  ASM_OUTPUT_INTERNAL_LABEL (asm_out_file, \"BPN\", n);\n  ops[0] = scratch;\n  output_asm_insn (\"sub 017,[1,,1]\", ops);\n  output_asm_insn (\"pop 017,%0\", ops);\n\n  if (store)\n    output_asm_insn (\"dpb %1,%0\", operands);\n  else if (sign_extend)\n    {\n      if (TARGET_XKL2)\n        output_asm_insn (\"extend %0,[ldbe %1]\", operands);\n      else\n        {\n          output_asm_insn (\"ldb %0,%1\", operands);\n          output_asm_insn (\"hrre %0,%0\", operands);\n        }\n    }\n  else\n    output_asm_insn (\"ldb %0,%1\", operands);\n\n  ASM_OUTPUT_INTERNAL_LABEL (asm_out_file, \"BPD\", n);\n  return \"\";\n}",
+      "line": 10617,
+      "sha256": "662f79af24ca2cec82fba1c174df116f2af3ae4cd327225a46b4c41962daab31",
+      "source": "pdp10-gcc/gcc/config/pdp10/pdp10.c"
+    },
+    "pdp10_output_return": {
+      "body": "pdp10_output_return ()\n{\n  return \"popj 17,\";\n}",
+      "line": 17327,
+      "sha256": "3ac255ed48530cf1adf166aed8ce54b207ccf8d23c93fa7ad1ba8724476e27ef",
+      "source": "pdp10-gcc/gcc/config/pdp10/pdp10.c"
+    },
+    "pdp10_pop_operand": {
+      "body": "pdp10_pop_operand (op, mode)\n     rtx op;\n     enum machine_mode mode;\n{\n  if (GET_CODE (op) != MEM)\n    return 0;\n  if (mode != VOIDmode && GET_MODE (op) != mode)\n    return 0;\n  op = XEXP (op, 0);\n  if (GET_CODE (op) != POST_DEC)\n    return 0;\n  op = XEXP (op, 0);\n  /* Since POP is a slow instruction, only allow registers other than\n     then stack pointer when optimizing for small code size.  */\n  return REG_P (op) && (REGNO (op) == STACK_POINTER_REGNUM\n\t\t\t|| (optimize_size && TARGET_EXTENDED));\n}",
+      "line": 7674,
+      "sha256": "37a83f9a427483810887fb8050dbb821d144ac4f600d8d10d1d78777eb7d905a",
+      "source": "pdp10-gcc/gcc/config/pdp10/pdp10.c"
+    },
+    "pdp10_push_operand": {
+      "body": "pdp10_push_operand (op, mode)\n     rtx op;\n     enum machine_mode mode;\n{\n  if (GET_CODE (op) != MEM)\n    return 0;\n  if (mode != VOIDmode && GET_MODE (op) != mode)\n    return 0;\n  op = XEXP (op, 0);\n  if (GET_CODE (op) != PRE_INC)\n    return 0;\n  op = XEXP (op, 0);\n  /* Since PUSH is a slow instruction, only allow registers other than\n     then stack pointer when optimizing for small code size.  */\n  return REG_P (op) && (REGNO (op) == STACK_POINTER_REGNUM\n\t\t\t|| (optimize_size && TARGET_EXTENDED));\n}",
+      "line": 7654,
+      "sha256": "3d377b93c136b090f0bab3683ae72b7fe2d7a74f03349ce0483b151dd2f441ba",
+      "source": "pdp10-gcc/gcc/config/pdp10/pdp10.c"
+    },
+    "profile_function": {
+      "body": "profile_function (file)\n     FILE *file ATTRIBUTE_UNUSED;\n{\n#ifndef NO_PROFILE_COUNTERS\n  int align = MIN (BIGGEST_ALIGNMENT, LONG_TYPE_SIZE);\n#endif\n#if defined(ASM_OUTPUT_REG_PUSH)\n#if defined(STRUCT_VALUE_INCOMING_REGNUM) || defined(STRUCT_VALUE_REGNUM)\n  int sval = current_function_returns_struct;\n#endif\n#if defined(STATIC_CHAIN_INCOMING_REGNUM) || defined(STATIC_CHAIN_REGNUM)\n  int cxt = current_function_needs_context;\n#endif\n#endif /* ASM_OUTPUT_REG_PUSH */\n\n#ifndef NO_PROFILE_COUNTERS\n  data_section ();\n  ASM_OUTPUT_ALIGN (file, floor_log2 (align / BITS_PER_UNIT));\n  ASM_OUTPUT_INTERNAL_LABEL (file, \"LP\", profile_label_no);\n  assemble_integer (const0_rtx, LONG_TYPE_SIZE / BITS_PER_UNIT, align, 1);\n#endif\n\n  function_section (current_function_decl);\n\n#if defined(STRUCT_VALUE_INCOMING_REGNUM) && defined(ASM_OUTPUT_REG_PUSH)\n  if (sval)\n    ASM_OUTPUT_REG_PUSH (file, STRUCT_VALUE_INCOMING_REGNUM);\n#else\n#if defined(STRUCT_VALUE_REGNUM) && defined(ASM_OUTPUT_REG_PUSH)\n  if (sval)\n    {\n      ASM_OUTPUT_REG_PUSH (file, STRUCT_VALUE_REGNUM);\n    }\n#endif\n#endif\n\n#if defined(STATIC_CHAIN_INCOMING_REGNUM) && defined(ASM_OUTPUT_REG_PUSH)\n  if (cxt)\n    ASM_OUTPUT_REG_PUSH (file, STATIC_CHAIN_INCOMING_REGNUM);\n#else\n#if defined(STATIC_CHAIN_REGNUM) && defined(ASM_OUTPUT_REG_PUSH)\n  if (cxt)\n    {\n      ASM_OUTPUT_REG_PUSH (file, STATIC_CHAIN_REGNUM);\n    }\n#endif\n#endif\n\n  FUNCTION_PROFILER (file, profile_label_no);\n\n#if defined(STATIC_CHAIN_INCOMING_REGNUM) && defined(ASM_OUTPUT_REG_PUSH)\n  if (cxt)\n    ASM_OUTPUT_REG_POP (file, STATIC_CHAIN_INCOMING_REGNUM);\n#else\n#if defined(STATIC_CHAIN_REGNUM) && defined(ASM_OUTPUT_REG_PUSH)\n  if (cxt)\n    {\n      ASM_OUTPUT_REG_POP (file, STATIC_CHAIN_REGNUM);\n    }\n#endif\n#endif\n\n#if defined(STRUCT_VALUE_INCOMING_REGNUM) && defined(ASM_OUTPUT_REG_PUSH)\n  if (sval)\n    ASM_OUTPUT_REG_POP (file, STRUCT_VALUE_INCOMING_REGNUM);\n#else\n#if defined(STRUCT_VALUE_REGNUM) && defined(ASM_OUTPUT_REG_PUSH)\n  if (sval)\n    {\n      ASM_OUTPUT_REG_POP (file, STRUCT_VALUE_REGNUM);\n    }\n#endif\n#endif\n}",
+      "line": 1580,
+      "sha256": "f5fa476433b9e0c67f90871d0eb52d4cfa84a33a50daa7e3e810aa2d4a46ad25",
+      "source": "pdp10-gcc/gcc/final.c"
+    }
+  },
+  "obligations": [
+    "raw ADJSP register negative count would carry into left half; identified allocation callers use nonnegative word counts; establish full producer domain before G5 closure",
+    "PUSH combine limited to actual SP; generic SP-specific RTL and alias semantics still require full optimizer-domain review",
+    "profile_function macro saves/restores context/structure registers on true stack; profiler hook is empty, no profiling runtime qualification",
+    "all remaining non-MD writer sites must be reconciled with previous reviewed helper sinks"
+  ],
+  "parents": {
+    "PDP6-GCC-EMISSION-20261204-V123.json": "5f03ce24ad29ccb0a4501e75a9a7ab62f44f3d3395927c075722df1180126cf1",
+    "PDP6-GCC-MD-INVENTORY-20261204-V131.json": "d98373a2810b4c89644dc904b97f01a354c71358076e974aa97815e06bab4bca",
+    "PDP6-GCC-POP-REBASE-20261204-V131.json": "04eed4a537649a96fd44d72d11383f797259f1ae2dbe70bc7cd4aa1f71fed8ff",
+    "PDP6-GCC-POP-REPLAY-20261204-V131.json": "cf5b22ada4883838ef44de2e35df63188747357442c194dc3167a7545e54df2e"
+  },
+  "pop_direct_output_calls": [
+    {
+      "arguments": "\"pop 017,%0\", ops",
+      "function": "output_asm_insn",
+      "line": 10751
+    },
+    {
+      "arguments": "\"pop 017,%0\", ops",
+      "function": "output_asm_insn",
+      "line": 10759
+    }
+  ],
+  "pop_macro": {
+    "arguments": "(STREAM), \"\\tPOP %o,%o\\n\", STACK_POINTER_REGNUM, (REGNO)",
+    "function": "fprintf",
+    "line": 2183
+  },
+  "pop_md": [
+    {
+      "disposition": "scratch stack on AC17",
+      "id": "define_insn:*ADJBP_noKL10up_minus_one"
+    },
+    {
+      "disposition": "scratch stack on AC17",
+      "id": "define_insn:*ADJBP_noKL10up_const"
+    },
+    {
+      "disposition": "scratch stack on AC17",
+      "id": "define_insn:*ADJBP_noKL10up_dynamic"
+    },
+    {
+      "disposition": "real stack POST_DEC",
+      "id": "define_insn:POP"
+    },
+    {
+      "disposition": "real stack POST_DEC",
+      "id": "define_insn:POPJ"
+    },
+    {
+      "disposition": "return helper uses AC17",
+      "id": "define_insn:POPJ_17"
+    }
+  ],
+  "pop_return_helper": "pdp10_output_return",
+  "remaining_lowering_roots": [
+    "define_expand:movstrsi",
+    "define_expand:clrstrsi",
+    "define_expand:addsi3",
+    "define_expand:adddi3",
+    "define_expand:subsi3",
+    "define_expand:subdi3",
+    "define_expand:mulsi3",
+    "define_expand:mulsidi3",
+    "define_expand:muldi3",
+    "define_expand:divsi3",
+    "define_expand:modsi3",
+    "define_expand:udivmodsi4",
+    "define_expand:udivsi3",
+    "define_expand:umodsi3",
+    "define_expand:negdi2",
+    "define_expand:umaxsi3",
+    "define_expand:uminsi3",
+    "define_expand:divdi3",
+    "define_expand:ashlhi3",
+    "define_expand:lshrhi3",
+    "define_expand:ashrhi3",
+    "define_expand:lshrsi3",
+    "define_expand:lshrdi3",
+    "define_expand:ashrsi3",
+    "define_expand:ashldi3",
+    "define_expand:ashrdi3",
+    "define_expand:rotrsi3",
+    "define_expand:rotrdi3",
+    "define_expand:andsi3",
+    "define_expand:DFSC",
+    "define_expand:fix_truncsfsi2",
+    "define_expand:fixuns_truncsfsi2",
+    "define_expand:floatsisf2",
+    "define_expand:floatunssisf2",
+    "define_expand:floatunsdisf2",
+    "define_expand:floatunsdidf2",
+    "define_expand:floatunssidf2",
+    "define_expand:extendsfdf2",
+    "define_expand:truncdfsf2",
+    "define_expand:indirect_jump",
+    "define_expand:call",
+    "define_expand:call_value",
+    "define_expand:untyped_call",
+    "define_expand:casesi",
+    "define_peephole2:859917304f195068",
+    "define_peephole2:7f7213bd8e62a957",
+    "define_peephole2:a3dd9e4b51b925fc",
+    "define_peephole2:85558f49ddee89f0",
+    "define_peephole2:052a5e87c09752ef",
+    "define_peephole2:744b8700b335b75b",
+    "define_peephole2:485d2ffba601f396",
+    "define_peephole2:dff5bab0a6844763"
+  ],
+  "replays": {
+    "frame": "3de72702cf7717a5c6cd83e4427b2b1ad83fba00f532732bcd441863bca31897",
+    "scalar": "9d1a73e8a1046a955e5fb810ecb6478b4c2898e7ebf7de145b94639f279fafe9",
+    "stack": "b669ce79ef19fc73cf8f1b45732e5708728a333f31fd8102c3c60491611416e4"
+  },
+  "reviewed_lowering_roots": [
+    "define_expand:ADJSP",
+    "define_expand:allocate_stack",
+    "define_expand:beq",
+    "define_expand:bge",
+    "define_expand:bgeu",
+    "define_expand:bgt",
+    "define_expand:bgtu",
+    "define_expand:ble",
+    "define_expand:bleu",
+    "define_expand:blt",
+    "define_expand:bltu",
+    "define_expand:bne",
+    "define_expand:cmpdf",
+    "define_expand:cmpsf",
+    "define_expand:cmpsi",
+    "define_expand:epilogue",
+    "define_expand:extendqisi2",
+    "define_expand:extv",
+    "define_expand:extzv",
+    "define_expand:insv",
+    "define_expand:movdf",
+    "define_expand:movdi",
+    "define_expand:movhi",
+    "define_expand:movqi",
+    "define_expand:movsi",
+    "define_expand:prologue",
+    "define_expand:seq",
+    "define_expand:sge",
+    "define_expand:sgeu",
+    "define_expand:sgt",
+    "define_expand:sgtu",
+    "define_expand:sibcall_epilogue",
+    "define_expand:sle",
+    "define_expand:sleu",
+    "define_expand:slt",
+    "define_expand:sltu",
+    "define_expand:sne",
+    "define_expand:truncdisi2",
+    "define_insn_and_split:*extzv_di_mem_low9/split",
+    "define_peephole2:02c1aab2042e3c14",
+    "define_peephole2:3338675a0457160d",
+    "define_peephole2:442ad10497a9aa88",
+    "define_peephole2:4603a6a241b90c57",
+    "define_peephole2:4dd97b793d1d39c7",
+    "define_peephole2:655da588e502d5b3",
+    "define_peephole2:6a148dfa6132af52",
+    "define_peephole2:8a247775208a1fab",
+    "define_peephole2:8e70db3421bebad5",
+    "define_peephole2:9b4c8215e584e73c",
+    "define_peephole2:d7846ab8b7802128",
+    "define_peephole2:dbf406304825a6f0",
+    "define_peephole2:f1ea0d8e245c40cf"
+  ],
+  "roots": [
+    {
+      "branches": [
+        "pure one-word save frame, or two/three words at Os: save FP first, then ascending saved ACs with PUSH",
+        "otherwise reserve all frame words, preserve local static chain if needed, relocate return address for pretend args, save registers in fixed slots or BLT runs, establish FP"
+      ],
+      "candidate_output_ids": [
+        "define_insn:PUSH",
+        "define_insn:*pushsi_combine",
+        "define_insn:*movsi_nocache",
+        "define_insn:pdp10_blt_setup",
+        "define_insn:BLT",
+        "define_insn:ADJSP_noKL10up_const",
+        "define_insn:MOVEI",
+        "define_insn:MOVEI_sp"
+      ],
+      "code": 532,
+      "generated_body_sha256": "10f33691aeff15fde5e2b884cb3d8762fe658fbc5989660666c02cba758a6f25",
+      "generated_calls": [
+        {
+          "arguments": "",
+          "function": "pdp10_expand_prologue",
+          "line": 4
+        },
+        {
+          "arguments": "GEN_INT (2)",
+          "function": "emit_insn",
+          "line": 7
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 8
+        }
+      ],
+      "id": "define_expand:prologue",
+      "line": 7402,
+      "md_sha256": "cb00bcfde3eb33764bb5be9be5c8bd79a3766cabb35d0b19710e91134eebcf01",
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "same pure-frame predicate as prologue; POP saved ACs in descending order, FP last",
+        "otherwise restore fixed slots or BLT runs; relocate return address, subtract frame words",
+        "emit POPJ_17"
+      ],
+      "candidate_output_ids": [
+        "define_insn:POP",
+        "define_insn:*movsi_nocache",
+        "define_insn:pdp10_blt_setup",
+        "define_insn:BLT",
+        "define_insn:ADJSP_noKL10up_const",
+        "define_insn:POPJ_17"
+      ],
+      "code": 533,
+      "generated_body_sha256": "1bf45ec0a06a1991b9f6ade7ffada0f2c13ca55aee4030fa1e8977648fd0b5b5",
+      "generated_calls": [
+        {
+          "arguments": "1",
+          "function": "pdp10_expand_epilogue",
+          "line": 4
+        },
+        {
+          "arguments": "gen_rtx_RETURN (VOIDmode)",
+          "function": "emit_jump_insn",
+          "line": 7
+        },
+        {
+          "arguments": "VOIDmode",
+          "function": "gen_rtx_RETURN",
+          "line": 7
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 8
+        }
+      ],
+      "id": "define_expand:epilogue",
+      "line": 7408,
+      "md_sha256": "50757be5ed0aa5012fcef9e2a1518f4daaca07b5a8ffe190c9aa4b2877b048c5",
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "same restore and frame adjustment, no POPJ; transfer to sibling is a separate call output family"
+      ],
+      "candidate_output_ids": [
+        "define_insn:POP",
+        "define_insn:*movsi_nocache",
+        "define_insn:pdp10_blt_setup",
+        "define_insn:BLT",
+        "define_insn:ADJSP_noKL10up_const"
+      ],
+      "code": 534,
+      "generated_body_sha256": "0ffbde979cb7be8a25d70519ffd8022b5b8482091b389723810a2baf81f2e536",
+      "generated_calls": [
+        {
+          "arguments": "0",
+          "function": "pdp10_expand_epilogue",
+          "line": 4
+        },
+        {
+          "arguments": "GEN_INT (3)",
+          "function": "emit_insn",
+          "line": 7
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 8
+        }
+      ],
+      "id": "define_expand:sibcall_epilogue",
+      "line": 7414,
+      "md_sha256": "1b845220cc07c58df689d0c1b39599a37cb5135f85209e31ea4c92d68d2a98b7",
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "round C storage units to words, constant division or (units+3)>>2",
+        "construct word address SP+1 before stack adjustment",
+        "emit stack adjustment using rounded positive allocation size"
+      ],
+      "candidate_output_ids": [
+        "define_insn:ADJSP_noKL10up_const",
+        "define_insn:ADJSP_noKL10up_reg",
+        "define_insn:MOVEI",
+        "define_insn:MOVEI_sp",
+        "define_insn:*movsi_nocache",
+        "define_insn:*addsi3",
+        "define_insn:ASH_right"
+      ],
+      "code": 535,
+      "generated_body_sha256": "d3feebb8cb30009887029c8e85123372fa8acf71a495021cbc2d8b3e80673ec9",
+      "generated_calls": [
+        {
+          "arguments": "Pmode",
+          "function": "gen_reg_rtx",
+          "line": 9
+        },
+        {
+          "arguments": "Pmode",
+          "function": "gen_reg_rtx",
+          "line": 14
+        },
+        {
+          "arguments": "gen_addsi3 (y, operands[1], GEN_INT (3))",
+          "function": "emit_insn",
+          "line": 15
+        },
+        {
+          "arguments": "y, operands[1], GEN_INT (3)",
+          "function": "gen_addsi3",
+          "line": 15
+        },
+        {
+          "arguments": "gen_ASH_right (y, y, GEN_INT (-2))",
+          "function": "emit_insn",
+          "line": 16
+        },
+        {
+          "arguments": "y, y, GEN_INT (-2)",
+          "function": "gen_ASH_right",
+          "line": 16
+        },
+        {
+          "arguments": "z,\n\t\t     gen_rtx_UNSPEC (Pmode, gen_rtvec (1, x), UNSPEC_ADDRESS)",
+          "function": "emit_move_insn",
+          "line": 18
+        },
+        {
+          "arguments": "Pmode, gen_rtvec (1, x), UNSPEC_ADDRESS",
+          "function": "gen_rtx_UNSPEC",
+          "line": 19
+        },
+        {
+          "arguments": "1, x",
+          "function": "gen_rtvec",
+          "line": 19
+        },
+        {
+          "arguments": "operands[0], z",
+          "function": "emit_move_insn",
+          "line": 20
+        },
+        {
+          "arguments": "pdp10_gen_stack_adjust (y)",
+          "function": "emit_insn",
+          "line": 21
+        },
+        {
+          "arguments": "y",
+          "function": "pdp10_gen_stack_adjust",
+          "line": 21
+        },
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\toperand0,\n\tgen_rtx_UNSPEC (SImode,\n\tgen_rtvec (1,\n\t\tgen_rtx_PLUS (SImode,\n\tgen_rtx_REG (SImode,\n\t15),\n\tconst1_rtx)),\n\t2))",
+          "function": "emit_insn",
+          "line": 27
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0,\n\tgen_rtx_UNSPEC (SImode,\n\tgen_rtvec (1,\n\t\tgen_rtx_PLUS (SImode,\n\tgen_rtx_REG (SImode,\n\t15),\n\tconst1_rtx)),\n\t2)",
+          "function": "gen_rtx_SET",
+          "line": 27
+        },
+        {
+          "arguments": "SImode,\n\tgen_rtvec (1,\n\t\tgen_rtx_PLUS (SImode,\n\tgen_rtx_REG (SImode,\n\t15),\n\tconst1_rtx)),\n\t2",
+          "function": "gen_rtx_UNSPEC",
+          "line": 29
+        },
+        {
+          "arguments": "1,\n\t\tgen_rtx_PLUS (SImode,\n\tgen_rtx_REG (SImode,\n\t15),\n\tconst1_rtx)",
+          "function": "gen_rtvec",
+          "line": 30
+        },
+        {
+          "arguments": "SImode,\n\tgen_rtx_REG (SImode,\n\t15),\n\tconst1_rtx",
+          "function": "gen_rtx_PLUS",
+          "line": 31
+        },
+        {
+          "arguments": "SImode,\n\t15",
+          "function": "gen_rtx_REG",
+          "line": 32
+        },
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\tgen_rtx_REG (SImode,\n\t15),\n\tgen_rtx_UNSPEC (SImode,\n\tgen_rtvec (2,\n\t\tgen_rtx_REG (SImode,\n\t15),\n\t\toperand1),\n\t0))",
+          "function": "emit_insn",
+          "line": 36
+        },
+        {
+          "arguments": "VOIDmode,\n\tgen_rtx_REG (SImode,\n\t15),\n\tgen_rtx_UNSPEC (SImode,\n\tgen_rtvec (2,\n\t\tgen_rtx_REG (SImode,\n\t15),\n\t\toperand1),\n\t0)",
+          "function": "gen_rtx_SET",
+          "line": 36
+        },
+        {
+          "arguments": "SImode,\n\t15",
+          "function": "gen_rtx_REG",
+          "line": 37
+        },
+        {
+          "arguments": "SImode,\n\tgen_rtvec (2,\n\t\tgen_rtx_REG (SImode,\n\t15),\n\t\toperand1),\n\t0",
+          "function": "gen_rtx_UNSPEC",
+          "line": 39
+        },
+        {
+          "arguments": "2,\n\t\tgen_rtx_REG (SImode,\n\t15),\n\t\toperand1",
+          "function": "gen_rtvec",
+          "line": 40
+        },
+        {
+          "arguments": "SImode,\n\t15",
+          "function": "gen_rtx_REG",
+          "line": 41
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 45
+        }
+      ],
+      "id": "define_expand:allocate_stack",
+      "line": 7434,
+      "md_sha256": "c84f6f5a0b21591d1f32f68cfb26f3915bd393d6d74784df6e22a8b858e2f106",
+      "status": "reviewed-source-lowering"
+    },
+    {
+      "branches": [
+        "pre-KL10 small signed constant: ADD positive equal halves or SUB positive magnitude for negative",
+        "large constant: legal signed RH chunks without postreload pseudos",
+        "register count: replicate right half in scratch and ADD; current allocation callers nonnegative; negative raw count obligation remains",
+        "KL10/extended route excluded in supported profile"
+      ],
+      "candidate_output_ids": [
+        "define_insn:ADJSP_noKL10up_const",
+        "define_insn:ADJSP_noKL10up_reg"
+      ],
+      "code": 536,
+      "generated_body_sha256": "390a9eeef42fa4eafb85c218e54693a8b729548b57c32b6266e7885eef2681f1",
+      "generated_calls": [
+        {
+          "arguments": "INTVAL (operands[1]), 'K'",
+          "function": "pdp10_const_ok_for_letter_p",
+          "line": 25
+        },
+        {
+          "arguments": "gen_ADJSP_noKL10up_const\n\t\t\t    (operands[0], GEN_INT (0377777))",
+          "function": "emit_insn",
+          "line": 31
+        },
+        {
+          "arguments": "operands[0], GEN_INT (0377777)",
+          "function": "gen_ADJSP_noKL10up_const",
+          "line": 31
+        },
+        {
+          "arguments": "gen_ADJSP_noKL10up_const\n\t\t\t    (operands[0], GEN_INT (-0400000))",
+          "function": "emit_insn",
+          "line": 38
+        },
+        {
+          "arguments": "operands[0], GEN_INT (-0400000)",
+          "function": "gen_ADJSP_noKL10up_const",
+          "line": 38
+        },
+        {
+          "arguments": "gen_ADJSP_noKL10up_const\n\t\t\t  (operands[0], GEN_INT (adjust))",
+          "function": "emit_insn",
+          "line": 44
+        },
+        {
+          "arguments": "operands[0], GEN_INT (adjust)",
+          "function": "gen_ADJSP_noKL10up_const",
+          "line": 44
+        },
+        {
+          "arguments": "SImode, adjust",
+          "function": "force_reg",
+          "line": 55
+        },
+        {
+          "arguments": "gen_ADJSP_noKL10up_reg (operands[0], adjust)",
+          "function": "emit_insn",
+          "line": 57
+        },
+        {
+          "arguments": "operands[0], adjust",
+          "function": "gen_ADJSP_noKL10up_reg",
+          "line": 57
+        },
+        {
+          "arguments": "gen_rtx_SET (VOIDmode,\n\toperand0,\n\tgen_rtx_UNSPEC (SImode,\n\tgen_rtvec (2,\n\t\toperand0,\n\t\toperand1),\n\t0))",
+          "function": "emit_insn",
+          "line": 65
+        },
+        {
+          "arguments": "VOIDmode,\n\toperand0,\n\tgen_rtx_UNSPEC (SImode,\n\tgen_rtvec (2,\n\t\toperand0,\n\t\toperand1),\n\t0)",
+          "function": "gen_rtx_SET",
+          "line": 65
+        },
+        {
+          "arguments": "SImode,\n\tgen_rtvec (2,\n\t\toperand0,\n\t\toperand1),\n\t0",
+          "function": "gen_rtx_UNSPEC",
+          "line": 67
+        },
+        {
+          "arguments": "2,\n\t\toperand0,\n\t\toperand1",
+          "function": "gen_rtvec",
+          "line": 68
+        },
+        {
+          "arguments": "",
+          "function": "gen_sequence",
+          "line": 72
+        }
+      ],
+      "id": "define_expand:ADJSP",
+      "line": 7462,
+      "md_sha256": "5541eb387ffbc2cc81f420b32c24b2416eec9bed9f3f593cf65d5a85d2dfc03a",
+      "status": "reviewed-source-lowering"
+    }
+  ],
+  "scalar_normalized_rtl_sha256": {
+    "new-71-base-O0-0": "2a1d0eebbde44895e545994a624a1dd653ee7fd0b05e613db6e18c832a524e41",
+    "new-71-base-O1-0": "04dd41c306de0d721d2b51ea0e2ad676acc55cbeec42e9aa1e1be962b3adcc39",
+    "new-71-base-O2-0": "dcf12678737f88df9aad8788e5523f196d0a519664e2b48c4d6d67770635acfe",
+    "new-71-base-Os-0": "aac4f0eea0af29bd15d6b6d639f939a3014002e068a267eddfa29cffc7f32c01",
+    "new-71-pdp6-O0-0": "2a1d0eebbde44895e545994a624a1dd653ee7fd0b05e613db6e18c832a524e41",
+    "new-71-pdp6-O1-0": "04dd41c306de0d721d2b51ea0e2ad676acc55cbeec42e9aa1e1be962b3adcc39",
+    "new-71-pdp6-O2-0": "dcf12678737f88df9aad8788e5523f196d0a519664e2b48c4d6d67770635acfe",
+    "new-71-pdp6-Os-0": "aac4f0eea0af29bd15d6b6d639f939a3014002e068a267eddfa29cffc7f32c01",
+    "new-72-base-O0-0": "2a1d0eebbde44895e545994a624a1dd653ee7fd0b05e613db6e18c832a524e41",
+    "new-72-base-O1-0": "04dd41c306de0d721d2b51ea0e2ad676acc55cbeec42e9aa1e1be962b3adcc39",
+    "new-72-base-O2-0": "dcf12678737f88df9aad8788e5523f196d0a519664e2b48c4d6d67770635acfe",
+    "new-72-base-Os-0": "aac4f0eea0af29bd15d6b6d639f939a3014002e068a267eddfa29cffc7f32c01",
+    "new-72-pdp6-O0-0": "2a1d0eebbde44895e545994a624a1dd653ee7fd0b05e613db6e18c832a524e41",
+    "new-72-pdp6-O1-0": "04dd41c306de0d721d2b51ea0e2ad676acc55cbeec42e9aa1e1be962b3adcc39",
+    "new-72-pdp6-O2-0": "dcf12678737f88df9aad8788e5523f196d0a519664e2b48c4d6d67770635acfe",
+    "new-72-pdp6-Os-0": "aac4f0eea0af29bd15d6b6d639f939a3014002e068a267eddfa29cffc7f32c01",
+    "old-71-pdp6-Os-1": "1ce58992464a604e2ae5842342547659662415286533b370a4d85f24375c1b0e",
+    "old-71-pdp6-Os-2": "cb89176478b9895d83717748757e06bbb34d40b79d3bb4d14e4b7053cd617cb3",
+    "old-71-pdp6-Os-3": "5485e5b0c8d845c1a25205af90f60878763af3043801b5e6964b57afde164c67",
+    "stack-71-base-Os-0": "441b61fe3cf824980b75c2a90452be7096557295cae5bb11be20255efccd3ad2",
+    "stack-71-pdp6-Os-0": "441b61fe3cf824980b75c2a90452be7096557295cae5bb11be20255efccd3ad2"
+  },
+  "schema": "gcc-pdp6-stack-lowering-v132",
+  "sibling_call_occurrences": 12,
+  "source_complete": false,
+  "source_sha256": {
+    "pdp10-gcc/gcc/calls.c": "b708f1ea3e7be1cdd26572b9bf44e399638fbfa375a369187f9d2589f7f35c64",
+    "pdp10-gcc/gcc/config/pdp10/pdp10.c": "a772406f1e150519de48d33fe546d3d60ef7a347651b76a133a3ae3fae603355",
+    "pdp10-gcc/gcc/config/pdp10/pdp10.h": "6e6231cbddd2a248b13237f3b65beb5133165ba23346c1847457b9f4607b1f50",
+    "pdp10-gcc/gcc/explow.c": "485ccfe4ffc8ecc1ad04ad4dc962680872b89837ffa1e017ce08131315cfb539",
+    "pdp10-gcc/gcc/final.c": "c7f3af893838c854cbde977150de3b6b9eb7c1e21486418f2da02fd480ac1946"
+  },
+  "tool_sha256": "985f7dfab11862b4f3057919b11f37a908c8880045324f5f6f47e42d6a0eaea4"
+}

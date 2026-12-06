@@ -1,0 +1,130 @@
+{
+  "cc1_sha256": "7997107ae1d4d161a25bcc6c2ec7632a0b9ec13c4f893daf3a52c84c8151cec2",
+  "fixture_sha256": "2b7543b425ffa690cd73848b581bb18791989d07af5d7372969664cea1bfe534",
+  "generated_output_sha256": "00c5c240afc8a0176215387e5dfcddb6fe165a9ee97f602f24f8a77dc73eb07b",
+  "results": [
+    {
+      "assembly_sha256": "d63762707c7ad31386138c6acdbe65304bfa59909af53a0a4b9cd7a13978469b",
+      "name": "templates-pdp6-aap-fixed",
+      "status": "PASS"
+    },
+    {
+      "assembly_sha256": "d63762707c7ad31386138c6acdbe65304bfa59909af53a0a4b9cd7a13978469b",
+      "name": "templates-pdp6-simh-fixed",
+      "status": "PASS"
+    },
+    {
+      "assembly_sha256": "e43f5c08abd871d4c32374835b6eefe9d9cc585fc013b38bc59f0609b3b1ce25",
+      "name": "c-base-aap-O0",
+      "status": "PASS"
+    },
+    {
+      "assembly_sha256": "c1c33b4c68d491e578d9a0cff18529766d90623bd2bce6f21350dd9afc537c3d",
+      "name": "c-base-aap-O2",
+      "status": "PASS"
+    },
+    {
+      "assembly_sha256": "f58819a58688bcc81b3c0af83e2db29a0b49a61e03b5bf5a21e33bca2c44e6e2",
+      "name": "c-base-aap-Os",
+      "status": "PASS"
+    },
+    {
+      "assembly_sha256": "e43f5c08abd871d4c32374835b6eefe9d9cc585fc013b38bc59f0609b3b1ce25",
+      "name": "c-base-simh-O0",
+      "status": "PASS"
+    },
+    {
+      "assembly_sha256": "c1c33b4c68d491e578d9a0cff18529766d90623bd2bce6f21350dd9afc537c3d",
+      "name": "c-base-simh-O2",
+      "status": "PASS"
+    },
+    {
+      "assembly_sha256": "f58819a58688bcc81b3c0af83e2db29a0b49a61e03b5bf5a21e33bca2c44e6e2",
+      "name": "c-base-simh-Os",
+      "status": "PASS"
+    },
+    {
+      "assembly_sha256": "e43f5c08abd871d4c32374835b6eefe9d9cc585fc013b38bc59f0609b3b1ce25",
+      "name": "c-pdp6-aap-O0",
+      "status": "PASS"
+    },
+    {
+      "assembly_sha256": "d71083d601538d49f40213ebd8e8ad6ca9ee60716eba29a72fa6a4d5f767e7a6",
+      "name": "c-pdp6-aap-O2",
+      "status": "PASS"
+    },
+    {
+      "assembly_sha256": "f58819a58688bcc81b3c0af83e2db29a0b49a61e03b5bf5a21e33bca2c44e6e2",
+      "name": "c-pdp6-aap-Os",
+      "status": "PASS"
+    },
+    {
+      "assembly_sha256": "e43f5c08abd871d4c32374835b6eefe9d9cc585fc013b38bc59f0609b3b1ce25",
+      "name": "c-pdp6-simh-O0",
+      "status": "PASS"
+    },
+    {
+      "assembly_sha256": "d71083d601538d49f40213ebd8e8ad6ca9ee60716eba29a72fa6a4d5f767e7a6",
+      "name": "c-pdp6-simh-O2",
+      "status": "PASS"
+    },
+    {
+      "assembly_sha256": "f58819a58688bcc81b3c0af83e2db29a0b49a61e03b5bf5a21e33bca2c44e6e2",
+      "name": "c-pdp6-simh-Os",
+      "status": "PASS"
+    }
+  ],
+  "schema": "gcc-pdp6-adjbp-v127",
+  "template_cases": 1629,
+  "template_lengths": [
+    [
+      false,
+      false,
+      0,
+      5
+    ],
+    [
+      false,
+      false,
+      1,
+      6
+    ],
+    [
+      true,
+      false,
+      0,
+      24
+    ],
+    [
+      true,
+      false,
+      1,
+      25
+    ],
+    [
+      true,
+      true,
+      0,
+      19
+    ],
+    [
+      true,
+      true,
+      1,
+      20
+    ]
+  ],
+  "templates": {
+    "const": [
+      "move %0,%1",
+      "push 17,0\\n\\tmovei 0,%2\\n\\tibp %0\\n\\tsojg 0,.-1\\n\\tpop 17,0",
+      "push 17,0\\n\\tmove 0,[%2]\\n\\tibp %0\\n\\tsojg 0,.-1\\n\\tpop 17,0",
+      "push 17,0\\n\\tmove 0,[%2]\\n\\tpush 17,0\\n\\tpush 17,%0\\n\\tldb 0,[POINT 6,%0,11]\\n\\tldb %0,[POINT 6,%0,5]\\n\\tadd %0,0\\n\\tadd %0,0\\n\\tcaig %0,044\\n\\tjrst .+10\\n\\tsub %0,0\\n\\tcaml %0,0\\n\\tjrst .-2\\n\\thrrz 0,(17)\\n\\tsubi 0,1\\n\\thrrm 0,(17)\\n\\tjrst .+2\\n\\tsub %0,0\\n\\tdpb %0,[POINT 6,(17),5]\\n\\tpop 17,%0\\n\\taosge (17)\\n\\tjrst .-22\\n\\tpop 17,0\\n\\tpop 17,0"
+    ],
+    "minus_one": [
+      "push 17,0\\n\\tpush 17,%0\\n\\tldb 0,[POINT 6,%0,11]\\n\\tldb %0,[POINT 6,%0,5]\\n\\tadd %0,0\\n\\tadd %0,0\\n\\tcaig %0,044\\n\\tjrst .+10\\n\\tsub %0,0\\n\\tcaml %0,0\\n\\tjrst .-2\\n\\thrrz 0,(17)\\n\\tsubi 0,1\\n\\thrrm 0,(17)\\n\\tjrst .+2\\n\\tsub %0,0\\n\\tdpb %0,[POINT 6,(17),5]\\n\\tpop 17,%0\\n\\tpop 17,0",
+      "move %0,%1\\n\\tpush 17,0\\n\\tpush 17,%0\\n\\tldb 0,[POINT 6,%0,11]\\n\\tldb %0,[POINT 6,%0,5]\\n\\tadd %0,0\\n\\tadd %0,0\\n\\tcaig %0,044\\n\\tjrst .+10\\n\\tsub %0,0\\n\\tcaml %0,0\\n\\tjrst .-2\\n\\thrrz 0,(17)\\n\\tsubi 0,1\\n\\thrrm 0,(17)\\n\\tjrst .+2\\n\\tsub %0,0\\n\\tdpb %0,[POINT 6,(17),5]\\n\\tpop 17,%0\\n\\tpop 17,0"
+    ]
+  },
+  "test_sha256": "2a5391f8261e5f109831dd09ba67f9b1181a219f9689be5ddc307f20649e23db"
+}

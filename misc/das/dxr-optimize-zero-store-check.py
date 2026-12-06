@@ -6,20 +6,18 @@ data = open(sys.argv[1], "rb").read()
 words = [int.from_bytes(data[i:i + 8], "little") & MASK
          for i in range(0, len(data), 8)]
 image_words = (words[1] >> 18) & HALF
-if image_words != 10:
-    raise SystemExit("optimized image is %d words, expected 10" % image_words)
+# The indexed current-location reference has no provable fixed span.
+# Since the v46 layout repair, it must protect the entire source unit.
+# The separate zero-store-fault fixture still requires a positive SETZB
+# fold when no unknown relative address is present.
+if image_words != 11:
+    raise SystemExit("guarded image is %d words, expected 11" % image_words)
 image = words[2:2 + image_words]
 ops = [((w >> 27) & 0o777, (w >> 23) & 0o17) for w in image]
-if ops[0] != (0o403, 1):
-    raise SystemExit("accumulator zero store was not folded to SETZB")
-if ops[1] != (0o201, 5) or ops[2] != (0o202, 5):
-    raise SystemExit("faultable direct zero store was folded unsafely")
-if ops[3] != (0o201, 2) or ops[4] != (0o202, 2):
-    raise SystemExit("label barrier altered zero-store sequence")
-if ops[5] != (0o201, 3) or ops[6] != (0o202, 3):
-    raise SystemExit("indexed zero store was folded unsafely")
-if ops[7] != (0o201, 4) or ops[8][0] != 0o202:
-    raise SystemExit("current-location zero store was folded unsafely")
-if ops[9][0] != 0o254:
-    raise SystemExit("HALT encoding mismatch")
-print("DAS zero-store SETZB safety contract passed")
+expected = [(op, ac) for ac in (1, 5, 2, 3, 4)
+            for op in (0o201, 0o202)] + [(0o254, 4)]
+if ops != expected:
+    raise SystemExit("unknown indexed current-location span was folded")
+if (image[9] & HALF) != 9 or ((image[9] >> 18) & 0o17) != 4:
+    raise SystemExit("current-location indexed EA changed")
+print("DAS zero-store whole-unit layout guard passed")

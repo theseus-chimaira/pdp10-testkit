@@ -151,3 +151,9 @@ tools/derive-pdp6-transfer-price-v1.py	delegated	misc/compat/test-aap-price-tran
 tools/derive-pdp6-callee-blt-price-v18.py	delegated	misc/compat/test-aap-price-callee-blt-v18.sh	Checks callee-save BLT and scalar instruction sequences using the established static timing models.
 tools/derive-pdp6-ea-price-v1.py	delegated	misc/compat/test-aap-price-ea-v1.sh	Checks effective-address stage and whole-instruction timings against the static memory and carry model.
 tools/derive-pdp6-word-price-v1.py	delegated	misc/compat/test-aap-price-word-v2.sh	Checks ordinary word instruction timings using the shared address and memory model.
+tools/derive-gcc-pdp6-packed-pair-v204.py	module-helper	tools/test-gcc-pdp6-packed-element-v204.py	Derived packed-pair regression source generator imported by the registered suite
+tools/gcc-pdp6-ac0-trace-v186.gdb.py	delegated	tools/audit-gcc-pdp6-ac0-provenance-v186.py	GDB provenance observer sourced by registered compiler audit
+tools/gcc-pdp6-derived-trace-v207.gdb.py	delegated	tools/audit-gcc-pdp6-derived-provenance-v207.py	GDB derived-address observer sourced by registered audit
+tools/gcc-pdp6-scalar-trace-v177.gdb.py	delegated	tools/audit-gcc-pdp6-scalar-provenance-v177.py	GDB scalar provenance observer sourced by registered audit
+tools/gcc-pdp6-scalar-trace-v206.gdb.py	delegated	tools/audit-gcc-pdp6-scalar-provenance-v206.py	GDB scalar declaration observer sourced by registered audit
+tools/gen-packed-wide-field-v203.py	delegated	tools/test-gcc-pdp6-packed-wide-v203.py	Versioned wide-field oracle generator checked by registered regression

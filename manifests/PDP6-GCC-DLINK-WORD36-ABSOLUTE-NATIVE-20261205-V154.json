@@ -1,0 +1,78 @@
+{
+  "crt_sha256": "cd5769cddaf49bd66c6c3f043d4734177347d07cbf03d2ed5ebc53a2a3af535d",
+  "deployment_ready": false,
+  "dobj_source_sha256": "df046b65b6bad946180e579229b83162371046f76eb5c6ea7ce3a37384786a1b",
+  "fixture_sha256": "04223c6e241595a4066b8d68b258ce73553626af0f258fec7850d83f12404cd7",
+  "harness_sha256": "2c72c16df3dcce15174fb88b9689c23274bd062d15a41a11a9d41857094cf347",
+  "negative_per_mode": 10,
+  "old_failures_per_mode": 32,
+  "old_source_sha256": "f9fbb20434ab39a3263c766930fda41a2feeba4eec1d02389c75dd0d4dbe190c",
+  "oracle_sha256": {
+    "test-dlink-word36-absolute-v154.py": "bc09d5860acc11ec51830ffe979175bde690d5e97d7a44ab702975960a1c45ae",
+    "test-dobj3-word36-v65f.py": "c57ea64a9efa24f3666fef7a363976b415b5119e5eabae77f698841be7b81be1"
+  },
+  "parent_sha256": "e8d30c9c4e7cc515e05dcebd158e7285f6b3a6fd08063ccf5dd905b7a9a34666",
+  "positive_per_new_mode": 56,
+  "rows": [
+    {
+      "assembly_sha256": [
+        "ba1b5d370c734e5aac146e85d0263d1557be4a532021c4a7170f9205a37308aa",
+        "a3499e67d943d2262ca9994cdf556d7710d4f67cf4ea89941214bc1eeb8950a5",
+        "e8b85d96149b718761a2c17bae00771b3f6012533ec9c6b2826a6d97422e643a"
+      ],
+      "log_sha256": "5c744975117e388f18a5b9ee5e3c1d3fac4e19f3bb6b77a27a13de858566481c",
+      "mode": "opt",
+      "passed": true,
+      "version": "old"
+    },
+    {
+      "assembly_sha256": [
+        "b145f7757617a6c8e463ebc112d11cf27ba69836e5919d9e8874420591eb50d8",
+        "b19b3ce21c6f9fee2c08b19aa8063b2bdbf29499b6fcc337ab9312e8159d677c",
+        "8dbf0f85c44da2fdd931fcb91ab0bcd919e807e0c2f43d5bf79eb2128fd7d53f"
+      ],
+      "log_sha256": "66ad0a289f25776dbe33c5627cabf610a65a8ef9562d6cad09b9cf0b73e1191b",
+      "mode": "noopt",
+      "passed": true,
+      "version": "old"
+    },
+    {
+      "assembly_sha256": [
+        "ba1b5d370c734e5aac146e85d0263d1557be4a532021c4a7170f9205a37308aa",
+        "a3499e67d943d2262ca9994cdf556d7710d4f67cf4ea89941214bc1eeb8950a5",
+        "816e055d39fe10af416063aca8e73db6d1390ef684787582cdee8fd389c2d83a"
+      ],
+      "log_sha256": "e6a3375c9032df205b7f49a3e430e82dd205e025f3f87f8649ed7e2f6453a7c7",
+      "mode": "opt",
+      "passed": true,
+      "version": "new"
+    },
+    {
+      "assembly_sha256": [
+        "b145f7757617a6c8e463ebc112d11cf27ba69836e5919d9e8874420591eb50d8",
+        "b19b3ce21c6f9fee2c08b19aa8063b2bdbf29499b6fcc337ab9312e8159d677c",
+        "25b718d0e0748d7e625d07a81adfa4354e8502fded55c1f801da98ccd9031f0f"
+      ],
+      "log_sha256": "0a3a5244dc97bf293ec0e90c5074bb673cbd7659eb53dca1f48a3723b38748b5",
+      "mode": "noopt",
+      "passed": true,
+      "version": "new"
+    }
+  ],
+  "runtime_sources_sha256": {
+    "memcpy.s": "e74eacda4da672dfc7a4af5262e753924a83efd6c715e7650a50af4e9c9151f4",
+    "memset-v1.s": "eec4b7d4d4b40b649df70a23d3ebc9b3fc1f9929db14ff50fa82f3f4c4164f3c",
+    "stdlib.c": "032754c596b3bdc3de73f0a726539721aaa62acdde67cf15c0e06cd8735c12ee"
+  },
+  "schema": "dlink-word36-absolute-native-v154",
+  "source_complete": false,
+  "source_sha256": "9cc68fb131cd7f100b2c273ba5e647b617e20989376ffb1f0f5d64c631de28bf",
+  "tool_sha256": "53cb2c8165d88c5a24ce891238f3b22b64113dab760a5db00a020c4208b40a81",
+  "tools_sha256": {
+    "das": "0bc84969235ff64ce95f801f586040c22c1b508d604bb1c3f096a86f0db0baf9",
+    "dlink": "af55ad653b8eb579d5bdef45b4acfed39800857d135c5cbea9c567930c7399f8",
+    "kcc": "40b45efa3df376f79cdd03e169d6aea8ee72387c64aec599bc0d5870092da328",
+    "p10run": "a09c578582c66e979a58ae308e7b9a0d881dc6a450a3fab86cfe092f5be1a497",
+    "pdp6": "17c73389d9d30ae64baa996fc8c86810f99e7b1cbe72710030e6d5a26a2ac5a3"
+  }
+}

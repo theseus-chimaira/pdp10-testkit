@@ -109,7 +109,7 @@ def main():
     active = prepare_script_prefix(work,prefix,'gcc')
     env = dict(os.environ,PDP10_PREFIX=str(active),P10PERF_AAP_V2='1')
     libgcc = Path(subprocess.check_output([prefix/'bin/pdp10-dec-none-gcc',
-                       '-print-libgcc-file-name'],env=env,text=True).strip())
+                       '-march=pdp6','-print-libgcc-file-name'],env=env,text=True).strip())
     archives = {'libc':audit.archive(active/'lib/libc.a'), 'libgcc':audit.archive(libgcc)}
     print('Evidence:',work,flush=True)
     for key,a in archives.items():

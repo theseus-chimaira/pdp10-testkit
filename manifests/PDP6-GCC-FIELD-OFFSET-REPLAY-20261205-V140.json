@@ -1,0 +1,1385 @@
+{
+  "cc1_sha256": "631aa1f1881bdbd6f8800ae7c185b6c96a321b09c5477edc6752a6dd1527669d",
+  "fixture_sha256": {
+    "gcc-bitfield-word-displacement-v59x.c": "862b57fdff7b8c46a41033136a7e41aef95525c316fb9192a06fc4ac91fbf21e",
+    "gcc-indexed-bitfield-copy-v59z.c": "33a063353104c51772e97044ffd963d4470780d15ab9613d917b0b6a653ccfae",
+    "gcc-mixed-array-field-address-v1.c": "b8f5da5bbf804e07d5768829fe63ed8102d72b36caf093eeb277474210af2400",
+    "gcc-native-array-field-init-v1.c": "54b76ded17b223f2d5a43e383d722886aca31f6c49b7458f460db6dd0726238f",
+    "gcc-nested-constructors-v60y.c": "bcbf0f6e00d22c04fbcd39495a073f016ffdde91f45df643f4f9acafe179f7b1",
+    "gcc-volatile-indexed-bitfields-v60a.c": "d3028f461b405746259b9ab2d6cd0ebda9442b503fea641d29a9f03455aa7f69",
+    "gcc-wide-bitfield-static-v60b.c": "2965f042eaa981c5ac1bebb07ebf4b5295c5b99ea32ed7b3c5ff44861c987bff",
+    "gcc-wide-bitfield-words-v60b.c": "9c6f79ae9d51bc4f7b0870e50f6e930b483a30167c96fffeb30c38fa21bb06a3",
+    "pdp10-packed-field-readback-v1.c": "5ec2cb01710a99882c5b7d5f8461d98ee0002c39c9c1b16b03a660ae8aca2b90",
+    "pdp10-volatile-short-offset-v1.c": "fed85b731df2c480eed32c1c3c174e6c19ebcb36ab546e63ff20f401495d3c26"
+  },
+  "old_cc1_sha256": "9a2024d36d2edfbd5e7e7626348b899b7f955c16a54b74024d17886ec827f769",
+  "results": [
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "c7eddd2e906415b3ef6a7a5e342353df38ad05d8fb713661b0a757b88562ed0e",
+        "before": "c7eddd2e906415b3ef6a7a5e342353df38ad05d8fb713661b0a757b88562ed0e"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-bitfield-word-displacement-v59x.c",
+      "identical": true,
+      "name": "gcc-bitfield-word-displacement-v59x-71-base-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "595f205e25344f35412c9c93e021a3527b90a66a9eabff113c51e40888d80d00",
+        "before": "595f205e25344f35412c9c93e021a3527b90a66a9eabff113c51e40888d80d00"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-bitfield-word-displacement-v59x.c",
+      "identical": true,
+      "name": "gcc-bitfield-word-displacement-v59x-71-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "c7eddd2e906415b3ef6a7a5e342353df38ad05d8fb713661b0a757b88562ed0e",
+        "before": "c7eddd2e906415b3ef6a7a5e342353df38ad05d8fb713661b0a757b88562ed0e"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-bitfield-word-displacement-v59x.c",
+      "identical": true,
+      "name": "gcc-bitfield-word-displacement-v59x-71-pdp6-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "595f205e25344f35412c9c93e021a3527b90a66a9eabff113c51e40888d80d00",
+        "before": "595f205e25344f35412c9c93e021a3527b90a66a9eabff113c51e40888d80d00"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-bitfield-word-displacement-v59x.c",
+      "identical": true,
+      "name": "gcc-bitfield-word-displacement-v59x-71-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "2babef08ab49669d7f067b498590e16a25e11ce04a2eba414e36a131e6d0e5b3",
+        "before": "2babef08ab49669d7f067b498590e16a25e11ce04a2eba414e36a131e6d0e5b3"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-bitfield-word-displacement-v59x.c",
+      "identical": true,
+      "name": "gcc-bitfield-word-displacement-v59x-72-base-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "a44588ba5b0360697d7b1b0f9d6d62040a07c7293b3b4442b00ac7b702cb185a",
+        "before": "a44588ba5b0360697d7b1b0f9d6d62040a07c7293b3b4442b00ac7b702cb185a"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-bitfield-word-displacement-v59x.c",
+      "identical": true,
+      "name": "gcc-bitfield-word-displacement-v59x-72-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "2babef08ab49669d7f067b498590e16a25e11ce04a2eba414e36a131e6d0e5b3",
+        "before": "2babef08ab49669d7f067b498590e16a25e11ce04a2eba414e36a131e6d0e5b3"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-bitfield-word-displacement-v59x.c",
+      "identical": true,
+      "name": "gcc-bitfield-word-displacement-v59x-72-pdp6-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "a44588ba5b0360697d7b1b0f9d6d62040a07c7293b3b4442b00ac7b702cb185a",
+        "before": "a44588ba5b0360697d7b1b0f9d6d62040a07c7293b3b4442b00ac7b702cb185a"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-bitfield-word-displacement-v59x.c",
+      "identical": true,
+      "name": "gcc-bitfield-word-displacement-v59x-72-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "a1ffa832498ca3483c11354d3c9417edeafb1c0a841332d4731e7f8f5665c949",
+        "before": "a1ffa832498ca3483c11354d3c9417edeafb1c0a841332d4731e7f8f5665c949"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-indexed-bitfield-copy-v59z.c",
+      "identical": true,
+      "name": "gcc-indexed-bitfield-copy-v59z-71-base-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "518c209b65ccde83d6dea9598a3aa949b5735505481022bfbd19c1918fe8b353",
+        "before": "518c209b65ccde83d6dea9598a3aa949b5735505481022bfbd19c1918fe8b353"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-indexed-bitfield-copy-v59z.c",
+      "identical": true,
+      "name": "gcc-indexed-bitfield-copy-v59z-71-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "452d2813283344285647c9d97f4fcba8e9bf1fd6787d210b37927f855ec5dee1",
+        "before": "452d2813283344285647c9d97f4fcba8e9bf1fd6787d210b37927f855ec5dee1"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-indexed-bitfield-copy-v59z.c",
+      "identical": true,
+      "name": "gcc-indexed-bitfield-copy-v59z-71-pdp6-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "82ee8160486feffb99e1bd1ed6ed9f91b4cfb8d0add9c321e76b03685db3ed3c",
+        "before": "82ee8160486feffb99e1bd1ed6ed9f91b4cfb8d0add9c321e76b03685db3ed3c"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-indexed-bitfield-copy-v59z.c",
+      "identical": true,
+      "name": "gcc-indexed-bitfield-copy-v59z-71-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "f90f8af00ba816aed1efd2f9a314e10447359e13300e70d6dfc9fa90cf4222d7",
+        "before": "f90f8af00ba816aed1efd2f9a314e10447359e13300e70d6dfc9fa90cf4222d7"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-indexed-bitfield-copy-v59z.c",
+      "identical": true,
+      "name": "gcc-indexed-bitfield-copy-v59z-72-base-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "9544a7b6bbcdf2a0df306f73e8dd52c99825b0c848e9c94372636f6bc508a09e",
+        "before": "9544a7b6bbcdf2a0df306f73e8dd52c99825b0c848e9c94372636f6bc508a09e"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-indexed-bitfield-copy-v59z.c",
+      "identical": true,
+      "name": "gcc-indexed-bitfield-copy-v59z-72-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "cd3e69dfe32efc21da98dcf588da4ef517c73629a03add17eab0a0faf8648ed7",
+        "before": "cd3e69dfe32efc21da98dcf588da4ef517c73629a03add17eab0a0faf8648ed7"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-indexed-bitfield-copy-v59z.c",
+      "identical": true,
+      "name": "gcc-indexed-bitfield-copy-v59z-72-pdp6-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "6c9f13594a3b590922b7f4db9a38f5c26981e0212a1193f09e451ec50d8c6e3c",
+        "before": "6c9f13594a3b590922b7f4db9a38f5c26981e0212a1193f09e451ec50d8c6e3c"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-indexed-bitfield-copy-v59z.c",
+      "identical": true,
+      "name": "gcc-indexed-bitfield-copy-v59z-72-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "d053688828b8d0040347e5de67829ada7c7b8874f8d062557685db53a28655d5",
+        "before": "d053688828b8d0040347e5de67829ada7c7b8874f8d062557685db53a28655d5"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-mixed-array-field-address-v1.c",
+      "identical": true,
+      "name": "gcc-mixed-array-field-address-v1-71-base-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "75b5f7b2ed25e9c5b62b79d663c5502f21367b01b664548c16afa5207f2db898",
+        "before": "75b5f7b2ed25e9c5b62b79d663c5502f21367b01b664548c16afa5207f2db898"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-mixed-array-field-address-v1.c",
+      "identical": true,
+      "name": "gcc-mixed-array-field-address-v1-71-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "d053688828b8d0040347e5de67829ada7c7b8874f8d062557685db53a28655d5",
+        "before": "d053688828b8d0040347e5de67829ada7c7b8874f8d062557685db53a28655d5"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-mixed-array-field-address-v1.c",
+      "identical": true,
+      "name": "gcc-mixed-array-field-address-v1-71-pdp6-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "75b5f7b2ed25e9c5b62b79d663c5502f21367b01b664548c16afa5207f2db898",
+        "before": "75b5f7b2ed25e9c5b62b79d663c5502f21367b01b664548c16afa5207f2db898"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-mixed-array-field-address-v1.c",
+      "identical": true,
+      "name": "gcc-mixed-array-field-address-v1-71-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "5c8ad7dca9fbd08722a3f8274799faa0a6ed2735e240d1adefe13b224bc30557",
+        "before": "5c8ad7dca9fbd08722a3f8274799faa0a6ed2735e240d1adefe13b224bc30557"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-mixed-array-field-address-v1.c",
+      "identical": true,
+      "name": "gcc-mixed-array-field-address-v1-72-base-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "cd0486efcf09df90971b0e6758c4503bb78317bf6bc5e639c187cd3dd8e3ca94",
+        "before": "cd0486efcf09df90971b0e6758c4503bb78317bf6bc5e639c187cd3dd8e3ca94"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-mixed-array-field-address-v1.c",
+      "identical": true,
+      "name": "gcc-mixed-array-field-address-v1-72-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "5c8ad7dca9fbd08722a3f8274799faa0a6ed2735e240d1adefe13b224bc30557",
+        "before": "5c8ad7dca9fbd08722a3f8274799faa0a6ed2735e240d1adefe13b224bc30557"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-mixed-array-field-address-v1.c",
+      "identical": true,
+      "name": "gcc-mixed-array-field-address-v1-72-pdp6-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "cd0486efcf09df90971b0e6758c4503bb78317bf6bc5e639c187cd3dd8e3ca94",
+        "before": "cd0486efcf09df90971b0e6758c4503bb78317bf6bc5e639c187cd3dd8e3ca94"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-mixed-array-field-address-v1.c",
+      "identical": true,
+      "name": "gcc-mixed-array-field-address-v1-72-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "c906353e9ec5e5264f8fc81d0547f7a8faf7f8bd41704df19f8b2aa284b86127",
+        "before": "c906353e9ec5e5264f8fc81d0547f7a8faf7f8bd41704df19f8b2aa284b86127"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-native-array-field-init-v1.c",
+      "identical": true,
+      "name": "gcc-native-array-field-init-v1-71-base-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "201b54f2a0d5bcf25e9d9e696ee8be20fd1abaca3616a337cfd252f92cf38743",
+        "before": "201b54f2a0d5bcf25e9d9e696ee8be20fd1abaca3616a337cfd252f92cf38743"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-native-array-field-init-v1.c",
+      "identical": true,
+      "name": "gcc-native-array-field-init-v1-71-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "c906353e9ec5e5264f8fc81d0547f7a8faf7f8bd41704df19f8b2aa284b86127",
+        "before": "c906353e9ec5e5264f8fc81d0547f7a8faf7f8bd41704df19f8b2aa284b86127"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-native-array-field-init-v1.c",
+      "identical": true,
+      "name": "gcc-native-array-field-init-v1-71-pdp6-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "201b54f2a0d5bcf25e9d9e696ee8be20fd1abaca3616a337cfd252f92cf38743",
+        "before": "201b54f2a0d5bcf25e9d9e696ee8be20fd1abaca3616a337cfd252f92cf38743"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-native-array-field-init-v1.c",
+      "identical": true,
+      "name": "gcc-native-array-field-init-v1-71-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "f3e6fa15d986509e4b35e06aa49999d9127df1bea4048b1094ae9310cd47c82c",
+        "before": "f3e6fa15d986509e4b35e06aa49999d9127df1bea4048b1094ae9310cd47c82c"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-native-array-field-init-v1.c",
+      "identical": true,
+      "name": "gcc-native-array-field-init-v1-72-base-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "a3d9f94da0e609777f84919f72932529ad916d3e03e6c8fec533893667496cdd",
+        "before": "a3d9f94da0e609777f84919f72932529ad916d3e03e6c8fec533893667496cdd"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-native-array-field-init-v1.c",
+      "identical": true,
+      "name": "gcc-native-array-field-init-v1-72-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "f3e6fa15d986509e4b35e06aa49999d9127df1bea4048b1094ae9310cd47c82c",
+        "before": "f3e6fa15d986509e4b35e06aa49999d9127df1bea4048b1094ae9310cd47c82c"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-native-array-field-init-v1.c",
+      "identical": true,
+      "name": "gcc-native-array-field-init-v1-72-pdp6-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "a3d9f94da0e609777f84919f72932529ad916d3e03e6c8fec533893667496cdd",
+        "before": "a3d9f94da0e609777f84919f72932529ad916d3e03e6c8fec533893667496cdd"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-native-array-field-init-v1.c",
+      "identical": true,
+      "name": "gcc-native-array-field-init-v1-72-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "b89dc19cf041f4f4be6f3891435dc16851f40738c00fd19350755586223a7117",
+        "before": "b89dc19cf041f4f4be6f3891435dc16851f40738c00fd19350755586223a7117"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-nested-constructors-v60y.c",
+      "identical": true,
+      "name": "gcc-nested-constructors-v60y-71-base-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "f5de718bfed434f521394310a26753160094efcb41b6d7fea4c47dfe9e6c84f3",
+        "before": "11981026db8be44f756aab475df18e49f24757734ae3626b34c45358eca6502e"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-nested-constructors-v60y.c",
+      "identical": false,
+      "name": "gcc-nested-constructors-v60y-71-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "3f4d0452eeba1a83bbc7a62ef7be2eabc969da7cf475ff953e20891c52a8d9b5",
+        "before": "3f4d0452eeba1a83bbc7a62ef7be2eabc969da7cf475ff953e20891c52a8d9b5"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-nested-constructors-v60y.c",
+      "identical": true,
+      "name": "gcc-nested-constructors-v60y-71-pdp6-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "9367100539e1b9bfdd559f004dd599cd7958c0d6adc19d3deb27c5e07523dd7d",
+        "before": "f731ba7b548a78ce0522d2f96e828db0516bd99681ab8c6b71c677d9973c53df"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-nested-constructors-v60y.c",
+      "identical": false,
+      "name": "gcc-nested-constructors-v60y-71-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "7aa2c7d25f729a9f0acc93d9a8463d508cb70f2adbf64968f9503d051497bde6",
+        "before": "7aa2c7d25f729a9f0acc93d9a8463d508cb70f2adbf64968f9503d051497bde6"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-nested-constructors-v60y.c",
+      "identical": true,
+      "name": "gcc-nested-constructors-v60y-72-base-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "d8ec940cf398bcd60ee4815ccf9f44f81478ba9d8d9ce5edce188d40dd210b89",
+        "before": "80b2933202de7b72551b5e005dd40159a931950ef8b79a278023353d0e951088"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-nested-constructors-v60y.c",
+      "identical": false,
+      "name": "gcc-nested-constructors-v60y-72-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "2baff06c0b7808e162966470f612e4cbeb63c70a27ada28d1f15cab65276dd7e",
+        "before": "2baff06c0b7808e162966470f612e4cbeb63c70a27ada28d1f15cab65276dd7e"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-nested-constructors-v60y.c",
+      "identical": true,
+      "name": "gcc-nested-constructors-v60y-72-pdp6-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "db67b1fe4cbb03045db6607c11bda524774726d36974c2307bfdaec8619a238e",
+        "before": "fb7966e7de716cb101ee81657a0bc3562b63d0c601797abe9f8a6c2a75be7106"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-nested-constructors-v60y.c",
+      "identical": false,
+      "name": "gcc-nested-constructors-v60y-72-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "e5ef601aee12a6fa2a625705ce3194f09c65c74dab8d98fe381cfc56afdfb3bc",
+        "before": "e5ef601aee12a6fa2a625705ce3194f09c65c74dab8d98fe381cfc56afdfb3bc"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-volatile-indexed-bitfields-v60a.c",
+      "identical": true,
+      "name": "gcc-volatile-indexed-bitfields-v60a-71-base-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "62dff0fe294cc1014ce56d0b743c8dccd3def947a7cbbe1b669b2b77f029fb92",
+        "before": "62dff0fe294cc1014ce56d0b743c8dccd3def947a7cbbe1b669b2b77f029fb92"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-volatile-indexed-bitfields-v60a.c",
+      "identical": true,
+      "name": "gcc-volatile-indexed-bitfields-v60a-71-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "e5ef601aee12a6fa2a625705ce3194f09c65c74dab8d98fe381cfc56afdfb3bc",
+        "before": "e5ef601aee12a6fa2a625705ce3194f09c65c74dab8d98fe381cfc56afdfb3bc"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-volatile-indexed-bitfields-v60a.c",
+      "identical": true,
+      "name": "gcc-volatile-indexed-bitfields-v60a-71-pdp6-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "62dff0fe294cc1014ce56d0b743c8dccd3def947a7cbbe1b669b2b77f029fb92",
+        "before": "62dff0fe294cc1014ce56d0b743c8dccd3def947a7cbbe1b669b2b77f029fb92"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-volatile-indexed-bitfields-v60a.c",
+      "identical": true,
+      "name": "gcc-volatile-indexed-bitfields-v60a-71-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "396c3d1f1aa3652e29fbdf946b30c53408e737ec9a96bb1296ad4d504deab3a7",
+        "before": "396c3d1f1aa3652e29fbdf946b30c53408e737ec9a96bb1296ad4d504deab3a7"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-volatile-indexed-bitfields-v60a.c",
+      "identical": true,
+      "name": "gcc-volatile-indexed-bitfields-v60a-72-base-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "e22d536c9dbcc46c3943842bfab847115425d97d5f4bb7a0a81160b28bf29cbc",
+        "before": "e22d536c9dbcc46c3943842bfab847115425d97d5f4bb7a0a81160b28bf29cbc"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-volatile-indexed-bitfields-v60a.c",
+      "identical": true,
+      "name": "gcc-volatile-indexed-bitfields-v60a-72-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "396c3d1f1aa3652e29fbdf946b30c53408e737ec9a96bb1296ad4d504deab3a7",
+        "before": "396c3d1f1aa3652e29fbdf946b30c53408e737ec9a96bb1296ad4d504deab3a7"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-volatile-indexed-bitfields-v60a.c",
+      "identical": true,
+      "name": "gcc-volatile-indexed-bitfields-v60a-72-pdp6-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "e22d536c9dbcc46c3943842bfab847115425d97d5f4bb7a0a81160b28bf29cbc",
+        "before": "e22d536c9dbcc46c3943842bfab847115425d97d5f4bb7a0a81160b28bf29cbc"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-volatile-indexed-bitfields-v60a.c",
+      "identical": true,
+      "name": "gcc-volatile-indexed-bitfields-v60a-72-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "53d25ca17899138485fc36a976e3ce79ed96d058dc29b7a98ab615f46158765c",
+        "before": "53d25ca17899138485fc36a976e3ce79ed96d058dc29b7a98ab615f46158765c"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-wide-bitfield-static-v60b.c",
+      "identical": true,
+      "name": "gcc-wide-bitfield-static-v60b-71-base-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "d69944dcc0d2fc0b0ce34f6baea7d50e6aae836feb797c661333dd5516dafc43",
+        "before": "d69944dcc0d2fc0b0ce34f6baea7d50e6aae836feb797c661333dd5516dafc43"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-wide-bitfield-static-v60b.c",
+      "identical": true,
+      "name": "gcc-wide-bitfield-static-v60b-71-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "53d25ca17899138485fc36a976e3ce79ed96d058dc29b7a98ab615f46158765c",
+        "before": "53d25ca17899138485fc36a976e3ce79ed96d058dc29b7a98ab615f46158765c"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-wide-bitfield-static-v60b.c",
+      "identical": true,
+      "name": "gcc-wide-bitfield-static-v60b-71-pdp6-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "d69944dcc0d2fc0b0ce34f6baea7d50e6aae836feb797c661333dd5516dafc43",
+        "before": "d69944dcc0d2fc0b0ce34f6baea7d50e6aae836feb797c661333dd5516dafc43"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-wide-bitfield-static-v60b.c",
+      "identical": true,
+      "name": "gcc-wide-bitfield-static-v60b-71-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "4917866d65d3ea32f622d0cf3c3590286346a4327312479d0f733165c7069a07",
+        "before": "4917866d65d3ea32f622d0cf3c3590286346a4327312479d0f733165c7069a07"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-wide-bitfield-static-v60b.c",
+      "identical": true,
+      "name": "gcc-wide-bitfield-static-v60b-72-base-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "339a74b383db9a2c715a4805b9e5a48fc8a7ea8ce57105c6781644c6c3744efb",
+        "before": "339a74b383db9a2c715a4805b9e5a48fc8a7ea8ce57105c6781644c6c3744efb"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-wide-bitfield-static-v60b.c",
+      "identical": true,
+      "name": "gcc-wide-bitfield-static-v60b-72-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "4917866d65d3ea32f622d0cf3c3590286346a4327312479d0f733165c7069a07",
+        "before": "4917866d65d3ea32f622d0cf3c3590286346a4327312479d0f733165c7069a07"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-wide-bitfield-static-v60b.c",
+      "identical": true,
+      "name": "gcc-wide-bitfield-static-v60b-72-pdp6-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "339a74b383db9a2c715a4805b9e5a48fc8a7ea8ce57105c6781644c6c3744efb",
+        "before": "339a74b383db9a2c715a4805b9e5a48fc8a7ea8ce57105c6781644c6c3744efb"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-wide-bitfield-static-v60b.c",
+      "identical": true,
+      "name": "gcc-wide-bitfield-static-v60b-72-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "0911e37fee3708944cd1127ac6894d38fa5bfbd376c20d4331069c392134204f",
+        "before": "0911e37fee3708944cd1127ac6894d38fa5bfbd376c20d4331069c392134204f"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-wide-bitfield-words-v60b.c",
+      "identical": true,
+      "name": "gcc-wide-bitfield-words-v60b-71-base-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "599cdf21097a2dbc563814a3989c5ec89ca710cb2831412ddb63b24ea528e7d3",
+        "before": "bacd948ee3700abea8ddab68db7f66151271ea82fff166352476fc5f55863d64"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-wide-bitfield-words-v60b.c",
+      "identical": false,
+      "name": "gcc-wide-bitfield-words-v60b-71-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "f5e3938db22108af458ab7f6cbe26d28184da859973348190559ebd722db021d",
+        "before": "f5e3938db22108af458ab7f6cbe26d28184da859973348190559ebd722db021d"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-wide-bitfield-words-v60b.c",
+      "identical": true,
+      "name": "gcc-wide-bitfield-words-v60b-71-pdp6-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "599cdf21097a2dbc563814a3989c5ec89ca710cb2831412ddb63b24ea528e7d3",
+        "before": "bacd948ee3700abea8ddab68db7f66151271ea82fff166352476fc5f55863d64"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-wide-bitfield-words-v60b.c",
+      "identical": false,
+      "name": "gcc-wide-bitfield-words-v60b-71-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "25275b6aa35546b7d52f844009de5d9bb2e66fc9a709ce59d854137ee737f09c",
+        "before": "25275b6aa35546b7d52f844009de5d9bb2e66fc9a709ce59d854137ee737f09c"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-wide-bitfield-words-v60b.c",
+      "identical": true,
+      "name": "gcc-wide-bitfield-words-v60b-72-base-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "8953adebb391b5d61b0a5b0f47e13e7d0c3297ad53acf071a0f15fc36c17519e",
+        "before": "c450ecb73b2bc3279241106354909cd7d05e9fcba77ff9ef157ab33a3e382e27"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-wide-bitfield-words-v60b.c",
+      "identical": false,
+      "name": "gcc-wide-bitfield-words-v60b-72-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "c24402c8fc497fc39036cc41dd324e42c9d0599bf20b022de1be4ecb1ed2e3e3",
+        "before": "c24402c8fc497fc39036cc41dd324e42c9d0599bf20b022de1be4ecb1ed2e3e3"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-wide-bitfield-words-v60b.c",
+      "identical": true,
+      "name": "gcc-wide-bitfield-words-v60b-72-pdp6-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "8953adebb391b5d61b0a5b0f47e13e7d0c3297ad53acf071a0f15fc36c17519e",
+        "before": "c450ecb73b2bc3279241106354909cd7d05e9fcba77ff9ef157ab33a3e382e27"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-wide-bitfield-words-v60b.c",
+      "identical": false,
+      "name": "gcc-wide-bitfield-words-v60b-72-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "a175b39e1dc43813f3dce76ef2010ff327dd2b2a77a8e7453d1796aa2679b959",
+        "before": "a175b39e1dc43813f3dce76ef2010ff327dd2b2a77a8e7453d1796aa2679b959"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "pdp10-volatile-short-offset-v1.c",
+      "identical": true,
+      "name": "pdp10-volatile-short-offset-v1-71-base-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "941cebc3ef223feb4d06cc3ddf0263960004c7f45716e1f7595170155d33bb21",
+        "before": "941cebc3ef223feb4d06cc3ddf0263960004c7f45716e1f7595170155d33bb21"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "pdp10-volatile-short-offset-v1.c",
+      "identical": true,
+      "name": "pdp10-volatile-short-offset-v1-71-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "a175b39e1dc43813f3dce76ef2010ff327dd2b2a77a8e7453d1796aa2679b959",
+        "before": "a175b39e1dc43813f3dce76ef2010ff327dd2b2a77a8e7453d1796aa2679b959"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "pdp10-volatile-short-offset-v1.c",
+      "identical": true,
+      "name": "pdp10-volatile-short-offset-v1-71-pdp6-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "941cebc3ef223feb4d06cc3ddf0263960004c7f45716e1f7595170155d33bb21",
+        "before": "941cebc3ef223feb4d06cc3ddf0263960004c7f45716e1f7595170155d33bb21"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "pdp10-volatile-short-offset-v1.c",
+      "identical": true,
+      "name": "pdp10-volatile-short-offset-v1-71-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "8fe799e986bb66d31c4ab63b08aa7c91e0c7a06ebf358b7c6a51097adc01a4bc",
+        "before": "8fe799e986bb66d31c4ab63b08aa7c91e0c7a06ebf358b7c6a51097adc01a4bc"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "pdp10-volatile-short-offset-v1.c",
+      "identical": true,
+      "name": "pdp10-volatile-short-offset-v1-72-base-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "2b49205309c82e713ff72f360e9be764409faa36851b450d88ef42f1ee73b870",
+        "before": "2b49205309c82e713ff72f360e9be764409faa36851b450d88ef42f1ee73b870"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "pdp10-volatile-short-offset-v1.c",
+      "identical": true,
+      "name": "pdp10-volatile-short-offset-v1-72-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "8fe799e986bb66d31c4ab63b08aa7c91e0c7a06ebf358b7c6a51097adc01a4bc",
+        "before": "8fe799e986bb66d31c4ab63b08aa7c91e0c7a06ebf358b7c6a51097adc01a4bc"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "pdp10-volatile-short-offset-v1.c",
+      "identical": true,
+      "name": "pdp10-volatile-short-offset-v1-72-pdp6-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "2b49205309c82e713ff72f360e9be764409faa36851b450d88ef42f1ee73b870",
+        "before": "2b49205309c82e713ff72f360e9be764409faa36851b450d88ef42f1ee73b870"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "pdp10-volatile-short-offset-v1.c",
+      "identical": true,
+      "name": "pdp10-volatile-short-offset-v1-72-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "895d07d8c2aa87d884b7b9f5d5986e3bf3caaacdda3c0b19b63ba4bdc0c826ac",
+        "before": "895d07d8c2aa87d884b7b9f5d5986e3bf3caaacdda3c0b19b63ba4bdc0c826ac"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "pdp10-packed-field-readback-v1.c",
+      "identical": true,
+      "name": "pdp10-packed-field-readback-v1-71-base-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "b458f1f18487a807c565ab01848e3d8a4f82a5ca9e4c13ce51c9c9ba1427e35e",
+        "before": "b458f1f18487a807c565ab01848e3d8a4f82a5ca9e4c13ce51c9c9ba1427e35e"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "pdp10-packed-field-readback-v1.c",
+      "identical": true,
+      "name": "pdp10-packed-field-readback-v1-71-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "895d07d8c2aa87d884b7b9f5d5986e3bf3caaacdda3c0b19b63ba4bdc0c826ac",
+        "before": "895d07d8c2aa87d884b7b9f5d5986e3bf3caaacdda3c0b19b63ba4bdc0c826ac"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "pdp10-packed-field-readback-v1.c",
+      "identical": true,
+      "name": "pdp10-packed-field-readback-v1-71-pdp6-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "b458f1f18487a807c565ab01848e3d8a4f82a5ca9e4c13ce51c9c9ba1427e35e",
+        "before": "b458f1f18487a807c565ab01848e3d8a4f82a5ca9e4c13ce51c9c9ba1427e35e"
+      },
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "pdp10-packed-field-readback-v1.c",
+      "identical": true,
+      "name": "pdp10-packed-field-readback-v1-71-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "5833e6ae68dc41c360d8363b446532e26c489fc0a765b21c6ff97f8edc5b2cc4",
+        "before": "5833e6ae68dc41c360d8363b446532e26c489fc0a765b21c6ff97f8edc5b2cc4"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "pdp10-packed-field-readback-v1.c",
+      "identical": true,
+      "name": "pdp10-packed-field-readback-v1-72-base-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly": {
+        "after": "0a1dae6a54bdfaf3e061b4ea98394dbb65108063d4f7146c83ef4d2320e31c7e",
+        "before": "0a1dae6a54bdfaf3e061b4ea98394dbb65108063d4f7146c83ef4d2320e31c7e"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "pdp10-packed-field-readback-v1.c",
+      "identical": true,
+      "name": "pdp10-packed-field-readback-v1-72-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "5833e6ae68dc41c360d8363b446532e26c489fc0a765b21c6ff97f8edc5b2cc4",
+        "before": "5833e6ae68dc41c360d8363b446532e26c489fc0a765b21c6ff97f8edc5b2cc4"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "pdp10-packed-field-readback-v1.c",
+      "identical": true,
+      "name": "pdp10-packed-field-readback-v1-72-pdp6-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly": {
+        "after": "0a1dae6a54bdfaf3e061b4ea98394dbb65108063d4f7146c83ef4d2320e31c7e",
+        "before": "0a1dae6a54bdfaf3e061b4ea98394dbb65108063d4f7146c83ef4d2320e31c7e"
+      },
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "pdp10-packed-field-readback-v1.c",
+      "identical": true,
+      "name": "pdp10-packed-field-readback-v1-72-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    }
+  ],
+  "schema": "gcc-pdp6-field-offset-v140",
+  "support_sha256": {
+    "abort-v1.s": "bcb80573d72a67a8d9533bc6ae34f7c2f67978e88cf8a977242974967eb8b664",
+    "crt0-upstream-v1.s": "fceee2e5cf975594417e0b471e366b4ac3f1b079c46ee637028d971f79b61041",
+    "exit-v1.s": "e80999fc219de86b289998ab3402607ab8784670053cd40ec4e7dbbe2a216bf4"
+  },
+  "test_sha256": "e41cc4df01a920f6e4c9bf4ebe6eadb0b6212ab774da281e4e1447a1b32a380f"
+}

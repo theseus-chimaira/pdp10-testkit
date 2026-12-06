@@ -1,0 +1,5413 @@
+{
+  "cc1_sha256": "3281f1a8a6a818ca66c824d80ec08303812bfc1dc9d4bf6637c1f1d2ea049e1b",
+  "changed_definition": {
+    "alternatives": [
+      {
+        "constraints": {
+          "0": "=&x",
+          "1": "rm",
+          "2": "r"
+        },
+        "id": "define_insn:*ADJBP_noKL10up_dynamic/alt0",
+        "index": 0,
+        "template": "move %0,%1\\;push 17,0\\;move 0,%2\\;jumpg 0,.+30\\;jumpe 0,.+31\\;push 17,0\\;push 17,%0\\;ldb 0,[POINT 6,%0,11]\\;ldb %0,[POINT 6,%0,5]\\;add %0,0\\;add %0,0\\;caig %0,044\\;jrst .+10\\;sub %0,0\\;caml %0,0\\;jrst .-2\\;hrrz 0,(17)\\;subi 0,1\\;hrrm 0,(17)\\;jrst .+2\\;sub %0,0\\;dpb %0,[POINT 6,(17),5]\\;pop 17,%0\\;aosge (17)\\;jrst .-22\\;pop 17,0\\;jrst .+3\\;ibp %0\\;sojg 0,.-1\\;pop 17,0"
+      },
+      {
+        "constraints": {
+          "0": "&x",
+          "1": "i",
+          "2": "r"
+        },
+        "id": "define_insn:*ADJBP_noKL10up_dynamic/alt1",
+        "index": 1,
+        "template": "move %0,[%1]\\;push 17,0\\;move 0,%2\\;jumpg 0,.+30\\;jumpe 0,.+31\\;push 17,0\\;push 17,%0\\;ldb 0,[POINT 6,%0,11]\\;ldb %0,[POINT 6,%0,5]\\;add %0,0\\;add %0,0\\;caig %0,044\\;jrst .+10\\;sub %0,0\\;caml %0,0\\;jrst .-2\\;hrrz 0,(17)\\;subi 0,1\\;hrrm 0,(17)\\;jrst .+2\\;sub %0,0\\;dpb %0,[POINT 6,(17),5]\\;pop 17,%0\\;aosge (17)\\;jrst .-22\\;pop 17,0\\;jrst .+3\\;ibp %0\\;sojg 0,.-1\\;pop 17,0"
+      }
+    ],
+    "id": "define_insn:*ADJBP_noKL10up_dynamic",
+    "new_sha256": "ff141d1691c2ee8eedf8bee04e1a3fd604d546f55e85018078a07de1d81b1dca",
+    "old_sha256": "62bca90b6e449841800f88973468b35744f4b666d1f55e66c52224d5c72ec30e",
+    "replacement": [
+      {
+        "alternative": 0,
+        "execution_paths": [
+          "positive IBP loop",
+          "zero no adjustment",
+          "negative P/S predecessor loop"
+        ],
+        "sequence": [
+          {
+            "literals": [],
+            "mnemonic": "MOVE",
+            "text": "move %0,%1"
+          },
+          {
+            "literals": [],
+            "mnemonic": "PUSH",
+            "text": "push 17,0"
+          },
+          {
+            "literals": [],
+            "mnemonic": "MOVE",
+            "text": "move 0,%2"
+          },
+          {
+            "literals": [],
+            "mnemonic": "JUMPG",
+            "text": "jumpg 0,.+30"
+          },
+          {
+            "literals": [],
+            "mnemonic": "JUMPE",
+            "text": "jumpe 0,.+31"
+          },
+          {
+            "literals": [],
+            "mnemonic": "PUSH",
+            "text": "push 17,0"
+          },
+          {
+            "literals": [],
+            "mnemonic": "PUSH",
+            "text": "push 17,%0"
+          },
+          {
+            "literals": [
+              {
+                "kind": "byte-pointer-data",
+                "text": "POINT 6,%0,11"
+              }
+            ],
+            "mnemonic": "LDB",
+            "text": "ldb 0,[POINT 6,%0,11]"
+          },
+          {
+            "literals": [
+              {
+                "kind": "byte-pointer-data",
+                "text": "POINT 6,%0,5"
+              }
+            ],
+            "mnemonic": "LDB",
+            "text": "ldb %0,[POINT 6,%0,5]"
+          },
+          {
+            "literals": [],
+            "mnemonic": "ADD",
+            "text": "add %0,0"
+          },
+          {
+            "literals": [],
+            "mnemonic": "ADD",
+            "text": "add %0,0"
+          },
+          {
+            "literals": [],
+            "mnemonic": "CAIG",
+            "text": "caig %0,044"
+          },
+          {
+            "literals": [],
+            "mnemonic": "JRST",
+            "text": "jrst .+10"
+          },
+          {
+            "literals": [],
+            "mnemonic": "SUB",
+            "text": "sub %0,0"
+          },
+          {
+            "literals": [],
+            "mnemonic": "CAML",
+            "text": "caml %0,0"
+          },
+          {
+            "literals": [],
+            "mnemonic": "JRST",
+            "text": "jrst .-2"
+          },
+          {
+            "literals": [],
+            "mnemonic": "HRRZ",
+            "text": "hrrz 0,(17)"
+          },
+          {
+            "literals": [],
+            "mnemonic": "SUBI",
+            "text": "subi 0,1"
+          },
+          {
+            "literals": [],
+            "mnemonic": "HRRM",
+            "text": "hrrm 0,(17)"
+          },
+          {
+            "literals": [],
+            "mnemonic": "JRST",
+            "text": "jrst .+2"
+          },
+          {
+            "literals": [],
+            "mnemonic": "SUB",
+            "text": "sub %0,0"
+          },
+          {
+            "literals": [
+              {
+                "kind": "byte-pointer-data",
+                "text": "POINT 6,(17),5"
+              }
+            ],
+            "mnemonic": "DPB",
+            "text": "dpb %0,[POINT 6,(17),5]"
+          },
+          {
+            "literals": [],
+            "mnemonic": "POP",
+            "text": "pop 17,%0"
+          },
+          {
+            "literals": [],
+            "mnemonic": "AOSGE",
+            "text": "aosge (17)"
+          },
+          {
+            "literals": [],
+            "mnemonic": "JRST",
+            "text": "jrst .-22"
+          },
+          {
+            "literals": [],
+            "mnemonic": "POP",
+            "text": "pop 17,0"
+          },
+          {
+            "literals": [],
+            "mnemonic": "JRST",
+            "text": "jrst .+3"
+          },
+          {
+            "literals": [],
+            "mnemonic": "IBP",
+            "text": "ibp %0"
+          },
+          {
+            "literals": [],
+            "mnemonic": "SOJG",
+            "text": "sojg 0,.-1"
+          },
+          {
+            "literals": [],
+            "mnemonic": "POP",
+            "text": "pop 17,0"
+          }
+        ]
+      },
+      {
+        "alternative": 1,
+        "execution_paths": [
+          "positive IBP loop",
+          "zero no adjustment",
+          "negative P/S predecessor loop"
+        ],
+        "sequence": [
+          {
+            "literals": [
+              {
+                "kind": "operand-value",
+                "text": "%1"
+              }
+            ],
+            "mnemonic": "MOVE",
+            "text": "move %0,[%1]"
+          },
+          {
+            "literals": [],
+            "mnemonic": "PUSH",
+            "text": "push 17,0"
+          },
+          {
+            "literals": [],
+            "mnemonic": "MOVE",
+            "text": "move 0,%2"
+          },
+          {
+            "literals": [],
+            "mnemonic": "JUMPG",
+            "text": "jumpg 0,.+30"
+          },
+          {
+            "literals": [],
+            "mnemonic": "JUMPE",
+            "text": "jumpe 0,.+31"
+          },
+          {
+            "literals": [],
+            "mnemonic": "PUSH",
+            "text": "push 17,0"
+          },
+          {
+            "literals": [],
+            "mnemonic": "PUSH",
+            "text": "push 17,%0"
+          },
+          {
+            "literals": [
+              {
+                "kind": "byte-pointer-data",
+                "text": "POINT 6,%0,11"
+              }
+            ],
+            "mnemonic": "LDB",
+            "text": "ldb 0,[POINT 6,%0,11]"
+          },
+          {
+            "literals": [
+              {
+                "kind": "byte-pointer-data",
+                "text": "POINT 6,%0,5"
+              }
+            ],
+            "mnemonic": "LDB",
+            "text": "ldb %0,[POINT 6,%0,5]"
+          },
+          {
+            "literals": [],
+            "mnemonic": "ADD",
+            "text": "add %0,0"
+          },
+          {
+            "literals": [],
+            "mnemonic": "ADD",
+            "text": "add %0,0"
+          },
+          {
+            "literals": [],
+            "mnemonic": "CAIG",
+            "text": "caig %0,044"
+          },
+          {
+            "literals": [],
+            "mnemonic": "JRST",
+            "text": "jrst .+10"
+          },
+          {
+            "literals": [],
+            "mnemonic": "SUB",
+            "text": "sub %0,0"
+          },
+          {
+            "literals": [],
+            "mnemonic": "CAML",
+            "text": "caml %0,0"
+          },
+          {
+            "literals": [],
+            "mnemonic": "JRST",
+            "text": "jrst .-2"
+          },
+          {
+            "literals": [],
+            "mnemonic": "HRRZ",
+            "text": "hrrz 0,(17)"
+          },
+          {
+            "literals": [],
+            "mnemonic": "SUBI",
+            "text": "subi 0,1"
+          },
+          {
+            "literals": [],
+            "mnemonic": "HRRM",
+            "text": "hrrm 0,(17)"
+          },
+          {
+            "literals": [],
+            "mnemonic": "JRST",
+            "text": "jrst .+2"
+          },
+          {
+            "literals": [],
+            "mnemonic": "SUB",
+            "text": "sub %0,0"
+          },
+          {
+            "literals": [
+              {
+                "kind": "byte-pointer-data",
+                "text": "POINT 6,(17),5"
+              }
+            ],
+            "mnemonic": "DPB",
+            "text": "dpb %0,[POINT 6,(17),5]"
+          },
+          {
+            "literals": [],
+            "mnemonic": "POP",
+            "text": "pop 17,%0"
+          },
+          {
+            "literals": [],
+            "mnemonic": "AOSGE",
+            "text": "aosge (17)"
+          },
+          {
+            "literals": [],
+            "mnemonic": "JRST",
+            "text": "jrst .-22"
+          },
+          {
+            "literals": [],
+            "mnemonic": "POP",
+            "text": "pop 17,0"
+          },
+          {
+            "literals": [],
+            "mnemonic": "JRST",
+            "text": "jrst .+3"
+          },
+          {
+            "literals": [],
+            "mnemonic": "IBP",
+            "text": "ibp %0"
+          },
+          {
+            "literals": [],
+            "mnemonic": "SOJG",
+            "text": "sojg 0,.-1"
+          },
+          {
+            "literals": [],
+            "mnemonic": "POP",
+            "text": "pop 17,0"
+          }
+        ]
+      }
+    ]
+  },
+  "constant_replay_sha256": "c962aedee6eed177e153ecb147ef2c414d1070b0f56f6fc13bea08c06aabbc20",
+  "control_replay_sha256": "7161c279e14251b5069624d819ddcca1060405f31abf05e55b3595746fb045dd",
+  "deployment_ready": false,
+  "dynamic_paths": 189,
+  "dynamic_roots": 119,
+  "encoder_probe": {
+    "count": 73,
+    "object_sha256": "e6d06c975611f99524bec8f136e246f060daa4932870a9ef990613a75ff5df40",
+    "source_sha256": "398cf202de9a651991a3d2a024b8abb5a6000a33ee0e6971497a38d3b682a41a",
+    "words": {
+      "ADD": "270040000200",
+      "ADDI": "271040000200",
+      "AOJA": "344040000200",
+      "AOJE": "342040000200",
+      "AOJG": "347040000200",
+      "AOJGE": "345040000200",
+      "AOJL": "341040000200",
+      "AOJLE": "343040000200",
+      "AOJN": "346040000200",
+      "AOSE": "352040000200",
+      "AOSG": "357040000200",
+      "AOSGE": "355040000200",
+      "AOSL": "351040000200",
+      "AOSLE": "353040000200",
+      "AOSN": "356040000200",
+      "CAIE": "302040000200",
+      "CAIG": "307040000200",
+      "CAIGE": "305040000200",
+      "CAIL": "301040000200",
+      "CAILE": "303040000200",
+      "CAIN": "306040000200",
+      "CAME": "312040000200",
+      "CAMG": "317040000200",
+      "CAMGE": "315040000200",
+      "CAML": "311040000200",
+      "CAMLE": "313040000200",
+      "CAMN": "316040000200",
+      "DPB": "137040000200",
+      "HRRM": "542040000200",
+      "HRRZ": "550040000200",
+      "IBP": "133040000200",
+      "JRST": "254040000200",
+      "JUMPE": "322040000200",
+      "JUMPG": "327040000200",
+      "JUMPGE": "325040000200",
+      "JUMPL": "321040000200",
+      "JUMPLE": "323040000200",
+      "JUMPN": "326040000200",
+      "LDB": "135040000200",
+      "MOVE": "200040000200",
+      "MOVEM": "202040000200",
+      "POP": "262040000200",
+      "PUSH": "261040000200",
+      "SKIPE": "332040000200",
+      "SKIPG": "337040000200",
+      "SKIPGE": "335040000200",
+      "SKIPL": "331040000200",
+      "SKIPLE": "333040000200",
+      "SKIPN": "336040000200",
+      "SOJA": "364040000200",
+      "SOJE": "362040000200",
+      "SOJG": "367040000200",
+      "SOJGE": "365040000200",
+      "SOJL": "361040000200",
+      "SOJLE": "363040000200",
+      "SOJN": "366040000200",
+      "SOSE": "372040000200",
+      "SOSG": "377040000200",
+      "SOSGE": "375040000200",
+      "SOSL": "371040000200",
+      "SOSLE": "373040000200",
+      "SOSN": "376040000200",
+      "SUB": "274040000200",
+      "SUBI": "275040000200",
+      "TDNE": "612040000200",
+      "TDNN": "616040000200",
+      "TLNE": "603040000200",
+      "TLNN": "607040000200",
+      "TLZE": "623040000200",
+      "TLZN": "627040000200",
+      "TRNA": "604040000200",
+      "TRNE": "602040000200",
+      "TRNN": "606040000200"
+    }
+  },
+  "generated_emit_sha256": "c21a3f6ccb50cf4ee54cb67e3e2a68f9f47f02188eb2d5e1331a3c620a65ba82",
+  "generated_output_sha256": "60e4d1ff6cbded516fb86fc345e265d9c678fa9fe4e63f6cbe21b104c12b8b3f",
+  "helpers": {
+    "pdp10_output_cbranch": {
+      "body": "pdp10_output_cbranch (insn, ops, alternative, float_p)\n     rtx insn;\n     rtx *ops;\n     int alternative;\n     int float_p;\n{\n  static const char *const si_asms[] =\n  { \"jump%3 %1,%F0\",\n    \"skip%3 %@%1\",\n    \"cai%3 %1,%2\",\n    \"cam%3 %1,[%X2]\",\n    \"cam%3 %1,%2\" };\n  static const char *const sf_asms[] =\n  { \"jump%3 %1,%F0\",\n    \"skip%3 %@%1\",\n    \"cai%3 %1,%2\",\n    \"cam%3 %1,[%2]\",\n    \"cam%3 %1,%2\" };\n  rtx operands[4];\n  const char *const *asms;\n\n  memcpy (operands, ops, sizeof operands);\n\n  if (alternative != 0)\n    pdp10_remove_unnecessary_label (insn, operands[0]);\n\n  asms = float_p ? sf_asms : si_asms;\n\n  /* In unextended mode a plain symbol plus a small word offset fits in\n     CAI's 18-bit immediate field.  A PDP-10 byte-pointer constant does not:\n     its P/S selector occupies the left half, and forcing such a CONST into\n     CAI silently discards those bits.  Keep byte-pointer and other wide\n     symbolic constants on the CAM-through-literal path.  */\n  if (!float_p && alternative == 3 && !TARGET_EXTENDED\n      && GET_CODE (operands[2]) == CONST)\n    {\n      rtx x = XEXP (operands[2], 0);\n      if (GET_CODE (x) == PLUS\n          && ((GET_CODE (XEXP (x, 0)) == SYMBOL_REF\n               && GET_CODE (XEXP (x, 1)) == CONST_INT\n               && pdp10_const_ok_for_letter_p (INTVAL (XEXP (x, 1)), 'I'))\n              || (GET_CODE (XEXP (x, 1)) == SYMBOL_REF\n                  && GET_CODE (XEXP (x, 0)) == CONST_INT\n                  && pdp10_const_ok_for_letter_p (INTVAL (XEXP (x, 0)), 'I'))))\n        alternative = 2;\n    }\n\n  if (get_attr_length (insn) == 1)\n    return asms[alternative];\n\n  operands[3] = gen_rtx_fmt_ee (reverse_condition (GET_CODE (operands[3])),\n                                VOIDmode, NULL_RTX, NULL_RTX);\n  output_asm_insn (asms[alternative], operands);\n  return pdp10_output_jrst (operands[0]);\n}",
+      "body_sha256": "800a5ca191beb9514cb2f2c48218624b4a2d81ab336014702559ebbd7f7122f3",
+      "branches": [
+        {
+          "condition": "float_p=0, selected alternative=0, length=1",
+          "continuation": null,
+          "id": "pdp10_output_cbranch/branch0",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPL",
+                  "opcode": "321"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPE",
+                  "opcode": "322"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPLE",
+                  "opcode": "323"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPGE",
+                  "opcode": "325"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPN",
+                  "opcode": "326"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPG",
+                  "opcode": "327"
+                }
+              ],
+              "family": "template:e78cee983b557608db34",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "JUMP%3",
+              "operand_printers": [
+                "%1",
+                "%F0"
+              ],
+              "operand_template": "%1,%F0",
+              "text": "jump%3 %1,%F0"
+            }
+          ],
+          "template_indexes": [
+            0
+          ]
+        },
+        {
+          "condition": "float_p=0, selected alternative=1, length=1",
+          "continuation": null,
+          "id": "pdp10_output_cbranch/branch1",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPL",
+                  "opcode": "331"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPE",
+                  "opcode": "332"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPLE",
+                  "opcode": "333"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPGE",
+                  "opcode": "335"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPN",
+                  "opcode": "336"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPG",
+                  "opcode": "337"
+                }
+              ],
+              "family": "template:7821607bfb5c58c4fb7a",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "SKIP%3",
+              "operand_printers": [
+                "%@",
+                "%1"
+              ],
+              "operand_template": "%@%1",
+              "text": "skip%3 %@%1"
+            }
+          ],
+          "template_indexes": [
+            1
+          ]
+        },
+        {
+          "condition": "float_p=0, selected alternative=1, length=2; reverse condition",
+          "continuation": "pdp10_output_jrst",
+          "id": "pdp10_output_cbranch/branch2",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPL",
+                  "opcode": "331"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPE",
+                  "opcode": "332"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPLE",
+                  "opcode": "333"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPGE",
+                  "opcode": "335"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPN",
+                  "opcode": "336"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPG",
+                  "opcode": "337"
+                }
+              ],
+              "family": "template:7821607bfb5c58c4fb7a",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "SKIP%3",
+              "operand_printers": [
+                "%@",
+                "%1"
+              ],
+              "operand_template": "%@%1",
+              "text": "skip%3 %@%1"
+            }
+          ],
+          "template_indexes": [
+            1
+          ]
+        },
+        {
+          "condition": "float_p=0, selected alternative=2, length=1",
+          "continuation": null,
+          "id": "pdp10_output_cbranch/branch3",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIL",
+                  "opcode": "301"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIE",
+                  "opcode": "302"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAILE",
+                  "opcode": "303"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIGE",
+                  "opcode": "305"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIN",
+                  "opcode": "306"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIG",
+                  "opcode": "307"
+                }
+              ],
+              "family": "template:85bb63df49831a36d42b",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "CAI%3",
+              "operand_printers": [
+                "%1",
+                "%2"
+              ],
+              "operand_template": "%1,%2",
+              "text": "cai%3 %1,%2"
+            }
+          ],
+          "template_indexes": [
+            2
+          ]
+        },
+        {
+          "condition": "float_p=0, selected alternative=2, length=2; reverse condition",
+          "continuation": "pdp10_output_jrst",
+          "id": "pdp10_output_cbranch/branch4",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIL",
+                  "opcode": "301"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIE",
+                  "opcode": "302"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAILE",
+                  "opcode": "303"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIGE",
+                  "opcode": "305"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIN",
+                  "opcode": "306"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIG",
+                  "opcode": "307"
+                }
+              ],
+              "family": "template:85bb63df49831a36d42b",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "CAI%3",
+              "operand_printers": [
+                "%1",
+                "%2"
+              ],
+              "operand_template": "%1,%2",
+              "text": "cai%3 %1,%2"
+            }
+          ],
+          "template_indexes": [
+            2
+          ]
+        },
+        {
+          "condition": "float_p=0, selected alternative=3, length=1",
+          "continuation": null,
+          "id": "pdp10_output_cbranch/branch5",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAML",
+                  "opcode": "311"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAME",
+                  "opcode": "312"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAMLE",
+                  "opcode": "313"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAMGE",
+                  "opcode": "315"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAMN",
+                  "opcode": "316"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAMG",
+                  "opcode": "317"
+                }
+              ],
+              "family": "template:76c6c3b607fd947f7d15",
+              "kind": "instruction",
+              "literals": [
+                {
+                  "kind": "operand-value",
+                  "text": "%X2"
+                }
+              ],
+              "mnemonic": "CAM%3",
+              "operand_printers": [
+                "%1",
+                "%X2"
+              ],
+              "operand_template": "%1,[%X2]",
+              "text": "cam%3 %1,[%X2]"
+            }
+          ],
+          "template_indexes": [
+            3
+          ]
+        },
+        {
+          "condition": "float_p=0, selected alternative=3, length=2; reverse condition",
+          "continuation": "pdp10_output_jrst",
+          "id": "pdp10_output_cbranch/branch6",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAML",
+                  "opcode": "311"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAME",
+                  "opcode": "312"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAMLE",
+                  "opcode": "313"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAMGE",
+                  "opcode": "315"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAMN",
+                  "opcode": "316"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAMG",
+                  "opcode": "317"
+                }
+              ],
+              "family": "template:76c6c3b607fd947f7d15",
+              "kind": "instruction",
+              "literals": [
+                {
+                  "kind": "operand-value",
+                  "text": "%X2"
+                }
+              ],
+              "mnemonic": "CAM%3",
+              "operand_printers": [
+                "%1",
+                "%X2"
+              ],
+              "operand_template": "%1,[%X2]",
+              "text": "cam%3 %1,[%X2]"
+            }
+          ],
+          "template_indexes": [
+            3
+          ]
+        },
+        {
+          "condition": "float_p=0, selected alternative=4, length=1",
+          "continuation": null,
+          "id": "pdp10_output_cbranch/branch7",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAML",
+                  "opcode": "311"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAME",
+                  "opcode": "312"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAMLE",
+                  "opcode": "313"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAMGE",
+                  "opcode": "315"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAMN",
+                  "opcode": "316"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAMG",
+                  "opcode": "317"
+                }
+              ],
+              "family": "template:5449e8600b31839ee36d",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "CAM%3",
+              "operand_printers": [
+                "%1",
+                "%2"
+              ],
+              "operand_template": "%1,%2",
+              "text": "cam%3 %1,%2"
+            }
+          ],
+          "template_indexes": [
+            4
+          ]
+        },
+        {
+          "condition": "float_p=0, selected alternative=4, length=2; reverse condition",
+          "continuation": "pdp10_output_jrst",
+          "id": "pdp10_output_cbranch/branch8",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAML",
+                  "opcode": "311"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAME",
+                  "opcode": "312"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAMLE",
+                  "opcode": "313"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAMGE",
+                  "opcode": "315"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAMN",
+                  "opcode": "316"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAMG",
+                  "opcode": "317"
+                }
+              ],
+              "family": "template:5449e8600b31839ee36d",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "CAM%3",
+              "operand_printers": [
+                "%1",
+                "%2"
+              ],
+              "operand_template": "%1,%2",
+              "text": "cam%3 %1,%2"
+            }
+          ],
+          "template_indexes": [
+            4
+          ]
+        },
+        {
+          "condition": "float_p=1, selected alternative=0, length=1",
+          "continuation": null,
+          "id": "pdp10_output_cbranch/branch9",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPL",
+                  "opcode": "321"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPE",
+                  "opcode": "322"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPLE",
+                  "opcode": "323"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPGE",
+                  "opcode": "325"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPN",
+                  "opcode": "326"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPG",
+                  "opcode": "327"
+                }
+              ],
+              "family": "template:e78cee983b557608db34",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "JUMP%3",
+              "operand_printers": [
+                "%1",
+                "%F0"
+              ],
+              "operand_template": "%1,%F0",
+              "text": "jump%3 %1,%F0"
+            }
+          ],
+          "template_indexes": [
+            5
+          ]
+        },
+        {
+          "condition": "float_p=1, selected alternative=1, length=1",
+          "continuation": null,
+          "id": "pdp10_output_cbranch/branch10",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPL",
+                  "opcode": "331"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPE",
+                  "opcode": "332"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPLE",
+                  "opcode": "333"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPGE",
+                  "opcode": "335"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPN",
+                  "opcode": "336"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPG",
+                  "opcode": "337"
+                }
+              ],
+              "family": "template:7821607bfb5c58c4fb7a",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "SKIP%3",
+              "operand_printers": [
+                "%@",
+                "%1"
+              ],
+              "operand_template": "%@%1",
+              "text": "skip%3 %@%1"
+            }
+          ],
+          "template_indexes": [
+            6
+          ]
+        },
+        {
+          "condition": "float_p=1, selected alternative=1, length=2; reverse condition",
+          "continuation": "pdp10_output_jrst",
+          "id": "pdp10_output_cbranch/branch11",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPL",
+                  "opcode": "331"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPE",
+                  "opcode": "332"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPLE",
+                  "opcode": "333"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPGE",
+                  "opcode": "335"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPN",
+                  "opcode": "336"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPG",
+                  "opcode": "337"
+                }
+              ],
+              "family": "template:7821607bfb5c58c4fb7a",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "SKIP%3",
+              "operand_printers": [
+                "%@",
+                "%1"
+              ],
+              "operand_template": "%@%1",
+              "text": "skip%3 %@%1"
+            }
+          ],
+          "template_indexes": [
+            6
+          ]
+        },
+        {
+          "condition": "float_p=1, selected alternative=2, length=1",
+          "continuation": null,
+          "id": "pdp10_output_cbranch/branch12",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIL",
+                  "opcode": "301"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIE",
+                  "opcode": "302"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAILE",
+                  "opcode": "303"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIGE",
+                  "opcode": "305"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIN",
+                  "opcode": "306"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIG",
+                  "opcode": "307"
+                }
+              ],
+              "family": "template:85bb63df49831a36d42b",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "CAI%3",
+              "operand_printers": [
+                "%1",
+                "%2"
+              ],
+              "operand_template": "%1,%2",
+              "text": "cai%3 %1,%2"
+            }
+          ],
+          "template_indexes": [
+            7
+          ]
+        },
+        {
+          "condition": "float_p=1, selected alternative=2, length=2; reverse condition",
+          "continuation": "pdp10_output_jrst",
+          "id": "pdp10_output_cbranch/branch13",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIL",
+                  "opcode": "301"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIE",
+                  "opcode": "302"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAILE",
+                  "opcode": "303"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIGE",
+                  "opcode": "305"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIN",
+                  "opcode": "306"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIG",
+                  "opcode": "307"
+                }
+              ],
+              "family": "template:85bb63df49831a36d42b",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "CAI%3",
+              "operand_printers": [
+                "%1",
+                "%2"
+              ],
+              "operand_template": "%1,%2",
+              "text": "cai%3 %1,%2"
+            }
+          ],
+          "template_indexes": [
+            7
+          ]
+        },
+        {
+          "condition": "float_p=1, selected alternative=3, length=1",
+          "continuation": null,
+          "id": "pdp10_output_cbranch/branch14",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAML",
+                  "opcode": "311"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAME",
+                  "opcode": "312"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAMLE",
+                  "opcode": "313"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAMGE",
+                  "opcode": "315"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAMN",
+                  "opcode": "316"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAMG",
+                  "opcode": "317"
+                }
+              ],
+              "family": "template:f95f18dd66eae37d41f2",
+              "kind": "instruction",
+              "literals": [
+                {
+                  "kind": "operand-value",
+                  "text": "%2"
+                }
+              ],
+              "mnemonic": "CAM%3",
+              "operand_printers": [
+                "%1",
+                "%2"
+              ],
+              "operand_template": "%1,[%2]",
+              "text": "cam%3 %1,[%2]"
+            }
+          ],
+          "template_indexes": [
+            8
+          ]
+        },
+        {
+          "condition": "float_p=1, selected alternative=3, length=2; reverse condition",
+          "continuation": "pdp10_output_jrst",
+          "id": "pdp10_output_cbranch/branch15",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAML",
+                  "opcode": "311"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAME",
+                  "opcode": "312"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAMLE",
+                  "opcode": "313"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAMGE",
+                  "opcode": "315"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAMN",
+                  "opcode": "316"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAMG",
+                  "opcode": "317"
+                }
+              ],
+              "family": "template:f95f18dd66eae37d41f2",
+              "kind": "instruction",
+              "literals": [
+                {
+                  "kind": "operand-value",
+                  "text": "%2"
+                }
+              ],
+              "mnemonic": "CAM%3",
+              "operand_printers": [
+                "%1",
+                "%2"
+              ],
+              "operand_template": "%1,[%2]",
+              "text": "cam%3 %1,[%2]"
+            }
+          ],
+          "template_indexes": [
+            8
+          ]
+        },
+        {
+          "condition": "float_p=1, selected alternative=4, length=1",
+          "continuation": null,
+          "id": "pdp10_output_cbranch/branch16",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAML",
+                  "opcode": "311"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAME",
+                  "opcode": "312"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAMLE",
+                  "opcode": "313"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAMGE",
+                  "opcode": "315"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAMN",
+                  "opcode": "316"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAMG",
+                  "opcode": "317"
+                }
+              ],
+              "family": "template:5449e8600b31839ee36d",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "CAM%3",
+              "operand_printers": [
+                "%1",
+                "%2"
+              ],
+              "operand_template": "%1,%2",
+              "text": "cam%3 %1,%2"
+            }
+          ],
+          "template_indexes": [
+            9
+          ]
+        },
+        {
+          "condition": "float_p=1, selected alternative=4, length=2; reverse condition",
+          "continuation": "pdp10_output_jrst",
+          "id": "pdp10_output_cbranch/branch17",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAML",
+                  "opcode": "311"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAME",
+                  "opcode": "312"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAMLE",
+                  "opcode": "313"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAMGE",
+                  "opcode": "315"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAMN",
+                  "opcode": "316"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAMG",
+                  "opcode": "317"
+                }
+              ],
+              "family": "template:5449e8600b31839ee36d",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "CAM%3",
+              "operand_printers": [
+                "%1",
+                "%2"
+              ],
+              "operand_template": "%1,%2",
+              "text": "cam%3 %1,%2"
+            }
+          ],
+          "template_indexes": [
+            9
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "arguments": "insn, ops, alternative, float_p",
+          "function": "pdp10_output_cbranch",
+          "line": 1
+        },
+        {
+          "arguments": "insn, operands[0]",
+          "function": "pdp10_remove_unnecessary_label",
+          "line": 25
+        },
+        {
+          "arguments": "INTVAL (XEXP (x, 1)), 'I'",
+          "function": "pdp10_const_ok_for_letter_p",
+          "line": 41
+        },
+        {
+          "arguments": "INTVAL (XEXP (x, 0)), 'I'",
+          "function": "pdp10_const_ok_for_letter_p",
+          "line": 44
+        },
+        {
+          "arguments": "asms[alternative], operands",
+          "function": "output_asm_insn",
+          "line": 53
+        },
+        {
+          "arguments": "operands[0]",
+          "function": "pdp10_output_jrst",
+          "line": 54
+        }
+      ],
+      "line": 9584,
+      "templates": [
+        "jump%3 %1,%F0",
+        "skip%3 %@%1",
+        "cai%3 %1,%2",
+        "cam%3 %1,[%X2]",
+        "cam%3 %1,%2",
+        "jump%3 %1,%F0",
+        "skip%3 %@%1",
+        "cai%3 %1,%2",
+        "cam%3 %1,[%2]",
+        "cam%3 %1,%2"
+      ]
+    },
+    "pdp10_output_jrst": {
+      "body": "pdp10_output_jrst (label)\n     rtx label;\n{\n  rtx target = next_active_insn (label);\n  rtx address;\n\n  if (optimize >= 2\n      && label_has_no_fallthrough_p (label)\n      && jrst_or_popj_p (target)\n      && ((address = jump_target (target)) == NULL_RTX\n\t  || GET_CODE (address) != LABEL_REF\n\t  || XEXP (address, 0) != label)\n      && !(optimize_size && large_jump_address_p (address))\n      && !pdp10_jrst_chain_has_cycle_p (label))\n    {\n      final_scan_insn (target, asm_out_file, optimize, 0, 0);\n      maybe_remove_label_and_following_code (label);\n    }\n  else\n    output_asm_insn (\"jrst %F0\", &label);\n\n  return \"\";\n}",
+      "body_sha256": "aeaf30db2dd96d6fe4ab13216b598c6dada198224d3387308f6fe66ec7042364",
+      "branches": [
+        {
+          "condition": "ordinary label output; %F may follow acyclic label",
+          "continuation": null,
+          "id": "pdp10_output_jrst/branch0",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JRST",
+                  "opcode": "254"
+                }
+              ],
+              "family": "template:672882fe34ab314dd638",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "JRST",
+              "operand_printers": [
+                "%F0"
+              ],
+              "operand_template": "%F0",
+              "text": "jrst %F0"
+            }
+          ],
+          "template_indexes": [
+            0,
+            1
+          ]
+        },
+        {
+          "condition": "opt>=2, no fallthrough, eligible unconditional jump/tailcall/return, no cycle, size restriction; final_scan_insn",
+          "continuation": "eligible-jump-call-return",
+          "id": "pdp10_output_jrst/branch1",
+          "sequence": [],
+          "template_indexes": [
+            1
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "arguments": "label",
+          "function": "pdp10_output_jrst",
+          "line": 1
+        },
+        {
+          "arguments": "label",
+          "function": "pdp10_jrst_chain_has_cycle_p",
+          "line": 14
+        },
+        {
+          "arguments": "target, asm_out_file, optimize, 0, 0",
+          "function": "final_scan_insn",
+          "line": 16
+        },
+        {
+          "arguments": "label",
+          "function": "maybe_remove_label_and_following_code",
+          "line": 17
+        },
+        {
+          "arguments": "\"jrst %F0\", &label",
+          "function": "output_asm_insn",
+          "line": 20
+        }
+      ],
+      "line": 16830,
+      "templates": [
+        "jrst %F0",
+        ""
+      ]
+    },
+    "pdp10_output_range_compare": {
+      "body": "pdp10_output_range_compare (insn, ops, trna)\n     rtx insn;\n     rtx *ops;\n     int trna;\n{\n  rtx jump_target, label;\n  HOST_WIDE_INT op2;\n  rtx operands[5];\n\n  memcpy (operands, ops, sizeof operands);\n\n  /* Compare against the low end of the range.  */\n  op2 = INTVAL (operands[2]);\n  if (GET_CODE (operands[1]) == MEM)\n    {\n      if (op2 != 0)\n\tabort ();\n      output_asm_insn (\"skipl %0,%1\", operands);\n    }\n  else\n    {\n      operands[2] = gen_int_mode (-op2, SImode);\n      if (INTVAL (operands[2]) & ~HWINT (0777777))\n\toutput_asm_insn (\"caml %0,[%2]\", operands);\n      else\n\toutput_asm_insn (\"cail %0,%2\", operands);\n    }\n\n  /* Compare against the high end of the range.  */\n  operands[3] = gen_int_mode ((INTVAL (operands[3]) ^ SIGN_BIT) - op2, SImode);\n  if (INTVAL (operands[3]) & ~HWINT (0777777))\n    output_asm_insn (\"%_caml %0,[%3]\", operands);\n  else\n    output_asm_insn (\"%_cail %0,%3\", operands);\n\n  if (trna)\n    {\n      /* Always output TRNA.  Omitting it when the next instruction is\n\t single-instruction-sized is unsafe for loop exits: fall-through can\n\t execute a return or the next function instead of branching.  */\n      output_asm_insn (\"%_%_trna\", operands);\n    }\n\n  label = next_nonnote_insn (insn);\n  jump_target = next_nonnote_insn (operands[4]);\n\n  /* Always emit the JRST.  Copying a single target instruction here is\n     unsafe for backward loop branches: the target instruction has already\n     executed, so copying it turns iteration into fall-through.  */\n  pdp10_opcode_indentation = 2 + trna;\n  pdp10_output_jrst (operands[4]);\n\n  return \"\";\n}",
+      "body_sha256": "86c2b5449ffd6bd3717113abd31839ae7583d05d50fdd12997d3343bff7effb8",
+      "branches": [
+        {
+          "condition": "low=MEM and lower bound zero, high=literal, trna=0",
+          "continuation": "pdp10_output_jrst",
+          "id": "pdp10_output_range_compare/branch0",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPL",
+                  "opcode": "331"
+                }
+              ],
+              "family": "template:189c1edfbf13e0c115ee",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "SKIPL",
+              "operand_printers": [
+                "%0",
+                "%1"
+              ],
+              "operand_template": "%0,%1",
+              "text": "skipl %0,%1"
+            },
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAML",
+                  "opcode": "311"
+                }
+              ],
+              "family": "template:1a1d8df262c2dcdb8a32",
+              "kind": "instruction",
+              "literals": [
+                {
+                  "kind": "operand-value",
+                  "text": "%3"
+                }
+              ],
+              "mnemonic": "CAML",
+              "operand_printers": [
+                "%0",
+                "%3"
+              ],
+              "operand_template": "%0,[%3]",
+              "text": "caml %0,[%3]"
+            }
+          ],
+          "template_indexes": [
+            0,
+            3,
+            6
+          ]
+        },
+        {
+          "condition": "low=MEM and lower bound zero, high=literal, trna=1",
+          "continuation": "pdp10_output_jrst",
+          "id": "pdp10_output_range_compare/branch1",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPL",
+                  "opcode": "331"
+                }
+              ],
+              "family": "template:189c1edfbf13e0c115ee",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "SKIPL",
+              "operand_printers": [
+                "%0",
+                "%1"
+              ],
+              "operand_template": "%0,%1",
+              "text": "skipl %0,%1"
+            },
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAML",
+                  "opcode": "311"
+                }
+              ],
+              "family": "template:1a1d8df262c2dcdb8a32",
+              "kind": "instruction",
+              "literals": [
+                {
+                  "kind": "operand-value",
+                  "text": "%3"
+                }
+              ],
+              "mnemonic": "CAML",
+              "operand_printers": [
+                "%0",
+                "%3"
+              ],
+              "operand_template": "%0,[%3]",
+              "text": "caml %0,[%3]"
+            },
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "TRNA",
+                  "opcode": "604"
+                }
+              ],
+              "family": "template:d8f2ec6e45d4b3c867e7",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "TRNA",
+              "operand_printers": [],
+              "operand_template": "",
+              "text": "trna"
+            }
+          ],
+          "template_indexes": [
+            0,
+            3,
+            5,
+            6
+          ]
+        },
+        {
+          "condition": "low=MEM and lower bound zero, high=RH immediate, trna=0",
+          "continuation": "pdp10_output_jrst",
+          "id": "pdp10_output_range_compare/branch2",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPL",
+                  "opcode": "331"
+                }
+              ],
+              "family": "template:189c1edfbf13e0c115ee",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "SKIPL",
+              "operand_printers": [
+                "%0",
+                "%1"
+              ],
+              "operand_template": "%0,%1",
+              "text": "skipl %0,%1"
+            },
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIL",
+                  "opcode": "301"
+                }
+              ],
+              "family": "template:cfd05173e51e0bbfee02",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "CAIL",
+              "operand_printers": [
+                "%0",
+                "%3"
+              ],
+              "operand_template": "%0,%3",
+              "text": "cail %0,%3"
+            }
+          ],
+          "template_indexes": [
+            0,
+            4,
+            6
+          ]
+        },
+        {
+          "condition": "low=MEM and lower bound zero, high=RH immediate, trna=1",
+          "continuation": "pdp10_output_jrst",
+          "id": "pdp10_output_range_compare/branch3",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPL",
+                  "opcode": "331"
+                }
+              ],
+              "family": "template:189c1edfbf13e0c115ee",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "SKIPL",
+              "operand_printers": [
+                "%0",
+                "%1"
+              ],
+              "operand_template": "%0,%1",
+              "text": "skipl %0,%1"
+            },
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIL",
+                  "opcode": "301"
+                }
+              ],
+              "family": "template:cfd05173e51e0bbfee02",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "CAIL",
+              "operand_printers": [
+                "%0",
+                "%3"
+              ],
+              "operand_template": "%0,%3",
+              "text": "cail %0,%3"
+            },
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "TRNA",
+                  "opcode": "604"
+                }
+              ],
+              "family": "template:d8f2ec6e45d4b3c867e7",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "TRNA",
+              "operand_printers": [],
+              "operand_template": "",
+              "text": "trna"
+            }
+          ],
+          "template_indexes": [
+            0,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "condition": "low=literal, high=literal, trna=0",
+          "continuation": "pdp10_output_jrst",
+          "id": "pdp10_output_range_compare/branch4",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAML",
+                  "opcode": "311"
+                }
+              ],
+              "family": "template:c892bfb51e60427cd295",
+              "kind": "instruction",
+              "literals": [
+                {
+                  "kind": "operand-value",
+                  "text": "%2"
+                }
+              ],
+              "mnemonic": "CAML",
+              "operand_printers": [
+                "%0",
+                "%2"
+              ],
+              "operand_template": "%0,[%2]",
+              "text": "caml %0,[%2]"
+            },
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAML",
+                  "opcode": "311"
+                }
+              ],
+              "family": "template:1a1d8df262c2dcdb8a32",
+              "kind": "instruction",
+              "literals": [
+                {
+                  "kind": "operand-value",
+                  "text": "%3"
+                }
+              ],
+              "mnemonic": "CAML",
+              "operand_printers": [
+                "%0",
+                "%3"
+              ],
+              "operand_template": "%0,[%3]",
+              "text": "caml %0,[%3]"
+            }
+          ],
+          "template_indexes": [
+            1,
+            3,
+            6
+          ]
+        },
+        {
+          "condition": "low=literal, high=literal, trna=1",
+          "continuation": "pdp10_output_jrst",
+          "id": "pdp10_output_range_compare/branch5",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAML",
+                  "opcode": "311"
+                }
+              ],
+              "family": "template:c892bfb51e60427cd295",
+              "kind": "instruction",
+              "literals": [
+                {
+                  "kind": "operand-value",
+                  "text": "%2"
+                }
+              ],
+              "mnemonic": "CAML",
+              "operand_printers": [
+                "%0",
+                "%2"
+              ],
+              "operand_template": "%0,[%2]",
+              "text": "caml %0,[%2]"
+            },
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAML",
+                  "opcode": "311"
+                }
+              ],
+              "family": "template:1a1d8df262c2dcdb8a32",
+              "kind": "instruction",
+              "literals": [
+                {
+                  "kind": "operand-value",
+                  "text": "%3"
+                }
+              ],
+              "mnemonic": "CAML",
+              "operand_printers": [
+                "%0",
+                "%3"
+              ],
+              "operand_template": "%0,[%3]",
+              "text": "caml %0,[%3]"
+            },
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "TRNA",
+                  "opcode": "604"
+                }
+              ],
+              "family": "template:d8f2ec6e45d4b3c867e7",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "TRNA",
+              "operand_printers": [],
+              "operand_template": "",
+              "text": "trna"
+            }
+          ],
+          "template_indexes": [
+            1,
+            3,
+            5,
+            6
+          ]
+        },
+        {
+          "condition": "low=literal, high=RH immediate, trna=0",
+          "continuation": "pdp10_output_jrst",
+          "id": "pdp10_output_range_compare/branch6",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAML",
+                  "opcode": "311"
+                }
+              ],
+              "family": "template:c892bfb51e60427cd295",
+              "kind": "instruction",
+              "literals": [
+                {
+                  "kind": "operand-value",
+                  "text": "%2"
+                }
+              ],
+              "mnemonic": "CAML",
+              "operand_printers": [
+                "%0",
+                "%2"
+              ],
+              "operand_template": "%0,[%2]",
+              "text": "caml %0,[%2]"
+            },
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIL",
+                  "opcode": "301"
+                }
+              ],
+              "family": "template:cfd05173e51e0bbfee02",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "CAIL",
+              "operand_printers": [
+                "%0",
+                "%3"
+              ],
+              "operand_template": "%0,%3",
+              "text": "cail %0,%3"
+            }
+          ],
+          "template_indexes": [
+            1,
+            4,
+            6
+          ]
+        },
+        {
+          "condition": "low=literal, high=RH immediate, trna=1",
+          "continuation": "pdp10_output_jrst",
+          "id": "pdp10_output_range_compare/branch7",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAML",
+                  "opcode": "311"
+                }
+              ],
+              "family": "template:c892bfb51e60427cd295",
+              "kind": "instruction",
+              "literals": [
+                {
+                  "kind": "operand-value",
+                  "text": "%2"
+                }
+              ],
+              "mnemonic": "CAML",
+              "operand_printers": [
+                "%0",
+                "%2"
+              ],
+              "operand_template": "%0,[%2]",
+              "text": "caml %0,[%2]"
+            },
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIL",
+                  "opcode": "301"
+                }
+              ],
+              "family": "template:cfd05173e51e0bbfee02",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "CAIL",
+              "operand_printers": [
+                "%0",
+                "%3"
+              ],
+              "operand_template": "%0,%3",
+              "text": "cail %0,%3"
+            },
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "TRNA",
+                  "opcode": "604"
+                }
+              ],
+              "family": "template:d8f2ec6e45d4b3c867e7",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "TRNA",
+              "operand_printers": [],
+              "operand_template": "",
+              "text": "trna"
+            }
+          ],
+          "template_indexes": [
+            1,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "condition": "low=RH immediate, high=literal, trna=0",
+          "continuation": "pdp10_output_jrst",
+          "id": "pdp10_output_range_compare/branch8",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIL",
+                  "opcode": "301"
+                }
+              ],
+              "family": "template:91e5364ae1e3f9e0307d",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "CAIL",
+              "operand_printers": [
+                "%0",
+                "%2"
+              ],
+              "operand_template": "%0,%2",
+              "text": "cail %0,%2"
+            },
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAML",
+                  "opcode": "311"
+                }
+              ],
+              "family": "template:1a1d8df262c2dcdb8a32",
+              "kind": "instruction",
+              "literals": [
+                {
+                  "kind": "operand-value",
+                  "text": "%3"
+                }
+              ],
+              "mnemonic": "CAML",
+              "operand_printers": [
+                "%0",
+                "%3"
+              ],
+              "operand_template": "%0,[%3]",
+              "text": "caml %0,[%3]"
+            }
+          ],
+          "template_indexes": [
+            2,
+            3,
+            6
+          ]
+        },
+        {
+          "condition": "low=RH immediate, high=literal, trna=1",
+          "continuation": "pdp10_output_jrst",
+          "id": "pdp10_output_range_compare/branch9",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIL",
+                  "opcode": "301"
+                }
+              ],
+              "family": "template:91e5364ae1e3f9e0307d",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "CAIL",
+              "operand_printers": [
+                "%0",
+                "%2"
+              ],
+              "operand_template": "%0,%2",
+              "text": "cail %0,%2"
+            },
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAML",
+                  "opcode": "311"
+                }
+              ],
+              "family": "template:1a1d8df262c2dcdb8a32",
+              "kind": "instruction",
+              "literals": [
+                {
+                  "kind": "operand-value",
+                  "text": "%3"
+                }
+              ],
+              "mnemonic": "CAML",
+              "operand_printers": [
+                "%0",
+                "%3"
+              ],
+              "operand_template": "%0,[%3]",
+              "text": "caml %0,[%3]"
+            },
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "TRNA",
+                  "opcode": "604"
+                }
+              ],
+              "family": "template:d8f2ec6e45d4b3c867e7",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "TRNA",
+              "operand_printers": [],
+              "operand_template": "",
+              "text": "trna"
+            }
+          ],
+          "template_indexes": [
+            2,
+            3,
+            5,
+            6
+          ]
+        },
+        {
+          "condition": "low=RH immediate, high=RH immediate, trna=0",
+          "continuation": "pdp10_output_jrst",
+          "id": "pdp10_output_range_compare/branch10",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIL",
+                  "opcode": "301"
+                }
+              ],
+              "family": "template:91e5364ae1e3f9e0307d",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "CAIL",
+              "operand_printers": [
+                "%0",
+                "%2"
+              ],
+              "operand_template": "%0,%2",
+              "text": "cail %0,%2"
+            },
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIL",
+                  "opcode": "301"
+                }
+              ],
+              "family": "template:cfd05173e51e0bbfee02",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "CAIL",
+              "operand_printers": [
+                "%0",
+                "%3"
+              ],
+              "operand_template": "%0,%3",
+              "text": "cail %0,%3"
+            }
+          ],
+          "template_indexes": [
+            2,
+            4,
+            6
+          ]
+        },
+        {
+          "condition": "low=RH immediate, high=RH immediate, trna=1",
+          "continuation": "pdp10_output_jrst",
+          "id": "pdp10_output_range_compare/branch11",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIL",
+                  "opcode": "301"
+                }
+              ],
+              "family": "template:91e5364ae1e3f9e0307d",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "CAIL",
+              "operand_printers": [
+                "%0",
+                "%2"
+              ],
+              "operand_template": "%0,%2",
+              "text": "cail %0,%2"
+            },
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIL",
+                  "opcode": "301"
+                }
+              ],
+              "family": "template:cfd05173e51e0bbfee02",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "CAIL",
+              "operand_printers": [
+                "%0",
+                "%3"
+              ],
+              "operand_template": "%0,%3",
+              "text": "cail %0,%3"
+            },
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "TRNA",
+                  "opcode": "604"
+                }
+              ],
+              "family": "template:d8f2ec6e45d4b3c867e7",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "TRNA",
+              "operand_printers": [],
+              "operand_template": "",
+              "text": "trna"
+            }
+          ],
+          "template_indexes": [
+            2,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "arguments": "insn, ops, trna",
+          "function": "pdp10_output_range_compare",
+          "line": 1
+        },
+        {
+          "arguments": "\"skipl %0,%1\", operands",
+          "function": "output_asm_insn",
+          "line": 18
+        },
+        {
+          "arguments": "\"caml %0,[%2]\", operands",
+          "function": "output_asm_insn",
+          "line": 24
+        },
+        {
+          "arguments": "\"cail %0,%2\", operands",
+          "function": "output_asm_insn",
+          "line": 26
+        },
+        {
+          "arguments": "\"%_caml %0,[%3]\", operands",
+          "function": "output_asm_insn",
+          "line": 32
+        },
+        {
+          "arguments": "\"%_cail %0,%3\", operands",
+          "function": "output_asm_insn",
+          "line": 34
+        },
+        {
+          "arguments": "\"%_%_trna\", operands",
+          "function": "output_asm_insn",
+          "line": 41
+        },
+        {
+          "arguments": "operands[4]",
+          "function": "pdp10_output_jrst",
+          "line": 51
+        }
+      ],
+      "line": 9641,
+      "templates": [
+        "skipl %0,%1",
+        "caml %0,[%2]",
+        "cail %0,%2",
+        "%_caml %0,[%3]",
+        "%_cail %0,%3",
+        "%_%_trna",
+        ""
+      ]
+    },
+    "pdp10_output_test_and_skip": {
+      "body": "pdp10_output_test_and_skip (insn, operands)\n     rtx insn;\n     rtx *operands;\n{\n  static const char *asms[] =\n  { \"trn%0 %1,%2\",\n    \"tln%0 %1,%S2\",\n    \"tdn%0 %1,[%2]\",\n    \"tdn%0 %1,%2\" };\n  int which_alternative;\n\n  if (GET_CODE (operands[2]) == CONST_INT)\n    {\n      HOST_WIDE_INT i = INTVAL (operands[2]);\n\n      if (CONST_OK_FOR_LETTER_P (i, 'I'))\n\twhich_alternative = 0;\n      else if (CONST_OK_FOR_LETTER_P (i, 'L'))\n\twhich_alternative = 1;\n      else\n\twhich_alternative = 2;\n    }\n  else\n    which_alternative = 3;\n\n  if (get_attr_length (insn) == 1)\n    return asms[which_alternative];\n  else\n    {\n      /* Reverse the skip condition and output a JRST.  */\n      operands[0] = gen_rtx_fmt_ee (reverse_condition (GET_CODE (operands[0])),\n\t\t\t\t    VOIDmode, NULL_RTX, NULL_RTX);\n      output_asm_insn (asms[which_alternative], operands);\n      return pdp10_output_jrst (operands[3]);\n    }\n}",
+      "body_sha256": "082d98401857ffb6ca67c8e847a1863242d8cec698b12e2bcb9ad394fb92846c",
+      "branches": [
+        {
+          "condition": "RH immediate mask, length=1",
+          "continuation": null,
+          "id": "pdp10_output_test_and_skip/branch0",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "TRNE",
+                  "opcode": "602"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "TRNN",
+                  "opcode": "606"
+                }
+              ],
+              "family": "template:1be43ca99c5165ece83f",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "TRN%0",
+              "operand_printers": [
+                "%1",
+                "%2"
+              ],
+              "operand_template": "%1,%2",
+              "text": "trn%0 %1,%2"
+            }
+          ],
+          "template_indexes": [
+            0
+          ]
+        },
+        {
+          "condition": "RH immediate mask, length=2; reverse condition",
+          "continuation": "pdp10_output_jrst",
+          "id": "pdp10_output_test_and_skip/branch1",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "TRNE",
+                  "opcode": "602"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "TRNN",
+                  "opcode": "606"
+                }
+              ],
+              "family": "template:1be43ca99c5165ece83f",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "TRN%0",
+              "operand_printers": [
+                "%1",
+                "%2"
+              ],
+              "operand_template": "%1,%2",
+              "text": "trn%0 %1,%2"
+            }
+          ],
+          "template_indexes": [
+            0
+          ]
+        },
+        {
+          "condition": "LH immediate mask, length=1",
+          "continuation": null,
+          "id": "pdp10_output_test_and_skip/branch2",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "TLNE",
+                  "opcode": "603"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "TLNN",
+                  "opcode": "607"
+                }
+              ],
+              "family": "template:316874694718fbf73ad7",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "TLN%0",
+              "operand_printers": [
+                "%1",
+                "%S2"
+              ],
+              "operand_template": "%1,%S2",
+              "text": "tln%0 %1,%S2"
+            }
+          ],
+          "template_indexes": [
+            1
+          ]
+        },
+        {
+          "condition": "LH immediate mask, length=2; reverse condition",
+          "continuation": "pdp10_output_jrst",
+          "id": "pdp10_output_test_and_skip/branch3",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "TLNE",
+                  "opcode": "603"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "TLNN",
+                  "opcode": "607"
+                }
+              ],
+              "family": "template:316874694718fbf73ad7",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "TLN%0",
+              "operand_printers": [
+                "%1",
+                "%S2"
+              ],
+              "operand_template": "%1,%S2",
+              "text": "tln%0 %1,%S2"
+            }
+          ],
+          "template_indexes": [
+            1
+          ]
+        },
+        {
+          "condition": "full literal mask, length=1",
+          "continuation": null,
+          "id": "pdp10_output_test_and_skip/branch4",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "TDNE",
+                  "opcode": "612"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "TDNN",
+                  "opcode": "616"
+                }
+              ],
+              "family": "template:3fbcc203f556fdb0d282",
+              "kind": "instruction",
+              "literals": [
+                {
+                  "kind": "operand-value",
+                  "text": "%2"
+                }
+              ],
+              "mnemonic": "TDN%0",
+              "operand_printers": [
+                "%1",
+                "%2"
+              ],
+              "operand_template": "%1,[%2]",
+              "text": "tdn%0 %1,[%2]"
+            }
+          ],
+          "template_indexes": [
+            2
+          ]
+        },
+        {
+          "condition": "full literal mask, length=2; reverse condition",
+          "continuation": "pdp10_output_jrst",
+          "id": "pdp10_output_test_and_skip/branch5",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "TDNE",
+                  "opcode": "612"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "TDNN",
+                  "opcode": "616"
+                }
+              ],
+              "family": "template:3fbcc203f556fdb0d282",
+              "kind": "instruction",
+              "literals": [
+                {
+                  "kind": "operand-value",
+                  "text": "%2"
+                }
+              ],
+              "mnemonic": "TDN%0",
+              "operand_printers": [
+                "%1",
+                "%2"
+              ],
+              "operand_template": "%1,[%2]",
+              "text": "tdn%0 %1,[%2]"
+            }
+          ],
+          "template_indexes": [
+            2
+          ]
+        },
+        {
+          "condition": "register or memory mask, length=1",
+          "continuation": null,
+          "id": "pdp10_output_test_and_skip/branch6",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "TDNE",
+                  "opcode": "612"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "TDNN",
+                  "opcode": "616"
+                }
+              ],
+              "family": "template:5ab5872abafd6cf4dd55",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "TDN%0",
+              "operand_printers": [
+                "%1",
+                "%2"
+              ],
+              "operand_template": "%1,%2",
+              "text": "tdn%0 %1,%2"
+            }
+          ],
+          "template_indexes": [
+            3
+          ]
+        },
+        {
+          "condition": "register or memory mask, length=2; reverse condition",
+          "continuation": "pdp10_output_jrst",
+          "id": "pdp10_output_test_and_skip/branch7",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "TDNE",
+                  "opcode": "612"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "TDNN",
+                  "opcode": "616"
+                }
+              ],
+              "family": "template:5ab5872abafd6cf4dd55",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "TDN%0",
+              "operand_printers": [
+                "%1",
+                "%2"
+              ],
+              "operand_template": "%1,%2",
+              "text": "tdn%0 %1,%2"
+            }
+          ],
+          "template_indexes": [
+            3
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "arguments": "insn, operands",
+          "function": "pdp10_output_test_and_skip",
+          "line": 1
+        },
+        {
+          "arguments": "asms[which_alternative], operands",
+          "function": "output_asm_insn",
+          "line": 33
+        },
+        {
+          "arguments": "operands[3]",
+          "function": "pdp10_output_jrst",
+          "line": 34
+        }
+      ],
+      "line": 16877,
+      "templates": [
+        "trn%0 %1,%2",
+        "tln%0 %1,%S2",
+        "tdn%0 %1,[%2]",
+        "tdn%0 %1,%2"
+      ]
+    }
+  },
+  "new_spellings": [
+    "AOJE",
+    "AOJG",
+    "AOJGE",
+    "AOJL",
+    "AOJLE",
+    "AOJN",
+    "AOSE",
+    "AOSN",
+    "JUMPE",
+    "JUMPG",
+    "JUMPL",
+    "JUMPN",
+    "SOJE",
+    "SOJL",
+    "SOJLE",
+    "SOJN",
+    "SOSE",
+    "SOSN",
+    "TDNE",
+    "TDNN",
+    "TLNN",
+    "TLZN",
+    "TRNN"
+  ],
+  "parents": {
+    "PDP6-GCC-EMISSION-20261204-V123.json": "5f03ce24ad29ccb0a4501e75a9a7ab62f44f3d3395927c075722df1180126cf1",
+    "PDP6-GCC-MD-INVENTORY-20261204-V127.json": "c15d004e61bde443cc7126bafdba7215dc6ed0ef44a53cfb729cb7d878445c13",
+    "PDP6-GCC-MD-REBASE-20261204-V127.json": "82900972527936e5aca9e7d3e65443c1c81d7185fc65bf53e5c983709a9c1f5e"
+  },
+  "profiles": 64,
+  "refreshed_md_sha256": "515507f1605cd0b543ab8a8a1fe23819552cad8582f0e478ec6de499277c61bc",
+  "reviewed_output_paths": 582,
+  "roots": [
+    {
+      "alternatives": [
+        {
+          "constraints": {
+            "1": "r",
+            "2": "",
+            "3": "=1",
+            "4": "=X"
+          },
+          "id": "define_insn:*move_and_skipsi/alt0",
+          "index": 0,
+          "template_ref": "action"
+        },
+        {
+          "constraints": {
+            "1": "rm",
+            "2": "",
+            "3": "x",
+            "4": "X"
+          },
+          "id": "define_insn:*move_and_skipsi/alt1",
+          "index": 1,
+          "template_ref": "action"
+        },
+        {
+          "constraints": {
+            "1": "r",
+            "2": "",
+            "3": "rm",
+            "4": "X"
+          },
+          "id": "define_insn:*move_and_skipsi/alt2",
+          "index": 2,
+          "template_ref": "action"
+        },
+        {
+          "constraints": {
+            "1": "m",
+            "2": "",
+            "3": "!rm",
+            "4": "&r"
+          },
+          "id": "define_insn:*move_and_skipsi/alt3",
+          "index": 3,
+          "template_ref": "action"
+        }
+      ],
+      "branches": [
+        {
+          "condition": "alt0 tied AC",
+          "continuation": null,
+          "id": "define_insn:*move_and_skipsi/branch0",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPL",
+                  "opcode": "321"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPE",
+                  "opcode": "322"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPLE",
+                  "opcode": "323"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPGE",
+                  "opcode": "325"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPN",
+                  "opcode": "326"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPG",
+                  "opcode": "327"
+                }
+              ],
+              "family": "template:1fd274dc7611b011bea7",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "JUMP%0",
+              "operand_printers": [
+                "%1",
+                "%F2"
+              ],
+              "operand_template": "%1,%F2",
+              "text": "jump%0 %1,%F2"
+            }
+          ],
+          "template_indexes": [
+            0
+          ]
+        },
+        {
+          "condition": "alt1 length1",
+          "continuation": null,
+          "id": "define_insn:*move_and_skipsi/branch1",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPL",
+                  "opcode": "331"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPE",
+                  "opcode": "332"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPLE",
+                  "opcode": "333"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPGE",
+                  "opcode": "335"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPN",
+                  "opcode": "336"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPG",
+                  "opcode": "337"
+                }
+              ],
+              "family": "template:7e937bbcb6eeffd67360",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "SKIP%0",
+              "operand_printers": [
+                "%3",
+                "%1"
+              ],
+              "operand_template": "%3,%1",
+              "text": "skip%0 %3,%1"
+            }
+          ],
+          "template_indexes": [
+            1
+          ]
+        },
+        {
+          "condition": "alt2 length2 store",
+          "continuation": null,
+          "id": "define_insn:*move_and_skipsi/branch2",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "MOVEM",
+                  "opcode": "202"
+                }
+              ],
+              "family": "template:c6a9cb892b459b6186ab",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "MOVEM",
+              "operand_printers": [
+                "%1",
+                "%3"
+              ],
+              "operand_template": "%1,%3",
+              "text": "movem %1,%3"
+            },
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPL",
+                  "opcode": "321"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPE",
+                  "opcode": "322"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPLE",
+                  "opcode": "323"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPGE",
+                  "opcode": "325"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPN",
+                  "opcode": "326"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPG",
+                  "opcode": "327"
+                }
+              ],
+              "family": "template:1fd274dc7611b011bea7",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "JUMP%0",
+              "operand_printers": [
+                "%1",
+                "%F2"
+              ],
+              "operand_template": "%1,%F2",
+              "text": "jump%0 %1,%F2"
+            }
+          ],
+          "template_indexes": [
+            2
+          ]
+        },
+        {
+          "condition": "length2 destination AC0",
+          "continuation": null,
+          "id": "define_insn:*move_and_skipsi/branch3",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "MOVE",
+                  "opcode": "200"
+                }
+              ],
+              "family": "template:2440dabc523f6fd03617",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "MOVE",
+              "operand_printers": [
+                "%3",
+                "%1"
+              ],
+              "operand_template": "%3,%1",
+              "text": "move %3,%1"
+            },
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPL",
+                  "opcode": "321"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPE",
+                  "opcode": "322"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPLE",
+                  "opcode": "323"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPGE",
+                  "opcode": "325"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPN",
+                  "opcode": "326"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPG",
+                  "opcode": "327"
+                }
+              ],
+              "family": "template:fd74191a407800782258",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "JUMP%0",
+              "operand_printers": [
+                "%3",
+                "%F2"
+              ],
+              "operand_template": "%3,%F2",
+              "text": "jump%0 %3,%F2"
+            }
+          ],
+          "template_indexes": [
+            3
+          ]
+        },
+        {
+          "condition": "length2 other destination; reverse condition",
+          "continuation": "pdp10_output_jrst",
+          "id": "define_insn:*move_and_skipsi/branch4",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPL",
+                  "opcode": "331"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPE",
+                  "opcode": "332"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPLE",
+                  "opcode": "333"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPGE",
+                  "opcode": "335"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPN",
+                  "opcode": "336"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPG",
+                  "opcode": "337"
+                }
+              ],
+              "family": "template:1fd0e4e8ac8d8ff192b3",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "SKIP%R0",
+              "operand_printers": [
+                "%3",
+                "%1"
+              ],
+              "operand_template": "%3,%1",
+              "text": "skip%R0 %3,%1"
+            }
+          ],
+          "template_indexes": [
+            4
+          ]
+        },
+        {
+          "condition": "alt3 length3 explicit scratch",
+          "continuation": null,
+          "id": "define_insn:*move_and_skipsi/branch5",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "MOVE",
+                  "opcode": "200"
+                }
+              ],
+              "family": "template:6940be118fe7df097215",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "MOVE",
+              "operand_printers": [
+                "%4",
+                "%1"
+              ],
+              "operand_template": "%4,%1",
+              "text": "move %4,%1"
+            },
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "MOVEM",
+                  "opcode": "202"
+                }
+              ],
+              "family": "template:e99703552f97e73eed09",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "MOVEM",
+              "operand_printers": [
+                "%4",
+                "%3"
+              ],
+              "operand_template": "%4,%3",
+              "text": "movem %4,%3"
+            },
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPL",
+                  "opcode": "321"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPE",
+                  "opcode": "322"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPLE",
+                  "opcode": "323"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPGE",
+                  "opcode": "325"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPN",
+                  "opcode": "326"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPG",
+                  "opcode": "327"
+                }
+              ],
+              "family": "template:56db5241ac3b3aa034c2",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "JUMP%0",
+              "operand_printers": [
+                "%4",
+                "%F2"
+              ],
+              "operand_template": "%4,%F2",
+              "text": "jump%0 %4,%F2"
+            }
+          ],
+          "template_indexes": [
+            5
+          ]
+        }
+      ],
+      "code": 145,
+      "generated_body_sha256": "0c55a77addd4bf2d4c57e6ad855addd3057f011f6c5f71b4db23729d1ba97a89",
+      "id": "define_insn:*move_and_skipsi",
+      "line": 2647,
+      "predicate_scope": "target comparison predicate or fixed relation",
+      "status": "reviewed-output-family"
+    },
+    {
+      "alternatives": [
+        {
+          "constraints": {
+            "1": "rm",
+            "2": "",
+            "3": "",
+            "4": "=1",
+            "5": "=X"
+          },
+          "id": "define_insn:*move_and_skipsf/alt0",
+          "index": 0,
+          "template_ref": "action"
+        },
+        {
+          "constraints": {
+            "1": "rm",
+            "2": "",
+            "3": "",
+            "4": "x",
+            "5": "X"
+          },
+          "id": "define_insn:*move_and_skipsf/alt1",
+          "index": 1,
+          "template_ref": "action"
+        },
+        {
+          "constraints": {
+            "1": "rm",
+            "2": "",
+            "3": "",
+            "4": "!rm",
+            "5": "&r"
+          },
+          "id": "define_insn:*move_and_skipsf/alt2",
+          "index": 2,
+          "template_ref": "action"
+        }
+      ],
+      "branches": [
+        {
+          "condition": "alt0 tied AC",
+          "continuation": null,
+          "id": "define_insn:*move_and_skipsf/branch0",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPL",
+                  "opcode": "321"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPE",
+                  "opcode": "322"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPLE",
+                  "opcode": "323"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPGE",
+                  "opcode": "325"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPN",
+                  "opcode": "326"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPG",
+                  "opcode": "327"
+                }
+              ],
+              "family": "template:f7bca91fee8f6da462e3",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "JUMP%0",
+              "operand_printers": [
+                "%1",
+                "%F3"
+              ],
+              "operand_template": "%1,%F3",
+              "text": "jump%0 %1,%F3"
+            }
+          ],
+          "template_indexes": [
+            0
+          ]
+        },
+        {
+          "condition": "alt1 length1",
+          "continuation": null,
+          "id": "define_insn:*move_and_skipsf/branch1",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPL",
+                  "opcode": "331"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPE",
+                  "opcode": "332"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPLE",
+                  "opcode": "333"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPGE",
+                  "opcode": "335"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPN",
+                  "opcode": "336"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPG",
+                  "opcode": "337"
+                }
+              ],
+              "family": "template:1ca87ea522dab4aee615",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "SKIP%0",
+              "operand_printers": [
+                "%4",
+                "%1"
+              ],
+              "operand_template": "%4,%1",
+              "text": "skip%0 %4,%1"
+            }
+          ],
+          "template_indexes": [
+            1
+          ]
+        },
+        {
+          "condition": "length2 destination AC0",
+          "continuation": null,
+          "id": "define_insn:*move_and_skipsf/branch2",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "MOVE",
+                  "opcode": "200"
+                }
+              ],
+              "family": "template:6940be118fe7df097215",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "MOVE",
+              "operand_printers": [
+                "%4",
+                "%1"
+              ],
+              "operand_template": "%4,%1",
+              "text": "move %4,%1"
+            },
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPL",
+                  "opcode": "321"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPE",
+                  "opcode": "322"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPLE",
+                  "opcode": "323"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPGE",
+                  "opcode": "325"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPN",
+                  "opcode": "326"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPG",
+                  "opcode": "327"
+                }
+              ],
+              "family": "template:8f9cfdcaf0229025a50f",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "JUMP%0",
+              "operand_printers": [
+                "%4",
+                "%F3"
+              ],
+              "operand_template": "%4,%F3",
+              "text": "jump%0 %4,%F3"
+            }
+          ],
+          "template_indexes": [
+            2
+          ]
+        },
+        {
+          "condition": "length2 other destination; reverse condition",
+          "continuation": "pdp10_output_jrst",
+          "id": "define_insn:*move_and_skipsf/branch3",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPL",
+                  "opcode": "331"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPE",
+                  "opcode": "332"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPLE",
+                  "opcode": "333"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPGE",
+                  "opcode": "335"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPN",
+                  "opcode": "336"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPG",
+                  "opcode": "337"
+                }
+              ],
+              "family": "template:877b3fb58d7c984b329d",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "SKIP%R0",
+              "operand_printers": [
+                "%4",
+                "%1"
+              ],
+              "operand_template": "%4,%1",
+              "text": "skip%R0 %4,%1"
+            }
+          ],
+          "template_indexes": [
+            3
+          ]
+        },
+        {
+          "condition": "alt2 length3 explicit scratch",
+          "continuation": null,
+          "id": "define_insn:*move_and_skipsf/branch4",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "MOVE",
+                  "opcode": "200"
+                }
+              ],
+              "family": "template:ab88a4a4eed08273b47f",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "MOVE",
+              "operand_printers": [
+                "%5",
+                "%1"
+              ],
+              "operand_template": "%5,%1",
+              "text": "move %5,%1"
+            },
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "MOVEM",
+                  "opcode": "202"
+                }
+              ],
+              "family": "template:82a695c764e07a3cfda8",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "MOVEM",
+              "operand_printers": [
+                "%5",
+                "%4"
+              ],
+              "operand_template": "%5,%4",
+              "text": "movem %5,%4"
+            },
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPL",
+                  "opcode": "321"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPE",
+                  "opcode": "322"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPLE",
+                  "opcode": "323"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPGE",
+                  "opcode": "325"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPN",
+                  "opcode": "326"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPG",
+                  "opcode": "327"
+                }
+              ],
+              "family": "template:611a412cc35fe7d9fcfa",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "JUMP%0",
+              "operand_printers": [
+                "%5",
+                "%F3"
+              ],
+              "operand_template": "%5,%F3",
+              "text": "jump%0 %5,%F3"
+            }
+          ],
+          "template_indexes": [
+            4
+          ]
+        }
+      ],
+      "code": 146,
+      "generated_body_sha256": "244cd4d8265a231b614cf914f56285b0cd0206d589bb6354e486991473e07eb6",
+      "id": "define_insn:*move_and_skipsf",
+      "line": 2700,
+      "predicate_scope": "target comparison predicate or fixed relation",
+      "status": "reviewed-output-family"
+    },
+    {
+      "alternatives": [
+        {
+          "constraints": {},
+          "id": "define_insn:jump/implicit",
+          "index": null,
+          "template_ref": "action"
+        }
+      ],
+      "branches": [
+        {
+          "condition": "label transfer",
+          "continuation": "pdp10_output_jrst",
+          "id": "define_insn:jump/branch0",
+          "sequence": [],
+          "template_indexes": []
+        }
+      ],
+      "code": 375,
+      "generated_body_sha256": "147e4b616800f0c9eac450f08bc8357cd3b1967149fbceb6193f002e12bb4d27",
+      "id": "define_insn:jump",
+      "line": 6469,
+      "predicate_scope": "target comparison predicate or fixed relation",
+      "status": "reviewed-output-family"
+    },
+    {
+      "alternatives": [
+        {
+          "constraints": {
+            "1": "r",
+            "2": "g",
+            "3": ""
+          },
+          "id": "define_insn:test_and_skip/alt0",
+          "index": 0,
+          "template_ref": "action"
+        }
+      ],
+      "branches": [
+        {
+          "condition": "label removal then bit test",
+          "continuation": "pdp10_output_test_and_skip",
+          "id": "define_insn:test_and_skip/branch0",
+          "sequence": [],
+          "template_indexes": []
+        }
+      ],
+      "code": 388,
+      "generated_body_sha256": "f1c3d59f4525601ac938a87fea6d286b6f78f5545a0b66bc645b421b2dd4daf6",
+      "id": "define_insn:test_and_skip",
+      "line": 6819,
+      "predicate_scope": "target comparison predicate or fixed relation",
+      "status": "reviewed-output-family"
+    },
+    {
+      "alternatives": [
+        {
+          "constraints": {
+            "1": "r",
+            "2": "",
+            "3": "",
+            "4": ""
+          },
+          "id": "define_insn:test_extract_skip/alt0",
+          "index": 0,
+          "template_ref": "action"
+        }
+      ],
+      "branches": [
+        {
+          "condition": "construct mask=((1<<len)-1)<<(36-pos-len), remap label",
+          "continuation": "pdp10_output_test_and_skip",
+          "id": "define_insn:test_extract_skip/branch0",
+          "sequence": [],
+          "template_indexes": []
+        }
+      ],
+      "code": 389,
+      "generated_body_sha256": "920cf1eb3b8c2839c099552d139463ec5510556ea94ca83db98ac785f586600e",
+      "id": "define_insn:test_extract_skip",
+      "line": 6839,
+      "predicate_scope": "target comparison predicate or fixed relation",
+      "status": "reviewed-output-family"
+    },
+    {
+      "alternatives": [
+        {
+          "constraints": {
+            "0": "+r",
+            "1": "",
+            "2": ""
+          },
+          "id": "define_insn:TLZN/alt0",
+          "index": 0,
+          "template_ref": "action"
+        }
+      ],
+      "branches": [
+        {
+          "condition": "length1",
+          "continuation": null,
+          "id": "define_insn:TLZN/branch0",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "TLZN",
+                  "opcode": "627"
+                }
+              ],
+              "family": "template:eb74e4723fef20a4c040",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "TLZN",
+              "operand_printers": [
+                "%0",
+                "%1"
+              ],
+              "operand_template": "%0,%1",
+              "text": "tlzn %0,%1"
+            }
+          ],
+          "template_indexes": [
+            0
+          ]
+        },
+        {
+          "condition": "length2 reverse skip then JRST",
+          "continuation": null,
+          "id": "define_insn:TLZN/branch1",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "TLZE",
+                  "opcode": "623"
+                }
+              ],
+              "family": "template:79ca445060f2380abfb3",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "TLZE",
+              "operand_printers": [
+                "%0",
+                "%1"
+              ],
+              "operand_template": "%0,%1",
+              "text": "tlze %0,%1"
+            },
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JRST",
+                  "opcode": "254"
+                }
+              ],
+              "family": "template:dbd7bb0463328c7bd751",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "JRST",
+              "operand_printers": [
+                "%2"
+              ],
+              "operand_template": "%2",
+              "text": "jrst %2"
+            }
+          ],
+          "template_indexes": [
+            1
+          ]
+        }
+      ],
+      "code": 390,
+      "generated_body_sha256": "d7112ff86dd0daf1afeeff9a062c2bd132f70fcceb03ef24444a0648c67b63ab",
+      "id": "define_insn:TLZN",
+      "line": 6868,
+      "predicate_scope": "target comparison predicate or fixed relation",
+      "status": "reviewed-output-family"
+    },
+    {
+      "alternatives": [
+        {
+          "constraints": {
+            "0": "",
+            "1": "r",
+            "2": "O"
+          },
+          "id": "define_insn:cbranchsi/alt0",
+          "index": 0,
+          "template_ref": "action"
+        },
+        {
+          "constraints": {
+            "0": "",
+            "1": "m",
+            "2": "O"
+          },
+          "id": "define_insn:cbranchsi/alt1",
+          "index": 1,
+          "template_ref": "action"
+        },
+        {
+          "constraints": {
+            "0": "",
+            "1": "r",
+            "2": "I"
+          },
+          "id": "define_insn:cbranchsi/alt2",
+          "index": 2,
+          "template_ref": "action"
+        },
+        {
+          "constraints": {
+            "0": "",
+            "1": "r",
+            "2": "i"
+          },
+          "id": "define_insn:cbranchsi/alt3",
+          "index": 3,
+          "template_ref": "action"
+        },
+        {
+          "constraints": {
+            "0": "",
+            "1": "r",
+            "2": "rm"
+          },
+          "id": "define_insn:cbranchsi/alt4",
+          "index": 4,
+          "template_ref": "action"
+        }
+      ],
+      "branches": [
+        {
+          "condition": "integer branch; float_p=0",
+          "continuation": "pdp10_output_cbranch",
+          "id": "define_insn:cbranchsi/branch0",
+          "sequence": [],
+          "template_indexes": []
+        }
+      ],
+      "code": 392,
+      "generated_body_sha256": "75f5e3a06e3e4e3acd2dcd2f03564f1bb3bc5a61e90cc9fd35e7878997193e52",
+      "id": "define_insn:cbranchsi",
+      "line": 6996,
+      "predicate_scope": "EQ NE LT LE GT GE; other condition_string inputs abort",
+      "status": "reviewed-output-family"
+    },
+    {
+      "alternatives": [
+        {
+          "constraints": {
+            "1": "x",
+            "2": "r",
+            "3": ""
+          },
+          "id": "define_insn:*CAI_reg/alt0",
+          "index": 0,
+          "template_ref": "action"
+        }
+      ],
+      "branches": [
+        {
+          "condition": "exchange relation, length1",
+          "continuation": null,
+          "id": "define_insn:*CAI_reg/branch0",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIL",
+                  "opcode": "301"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIE",
+                  "opcode": "302"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAILE",
+                  "opcode": "303"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIGE",
+                  "opcode": "305"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIN",
+                  "opcode": "306"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIG",
+                  "opcode": "307"
+                }
+              ],
+              "family": "template:3d7d9643fd0ee36ea315",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "CAI%0",
+              "operand_printers": [
+                "%2",
+                "%1"
+              ],
+              "operand_template": "%2,(%1)",
+              "text": "cai%0 %2,(%1)"
+            }
+          ],
+          "template_indexes": [
+            0,
+            1
+          ]
+        },
+        {
+          "condition": "exchange then reverse relation, length2",
+          "continuation": "pdp10_output_jrst",
+          "id": "define_insn:*CAI_reg/branch1",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIL",
+                  "opcode": "301"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIE",
+                  "opcode": "302"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAILE",
+                  "opcode": "303"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIGE",
+                  "opcode": "305"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIN",
+                  "opcode": "306"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIG",
+                  "opcode": "307"
+                }
+              ],
+              "family": "template:043a72adbb6c57679927",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "CAI%R0",
+              "operand_printers": [
+                "%2",
+                "%1"
+              ],
+              "operand_template": "%2,(%1)",
+              "text": "cai%R0 %2,(%1)"
+            }
+          ],
+          "template_indexes": [
+            2
+          ]
+        }
+      ],
+      "code": 393,
+      "generated_body_sha256": "5629816806a46e3bb3f85cd71063d1b4e4eab212c19ccdf14d73fcf185eebb95",
+      "id": "define_insn:*CAI_reg",
+      "line": 7016,
+      "predicate_scope": "target comparison predicate or fixed relation",
+      "status": "reviewed-output-family"
+    },
+    {
+      "alternatives": [
+        {
+          "constraints": {
+            "1": "x",
+            "2": "I",
+            "3": "r",
+            "4": ""
+          },
+          "id": "define_insn:*CAI_const_plus_reg/alt0",
+          "index": 0,
+          "template_ref": "action"
+        }
+      ],
+      "branches": [
+        {
+          "condition": "exchange relation, length1",
+          "continuation": null,
+          "id": "define_insn:*CAI_const_plus_reg/branch0",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIL",
+                  "opcode": "301"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIE",
+                  "opcode": "302"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAILE",
+                  "opcode": "303"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIGE",
+                  "opcode": "305"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIN",
+                  "opcode": "306"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIG",
+                  "opcode": "307"
+                }
+              ],
+              "family": "template:ece5af74f95479eec8c8",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "CAI%0",
+              "operand_printers": [
+                "%3",
+                "%2",
+                "%1"
+              ],
+              "operand_template": "%3,%2(%1)",
+              "text": "cai%0 %3,%2(%1)"
+            }
+          ],
+          "template_indexes": [
+            0,
+            1
+          ]
+        },
+        {
+          "condition": "exchange then reverse relation, length2",
+          "continuation": "pdp10_output_jrst",
+          "id": "define_insn:*CAI_const_plus_reg/branch1",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIL",
+                  "opcode": "301"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIE",
+                  "opcode": "302"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAILE",
+                  "opcode": "303"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIGE",
+                  "opcode": "305"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIN",
+                  "opcode": "306"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "CAIG",
+                  "opcode": "307"
+                }
+              ],
+              "family": "template:70c75c72c40c2eab214a",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "CAI%R0",
+              "operand_printers": [
+                "%3",
+                "%2",
+                "%1"
+              ],
+              "operand_template": "%3,%2(%1)",
+              "text": "cai%R0 %3,%2(%1)"
+            }
+          ],
+          "template_indexes": [
+            2
+          ]
+        }
+      ],
+      "code": 394,
+      "generated_body_sha256": "943fb29eb9706790b963afb862d207b33084f93e70289522cdb4381603a362fe",
+      "id": "define_insn:*CAI_const_plus_reg",
+      "line": 7047,
+      "predicate_scope": "target comparison predicate or fixed relation",
+      "status": "reviewed-output-family"
+    },
+    {
+      "alternatives": [
+        {
+          "constraints": {
+            "0": "",
+            "1": "r",
+            "2": "R"
+          },
+          "id": "define_insn:*cbranchsf/alt0",
+          "index": 0,
+          "template_ref": "action"
+        },
+        {
+          "constraints": {
+            "0": "",
+            "1": "m",
+            "2": "R"
+          },
+          "id": "define_insn:*cbranchsf/alt1",
+          "index": 1,
+          "template_ref": "action"
+        },
+        {
+          "constraints": {
+            "0": "",
+            "1": "r",
+            "2": "I"
+          },
+          "id": "define_insn:*cbranchsf/alt2",
+          "index": 2,
+          "template_ref": "action"
+        },
+        {
+          "constraints": {
+            "0": "",
+            "1": "r",
+            "2": "i"
+          },
+          "id": "define_insn:*cbranchsf/alt3",
+          "index": 3,
+          "template_ref": "action"
+        },
+        {
+          "constraints": {
+            "0": "",
+            "1": "r",
+            "2": "rm"
+          },
+          "id": "define_insn:*cbranchsf/alt4",
+          "index": 4,
+          "template_ref": "action"
+        }
+      ],
+      "branches": [
+        {
+          "condition": "single float branch; float_p=1",
+          "continuation": "pdp10_output_cbranch",
+          "id": "define_insn:*cbranchsf/branch0",
+          "sequence": [],
+          "template_indexes": []
+        }
+      ],
+      "code": 395,
+      "generated_body_sha256": "d4f42c4f40d91ce863f61d74345e049e965b77666214b944eac275c5e74cb3ee",
+      "id": "define_insn:*cbranchsf",
+      "line": 7079,
+      "predicate_scope": "target comparison predicate or fixed relation",
+      "status": "reviewed-output-family"
+    },
+    {
+      "alternatives": [
+        {
+          "constraints": {
+            "0": "",
+            "1": "r",
+            "2": ""
+          },
+          "id": "define_insn:*cbranchdf/alt0",
+          "index": 0,
+          "template_ref": "action"
+        },
+        {
+          "constraints": {
+            "0": "",
+            "1": "m",
+            "2": ""
+          },
+          "id": "define_insn:*cbranchdf/alt1",
+          "index": 1,
+          "template_ref": "action"
+        }
+      ],
+      "branches": [
+        {
+          "condition": "alt0 high word versus zero",
+          "continuation": null,
+          "id": "define_insn:*cbranchdf/branch0",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPL",
+                  "opcode": "321"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPE",
+                  "opcode": "322"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPLE",
+                  "opcode": "323"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPGE",
+                  "opcode": "325"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPN",
+                  "opcode": "326"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "JUMPG",
+                  "opcode": "327"
+                }
+              ],
+              "family": "template:e78cee983b557608db34",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "JUMP%3",
+              "operand_printers": [
+                "%1",
+                "%F0"
+              ],
+              "operand_template": "%1,%F0",
+              "text": "jump%3 %1,%F0"
+            }
+          ],
+          "template_indexes": [
+            0
+          ]
+        },
+        {
+          "condition": "alt1 length1",
+          "continuation": null,
+          "id": "define_insn:*cbranchdf/branch1",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPL",
+                  "opcode": "331"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPE",
+                  "opcode": "332"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPLE",
+                  "opcode": "333"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPGE",
+                  "opcode": "335"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPN",
+                  "opcode": "336"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPG",
+                  "opcode": "337"
+                }
+              ],
+              "family": "template:7821607bfb5c58c4fb7a",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "SKIP%3",
+              "operand_printers": [
+                "%@",
+                "%1"
+              ],
+              "operand_template": "%@%1",
+              "text": "skip%3 %@%1"
+            }
+          ],
+          "template_indexes": [
+            1
+          ]
+        },
+        {
+          "condition": "alt1 length2 reverse skip",
+          "continuation": "pdp10_output_jrst",
+          "id": "define_insn:*cbranchdf/branch2",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPL",
+                  "opcode": "331"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPE",
+                  "opcode": "332"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPLE",
+                  "opcode": "333"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPGE",
+                  "opcode": "335"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPN",
+                  "opcode": "336"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SKIPG",
+                  "opcode": "337"
+                }
+              ],
+              "family": "template:692b19f47b00f37b0fbd",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "SKIP%R3",
+              "operand_printers": [
+                "%@",
+                "%1"
+              ],
+              "operand_template": "%@%1",
+              "text": "skip%R3 %@%1"
+            }
+          ],
+          "template_indexes": [
+            2
+          ]
+        }
+      ],
+      "code": 396,
+      "generated_body_sha256": "d99436647ec607a48c5015c9d334b60adfd96c2272f2569df13b17ece314a7a1",
+      "id": "define_insn:*cbranchdf",
+      "line": 7097,
+      "predicate_scope": "target comparison predicate or fixed relation",
+      "status": "reviewed-output-family"
+    },
+    {
+      "alternatives": [
+        {
+          "constraints": {
+            "0": "+r",
+            "1": ""
+          },
+          "id": "define_insn:decrement_and_branch_until_zero/alt0",
+          "index": 0,
+          "template_ref": "action"
+        },
+        {
+          "constraints": {
+            "0": "m",
+            "1": ""
+          },
+          "id": "define_insn:decrement_and_branch_until_zero/alt1",
+          "index": 1,
+          "template_ref": "action"
+        }
+      ],
+      "branches": [
+        {
+          "condition": "alt0 AC",
+          "continuation": null,
+          "id": "define_insn:decrement_and_branch_until_zero/branch0",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SOJL",
+                  "opcode": "361"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SOJE",
+                  "opcode": "362"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SOJLE",
+                  "opcode": "363"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SOJGE",
+                  "opcode": "365"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SOJN",
+                  "opcode": "366"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SOJG",
+                  "opcode": "367"
+                }
+              ],
+              "family": "template:00b0a7b0f5662385cd33",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "SOJ%2",
+              "operand_printers": [
+                "%0",
+                "%l1"
+              ],
+              "operand_template": "%0,%l1",
+              "text": "soj%2 %0,%l1"
+            }
+          ],
+          "template_indexes": [
+            0
+          ]
+        },
+        {
+          "condition": "alt1 memory length1",
+          "continuation": null,
+          "id": "define_insn:decrement_and_branch_until_zero/branch1",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SOSL",
+                  "opcode": "371"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SOSE",
+                  "opcode": "372"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SOSLE",
+                  "opcode": "373"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SOSGE",
+                  "opcode": "375"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SOSN",
+                  "opcode": "376"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SOSG",
+                  "opcode": "377"
+                }
+              ],
+              "family": "template:74878c7cd8bb5a8dcb44",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "SOS%2",
+              "operand_printers": [
+                "%@",
+                "%0"
+              ],
+              "operand_template": "%@%0",
+              "text": "sos%2 %@%0"
+            }
+          ],
+          "template_indexes": [
+            1
+          ]
+        },
+        {
+          "condition": "alt1 length2 reverse skip",
+          "continuation": "pdp10_output_jrst",
+          "id": "define_insn:decrement_and_branch_until_zero/branch2",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SOSL",
+                  "opcode": "371"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SOSE",
+                  "opcode": "372"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SOSLE",
+                  "opcode": "373"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SOSGE",
+                  "opcode": "375"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SOSN",
+                  "opcode": "376"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SOSG",
+                  "opcode": "377"
+                }
+              ],
+              "family": "template:b1779b79425f6761f681",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "SOS%R2",
+              "operand_printers": [
+                "%@",
+                "%0"
+              ],
+              "operand_template": "%@%0",
+              "text": "sos%R2 %@%0"
+            }
+          ],
+          "template_indexes": [
+            2
+          ]
+        }
+      ],
+      "code": 398,
+      "generated_body_sha256": "f83a8974611be7d794baafd063855f3a6558f4cd002a8982181b3c94f88b5582",
+      "id": "define_insn:decrement_and_branch_until_zero",
+      "line": 7141,
+      "predicate_scope": "target comparison predicate or fixed relation",
+      "status": "reviewed-output-family"
+    },
+    {
+      "alternatives": [
+        {
+          "constraints": {
+            "1": "+r",
+            "2": ""
+          },
+          "id": "define_insn:*AOJ/alt0",
+          "index": 0,
+          "template_ref": "action"
+        },
+        {
+          "constraints": {
+            "1": "m",
+            "2": ""
+          },
+          "id": "define_insn:*AOJ/alt1",
+          "index": 1,
+          "template_ref": "action"
+        }
+      ],
+      "branches": [
+        {
+          "condition": "alt0 AC",
+          "continuation": null,
+          "id": "define_insn:*AOJ/branch0",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "AOJL",
+                  "opcode": "341"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "AOJE",
+                  "opcode": "342"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "AOJLE",
+                  "opcode": "343"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "AOJGE",
+                  "opcode": "345"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "AOJN",
+                  "opcode": "346"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "AOJG",
+                  "opcode": "347"
+                }
+              ],
+              "family": "template:b969cf3679e2adbc2bee",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "AOJ%0",
+              "operand_printers": [
+                "%1",
+                "%l2"
+              ],
+              "operand_template": "%1,%l2",
+              "text": "aoj%0 %1,%l2"
+            }
+          ],
+          "template_indexes": [
+            0
+          ]
+        },
+        {
+          "condition": "alt1 memory length1",
+          "continuation": null,
+          "id": "define_insn:*AOJ/branch1",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "AOSL",
+                  "opcode": "351"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "AOSE",
+                  "opcode": "352"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "AOSLE",
+                  "opcode": "353"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "AOSGE",
+                  "opcode": "355"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "AOSN",
+                  "opcode": "356"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "AOSG",
+                  "opcode": "357"
+                }
+              ],
+              "family": "template:68cf4abd60fa096fc1b9",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "AOS%0",
+              "operand_printers": [
+                "%@",
+                "%1"
+              ],
+              "operand_template": "%@%1",
+              "text": "aos%0 %@%1"
+            }
+          ],
+          "template_indexes": [
+            1
+          ]
+        },
+        {
+          "condition": "alt1 length2 reverse skip",
+          "continuation": "pdp10_output_jrst",
+          "id": "define_insn:*AOJ/branch2",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "AOSL",
+                  "opcode": "351"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "AOSE",
+                  "opcode": "352"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "AOSLE",
+                  "opcode": "353"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "AOSGE",
+                  "opcode": "355"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "AOSN",
+                  "opcode": "356"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "AOSG",
+                  "opcode": "357"
+                }
+              ],
+              "family": "template:0b26b5db4af29409e42f",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "AOS%R0",
+              "operand_printers": [
+                "%@",
+                "%1"
+              ],
+              "operand_template": "%@%1",
+              "text": "aos%R0 %@%1"
+            }
+          ],
+          "template_indexes": [
+            2
+          ]
+        }
+      ],
+      "code": 399,
+      "generated_body_sha256": "4603cd9b14633e4d918a007aaecd59daa30841261b2365f755a4ae24402a7b1f",
+      "id": "define_insn:*AOJ",
+      "line": 7173,
+      "predicate_scope": "target comparison predicate or fixed relation",
+      "status": "reviewed-output-family"
+    },
+    {
+      "alternatives": [
+        {
+          "constraints": {
+            "0": "=r",
+            "1": "0",
+            "2": ""
+          },
+          "id": "define_insn:*SOJA/alt0",
+          "index": 0,
+          "template_ref": "action"
+        }
+      ],
+      "branches": [
+        {
+          "condition": "target next nonnote or after barrier",
+          "continuation": null,
+          "id": "define_insn:*SOJA/branch0",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SUBI",
+                  "opcode": "275"
+                }
+              ],
+              "family": "template:11373166d1a42a85ab05",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "SUBI",
+              "operand_printers": [
+                "%0"
+              ],
+              "operand_template": "%0,1",
+              "text": "subi %0,1"
+            }
+          ],
+          "template_indexes": [
+            0
+          ]
+        },
+        {
+          "condition": "other target",
+          "continuation": null,
+          "id": "define_insn:*SOJA/branch1",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SOJA",
+                  "opcode": "364"
+                }
+              ],
+              "family": "template:90aa7750614ec9b8ed6b",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "SOJA",
+              "operand_printers": [
+                "%0",
+                "%l2"
+              ],
+              "operand_template": "%0,%l2",
+              "text": "soja %0,%l2"
+            }
+          ],
+          "template_indexes": [
+            1
+          ]
+        }
+      ],
+      "code": 400,
+      "generated_body_sha256": "0749045c97b4a4e21f56396a9c35431332d5b9728e2d921a94f2cc917da007bb",
+      "id": "define_insn:*SOJA",
+      "line": 7204,
+      "predicate_scope": "target comparison predicate or fixed relation",
+      "status": "reviewed-output-family"
+    },
+    {
+      "alternatives": [
+        {
+          "constraints": {
+            "0": "=r",
+            "1": "0",
+            "2": ""
+          },
+          "id": "define_insn:*AOJA/alt0",
+          "index": 0,
+          "template_ref": "action"
+        }
+      ],
+      "branches": [
+        {
+          "condition": "target next nonnote or after barrier",
+          "continuation": null,
+          "id": "define_insn:*AOJA/branch0",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "ADDI",
+                  "opcode": "271"
+                }
+              ],
+              "family": "template:9d5de532f7cc8aa68e22",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "ADDI",
+              "operand_printers": [
+                "%0"
+              ],
+              "operand_template": "%0,1",
+              "text": "addi %0,1"
+            }
+          ],
+          "template_indexes": [
+            0
+          ]
+        },
+        {
+          "condition": "other target",
+          "continuation": null,
+          "id": "define_insn:*AOJA/branch1",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "AOJA",
+                  "opcode": "344"
+                }
+              ],
+              "family": "template:c7c14e541c5b4aa2d9c6",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "AOJA",
+              "operand_printers": [
+                "%0",
+                "%l2"
+              ],
+              "operand_template": "%0,%l2",
+              "text": "aoja %0,%l2"
+            }
+          ],
+          "template_indexes": [
+            1
+          ]
+        }
+      ],
+      "code": 401,
+      "generated_body_sha256": "42b39aabfc24d647db4d2290cd61dc17ae69708356531974a05e6321268db32f",
+      "id": "define_insn:*AOJA",
+      "line": 7225,
+      "predicate_scope": "target comparison predicate or fixed relation",
+      "status": "reviewed-output-family"
+    },
+    {
+      "alternatives": [
+        {
+          "constraints": {
+            "0": "=x",
+            "1": "+rm",
+            "3": ""
+          },
+          "id": "define_insn:*SOSx_and_move/alt0",
+          "index": 0,
+          "template_ref": "action"
+        }
+      ],
+      "branches": [
+        {
+          "condition": "length1",
+          "continuation": null,
+          "id": "define_insn:*SOSx_and_move/branch0",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SOSL",
+                  "opcode": "371"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SOSE",
+                  "opcode": "372"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SOSLE",
+                  "opcode": "373"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SOSGE",
+                  "opcode": "375"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SOSN",
+                  "opcode": "376"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SOSG",
+                  "opcode": "377"
+                }
+              ],
+              "family": "template:48e76150df26e86e5424",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "SOS%2",
+              "operand_printers": [
+                "%0",
+                "%1"
+              ],
+              "operand_template": "%0,%1",
+              "text": "sos%2 %0,%1"
+            }
+          ],
+          "template_indexes": [
+            0
+          ]
+        },
+        {
+          "condition": "length2 reverse skip",
+          "continuation": "pdp10_output_jrst",
+          "id": "define_insn:*SOSx_and_move/branch1",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SOSL",
+                  "opcode": "371"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SOSE",
+                  "opcode": "372"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SOSLE",
+                  "opcode": "373"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SOSGE",
+                  "opcode": "375"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SOSN",
+                  "opcode": "376"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "SOSG",
+                  "opcode": "377"
+                }
+              ],
+              "family": "template:d61c9bfe95c70b9962e4",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "SOS%R2",
+              "operand_printers": [
+                "%0",
+                "%1"
+              ],
+              "operand_template": "%0,%1",
+              "text": "sos%R2 %0,%1"
+            }
+          ],
+          "template_indexes": [
+            1
+          ]
+        }
+      ],
+      "code": 402,
+      "generated_body_sha256": "fcc9f4531901453069715a5f94e4cf60c885b31aa46ef3a9493881f42ee7cba8",
+      "id": "define_insn:*SOSx_and_move",
+      "line": 7245,
+      "predicate_scope": "target comparison predicate or fixed relation",
+      "status": "reviewed-output-family"
+    },
+    {
+      "alternatives": [
+        {
+          "constraints": {
+            "0": "=x",
+            "1": "+rm",
+            "3": ""
+          },
+          "id": "define_insn:*AOSx_and_move/alt0",
+          "index": 0,
+          "template_ref": "action"
+        }
+      ],
+      "branches": [
+        {
+          "condition": "length1",
+          "continuation": null,
+          "id": "define_insn:*AOSx_and_move/branch0",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "AOSL",
+                  "opcode": "351"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "AOSE",
+                  "opcode": "352"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "AOSLE",
+                  "opcode": "353"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "AOSGE",
+                  "opcode": "355"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "AOSN",
+                  "opcode": "356"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "AOSG",
+                  "opcode": "357"
+                }
+              ],
+              "family": "template:5bca672f904a63c906e8",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "AOS%2",
+              "operand_printers": [
+                "%0",
+                "%1"
+              ],
+              "operand_template": "%0,%1",
+              "text": "aos%2 %0,%1"
+            }
+          ],
+          "template_indexes": [
+            0
+          ]
+        },
+        {
+          "condition": "length2 reverse skip",
+          "continuation": "pdp10_output_jrst",
+          "id": "define_insn:*AOSx_and_move/branch1",
+          "sequence": [
+            {
+              "encodings": [
+                {
+                  "das_strict_base_flag": false,
+                  "name": "AOSL",
+                  "opcode": "351"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "AOSE",
+                  "opcode": "352"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "AOSLE",
+                  "opcode": "353"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "AOSGE",
+                  "opcode": "355"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "AOSN",
+                  "opcode": "356"
+                },
+                {
+                  "das_strict_base_flag": false,
+                  "name": "AOSG",
+                  "opcode": "357"
+                }
+              ],
+              "family": "template:d1826c70c178ff615315",
+              "kind": "instruction",
+              "literals": [],
+              "mnemonic": "AOS%R2",
+              "operand_printers": [
+                "%0",
+                "%1"
+              ],
+              "operand_template": "%0,%1",
+              "text": "aos%R2 %0,%1"
+            }
+          ],
+          "template_indexes": [
+            1
+          ]
+        }
+      ],
+      "code": 403,
+      "generated_body_sha256": "8ef8f55963babe029a7941352f37085681ad3c780159e3e30c474d31181f4d2a",
+      "id": "define_insn:*AOSx_and_move",
+      "line": 7275,
+      "predicate_scope": "target comparison predicate or fixed relation",
+      "status": "reviewed-output-family"
+    },
+    {
+      "alternatives": [
+        {
+          "constraints": {
+            "0": "r",
+            "1": "",
+            "2": ""
+          },
+          "id": "define_insn:*cbranchgeu/alt0",
+          "index": 0,
+          "template_ref": "action"
+        }
+      ],
+      "branches": [
+        {
+          "condition": "adapt operands; trna=0; register",
+          "continuation": "pdp10_output_range_compare",
+          "id": "define_insn:*cbranchgeu/branch0",
+          "sequence": [],
+          "template_indexes": []
+        }
+      ],
+      "code": 22,
+      "generated_body_sha256": "af2ffc821bd6248f6cf1a05649a50b1cfa88618bc81e44cdc35f16e034ba16cb",
+      "id": "define_insn:*cbranchgeu",
+      "line": 886,
+      "predicate_scope": "target comparison predicate or fixed relation",
+      "status": "reviewed-output-family"
+    },
+    {
+      "alternatives": [
+        {
+          "constraints": {
+            "0": "m",
+            "1": "",
+            "2": "",
+            "3": "=x"
+          },
+          "id": "define_insn:*cbranchgeu_mem/alt0",
+          "index": 0,
+          "template_ref": "action"
+        }
+      ],
+      "branches": [
+        {
+          "condition": "adapt operands; trna=0; _mem",
+          "continuation": "pdp10_output_range_compare",
+          "id": "define_insn:*cbranchgeu_mem/branch0",
+          "sequence": [],
+          "template_indexes": []
+        }
+      ],
+      "code": 23,
+      "generated_body_sha256": "89177fc83d01265b17bb69a7d9b9a77b5df11f5a55db1bf88e4d1d9d5954d1c5",
+      "id": "define_insn:*cbranchgeu_mem",
+      "line": 906,
+      "predicate_scope": "target comparison predicate or fixed relation",
+      "status": "reviewed-output-family"
+    },
+    {
+      "alternatives": [
+        {
+          "constraints": {
+            "0": "r",
+            "1": "",
+            "2": "",
+            "3": ""
+          },
+          "id": "define_insn:*cbranchgeu_plus/alt0",
+          "index": 0,
+          "template_ref": "action"
+        }
+      ],
+      "branches": [
+        {
+          "condition": "adapt operands; trna=0; _plus",
+          "continuation": "pdp10_output_range_compare",
+          "id": "define_insn:*cbranchgeu_plus/branch0",
+          "sequence": [],
+          "template_indexes": []
+        }
+      ],
+      "code": 24,
+      "generated_body_sha256": "727832eae3d7b9ca2aaba12c29cb9336e50cb612a8936511b00144d1c87bef04",
+      "id": "define_insn:*cbranchgeu_plus",
+      "line": 927,
+      "predicate_scope": "target comparison predicate or fixed relation",
+      "status": "reviewed-output-family"
+    },
+    {
+      "alternatives": [
+        {
+          "constraints": {
+            "0": "r",
+            "1": "",
+            "2": ""
+          },
+          "id": "define_insn:*cbranchltu/alt0",
+          "index": 0,
+          "template_ref": "action"
+        }
+      ],
+      "branches": [
+        {
+          "condition": "adapt operands; trna=1; register",
+          "continuation": "pdp10_output_range_compare",
+          "id": "define_insn:*cbranchltu/branch0",
+          "sequence": [],
+          "template_indexes": []
+        }
+      ],
+      "code": 27,
+      "generated_body_sha256": "c18040f916034ef565cdf24ab987dedd0dcd8b1aff1fd6b08b8885e00c45b65a",
+      "id": "define_insn:*cbranchltu",
+      "line": 992,
+      "predicate_scope": "target comparison predicate or fixed relation",
+      "status": "reviewed-output-family"
+    },
+    {
+      "alternatives": [
+        {
+          "constraints": {
+            "0": "m",
+            "1": "",
+            "2": "",
+            "3": "=x"
+          },
+          "id": "define_insn:*cbranchltu_mem/alt0",
+          "index": 0,
+          "template_ref": "action"
+        }
+      ],
+      "branches": [
+        {
+          "condition": "adapt operands; trna=1; _mem",
+          "continuation": "pdp10_output_range_compare",
+          "id": "define_insn:*cbranchltu_mem/branch0",
+          "sequence": [],
+          "template_indexes": []
+        }
+      ],
+      "code": 28,
+      "generated_body_sha256": "c89737f44106470efc69ba9d75bd0d7d9b33fcb4d968cba7b49c82b4a781f33b",
+      "id": "define_insn:*cbranchltu_mem",
+      "line": 1012,
+      "predicate_scope": "target comparison predicate or fixed relation",
+      "status": "reviewed-output-family"
+    },
+    {
+      "alternatives": [
+        {
+          "constraints": {
+            "0": "r",
+            "1": "",
+            "2": "",
+            "3": ""
+          },
+          "id": "define_insn:*cbranchltu_plus/alt0",
+          "index": 0,
+          "template_ref": "action"
+        }
+      ],
+      "branches": [
+        {
+          "condition": "adapt operands; trna=1; _plus",
+          "continuation": "pdp10_output_range_compare",
+          "id": "define_insn:*cbranchltu_plus/branch0",
+          "sequence": [],
+          "template_indexes": []
+        }
+      ],
+      "code": 29,
+      "generated_body_sha256": "14512c3ac3fd5df600c785e1d3accb7fa14eef1584c133d9cbade7f0a9d5b2a7",
+      "id": "define_insn:*cbranchltu_plus",
+      "line": 1033,
+      "predicate_scope": "target comparison predicate or fixed relation",
+      "status": "reviewed-output-family"
+    }
+  ],
+  "schema": "gcc-pdp6-control-emission-v128",
+  "scope": "all candidate MD output paths mapped at template/family level; generic condition reachability, lowering, other stream writers, DAS/link and semantic/cost coverage remain open",
+  "source_complete": false,
+  "source_sha256": {
+    "gcc/config/pdp10/none.h": "acdc31edae47e6f6167382a16b734bf2d837470eb49a2afc06c491365d9197bc",
+    "gcc/config/pdp10/pdp10-cpu-names-v71.h": "1bc11b6eb190d5733240f121a2d12297a6582fd818f3e64210252660d6eeaeca",
+    "gcc/config/pdp10/pdp10.c": "a772406f1e150519de48d33fe546d3d60ef7a347651b76a133a3ae3fae603355",
+    "gcc/config/pdp10/pdp10.h": "6e6231cbddd2a248b13237f3b65beb5133165ba23346c1847457b9f4607b1f50",
+    "gcc/config/pdp10/pdp10.md": "0caa5ef9583d22ba17b8e632d6c608aba7ee8009a4f7ffc708f0c8eeebca93a6",
+    "gcc/gcc.c": "260c2e9d8edd758aa9050b101bcb58d0b71b0cdc7bc4ccb8bb0668e15531c791",
+    "gcc/gencodes.c": "8bdbbbcbb810964947fb15b87823cabd889b85d6335a78fc42c275d7cca6bf5e",
+    "gcc/genoutput.c": "cde225a83c47fb05805ae93a59e0db27395ca4f30acb5b74b6280d5b3afc2e85",
+    "gcc/gensupport.c": "f3f22a9a247d2770f8717e8b5eb640a97db33640e12b95cbca69c6b4fec3f6e2",
+    "gcc/read-rtl.c": "5f58ff0680f2a8cc8472a7c62a5853fea49612506e6c600d799ec05f1514e1e4"
+  },
+  "static_paths": 393,
+  "supporting": {
+    "condition_string": {
+      "body": "condition_string (condition)\n     enum rtx_code condition;\n{\n  static const char *upper[] = { \"\", \"L\", \"E\", \"LE\", \"A\", \"GE\", \"N\", \"G\" };\n  static const char *lower[] = { \"\", \"l\", \"e\", \"le\", \"a\", \"ge\", \"n\", \"g\" };\n  const char **string = target_flags & ASM_UPPER ? upper : lower;\n\n  switch (condition)\n    {\n   /* never: return string[0]; */\n    case LT: return string[1];\n    case EQ: return string[2];\n    case LE: return string[3];\n  /* always: return string[4]; */\n    case GE: return string[5];\n    case NE: return string[6];\n    case GT: return string[7];\n    default: abort ();\n    }\n}",
+      "line": 4508,
+      "sha256": "897e1b020711e5f450ad02cebf43d6c0faf7fba944bc53b61e1536f7a8b6e493"
+    },
+    "follow_label": {
+      "body": "follow_label (label)\n     rtx label;\n{\n  rtx insn;\n\n  /* A cyclic chain must retain its labels and the branches connecting\n     them.  In particular, bypassing one link and deleting the original\n     label can leave a dangling assembler reference in an infinite loop.  */\n  if (pdp10_jrst_chain_has_cycle_p (label))\n    return label;\n\n  insn = next_active_insn (label);\n\n  if (optimize >= 2\n      && (simplejump_p (insn)\n\t  || (GET_CODE (insn) == CALL_INSN\n\t      && pdp10_output_call_as_jrst_p (insn))))\n    {\n      rtx set = pc_set (insn);\n\n      if (set && (GET_CODE (SET_SRC (set)) != LABEL_REF\n\t\t  || XEXP (SET_SRC (set), 0) != label))\n\tmaybe_remove_label_and_following_code (label);\n\n      if (GET_CODE (insn) == JUMP_INSN)\n\tlabel = SET_SRC (PATTERN (insn));\n      else\n\t{\n\t  rtx x = PATTERN (insn);\n\t  if (GET_CODE (x) == SET)\n\t    x = SET_SRC (x);\n\t  if (GET_CODE (x) != CALL)\n\t    abort ();\n\t  label = XEXP (x, 0);\n\t  if (GET_CODE (label) != MEM)\n\t    abort ();\n\t  label = XEXP (label, 0);\n\t}\n    }\n\n  return label;\n}",
+      "line": 4737,
+      "sha256": "a420329bd4915517565b0c9c055b2cbc2faa6e96743851ff412ebb227ecbb6f1"
+    },
+    "jrst_or_popj_p": {
+      "body": "jrst_or_popj_p (insn)\n     rtx insn;\n{\n  /* A call instruction output as JRST is ok.  */\n  if (GET_CODE (insn) == CALL_INSN && pdp10_output_call_as_jrst_p (insn))\n    return 1;\n\n  /* An unconditional jump without side effects is ok.  */\n  if (GET_CODE (insn) == JUMP_INSN && onlyjump_p (insn)\n      /* Note that any_uncondjump_p doesn't work here, since it only\n\t recognizes jumps to labels.  */\n      && !any_condjump_p (insn))\n    return 1;\n\n  /* A return instruction is ok.  */\n  if (returnjump_p (insn))\n    return 1;\n\n  return 0;\n}",
+      "line": 16718,
+      "sha256": "979635d918f23bfe9a583b2376a83149ef5358eacc5d0ded3ba11aa573e1efb3"
+    },
+    "jump_target": {
+      "body": "jump_target (insn)\n     rtx insn;\n{\n  rtx set = pc_set (insn);\n  rtx call;\n\n  if (set)\n    return SET_SRC (set);\n\n  if (GET_CODE (insn) != CALL_INSN)\n    return NULL_RTX;\n\n  call = PATTERN (insn);\n  if (GET_CODE (call) == SET)\n    call = SET_SRC (call);\n\n  if (GET_CODE (call) != CALL)\n    abort ();\n  if (GET_CODE (XEXP (call, 0)) != MEM)\n    abort ();\n\n  return XEXP (XEXP (call, 0), 0);\n}",
+      "line": 16740,
+      "sha256": "a57d6492886b46c4d66a7e0923fd1f09c8afe11c7deec7375672b1f31f65be1e"
+    },
+    "large_jump_address_p": {
+      "body": "large_jump_address_p (address)\n     rtx address;\n{\n  if (!TARGET_EXTENDED)\n    return 0;\n\n  /* Bail out and return 0 for now.  */\n  return 0;\n}",
+      "line": 16767,
+      "sha256": "6c6d6062a5c3b6f388b12a41edbd8f1d914b985d68406582b01f584182bdf01d"
+    },
+    "pdp10_comparison_operator": {
+      "body": "pdp10_comparison_operator (op, mode)\n     rtx op;\n     enum machine_mode mode ATTRIBUTE_UNUSED;\n{\n  switch (GET_CODE (op))\n    {\n    case EQ:\n    case NE:\n    case LT:\n    case LE:\n    case GT:\n    case GE:\n      return 1;\n    default:\n      return 0;\n    }\n}",
+      "line": 7225,
+      "sha256": "36f736da5de7d73e2733192026b1e3bd1628d98b801a7bd9ef554ae925389941"
+    },
+    "pdp10_equality_operator": {
+      "body": "pdp10_equality_operator (op, mode)\n     rtx op;\n     enum machine_mode mode ATTRIBUTE_UNUSED;\n{\n  enum rtx_code code = GET_CODE (op);\n  return code == EQ || code == NE;\n}",
+      "line": 7246,
+      "sha256": "f71b6a20b44ed1facc472a06b1e267403790d87ca52fe4c68eb8335a49d52763"
+    },
+    "pdp10_follow_jrst_label": {
+      "body": "pdp10_follow_jrst_label (label)\n     rtx label;\n{\n  rtx target;\n  rtx address;\n\n  if (label == NULL_RTX || GET_CODE (label) != CODE_LABEL\n      || !label_has_no_fallthrough_p (label))\n    return NULL_RTX;\n\n  target = next_active_insn (label);\n  if (target == NULL_RTX || !jrst_or_popj_p (target))\n    return NULL_RTX;\n\n  address = jump_target (target);\n  if (address == NULL_RTX || GET_CODE (address) != LABEL_REF)\n    return NULL_RTX;\n\n  return XEXP (address, 0);\n}",
+      "line": 16781,
+      "sha256": "326b60ca20ce93f1e41974d4d7e67b6248a3442faa4c0bc4631460b45b4aa134"
+    },
+    "pdp10_jrst_chain_has_cycle_p": {
+      "body": "pdp10_jrst_chain_has_cycle_p (label)\n     rtx label;\n{\n  rtx slow = label;\n  rtx fast = label;\n\n  do\n    {\n      slow = pdp10_follow_jrst_label (slow);\n      fast = pdp10_follow_jrst_label (fast);\n      if (fast != NULL_RTX)\n\tfast = pdp10_follow_jrst_label (fast);\n    }\n  while (slow != NULL_RTX && fast != NULL_RTX && slow != fast);\n\n  return slow != NULL_RTX && slow == fast;\n}",
+      "line": 16806,
+      "sha256": "fb6eb0a1e1102dc496a2d99f330878331a25b7b140c91bcbc0e0b5ccb6ff870b"
+    },
+    "pdp10_output_call_as_jrst_p": {
+      "body": "pdp10_output_call_as_jrst_p (insn)\n     rtx insn;\n{\n  return SIBLING_CALL_P (insn) || find_reg_note (insn, REG_NORETURN, 0);\n}",
+      "line": 16689,
+      "sha256": "7f5d02a6838562971b70fc38a648baf4804bc2aa9dc8f9fbb3eaaa689874e0d3"
+    }
+  },
+  "test_result_sha256": "0b844994078848582e0ed15aea9d72d2b45e9eef6b5438f514651deef0597bfa",
+  "tool_sha256": "0cf7222cb5aa04df4a12a4713ebf00fc4cdfaf4eb8a4df6f1231530929ca77db",
+  "unchanged_definitions": 574
+}

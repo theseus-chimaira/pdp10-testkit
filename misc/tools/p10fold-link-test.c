@@ -334,10 +334,16 @@ check_dxr(const char *name, unsigned long image_words,
             fclose(f);
             return -1;
         }
-        if (check_reloc && i == 6UL && (w.lh != 0UL || w.rh != 2UL)) {
+        if (check_reloc && i == 6UL && (w.lh != 01000UL || w.rh != 01002UL)) {
             fclose(f);
             return -1;
         }
+    }
+    /* Fixed-base paired halfword references require no load fixup. */
+    if (check_reloc && (dobj_read_word(f, &w) != 0 ||
+            w.lh != 0UL || w.rh != 0UL || fgetc(f) != EOF)) {
+        fclose(f);
+        return -1;
     }
     fclose(f);
     return 0;

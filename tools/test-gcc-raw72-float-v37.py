@@ -150,13 +150,18 @@ static U NI dui(double a) { return a; }
     return head+''.join(result)
 
 
+ref = runpy.run_path(str(ROOT/'tools/test-gcc-raw72-div-v36.py'))
+raw72_libc = ref['raw72_libc']
+raw72_archives = ref['raw72_archives']
+
+
 def verify(run,archives,symbols,libgcc):
     report = (run/'raw72-float-v37.report.txt').read_text()
     fields = dict(l.split('=',1) for l in report.splitlines()
                   if '=' in l and l.split('=',1)[0] in ('libgcc','libc','integer_abi','entry'))
     assert Path(fields['libgcc']).resolve()==libgcc.resolve()
     assert fields['entry']=='1000' and fields['integer_abi']=='72'
-    assert Path(fields['libc']).resolve()==(libgcc.parent/'freestanding/libp10c-v2.a').resolve()
+    assert Path(fields['libc']).resolve()==raw72_libc(libgcc).resolve()
     roots = [audit.object_data(audit.words(p))
              for p in sorted(run.glob('p10run-*.dobj'))]
     assert len(roots)==2
@@ -185,13 +190,9 @@ def main():
     work = Path(tempfile.mkdtemp(prefix='gcc-raw72-float-v37.',dir=tmp))
     active = prepare_script_prefix(work,prefix,'gcc')
     env = dict(os.environ,PDP10_PREFIX=str(active),P10PERF_AAP_V2='1')
-    libgcc = Path(subprocess.check_output([prefix/'bin/pdp10-dec-none-gcc',
-                         '-mlong-long-72bit','-print-libgcc-file-name'],
-                         env=env,text=True).strip())
-    archives = {'libc':audit.archive(libgcc.parent/'freestanding/libp10c-v2.a'),
-                'libgcc':audit.archive(libgcc)}
+    variants = raw72_archives(prefix, env)
     print('Evidence:',work,flush=True)
-    print('libgcc',archives['libgcc']['sha256'],flush=True)
+    print('libgcc',{k:a['libgcc']['sha256'] for k,(_,a) in variants.items()},flush=True)
     rows = cases()
     tasks = [(symbol,cpu,emu,i,rows[symbol][i:i+128])
              for symbol in rows for i in range(0,len(rows[symbol]),128)
@@ -200,6 +201,7 @@ def main():
 
     def run(task):
         symbol,cpu,emu,i,batch = task
+        libgcc,archives=variants['pdp6' if cpu=='pdp6' else 'base']
         path = work/('-'.join((symbol,cpu,emu,str(i))))
         path.mkdir()
         src = path/'oracle-v37.s'
@@ -236,6 +238,7 @@ def main():
                  for opt in ('O0','O1','O2','Os')]
         def run_c(task):
             arch,cpu,emu,opt=task
+            libgcc,archives=variants['pdp6' if arch=='pdp6' else 'base']
             path=work/('-'.join(task))
             path.mkdir()
             asm=path/'test-v37.s'
@@ -250,7 +253,7 @@ def main():
                 text=asm.read_text(encoding='ascii')
                 assert all(symbol in text for symbol in rows), path
                 proc=subprocess.run([prefix/'bin/p10run','--machine',cpu,
-                    '--emulator',emu,'--gcc-extra','-mlong-long-72bit','--mode','deposit','--exec-mode','step',
+                    '--emulator',emu,'--gcc-extra','-mlong-long-72bit','--gcc-extra','-march='+arch,'--mode','deposit','--exec-mode','step',
                     '--step-limit','6000000','--timeout','90','--workdir',run_dir,
                     '--name','raw72-float-v37','--expect','__test_exit=0',
                     '--expect','fail_id=0',ROOT/'support/crt0-upstream-v1.s',asm],

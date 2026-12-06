@@ -1,0 +1,3181 @@
+{
+  "cc1_sha256": "7c44cb77d3875906857462f7922366800730e5f903a3be7748da8a1d12f24f74",
+  "deployment_ready": false,
+  "existing_results_rechecked": true,
+  "guest_runs": 160,
+  "parent_sha256": "cbdd822048b01169bc8461d83a6e6db0158ff73f50e7b0a3a579024d073c67cd",
+  "retained_source_drift": {
+    "das/Makefile": {
+      "current_sha256": "7d6c6937a46c3ae2feda12d8f5ab6fb29d36dcac85b903a060f39bab339dbeb8",
+      "retained_sha256": "7608232fc1e221f40977f55bf28af4e5d2e900a2b3a5d651bf267af303e75b3c",
+      "snapshot": "/home/theseus/tmp/gcc-das-host-v218.qWzTNH9h/new-v218/Makefile"
+    },
+    "das/das.c": {
+      "current_sha256": "043d492349691aa5dd40bc3118bb1a990a97111250a1df5fb2790d84b28812da",
+      "retained_sha256": "8adeca5cfa0f33c3fe77a04c63bb8c1d0880492ea33f6ceb1d59950a73486454",
+      "snapshot": "/home/theseus/tmp/gcc-das-host-v218.qWzTNH9h/new-v218/das.c"
+    }
+  },
+  "rows": [
+    {
+      "aap_log_sha256": "a090504e64d2dd7819c5d5df3f3e2831e8fe909d249bdc572259394698609486",
+      "arch": "base",
+      "assembly_sha256": "783b7fbe899a38ec74b5407ada62472f7e24681a0cd195b22cb85cf779e42cb8",
+      "bits": 71,
+      "cell": "main-candidate-71-base-O0-gcc-pdp6-packed-wide-field-v203",
+      "fixture": "gcc-pdp6-packed-wide-field-v203.c",
+      "identical": false,
+      "image_sha256": "28f224260237a58c95c2de675bbfb10630fa3d4ae2ae2af204e26765f00255fa",
+      "map_sha256": "f7d9ec6452f9933cb7bcbf0da52c762bc0bce6ee461a8e5494b14f3e9e73358a",
+      "new_size": [
+        660,
+        2,
+        524
+      ],
+      "object_sha256": "a52cb1fbf8beef0c81434e94cc87a92ea83d88c0f3e2d5aaf10017c0a8ce61fb",
+      "old_assembly_sha256": "f9f8d0a9af9a668c2df4b440c8c19bdfe8226a26cd8b84527ee58bb35f1dd479",
+      "old_size": [
+        660,
+        2,
+        524
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-width-v203.iNo9d35x/semantic-v203a/candidate-71-base-O0-gcc-pdp6-packed-wide-field-v203",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "c44b68492d4c8659bc69c1e9ac3183cdae12546692b282cd74a1a8362c002313",
+      "size_delta": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "a73376f84274b330a3bd1638f7464b5079d11da0234a75e29b6da1e040e91fe5"
+    },
+    {
+      "aap_log_sha256": "a090504e64d2dd7819c5d5df3f3e2831e8fe909d249bdc572259394698609486",
+      "arch": "pdp6",
+      "assembly_sha256": "783b7fbe899a38ec74b5407ada62472f7e24681a0cd195b22cb85cf779e42cb8",
+      "bits": 71,
+      "cell": "main-candidate-71-pdp6-O0-gcc-pdp6-packed-wide-field-v203",
+      "fixture": "gcc-pdp6-packed-wide-field-v203.c",
+      "identical": false,
+      "image_sha256": "28f224260237a58c95c2de675bbfb10630fa3d4ae2ae2af204e26765f00255fa",
+      "map_sha256": "f7d9ec6452f9933cb7bcbf0da52c762bc0bce6ee461a8e5494b14f3e9e73358a",
+      "new_size": [
+        660,
+        2,
+        524
+      ],
+      "object_sha256": "a52cb1fbf8beef0c81434e94cc87a92ea83d88c0f3e2d5aaf10017c0a8ce61fb",
+      "old_assembly_sha256": "f9f8d0a9af9a668c2df4b440c8c19bdfe8226a26cd8b84527ee58bb35f1dd479",
+      "old_size": [
+        660,
+        2,
+        524
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-width-v203.iNo9d35x/semantic-v203a/candidate-71-pdp6-O0-gcc-pdp6-packed-wide-field-v203",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "c44b68492d4c8659bc69c1e9ac3183cdae12546692b282cd74a1a8362c002313",
+      "size_delta": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "a73376f84274b330a3bd1638f7464b5079d11da0234a75e29b6da1e040e91fe5"
+    },
+    {
+      "aap_log_sha256": "0049ca68f9796084a1a51ab2a27395783b4ebc63287d028b1bd8e0d4f418a018",
+      "arch": "base",
+      "assembly_sha256": "83497ad1e1a4658d180e2d2cd4191d4d2d28e3c363830f8206791dce10285d0d",
+      "bits": 72,
+      "cell": "main-candidate-72-base-O0-gcc-pdp6-packed-wide-field-v203",
+      "fixture": "gcc-pdp6-packed-wide-field-v203.c",
+      "identical": false,
+      "image_sha256": "7d1767612c1c96399291660eed1ec25d558eb61a49fae7f7977e0478f517aeec",
+      "map_sha256": "15a73bd05c3089b7a656edb1011272182591408329c92d6a22ed929f789239d3",
+      "new_size": [
+        652,
+        2,
+        524
+      ],
+      "object_sha256": "5d8e5a2105e7edc75f3506551f90af2c9f01ae36afa53d17e03903301ca2d6e5",
+      "old_assembly_sha256": "99c7da993202c8628cbf9f92de30ed178e5a2997fd000bee1bc8a807f6ecde82",
+      "old_size": [
+        652,
+        2,
+        524
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-width-v203.iNo9d35x/semantic-v203a/candidate-72-base-O0-gcc-pdp6-packed-wide-field-v203",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "ff18134cc4b291377baf0a2dc1154b74fac83112dec902545929ae33cd305baf",
+      "size_delta": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "a73376f84274b330a3bd1638f7464b5079d11da0234a75e29b6da1e040e91fe5"
+    },
+    {
+      "aap_log_sha256": "0049ca68f9796084a1a51ab2a27395783b4ebc63287d028b1bd8e0d4f418a018",
+      "arch": "pdp6",
+      "assembly_sha256": "83497ad1e1a4658d180e2d2cd4191d4d2d28e3c363830f8206791dce10285d0d",
+      "bits": 72,
+      "cell": "main-candidate-72-pdp6-O0-gcc-pdp6-packed-wide-field-v203",
+      "fixture": "gcc-pdp6-packed-wide-field-v203.c",
+      "identical": false,
+      "image_sha256": "7d1767612c1c96399291660eed1ec25d558eb61a49fae7f7977e0478f517aeec",
+      "map_sha256": "15a73bd05c3089b7a656edb1011272182591408329c92d6a22ed929f789239d3",
+      "new_size": [
+        652,
+        2,
+        524
+      ],
+      "object_sha256": "5d8e5a2105e7edc75f3506551f90af2c9f01ae36afa53d17e03903301ca2d6e5",
+      "old_assembly_sha256": "99c7da993202c8628cbf9f92de30ed178e5a2997fd000bee1bc8a807f6ecde82",
+      "old_size": [
+        652,
+        2,
+        524
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-width-v203.iNo9d35x/semantic-v203a/candidate-72-pdp6-O0-gcc-pdp6-packed-wide-field-v203",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "ff18134cc4b291377baf0a2dc1154b74fac83112dec902545929ae33cd305baf",
+      "size_delta": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "a73376f84274b330a3bd1638f7464b5079d11da0234a75e29b6da1e040e91fe5"
+    },
+    {
+      "aap_log_sha256": "94f52be1eec48dc6fc3e41d94ec121f889dde22d6c6d549eb695da2cd64291d2",
+      "arch": "base",
+      "assembly_sha256": "8817871350f63a8224fef9d19abd5c982e879b9c6598afde54e75236ad1d4f07",
+      "bits": 71,
+      "cell": "main-candidate-71-base-O0-gcc-pdp6-packed-wide-grid-v203",
+      "fixture": "gcc-pdp6-packed-wide-grid-v203.c",
+      "identical": false,
+      "image_sha256": "0c0137d2a9392ae90294f966a2a5b07eea3d5ae0392d909d215c85fdcad78ba5",
+      "map_sha256": "69eda863d7160311ab6589bc9acaef4d13a85b17b2a5a1b7b5bc67cd6c6d3605",
+      "new_size": [
+        16741,
+        0,
+        635
+      ],
+      "object_sha256": "b4520d8b50b41f67c4b7bc76a226a4926c7bb7da9ab7225d88df859ceb6468e4",
+      "old_assembly_sha256": "492a345af8b9dbcfbf79c274c9e503c0d58d229e7a9369706231ecc9997b91c3",
+      "old_size": [
+        16741,
+        0,
+        635
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-width-v203.iNo9d35x/semantic-v203a/candidate-71-base-O0-gcc-pdp6-packed-wide-grid-v203",
+      "selected": [
+        [
+          "freestanding/libp10c-v2.a",
+          78
+        ],
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "1126a18fa8839016c03e4597b99823464c9b7a7596a03df3e52913e296d85bac",
+      "size_delta": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "198773aae5160fa3635cbefe1ef34193f0fe612a8a7d94a47440ac790a5efd61"
+    },
+    {
+      "aap_log_sha256": "1270a8f88032dd8be96e1fcee5bf5261c1151e013f1806d349591e5cbeab4910",
+      "arch": "base",
+      "assembly_sha256": "cf672394d9e86e905982c40591932ce72dd118cca1e7f4b26646133695c104a3",
+      "bits": 71,
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-packed-wide-grid-v203",
+      "fixture": "gcc-pdp6-packed-wide-grid-v203.c",
+      "identical": false,
+      "image_sha256": "b6fb360cac5660039a1fd3eb7c787f604c8c2a66b55a974ceb310c6c0e3db587",
+      "map_sha256": "13e98f99445fcb9204f4f18f5553e9143ad70be6a6ddbe21ac3754dfc472b1ae",
+      "new_size": [
+        11152,
+        0,
+        635
+      ],
+      "object_sha256": "63aeb0ae0154495bef97443fddabd51462651d0ecc16cd061b95843f23d0421d",
+      "old_assembly_sha256": "a3cacc2727b8f1ee0482b63f55e4aecd97b02d6329d6e93034b8a6c5c0fd3126",
+      "old_size": [
+        11208,
+        0,
+        635
+      ],
+      "opt": "O1",
+      "origin": "/home/theseus/tmp/gcc-packed-width-v203.iNo9d35x/semantic-v203a/candidate-71-base-O1-gcc-pdp6-packed-wide-grid-v203",
+      "selected": [
+        [
+          "freestanding/libp10c-v2.a",
+          78
+        ],
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "a36db63c40aa5a7006f35b7f8e7f9646b068c10645e6db0870c95b304dbc6e87",
+      "size_delta": [
+        -56,
+        0,
+        0
+      ],
+      "source_sha256": "198773aae5160fa3635cbefe1ef34193f0fe612a8a7d94a47440ac790a5efd61"
+    },
+    {
+      "aap_log_sha256": "de59c7cad9fdecaf329d740bdbbd37299988ace7a552077fcc32d31c210c16d4",
+      "arch": "base",
+      "assembly_sha256": "c2dd3f3a2d58511b33dd7d9b961455f77ff012b2cb286e89dde6abe59cb26f55",
+      "bits": 71,
+      "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-wide-grid-v203",
+      "fixture": "gcc-pdp6-packed-wide-grid-v203.c",
+      "identical": false,
+      "image_sha256": "5637fcef99fe51058736e037f76fa7ce25771642a64359a6220ad859eab58c14",
+      "map_sha256": "1f5e59f436354ea1e5eb0aa42f8c437c730396da1a57d1cdbcdb9fd7d956ca0c",
+      "new_size": [
+        10771,
+        0,
+        635
+      ],
+      "object_sha256": "c605125f83c3712e4533f7d89636e0f71b5ccc310c4812a940361ef76edf644d",
+      "old_assembly_sha256": "4207d6bfebcc2d29c820936c36a89750201b207cbeded8ea9d5a3cf9d0c8d015",
+      "old_size": [
+        10831,
+        0,
+        635
+      ],
+      "opt": "O2",
+      "origin": "/home/theseus/tmp/gcc-packed-width-v203.iNo9d35x/semantic-v203a/candidate-71-base-O2-gcc-pdp6-packed-wide-grid-v203",
+      "selected": [
+        [
+          "freestanding/libp10c-v2.a",
+          78
+        ],
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "cb5bf4fad1bdd192302583b433d42ba805241c52ab6521218d933f321274cac0",
+      "size_delta": [
+        -60,
+        0,
+        0
+      ],
+      "source_sha256": "198773aae5160fa3635cbefe1ef34193f0fe612a8a7d94a47440ac790a5efd61"
+    },
+    {
+      "aap_log_sha256": "8b97f381f47f721da497aea80ab8c45a1014750802e333506e26455c0b453e66",
+      "arch": "base",
+      "assembly_sha256": "ac37378249d310e9eb5d00b47c32e13c5e6b0936e22426bca2c66a3afa7d5a82",
+      "bits": 71,
+      "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-wide-grid-v203",
+      "fixture": "gcc-pdp6-packed-wide-grid-v203.c",
+      "identical": false,
+      "image_sha256": "d0f82cde51dea941a7f62f694ed56eabfed2668b9128bd6e7a21f25947d0e1b9",
+      "map_sha256": "c724b93ce3ae4ef695d50b0682b7be09745d7360ee21c2398bc9750d1049be3a",
+      "new_size": [
+        10729,
+        0,
+        635
+      ],
+      "object_sha256": "933ed5e9d1ea58cde4f31754fe6b62564ff0ed23c85276c5517aa6dc5989f584",
+      "old_assembly_sha256": "b856dc34194e4d3c90b5bb71a4d96dcbbe340b5242b22c986b3cba8faecb0ff0",
+      "old_size": [
+        10777,
+        0,
+        635
+      ],
+      "opt": "Os",
+      "origin": "/home/theseus/tmp/gcc-packed-width-v203.iNo9d35x/semantic-v203a/candidate-71-base-Os-gcc-pdp6-packed-wide-grid-v203",
+      "selected": [
+        [
+          "freestanding/libp10c-v2.a",
+          78
+        ],
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "6241ba5fc6ab5226b614b043f2f1d2c1b89cdbfc4f0c4ce12f78762a3b037496",
+      "size_delta": [
+        -48,
+        0,
+        0
+      ],
+      "source_sha256": "198773aae5160fa3635cbefe1ef34193f0fe612a8a7d94a47440ac790a5efd61"
+    },
+    {
+      "aap_log_sha256": "ec686efebb448af302728fa3367d04d2bf6c1503c48be4d6efcba2ad0b354e66",
+      "arch": "pdp6",
+      "assembly_sha256": "e4fc29108037e2ba73ddcab55605d2199f5d5167263db23ccd06c68d45228498",
+      "bits": 71,
+      "cell": "main-candidate-71-pdp6-O0-gcc-pdp6-packed-wide-grid-v203",
+      "fixture": "gcc-pdp6-packed-wide-grid-v203.c",
+      "identical": false,
+      "image_sha256": "672b6864cf0ab7c9a0359fdfb09e42c628294962e75328577921fe998b75de2f",
+      "map_sha256": "2bd9c7c29374d39a3a941c360467b31756186d75d00f6d44cbfd5291cf5326a6",
+      "new_size": [
+        16589,
+        0,
+        635
+      ],
+      "object_sha256": "2d89f3b553169a1bd7e3ebdaaef085ef03214a9c4a44bc996b24936c45de9cb2",
+      "old_assembly_sha256": "8c44995dacc72f524cbbe96d0df4201cbc61375a052c320c63cf9c186952ef1f",
+      "old_size": [
+        16589,
+        0,
+        635
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-width-v203.iNo9d35x/semantic-v203a/candidate-71-pdp6-O0-gcc-pdp6-packed-wide-grid-v203",
+      "selected": [
+        [
+          "freestanding/libp10c-v2.a",
+          78
+        ],
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "954053435d0b976ee885417da0d4aded63cc6429a0cb4fea856ca9836cb4357a",
+      "size_delta": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "198773aae5160fa3635cbefe1ef34193f0fe612a8a7d94a47440ac790a5efd61"
+    },
+    {
+      "aap_log_sha256": "0c65dc384161ae36bdda274af5b98ecb327a33a1bae9b90c89b0f63272d12458",
+      "arch": "pdp6",
+      "assembly_sha256": "ad9c5d751188f0f0e909a77b9085c48d77f600fc0f551deab2aa95e6c4b124c0",
+      "bits": 71,
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-packed-wide-grid-v203",
+      "fixture": "gcc-pdp6-packed-wide-grid-v203.c",
+      "identical": false,
+      "image_sha256": "1890e782db8f8186a54e46655e3147edbfe4c4660bb9d93f681adb34b54a4c79",
+      "map_sha256": "7553aadef782656d0f9fd6b9bbc50fe839c1d685283ce9d0fac3ef6cff4f110b",
+      "new_size": [
+        11084,
+        0,
+        635
+      ],
+      "object_sha256": "f55e457797db9f3f615ff546a8ead84cdb6369ec5a9d52797349912e858cb229",
+      "old_assembly_sha256": "dc18d60f5e3d5c1aa43cd98662e53b53e43942affa63232a9e5e19855869748e",
+      "old_size": [
+        11120,
+        0,
+        635
+      ],
+      "opt": "O1",
+      "origin": "/home/theseus/tmp/gcc-packed-width-v203.iNo9d35x/semantic-v203a/candidate-71-pdp6-O1-gcc-pdp6-packed-wide-grid-v203",
+      "selected": [
+        [
+          "freestanding/libp10c-v2.a",
+          78
+        ],
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "82ad75f2f45dfd2d603e1ffc4545cc9d3948576e0a2453c3826f8860170b3a51",
+      "size_delta": [
+        -36,
+        0,
+        0
+      ],
+      "source_sha256": "198773aae5160fa3635cbefe1ef34193f0fe612a8a7d94a47440ac790a5efd61"
+    },
+    {
+      "aap_log_sha256": "de59c7cad9fdecaf329d740bdbbd37299988ace7a552077fcc32d31c210c16d4",
+      "arch": "pdp6",
+      "assembly_sha256": "9bccc61a874b2d27b52c889a8f8a20291206ea76f064d32bc96ec9a41b587a32",
+      "bits": 71,
+      "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-wide-grid-v203",
+      "fixture": "gcc-pdp6-packed-wide-grid-v203.c",
+      "identical": false,
+      "image_sha256": "24f2be3768bdf742c4991ce73599ba1ae9c68f3b4319af8c45eae4520b27573b",
+      "map_sha256": "1f5e59f436354ea1e5eb0aa42f8c437c730396da1a57d1cdbcdb9fd7d956ca0c",
+      "new_size": [
+        10771,
+        0,
+        635
+      ],
+      "object_sha256": "f17b3cfcf025025a39c5cbbe4b73a50011af80e465745b717ecdf7b765c0bc66",
+      "old_assembly_sha256": "a297fdb26c7b50993f448abb5c87f34eea0fc99208d46f83a90c8a4a847882c2",
+      "old_size": [
+        10831,
+        0,
+        635
+      ],
+      "opt": "O2",
+      "origin": "/home/theseus/tmp/gcc-packed-width-v203.iNo9d35x/semantic-v203a/candidate-71-pdp6-O2-gcc-pdp6-packed-wide-grid-v203",
+      "selected": [
+        [
+          "freestanding/libp10c-v2.a",
+          78
+        ],
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "cb5bf4fad1bdd192302583b433d42ba805241c52ab6521218d933f321274cac0",
+      "size_delta": [
+        -60,
+        0,
+        0
+      ],
+      "source_sha256": "198773aae5160fa3635cbefe1ef34193f0fe612a8a7d94a47440ac790a5efd61"
+    },
+    {
+      "aap_log_sha256": "8b97f381f47f721da497aea80ab8c45a1014750802e333506e26455c0b453e66",
+      "arch": "pdp6",
+      "assembly_sha256": "ac37378249d310e9eb5d00b47c32e13c5e6b0936e22426bca2c66a3afa7d5a82",
+      "bits": 71,
+      "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-wide-grid-v203",
+      "fixture": "gcc-pdp6-packed-wide-grid-v203.c",
+      "identical": false,
+      "image_sha256": "d0f82cde51dea941a7f62f694ed56eabfed2668b9128bd6e7a21f25947d0e1b9",
+      "map_sha256": "c724b93ce3ae4ef695d50b0682b7be09745d7360ee21c2398bc9750d1049be3a",
+      "new_size": [
+        10729,
+        0,
+        635
+      ],
+      "object_sha256": "933ed5e9d1ea58cde4f31754fe6b62564ff0ed23c85276c5517aa6dc5989f584",
+      "old_assembly_sha256": "b856dc34194e4d3c90b5bb71a4d96dcbbe340b5242b22c986b3cba8faecb0ff0",
+      "old_size": [
+        10777,
+        0,
+        635
+      ],
+      "opt": "Os",
+      "origin": "/home/theseus/tmp/gcc-packed-width-v203.iNo9d35x/semantic-v203a/candidate-71-pdp6-Os-gcc-pdp6-packed-wide-grid-v203",
+      "selected": [
+        [
+          "freestanding/libp10c-v2.a",
+          78
+        ],
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "6241ba5fc6ab5226b614b043f2f1d2c1b89cdbfc4f0c4ce12f78762a3b037496",
+      "size_delta": [
+        -48,
+        0,
+        0
+      ],
+      "source_sha256": "198773aae5160fa3635cbefe1ef34193f0fe612a8a7d94a47440ac790a5efd61"
+    },
+    {
+      "aap_log_sha256": "655e79332a1331d723c54d1e0298ed01ea4e57dd632fc65e6ae51456cbcee07e",
+      "arch": "base",
+      "assembly_sha256": "3f214403bf11a56e6e9cfbad9c0aa3381ddc01cb998db0e033f348be8e3fe40c",
+      "bits": 72,
+      "cell": "main-candidate-72-base-O0-gcc-pdp6-packed-wide-grid-v203",
+      "fixture": "gcc-pdp6-packed-wide-grid-v203.c",
+      "identical": false,
+      "image_sha256": "3192c9432d34f8dc7d4e68125ad3fc1c5356c4f3d8650be855846ee6fbb9082b",
+      "map_sha256": "56a99d11ce413ec0db16d88dbaecd78fe0b5461833147dead25c95e7702d17f2",
+      "new_size": [
+        16120,
+        0,
+        635
+      ],
+      "object_sha256": "92f5cab4b6ec1c06faaace62a9c90d6e0d9093209162fb1f982cd8d9f499213d",
+      "old_assembly_sha256": "5d84abd4fce2f90f55ba9496076a537556c435ac5ac3ed90a1a753c2e5a5b677",
+      "old_size": [
+        16120,
+        0,
+        635
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-width-v203.iNo9d35x/semantic-v203a/candidate-72-base-O0-gcc-pdp6-packed-wide-grid-v203",
+      "selected": [
+        [
+          "raw72/freestanding/libp10c-v2.a",
+          68
+        ],
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "020d80c200c9d4f72cdd203adc8d9499ad5274fb4d0611c565bbf661db04d549",
+      "size_delta": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "198773aae5160fa3635cbefe1ef34193f0fe612a8a7d94a47440ac790a5efd61"
+    },
+    {
+      "aap_log_sha256": "49dca78fc0d2df838aded16418719399acf888eaa5a121e91902305196965e46",
+      "arch": "base",
+      "assembly_sha256": "2e2f2a0b56d491fa612f1ea18c614bee2a5f376ecb8be2bea87d29445a071953",
+      "bits": 72,
+      "cell": "main-candidate-72-base-O1-gcc-pdp6-packed-wide-grid-v203",
+      "fixture": "gcc-pdp6-packed-wide-grid-v203.c",
+      "identical": false,
+      "image_sha256": "916c54e100122d43d8ee1de5bc644f901c08585c898200f219dcc0c44750651a",
+      "map_sha256": "a1396f31970ab197ce6ac1ca32e232aa1ab871cc3b1f53673575dd2f1331de58",
+      "new_size": [
+        10928,
+        0,
+        635
+      ],
+      "object_sha256": "586a24fb88599059190ec60f0f0a09fbd6be2590a52d311b8a16187b2ab30f3a",
+      "old_assembly_sha256": "b6409975f84017b07fcdc012cdf9a71a4ebaa12986b25938deefce040cb121ce",
+      "old_size": [
+        10984,
+        0,
+        635
+      ],
+      "opt": "O1",
+      "origin": "/home/theseus/tmp/gcc-packed-width-v203.iNo9d35x/semantic-v203a/candidate-72-base-O1-gcc-pdp6-packed-wide-grid-v203",
+      "selected": [
+        [
+          "raw72/freestanding/libp10c-v2.a",
+          68
+        ],
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "1e725a78d35a1163914474362212f99a2fe7c2b31d716da5f664968d1954dcd1",
+      "size_delta": [
+        -56,
+        0,
+        0
+      ],
+      "source_sha256": "198773aae5160fa3635cbefe1ef34193f0fe612a8a7d94a47440ac790a5efd61"
+    },
+    {
+      "aap_log_sha256": "16b89178f38699fc51e97e9880a09681c4b979133169cf3bce6daddea677090f",
+      "arch": "base",
+      "assembly_sha256": "4a72f9be0f65377cf9ce1080b65662f2475db7173b85f50f6e9416eea857c4cc",
+      "bits": 72,
+      "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-wide-grid-v203",
+      "fixture": "gcc-pdp6-packed-wide-grid-v203.c",
+      "identical": false,
+      "image_sha256": "2765426617b8ca0460e48e90f7f0c5d45726d341fe658e1ba19c7830d8d75579",
+      "map_sha256": "9d70a914b60769e9b656f1e62850bf65fbb293fbabe82a82b9718e204d7c8331",
+      "new_size": [
+        10517,
+        0,
+        635
+      ],
+      "object_sha256": "4f69d3e802be56a1290baba654504d7765a4ea1edaf1c7c47ce36ec32822733f",
+      "old_assembly_sha256": "5b749d9d8b9655fbf73afa5a18b8f297e80f0c9a904d558b03afa089d98e264d",
+      "old_size": [
+        10577,
+        0,
+        635
+      ],
+      "opt": "O2",
+      "origin": "/home/theseus/tmp/gcc-packed-width-v203.iNo9d35x/semantic-v203a/candidate-72-base-O2-gcc-pdp6-packed-wide-grid-v203",
+      "selected": [
+        [
+          "raw72/freestanding/libp10c-v2.a",
+          68
+        ],
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "26313eb0cd0bf16de18fe2b056ee271ac3e58e2f7f52a5af8283e9deaa716f8d",
+      "size_delta": [
+        -60,
+        0,
+        0
+      ],
+      "source_sha256": "198773aae5160fa3635cbefe1ef34193f0fe612a8a7d94a47440ac790a5efd61"
+    },
+    {
+      "aap_log_sha256": "a5b0a51e1674b8e7dc786213f919ffd9a151865fe2c1750a58593d5629290bbb",
+      "arch": "base",
+      "assembly_sha256": "6e881cd06c5c8c2da4a4c46103f5219ccb2dc7505a1b572636e9594c8a985a12",
+      "bits": 72,
+      "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-wide-grid-v203",
+      "fixture": "gcc-pdp6-packed-wide-grid-v203.c",
+      "identical": false,
+      "image_sha256": "485c768c9e4293f5697a1e92743e16a4418c26674d11957308b3724badb12610",
+      "map_sha256": "9729aeb543f3cafd2ea700f8b8303c994c8863223d16695f68cfba644d024318",
+      "new_size": [
+        10477,
+        0,
+        635
+      ],
+      "object_sha256": "46937e309d7bda844c19e9d06f2a89edba8eac8b671a299b3b57386524a0042f",
+      "old_assembly_sha256": "a3d89da8fdf2a2de12f2437624e960fca93111242ee0a61ed361f98dc305b0b5",
+      "old_size": [
+        10525,
+        0,
+        635
+      ],
+      "opt": "Os",
+      "origin": "/home/theseus/tmp/gcc-packed-width-v203.iNo9d35x/semantic-v203a/candidate-72-base-Os-gcc-pdp6-packed-wide-grid-v203",
+      "selected": [
+        [
+          "raw72/freestanding/libp10c-v2.a",
+          68
+        ],
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "2e0d508bb5d3afb786edd407cee9ac7666ed2caeacd06b904c563abaffefc9c0",
+      "size_delta": [
+        -48,
+        0,
+        0
+      ],
+      "source_sha256": "198773aae5160fa3635cbefe1ef34193f0fe612a8a7d94a47440ac790a5efd61"
+    },
+    {
+      "aap_log_sha256": "409dc433b565006d92f4740268734cac9be8d123f578f76023ac768d3cedeb1b",
+      "arch": "pdp6",
+      "assembly_sha256": "e0962dac9be0a3a3b93ccf5e353a89d84508ba706410c1f321bf873c2fce6538",
+      "bits": 72,
+      "cell": "main-candidate-72-pdp6-O0-gcc-pdp6-packed-wide-grid-v203",
+      "fixture": "gcc-pdp6-packed-wide-grid-v203.c",
+      "identical": false,
+      "image_sha256": "6a25e9809c0369e0f2ad78fa6b0e9b611b1ee64ba6450709d56baa41fec90051",
+      "map_sha256": "adf4c241cb0358e241944dd093c67aadbd35be666bf360be898773b82d4dae6f",
+      "new_size": [
+        15968,
+        0,
+        635
+      ],
+      "object_sha256": "008426e125ed7a3b6a44bf5c0968d6ce122f37ebb62c0b0b5edc42e7a75ad432",
+      "old_assembly_sha256": "bd9a92f082637711cb0a19a68b5a6b8b17cf11471fb697f47fd345c85ebb7866",
+      "old_size": [
+        15968,
+        0,
+        635
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-width-v203.iNo9d35x/semantic-v203a/candidate-72-pdp6-O0-gcc-pdp6-packed-wide-grid-v203",
+      "selected": [
+        [
+          "raw72/freestanding/libp10c-v2.a",
+          68
+        ],
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "ac33fbf37decd321af6e80ac019abdf95302ae0c46487290420605bb90f1536a",
+      "size_delta": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "198773aae5160fa3635cbefe1ef34193f0fe612a8a7d94a47440ac790a5efd61"
+    },
+    {
+      "aap_log_sha256": "5c6ac5cbbe38c2e73ba12b20fed9de901e7e0fc0406b0c5fa4d8be2348b97e9d",
+      "arch": "pdp6",
+      "assembly_sha256": "cc6125fa283f2c952a7ccaf7959318836425e73a60be264a444a7645916aa221",
+      "bits": 72,
+      "cell": "main-candidate-72-pdp6-O1-gcc-pdp6-packed-wide-grid-v203",
+      "fixture": "gcc-pdp6-packed-wide-grid-v203.c",
+      "identical": false,
+      "image_sha256": "e11de1d036bca1679e7f9518bca1530e3c13d611f77d9b46ad63897bbfe3d839",
+      "map_sha256": "f715d0887d203d5bbced066150495483ed197eeb16f4fa9fa69ef2c4999084db",
+      "new_size": [
+        10860,
+        0,
+        635
+      ],
+      "object_sha256": "4913dc0fef04c0bc21c673c5411170ee6e730a9413fa11aee5602618138feaf1",
+      "old_assembly_sha256": "e5a034b58e5d76ce4a134874cfb2011a82302a6e6172275e3ee61eaed869ea48",
+      "old_size": [
+        10896,
+        0,
+        635
+      ],
+      "opt": "O1",
+      "origin": "/home/theseus/tmp/gcc-packed-width-v203.iNo9d35x/semantic-v203a/candidate-72-pdp6-O1-gcc-pdp6-packed-wide-grid-v203",
+      "selected": [
+        [
+          "raw72/freestanding/libp10c-v2.a",
+          68
+        ],
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "516a7afc4b0a01848e0421a9b50e50d524ec8bb8086b30c34814cb2c28d9beeb",
+      "size_delta": [
+        -36,
+        0,
+        0
+      ],
+      "source_sha256": "198773aae5160fa3635cbefe1ef34193f0fe612a8a7d94a47440ac790a5efd61"
+    },
+    {
+      "aap_log_sha256": "16b89178f38699fc51e97e9880a09681c4b979133169cf3bce6daddea677090f",
+      "arch": "pdp6",
+      "assembly_sha256": "7b28d027f70fc5f13ef7c89dab8378b256093fbc1a768b0dc0420b52eb3c8a85",
+      "bits": 72,
+      "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-wide-grid-v203",
+      "fixture": "gcc-pdp6-packed-wide-grid-v203.c",
+      "identical": false,
+      "image_sha256": "dd317a6549b287c0a492a849a71fa850ac5e37f12e3a1db3c7bd8dfef6cd0913",
+      "map_sha256": "9d70a914b60769e9b656f1e62850bf65fbb293fbabe82a82b9718e204d7c8331",
+      "new_size": [
+        10517,
+        0,
+        635
+      ],
+      "object_sha256": "53bcbecfb6c61425fe51c74eb4c00e8f6680df6fb2e76ad7ab78a59613498f45",
+      "old_assembly_sha256": "35b839f3d90fb89ba05709ed431126c3611145d5ce27573610dacb71ae779024",
+      "old_size": [
+        10577,
+        0,
+        635
+      ],
+      "opt": "O2",
+      "origin": "/home/theseus/tmp/gcc-packed-width-v203.iNo9d35x/semantic-v203a/candidate-72-pdp6-O2-gcc-pdp6-packed-wide-grid-v203",
+      "selected": [
+        [
+          "raw72/freestanding/libp10c-v2.a",
+          68
+        ],
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "26313eb0cd0bf16de18fe2b056ee271ac3e58e2f7f52a5af8283e9deaa716f8d",
+      "size_delta": [
+        -60,
+        0,
+        0
+      ],
+      "source_sha256": "198773aae5160fa3635cbefe1ef34193f0fe612a8a7d94a47440ac790a5efd61"
+    },
+    {
+      "aap_log_sha256": "a5b0a51e1674b8e7dc786213f919ffd9a151865fe2c1750a58593d5629290bbb",
+      "arch": "pdp6",
+      "assembly_sha256": "6e881cd06c5c8c2da4a4c46103f5219ccb2dc7505a1b572636e9594c8a985a12",
+      "bits": 72,
+      "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-wide-grid-v203",
+      "fixture": "gcc-pdp6-packed-wide-grid-v203.c",
+      "identical": false,
+      "image_sha256": "485c768c9e4293f5697a1e92743e16a4418c26674d11957308b3724badb12610",
+      "map_sha256": "9729aeb543f3cafd2ea700f8b8303c994c8863223d16695f68cfba644d024318",
+      "new_size": [
+        10477,
+        0,
+        635
+      ],
+      "object_sha256": "46937e309d7bda844c19e9d06f2a89edba8eac8b671a299b3b57386524a0042f",
+      "old_assembly_sha256": "a3d89da8fdf2a2de12f2437624e960fca93111242ee0a61ed361f98dc305b0b5",
+      "old_size": [
+        10525,
+        0,
+        635
+      ],
+      "opt": "Os",
+      "origin": "/home/theseus/tmp/gcc-packed-width-v203.iNo9d35x/semantic-v203a/candidate-72-pdp6-Os-gcc-pdp6-packed-wide-grid-v203",
+      "selected": [
+        [
+          "raw72/freestanding/libp10c-v2.a",
+          68
+        ],
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "2e0d508bb5d3afb786edd407cee9ac7666ed2caeacd06b904c563abaffefc9c0",
+      "size_delta": [
+        -48,
+        0,
+        0
+      ],
+      "source_sha256": "198773aae5160fa3635cbefe1ef34193f0fe612a8a7d94a47440ac790a5efd61"
+    },
+    {
+      "aap_log_sha256": "6df34be2b6f20ea1726dd2ee999b89d9abf22d2eebf969b56e4880009a6d2ec5",
+      "arch": "base",
+      "assembly_sha256": "de7f74986b2b5a6fbc35904a4086c1ace194bdb0bdead513842e6520588e96e0",
+      "bits": 71,
+      "cell": "main-candidate-71-base-O0-gcc-pdp6-packed-wide-transactions-v203",
+      "fixture": "gcc-pdp6-packed-wide-transactions-v203.c",
+      "identical": false,
+      "image_sha256": "d1f8b95a1ef5fdb4216625cf3579c80c6203005e1ad13f22059f509eb16c934b",
+      "map_sha256": "d6fda2e89021af7e2b5621213956adbcaa847aac163ae83d5b9f3cffe767b30e",
+      "new_size": [
+        838,
+        4,
+        538
+      ],
+      "object_sha256": "0c910ce95b94f5f6958e5dfb53cf77f37a3572a7fb4e6b948a168dbbe8e80938",
+      "old_assembly_sha256": "5b89f27924e5e48430f7284f67798584762325985d947b75a6f119f09dea9615",
+      "old_size": [
+        838,
+        4,
+        538
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-width-v203.iNo9d35x/semantic-v203a/candidate-71-base-O0-gcc-pdp6-packed-wide-transactions-v203",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "9aa425dc7797fbda660d4547d341c9c7062466c31c1a7508b55de4dc82a2d0aa",
+      "size_delta": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "68c0af077ae94d8565ce9e124a7409e246177033bfceefcfad50197353f7b89a"
+    },
+    {
+      "aap_log_sha256": "e7f4b0ffba8090abd0d8b2b49de184a917931aebb1c1f74ac934a593211354dc",
+      "arch": "pdp6",
+      "assembly_sha256": "b6681b2501d85e7bd810af4963a27febbff1b86cbe08f8ab334d92caac63c194",
+      "bits": 71,
+      "cell": "main-candidate-71-pdp6-O0-gcc-pdp6-packed-wide-transactions-v203",
+      "fixture": "gcc-pdp6-packed-wide-transactions-v203.c",
+      "identical": false,
+      "image_sha256": "ddd8f82021f3409bc08ced548fa710f989b47bec3348aeae92cbfb174286acd5",
+      "map_sha256": "d3ddff74011fa18e435d48ccd841b719a9f7b4a6f71831647374c5ae392e8f20",
+      "new_size": [
+        812,
+        4,
+        538
+      ],
+      "object_sha256": "039785d9b5c41e1a5849eadbc6e28018b273b2f92cf5fc600b394036aacce1e4",
+      "old_assembly_sha256": "429a6f358b18f28b33c07f85d7f0a79eb404d106909155c771255ad07380ebfb",
+      "old_size": [
+        812,
+        4,
+        538
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-width-v203.iNo9d35x/semantic-v203a/candidate-71-pdp6-O0-gcc-pdp6-packed-wide-transactions-v203",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "6cd3ef37fb28f3658c866a2ddd607d7247d9bcb2a356e49c09add2f9d0179677",
+      "size_delta": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "68c0af077ae94d8565ce9e124a7409e246177033bfceefcfad50197353f7b89a"
+    },
+    {
+      "aap_log_sha256": "0af6d164f3081f3e4b7317efe8a0d9acd5f3002e5fa230992765760f28fd8e66",
+      "arch": "base",
+      "assembly_sha256": "658d859696ae66cbf5e2de1a4758e2e4038411a67cba9359356394a6d03f6e54",
+      "bits": 72,
+      "cell": "main-candidate-72-base-O0-gcc-pdp6-packed-wide-transactions-v203",
+      "fixture": "gcc-pdp6-packed-wide-transactions-v203.c",
+      "identical": false,
+      "image_sha256": "eff4d78dbf9db87e468b87a414c250123f812522d52623de20c561001ef4bd31",
+      "map_sha256": "4fca5d4e20a368c7e5e4a1c05c5f65f1e58232403e5db2dfe49f808a8815ba39",
+      "new_size": [
+        823,
+        4,
+        538
+      ],
+      "object_sha256": "fe848fe56af375f70a0ae44c483f0bb7ec52332d1943d2b0d3345bd89549d17c",
+      "old_assembly_sha256": "f35ad8313b6e49f1d94d0cd76cb8adb39b757fc22822fbf219a08bde8173d51e",
+      "old_size": [
+        823,
+        4,
+        538
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-width-v203.iNo9d35x/semantic-v203a/candidate-72-base-O0-gcc-pdp6-packed-wide-transactions-v203",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "f057f1942d85ea0954c7ec48a7d6c68fea010c6dd80f7946eeb2be032fb70977",
+      "size_delta": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "68c0af077ae94d8565ce9e124a7409e246177033bfceefcfad50197353f7b89a"
+    },
+    {
+      "aap_log_sha256": "abe813e40a8ac0294765e2a47e22f4f60a5037e7231f0e67eb2c4a81bdd539b9",
+      "arch": "pdp6",
+      "assembly_sha256": "a5b8e4e033ec7a2522498b6f267cca21e5e9054ef0226067aa1d53ae1ed5d834",
+      "bits": 72,
+      "cell": "main-candidate-72-pdp6-O0-gcc-pdp6-packed-wide-transactions-v203",
+      "fixture": "gcc-pdp6-packed-wide-transactions-v203.c",
+      "identical": false,
+      "image_sha256": "5beb9ed408ef9257a710363ab85a926508bc9a216d4acf5af5fbecce5d44f70c",
+      "map_sha256": "efefbe57613df124b2e6face6db94df65b6ce22da32ffda24a4448160d82aa80",
+      "new_size": [
+        797,
+        4,
+        538
+      ],
+      "object_sha256": "b613b79b483380b27d12f6a8f78797f883f6422fc739aa5c6ea08dd24ece19db",
+      "old_assembly_sha256": "5a381aacfab2f36748f4f6c790a5c816cf30c901de705c127630c6c476264464",
+      "old_size": [
+        797,
+        4,
+        538
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-width-v203.iNo9d35x/semantic-v203a/candidate-72-pdp6-O0-gcc-pdp6-packed-wide-transactions-v203",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "a48d30dcdd7db7d12111c54a4be9673710cac437b4eab0785c64a93435b990d1",
+      "size_delta": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "68c0af077ae94d8565ce9e124a7409e246177033bfceefcfad50197353f7b89a"
+    },
+    {
+      "aap_log_sha256": "d435d4ba8f1fa2c50fd8f83a9616151f0116b911ea9ffc47ba1df2bbc8b6de8f",
+      "arch": "base",
+      "assembly_sha256": "a810e06f8c68aec3d132f6fbc1f75cefc78abfe666a91e12e527e57e8394e90c",
+      "bits": 71,
+      "cell": "main-candidate-71-base-O0-gcc-pdp6-packed-transactions-v202",
+      "fixture": "gcc-pdp6-packed-transactions-v202.c",
+      "identical": false,
+      "image_sha256": "ac9f25b4152e95abc16e6262b496e15d6183e248629e31c8e17fb303ef7e8c41",
+      "map_sha256": "e76b72b1a8dd0228821cc6353fc7b92e72a625587b37c74e0cf312269ff6416e",
+      "new_size": [
+        678,
+        3,
+        538
+      ],
+      "object_sha256": "b651ae2edb41e5135fe9fc18483939159fa81b137983109ff3e7810c1cdedf2d",
+      "old_assembly_sha256": "81313b25c92479964b3b9e580072d648d3442b5b364d54272c7726fa73206094",
+      "old_size": [
+        682,
+        3,
+        538
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-scalar-v202.KLHQL5us/semantic-v202a/candidate-71-base-O0-gcc-pdp6-packed-transactions-v202",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "932e2d9fb32573333489544778112ea1c5edc546df74996b749ee68e326506d5",
+      "size_delta": [
+        -4,
+        0,
+        0
+      ],
+      "source_sha256": "0829d65f9ade0c24d299fca0c213290a97f1a2068f875c0f542311bcd97d70c3"
+    },
+    {
+      "aap_log_sha256": "7bf9426b3ef732d281c761eee2af68c521fa115ed07620b7f7814908e4f89a39",
+      "arch": "pdp6",
+      "assembly_sha256": "4dca3565c2142bb00c9d7b352c89fbcf4d52d0dd607c67093713ef02a3a58974",
+      "bits": 71,
+      "cell": "main-candidate-71-pdp6-O0-gcc-pdp6-packed-transactions-v202",
+      "fixture": "gcc-pdp6-packed-transactions-v202.c",
+      "identical": false,
+      "image_sha256": "af205f1cd4736926967049535622add2e89fdecef9e8926fbbac7e51c9f82760",
+      "map_sha256": "2f11c14fb3731ffc09343174068282c720c5763d0419f2d295489bcd6fbac8b5",
+      "new_size": [
+        652,
+        3,
+        538
+      ],
+      "object_sha256": "3541ba662bbe2d6f30a9c31e4b30ca6082e17bf04481e60d7c6adba99d6638af",
+      "old_assembly_sha256": "4f9ce801a3e6eccaf58654b37f64cea7f281c046d94c68f0f1684c0a8219d2e5",
+      "old_size": [
+        656,
+        3,
+        538
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-scalar-v202.KLHQL5us/semantic-v202a/candidate-71-pdp6-O0-gcc-pdp6-packed-transactions-v202",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "d0adfc403bfe9f634e06ba41d0ca3a161350ec441189f5c872955b5a1205d440",
+      "size_delta": [
+        -4,
+        0,
+        0
+      ],
+      "source_sha256": "0829d65f9ade0c24d299fca0c213290a97f1a2068f875c0f542311bcd97d70c3"
+    },
+    {
+      "aap_log_sha256": "d435d4ba8f1fa2c50fd8f83a9616151f0116b911ea9ffc47ba1df2bbc8b6de8f",
+      "arch": "base",
+      "assembly_sha256": "c48b17a9dcec684863377025fd6929426b96463abafed5fbf43b42b93d0033bc",
+      "bits": 72,
+      "cell": "main-candidate-72-base-O0-gcc-pdp6-packed-transactions-v202",
+      "fixture": "gcc-pdp6-packed-transactions-v202.c",
+      "identical": false,
+      "image_sha256": "4a3a9365a5d39e268d84e2bb2875fc734781d993e7d73bd1a72bb1c975e696b3",
+      "map_sha256": "e76b72b1a8dd0228821cc6353fc7b92e72a625587b37c74e0cf312269ff6416e",
+      "new_size": [
+        678,
+        3,
+        538
+      ],
+      "object_sha256": "9b255dae324cefb87e5383c640d589888b3e6fd89dcef2a8385a70bf3c71b1a3",
+      "old_assembly_sha256": "215df71c1e9435b35675ee8cfbf9e1590e2b5475d36f5ab2de91f95bd8668a8d",
+      "old_size": [
+        682,
+        3,
+        538
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-scalar-v202.KLHQL5us/semantic-v202a/candidate-72-base-O0-gcc-pdp6-packed-transactions-v202",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "932e2d9fb32573333489544778112ea1c5edc546df74996b749ee68e326506d5",
+      "size_delta": [
+        -4,
+        0,
+        0
+      ],
+      "source_sha256": "0829d65f9ade0c24d299fca0c213290a97f1a2068f875c0f542311bcd97d70c3"
+    },
+    {
+      "aap_log_sha256": "7bf9426b3ef732d281c761eee2af68c521fa115ed07620b7f7814908e4f89a39",
+      "arch": "pdp6",
+      "assembly_sha256": "7c178bb141527d7dfb5e15ff2971d5aa6d96c2f9f1fcbb9df6bc102c7183e85a",
+      "bits": 72,
+      "cell": "main-candidate-72-pdp6-O0-gcc-pdp6-packed-transactions-v202",
+      "fixture": "gcc-pdp6-packed-transactions-v202.c",
+      "identical": false,
+      "image_sha256": "728beb0be39c56bafe787e6cc38c52c9b66f48d763ad10132c0c486bb67b0b84",
+      "map_sha256": "2f11c14fb3731ffc09343174068282c720c5763d0419f2d295489bcd6fbac8b5",
+      "new_size": [
+        652,
+        3,
+        538
+      ],
+      "object_sha256": "d7bd5be4edd3712a48348a9fa11a9f6c44683290fa4e3a3e51d63d717bf8cc14",
+      "old_assembly_sha256": "7c64018ea7f0ae8f9b4c328d8b9c2c1fc2b62002590c268048f97932ac336c45",
+      "old_size": [
+        656,
+        3,
+        538
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-scalar-v202.KLHQL5us/semantic-v202a/candidate-72-pdp6-O0-gcc-pdp6-packed-transactions-v202",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "d0adfc403bfe9f634e06ba41d0ca3a161350ec441189f5c872955b5a1205d440",
+      "size_delta": [
+        -4,
+        0,
+        0
+      ],
+      "source_sha256": "0829d65f9ade0c24d299fca0c213290a97f1a2068f875c0f542311bcd97d70c3"
+    },
+    {
+      "aap_log_sha256": "b3d007aa7cc39f345c3d8e4632a41b0df4e0c87e845fceaccf7b9307a3c20003",
+      "arch": "base",
+      "assembly_sha256": "c824f143097846b8ed3c848eb3e817263a6c07da74af81fd760ff10b65a8af29",
+      "bits": 71,
+      "cell": "main-candidate-71-base-O0-gcc-pdp6-packed-di-v199",
+      "fixture": "gcc-pdp6-packed-di-v199.c",
+      "identical": false,
+      "image_sha256": "0baf3ef529a2b9913321b63c00f4d85d28d391ce722dbadc434ff2184e5fa591",
+      "map_sha256": "30c239e51bf9fd461b57d286bf68e7c7e5e9337c253c02b5d679d341712cf6e5",
+      "new_size": [
+        2278,
+        14,
+        542
+      ],
+      "object_sha256": "24e6726dda033a175d98d37e6b6a5d55f86e2eb6db7c2fb2806022fcc7b518e3",
+      "old_assembly_sha256": "dda528c62615ecff2e6ee1047059fb92ed5896ffa48a4b1fa8edf3e95bac5566",
+      "old_size": [
+        2297,
+        14,
+        542
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-di-v199.XueslEgu/semantic-v199b/candidate-71-base-O0-gcc-pdp6-packed-di-v199",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "da88bd1a2992a40cad2ab5a38da0c0fae0679c1c002c7e9dc7c11b36e230110f",
+      "size_delta": [
+        -19,
+        0,
+        0
+      ],
+      "source_sha256": "efcee7462db937946335605200abf385ede3e20307d34b1449a3c43e98d8f972"
+    },
+    {
+      "aap_log_sha256": "2bb601ccfe8cc4f34bf8b12d0d216200073569cde64a891577b206e2d4515206",
+      "arch": "base",
+      "assembly_sha256": "cd8a9a117475bdc981b18cf99d22c4f3de322c2f9c94bc095522c7e6941ed88f",
+      "bits": 71,
+      "cell": "main-candidate-71-base-O0-gcc-pdp6-packed-di-roots-v199",
+      "fixture": "gcc-pdp6-packed-di-roots-v199.c",
+      "identical": false,
+      "image_sha256": "5a5102d34ccbacd9cfd8efd5cd1d99e08bcca2acad8153574b6f43d6419b3c4c",
+      "map_sha256": "64020070497df98edb6e98da1c8b40ac0d7a5815b97fa4c891942996f02faadb",
+      "new_size": [
+        2245,
+        2,
+        544
+      ],
+      "object_sha256": "599e4cb405f3270a945b17369d289343747110ba57055ded72a2f0d6b338d0d8",
+      "old_assembly_sha256": "187d7d3fe233ea887f53121b5213af669f3300a920e6b2d440d0a93d6cb718b7",
+      "old_size": [
+        2261,
+        2,
+        544
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-di-v199.XueslEgu/semantic-v199b/candidate-71-base-O0-gcc-pdp6-packed-di-roots-v199",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "0cab78bbc0fade3aced5f1cfe92dd32f6146b0416dff61fa751a2af45fab78b4",
+      "size_delta": [
+        -16,
+        0,
+        0
+      ],
+      "source_sha256": "05cb7a4ad378b6426ec7f2499e2bd519ef5be916920d5b815fb0152538be4a43"
+    },
+    {
+      "aap_log_sha256": "770cc98f6f58b07828f3f46678fe58e1cb9a30c45ea5a44155e6b98a2ab183da",
+      "arch": "pdp6",
+      "assembly_sha256": "dcca08d63c94bc5b1cf366e251cdaa359711e650f606d82d2a0c25d6d07938a2",
+      "bits": 71,
+      "cell": "main-candidate-71-pdp6-O0-gcc-pdp6-packed-di-v199",
+      "fixture": "gcc-pdp6-packed-di-v199.c",
+      "identical": false,
+      "image_sha256": "cb514a75ab7f15b8cd793f20b9c1849ad6d262145e844ef12134d392be2a7d66",
+      "map_sha256": "230812fb589073c35188edf3a0089fe14c5139bbd2bc2bc69350f34e797d16d1",
+      "new_size": [
+        2080,
+        14,
+        542
+      ],
+      "object_sha256": "42fc62f3c3928ed0effcce306fe3d4627a5200a3c38e66f3e980385df0514898",
+      "old_assembly_sha256": "c1e897209d21a1d059062558f1e1b765e3de1b7e06bfb3d41659c2763ca3727d",
+      "old_size": [
+        2099,
+        14,
+        542
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-di-v199.XueslEgu/semantic-v199b/candidate-71-pdp6-O0-gcc-pdp6-packed-di-v199",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "2463a3dd60b39d0fec3f950fea117eee35becddea77b04e93f1fc493325c6e00",
+      "size_delta": [
+        -19,
+        0,
+        0
+      ],
+      "source_sha256": "efcee7462db937946335605200abf385ede3e20307d34b1449a3c43e98d8f972"
+    },
+    {
+      "aap_log_sha256": "21cabf4237e0df3e0b3f186903a56da316585b022a1bb0d012b40e348b89ee90",
+      "arch": "pdp6",
+      "assembly_sha256": "bfbefd4c8e6f142ef760c4e5270dd974803d1c60a67b6c6a89a3762dcf1067aa",
+      "bits": 71,
+      "cell": "main-candidate-71-pdp6-O0-gcc-pdp6-packed-di-roots-v199",
+      "fixture": "gcc-pdp6-packed-di-roots-v199.c",
+      "identical": false,
+      "image_sha256": "1c1c93992611a127fa57f26bb56430e8c6c385f8cbb0affdcac4c5c39c3a3b4e",
+      "map_sha256": "91b06a41a2cc8622e17314128a1dcaa6d7ff2b6e434cb5a5623be727e0d82af7",
+      "new_size": [
+        2097,
+        2,
+        544
+      ],
+      "object_sha256": "394547cf526b1bead643b914e5175601d34b7941f5bfabe546f184d36aebe881",
+      "old_assembly_sha256": "0177a9c152df95d7a6d8698632147c4473bd682918af238028a9794b9fc83c40",
+      "old_size": [
+        2113,
+        2,
+        544
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-di-v199.XueslEgu/semantic-v199b/candidate-71-pdp6-O0-gcc-pdp6-packed-di-roots-v199",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "309f4171f31d8788d18cb57ca6252b4625525729e34b798a11cf5a4d31d7a7e6",
+      "size_delta": [
+        -16,
+        0,
+        0
+      ],
+      "source_sha256": "05cb7a4ad378b6426ec7f2499e2bd519ef5be916920d5b815fb0152538be4a43"
+    },
+    {
+      "aap_log_sha256": "94db7c267a5cc72e5ab1f2a34918c2d82f6de065e770590f772729f82fd76c58",
+      "arch": "base",
+      "assembly_sha256": "4fe878ecae765ad47196460b882393948034038d46594b71403c6c4387492469",
+      "bits": 72,
+      "cell": "main-candidate-72-base-O0-gcc-pdp6-packed-di-v199",
+      "fixture": "gcc-pdp6-packed-di-v199.c",
+      "identical": false,
+      "image_sha256": "d33b7b9ba00d29ae0b07df1fc1f95c91142c1406724cd52e29e37450e7efb36c",
+      "map_sha256": "f6fc3f65cb7e4d6dc6b815f0ec4acab7ecb2e66e4b15422163179fa646d47b3c",
+      "new_size": [
+        2269,
+        14,
+        542
+      ],
+      "object_sha256": "501565a7b82432c4a5888378c52f873560754f4664a8b525f11259c0cccaaa9b",
+      "old_assembly_sha256": "ed444ab04ee1a882efba8a725ba6628bd66c71136eae6647befcea46b71e5d10",
+      "old_size": [
+        2288,
+        14,
+        542
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-di-v199.XueslEgu/semantic-v199b/candidate-72-base-O0-gcc-pdp6-packed-di-v199",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "1edc0cba68aafa47e4c4b37a52d309a9b961e579dd1cdb93f1b73a67d6b1558b",
+      "size_delta": [
+        -19,
+        0,
+        0
+      ],
+      "source_sha256": "efcee7462db937946335605200abf385ede3e20307d34b1449a3c43e98d8f972"
+    },
+    {
+      "aap_log_sha256": "a589f45bc0c4f38e3f9a8bf8c20d5b0bba4a88df6de4093870b03f4fb6a7032c",
+      "arch": "base",
+      "assembly_sha256": "202aa9d839f090d187c51c45f0e5bf242777d23b70c5bda755c2630794436902",
+      "bits": 72,
+      "cell": "main-candidate-72-base-O0-gcc-pdp6-packed-di-roots-v199",
+      "fixture": "gcc-pdp6-packed-di-roots-v199.c",
+      "identical": false,
+      "image_sha256": "e9b067b97f2c2cf288fb0ca661d338f38a3efe8de3978a8cb152cbcd3ce82ca0",
+      "map_sha256": "3d21ec01eaad7b53ffd5d8f0867161763ca0bf322fdccb5844da832145cd7207",
+      "new_size": [
+        2240,
+        2,
+        544
+      ],
+      "object_sha256": "8b620e8d774e4ec7bf2baa88b138d165060036e2ab5dfa7eefdd825af10e86fa",
+      "old_assembly_sha256": "f7491598f972b5eccced309af855c94c40af7ab045255ee5352fb12115dcfa44",
+      "old_size": [
+        2256,
+        2,
+        544
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-di-v199.XueslEgu/semantic-v199b/candidate-72-base-O0-gcc-pdp6-packed-di-roots-v199",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "a8474967aba0268d519c36451fd84e3a9cb7f36d4c4d9bcd73f013c2b41ca4dc",
+      "size_delta": [
+        -16,
+        0,
+        0
+      ],
+      "source_sha256": "05cb7a4ad378b6426ec7f2499e2bd519ef5be916920d5b815fb0152538be4a43"
+    },
+    {
+      "aap_log_sha256": "e01bf3f8282d3ef7e2b77ea60a598a144eb37bafb9390370729bb2626d333464",
+      "arch": "pdp6",
+      "assembly_sha256": "d1ca0014a8e4a70706914ce4d3d9f420f1847dada4fd6bb88dcc1b3dc58f7da3",
+      "bits": 72,
+      "cell": "main-candidate-72-pdp6-O0-gcc-pdp6-packed-di-v199",
+      "fixture": "gcc-pdp6-packed-di-v199.c",
+      "identical": false,
+      "image_sha256": "7b1ed1b93d0eb2e3fe68962748141f34c6403dab811cdc512e0b6e7deeb17a36",
+      "map_sha256": "d76fe7e405555b4fd2381d0e1b8f52d1f77ca05dab9624750b4de079ea1ddc3e",
+      "new_size": [
+        2071,
+        14,
+        542
+      ],
+      "object_sha256": "90c8884e6f7e41e11a6d28fb891787516d477d74982c6074ad3665a6e63ae6ce",
+      "old_assembly_sha256": "2fc1d1940633db68e96aafe86f9105bbd5aa0f7002518bdd3aad5c94054f6916",
+      "old_size": [
+        2090,
+        14,
+        542
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-di-v199.XueslEgu/semantic-v199b/candidate-72-pdp6-O0-gcc-pdp6-packed-di-v199",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "8b6ba8568929c7cd7531c1e56e8063d8a04f6f198c774a75eb9da511c555667a",
+      "size_delta": [
+        -19,
+        0,
+        0
+      ],
+      "source_sha256": "efcee7462db937946335605200abf385ede3e20307d34b1449a3c43e98d8f972"
+    },
+    {
+      "aap_log_sha256": "bde55e3ebfed65b008a54c4f66e42002ab2ada047560326bb7509cca086d0383",
+      "arch": "pdp6",
+      "assembly_sha256": "cc7abddf55b05835e78edbdb1592eed8594431c0a1278ef3e8c305cd17bf19a9",
+      "bits": 72,
+      "cell": "main-candidate-72-pdp6-O0-gcc-pdp6-packed-di-roots-v199",
+      "fixture": "gcc-pdp6-packed-di-roots-v199.c",
+      "identical": false,
+      "image_sha256": "f0552d10eb827937bdbc4026042daa918ff5b0fdd05345b97b68aa2099af271e",
+      "map_sha256": "c846613637d56bb1b6890540ff6a29a0eed78fb972dcf6721e6111d54d81d50b",
+      "new_size": [
+        2093,
+        2,
+        544
+      ],
+      "object_sha256": "cc73aab4305c016093df784a810cb09054588489690de292078a842dcec3ca6c",
+      "old_assembly_sha256": "519af773811f124001747fba8bea530cf4b336e5e2d985e1a828cb8ea7199a54",
+      "old_size": [
+        2109,
+        2,
+        544
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-di-v199.XueslEgu/semantic-v199b/candidate-72-pdp6-O0-gcc-pdp6-packed-di-roots-v199",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "d57ddde2ffcb4d2a145a3a540509c307f8fb507dbb3fd6157ce0c36e98aaa3ba",
+      "size_delta": [
+        -16,
+        0,
+        0
+      ],
+      "source_sha256": "05cb7a4ad378b6426ec7f2499e2bd519ef5be916920d5b815fb0152538be4a43"
+    },
+    {
+      "aap_log_sha256": "aa40f7094cafa2ca7dcf7c6b9189b73d3c8bdeff8897b989408cdf3536a910db",
+      "arch": "base",
+      "assembly_sha256": "62ffee97d4dddce02408dec8d694be7875f840dcc6e5f524c75040c3e9db9fad",
+      "bits": 71,
+      "cell": "main-candidate-71-base-O0-gcc-pdp6-packed-pair-access-v198",
+      "fixture": "gcc-pdp6-packed-pair-access-v198.c",
+      "identical": false,
+      "image_sha256": "54952a2982dc9b88b777fe9471834149fe091d032ce9104dc07cae0a3b1ad1c8",
+      "map_sha256": "398a5484528f9a54579acfa513ad6bc60f3b0f5847bcc2bcb55135b8fc3e782e",
+      "new_size": [
+        2240,
+        12,
+        542
+      ],
+      "object_sha256": "fba5731848700961057f9853c1fbb386f7cbbccff5d896a97e61db204b962a72",
+      "old_assembly_sha256": "1d96524679d21ee428b0a6e144684dd346942b604b2d4b0dba72e743a93855fe",
+      "old_size": [
+        2259,
+        12,
+        542
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-pair-v198.FRBL3kd1/semantic-v198b/candidate-71-base-O0-gcc-pdp6-packed-pair-access-v198",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "33c5552378b2506e50842bba457f72c9f61146bd0ec1b9e87777034b3d43ed59",
+      "size_delta": [
+        -19,
+        0,
+        0
+      ],
+      "source_sha256": "cceea9cd841fb6b500b2fe758d734acd47b455b0fc342ebc7cfc21c2b1e542d9"
+    },
+    {
+      "aap_log_sha256": "52d85d071145cfd2edf27230d0b14544eadf7ffcf9ec81ba39095f1a2fbb09df",
+      "arch": "pdp6",
+      "assembly_sha256": "e30b9315f5d6af9f385ca23acbf768d0ffe2bb26df931401c44d94cf58bc479c",
+      "bits": 71,
+      "cell": "main-candidate-71-pdp6-O0-gcc-pdp6-packed-pair-access-v198",
+      "fixture": "gcc-pdp6-packed-pair-access-v198.c",
+      "identical": false,
+      "image_sha256": "460080b239309e60cd025372451bc0ad9d4533680257ddeba7d392a9c129178c",
+      "map_sha256": "9acf6a86b1028ea6269ba21c5c6e8baf636225a62aaf1c4b3359594000925e1e",
+      "new_size": [
+        2042,
+        12,
+        542
+      ],
+      "object_sha256": "b271fba9b5cb84d1cfef7568398cbae7689bffed77b749f5c565cbb335ac57a8",
+      "old_assembly_sha256": "17065d7e957d1c03defcc00498eaf25c9e35026ec27b4aac656a87e4030d6d24",
+      "old_size": [
+        2061,
+        12,
+        542
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-pair-v198.FRBL3kd1/semantic-v198b/candidate-71-pdp6-O0-gcc-pdp6-packed-pair-access-v198",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "31bd1a9bc696d2cf62ef3168b5beab9b653fd432dd323244ff28aac6c00349ac",
+      "size_delta": [
+        -19,
+        0,
+        0
+      ],
+      "source_sha256": "cceea9cd841fb6b500b2fe758d734acd47b455b0fc342ebc7cfc21c2b1e542d9"
+    },
+    {
+      "aap_log_sha256": "aa40f7094cafa2ca7dcf7c6b9189b73d3c8bdeff8897b989408cdf3536a910db",
+      "arch": "base",
+      "assembly_sha256": "372404d0ba3a55715d6f0ed92f16f248b412edc39684ca549b2ebf3eac7ab93f",
+      "bits": 72,
+      "cell": "main-candidate-72-base-O0-gcc-pdp6-packed-pair-access-v198",
+      "fixture": "gcc-pdp6-packed-pair-access-v198.c",
+      "identical": false,
+      "image_sha256": "54952a2982dc9b88b777fe9471834149fe091d032ce9104dc07cae0a3b1ad1c8",
+      "map_sha256": "398a5484528f9a54579acfa513ad6bc60f3b0f5847bcc2bcb55135b8fc3e782e",
+      "new_size": [
+        2240,
+        12,
+        542
+      ],
+      "object_sha256": "89965b907b4484acacd2f75ffaf6972cbb83eb1e89b732efb36801729d495111",
+      "old_assembly_sha256": "86d04287040fab9f1a5140874542f7bd19331b00dd88651f3b88ec0e86e107b0",
+      "old_size": [
+        2259,
+        12,
+        542
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-pair-v198.FRBL3kd1/semantic-v198b/candidate-72-base-O0-gcc-pdp6-packed-pair-access-v198",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "33c5552378b2506e50842bba457f72c9f61146bd0ec1b9e87777034b3d43ed59",
+      "size_delta": [
+        -19,
+        0,
+        0
+      ],
+      "source_sha256": "cceea9cd841fb6b500b2fe758d734acd47b455b0fc342ebc7cfc21c2b1e542d9"
+    },
+    {
+      "aap_log_sha256": "52d85d071145cfd2edf27230d0b14544eadf7ffcf9ec81ba39095f1a2fbb09df",
+      "arch": "pdp6",
+      "assembly_sha256": "0275df1af68d701767d5a3f03f940bc265ee8adb41c67c5b6b09e55505eaee6b",
+      "bits": 72,
+      "cell": "main-candidate-72-pdp6-O0-gcc-pdp6-packed-pair-access-v198",
+      "fixture": "gcc-pdp6-packed-pair-access-v198.c",
+      "identical": false,
+      "image_sha256": "460080b239309e60cd025372451bc0ad9d4533680257ddeba7d392a9c129178c",
+      "map_sha256": "9acf6a86b1028ea6269ba21c5c6e8baf636225a62aaf1c4b3359594000925e1e",
+      "new_size": [
+        2042,
+        12,
+        542
+      ],
+      "object_sha256": "6eafdd7de14986e03948af8008743425705423f914a6b1278f7fa1c2a3c87a6f",
+      "old_assembly_sha256": "5170e1251b326518d87c37a4f33c977912dbe388a207fa1ab4058186ceee974d",
+      "old_size": [
+        2061,
+        12,
+        542
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-pair-v198.FRBL3kd1/semantic-v198b/candidate-72-pdp6-O0-gcc-pdp6-packed-pair-access-v198",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "31bd1a9bc696d2cf62ef3168b5beab9b653fd432dd323244ff28aac6c00349ac",
+      "size_delta": [
+        -19,
+        0,
+        0
+      ],
+      "source_sha256": "cceea9cd841fb6b500b2fe758d734acd47b455b0fc342ebc7cfc21c2b1e542d9"
+    },
+    {
+      "aap_log_sha256": "ec82081752bec51d286698be098d6db918e76b2c90e7bfbffa6904c829ad9ff9",
+      "arch": "base",
+      "assembly_sha256": "89ff1f2fc2c2ab4304bca92a69fe567ba58d30741721b63c55dbe3c5a19b4d6a",
+      "bits": 71,
+      "cell": "main-candidate-71-base-O0-gcc-indexed-bitfield-words-v59z",
+      "fixture": "gcc-indexed-bitfield-words-v59z.c",
+      "identical": false,
+      "image_sha256": "f0febfc73db84c1e0ec3ede4dbf0b90e482752a550b72d74291ab45a594dcc1e",
+      "map_sha256": "f83a61fa15861a0e97a3c01271f725b863ded49551be008eacb6ad7ad57a9434",
+      "new_size": [
+        524,
+        1,
+        534
+      ],
+      "object_sha256": "f373546398bf23bff9ad76463157018e83f202e0513365e89c8d3832df48e9ea",
+      "old_assembly_sha256": "51805772a04946ba4505fd5b368b84bfef7fbb8f7f453a6a0184715f0bf095ad",
+      "old_size": [
+        528,
+        1,
+        534
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-task-g5-volatile-pair-v196.RCR84OqQ/semantic-v196a/candidate-71-base-O0-gcc-indexed-bitfield-words-v59z",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "385e46e51d7052d64159967c7a548632768baca9899a9284d5d3270d920c951d",
+      "size_delta": [
+        -4,
+        0,
+        0
+      ],
+      "source_sha256": "9eb27b439f945572f3a612deff317b38f6792bb4d8343d251981890344e26e99"
+    },
+    {
+      "aap_log_sha256": "56da63966b8fc854f3353b7d50290303b6204f1566f7c8d6bf4325adcf66a6f2",
+      "arch": "base",
+      "assembly_sha256": "a56b25e2ec3ed7989aa6b06998428bdcf7f29d3e9225ea420ec785bb73f66956",
+      "bits": 71,
+      "cell": "main-candidate-71-base-O0-gcc-packed-double-words-v60d",
+      "fixture": "gcc-packed-double-words-v60d.c",
+      "identical": false,
+      "image_sha256": "f73ef01e26f6f9322c7e5a67a9b4bac76c5941a64cecad10034d5c55bda5e126",
+      "map_sha256": "39c43efbc7d31a514b7b0f40357800ec945bc55eecab7c7c6b74dda9066e1afb",
+      "new_size": [
+        558,
+        5,
+        529
+      ],
+      "object_sha256": "9db27a06c148b74ade5a92b92f4245871a2ab0c74adb7110cf2e8d7e6133a949",
+      "old_assembly_sha256": "e6ba2deaccff519cfb237f3952d56f2e56c8cb0136b38bb72f9325bcbb58fb0b",
+      "old_size": [
+        558,
+        5,
+        529
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-pair-v198.FRBL3kd1/semantic-v198b/candidate-71-base-O0-gcc-packed-double-words-v60d",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ],
+        [
+          "libgcc.a",
+          1719
+        ]
+      ],
+      "simh_log_sha256": "f28b02a0211ed94bd2a4cafa0e1e210110b41133b5d44e18871c6e7522acb09e",
+      "size_delta": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "bb91c3f3cac62811b62a7487fcfc8fca149f3cc1025545b945010cc6b78efa32"
+    },
+    {
+      "aap_log_sha256": "e95f7f8f97b020433b910937289700cc523a20240f7d9c4f05006ccde7f66de4",
+      "arch": "base",
+      "assembly_sha256": "a511b15a1411e0958a7755da7abc3fcc47d57ad2b4d1fc5e7909e4400d720536",
+      "bits": 71,
+      "cell": "main-candidate-71-base-O0-gcc-pdp6-packed-mixed-pair-v195",
+      "fixture": "gcc-pdp6-packed-mixed-pair-v195.c",
+      "identical": false,
+      "image_sha256": "03c95586f7027c128d0dca68160bb5033983a14871db3bacfa48c9eb700684b4",
+      "map_sha256": "abdf7abed824963774c9db45b15c6b2d7ff87ab416c8b5a9f6be2cdda63a9af9",
+      "new_size": [
+        1171,
+        10,
+        540
+      ],
+      "object_sha256": "f3b49da332fdeff1e80f60461ec190f4dd486da71a81fffe42ca81e15cdc3cb2",
+      "old_assembly_sha256": "84071454fc26450bd5a4d9b3b3cc5707cdfe3bdfa6b5c15763f7a7f562f5f1ab",
+      "old_size": [
+        1183,
+        10,
+        540
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-pair-v198.FRBL3kd1/semantic-v198b/candidate-71-base-O0-gcc-pdp6-packed-mixed-pair-v195",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "d284fea91fe2729ba645a6b874fd9fcabd313bc6fea424fa9b09e469d68af177",
+      "size_delta": [
+        -12,
+        0,
+        0
+      ],
+      "source_sha256": "baaebb49151e837884d2e75019c99965dbef29bd986724f48ae2361234cf6be3"
+    },
+    {
+      "aap_log_sha256": "f70d326ec6fbfbcb0188a0d5ff60fd826104ac3bd31db69689f3e5bd0efb2469",
+      "arch": "base",
+      "assembly_sha256": "de47dda580d3af40c046c2ffcac81e45d380076af0bbde610bb2a107430794be",
+      "bits": 71,
+      "cell": "main-candidate-71-base-O0-gcc-pdp6-packed-mixed-pair-words-v195",
+      "fixture": "gcc-pdp6-packed-mixed-pair-words-v195.c",
+      "identical": false,
+      "image_sha256": "d1ff9cf71b3a1d17ac92234a1b68bef2d88532d6d83c4bf04526b3fea1e73b36",
+      "map_sha256": "40fbbbd3450308cd345936865b110a68d9288c8b3b183b79d84560b98ee3fb3e",
+      "new_size": [
+        1423,
+        10,
+        540
+      ],
+      "object_sha256": "5d4ced9e4314fd090326c50b809b1d92513e38f1fa4203ad3e29d2fa66ecb267",
+      "old_assembly_sha256": "8b0547a315bcb237f29e505007fba5b951f4170b8c819915698c201a267d1d1d",
+      "old_size": [
+        1438,
+        10,
+        540
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-pair-v198.FRBL3kd1/semantic-v198b/candidate-71-base-O0-gcc-pdp6-packed-mixed-pair-words-v195",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "e3d93cc47a1f815488113b604bf6ea9e7cda1c62297d765637248b93d55b6084",
+      "size_delta": [
+        -15,
+        0,
+        0
+      ],
+      "source_sha256": "e8cf6ae59e211640ae53ac63d1f673a48b79662cfebbc7e0a5d303a3eef7577d"
+    },
+    {
+      "aap_log_sha256": "47493c492825da04ee33917954edf3c6390d6c2f66a559e0ee9958cb3b9f6e18",
+      "arch": "base",
+      "assembly_sha256": "25da9decc838f0ebc77ef608a6b66185c0a229e95ca6ca0db3af261c9b3e5265",
+      "bits": 71,
+      "cell": "main-candidate-71-base-O0-gcc-pdp6-packed-param-pair-v196",
+      "fixture": "gcc-pdp6-packed-param-pair-v196.c",
+      "identical": false,
+      "image_sha256": "4bdb977dac9d40ca207b39a63c84c4d3524b6342178b6d2664de5a8a4e8fead1",
+      "map_sha256": "022f51b554ed0269377fe36019d5947b4be530ba418a9a1008129db0fbe45239",
+      "new_size": [
+        1269,
+        10,
+        527
+      ],
+      "object_sha256": "8b5884a9f3758bd52b4f0f816612785ab3b886e84306998cb49d39d4f0bc5f24",
+      "old_assembly_sha256": "5a60164b22dbc850665b6499794b7f647297f0067ea04998d3725c6003bd84d0",
+      "old_size": [
+        1297,
+        10,
+        527
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-pair-v198.FRBL3kd1/semantic-v198b/candidate-71-base-O0-gcc-pdp6-packed-param-pair-v196",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "160dab35a552ba63623e2083359543a5283f219d72e3e1b1b90797db3c9bbcba",
+      "size_delta": [
+        -28,
+        0,
+        0
+      ],
+      "source_sha256": "a55e9d0ca31d18463033c026d73da4f50429db5051c31208a17f1bd0d7ec47d1"
+    },
+    {
+      "aap_log_sha256": "ee6b8a650aa166650a19fab96e2cc6ca834be42fc90c9fc63d160b561528d711",
+      "arch": "base",
+      "assembly_sha256": "7c4943914db630e236e532cd8b15cbb004094f080f26ed0e6aca88fcd663ee8a",
+      "bits": 71,
+      "cell": "main-candidate-71-base-O0-gcc-pdp6-packed-volatile-pair-v196",
+      "fixture": "gcc-pdp6-packed-volatile-pair-v196.c",
+      "identical": false,
+      "image_sha256": "21713d1bf8c2fe643f09ff834e7df458c14b53ef6621bf2c5a23e9de73d3c875",
+      "map_sha256": "3b9d3c05b185f061e6cc2bb589f64980c9c057dfcbdb29430fab99339eded609",
+      "new_size": [
+        1422,
+        10,
+        540
+      ],
+      "object_sha256": "a0dfaebfaae1be4ba9048fbde722c3e907170497d05eff12982607878ddd43a0",
+      "old_assembly_sha256": "63953c35ac6904aacd6dd7d70cc5708c6bd7fa33ef48970b86a4627e17ea3218",
+      "old_size": [
+        1437,
+        10,
+        540
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-pair-v198.FRBL3kd1/semantic-v198b/candidate-71-base-O0-gcc-pdp6-packed-volatile-pair-v196",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "7a32e7d54f2ec4c12e7d48af3e5181de76ffd09c6d82e36bdb62e73e8b50684d",
+      "size_delta": [
+        -15,
+        0,
+        0
+      ],
+      "source_sha256": "6f7caf2a8046178ee50a17efe7096e0afa8a1a74bef4e9c7830d8b737d33d409"
+    },
+    {
+      "aap_log_sha256": "8d0e44bd1451771d4763fe404b214cd3f78173e1654c0e9e3957462d062f3f52",
+      "arch": "base",
+      "assembly_sha256": "70866ef21504d0af7c175476c302edef3c177e5ce77ee3d7965b6c4c10699bbd",
+      "bits": 71,
+      "cell": "main-candidate-71-base-O2-gcc-indexed-bitfield-words-v59z",
+      "fixture": "gcc-indexed-bitfield-words-v59z.c",
+      "identical": false,
+      "image_sha256": "159d4e50a6d9efdd905a21f24ecccbeabc10fe59047272726e7e71c4a0dab246",
+      "map_sha256": "4f81eacfa2070b63256380b489fe6bca0ec195879f5115f08b376b54bfd2d70f",
+      "new_size": [
+        297,
+        1,
+        534
+      ],
+      "object_sha256": "45a0acc778e7001d3df1fbda8d0188fdd6f21eac1886aecb35abdc809548a9b6",
+      "old_assembly_sha256": "7baec07fcb857d5a52e097a2682fea1520ec6b456eef1f2e224c5a38b344301a",
+      "old_size": [
+        297,
+        1,
+        534
+      ],
+      "opt": "O2",
+      "origin": "/home/theseus/tmp/gcc-task-g5-volatile-pair-v196.RCR84OqQ/semantic-v196a/candidate-71-base-O2-gcc-indexed-bitfield-words-v59z",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "19b0ed9e0bc8af484c85d0d59a660d58a6596b1f756e09e3ac278ef743197f6c",
+      "size_delta": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "9eb27b439f945572f3a612deff317b38f6792bb4d8343d251981890344e26e99"
+    },
+    {
+      "aap_log_sha256": "8bcf8435332dcc08c6094ca7d9bca3c38ab5d6a8688710a46739c665ddb90dec",
+      "arch": "base",
+      "assembly_sha256": "362bad94bf929bea9b25a629d409c539d92d75f01d6caf468d54194a1920161c",
+      "bits": 71,
+      "cell": "main-candidate-71-base-O2-gcc-packed-double-words-v60d",
+      "fixture": "gcc-packed-double-words-v60d.c",
+      "identical": false,
+      "image_sha256": "1c84bd1b13f15655355e1e1e63e9cad19b02cb34a1b152c767536a8649717909",
+      "map_sha256": "77140c4bb822ab8f3b249701aa74e7bbb7c81b0fdbd723372cf3a7bb57212941",
+      "new_size": [
+        353,
+        5,
+        529
+      ],
+      "object_sha256": "8c4486729e0ab865e222bd7e55abdcf61cd2a46509434c78d16d4dcbc17d96f4",
+      "old_assembly_sha256": "6931de5e1ea3b79b4751c670e672746c631387aec65890da1399ca7070468b10",
+      "old_size": [
+        352,
+        5,
+        529
+      ],
+      "opt": "O2",
+      "origin": "/home/theseus/tmp/gcc-packed-pair-v198.FRBL3kd1/semantic-v198b/candidate-71-base-O2-gcc-packed-double-words-v60d",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ],
+        [
+          "libgcc.a",
+          1719
+        ]
+      ],
+      "simh_log_sha256": "9c1aec9c4f69741d01e2fd25425537422aa6394ec4eafe938383f74829bc7c00",
+      "size_delta": [
+        1,
+        0,
+        0
+      ],
+      "source_sha256": "bb91c3f3cac62811b62a7487fcfc8fca149f3cc1025545b945010cc6b78efa32"
+    },
+    {
+      "aap_log_sha256": "8dd5ec52c39fb240709405730b91041d0c71557785663acf56badd6e41df8327",
+      "arch": "base",
+      "assembly_sha256": "17016df158f495d9605715db71fa0f9cec07406cf3fe06d2c3f5068ce08dd401",
+      "bits": 71,
+      "cell": "main-candidate-71-base-Os-gcc-indexed-bitfield-words-v59z",
+      "fixture": "gcc-indexed-bitfield-words-v59z.c",
+      "identical": false,
+      "image_sha256": "f88020f0bf0044f303d54688ada9699e8d971bb8999f7bd06bb792dcde7f784b",
+      "map_sha256": "59e73ad79428ab21b010c2c4879e81251c286f774cbb40e0443574d34fc3466b",
+      "new_size": [
+        295,
+        1,
+        534
+      ],
+      "object_sha256": "6921a12d61d790e196c5d60ca1cfe82cb8914dbcaeb87d789044829c66042a55",
+      "old_assembly_sha256": "c47d0151291fcf6e6a3301012d977788489620aefb042c8106f8d7e1954e2201",
+      "old_size": [
+        295,
+        1,
+        534
+      ],
+      "opt": "Os",
+      "origin": "/home/theseus/tmp/gcc-task-g5-volatile-pair-v196.RCR84OqQ/semantic-v196a/candidate-71-base-Os-gcc-indexed-bitfield-words-v59z",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "355ac906e83ad6dec78d546aa9affa79810840a56f791c8a2f2abfb01102c354",
+      "size_delta": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "9eb27b439f945572f3a612deff317b38f6792bb4d8343d251981890344e26e99"
+    },
+    {
+      "aap_log_sha256": "37b35abdd518eee4b432fb5aea2a3a9286d00aa6c079c4b2e3876b7878db90b1",
+      "arch": "base",
+      "assembly_sha256": "ef4852daff846d64a43661dcca675290c57ca6992f26f0450b6e6c967e7de163",
+      "bits": 71,
+      "cell": "main-candidate-71-base-Os-gcc-packed-double-words-v60d",
+      "fixture": "gcc-packed-double-words-v60d.c",
+      "identical": false,
+      "image_sha256": "c30603c2787a2c043703f7477ae52c6106cd647ac3991e96297991ff9b1b2136",
+      "map_sha256": "43d74e3ffbc4514af7b306e6d3b907d8642e5ae18a2470bf80c74ab7a8889c5b",
+      "new_size": [
+        341,
+        5,
+        529
+      ],
+      "object_sha256": "dfb9a4012459bcbf7ed7fde5b53f417385eae324c1ea40b76174c38b6fea1b63",
+      "old_assembly_sha256": "6f45ed4375f276f54dae64999ffd6479d1bca6c820589b57bedc719a5f07a5a9",
+      "old_size": [
+        341,
+        5,
+        529
+      ],
+      "opt": "Os",
+      "origin": "/home/theseus/tmp/gcc-packed-pair-v198.FRBL3kd1/semantic-v198b/candidate-71-base-Os-gcc-packed-double-words-v60d",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ],
+        [
+          "libgcc.a",
+          1719
+        ]
+      ],
+      "simh_log_sha256": "11524d6bf8245db733ecadab1067b821d820903d60fde04d77695ab799d5ebd9",
+      "size_delta": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "bb91c3f3cac62811b62a7487fcfc8fca149f3cc1025545b945010cc6b78efa32"
+    },
+    {
+      "aap_log_sha256": "ec82081752bec51d286698be098d6db918e76b2c90e7bfbffa6904c829ad9ff9",
+      "arch": "pdp6",
+      "assembly_sha256": "89ff1f2fc2c2ab4304bca92a69fe567ba58d30741721b63c55dbe3c5a19b4d6a",
+      "bits": 71,
+      "cell": "main-candidate-71-pdp6-O0-gcc-indexed-bitfield-words-v59z",
+      "fixture": "gcc-indexed-bitfield-words-v59z.c",
+      "identical": false,
+      "image_sha256": "f0febfc73db84c1e0ec3ede4dbf0b90e482752a550b72d74291ab45a594dcc1e",
+      "map_sha256": "f83a61fa15861a0e97a3c01271f725b863ded49551be008eacb6ad7ad57a9434",
+      "new_size": [
+        524,
+        1,
+        534
+      ],
+      "object_sha256": "f373546398bf23bff9ad76463157018e83f202e0513365e89c8d3832df48e9ea",
+      "old_assembly_sha256": "51805772a04946ba4505fd5b368b84bfef7fbb8f7f453a6a0184715f0bf095ad",
+      "old_size": [
+        528,
+        1,
+        534
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-task-g5-volatile-pair-v196.RCR84OqQ/semantic-v196a/candidate-71-pdp6-O0-gcc-indexed-bitfield-words-v59z",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "385e46e51d7052d64159967c7a548632768baca9899a9284d5d3270d920c951d",
+      "size_delta": [
+        -4,
+        0,
+        0
+      ],
+      "source_sha256": "9eb27b439f945572f3a612deff317b38f6792bb4d8343d251981890344e26e99"
+    },
+    {
+      "aap_log_sha256": "56da63966b8fc854f3353b7d50290303b6204f1566f7c8d6bf4325adcf66a6f2",
+      "arch": "pdp6",
+      "assembly_sha256": "a56b25e2ec3ed7989aa6b06998428bdcf7f29d3e9225ea420ec785bb73f66956",
+      "bits": 71,
+      "cell": "main-candidate-71-pdp6-O0-gcc-packed-double-words-v60d",
+      "fixture": "gcc-packed-double-words-v60d.c",
+      "identical": false,
+      "image_sha256": "f73ef01e26f6f9322c7e5a67a9b4bac76c5941a64cecad10034d5c55bda5e126",
+      "map_sha256": "39c43efbc7d31a514b7b0f40357800ec945bc55eecab7c7c6b74dda9066e1afb",
+      "new_size": [
+        558,
+        5,
+        529
+      ],
+      "object_sha256": "9db27a06c148b74ade5a92b92f4245871a2ab0c74adb7110cf2e8d7e6133a949",
+      "old_assembly_sha256": "e6ba2deaccff519cfb237f3952d56f2e56c8cb0136b38bb72f9325bcbb58fb0b",
+      "old_size": [
+        558,
+        5,
+        529
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-pair-v198.FRBL3kd1/semantic-v198b/candidate-71-pdp6-O0-gcc-packed-double-words-v60d",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ],
+        [
+          "pdp6/libgcc.a",
+          1719
+        ]
+      ],
+      "simh_log_sha256": "f28b02a0211ed94bd2a4cafa0e1e210110b41133b5d44e18871c6e7522acb09e",
+      "size_delta": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "bb91c3f3cac62811b62a7487fcfc8fca149f3cc1025545b945010cc6b78efa32"
+    },
+    {
+      "aap_log_sha256": "68f61f0d18713434da1edada5345b6b07ee84e7f2347e792f3510d859dea47fc",
+      "arch": "pdp6",
+      "assembly_sha256": "ef9915065108b647a55dcb2cefc4b1d0e2c1d3d3f5ecd100aaea63f7713e8328",
+      "bits": 71,
+      "cell": "main-candidate-71-pdp6-O0-gcc-pdp6-packed-mixed-pair-v195",
+      "fixture": "gcc-pdp6-packed-mixed-pair-v195.c",
+      "identical": false,
+      "image_sha256": "c62bb9c8569e91aec5a9700e01380b33f67d433636ec1689c168397b5bc101e7",
+      "map_sha256": "af503c5fb16e48cc660299ac57089215d3ffd48c9624a98d5e34e26e31690b9d",
+      "new_size": [
+        1005,
+        10,
+        540
+      ],
+      "object_sha256": "4f33e8187a5af36ba48e39fef5c17ee1c895988630570e9e1d6b4898b3ca6362",
+      "old_assembly_sha256": "dd6eee51c4f7589b1a089bf346ce3468b39a88aa5a0f732f2da7fdd56e0dd8d3",
+      "old_size": [
+        1017,
+        10,
+        540
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-pair-v198.FRBL3kd1/semantic-v198b/candidate-71-pdp6-O0-gcc-pdp6-packed-mixed-pair-v195",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "03cd66c5b7d8e48c6d1497ad34c1d7867b125f9566462c21422a9d86bf09f083",
+      "size_delta": [
+        -12,
+        0,
+        0
+      ],
+      "source_sha256": "baaebb49151e837884d2e75019c99965dbef29bd986724f48ae2361234cf6be3"
+    },
+    {
+      "aap_log_sha256": "27237371ca3a1e2b84caf93725a3ce151752cd4339c00353764809f3216f9abe",
+      "arch": "pdp6",
+      "assembly_sha256": "0eaeca8abe9d7252a612250d20f7b94695723b52fd2da8a9a6b568315308e50b",
+      "bits": 71,
+      "cell": "main-candidate-71-pdp6-O0-gcc-pdp6-packed-mixed-pair-words-v195",
+      "fixture": "gcc-pdp6-packed-mixed-pair-words-v195.c",
+      "identical": false,
+      "image_sha256": "71ee34adc460f91671a2205b67f397974678f26e98b0d3b2f6a18fbf26efd7d7",
+      "map_sha256": "5755a4a7a050fb3e7249ca992727629a4c04fef6f97f0bf46d60192523de81dc",
+      "new_size": [
+        1243,
+        10,
+        540
+      ],
+      "object_sha256": "c23e65293abd171e71d491dfb6c6311759756dd9dbb2806f307e1d113e4d7ae0",
+      "old_assembly_sha256": "a33e9d4155efe18765cc16781303a6cc225311e98e869f5ed4883c8dfab890e4",
+      "old_size": [
+        1258,
+        10,
+        540
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-pair-v198.FRBL3kd1/semantic-v198b/candidate-71-pdp6-O0-gcc-pdp6-packed-mixed-pair-words-v195",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "4c94fc7a5c1b48d9d92bb9225cba1061420fd2e8d1098062ad4834b6b35475cc",
+      "size_delta": [
+        -15,
+        0,
+        0
+      ],
+      "source_sha256": "e8cf6ae59e211640ae53ac63d1f673a48b79662cfebbc7e0a5d303a3eef7577d"
+    },
+    {
+      "aap_log_sha256": "c10fe8db82e5d3581f063eaf20b654d2723d2c6b583b51141f53819c44fe90b6",
+      "arch": "pdp6",
+      "assembly_sha256": "cd32925430e0477fab94079d54742cc9b3d2ce252dbc2f70713f08c41bf151b6",
+      "bits": 71,
+      "cell": "main-candidate-71-pdp6-O0-gcc-pdp6-packed-param-pair-v196",
+      "fixture": "gcc-pdp6-packed-param-pair-v196.c",
+      "identical": false,
+      "image_sha256": "45f60d66063456f1284a31d8ef1190ca1dc5e42cd1833d89fe9c3d1ce5d82d64",
+      "map_sha256": "547d8974002238fd79bdbccd545e20f024aa6eadc92f353aebc030a0bbad3a96",
+      "new_size": [
+        1157,
+        10,
+        527
+      ],
+      "object_sha256": "16eb56b36c1310633ef0df3a94e66576dfd9c37b8b3cbc9777cb1610fb4bfc7a",
+      "old_assembly_sha256": "34ed65a997f71bc3c56691c077165ef7900e64174e9e68f54a0f9653525aed41",
+      "old_size": [
+        1185,
+        10,
+        527
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-pair-v198.FRBL3kd1/semantic-v198b/candidate-71-pdp6-O0-gcc-pdp6-packed-param-pair-v196",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "544906c2e3f4df604ebeaefd177fba1b87c69e9010a834fbcba50ae044e144b9",
+      "size_delta": [
+        -28,
+        0,
+        0
+      ],
+      "source_sha256": "a55e9d0ca31d18463033c026d73da4f50429db5051c31208a17f1bd0d7ec47d1"
+    },
+    {
+      "aap_log_sha256": "4ae05f82d27b12a2f4692ee6cd33b6430b5d9c735809715c6395e280f1ec788b",
+      "arch": "pdp6",
+      "assembly_sha256": "dc128d36c8b0bd576e00c0be070b7a29b6cbeaecf7789cc36b9368392e610c3b",
+      "bits": 71,
+      "cell": "main-candidate-71-pdp6-O0-gcc-pdp6-packed-volatile-pair-v196",
+      "fixture": "gcc-pdp6-packed-volatile-pair-v196.c",
+      "identical": false,
+      "image_sha256": "75ac9493db565500f0ba50627fe40cf6adcfa75a4e3d397d0cbaf66a588b14c2",
+      "map_sha256": "cdab652c19fe46e1ac17df508948e1c114963eed8e2aac963cc34bc89f609648",
+      "new_size": [
+        1242,
+        10,
+        540
+      ],
+      "object_sha256": "c25ed9b4f1d238e25a7fad94d6e2511d5cd4830599ca238f4cb15c74c4728856",
+      "old_assembly_sha256": "5873b7f470b72c0711e7cb1b9d725ff2b23e15c67dfcfa615ab4ea285d3775d3",
+      "old_size": [
+        1257,
+        10,
+        540
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-pair-v198.FRBL3kd1/semantic-v198b/candidate-71-pdp6-O0-gcc-pdp6-packed-volatile-pair-v196",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "867915adc57b6b3a66938d648ddb412f9fb3e065fdd2affe02af2c1e2176462e",
+      "size_delta": [
+        -15,
+        0,
+        0
+      ],
+      "source_sha256": "6f7caf2a8046178ee50a17efe7096e0afa8a1a74bef4e9c7830d8b737d33d409"
+    },
+    {
+      "aap_log_sha256": "277064cbd4bdae558075cf7c1647f5e18009d2a5b076c98c08b291bae9e2df89",
+      "arch": "pdp6",
+      "assembly_sha256": "c756676c3fb987d1f27053954fc209d0e70a428a6f58b992b86221d5596b815e",
+      "bits": 71,
+      "cell": "main-candidate-71-pdp6-O2-gcc-indexed-bitfield-words-v59z",
+      "fixture": "gcc-indexed-bitfield-words-v59z.c",
+      "identical": false,
+      "image_sha256": "7575400d1131408522f2cf98d913231953152cc7b781e4b112c73ba98ea010f6",
+      "map_sha256": "276be1937399907e2163cd89835285865f0a5fc7618bafb986fe98f93f774768",
+      "new_size": [
+        305,
+        1,
+        534
+      ],
+      "object_sha256": "404c112a29c6d73cbd9318d527dc0f17d3ac34248a4b6796add6fa501ef9ed87",
+      "old_assembly_sha256": "b2a6d4ed1eb358a48b518820d4021199e0143733af879685eb5ac10ddc1127b4",
+      "old_size": [
+        305,
+        1,
+        534
+      ],
+      "opt": "O2",
+      "origin": "/home/theseus/tmp/gcc-task-g5-volatile-pair-v196.RCR84OqQ/semantic-v196a/candidate-71-pdp6-O2-gcc-indexed-bitfield-words-v59z",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "52ac3f075e8e702df00b2f1c516ff113d6c7e2f9c667721b0897c14b19f1c1a2",
+      "size_delta": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "9eb27b439f945572f3a612deff317b38f6792bb4d8343d251981890344e26e99"
+    },
+    {
+      "aap_log_sha256": "8bcf8435332dcc08c6094ca7d9bca3c38ab5d6a8688710a46739c665ddb90dec",
+      "arch": "pdp6",
+      "assembly_sha256": "259a1c68bf909be0745ab8db3bb1669f2553a17196483c850b9dd81b663dccf3",
+      "bits": 71,
+      "cell": "main-candidate-71-pdp6-O2-gcc-packed-double-words-v60d",
+      "fixture": "gcc-packed-double-words-v60d.c",
+      "identical": false,
+      "image_sha256": "059fc3137c8a39a637dba8de256ede28f57338015fd8aef564b459d1c27e7598",
+      "map_sha256": "77140c4bb822ab8f3b249701aa74e7bbb7c81b0fdbd723372cf3a7bb57212941",
+      "new_size": [
+        353,
+        5,
+        529
+      ],
+      "object_sha256": "f4a945f39baf6bba28d7b9f10c0eb993ed881920d2e4d46d3de0e933d3e902f4",
+      "old_assembly_sha256": "2b84665fd0acf3638c175ba6ea0d08f1eb80fd79aaa9327e582a0e72cff3a383",
+      "old_size": [
+        352,
+        5,
+        529
+      ],
+      "opt": "O2",
+      "origin": "/home/theseus/tmp/gcc-packed-pair-v198.FRBL3kd1/semantic-v198b/candidate-71-pdp6-O2-gcc-packed-double-words-v60d",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ],
+        [
+          "pdp6/libgcc.a",
+          1719
+        ]
+      ],
+      "simh_log_sha256": "9c1aec9c4f69741d01e2fd25425537422aa6394ec4eafe938383f74829bc7c00",
+      "size_delta": [
+        1,
+        0,
+        0
+      ],
+      "source_sha256": "bb91c3f3cac62811b62a7487fcfc8fca149f3cc1025545b945010cc6b78efa32"
+    },
+    {
+      "aap_log_sha256": "8dd5ec52c39fb240709405730b91041d0c71557785663acf56badd6e41df8327",
+      "arch": "pdp6",
+      "assembly_sha256": "17016df158f495d9605715db71fa0f9cec07406cf3fe06d2c3f5068ce08dd401",
+      "bits": 71,
+      "cell": "main-candidate-71-pdp6-Os-gcc-indexed-bitfield-words-v59z",
+      "fixture": "gcc-indexed-bitfield-words-v59z.c",
+      "identical": false,
+      "image_sha256": "f88020f0bf0044f303d54688ada9699e8d971bb8999f7bd06bb792dcde7f784b",
+      "map_sha256": "59e73ad79428ab21b010c2c4879e81251c286f774cbb40e0443574d34fc3466b",
+      "new_size": [
+        295,
+        1,
+        534
+      ],
+      "object_sha256": "6921a12d61d790e196c5d60ca1cfe82cb8914dbcaeb87d789044829c66042a55",
+      "old_assembly_sha256": "c47d0151291fcf6e6a3301012d977788489620aefb042c8106f8d7e1954e2201",
+      "old_size": [
+        295,
+        1,
+        534
+      ],
+      "opt": "Os",
+      "origin": "/home/theseus/tmp/gcc-task-g5-volatile-pair-v196.RCR84OqQ/semantic-v196a/candidate-71-pdp6-Os-gcc-indexed-bitfield-words-v59z",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "355ac906e83ad6dec78d546aa9affa79810840a56f791c8a2f2abfb01102c354",
+      "size_delta": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "9eb27b439f945572f3a612deff317b38f6792bb4d8343d251981890344e26e99"
+    },
+    {
+      "aap_log_sha256": "37b35abdd518eee4b432fb5aea2a3a9286d00aa6c079c4b2e3876b7878db90b1",
+      "arch": "pdp6",
+      "assembly_sha256": "ef4852daff846d64a43661dcca675290c57ca6992f26f0450b6e6c967e7de163",
+      "bits": 71,
+      "cell": "main-candidate-71-pdp6-Os-gcc-packed-double-words-v60d",
+      "fixture": "gcc-packed-double-words-v60d.c",
+      "identical": false,
+      "image_sha256": "c30603c2787a2c043703f7477ae52c6106cd647ac3991e96297991ff9b1b2136",
+      "map_sha256": "43d74e3ffbc4514af7b306e6d3b907d8642e5ae18a2470bf80c74ab7a8889c5b",
+      "new_size": [
+        341,
+        5,
+        529
+      ],
+      "object_sha256": "dfb9a4012459bcbf7ed7fde5b53f417385eae324c1ea40b76174c38b6fea1b63",
+      "old_assembly_sha256": "6f45ed4375f276f54dae64999ffd6479d1bca6c820589b57bedc719a5f07a5a9",
+      "old_size": [
+        341,
+        5,
+        529
+      ],
+      "opt": "Os",
+      "origin": "/home/theseus/tmp/gcc-packed-pair-v198.FRBL3kd1/semantic-v198b/candidate-71-pdp6-Os-gcc-packed-double-words-v60d",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ],
+        [
+          "pdp6/libgcc.a",
+          1719
+        ]
+      ],
+      "simh_log_sha256": "11524d6bf8245db733ecadab1067b821d820903d60fde04d77695ab799d5ebd9",
+      "size_delta": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "bb91c3f3cac62811b62a7487fcfc8fca149f3cc1025545b945010cc6b78efa32"
+    },
+    {
+      "aap_log_sha256": "ec82081752bec51d286698be098d6db918e76b2c90e7bfbffa6904c829ad9ff9",
+      "arch": "base",
+      "assembly_sha256": "bb7d3290b61ce0f0ba0df95317c2871749b426d352989d3c601895da4cd85139",
+      "bits": 72,
+      "cell": "main-candidate-72-base-O0-gcc-indexed-bitfield-words-v59z",
+      "fixture": "gcc-indexed-bitfield-words-v59z.c",
+      "identical": false,
+      "image_sha256": "f0febfc73db84c1e0ec3ede4dbf0b90e482752a550b72d74291ab45a594dcc1e",
+      "map_sha256": "f83a61fa15861a0e97a3c01271f725b863ded49551be008eacb6ad7ad57a9434",
+      "new_size": [
+        524,
+        1,
+        534
+      ],
+      "object_sha256": "ae380c7fd8beb80a2021b5feb82065083521695ee9f6485ae5cdc32cfeba2c1d",
+      "old_assembly_sha256": "5aa2154c5634dc18b8b2f116949ee6aa0a38becd544d1ec7fbb5e576d0ade55a",
+      "old_size": [
+        528,
+        1,
+        534
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-task-g5-volatile-pair-v196.RCR84OqQ/semantic-v196a/candidate-72-base-O0-gcc-indexed-bitfield-words-v59z",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "385e46e51d7052d64159967c7a548632768baca9899a9284d5d3270d920c951d",
+      "size_delta": [
+        -4,
+        0,
+        0
+      ],
+      "source_sha256": "9eb27b439f945572f3a612deff317b38f6792bb4d8343d251981890344e26e99"
+    },
+    {
+      "aap_log_sha256": "56da63966b8fc854f3353b7d50290303b6204f1566f7c8d6bf4325adcf66a6f2",
+      "arch": "base",
+      "assembly_sha256": "3812af444414f7d89409e7b36bbf8c24098b321e5bdc62ba076ea3c041fa1cfb",
+      "bits": 72,
+      "cell": "main-candidate-72-base-O0-gcc-packed-double-words-v60d",
+      "fixture": "gcc-packed-double-words-v60d.c",
+      "identical": false,
+      "image_sha256": "f73ef01e26f6f9322c7e5a67a9b4bac76c5941a64cecad10034d5c55bda5e126",
+      "map_sha256": "39c43efbc7d31a514b7b0f40357800ec945bc55eecab7c7c6b74dda9066e1afb",
+      "new_size": [
+        558,
+        5,
+        529
+      ],
+      "object_sha256": "a49fbbfdee1afc23551605ca424d8a22d35e497f6be82a78c00b4987c64dab88",
+      "old_assembly_sha256": "d30ef3fa9ce59c78e74fafee93bdf7708724fcc3ff4f095e4d5ae01db4e825a3",
+      "old_size": [
+        558,
+        5,
+        529
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-pair-v198.FRBL3kd1/semantic-v198b/candidate-72-base-O0-gcc-packed-double-words-v60d",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ],
+        [
+          "raw72/libgcc.a",
+          1484
+        ]
+      ],
+      "simh_log_sha256": "f28b02a0211ed94bd2a4cafa0e1e210110b41133b5d44e18871c6e7522acb09e",
+      "size_delta": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "bb91c3f3cac62811b62a7487fcfc8fca149f3cc1025545b945010cc6b78efa32"
+    },
+    {
+      "aap_log_sha256": "e95f7f8f97b020433b910937289700cc523a20240f7d9c4f05006ccde7f66de4",
+      "arch": "base",
+      "assembly_sha256": "6b5a8050022cf7ebf6564612700302d6fdb0a39d5e3ee22b773580e6e2a43b9d",
+      "bits": 72,
+      "cell": "main-candidate-72-base-O0-gcc-pdp6-packed-mixed-pair-v195",
+      "fixture": "gcc-pdp6-packed-mixed-pair-v195.c",
+      "identical": false,
+      "image_sha256": "03c95586f7027c128d0dca68160bb5033983a14871db3bacfa48c9eb700684b4",
+      "map_sha256": "abdf7abed824963774c9db45b15c6b2d7ff87ab416c8b5a9f6be2cdda63a9af9",
+      "new_size": [
+        1171,
+        10,
+        540
+      ],
+      "object_sha256": "666933b43149b91db917acbb3e15cf77a1786acdff8288a5cd51df5de35684b8",
+      "old_assembly_sha256": "8f408dc79be55fc3c27079b9ddba0b8a841ab89090933b77d2d04f04e6268571",
+      "old_size": [
+        1183,
+        10,
+        540
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-pair-v198.FRBL3kd1/semantic-v198b/candidate-72-base-O0-gcc-pdp6-packed-mixed-pair-v195",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "d284fea91fe2729ba645a6b874fd9fcabd313bc6fea424fa9b09e469d68af177",
+      "size_delta": [
+        -12,
+        0,
+        0
+      ],
+      "source_sha256": "baaebb49151e837884d2e75019c99965dbef29bd986724f48ae2361234cf6be3"
+    },
+    {
+      "aap_log_sha256": "f70d326ec6fbfbcb0188a0d5ff60fd826104ac3bd31db69689f3e5bd0efb2469",
+      "arch": "base",
+      "assembly_sha256": "06dcae03e937013ac20eef17aa60cee8bbc507c5f54ba89df9b7e6aa0b647652",
+      "bits": 72,
+      "cell": "main-candidate-72-base-O0-gcc-pdp6-packed-mixed-pair-words-v195",
+      "fixture": "gcc-pdp6-packed-mixed-pair-words-v195.c",
+      "identical": false,
+      "image_sha256": "d1ff9cf71b3a1d17ac92234a1b68bef2d88532d6d83c4bf04526b3fea1e73b36",
+      "map_sha256": "40fbbbd3450308cd345936865b110a68d9288c8b3b183b79d84560b98ee3fb3e",
+      "new_size": [
+        1423,
+        10,
+        540
+      ],
+      "object_sha256": "38301f8e867f34ad1e44abaca13bab188a2e8ef546c2113669135b834919b294",
+      "old_assembly_sha256": "662ef1c291bf2c8833a62bd4798bc1d50839c948eeb8398e16fe5ea16dca63d6",
+      "old_size": [
+        1438,
+        10,
+        540
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-pair-v198.FRBL3kd1/semantic-v198b/candidate-72-base-O0-gcc-pdp6-packed-mixed-pair-words-v195",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "e3d93cc47a1f815488113b604bf6ea9e7cda1c62297d765637248b93d55b6084",
+      "size_delta": [
+        -15,
+        0,
+        0
+      ],
+      "source_sha256": "e8cf6ae59e211640ae53ac63d1f673a48b79662cfebbc7e0a5d303a3eef7577d"
+    },
+    {
+      "aap_log_sha256": "47493c492825da04ee33917954edf3c6390d6c2f66a559e0ee9958cb3b9f6e18",
+      "arch": "base",
+      "assembly_sha256": "d9c7468cf2ad62fd85428e1f9e84fced514df340f2e5c3fb3fea5dd2b8c0a99a",
+      "bits": 72,
+      "cell": "main-candidate-72-base-O0-gcc-pdp6-packed-param-pair-v196",
+      "fixture": "gcc-pdp6-packed-param-pair-v196.c",
+      "identical": false,
+      "image_sha256": "4bdb977dac9d40ca207b39a63c84c4d3524b6342178b6d2664de5a8a4e8fead1",
+      "map_sha256": "022f51b554ed0269377fe36019d5947b4be530ba418a9a1008129db0fbe45239",
+      "new_size": [
+        1269,
+        10,
+        527
+      ],
+      "object_sha256": "889729a311086c7c467d83fa7644f4dcb4ae70bf6526384fa40fd8a14bb3c1fc",
+      "old_assembly_sha256": "977bd1b1613834368ca864542cb560c4bc18da3358b7c863c81f0157427bb938",
+      "old_size": [
+        1297,
+        10,
+        527
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-pair-v198.FRBL3kd1/semantic-v198b/candidate-72-base-O0-gcc-pdp6-packed-param-pair-v196",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "160dab35a552ba63623e2083359543a5283f219d72e3e1b1b90797db3c9bbcba",
+      "size_delta": [
+        -28,
+        0,
+        0
+      ],
+      "source_sha256": "a55e9d0ca31d18463033c026d73da4f50429db5051c31208a17f1bd0d7ec47d1"
+    },
+    {
+      "aap_log_sha256": "ee6b8a650aa166650a19fab96e2cc6ca834be42fc90c9fc63d160b561528d711",
+      "arch": "base",
+      "assembly_sha256": "2257d6e6d135d031ad896dbe222a1249865497ab1d70abcaea8c1ecd77f024b2",
+      "bits": 72,
+      "cell": "main-candidate-72-base-O0-gcc-pdp6-packed-volatile-pair-v196",
+      "fixture": "gcc-pdp6-packed-volatile-pair-v196.c",
+      "identical": false,
+      "image_sha256": "21713d1bf8c2fe643f09ff834e7df458c14b53ef6621bf2c5a23e9de73d3c875",
+      "map_sha256": "3b9d3c05b185f061e6cc2bb589f64980c9c057dfcbdb29430fab99339eded609",
+      "new_size": [
+        1422,
+        10,
+        540
+      ],
+      "object_sha256": "b2d746b83bc6710b432399f37600567b79e88fe9636a18705db8cfbe326a5798",
+      "old_assembly_sha256": "e1328105cd80537c4b94021570bd51e09a542b252cac8127070d56ac16195bf2",
+      "old_size": [
+        1437,
+        10,
+        540
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-pair-v198.FRBL3kd1/semantic-v198b/candidate-72-base-O0-gcc-pdp6-packed-volatile-pair-v196",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "7a32e7d54f2ec4c12e7d48af3e5181de76ffd09c6d82e36bdb62e73e8b50684d",
+      "size_delta": [
+        -15,
+        0,
+        0
+      ],
+      "source_sha256": "6f7caf2a8046178ee50a17efe7096e0afa8a1a74bef4e9c7830d8b737d33d409"
+    },
+    {
+      "aap_log_sha256": "8d0e44bd1451771d4763fe404b214cd3f78173e1654c0e9e3957462d062f3f52",
+      "arch": "base",
+      "assembly_sha256": "2d02f11c3caa2fb150d4fb0b6c02ba03222de1712e953c670a84e0f2c69afcf6",
+      "bits": 72,
+      "cell": "main-candidate-72-base-O2-gcc-indexed-bitfield-words-v59z",
+      "fixture": "gcc-indexed-bitfield-words-v59z.c",
+      "identical": false,
+      "image_sha256": "159d4e50a6d9efdd905a21f24ecccbeabc10fe59047272726e7e71c4a0dab246",
+      "map_sha256": "4f81eacfa2070b63256380b489fe6bca0ec195879f5115f08b376b54bfd2d70f",
+      "new_size": [
+        297,
+        1,
+        534
+      ],
+      "object_sha256": "533d03202efbed93572ada5e9a73d609e2dc263a4f7cf80f4d4e41210ba38228",
+      "old_assembly_sha256": "67747ddc2e79cc0ea8fec384f55595af3907749dec8d3123526bc781908cf585",
+      "old_size": [
+        297,
+        1,
+        534
+      ],
+      "opt": "O2",
+      "origin": "/home/theseus/tmp/gcc-task-g5-volatile-pair-v196.RCR84OqQ/semantic-v196a/candidate-72-base-O2-gcc-indexed-bitfield-words-v59z",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "19b0ed9e0bc8af484c85d0d59a660d58a6596b1f756e09e3ac278ef743197f6c",
+      "size_delta": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "9eb27b439f945572f3a612deff317b38f6792bb4d8343d251981890344e26e99"
+    },
+    {
+      "aap_log_sha256": "8bcf8435332dcc08c6094ca7d9bca3c38ab5d6a8688710a46739c665ddb90dec",
+      "arch": "base",
+      "assembly_sha256": "61ccbb1c757184c2c545ee9f1d747f0d7a5bc1f7bf4adfcc2bb8634a1b2b7340",
+      "bits": 72,
+      "cell": "main-candidate-72-base-O2-gcc-packed-double-words-v60d",
+      "fixture": "gcc-packed-double-words-v60d.c",
+      "identical": false,
+      "image_sha256": "1c84bd1b13f15655355e1e1e63e9cad19b02cb34a1b152c767536a8649717909",
+      "map_sha256": "77140c4bb822ab8f3b249701aa74e7bbb7c81b0fdbd723372cf3a7bb57212941",
+      "new_size": [
+        353,
+        5,
+        529
+      ],
+      "object_sha256": "b1c9db1b0ca1f436fe43f6fe8da02941225f87da865bc37c4fdae03b12224591",
+      "old_assembly_sha256": "02884c4df21e4f2e4049065d5109a1b47f648c86201962311e10c809bc7c65e8",
+      "old_size": [
+        352,
+        5,
+        529
+      ],
+      "opt": "O2",
+      "origin": "/home/theseus/tmp/gcc-packed-pair-v198.FRBL3kd1/semantic-v198b/candidate-72-base-O2-gcc-packed-double-words-v60d",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ],
+        [
+          "raw72/libgcc.a",
+          1484
+        ]
+      ],
+      "simh_log_sha256": "9c1aec9c4f69741d01e2fd25425537422aa6394ec4eafe938383f74829bc7c00",
+      "size_delta": [
+        1,
+        0,
+        0
+      ],
+      "source_sha256": "bb91c3f3cac62811b62a7487fcfc8fca149f3cc1025545b945010cc6b78efa32"
+    },
+    {
+      "aap_log_sha256": "8dd5ec52c39fb240709405730b91041d0c71557785663acf56badd6e41df8327",
+      "arch": "base",
+      "assembly_sha256": "9dbf9ec15391cd389fd309f64fd0d21e2244ae1546f7e096c05f8c58a1a18820",
+      "bits": 72,
+      "cell": "main-candidate-72-base-Os-gcc-indexed-bitfield-words-v59z",
+      "fixture": "gcc-indexed-bitfield-words-v59z.c",
+      "identical": false,
+      "image_sha256": "f88020f0bf0044f303d54688ada9699e8d971bb8999f7bd06bb792dcde7f784b",
+      "map_sha256": "59e73ad79428ab21b010c2c4879e81251c286f774cbb40e0443574d34fc3466b",
+      "new_size": [
+        295,
+        1,
+        534
+      ],
+      "object_sha256": "f353c2247b5ff840d591722c68222fb65339ff8ba294bebdcefb897a34db15cc",
+      "old_assembly_sha256": "f49315a5d18c62dfca77706b1098c6b7b743cef3549bee22ac1dae6f1eb2c85f",
+      "old_size": [
+        295,
+        1,
+        534
+      ],
+      "opt": "Os",
+      "origin": "/home/theseus/tmp/gcc-task-g5-volatile-pair-v196.RCR84OqQ/semantic-v196a/candidate-72-base-Os-gcc-indexed-bitfield-words-v59z",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "355ac906e83ad6dec78d546aa9affa79810840a56f791c8a2f2abfb01102c354",
+      "size_delta": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "9eb27b439f945572f3a612deff317b38f6792bb4d8343d251981890344e26e99"
+    },
+    {
+      "aap_log_sha256": "37b35abdd518eee4b432fb5aea2a3a9286d00aa6c079c4b2e3876b7878db90b1",
+      "arch": "base",
+      "assembly_sha256": "271949c8e79da10a65fb94923a039a237d9d8e324199a1b7adff80f19e49111f",
+      "bits": 72,
+      "cell": "main-candidate-72-base-Os-gcc-packed-double-words-v60d",
+      "fixture": "gcc-packed-double-words-v60d.c",
+      "identical": false,
+      "image_sha256": "c30603c2787a2c043703f7477ae52c6106cd647ac3991e96297991ff9b1b2136",
+      "map_sha256": "43d74e3ffbc4514af7b306e6d3b907d8642e5ae18a2470bf80c74ab7a8889c5b",
+      "new_size": [
+        341,
+        5,
+        529
+      ],
+      "object_sha256": "a5c5a07b8f8ef9f3caf20c0cfbc8c57d85bcee483a0a82eecd377995e1034fb6",
+      "old_assembly_sha256": "c5c1b970737b307fb8c92c36687d9a7fbb5e9cc9e255cb7f6f80b5d0c2a1a7eb",
+      "old_size": [
+        341,
+        5,
+        529
+      ],
+      "opt": "Os",
+      "origin": "/home/theseus/tmp/gcc-packed-pair-v198.FRBL3kd1/semantic-v198b/candidate-72-base-Os-gcc-packed-double-words-v60d",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ],
+        [
+          "raw72/libgcc.a",
+          1484
+        ]
+      ],
+      "simh_log_sha256": "11524d6bf8245db733ecadab1067b821d820903d60fde04d77695ab799d5ebd9",
+      "size_delta": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "bb91c3f3cac62811b62a7487fcfc8fca149f3cc1025545b945010cc6b78efa32"
+    },
+    {
+      "aap_log_sha256": "ec82081752bec51d286698be098d6db918e76b2c90e7bfbffa6904c829ad9ff9",
+      "arch": "pdp6",
+      "assembly_sha256": "bb7d3290b61ce0f0ba0df95317c2871749b426d352989d3c601895da4cd85139",
+      "bits": 72,
+      "cell": "main-candidate-72-pdp6-O0-gcc-indexed-bitfield-words-v59z",
+      "fixture": "gcc-indexed-bitfield-words-v59z.c",
+      "identical": false,
+      "image_sha256": "f0febfc73db84c1e0ec3ede4dbf0b90e482752a550b72d74291ab45a594dcc1e",
+      "map_sha256": "f83a61fa15861a0e97a3c01271f725b863ded49551be008eacb6ad7ad57a9434",
+      "new_size": [
+        524,
+        1,
+        534
+      ],
+      "object_sha256": "ae380c7fd8beb80a2021b5feb82065083521695ee9f6485ae5cdc32cfeba2c1d",
+      "old_assembly_sha256": "5aa2154c5634dc18b8b2f116949ee6aa0a38becd544d1ec7fbb5e576d0ade55a",
+      "old_size": [
+        528,
+        1,
+        534
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-task-g5-volatile-pair-v196.RCR84OqQ/semantic-v196a/candidate-72-pdp6-O0-gcc-indexed-bitfield-words-v59z",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "385e46e51d7052d64159967c7a548632768baca9899a9284d5d3270d920c951d",
+      "size_delta": [
+        -4,
+        0,
+        0
+      ],
+      "source_sha256": "9eb27b439f945572f3a612deff317b38f6792bb4d8343d251981890344e26e99"
+    },
+    {
+      "aap_log_sha256": "56da63966b8fc854f3353b7d50290303b6204f1566f7c8d6bf4325adcf66a6f2",
+      "arch": "pdp6",
+      "assembly_sha256": "3812af444414f7d89409e7b36bbf8c24098b321e5bdc62ba076ea3c041fa1cfb",
+      "bits": 72,
+      "cell": "main-candidate-72-pdp6-O0-gcc-packed-double-words-v60d",
+      "fixture": "gcc-packed-double-words-v60d.c",
+      "identical": false,
+      "image_sha256": "f73ef01e26f6f9322c7e5a67a9b4bac76c5941a64cecad10034d5c55bda5e126",
+      "map_sha256": "39c43efbc7d31a514b7b0f40357800ec945bc55eecab7c7c6b74dda9066e1afb",
+      "new_size": [
+        558,
+        5,
+        529
+      ],
+      "object_sha256": "a49fbbfdee1afc23551605ca424d8a22d35e497f6be82a78c00b4987c64dab88",
+      "old_assembly_sha256": "d30ef3fa9ce59c78e74fafee93bdf7708724fcc3ff4f095e4d5ae01db4e825a3",
+      "old_size": [
+        558,
+        5,
+        529
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-pair-v198.FRBL3kd1/semantic-v198b/candidate-72-pdp6-O0-gcc-packed-double-words-v60d",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ],
+        [
+          "pdp6/raw72/libgcc.a",
+          1484
+        ]
+      ],
+      "simh_log_sha256": "f28b02a0211ed94bd2a4cafa0e1e210110b41133b5d44e18871c6e7522acb09e",
+      "size_delta": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "bb91c3f3cac62811b62a7487fcfc8fca149f3cc1025545b945010cc6b78efa32"
+    },
+    {
+      "aap_log_sha256": "68f61f0d18713434da1edada5345b6b07ee84e7f2347e792f3510d859dea47fc",
+      "arch": "pdp6",
+      "assembly_sha256": "91a6937e2f8d2361694655eeb642aece6c9f40ea3b7854024dd66be90789e469",
+      "bits": 72,
+      "cell": "main-candidate-72-pdp6-O0-gcc-pdp6-packed-mixed-pair-v195",
+      "fixture": "gcc-pdp6-packed-mixed-pair-v195.c",
+      "identical": false,
+      "image_sha256": "c62bb9c8569e91aec5a9700e01380b33f67d433636ec1689c168397b5bc101e7",
+      "map_sha256": "af503c5fb16e48cc660299ac57089215d3ffd48c9624a98d5e34e26e31690b9d",
+      "new_size": [
+        1005,
+        10,
+        540
+      ],
+      "object_sha256": "de5698419d65a8e223814a564327ade8b00deb1876295ed66a757a7826d15e17",
+      "old_assembly_sha256": "cd9b2d3140aac3baa75901c30f3385d438427ef5ef68d8fe28317a03b2eaacdf",
+      "old_size": [
+        1017,
+        10,
+        540
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-pair-v198.FRBL3kd1/semantic-v198b/candidate-72-pdp6-O0-gcc-pdp6-packed-mixed-pair-v195",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "03cd66c5b7d8e48c6d1497ad34c1d7867b125f9566462c21422a9d86bf09f083",
+      "size_delta": [
+        -12,
+        0,
+        0
+      ],
+      "source_sha256": "baaebb49151e837884d2e75019c99965dbef29bd986724f48ae2361234cf6be3"
+    },
+    {
+      "aap_log_sha256": "27237371ca3a1e2b84caf93725a3ce151752cd4339c00353764809f3216f9abe",
+      "arch": "pdp6",
+      "assembly_sha256": "378dab241f9f99c25b9745c34e296e87311dd42068f22c86923708aea96865b3",
+      "bits": 72,
+      "cell": "main-candidate-72-pdp6-O0-gcc-pdp6-packed-mixed-pair-words-v195",
+      "fixture": "gcc-pdp6-packed-mixed-pair-words-v195.c",
+      "identical": false,
+      "image_sha256": "71ee34adc460f91671a2205b67f397974678f26e98b0d3b2f6a18fbf26efd7d7",
+      "map_sha256": "5755a4a7a050fb3e7249ca992727629a4c04fef6f97f0bf46d60192523de81dc",
+      "new_size": [
+        1243,
+        10,
+        540
+      ],
+      "object_sha256": "642efa3bb42f06f13b1708c45a89c8380df90a0289df0269de46a69c1368da25",
+      "old_assembly_sha256": "88e839664def212423c4e55e82a9ce367373d6e1aa9bfca4ffd5dd8e5de28e40",
+      "old_size": [
+        1258,
+        10,
+        540
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-pair-v198.FRBL3kd1/semantic-v198b/candidate-72-pdp6-O0-gcc-pdp6-packed-mixed-pair-words-v195",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "4c94fc7a5c1b48d9d92bb9225cba1061420fd2e8d1098062ad4834b6b35475cc",
+      "size_delta": [
+        -15,
+        0,
+        0
+      ],
+      "source_sha256": "e8cf6ae59e211640ae53ac63d1f673a48b79662cfebbc7e0a5d303a3eef7577d"
+    },
+    {
+      "aap_log_sha256": "c10fe8db82e5d3581f063eaf20b654d2723d2c6b583b51141f53819c44fe90b6",
+      "arch": "pdp6",
+      "assembly_sha256": "2ba2c785bfba401d503e735fc60c9fbe60a9b9d23bed91e8cbaa31eb1d864b1c",
+      "bits": 72,
+      "cell": "main-candidate-72-pdp6-O0-gcc-pdp6-packed-param-pair-v196",
+      "fixture": "gcc-pdp6-packed-param-pair-v196.c",
+      "identical": false,
+      "image_sha256": "45f60d66063456f1284a31d8ef1190ca1dc5e42cd1833d89fe9c3d1ce5d82d64",
+      "map_sha256": "547d8974002238fd79bdbccd545e20f024aa6eadc92f353aebc030a0bbad3a96",
+      "new_size": [
+        1157,
+        10,
+        527
+      ],
+      "object_sha256": "6a8faf5b8940bdab376f48397c2c4a29ef4842d49f73582b182a411b9d7cba63",
+      "old_assembly_sha256": "91ec789297deb5658394c84b72ce3b065b230f442a8aefae2334b453c3866032",
+      "old_size": [
+        1185,
+        10,
+        527
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-pair-v198.FRBL3kd1/semantic-v198b/candidate-72-pdp6-O0-gcc-pdp6-packed-param-pair-v196",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "544906c2e3f4df604ebeaefd177fba1b87c69e9010a834fbcba50ae044e144b9",
+      "size_delta": [
+        -28,
+        0,
+        0
+      ],
+      "source_sha256": "a55e9d0ca31d18463033c026d73da4f50429db5051c31208a17f1bd0d7ec47d1"
+    },
+    {
+      "aap_log_sha256": "4ae05f82d27b12a2f4692ee6cd33b6430b5d9c735809715c6395e280f1ec788b",
+      "arch": "pdp6",
+      "assembly_sha256": "09b818ce7eb0bdc6997b61038c6a1e4d97c3fff1b588502b3ccefdb7609a9c41",
+      "bits": 72,
+      "cell": "main-candidate-72-pdp6-O0-gcc-pdp6-packed-volatile-pair-v196",
+      "fixture": "gcc-pdp6-packed-volatile-pair-v196.c",
+      "identical": false,
+      "image_sha256": "75ac9493db565500f0ba50627fe40cf6adcfa75a4e3d397d0cbaf66a588b14c2",
+      "map_sha256": "cdab652c19fe46e1ac17df508948e1c114963eed8e2aac963cc34bc89f609648",
+      "new_size": [
+        1242,
+        10,
+        540
+      ],
+      "object_sha256": "787a090fae289c7ec543ac920eaf65fd427996608bbc8eae42a6d807e109b436",
+      "old_assembly_sha256": "f718bfb6497147f0c657fb3d7587a4983ad5e707c231dbef69b907cd0e7a4fdf",
+      "old_size": [
+        1257,
+        10,
+        540
+      ],
+      "opt": "O0",
+      "origin": "/home/theseus/tmp/gcc-packed-pair-v198.FRBL3kd1/semantic-v198b/candidate-72-pdp6-O0-gcc-pdp6-packed-volatile-pair-v196",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "867915adc57b6b3a66938d648ddb412f9fb3e065fdd2affe02af2c1e2176462e",
+      "size_delta": [
+        -15,
+        0,
+        0
+      ],
+      "source_sha256": "6f7caf2a8046178ee50a17efe7096e0afa8a1a74bef4e9c7830d8b737d33d409"
+    },
+    {
+      "aap_log_sha256": "277064cbd4bdae558075cf7c1647f5e18009d2a5b076c98c08b291bae9e2df89",
+      "arch": "pdp6",
+      "assembly_sha256": "f064d07fce4a6917ec738d34f43db7b6ef9c9a7dadc581101a9f9336eb064d6e",
+      "bits": 72,
+      "cell": "main-candidate-72-pdp6-O2-gcc-indexed-bitfield-words-v59z",
+      "fixture": "gcc-indexed-bitfield-words-v59z.c",
+      "identical": false,
+      "image_sha256": "7575400d1131408522f2cf98d913231953152cc7b781e4b112c73ba98ea010f6",
+      "map_sha256": "276be1937399907e2163cd89835285865f0a5fc7618bafb986fe98f93f774768",
+      "new_size": [
+        305,
+        1,
+        534
+      ],
+      "object_sha256": "6f594a71c2eaddd4af9929cb931cf332c517eb4036f91244b4afaee764850617",
+      "old_assembly_sha256": "60baf9a85070ed1ce7843a4361d8edebbe17573589f474a4a51160ba25e8ed8b",
+      "old_size": [
+        305,
+        1,
+        534
+      ],
+      "opt": "O2",
+      "origin": "/home/theseus/tmp/gcc-task-g5-volatile-pair-v196.RCR84OqQ/semantic-v196a/candidate-72-pdp6-O2-gcc-indexed-bitfield-words-v59z",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "52ac3f075e8e702df00b2f1c516ff113d6c7e2f9c667721b0897c14b19f1c1a2",
+      "size_delta": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "9eb27b439f945572f3a612deff317b38f6792bb4d8343d251981890344e26e99"
+    },
+    {
+      "aap_log_sha256": "8bcf8435332dcc08c6094ca7d9bca3c38ab5d6a8688710a46739c665ddb90dec",
+      "arch": "pdp6",
+      "assembly_sha256": "34cc3410aa3684bc9978c945e16a1bea567b1860e9d7b4fa7cbba888e62d30b2",
+      "bits": 72,
+      "cell": "main-candidate-72-pdp6-O2-gcc-packed-double-words-v60d",
+      "fixture": "gcc-packed-double-words-v60d.c",
+      "identical": false,
+      "image_sha256": "059fc3137c8a39a637dba8de256ede28f57338015fd8aef564b459d1c27e7598",
+      "map_sha256": "77140c4bb822ab8f3b249701aa74e7bbb7c81b0fdbd723372cf3a7bb57212941",
+      "new_size": [
+        353,
+        5,
+        529
+      ],
+      "object_sha256": "12b1da3e081865c3336831f6218ab644434f69b19d3aef49be522921c40e53c5",
+      "old_assembly_sha256": "a2a1242209d9222b1744936bfc8271fba1d88eb799473ba3f7467849b483fce7",
+      "old_size": [
+        352,
+        5,
+        529
+      ],
+      "opt": "O2",
+      "origin": "/home/theseus/tmp/gcc-packed-pair-v198.FRBL3kd1/semantic-v198b/candidate-72-pdp6-O2-gcc-packed-double-words-v60d",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ],
+        [
+          "pdp6/raw72/libgcc.a",
+          1484
+        ]
+      ],
+      "simh_log_sha256": "9c1aec9c4f69741d01e2fd25425537422aa6394ec4eafe938383f74829bc7c00",
+      "size_delta": [
+        1,
+        0,
+        0
+      ],
+      "source_sha256": "bb91c3f3cac62811b62a7487fcfc8fca149f3cc1025545b945010cc6b78efa32"
+    },
+    {
+      "aap_log_sha256": "8dd5ec52c39fb240709405730b91041d0c71557785663acf56badd6e41df8327",
+      "arch": "pdp6",
+      "assembly_sha256": "9dbf9ec15391cd389fd309f64fd0d21e2244ae1546f7e096c05f8c58a1a18820",
+      "bits": 72,
+      "cell": "main-candidate-72-pdp6-Os-gcc-indexed-bitfield-words-v59z",
+      "fixture": "gcc-indexed-bitfield-words-v59z.c",
+      "identical": false,
+      "image_sha256": "f88020f0bf0044f303d54688ada9699e8d971bb8999f7bd06bb792dcde7f784b",
+      "map_sha256": "59e73ad79428ab21b010c2c4879e81251c286f774cbb40e0443574d34fc3466b",
+      "new_size": [
+        295,
+        1,
+        534
+      ],
+      "object_sha256": "f353c2247b5ff840d591722c68222fb65339ff8ba294bebdcefb897a34db15cc",
+      "old_assembly_sha256": "f49315a5d18c62dfca77706b1098c6b7b743cef3549bee22ac1dae6f1eb2c85f",
+      "old_size": [
+        295,
+        1,
+        534
+      ],
+      "opt": "Os",
+      "origin": "/home/theseus/tmp/gcc-task-g5-volatile-pair-v196.RCR84OqQ/semantic-v196a/candidate-72-pdp6-Os-gcc-indexed-bitfield-words-v59z",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "355ac906e83ad6dec78d546aa9affa79810840a56f791c8a2f2abfb01102c354",
+      "size_delta": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "9eb27b439f945572f3a612deff317b38f6792bb4d8343d251981890344e26e99"
+    },
+    {
+      "aap_log_sha256": "37b35abdd518eee4b432fb5aea2a3a9286d00aa6c079c4b2e3876b7878db90b1",
+      "arch": "pdp6",
+      "assembly_sha256": "271949c8e79da10a65fb94923a039a237d9d8e324199a1b7adff80f19e49111f",
+      "bits": 72,
+      "cell": "main-candidate-72-pdp6-Os-gcc-packed-double-words-v60d",
+      "fixture": "gcc-packed-double-words-v60d.c",
+      "identical": false,
+      "image_sha256": "c30603c2787a2c043703f7477ae52c6106cd647ac3991e96297991ff9b1b2136",
+      "map_sha256": "43d74e3ffbc4514af7b306e6d3b907d8642e5ae18a2470bf80c74ab7a8889c5b",
+      "new_size": [
+        341,
+        5,
+        529
+      ],
+      "object_sha256": "a5c5a07b8f8ef9f3caf20c0cfbc8c57d85bcee483a0a82eecd377995e1034fb6",
+      "old_assembly_sha256": "c5c1b970737b307fb8c92c36687d9a7fbb5e9cc9e255cb7f6f80b5d0c2a1a7eb",
+      "old_size": [
+        341,
+        5,
+        529
+      ],
+      "opt": "Os",
+      "origin": "/home/theseus/tmp/gcc-packed-pair-v198.FRBL3kd1/semantic-v198b/candidate-72-pdp6-Os-gcc-packed-double-words-v60d",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ],
+        [
+          "pdp6/raw72/libgcc.a",
+          1484
+        ]
+      ],
+      "simh_log_sha256": "11524d6bf8245db733ecadab1067b821d820903d60fde04d77695ab799d5ebd9",
+      "size_delta": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "bb91c3f3cac62811b62a7487fcfc8fca149f3cc1025545b945010cc6b78efa32"
+    }
+  ],
+  "scan_sha256": "c36302fad47afa81704734e9d08eef2f9830aac450d9913b517694915bb9a9ea",
+  "schema": "gcc-pdp6-frame-repair-replay-v220b",
+  "script_sha256": "597b3366633d6356fc771d14c0fbf10ad955b0e7994fab7fbcc20899e58525f7",
+  "source_complete": false,
+  "startup_sha256": {
+    "abort": "ba3cc0b896dfbd6dd6bb752d5e713138fd58a3fbedbc6f9ed90de2724a8fa49c",
+    "crt": "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871"
+  }
+}

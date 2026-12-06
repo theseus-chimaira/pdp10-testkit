@@ -1,0 +1,4848 @@
+{
+  "archives": {
+    "freestanding/libp10c-v2.a": "26f580699b5daefbe50860a5ab82fdf9873f2a1e02d901ecec5aff51b504e0fa",
+    "freestanding/libp10ctype-c-locale-v1.a": "790b064ecef6857d98c9a30b326c638af839b70931b19fc603fbe9b10aee99a3",
+    "freestanding/libp10fp36-pdp6-v1.a": "de4aa2f79db32c5c95747a658c2f4d6366e69efbb626b0f2ff3b21f847e2e7b2",
+    "freestanding/libp10fp36-signed-df-pdp6-v1.a": "fad2b3371567a2dde082bfbe2227220cd183ec9322eef6eaba763efd5f252b73",
+    "freestanding/libp10heap-arena-v1.a": "b2ec1d4b394e5017fa401157746d9ea6509949f2c8cb8cbd6d08e627a9627b45",
+    "freestanding/libp10math-v1.a": "fb6ed679d077d5d730d9bbaaff4162511ffa7625e4a2d06c802082a0a86d34a7",
+    "freestanding/libp10stdio-daimos-v1.a": "9e3b09507d05a3c7922faae96a4fabf298a667985be22af23f9bae2a16511ce3",
+    "freestanding/libp10stdio-v1.a": "dd01519ad09b844760e4d3dbedf9104bdeb7fb9e43f6a3b7fac20b1365d13515",
+    "freestanding/libp10stdio-v2.a": "79e90cc426c55c95f72f07e0acdb48511008ac3024c871f90492756fe39c5ea5",
+    "freestanding/libp10stdio-v3.a": "21e4b3228107283e11c5211df8f894faae62a2f302ff8e3e0f1374e0b16c11a4",
+    "libgcc.a": "f3b82f016b8989e1f6e48c9bb163c7f880ab284b64b2233b37c454252f420ecd",
+    "pdp6/libgcc.a": "701a05248c800e67a9a132ec624190c361f8e1a0ab77618aeaaa075698888a04",
+    "pdp6/raw72/libgcc.a": "1a260ffdb9b3d60f3d452f7a76dd9b7fa8d1dfd4108e7ee1da6264e17d5ea28b",
+    "raw72/freestanding/libp10c-v2.a": "c17495e244ca670a7dd651c7b3a6cec4e2ee9629ea7787466f994357e49f8d5a",
+    "raw72/freestanding/libp10heap-arena-v1.a": "5916c7088ff030799ca14ab6ea1b587cf66da2f2c85bd6b229fc9bc441ffcfe0",
+    "raw72/freestanding/libp10math-v1.a": "0d2b51f483f629e3ec525530c7a3014fc38cc358676346c506fad5bedf62eb23",
+    "raw72/freestanding/libp10stdio-v1.a": "08548a6abe14f34b3500aefab2728c82b552d1b11d5d112d83c4f305b1752f40",
+    "raw72/freestanding/libp10stdio-v2.a": "5d6512702a6dafc29170103280257509d0de56433335ac6c810ee813a423e9d6",
+    "raw72/freestanding/libp10stdio-v3.a": "68ca74964de32f5899e5a99e0a20d3a9920490e6b90268d8c1d40d0e2503d28c",
+    "raw72/libgcc.a": "35a907ef88d82621f6c3f8c1df6eba5732bd41704b95babf4968f20429ae02ca"
+  },
+  "cc1_sha256": "9a2024d36d2edfbd5e7e7626348b899b7f955c16a54b74024d17886ec827f769",
+  "changed": [
+    {
+      "candidate_output_ids": [],
+      "code": 116,
+      "new": {
+        "action": "\"move %0,[%1,,%2]\"",
+        "alternatives": [
+          {
+            "constraints": {
+              "0": "=r",
+              "1": "p",
+              "2": "p"
+            },
+            "id": "define_insn:move_two_halves/alt0",
+            "index": 0,
+            "template_ref": "action"
+          }
+        ],
+        "attribute_expressions": [],
+        "classification": "candidate",
+        "generated": [
+          {
+            "alternatives": 1,
+            "code": 116,
+            "duplicates": 0,
+            "name": "move_two_halves",
+            "operands": 3,
+            "output_format": 1,
+            "role": "insn"
+          }
+        ],
+        "guard": "pdp10_halfword_constant_v139 (operands[1], 0)\n   && pdp10_halfword_constant_v139 (operands[2], 0)",
+        "id": "define_insn:move_two_halves",
+        "kind": "define_insn",
+        "line": 2103,
+        "name": "move_two_halves",
+        "operands": [
+          {
+            "constraints": [
+              "=r"
+            ],
+            "kind": "match_operand",
+            "mode": "SI",
+            "number": 0,
+            "predicate": "register_operand"
+          },
+          {
+            "constraints": [
+              "p"
+            ],
+            "kind": "match_operand",
+            "mode": "SI",
+            "number": 1,
+            "predicate": "immediate_operand"
+          },
+          {
+            "constraints": [
+              "p"
+            ],
+            "kind": "match_operand",
+            "mode": "SI",
+            "number": 2,
+            "predicate": "immediate_operand"
+          }
+        ],
+        "profiles": {
+          "166-71-tune166-nonsize": "context-dependent",
+          "166-71-tune166-size": "context-dependent",
+          "166-71-tunedefault-nonsize": "context-dependent",
+          "166-71-tunedefault-size": "context-dependent",
+          "166-71-tuneka10-nonsize": "context-dependent",
+          "166-71-tuneka10-size": "context-dependent",
+          "166-71-tuneki10-nonsize": "context-dependent",
+          "166-71-tuneki10-size": "context-dependent",
+          "166-71-tunekl10-nonsize": "context-dependent",
+          "166-71-tunekl10-size": "context-dependent",
+          "166-71-tuneks10-nonsize": "context-dependent",
+          "166-71-tuneks10-size": "context-dependent",
+          "166-71-tunexkl1-nonsize": "context-dependent",
+          "166-71-tunexkl1-size": "context-dependent",
+          "166-71-tunexkl2-nonsize": "context-dependent",
+          "166-71-tunexkl2-size": "context-dependent",
+          "166-72-tune166-nonsize": "context-dependent",
+          "166-72-tune166-size": "context-dependent",
+          "166-72-tunedefault-nonsize": "context-dependent",
+          "166-72-tunedefault-size": "context-dependent",
+          "166-72-tuneka10-nonsize": "context-dependent",
+          "166-72-tuneka10-size": "context-dependent",
+          "166-72-tuneki10-nonsize": "context-dependent",
+          "166-72-tuneki10-size": "context-dependent",
+          "166-72-tunekl10-nonsize": "context-dependent",
+          "166-72-tunekl10-size": "context-dependent",
+          "166-72-tuneks10-nonsize": "context-dependent",
+          "166-72-tuneks10-size": "context-dependent",
+          "166-72-tunexkl1-nonsize": "context-dependent",
+          "166-72-tunexkl1-size": "context-dependent",
+          "166-72-tunexkl2-nonsize": "context-dependent",
+          "166-72-tunexkl2-size": "context-dependent",
+          "base-71-tune166-nonsize": "context-dependent",
+          "base-71-tune166-size": "context-dependent",
+          "base-71-tunedefault-nonsize": "context-dependent",
+          "base-71-tunedefault-size": "context-dependent",
+          "base-71-tuneka10-nonsize": "context-dependent",
+          "base-71-tuneka10-size": "context-dependent",
+          "base-71-tuneki10-nonsize": "context-dependent",
+          "base-71-tuneki10-size": "context-dependent",
+          "base-71-tunekl10-nonsize": "context-dependent",
+          "base-71-tunekl10-size": "context-dependent",
+          "base-71-tuneks10-nonsize": "context-dependent",
+          "base-71-tuneks10-size": "context-dependent",
+          "base-71-tunexkl1-nonsize": "context-dependent",
+          "base-71-tunexkl1-size": "context-dependent",
+          "base-71-tunexkl2-nonsize": "context-dependent",
+          "base-71-tunexkl2-size": "context-dependent",
+          "base-72-tune166-nonsize": "context-dependent",
+          "base-72-tune166-size": "context-dependent",
+          "base-72-tunedefault-nonsize": "context-dependent",
+          "base-72-tunedefault-size": "context-dependent",
+          "base-72-tuneka10-nonsize": "context-dependent",
+          "base-72-tuneka10-size": "context-dependent",
+          "base-72-tuneki10-nonsize": "context-dependent",
+          "base-72-tuneki10-size": "context-dependent",
+          "base-72-tunekl10-nonsize": "context-dependent",
+          "base-72-tunekl10-size": "context-dependent",
+          "base-72-tuneks10-nonsize": "context-dependent",
+          "base-72-tuneks10-size": "context-dependent",
+          "base-72-tunexkl1-nonsize": "context-dependent",
+          "base-72-tunexkl1-size": "context-dependent",
+          "base-72-tunexkl2-nonsize": "context-dependent",
+          "base-72-tunexkl2-size": "context-dependent"
+        },
+        "sha256": "90f5f60717fd8c6fc2ce71e09601c7ecc22d12ae5ec52b5a04ec7d08686ae261",
+        "source": "(define_insn \"move_two_halves\"\n  [(set (match_operand:SI 0 \"register_operand\" \"=r\")\n\t(ior:SI (ashift:SI (match_operand:SI 1 \"immediate_operand\" \"p\")\n\t\t\t   (const_int 18))\n\t\t(match_operand:SI 2 \"immediate_operand\" \"p\")))]\n  \"pdp10_halfword_constant_v139 (operands[1], 0)\n   && pdp10_halfword_constant_v139 (operands[2], 0)\"\n  \"move %0,[%1,,%2]\")"
+      },
+      "old": {
+        "action": "\"move %0,[%1,,%2]\"",
+        "alternatives": [
+          {
+            "constraints": {
+              "0": "=r",
+              "1": "p",
+              "2": "p"
+            },
+            "id": "define_insn:move_two_halves/alt0",
+            "index": 0,
+            "template_ref": "action"
+          }
+        ],
+        "attribute_expressions": [],
+        "classification": "candidate",
+        "generated": [
+          {
+            "alternatives": 1,
+            "code": 116,
+            "duplicates": 0,
+            "name": "move_two_halves",
+            "operands": 3,
+            "output_format": 1,
+            "role": "insn"
+          }
+        ],
+        "guard": "",
+        "id": "define_insn:move_two_halves",
+        "kind": "define_insn",
+        "line": 2103,
+        "name": "move_two_halves",
+        "operands": [
+          {
+            "constraints": [
+              "=r"
+            ],
+            "kind": "match_operand",
+            "mode": "SI",
+            "number": 0,
+            "predicate": "register_operand"
+          },
+          {
+            "constraints": [
+              "p"
+            ],
+            "kind": "match_operand",
+            "mode": "SI",
+            "number": 1,
+            "predicate": "immediate_operand"
+          },
+          {
+            "constraints": [
+              "p"
+            ],
+            "kind": "match_operand",
+            "mode": "SI",
+            "number": 2,
+            "predicate": "immediate_operand"
+          }
+        ],
+        "profiles": {
+          "166-71-tune166-nonsize": "guard-true",
+          "166-71-tune166-size": "guard-true",
+          "166-71-tunedefault-nonsize": "guard-true",
+          "166-71-tunedefault-size": "guard-true",
+          "166-71-tuneka10-nonsize": "guard-true",
+          "166-71-tuneka10-size": "guard-true",
+          "166-71-tuneki10-nonsize": "guard-true",
+          "166-71-tuneki10-size": "guard-true",
+          "166-71-tunekl10-nonsize": "guard-true",
+          "166-71-tunekl10-size": "guard-true",
+          "166-71-tuneks10-nonsize": "guard-true",
+          "166-71-tuneks10-size": "guard-true",
+          "166-71-tunexkl1-nonsize": "guard-true",
+          "166-71-tunexkl1-size": "guard-true",
+          "166-71-tunexkl2-nonsize": "guard-true",
+          "166-71-tunexkl2-size": "guard-true",
+          "166-72-tune166-nonsize": "guard-true",
+          "166-72-tune166-size": "guard-true",
+          "166-72-tunedefault-nonsize": "guard-true",
+          "166-72-tunedefault-size": "guard-true",
+          "166-72-tuneka10-nonsize": "guard-true",
+          "166-72-tuneka10-size": "guard-true",
+          "166-72-tuneki10-nonsize": "guard-true",
+          "166-72-tuneki10-size": "guard-true",
+          "166-72-tunekl10-nonsize": "guard-true",
+          "166-72-tunekl10-size": "guard-true",
+          "166-72-tuneks10-nonsize": "guard-true",
+          "166-72-tuneks10-size": "guard-true",
+          "166-72-tunexkl1-nonsize": "guard-true",
+          "166-72-tunexkl1-size": "guard-true",
+          "166-72-tunexkl2-nonsize": "guard-true",
+          "166-72-tunexkl2-size": "guard-true",
+          "base-71-tune166-nonsize": "guard-true",
+          "base-71-tune166-size": "guard-true",
+          "base-71-tunedefault-nonsize": "guard-true",
+          "base-71-tunedefault-size": "guard-true",
+          "base-71-tuneka10-nonsize": "guard-true",
+          "base-71-tuneka10-size": "guard-true",
+          "base-71-tuneki10-nonsize": "guard-true",
+          "base-71-tuneki10-size": "guard-true",
+          "base-71-tunekl10-nonsize": "guard-true",
+          "base-71-tunekl10-size": "guard-true",
+          "base-71-tuneks10-nonsize": "guard-true",
+          "base-71-tuneks10-size": "guard-true",
+          "base-71-tunexkl1-nonsize": "guard-true",
+          "base-71-tunexkl1-size": "guard-true",
+          "base-71-tunexkl2-nonsize": "guard-true",
+          "base-71-tunexkl2-size": "guard-true",
+          "base-72-tune166-nonsize": "guard-true",
+          "base-72-tune166-size": "guard-true",
+          "base-72-tunedefault-nonsize": "guard-true",
+          "base-72-tunedefault-size": "guard-true",
+          "base-72-tuneka10-nonsize": "guard-true",
+          "base-72-tuneka10-size": "guard-true",
+          "base-72-tuneki10-nonsize": "guard-true",
+          "base-72-tuneki10-size": "guard-true",
+          "base-72-tunekl10-nonsize": "guard-true",
+          "base-72-tunekl10-size": "guard-true",
+          "base-72-tuneks10-nonsize": "guard-true",
+          "base-72-tuneks10-size": "guard-true",
+          "base-72-tunexkl1-nonsize": "guard-true",
+          "base-72-tunexkl1-size": "guard-true",
+          "base-72-tunexkl2-nonsize": "guard-true",
+          "base-72-tunexkl2-size": "guard-true"
+        },
+        "sha256": "fc98cc25e588b320d9de7da18018d51816b76b8996594f7364dfd2c16e145448",
+        "source": "(define_insn \"move_two_halves\"\n  [(set (match_operand:SI 0 \"register_operand\" \"=r\")\n\t(ior:SI (ashift:SI (match_operand:SI 1 \"immediate_operand\" \"p\")\n\t\t\t   (const_int 18))\n\t\t(match_operand:SI 2 \"immediate_operand\" \"p\")))]\n  \"\"\n  \"move %0,[%1,,%2]\")"
+      }
+    },
+    {
+      "candidate_output_ids": [
+        "define_insn:*EXCH"
+      ],
+      "code": 536,
+      "new": {
+        "action": "[(parallel [(set (match_dup 1) (match_dup 2))\n              (set (match_dup 2) (match_dup 1))])]",
+        "alternatives": [],
+        "attribute_expressions": [],
+        "classification": "candidate",
+        "generated": [
+          {
+            "alternatives": 0,
+            "code": 536,
+            "duplicates": 0,
+            "name": "ADJSP+3",
+            "operands": 3,
+            "output_format": 0,
+            "role": "define_peephole2"
+          }
+        ],
+        "guard": "REG_P (operands[0])\n   && (REG_P (operands[1]) || REG_P (operands[2]))\n   && (REG_P (operands[1]) || GET_CODE (operands[1]) == MEM)\n   && (REG_P (operands[2]) || GET_CODE (operands[2]) == MEM)\n   && !side_effects_p (operands[1]) && !side_effects_p (operands[2])\n   && !reg_overlap_mentioned_p (operands[0], operands[1])\n   && !reg_overlap_mentioned_p (operands[0], operands[2])\n   && (!REG_P (operands[1])\n       || !reg_overlap_mentioned_p (operands[1], operands[2]))\n   && peep2_reg_dead_p (3, operands[0])",
+        "id": "define_peephole2:4d6eb455d45bc4e3",
+        "kind": "define_peephole2",
+        "line": 7650,
+        "name": "",
+        "operands": [
+          {
+            "constraints": [
+              ""
+            ],
+            "kind": "match_operand",
+            "mode": "SI",
+            "number": 0,
+            "predicate": "register_operand"
+          },
+          {
+            "constraints": [
+              ""
+            ],
+            "kind": "match_operand",
+            "mode": "SI",
+            "number": 1,
+            "predicate": "nonimmediate_operand"
+          },
+          {
+            "kind": "match_dup",
+            "mode": "",
+            "number": 1
+          },
+          {
+            "constraints": [
+              ""
+            ],
+            "kind": "match_operand",
+            "mode": "SI",
+            "number": 2,
+            "predicate": "nonimmediate_operand"
+          },
+          {
+            "kind": "match_dup",
+            "mode": "",
+            "number": 2
+          },
+          {
+            "kind": "match_dup",
+            "mode": "",
+            "number": 0
+          }
+        ],
+        "profiles": {
+          "166-71-tune166-nonsize": "context-dependent",
+          "166-71-tune166-size": "context-dependent",
+          "166-71-tunedefault-nonsize": "context-dependent",
+          "166-71-tunedefault-size": "context-dependent",
+          "166-71-tuneka10-nonsize": "context-dependent",
+          "166-71-tuneka10-size": "context-dependent",
+          "166-71-tuneki10-nonsize": "context-dependent",
+          "166-71-tuneki10-size": "context-dependent",
+          "166-71-tunekl10-nonsize": "context-dependent",
+          "166-71-tunekl10-size": "context-dependent",
+          "166-71-tuneks10-nonsize": "context-dependent",
+          "166-71-tuneks10-size": "context-dependent",
+          "166-71-tunexkl1-nonsize": "context-dependent",
+          "166-71-tunexkl1-size": "context-dependent",
+          "166-71-tunexkl2-nonsize": "context-dependent",
+          "166-71-tunexkl2-size": "context-dependent",
+          "166-72-tune166-nonsize": "context-dependent",
+          "166-72-tune166-size": "context-dependent",
+          "166-72-tunedefault-nonsize": "context-dependent",
+          "166-72-tunedefault-size": "context-dependent",
+          "166-72-tuneka10-nonsize": "context-dependent",
+          "166-72-tuneka10-size": "context-dependent",
+          "166-72-tuneki10-nonsize": "context-dependent",
+          "166-72-tuneki10-size": "context-dependent",
+          "166-72-tunekl10-nonsize": "context-dependent",
+          "166-72-tunekl10-size": "context-dependent",
+          "166-72-tuneks10-nonsize": "context-dependent",
+          "166-72-tuneks10-size": "context-dependent",
+          "166-72-tunexkl1-nonsize": "context-dependent",
+          "166-72-tunexkl1-size": "context-dependent",
+          "166-72-tunexkl2-nonsize": "context-dependent",
+          "166-72-tunexkl2-size": "context-dependent",
+          "base-71-tune166-nonsize": "context-dependent",
+          "base-71-tune166-size": "context-dependent",
+          "base-71-tunedefault-nonsize": "context-dependent",
+          "base-71-tunedefault-size": "context-dependent",
+          "base-71-tuneka10-nonsize": "context-dependent",
+          "base-71-tuneka10-size": "context-dependent",
+          "base-71-tuneki10-nonsize": "context-dependent",
+          "base-71-tuneki10-size": "context-dependent",
+          "base-71-tunekl10-nonsize": "context-dependent",
+          "base-71-tunekl10-size": "context-dependent",
+          "base-71-tuneks10-nonsize": "context-dependent",
+          "base-71-tuneks10-size": "context-dependent",
+          "base-71-tunexkl1-nonsize": "context-dependent",
+          "base-71-tunexkl1-size": "context-dependent",
+          "base-71-tunexkl2-nonsize": "context-dependent",
+          "base-71-tunexkl2-size": "context-dependent",
+          "base-72-tune166-nonsize": "context-dependent",
+          "base-72-tune166-size": "context-dependent",
+          "base-72-tunedefault-nonsize": "context-dependent",
+          "base-72-tunedefault-size": "context-dependent",
+          "base-72-tuneka10-nonsize": "context-dependent",
+          "base-72-tuneka10-size": "context-dependent",
+          "base-72-tuneki10-nonsize": "context-dependent",
+          "base-72-tuneki10-size": "context-dependent",
+          "base-72-tunekl10-nonsize": "context-dependent",
+          "base-72-tunekl10-size": "context-dependent",
+          "base-72-tuneks10-nonsize": "context-dependent",
+          "base-72-tuneks10-size": "context-dependent",
+          "base-72-tunexkl1-nonsize": "context-dependent",
+          "base-72-tunexkl1-size": "context-dependent",
+          "base-72-tunexkl2-nonsize": "context-dependent",
+          "base-72-tunexkl2-size": "context-dependent"
+        },
+        "sha256": "4d6eb455d45bc4e36afee2ba3c501d42cbaa2e5a0b9ac373ec3683bb29b2bf88",
+        "source": "(define_peephole2\n  [(set (match_operand:SI 0 \"register_operand\" \"\")\n        (match_operand:SI 1 \"nonimmediate_operand\" \"\"))\n   (set (match_dup 1)\n        (match_operand:SI 2 \"nonimmediate_operand\" \"\"))\n   (set (match_dup 2)\n        (match_dup 0))]\n  \"REG_P (operands[0])\n   && (REG_P (operands[1]) || REG_P (operands[2]))\n   && (REG_P (operands[1]) || GET_CODE (operands[1]) == MEM)\n   && (REG_P (operands[2]) || GET_CODE (operands[2]) == MEM)\n   && !side_effects_p (operands[1]) && !side_effects_p (operands[2])\n   && !reg_overlap_mentioned_p (operands[0], operands[1])\n   && !reg_overlap_mentioned_p (operands[0], operands[2])\n   && (!REG_P (operands[1])\n       || !reg_overlap_mentioned_p (operands[1], operands[2]))\n   && peep2_reg_dead_p (3, operands[0])\"\n  [(parallel [(set (match_dup 1) (match_dup 2))\n              (set (match_dup 2) (match_dup 1))])]\n  \"if (REG_P (operands[1]))\n     {\n       rtx tmp = operands[1];\n       operands[1] = operands[2];\n       operands[2] = tmp;\n     }\")"
+      },
+      "old": {
+        "action": "[(parallel [(set (match_dup 1) (match_dup 2))\n\t      (set (match_dup 2) (match_dup 1))])]",
+        "alternatives": [],
+        "attribute_expressions": [],
+        "classification": "candidate",
+        "generated": [
+          {
+            "alternatives": 0,
+            "code": 536,
+            "duplicates": 0,
+            "name": "ADJSP+3",
+            "operands": 3,
+            "output_format": 0,
+            "role": "define_peephole2"
+          }
+        ],
+        "guard": "find_reg_note (next_nonnote_insn (next_nonnote_insn (insn)),\n\t\t  REG_DEAD, operands[0])\n   && (register_operand (operands[1], SImode)\n       || register_operand (operands[2], SImode))",
+        "id": "define_peephole2:dbf406304825a6f0",
+        "kind": "define_peephole2",
+        "line": 7648,
+        "name": "",
+        "operands": [
+          {
+            "constraints": [
+              ""
+            ],
+            "kind": "match_operand",
+            "mode": "SI",
+            "number": 0,
+            "predicate": "register_operand"
+          },
+          {
+            "constraints": [
+              ""
+            ],
+            "kind": "match_operand",
+            "mode": "SI",
+            "number": 1,
+            "predicate": "nonimmediate_operand"
+          },
+          {
+            "kind": "match_dup",
+            "mode": "",
+            "number": 1
+          },
+          {
+            "constraints": [
+              ""
+            ],
+            "kind": "match_operand",
+            "mode": "SI",
+            "number": 2,
+            "predicate": "nonimmediate_operand"
+          },
+          {
+            "kind": "match_dup",
+            "mode": "",
+            "number": 2
+          },
+          {
+            "kind": "match_dup",
+            "mode": "",
+            "number": 0
+          }
+        ],
+        "profiles": {
+          "166-71-tune166-nonsize": "context-dependent",
+          "166-71-tune166-size": "context-dependent",
+          "166-71-tunedefault-nonsize": "context-dependent",
+          "166-71-tunedefault-size": "context-dependent",
+          "166-71-tuneka10-nonsize": "context-dependent",
+          "166-71-tuneka10-size": "context-dependent",
+          "166-71-tuneki10-nonsize": "context-dependent",
+          "166-71-tuneki10-size": "context-dependent",
+          "166-71-tunekl10-nonsize": "context-dependent",
+          "166-71-tunekl10-size": "context-dependent",
+          "166-71-tuneks10-nonsize": "context-dependent",
+          "166-71-tuneks10-size": "context-dependent",
+          "166-71-tunexkl1-nonsize": "context-dependent",
+          "166-71-tunexkl1-size": "context-dependent",
+          "166-71-tunexkl2-nonsize": "context-dependent",
+          "166-71-tunexkl2-size": "context-dependent",
+          "166-72-tune166-nonsize": "context-dependent",
+          "166-72-tune166-size": "context-dependent",
+          "166-72-tunedefault-nonsize": "context-dependent",
+          "166-72-tunedefault-size": "context-dependent",
+          "166-72-tuneka10-nonsize": "context-dependent",
+          "166-72-tuneka10-size": "context-dependent",
+          "166-72-tuneki10-nonsize": "context-dependent",
+          "166-72-tuneki10-size": "context-dependent",
+          "166-72-tunekl10-nonsize": "context-dependent",
+          "166-72-tunekl10-size": "context-dependent",
+          "166-72-tuneks10-nonsize": "context-dependent",
+          "166-72-tuneks10-size": "context-dependent",
+          "166-72-tunexkl1-nonsize": "context-dependent",
+          "166-72-tunexkl1-size": "context-dependent",
+          "166-72-tunexkl2-nonsize": "context-dependent",
+          "166-72-tunexkl2-size": "context-dependent",
+          "base-71-tune166-nonsize": "context-dependent",
+          "base-71-tune166-size": "context-dependent",
+          "base-71-tunedefault-nonsize": "context-dependent",
+          "base-71-tunedefault-size": "context-dependent",
+          "base-71-tuneka10-nonsize": "context-dependent",
+          "base-71-tuneka10-size": "context-dependent",
+          "base-71-tuneki10-nonsize": "context-dependent",
+          "base-71-tuneki10-size": "context-dependent",
+          "base-71-tunekl10-nonsize": "context-dependent",
+          "base-71-tunekl10-size": "context-dependent",
+          "base-71-tuneks10-nonsize": "context-dependent",
+          "base-71-tuneks10-size": "context-dependent",
+          "base-71-tunexkl1-nonsize": "context-dependent",
+          "base-71-tunexkl1-size": "context-dependent",
+          "base-71-tunexkl2-nonsize": "context-dependent",
+          "base-71-tunexkl2-size": "context-dependent",
+          "base-72-tune166-nonsize": "context-dependent",
+          "base-72-tune166-size": "context-dependent",
+          "base-72-tunedefault-nonsize": "context-dependent",
+          "base-72-tunedefault-size": "context-dependent",
+          "base-72-tuneka10-nonsize": "context-dependent",
+          "base-72-tuneka10-size": "context-dependent",
+          "base-72-tuneki10-nonsize": "context-dependent",
+          "base-72-tuneki10-size": "context-dependent",
+          "base-72-tunekl10-nonsize": "context-dependent",
+          "base-72-tunekl10-size": "context-dependent",
+          "base-72-tuneks10-nonsize": "context-dependent",
+          "base-72-tuneks10-size": "context-dependent",
+          "base-72-tunexkl1-nonsize": "context-dependent",
+          "base-72-tunexkl1-size": "context-dependent",
+          "base-72-tunexkl2-nonsize": "context-dependent",
+          "base-72-tunexkl2-size": "context-dependent"
+        },
+        "sha256": "dbf406304825a6f018f7edc3506ea10fdf8bf5131bc472ff1be5b6beb7de7bb6",
+        "source": "(define_peephole2\n  [(set (match_operand:SI 0 \"register_operand\" \"\")\n\t(match_operand:SI 1 \"nonimmediate_operand\" \"\"))\n   (set (match_dup 1)\n\t(match_operand:SI 2 \"nonimmediate_operand\" \"\"))\n   (set (match_dup 2)\n\t(match_dup 0))]\n  \"find_reg_note (next_nonnote_insn (next_nonnote_insn (insn)),\n\t\t  REG_DEAD, operands[0])\n   && (register_operand (operands[1], SImode)\n       || register_operand (operands[2], SImode))\"\n  ;\"peep2_reg_dead_p (2, operands[0]) && ...\"\n  [(parallel [(set (match_dup 1) (match_dup 2))\n\t      (set (match_dup 2) (match_dup 1))])]\n  \"if (register_operand (operands[1], SImode))\n     {\n       rtx tmp = operands[1];\n       operands[1] = operands[2];\n       operands[2] = tmp;\n     }\")"
+      }
+    },
+    {
+      "candidate_output_ids": [
+        "define_insn:*SETZB"
+      ],
+      "code": 537,
+      "new": {
+        "action": "[(parallel [(set (match_dup 0) (const_int 0))\n              (set (match_dup 1) (const_int 0))])]",
+        "alternatives": [],
+        "attribute_expressions": [],
+        "classification": "candidate",
+        "generated": [
+          {
+            "alternatives": 0,
+            "code": 537,
+            "duplicates": 0,
+            "name": "ADJSP+4",
+            "operands": 2,
+            "output_format": 0,
+            "role": "define_peephole2"
+          }
+        ],
+        "guard": "(REG_P (operands[0]) || REG_P (operands[1]))\n   && (REG_P (operands[0])\n       || (GET_CODE (operands[0]) == MEM\n           && !side_effects_p (XEXP (operands[0], 0))))\n   && (REG_P (operands[1])\n       || (GET_CODE (operands[1]) == MEM\n           && !side_effects_p (XEXP (operands[1], 0))))\n   && (!REG_P (operands[0])\n       || !reg_overlap_mentioned_p (operands[0], operands[1]))",
+        "id": "define_peephole2:767084a44e8eaf8f",
+        "kind": "define_peephole2",
+        "line": 7679,
+        "name": "",
+        "operands": [
+          {
+            "constraints": [
+              ""
+            ],
+            "kind": "match_operand",
+            "mode": "SI",
+            "number": 0,
+            "predicate": "nonimmediate_operand"
+          },
+          {
+            "constraints": [
+              ""
+            ],
+            "kind": "match_operand",
+            "mode": "SI",
+            "number": 1,
+            "predicate": "nonimmediate_operand"
+          }
+        ],
+        "profiles": {
+          "166-71-tune166-nonsize": "context-dependent",
+          "166-71-tune166-size": "context-dependent",
+          "166-71-tunedefault-nonsize": "context-dependent",
+          "166-71-tunedefault-size": "context-dependent",
+          "166-71-tuneka10-nonsize": "context-dependent",
+          "166-71-tuneka10-size": "context-dependent",
+          "166-71-tuneki10-nonsize": "context-dependent",
+          "166-71-tuneki10-size": "context-dependent",
+          "166-71-tunekl10-nonsize": "context-dependent",
+          "166-71-tunekl10-size": "context-dependent",
+          "166-71-tuneks10-nonsize": "context-dependent",
+          "166-71-tuneks10-size": "context-dependent",
+          "166-71-tunexkl1-nonsize": "context-dependent",
+          "166-71-tunexkl1-size": "context-dependent",
+          "166-71-tunexkl2-nonsize": "context-dependent",
+          "166-71-tunexkl2-size": "context-dependent",
+          "166-72-tune166-nonsize": "context-dependent",
+          "166-72-tune166-size": "context-dependent",
+          "166-72-tunedefault-nonsize": "context-dependent",
+          "166-72-tunedefault-size": "context-dependent",
+          "166-72-tuneka10-nonsize": "context-dependent",
+          "166-72-tuneka10-size": "context-dependent",
+          "166-72-tuneki10-nonsize": "context-dependent",
+          "166-72-tuneki10-size": "context-dependent",
+          "166-72-tunekl10-nonsize": "context-dependent",
+          "166-72-tunekl10-size": "context-dependent",
+          "166-72-tuneks10-nonsize": "context-dependent",
+          "166-72-tuneks10-size": "context-dependent",
+          "166-72-tunexkl1-nonsize": "context-dependent",
+          "166-72-tunexkl1-size": "context-dependent",
+          "166-72-tunexkl2-nonsize": "context-dependent",
+          "166-72-tunexkl2-size": "context-dependent",
+          "base-71-tune166-nonsize": "context-dependent",
+          "base-71-tune166-size": "context-dependent",
+          "base-71-tunedefault-nonsize": "context-dependent",
+          "base-71-tunedefault-size": "context-dependent",
+          "base-71-tuneka10-nonsize": "context-dependent",
+          "base-71-tuneka10-size": "context-dependent",
+          "base-71-tuneki10-nonsize": "context-dependent",
+          "base-71-tuneki10-size": "context-dependent",
+          "base-71-tunekl10-nonsize": "context-dependent",
+          "base-71-tunekl10-size": "context-dependent",
+          "base-71-tuneks10-nonsize": "context-dependent",
+          "base-71-tuneks10-size": "context-dependent",
+          "base-71-tunexkl1-nonsize": "context-dependent",
+          "base-71-tunexkl1-size": "context-dependent",
+          "base-71-tunexkl2-nonsize": "context-dependent",
+          "base-71-tunexkl2-size": "context-dependent",
+          "base-72-tune166-nonsize": "context-dependent",
+          "base-72-tune166-size": "context-dependent",
+          "base-72-tunedefault-nonsize": "context-dependent",
+          "base-72-tunedefault-size": "context-dependent",
+          "base-72-tuneka10-nonsize": "context-dependent",
+          "base-72-tuneka10-size": "context-dependent",
+          "base-72-tuneki10-nonsize": "context-dependent",
+          "base-72-tuneki10-size": "context-dependent",
+          "base-72-tunekl10-nonsize": "context-dependent",
+          "base-72-tunekl10-size": "context-dependent",
+          "base-72-tuneks10-nonsize": "context-dependent",
+          "base-72-tuneks10-size": "context-dependent",
+          "base-72-tunexkl1-nonsize": "context-dependent",
+          "base-72-tunexkl1-size": "context-dependent",
+          "base-72-tunexkl2-nonsize": "context-dependent",
+          "base-72-tunexkl2-size": "context-dependent"
+        },
+        "sha256": "767084a44e8eaf8f9c60abfae3a853e472d56e634cb6e1266947296dd85098df",
+        "source": "(define_peephole2\n  [(set (match_operand:SI 0 \"nonimmediate_operand\" \"\") (const_int 0))\n   (set (match_operand:SI 1 \"nonimmediate_operand\" \"\") (const_int 0))]\n  \"(REG_P (operands[0]) || REG_P (operands[1]))\n   && (REG_P (operands[0])\n       || (GET_CODE (operands[0]) == MEM\n           && !side_effects_p (XEXP (operands[0], 0))))\n   && (REG_P (operands[1])\n       || (GET_CODE (operands[1]) == MEM\n           && !side_effects_p (XEXP (operands[1], 0))))\n   && (!REG_P (operands[0])\n       || !reg_overlap_mentioned_p (operands[0], operands[1]))\"\n  [(parallel [(set (match_dup 0) (const_int 0))\n              (set (match_dup 1) (const_int 0))])]\n  \"if (REG_P (operands[0]))\n     {\n       rtx tmp = operands[0];\n       operands[0] = operands[1];\n       operands[1] = tmp;\n     }\")"
+      },
+      "old": {
+        "action": "[(parallel [(set (match_dup 0) (const_int 0))\n\t      (set (match_dup 1) (const_int 0))])]",
+        "alternatives": [],
+        "attribute_expressions": [],
+        "classification": "candidate",
+        "generated": [
+          {
+            "alternatives": 0,
+            "code": 537,
+            "duplicates": 0,
+            "name": "ADJSP+4",
+            "operands": 2,
+            "output_format": 0,
+            "role": "define_peephole2"
+          }
+        ],
+        "guard": "register_operand (operands[0], SImode)\n   || register_operand (operands[1], SImode)",
+        "id": "define_peephole2:3338675a0457160d",
+        "kind": "define_peephole2",
+        "line": 7670,
+        "name": "",
+        "operands": [
+          {
+            "constraints": [
+              ""
+            ],
+            "kind": "match_operand",
+            "mode": "SI",
+            "number": 0,
+            "predicate": "nonimmediate_operand"
+          },
+          {
+            "constraints": [
+              ""
+            ],
+            "kind": "match_operand",
+            "mode": "SI",
+            "number": 1,
+            "predicate": "nonimmediate_operand"
+          }
+        ],
+        "profiles": {
+          "166-71-tune166-nonsize": "context-dependent",
+          "166-71-tune166-size": "context-dependent",
+          "166-71-tunedefault-nonsize": "context-dependent",
+          "166-71-tunedefault-size": "context-dependent",
+          "166-71-tuneka10-nonsize": "context-dependent",
+          "166-71-tuneka10-size": "context-dependent",
+          "166-71-tuneki10-nonsize": "context-dependent",
+          "166-71-tuneki10-size": "context-dependent",
+          "166-71-tunekl10-nonsize": "context-dependent",
+          "166-71-tunekl10-size": "context-dependent",
+          "166-71-tuneks10-nonsize": "context-dependent",
+          "166-71-tuneks10-size": "context-dependent",
+          "166-71-tunexkl1-nonsize": "context-dependent",
+          "166-71-tunexkl1-size": "context-dependent",
+          "166-71-tunexkl2-nonsize": "context-dependent",
+          "166-71-tunexkl2-size": "context-dependent",
+          "166-72-tune166-nonsize": "context-dependent",
+          "166-72-tune166-size": "context-dependent",
+          "166-72-tunedefault-nonsize": "context-dependent",
+          "166-72-tunedefault-size": "context-dependent",
+          "166-72-tuneka10-nonsize": "context-dependent",
+          "166-72-tuneka10-size": "context-dependent",
+          "166-72-tuneki10-nonsize": "context-dependent",
+          "166-72-tuneki10-size": "context-dependent",
+          "166-72-tunekl10-nonsize": "context-dependent",
+          "166-72-tunekl10-size": "context-dependent",
+          "166-72-tuneks10-nonsize": "context-dependent",
+          "166-72-tuneks10-size": "context-dependent",
+          "166-72-tunexkl1-nonsize": "context-dependent",
+          "166-72-tunexkl1-size": "context-dependent",
+          "166-72-tunexkl2-nonsize": "context-dependent",
+          "166-72-tunexkl2-size": "context-dependent",
+          "base-71-tune166-nonsize": "context-dependent",
+          "base-71-tune166-size": "context-dependent",
+          "base-71-tunedefault-nonsize": "context-dependent",
+          "base-71-tunedefault-size": "context-dependent",
+          "base-71-tuneka10-nonsize": "context-dependent",
+          "base-71-tuneka10-size": "context-dependent",
+          "base-71-tuneki10-nonsize": "context-dependent",
+          "base-71-tuneki10-size": "context-dependent",
+          "base-71-tunekl10-nonsize": "context-dependent",
+          "base-71-tunekl10-size": "context-dependent",
+          "base-71-tuneks10-nonsize": "context-dependent",
+          "base-71-tuneks10-size": "context-dependent",
+          "base-71-tunexkl1-nonsize": "context-dependent",
+          "base-71-tunexkl1-size": "context-dependent",
+          "base-71-tunexkl2-nonsize": "context-dependent",
+          "base-71-tunexkl2-size": "context-dependent",
+          "base-72-tune166-nonsize": "context-dependent",
+          "base-72-tune166-size": "context-dependent",
+          "base-72-tunedefault-nonsize": "context-dependent",
+          "base-72-tunedefault-size": "context-dependent",
+          "base-72-tuneka10-nonsize": "context-dependent",
+          "base-72-tuneka10-size": "context-dependent",
+          "base-72-tuneki10-nonsize": "context-dependent",
+          "base-72-tuneki10-size": "context-dependent",
+          "base-72-tunekl10-nonsize": "context-dependent",
+          "base-72-tunekl10-size": "context-dependent",
+          "base-72-tuneks10-nonsize": "context-dependent",
+          "base-72-tuneks10-size": "context-dependent",
+          "base-72-tunexkl1-nonsize": "context-dependent",
+          "base-72-tunexkl1-size": "context-dependent",
+          "base-72-tunexkl2-nonsize": "context-dependent",
+          "base-72-tunexkl2-size": "context-dependent"
+        },
+        "sha256": "3338675a0457160d887e3c3ecafcbc6c68141ea9fd4f2c8286756deba27b6f7c",
+        "source": "(define_peephole2\n  [(set (match_operand:SI 0 \"nonimmediate_operand\" \"\") (const_int 0))\n   (set (match_operand:SI 1 \"nonimmediate_operand\" \"\") (const_int 0))]\n  \"register_operand (operands[0], SImode)\n   || register_operand (operands[1], SImode)\"\n  [(parallel [(set (match_dup 0) (const_int 0))\n\t      (set (match_dup 1) (const_int 0))])]\n  \"if (register_operand (operands[0], SImode))\n     {\n       rtx tmp = operands[0];\n       operands[0] = operands[1];\n       operands[1] = tmp;\n     }\")"
+      }
+    },
+    {
+      "candidate_output_ids": [
+        "define_insn:move_two_halves"
+      ],
+      "code": 538,
+      "new": {
+        "action": "[(set (match_dup 0)\n        (ior:SI (ashift:SI (match_dup 2) (const_int 18))\n                 (match_dup 1)))]",
+        "alternatives": [],
+        "attribute_expressions": [],
+        "classification": "candidate",
+        "generated": [
+          {
+            "alternatives": 0,
+            "code": 538,
+            "duplicates": 0,
+            "name": "ADJSP+5",
+            "operands": 3,
+            "output_format": 0,
+            "role": "define_peephole2"
+          }
+        ],
+        "guard": "!TARGET_EXTENDED\n   && pdp10_halfword_constant_v139 (operands[1], 0)\n   && pdp10_halfword_constant_v139 (operands[2], 0)",
+        "id": "define_peephole2:3eea1d44f7e57349",
+        "kind": "define_peephole2",
+        "line": 7705,
+        "name": "",
+        "operands": [
+          {
+            "constraints": [
+              ""
+            ],
+            "kind": "match_operand",
+            "mode": "SI",
+            "number": 0,
+            "predicate": "register_operand"
+          },
+          {
+            "constraints": [
+              ""
+            ],
+            "kind": "match_operand",
+            "mode": "SI",
+            "number": 1,
+            "predicate": "immediate_operand"
+          },
+          {
+            "kind": "match_dup",
+            "mode": "",
+            "number": 0
+          },
+          {
+            "constraints": [
+              ""
+            ],
+            "kind": "match_operand",
+            "mode": "SI",
+            "number": 2,
+            "predicate": "immediate_operand"
+          }
+        ],
+        "profiles": {
+          "166-71-tune166-nonsize": "context-dependent",
+          "166-71-tune166-size": "context-dependent",
+          "166-71-tunedefault-nonsize": "context-dependent",
+          "166-71-tunedefault-size": "context-dependent",
+          "166-71-tuneka10-nonsize": "context-dependent",
+          "166-71-tuneka10-size": "context-dependent",
+          "166-71-tuneki10-nonsize": "context-dependent",
+          "166-71-tuneki10-size": "context-dependent",
+          "166-71-tunekl10-nonsize": "context-dependent",
+          "166-71-tunekl10-size": "context-dependent",
+          "166-71-tuneks10-nonsize": "context-dependent",
+          "166-71-tuneks10-size": "context-dependent",
+          "166-71-tunexkl1-nonsize": "context-dependent",
+          "166-71-tunexkl1-size": "context-dependent",
+          "166-71-tunexkl2-nonsize": "context-dependent",
+          "166-71-tunexkl2-size": "context-dependent",
+          "166-72-tune166-nonsize": "context-dependent",
+          "166-72-tune166-size": "context-dependent",
+          "166-72-tunedefault-nonsize": "context-dependent",
+          "166-72-tunedefault-size": "context-dependent",
+          "166-72-tuneka10-nonsize": "context-dependent",
+          "166-72-tuneka10-size": "context-dependent",
+          "166-72-tuneki10-nonsize": "context-dependent",
+          "166-72-tuneki10-size": "context-dependent",
+          "166-72-tunekl10-nonsize": "context-dependent",
+          "166-72-tunekl10-size": "context-dependent",
+          "166-72-tuneks10-nonsize": "context-dependent",
+          "166-72-tuneks10-size": "context-dependent",
+          "166-72-tunexkl1-nonsize": "context-dependent",
+          "166-72-tunexkl1-size": "context-dependent",
+          "166-72-tunexkl2-nonsize": "context-dependent",
+          "166-72-tunexkl2-size": "context-dependent",
+          "base-71-tune166-nonsize": "context-dependent",
+          "base-71-tune166-size": "context-dependent",
+          "base-71-tunedefault-nonsize": "context-dependent",
+          "base-71-tunedefault-size": "context-dependent",
+          "base-71-tuneka10-nonsize": "context-dependent",
+          "base-71-tuneka10-size": "context-dependent",
+          "base-71-tuneki10-nonsize": "context-dependent",
+          "base-71-tuneki10-size": "context-dependent",
+          "base-71-tunekl10-nonsize": "context-dependent",
+          "base-71-tunekl10-size": "context-dependent",
+          "base-71-tuneks10-nonsize": "context-dependent",
+          "base-71-tuneks10-size": "context-dependent",
+          "base-71-tunexkl1-nonsize": "context-dependent",
+          "base-71-tunexkl1-size": "context-dependent",
+          "base-71-tunexkl2-nonsize": "context-dependent",
+          "base-71-tunexkl2-size": "context-dependent",
+          "base-72-tune166-nonsize": "context-dependent",
+          "base-72-tune166-size": "context-dependent",
+          "base-72-tunedefault-nonsize": "context-dependent",
+          "base-72-tunedefault-size": "context-dependent",
+          "base-72-tuneka10-nonsize": "context-dependent",
+          "base-72-tuneka10-size": "context-dependent",
+          "base-72-tuneki10-nonsize": "context-dependent",
+          "base-72-tuneki10-size": "context-dependent",
+          "base-72-tunekl10-nonsize": "context-dependent",
+          "base-72-tunekl10-size": "context-dependent",
+          "base-72-tuneks10-nonsize": "context-dependent",
+          "base-72-tuneks10-size": "context-dependent",
+          "base-72-tunexkl1-nonsize": "context-dependent",
+          "base-72-tunexkl1-size": "context-dependent",
+          "base-72-tunexkl2-nonsize": "context-dependent",
+          "base-72-tunexkl2-size": "context-dependent"
+        },
+        "sha256": "3eea1d44f7e5734942988b3a5711e9ca4283f03a69b04024ba3cde65a70a4f50",
+        "source": "(define_peephole2\n  [(set (match_operand:SI 0 \"register_operand\" \"\")\n        (unspec:SI\n         [(match_operand:SI 1 \"immediate_operand\" \"\")] UNSPEC_ADDRESS))\n   (set (zero_extract:SI (match_dup 0) (const_int 18) (const_int 0))\n        (unspec:SI\n         [(match_operand:SI 2 \"immediate_operand\" \"\")] UNSPEC_ADDRESS))]\n  \"!TARGET_EXTENDED\n   && pdp10_halfword_constant_v139 (operands[1], 0)\n   && pdp10_halfword_constant_v139 (operands[2], 0)\"\n  [(set (match_dup 0)\n        (ior:SI (ashift:SI (match_dup 2) (const_int 18))\n                 (match_dup 1)))])"
+      },
+      "old": {
+        "action": "[(set (match_dup 0)\n\t(ior:SI (ashift:SI (match_dup 2) (const_int 18))\n\t\t (match_dup 1)))]",
+        "alternatives": [],
+        "attribute_expressions": [],
+        "classification": "candidate",
+        "generated": [
+          {
+            "alternatives": 0,
+            "code": 538,
+            "duplicates": 0,
+            "name": "ADJSP+5",
+            "operands": 3,
+            "output_format": 0,
+            "role": "define_peephole2"
+          }
+        ],
+        "guard": "",
+        "id": "define_peephole2:02c1aab2042e3c14",
+        "kind": "define_peephole2",
+        "line": 7691,
+        "name": "",
+        "operands": [
+          {
+            "constraints": [
+              ""
+            ],
+            "kind": "match_operand",
+            "mode": "SI",
+            "number": 0,
+            "predicate": "register_operand"
+          },
+          {
+            "constraints": [
+              ""
+            ],
+            "kind": "match_operand",
+            "mode": "SI",
+            "number": 1,
+            "predicate": "immediate_operand"
+          },
+          {
+            "kind": "match_dup",
+            "mode": "",
+            "number": 0
+          },
+          {
+            "constraints": [
+              ""
+            ],
+            "kind": "match_operand",
+            "mode": "SI",
+            "number": 2,
+            "predicate": "immediate_operand"
+          }
+        ],
+        "profiles": {
+          "166-71-tune166-nonsize": "guard-true",
+          "166-71-tune166-size": "guard-true",
+          "166-71-tunedefault-nonsize": "guard-true",
+          "166-71-tunedefault-size": "guard-true",
+          "166-71-tuneka10-nonsize": "guard-true",
+          "166-71-tuneka10-size": "guard-true",
+          "166-71-tuneki10-nonsize": "guard-true",
+          "166-71-tuneki10-size": "guard-true",
+          "166-71-tunekl10-nonsize": "guard-true",
+          "166-71-tunekl10-size": "guard-true",
+          "166-71-tuneks10-nonsize": "guard-true",
+          "166-71-tuneks10-size": "guard-true",
+          "166-71-tunexkl1-nonsize": "guard-true",
+          "166-71-tunexkl1-size": "guard-true",
+          "166-71-tunexkl2-nonsize": "guard-true",
+          "166-71-tunexkl2-size": "guard-true",
+          "166-72-tune166-nonsize": "guard-true",
+          "166-72-tune166-size": "guard-true",
+          "166-72-tunedefault-nonsize": "guard-true",
+          "166-72-tunedefault-size": "guard-true",
+          "166-72-tuneka10-nonsize": "guard-true",
+          "166-72-tuneka10-size": "guard-true",
+          "166-72-tuneki10-nonsize": "guard-true",
+          "166-72-tuneki10-size": "guard-true",
+          "166-72-tunekl10-nonsize": "guard-true",
+          "166-72-tunekl10-size": "guard-true",
+          "166-72-tuneks10-nonsize": "guard-true",
+          "166-72-tuneks10-size": "guard-true",
+          "166-72-tunexkl1-nonsize": "guard-true",
+          "166-72-tunexkl1-size": "guard-true",
+          "166-72-tunexkl2-nonsize": "guard-true",
+          "166-72-tunexkl2-size": "guard-true",
+          "base-71-tune166-nonsize": "guard-true",
+          "base-71-tune166-size": "guard-true",
+          "base-71-tunedefault-nonsize": "guard-true",
+          "base-71-tunedefault-size": "guard-true",
+          "base-71-tuneka10-nonsize": "guard-true",
+          "base-71-tuneka10-size": "guard-true",
+          "base-71-tuneki10-nonsize": "guard-true",
+          "base-71-tuneki10-size": "guard-true",
+          "base-71-tunekl10-nonsize": "guard-true",
+          "base-71-tunekl10-size": "guard-true",
+          "base-71-tuneks10-nonsize": "guard-true",
+          "base-71-tuneks10-size": "guard-true",
+          "base-71-tunexkl1-nonsize": "guard-true",
+          "base-71-tunexkl1-size": "guard-true",
+          "base-71-tunexkl2-nonsize": "guard-true",
+          "base-71-tunexkl2-size": "guard-true",
+          "base-72-tune166-nonsize": "guard-true",
+          "base-72-tune166-size": "guard-true",
+          "base-72-tunedefault-nonsize": "guard-true",
+          "base-72-tunedefault-size": "guard-true",
+          "base-72-tuneka10-nonsize": "guard-true",
+          "base-72-tuneka10-size": "guard-true",
+          "base-72-tuneki10-nonsize": "guard-true",
+          "base-72-tuneki10-size": "guard-true",
+          "base-72-tunekl10-nonsize": "guard-true",
+          "base-72-tunekl10-size": "guard-true",
+          "base-72-tuneks10-nonsize": "guard-true",
+          "base-72-tuneks10-size": "guard-true",
+          "base-72-tunexkl1-nonsize": "guard-true",
+          "base-72-tunexkl1-size": "guard-true",
+          "base-72-tunexkl2-nonsize": "guard-true",
+          "base-72-tunexkl2-size": "guard-true"
+        },
+        "sha256": "02c1aab2042e3c1445f0b23bd5b23d0c26e663bca792025f7f315fb3f8b166b8",
+        "source": "(define_peephole2\n  [(set (match_operand:SI 0 \"register_operand\" \"\")\n\t(unspec:SI\n\t [(match_operand:SI 1 \"immediate_operand\" \"\")] UNSPEC_ADDRESS))\n   (set (zero_extract:SI (match_dup 0) (const_int 18) (const_int 0))\n\t(unspec:SI\n\t [(match_operand:SI 2 \"immediate_operand\" \"\")] UNSPEC_ADDRESS))]\n  \"\"\n  [(set (match_dup 0)\n\t(ior:SI (ashift:SI (match_dup 2) (const_int 18))\n\t\t (match_dup 1)))])"
+      }
+    },
+    {
+      "candidate_output_ids": [
+        "define_insn:move_two_halves"
+      ],
+      "code": 539,
+      "new": {
+        "action": "[(set (match_dup 2)\n        (ior:SI (ashift:SI (match_dup 1) (const_int 18))\n                 (match_dup 3)))]",
+        "alternatives": [],
+        "attribute_expressions": [],
+        "classification": "candidate",
+        "generated": [
+          {
+            "alternatives": 0,
+            "code": 539,
+            "duplicates": 0,
+            "name": "ADJSP+6",
+            "operands": 3,
+            "output_format": 0,
+            "role": "define_peephole2"
+          }
+        ],
+        "guard": "!TARGET_EXTENDED && REG_P (operands[0]) && REG_P (operands[2])\n   && !reg_overlap_mentioned_p (operands[0], operands[2])\n   && peep2_reg_dead_p (3, operands[0])\n   && pdp10_halfword_constant_v139 (operands[1], 1)",
+        "id": "define_peephole2:792d3d5352e07710",
+        "kind": "define_peephole2",
+        "line": 7721,
+        "name": "",
+        "operands": [
+          {
+            "constraints": [
+              ""
+            ],
+            "kind": "match_operand",
+            "mode": "SI",
+            "number": 0,
+            "predicate": "register_operand"
+          },
+          {
+            "constraints": [
+              ""
+            ],
+            "kind": "match_operand",
+            "mode": "SI",
+            "number": 1,
+            "predicate": "immediate_operand"
+          },
+          {
+            "constraints": [
+              ""
+            ],
+            "kind": "match_operand",
+            "mode": "SI",
+            "number": 2,
+            "predicate": "register_operand"
+          },
+          {
+            "kind": "match_dup",
+            "mode": "",
+            "number": 0
+          },
+          {
+            "kind": "match_dup",
+            "mode": "",
+            "number": 2
+          },
+          {
+            "kind": "match_dup",
+            "mode": "",
+            "number": 0
+          }
+        ],
+        "profiles": {
+          "166-71-tune166-nonsize": "context-dependent",
+          "166-71-tune166-size": "context-dependent",
+          "166-71-tunedefault-nonsize": "context-dependent",
+          "166-71-tunedefault-size": "context-dependent",
+          "166-71-tuneka10-nonsize": "context-dependent",
+          "166-71-tuneka10-size": "context-dependent",
+          "166-71-tuneki10-nonsize": "context-dependent",
+          "166-71-tuneki10-size": "context-dependent",
+          "166-71-tunekl10-nonsize": "context-dependent",
+          "166-71-tunekl10-size": "context-dependent",
+          "166-71-tuneks10-nonsize": "context-dependent",
+          "166-71-tuneks10-size": "context-dependent",
+          "166-71-tunexkl1-nonsize": "context-dependent",
+          "166-71-tunexkl1-size": "context-dependent",
+          "166-71-tunexkl2-nonsize": "context-dependent",
+          "166-71-tunexkl2-size": "context-dependent",
+          "166-72-tune166-nonsize": "context-dependent",
+          "166-72-tune166-size": "context-dependent",
+          "166-72-tunedefault-nonsize": "context-dependent",
+          "166-72-tunedefault-size": "context-dependent",
+          "166-72-tuneka10-nonsize": "context-dependent",
+          "166-72-tuneka10-size": "context-dependent",
+          "166-72-tuneki10-nonsize": "context-dependent",
+          "166-72-tuneki10-size": "context-dependent",
+          "166-72-tunekl10-nonsize": "context-dependent",
+          "166-72-tunekl10-size": "context-dependent",
+          "166-72-tuneks10-nonsize": "context-dependent",
+          "166-72-tuneks10-size": "context-dependent",
+          "166-72-tunexkl1-nonsize": "context-dependent",
+          "166-72-tunexkl1-size": "context-dependent",
+          "166-72-tunexkl2-nonsize": "context-dependent",
+          "166-72-tunexkl2-size": "context-dependent",
+          "base-71-tune166-nonsize": "context-dependent",
+          "base-71-tune166-size": "context-dependent",
+          "base-71-tunedefault-nonsize": "context-dependent",
+          "base-71-tunedefault-size": "context-dependent",
+          "base-71-tuneka10-nonsize": "context-dependent",
+          "base-71-tuneka10-size": "context-dependent",
+          "base-71-tuneki10-nonsize": "context-dependent",
+          "base-71-tuneki10-size": "context-dependent",
+          "base-71-tunekl10-nonsize": "context-dependent",
+          "base-71-tunekl10-size": "context-dependent",
+          "base-71-tuneks10-nonsize": "context-dependent",
+          "base-71-tuneks10-size": "context-dependent",
+          "base-71-tunexkl1-nonsize": "context-dependent",
+          "base-71-tunexkl1-size": "context-dependent",
+          "base-71-tunexkl2-nonsize": "context-dependent",
+          "base-71-tunexkl2-size": "context-dependent",
+          "base-72-tune166-nonsize": "context-dependent",
+          "base-72-tune166-size": "context-dependent",
+          "base-72-tunedefault-nonsize": "context-dependent",
+          "base-72-tunedefault-size": "context-dependent",
+          "base-72-tuneka10-nonsize": "context-dependent",
+          "base-72-tuneka10-size": "context-dependent",
+          "base-72-tuneki10-nonsize": "context-dependent",
+          "base-72-tuneki10-size": "context-dependent",
+          "base-72-tunekl10-nonsize": "context-dependent",
+          "base-72-tunekl10-size": "context-dependent",
+          "base-72-tuneks10-nonsize": "context-dependent",
+          "base-72-tuneks10-size": "context-dependent",
+          "base-72-tunexkl1-nonsize": "context-dependent",
+          "base-72-tunexkl1-size": "context-dependent",
+          "base-72-tunexkl2-nonsize": "context-dependent",
+          "base-72-tunexkl2-size": "context-dependent"
+        },
+        "sha256": "792d3d5352e077107241a8a0e99583a466d7e6572b932a14fdc566746bc7f24b",
+        "source": "(define_peephole2\n  [(set (match_operand:SI 0 \"register_operand\" \"\")\n        (match_operand:SI 1 \"immediate_operand\" \"\"))\n   (set (match_operand:SI 2 \"register_operand\" \"\")\n        (ashift:SI (unspec:SI [(match_dup 0)] UNSPEC_ADDRESS)\n            (const_int 18)))\n   (set (zero_extract:SI (match_dup 2) (const_int 18) (const_int 18))\n        (unspec:SI [(plus:SI (match_dup 0) (const_int 1))] UNSPEC_ADDRESS))]\n  \"!TARGET_EXTENDED && REG_P (operands[0]) && REG_P (operands[2])\n   && !reg_overlap_mentioned_p (operands[0], operands[2])\n   && peep2_reg_dead_p (3, operands[0])\n   && pdp10_halfword_constant_v139 (operands[1], 1)\"\n  [(set (match_dup 2)\n        (ior:SI (ashift:SI (match_dup 1) (const_int 18))\n                 (match_dup 3)))]\n  \"operands[3] = plus_constant (operands[1], 1);\")"
+      },
+      "old": {
+        "action": "[(set (match_dup 2)\n\t(ior:SI (ashift:SI (match_dup 1) (const_int 18))\n\t\t (const:SI (plus:SI (match_dup 1) (const_int 1)))))]",
+        "alternatives": [],
+        "attribute_expressions": [],
+        "classification": "candidate",
+        "generated": [
+          {
+            "alternatives": 0,
+            "code": 539,
+            "duplicates": 0,
+            "name": "ADJSP+6",
+            "operands": 3,
+            "output_format": 0,
+            "role": "define_peephole2"
+          }
+        ],
+        "guard": "dead_or_set_p (insn, operands[0])",
+        "id": "define_peephole2:4dd97b793d1d39c7",
+        "kind": "define_peephole2",
+        "line": 7704,
+        "name": "",
+        "operands": [
+          {
+            "constraints": [
+              ""
+            ],
+            "kind": "match_operand",
+            "mode": "SI",
+            "number": 0,
+            "predicate": "register_operand"
+          },
+          {
+            "constraints": [
+              ""
+            ],
+            "kind": "match_operand",
+            "mode": "SI",
+            "number": 1,
+            "predicate": "immediate_operand"
+          },
+          {
+            "constraints": [
+              ""
+            ],
+            "kind": "match_operand",
+            "mode": "SI",
+            "number": 2,
+            "predicate": "register_operand"
+          },
+          {
+            "kind": "match_dup",
+            "mode": "",
+            "number": 0
+          },
+          {
+            "kind": "match_dup",
+            "mode": "",
+            "number": 2
+          },
+          {
+            "kind": "match_dup",
+            "mode": "",
+            "number": 0
+          }
+        ],
+        "profiles": {
+          "166-71-tune166-nonsize": "context-dependent",
+          "166-71-tune166-size": "context-dependent",
+          "166-71-tunedefault-nonsize": "context-dependent",
+          "166-71-tunedefault-size": "context-dependent",
+          "166-71-tuneka10-nonsize": "context-dependent",
+          "166-71-tuneka10-size": "context-dependent",
+          "166-71-tuneki10-nonsize": "context-dependent",
+          "166-71-tuneki10-size": "context-dependent",
+          "166-71-tunekl10-nonsize": "context-dependent",
+          "166-71-tunekl10-size": "context-dependent",
+          "166-71-tuneks10-nonsize": "context-dependent",
+          "166-71-tuneks10-size": "context-dependent",
+          "166-71-tunexkl1-nonsize": "context-dependent",
+          "166-71-tunexkl1-size": "context-dependent",
+          "166-71-tunexkl2-nonsize": "context-dependent",
+          "166-71-tunexkl2-size": "context-dependent",
+          "166-72-tune166-nonsize": "context-dependent",
+          "166-72-tune166-size": "context-dependent",
+          "166-72-tunedefault-nonsize": "context-dependent",
+          "166-72-tunedefault-size": "context-dependent",
+          "166-72-tuneka10-nonsize": "context-dependent",
+          "166-72-tuneka10-size": "context-dependent",
+          "166-72-tuneki10-nonsize": "context-dependent",
+          "166-72-tuneki10-size": "context-dependent",
+          "166-72-tunekl10-nonsize": "context-dependent",
+          "166-72-tunekl10-size": "context-dependent",
+          "166-72-tuneks10-nonsize": "context-dependent",
+          "166-72-tuneks10-size": "context-dependent",
+          "166-72-tunexkl1-nonsize": "context-dependent",
+          "166-72-tunexkl1-size": "context-dependent",
+          "166-72-tunexkl2-nonsize": "context-dependent",
+          "166-72-tunexkl2-size": "context-dependent",
+          "base-71-tune166-nonsize": "context-dependent",
+          "base-71-tune166-size": "context-dependent",
+          "base-71-tunedefault-nonsize": "context-dependent",
+          "base-71-tunedefault-size": "context-dependent",
+          "base-71-tuneka10-nonsize": "context-dependent",
+          "base-71-tuneka10-size": "context-dependent",
+          "base-71-tuneki10-nonsize": "context-dependent",
+          "base-71-tuneki10-size": "context-dependent",
+          "base-71-tunekl10-nonsize": "context-dependent",
+          "base-71-tunekl10-size": "context-dependent",
+          "base-71-tuneks10-nonsize": "context-dependent",
+          "base-71-tuneks10-size": "context-dependent",
+          "base-71-tunexkl1-nonsize": "context-dependent",
+          "base-71-tunexkl1-size": "context-dependent",
+          "base-71-tunexkl2-nonsize": "context-dependent",
+          "base-71-tunexkl2-size": "context-dependent",
+          "base-72-tune166-nonsize": "context-dependent",
+          "base-72-tune166-size": "context-dependent",
+          "base-72-tunedefault-nonsize": "context-dependent",
+          "base-72-tunedefault-size": "context-dependent",
+          "base-72-tuneka10-nonsize": "context-dependent",
+          "base-72-tuneka10-size": "context-dependent",
+          "base-72-tuneki10-nonsize": "context-dependent",
+          "base-72-tuneki10-size": "context-dependent",
+          "base-72-tunekl10-nonsize": "context-dependent",
+          "base-72-tunekl10-size": "context-dependent",
+          "base-72-tuneks10-nonsize": "context-dependent",
+          "base-72-tuneks10-size": "context-dependent",
+          "base-72-tunexkl1-nonsize": "context-dependent",
+          "base-72-tunexkl1-size": "context-dependent",
+          "base-72-tunexkl2-nonsize": "context-dependent",
+          "base-72-tunexkl2-size": "context-dependent"
+        },
+        "sha256": "4dd97b793d1d39c799a2c86ab262dcafa2c03d98427915f3d3d4c77d09cdbfb9",
+        "source": "(define_peephole2\n  [(set (match_operand:SI 0 \"register_operand\" \"\")\n\t(match_operand:SI 1 \"immediate_operand\" \"\"))\n   (set (match_operand:SI 2 \"register_operand\" \"\")\n\t(ashift:SI (unspec:SI [(match_dup 0)] UNSPEC_ADDRESS)\n\t\t    (const_int 18)))\n   (set (zero_extract:SI (match_dup 2) (const_int 18) (const_int 18))\n\t(unspec:SI [(plus:SI (match_dup 0) (const_int 1))] UNSPEC_ADDRESS))]\n  \"dead_or_set_p (insn, operands[0])\"\n  ;\"peep2_reg_dead_p (0, operands[0])\"\n  [(set (match_dup 2)\n\t(ior:SI (ashift:SI (match_dup 1) (const_int 18))\n\t\t (const:SI (plus:SI (match_dup 1) (const_int 1)))))])"
+      }
+    }
+  ],
+  "changed_lowering_bodies": [
+    536,
+    537,
+    539
+  ],
+  "code_map": [
+    {
+      "code": 0,
+      "new": "define_insn:MOVEI_sp",
+      "old": "define_insn:MOVEI_sp",
+      "role": "insn"
+    },
+    {
+      "code": 1,
+      "new": "define_insn:*move_from_sp",
+      "old": "define_insn:*move_from_sp",
+      "role": "insn"
+    },
+    {
+      "code": 2,
+      "new": "define_insn:87877a3a45661aa9",
+      "old": "define_insn:87877a3a45661aa9",
+      "role": "insn"
+    },
+    {
+      "code": 3,
+      "new": "define_insn:50953cd40c365110",
+      "old": "define_insn:50953cd40c365110",
+      "role": "insn"
+    },
+    {
+      "code": 4,
+      "new": "define_insn:e2d6d2960209ad9a",
+      "old": "define_insn:e2d6d2960209ad9a",
+      "role": "insn"
+    },
+    {
+      "code": 5,
+      "new": "define_insn:fe3b637400274b6a",
+      "old": "define_insn:fe3b637400274b6a",
+      "role": "insn"
+    },
+    {
+      "code": 6,
+      "new": "define_insn:ce3f6d100be1d8dd",
+      "old": "define_insn:ce3f6d100be1d8dd",
+      "role": "insn"
+    },
+    {
+      "code": 7,
+      "new": "define_insn:e9a90eb9fd8fa5bb",
+      "old": "define_insn:e9a90eb9fd8fa5bb",
+      "role": "insn"
+    },
+    {
+      "code": 8,
+      "new": "define_insn:d5b84599dfbc1a53",
+      "old": "define_insn:d5b84599dfbc1a53",
+      "role": "insn"
+    },
+    {
+      "code": 9,
+      "new": "define_insn:c0c91a0f554bcbf7",
+      "old": "define_insn:c0c91a0f554bcbf7",
+      "role": "insn"
+    },
+    {
+      "code": 10,
+      "new": "define_insn:fc84d3c0f5c34ab2",
+      "old": "define_insn:fc84d3c0f5c34ab2",
+      "role": "insn"
+    },
+    {
+      "code": 11,
+      "new": "define_insn:10c30bb95f00c708",
+      "old": "define_insn:10c30bb95f00c708",
+      "role": "insn"
+    },
+    {
+      "code": 12,
+      "new": "define_insn:3bbb439a38abb45f",
+      "old": "define_insn:3bbb439a38abb45f",
+      "role": "insn"
+    },
+    {
+      "code": 13,
+      "new": "define_insn:f209581fbc6f9248",
+      "old": "define_insn:f209581fbc6f9248",
+      "role": "insn"
+    },
+    {
+      "code": 14,
+      "new": "define_insn:c1b684eb53e71f66",
+      "old": "define_insn:c1b684eb53e71f66",
+      "role": "insn"
+    },
+    {
+      "code": 15,
+      "new": "define_insn:fec28a97f247a42f",
+      "old": "define_insn:fec28a97f247a42f",
+      "role": "insn"
+    },
+    {
+      "code": 16,
+      "new": "define_insn:89e4cf56e7127f02",
+      "old": "define_insn:89e4cf56e7127f02",
+      "role": "insn"
+    },
+    {
+      "code": 17,
+      "new": "define_insn:685d1fb790a1bcb7",
+      "old": "define_insn:685d1fb790a1bcb7",
+      "role": "insn"
+    },
+    {
+      "code": 18,
+      "new": "define_insn:18c976976f3674fe",
+      "old": "define_insn:18c976976f3674fe",
+      "role": "insn"
+    },
+    {
+      "code": 19,
+      "new": "define_insn:dacef3ac938341b1",
+      "old": "define_insn:dacef3ac938341b1",
+      "role": "insn"
+    },
+    {
+      "code": 20,
+      "new": "define_insn:*sgeu",
+      "old": "define_insn:*sgeu",
+      "role": "insn"
+    },
+    {
+      "code": 21,
+      "new": "define_insn:*sgeu_plus",
+      "old": "define_insn:*sgeu_plus",
+      "role": "insn"
+    },
+    {
+      "code": 22,
+      "new": "define_insn:*cbranchgeu",
+      "old": "define_insn:*cbranchgeu",
+      "role": "insn"
+    },
+    {
+      "code": 23,
+      "new": "define_insn:*cbranchgeu_mem",
+      "old": "define_insn:*cbranchgeu_mem",
+      "role": "insn"
+    },
+    {
+      "code": 24,
+      "new": "define_insn:*cbranchgeu_plus",
+      "old": "define_insn:*cbranchgeu_plus",
+      "role": "insn"
+    },
+    {
+      "code": 25,
+      "new": "define_insn:*sltu",
+      "old": "define_insn:*sltu",
+      "role": "insn"
+    },
+    {
+      "code": 26,
+      "new": "define_insn:*sltu_plus",
+      "old": "define_insn:*sltu_plus",
+      "role": "insn"
+    },
+    {
+      "code": 27,
+      "new": "define_insn:*cbranchltu",
+      "old": "define_insn:*cbranchltu",
+      "role": "insn"
+    },
+    {
+      "code": 28,
+      "new": "define_insn:*cbranchltu_mem",
+      "old": "define_insn:*cbranchltu_mem",
+      "role": "insn"
+    },
+    {
+      "code": 29,
+      "new": "define_insn:*cbranchltu_plus",
+      "old": "define_insn:*cbranchltu_plus",
+      "role": "insn"
+    },
+    {
+      "code": 30,
+      "new": "define_insn:f673a5ec2698048b",
+      "old": "define_insn:f673a5ec2698048b",
+      "role": "insn"
+    },
+    {
+      "code": 31,
+      "new": "define_insn:c30029696305df83",
+      "old": "define_insn:c30029696305df83",
+      "role": "insn"
+    },
+    {
+      "code": 32,
+      "new": "define_insn:8c326e041ce1376b",
+      "old": "define_insn:8c326e041ce1376b",
+      "role": "insn"
+    },
+    {
+      "code": 33,
+      "new": "define_insn:d066c32f1d226dbc",
+      "old": "define_insn:d066c32f1d226dbc",
+      "role": "insn"
+    },
+    {
+      "code": 34,
+      "new": "define_insn:d95eef4fa039d41b",
+      "old": "define_insn:d95eef4fa039d41b",
+      "role": "insn"
+    },
+    {
+      "code": 35,
+      "new": "define_insn:20d7d5d27c1b96d5",
+      "old": "define_insn:20d7d5d27c1b96d5",
+      "role": "insn"
+    },
+    {
+      "code": 36,
+      "new": "define_insn:a43ff335477e4b8d",
+      "old": "define_insn:a43ff335477e4b8d",
+      "role": "insn"
+    },
+    {
+      "code": 37,
+      "new": "define_insn:8128c35d85bad4dd",
+      "old": "define_insn:8128c35d85bad4dd",
+      "role": "insn"
+    },
+    {
+      "code": 38,
+      "new": "define_insn:286f3d904c30c77f",
+      "old": "define_insn:286f3d904c30c77f",
+      "role": "insn"
+    },
+    {
+      "code": 39,
+      "new": "define_insn:79f193608e4522fd",
+      "old": "define_insn:79f193608e4522fd",
+      "role": "insn"
+    },
+    {
+      "code": 40,
+      "new": "define_insn:64af21d3ea11b322",
+      "old": "define_insn:64af21d3ea11b322",
+      "role": "insn"
+    },
+    {
+      "code": 41,
+      "new": "define_insn:*movqi_reg",
+      "old": "define_insn:*movqi_reg",
+      "role": "insn"
+    },
+    {
+      "code": 42,
+      "new": "define_insn:*LDBzqi",
+      "old": "define_insn:*LDBzqi",
+      "role": "insn"
+    },
+    {
+      "code": 43,
+      "new": "define_insn:*LDBIzqi",
+      "old": "define_insn:*LDBIzqi",
+      "role": "insn"
+    },
+    {
+      "code": 44,
+      "new": "define_insn:*LDBEqi",
+      "old": "define_insn:*LDBEqi",
+      "role": "insn"
+    },
+    {
+      "code": 45,
+      "new": "define_insn:*LDBEqi_sequence",
+      "old": "define_insn:*LDBEqi_sequence",
+      "role": "insn"
+    },
+    {
+      "code": 46,
+      "new": "define_insn:*LDBqi",
+      "old": "define_insn:*LDBqi",
+      "role": "insn"
+    },
+    {
+      "code": 47,
+      "new": "define_insn:*LDBIqi",
+      "old": "define_insn:*LDBIqi",
+      "role": "insn"
+    },
+    {
+      "code": 48,
+      "new": "define_insn:*DPBqi",
+      "old": "define_insn:*DPBqi",
+      "role": "insn"
+    },
+    {
+      "code": 49,
+      "new": "define_insn:*DPBIqi",
+      "old": "define_insn:*DPBIqi",
+      "role": "insn"
+    },
+    {
+      "code": 50,
+      "new": "define_insn:*movhi",
+      "old": "define_insn:*movhi",
+      "role": "insn"
+    },
+    {
+      "code": 51,
+      "new": "define_insn:*HLR",
+      "old": "define_insn:*HLR",
+      "role": "insn"
+    },
+    {
+      "code": 52,
+      "new": "define_insn:*HLL",
+      "old": "define_insn:*HLL",
+      "role": "insn"
+    },
+    {
+      "code": 53,
+      "new": "define_insn:*HLLM",
+      "old": "define_insn:*HLLM",
+      "role": "insn"
+    },
+    {
+      "code": 54,
+      "new": "define_insn:HRR",
+      "old": "define_insn:HRR",
+      "role": "insn"
+    },
+    {
+      "code": 55,
+      "new": "define_insn:*HRL",
+      "old": "define_insn:*HRL",
+      "role": "insn"
+    },
+    {
+      "code": 56,
+      "new": "define_insn:*HxRM",
+      "old": "define_insn:*HxRM",
+      "role": "insn"
+    },
+    {
+      "code": 57,
+      "new": "define_insn:*HxLM",
+      "old": "define_insn:*HxLM",
+      "role": "insn"
+    },
+    {
+      "code": 58,
+      "new": "define_insn:*HLR:2",
+      "old": "define_insn:*HLR:2",
+      "role": "insn"
+    },
+    {
+      "code": 59,
+      "new": "define_insn:HRRZ",
+      "old": "define_insn:HRRZ",
+      "role": "insn"
+    },
+    {
+      "code": 60,
+      "new": "define_insn:*HRRO",
+      "old": "define_insn:*HRRO",
+      "role": "insn"
+    },
+    {
+      "code": 61,
+      "new": "define_insn:*HLLZ",
+      "old": "define_insn:*HLLZ",
+      "role": "insn"
+    },
+    {
+      "code": 62,
+      "new": "define_insn:*HLLO",
+      "old": "define_insn:*HLLO",
+      "role": "insn"
+    },
+    {
+      "code": 63,
+      "new": "define_insn:*HLL:2",
+      "old": "define_insn:*HLL:2",
+      "role": "insn"
+    },
+    {
+      "code": 64,
+      "new": "define_insn:HLRZ",
+      "old": "define_insn:HLRZ",
+      "role": "insn"
+    },
+    {
+      "code": 65,
+      "new": "define_insn:HLRE",
+      "old": "define_insn:HLRE",
+      "role": "insn"
+    },
+    {
+      "code": 66,
+      "new": "define_insn:*HLRE_extract",
+      "old": "define_insn:*HLRE_extract",
+      "role": "insn"
+    },
+    {
+      "code": 67,
+      "new": "define_insn:*HRLZ",
+      "old": "define_insn:*HRLZ",
+      "role": "insn"
+    },
+    {
+      "code": 68,
+      "new": "define_insn:native9_load",
+      "old": "define_insn:native9_load",
+      "role": "insn"
+    },
+    {
+      "code": 69,
+      "new": "define_insn:native9_store",
+      "old": "define_insn:native9_store",
+      "role": "insn"
+    },
+    {
+      "code": 70,
+      "new": "define_insn:nativehi_load",
+      "old": "define_insn:nativehi_load",
+      "role": "insn"
+    },
+    {
+      "code": 71,
+      "new": "define_insn:nativehi_store",
+      "old": "define_insn:nativehi_store",
+      "role": "insn"
+    },
+    {
+      "code": 72,
+      "new": "define_insn:*native_qi_reg_load",
+      "old": "define_insn:*native_qi_reg_load",
+      "role": "insn"
+    },
+    {
+      "code": 73,
+      "new": "define_insn:*native_qi_reg_store",
+      "old": "define_insn:*native_qi_reg_store",
+      "role": "insn"
+    },
+    {
+      "code": 74,
+      "new": "define_insn:*native_hi_reg_load",
+      "old": "define_insn:*native_hi_reg_load",
+      "role": "insn"
+    },
+    {
+      "code": 75,
+      "new": "define_insn:*native_hi_reg_store",
+      "old": "define_insn:*native_hi_reg_store",
+      "role": "insn"
+    },
+    {
+      "code": 76,
+      "new": "define_insn:*loadhi",
+      "old": "define_insn:*loadhi",
+      "role": "insn"
+    },
+    {
+      "code": 77,
+      "new": "define_insn:*zloadhi",
+      "old": "define_insn:*zloadhi",
+      "role": "insn"
+    },
+    {
+      "code": 78,
+      "new": "define_insn:*sloadhi_1",
+      "old": "define_insn:*sloadhi_1",
+      "role": "insn"
+    },
+    {
+      "code": 79,
+      "new": "define_insn:*sloadhi_2",
+      "old": "define_insn:*sloadhi_2",
+      "role": "insn"
+    },
+    {
+      "code": 80,
+      "new": "define_insn:storehi",
+      "old": "define_insn:storehi",
+      "role": "insn"
+    },
+    {
+      "code": 81,
+      "new": "define_insn:*zstorehi",
+      "old": "define_insn:*zstorehi",
+      "role": "insn"
+    },
+    {
+      "code": 82,
+      "new": "define_insn:*sstorehi",
+      "old": "define_insn:*sstorehi",
+      "role": "insn"
+    },
+    {
+      "code": 83,
+      "new": "define_insn:*extv_reg",
+      "old": "define_insn:*extv_reg",
+      "role": "insn"
+    },
+    {
+      "code": 84,
+      "new": "define_insn:*extv_mem",
+      "old": "define_insn:*extv_mem",
+      "role": "insn"
+    },
+    {
+      "code": 85,
+      "new": "define_insn:*extv_memsi",
+      "old": "define_insn:*extv_memsi",
+      "role": "insn"
+    },
+    {
+      "code": 86,
+      "new": "define_insn:*LDBE_reg",
+      "old": "define_insn:*LDBE_reg",
+      "role": "insn"
+    },
+    {
+      "code": 87,
+      "new": "define_insn:*LDBE_regqi",
+      "old": "define_insn:*LDBE_regqi",
+      "role": "insn"
+    },
+    {
+      "code": 88,
+      "new": "define_insn:*LDBE_mem",
+      "old": "define_insn:*LDBE_mem",
+      "role": "insn"
+    },
+    {
+      "code": 89,
+      "new": "define_insn:*extzv_reg_sequence",
+      "old": "define_insn:*extzv_reg_sequence",
+      "role": "insn"
+    },
+    {
+      "code": 90,
+      "new": "define_insn:*scalar_qi_extzv_memsi",
+      "old": "define_insn:*scalar_qi_extzv_memsi",
+      "role": "insn"
+    },
+    {
+      "code": 91,
+      "new": "define_insn:*scalar_qi_extzv_memsi_extended",
+      "old": "define_insn:*scalar_qi_extzv_memsi_extended",
+      "role": "insn"
+    },
+    {
+      "code": 92,
+      "new": "define_insn:*scalar_hi_extzv_memsi",
+      "old": "define_insn:*scalar_hi_extzv_memsi",
+      "role": "insn"
+    },
+    {
+      "code": 93,
+      "new": "define_insn:*extzv_memsi_sequence",
+      "old": "define_insn:*extzv_memsi_sequence",
+      "role": "insn"
+    },
+    {
+      "code": 94,
+      "new": "define_insn:*extzv_mem_sequence",
+      "old": "define_insn:*extzv_mem_sequence",
+      "role": "insn"
+    },
+    {
+      "code": 95,
+      "new": "define_insn:*extzv_reg",
+      "old": "define_insn:*extzv_reg",
+      "role": "insn"
+    },
+    {
+      "code": 96,
+      "new": "define_insn:*extzv_mem",
+      "old": "define_insn:*extzv_mem",
+      "role": "insn"
+    },
+    {
+      "code": 97,
+      "new": "define_insn:*extzv_memsi",
+      "old": "define_insn:*extzv_memsi",
+      "role": "insn"
+    },
+    {
+      "code": 98,
+      "new": "define_insn_and_split:*extzv_di_mem_low9",
+      "old": "define_insn_and_split:*extzv_di_mem_low9",
+      "role": "insn"
+    },
+    {
+      "code": 99,
+      "new": "define_insn:*move_dpb",
+      "old": "define_insn:*move_dpb",
+      "role": "insn"
+    },
+    {
+      "code": 100,
+      "new": "define_insn:*move_dpb2",
+      "old": "define_insn:*move_dpb2",
+      "role": "insn"
+    },
+    {
+      "code": 101,
+      "new": "define_insn:*insv_reg",
+      "old": "define_insn:*insv_reg",
+      "role": "insn"
+    },
+    {
+      "code": 102,
+      "new": "define_insn:*insv_mem",
+      "old": "define_insn:*insv_mem",
+      "role": "insn"
+    },
+    {
+      "code": 103,
+      "new": "define_insn:*insv_memsi_32",
+      "old": "define_insn:*insv_memsi_32",
+      "role": "insn"
+    },
+    {
+      "code": 104,
+      "new": "define_insn:*insv_memsi",
+      "old": "define_insn:*insv_memsi",
+      "role": "insn"
+    },
+    {
+      "code": 105,
+      "new": "define_insn:*insv_memblk",
+      "old": "define_insn:*insv_memblk",
+      "role": "insn"
+    },
+    {
+      "code": 106,
+      "new": "define_insn:*movsi_cdi_subreg_0_0",
+      "old": "define_insn:*movsi_cdi_subreg_0_0",
+      "role": "insn"
+    },
+    {
+      "code": 107,
+      "new": "define_insn:*movsi_cdi_subreg_0_4",
+      "old": "define_insn:*movsi_cdi_subreg_0_4",
+      "role": "insn"
+    },
+    {
+      "code": 108,
+      "new": "define_insn:*movsi_cdi_subreg_8_0",
+      "old": "define_insn:*movsi_cdi_subreg_8_0",
+      "role": "insn"
+    },
+    {
+      "code": 109,
+      "new": "define_insn:*movsi_cdi_subreg_8_4",
+      "old": "define_insn:*movsi_cdi_subreg_8_4",
+      "role": "insn"
+    },
+    {
+      "code": 110,
+      "new": "define_insn:*movsi_from_cdi_subreg_0_0",
+      "old": "define_insn:*movsi_from_cdi_subreg_0_0",
+      "role": "insn"
+    },
+    {
+      "code": 111,
+      "new": "define_insn:*movsi_from_cdi_subreg_0_4",
+      "old": "define_insn:*movsi_from_cdi_subreg_0_4",
+      "role": "insn"
+    },
+    {
+      "code": 112,
+      "new": "define_insn:*movsi_from_cdi_subreg_8_0",
+      "old": "define_insn:*movsi_from_cdi_subreg_8_0",
+      "role": "insn"
+    },
+    {
+      "code": 113,
+      "new": "define_insn:*movsi_from_cdi_subreg_8_4",
+      "old": "define_insn:*movsi_from_cdi_subreg_8_4",
+      "role": "insn"
+    },
+    {
+      "code": 114,
+      "new": "define_insn:*movsi_cache",
+      "old": "define_insn:*movsi_cache",
+      "role": "insn"
+    },
+    {
+      "code": 115,
+      "new": "define_insn:*movsi_nocache",
+      "old": "define_insn:*movsi_nocache",
+      "role": "insn"
+    },
+    {
+      "code": 116,
+      "new": "define_insn:move_two_halves",
+      "old": "define_insn:move_two_halves",
+      "role": "insn"
+    },
+    {
+      "code": 117,
+      "new": "define_insn:pdp10_blt_setup",
+      "old": "define_insn:pdp10_blt_setup",
+      "role": "insn"
+    },
+    {
+      "code": 118,
+      "new": "define_insn:*MOVEI_const_plus_reg",
+      "old": "define_insn:*MOVEI_const_plus_reg",
+      "role": "insn"
+    },
+    {
+      "code": 119,
+      "new": "define_insn:*MOVS",
+      "old": "define_insn:*MOVS",
+      "role": "insn"
+    },
+    {
+      "code": 120,
+      "new": "define_insn:*EXCH",
+      "old": "define_insn:*EXCH",
+      "role": "insn"
+    },
+    {
+      "code": 121,
+      "new": "define_insn:*SETZB",
+      "old": "define_insn:*SETZB",
+      "role": "insn"
+    },
+    {
+      "code": 122,
+      "new": "define_insn:extendsidi2",
+      "old": "define_insn:extendsidi2",
+      "role": "insn"
+    },
+    {
+      "code": 123,
+      "new": "define_insn:zero_extendsidi2",
+      "old": "define_insn:zero_extendsidi2",
+      "role": "insn"
+    },
+    {
+      "code": 124,
+      "new": "define_insn:DMOVE",
+      "old": "define_insn:DMOVE",
+      "role": "insn"
+    },
+    {
+      "code": 125,
+      "new": "define_insn:*movdi",
+      "old": "define_insn:*movdi",
+      "role": "insn"
+    },
+    {
+      "code": 126,
+      "new": "define_insn:movsf",
+      "old": "define_insn:movsf",
+      "role": "insn"
+    },
+    {
+      "code": 127,
+      "new": "define_insn:*movdf_KI10up",
+      "old": "define_insn:*movdf_KI10up",
+      "role": "insn"
+    },
+    {
+      "code": 128,
+      "new": "define_insn:*movdf_notKI10up",
+      "old": "define_insn:*movdf_notKI10up",
+      "role": "insn"
+    },
+    {
+      "code": 129,
+      "new": "define_insn:BLT",
+      "old": "define_insn:BLT",
+      "role": "insn"
+    },
+    {
+      "code": 130,
+      "new": "define_insn:XBLT",
+      "old": "define_insn:XBLT",
+      "role": "insn"
+    },
+    {
+      "code": 131,
+      "new": "define_insn:*snesi",
+      "old": "define_insn:*snesi",
+      "role": "insn"
+    },
+    {
+      "code": 132,
+      "new": "define_insn:*sgesi",
+      "old": "define_insn:*sgesi",
+      "role": "insn"
+    },
+    {
+      "code": 133,
+      "new": "define_insn:316e489cd6e1e2e4",
+      "old": "define_insn:316e489cd6e1e2e4",
+      "role": "insn"
+    },
+    {
+      "code": 134,
+      "new": "define_insn:e18a6099d68a8fc3",
+      "old": "define_insn:e18a6099d68a8fc3",
+      "role": "insn"
+    },
+    {
+      "code": 135,
+      "new": "define_insn:be5a8e70e1ede7c4",
+      "old": "define_insn:be5a8e70e1ede7c4",
+      "role": "insn"
+    },
+    {
+      "code": 136,
+      "new": "define_insn:f54e0971fdfe5aa3",
+      "old": "define_insn:f54e0971fdfe5aa3",
+      "role": "insn"
+    },
+    {
+      "code": 137,
+      "new": "define_insn:*sccsi",
+      "old": "define_insn:*sccsi",
+      "role": "insn"
+    },
+    {
+      "code": 138,
+      "new": "define_insn:*snesf",
+      "old": "define_insn:*snesf",
+      "role": "insn"
+    },
+    {
+      "code": 139,
+      "new": "define_insn:*sltsf",
+      "old": "define_insn:*sltsf",
+      "role": "insn"
+    },
+    {
+      "code": 140,
+      "new": "define_insn:*sgesf",
+      "old": "define_insn:*sgesf",
+      "role": "insn"
+    },
+    {
+      "code": 141,
+      "new": "define_insn:*sccsf",
+      "old": "define_insn:*sccsf",
+      "role": "insn"
+    },
+    {
+      "code": 142,
+      "new": "define_insn:*snedf",
+      "old": "define_insn:*snedf",
+      "role": "insn"
+    },
+    {
+      "code": 143,
+      "new": "define_insn:*sltdf",
+      "old": "define_insn:*sltdf",
+      "role": "insn"
+    },
+    {
+      "code": 144,
+      "new": "define_insn:*sgedf",
+      "old": "define_insn:*sgedf",
+      "role": "insn"
+    },
+    {
+      "code": 145,
+      "new": "define_insn:*move_and_skipsi",
+      "old": "define_insn:*move_and_skipsi",
+      "role": "insn"
+    },
+    {
+      "code": 146,
+      "new": "define_insn:*move_and_skipsf",
+      "old": "define_insn:*move_and_skipsf",
+      "role": "insn"
+    },
+    {
+      "code": 147,
+      "new": "define_insn:*addsi3_nested_const",
+      "old": "define_insn:*addsi3_nested_const",
+      "role": "insn"
+    },
+    {
+      "code": 148,
+      "new": "define_insn:*addsi3",
+      "old": "define_insn:*addsi3",
+      "role": "insn"
+    },
+    {
+      "code": 149,
+      "new": "define_insn:*ADDI_reg",
+      "old": "define_insn:*ADDI_reg",
+      "role": "insn"
+    },
+    {
+      "code": 150,
+      "new": "define_insn:*ADDI_const_plus_reg",
+      "old": "define_insn:*ADDI_const_plus_reg",
+      "role": "insn"
+    },
+    {
+      "code": 151,
+      "new": "define_insn:*ADDB1",
+      "old": "define_insn:*ADDB1",
+      "role": "insn"
+    },
+    {
+      "code": 152,
+      "new": "define_insn:*ADDB2",
+      "old": "define_insn:*ADDB2",
+      "role": "insn"
+    },
+    {
+      "code": 153,
+      "new": "define_insn:pdp10_aos_and_move",
+      "old": "define_insn:pdp10_aos_and_move",
+      "role": "insn"
+    },
+    {
+      "code": 154,
+      "new": "define_insn:adddi3_71_no_dadd",
+      "old": "define_insn:adddi3_71_no_dadd",
+      "role": "insn"
+    },
+    {
+      "code": 155,
+      "new": "define_insn:*adddi3",
+      "old": "define_insn:*adddi3",
+      "role": "insn"
+    },
+    {
+      "code": 156,
+      "new": "define_insn:*DADD",
+      "old": "define_insn:*DADD",
+      "role": "insn"
+    },
+    {
+      "code": 157,
+      "new": "define_insn:*subsi3",
+      "old": "define_insn:*subsi3",
+      "role": "insn"
+    },
+    {
+      "code": 158,
+      "new": "define_insn:*SUBI_reg",
+      "old": "define_insn:*SUBI_reg",
+      "role": "insn"
+    },
+    {
+      "code": 159,
+      "new": "define_insn:*SUBI_const_plus_reg",
+      "old": "define_insn:*SUBI_const_plus_reg",
+      "role": "insn"
+    },
+    {
+      "code": 160,
+      "new": "define_insn:*SUBB",
+      "old": "define_insn:*SUBB",
+      "role": "insn"
+    },
+    {
+      "code": 161,
+      "new": "define_insn:pdp10_sos_and_move",
+      "old": "define_insn:pdp10_sos_and_move",
+      "role": "insn"
+    },
+    {
+      "code": 162,
+      "new": "define_insn:subdi3_71_no_dadd",
+      "old": "define_insn:subdi3_71_no_dadd",
+      "role": "insn"
+    },
+    {
+      "code": 163,
+      "new": "define_insn:subdi3_raw72",
+      "old": "define_insn:subdi3_raw72",
+      "role": "insn"
+    },
+    {
+      "code": 164,
+      "new": "define_insn:*DSUB",
+      "old": "define_insn:*DSUB",
+      "role": "insn"
+    },
+    {
+      "code": 165,
+      "new": "define_insn:pdp10_bitfield_sign",
+      "old": "define_insn:pdp10_bitfield_sign",
+      "role": "insn"
+    },
+    {
+      "code": 166,
+      "new": "define_insn:canonicalize_mulsi_low",
+      "old": "define_insn:canonicalize_mulsi_low",
+      "role": "insn"
+    },
+    {
+      "code": 167,
+      "new": "define_insn:*imulsi3_fast_signed_low",
+      "old": "define_insn:*imulsi3_fast_signed_low",
+      "role": "insn"
+    },
+    {
+      "code": 168,
+      "new": "define_insn:*IMULI_reg",
+      "old": "define_insn:*IMULI_reg",
+      "role": "insn"
+    },
+    {
+      "code": 169,
+      "new": "define_insn:*IMULI_const_plus_reg",
+      "old": "define_insn:*IMULI_const_plus_reg",
+      "role": "insn"
+    },
+    {
+      "code": 170,
+      "new": "define_insn:*IMULB1",
+      "old": "define_insn:*IMULB1",
+      "role": "insn"
+    },
+    {
+      "code": 171,
+      "new": "define_insn:*IMULB2",
+      "old": "define_insn:*IMULB2",
+      "role": "insn"
+    },
+    {
+      "code": 172,
+      "new": "define_insn:*mulsidi3",
+      "old": "define_insn:*mulsidi3",
+      "role": "insn"
+    },
+    {
+      "code": 173,
+      "new": "define_insn:umulsidi3",
+      "old": "define_insn:umulsidi3",
+      "role": "insn"
+    },
+    {
+      "code": 174,
+      "new": "define_insn:MUL",
+      "old": "define_insn:MUL",
+      "role": "insn"
+    },
+    {
+      "code": 175,
+      "new": "define_insn:*smulsi3_highpart",
+      "old": "define_insn:*smulsi3_highpart",
+      "role": "insn"
+    },
+    {
+      "code": 176,
+      "new": "define_insn:*smulsi3_highpart_71",
+      "old": "define_insn:*smulsi3_highpart_71",
+      "role": "insn"
+    },
+    {
+      "code": 177,
+      "new": "define_insn:muldi3_71_no_dmul",
+      "old": "define_insn:muldi3_71_no_dmul",
+      "role": "insn"
+    },
+    {
+      "code": 178,
+      "new": "define_insn:muldi3_raw72",
+      "old": "define_insn:muldi3_raw72",
+      "role": "insn"
+    },
+    {
+      "code": 179,
+      "new": "define_insn:TRNE_TLO",
+      "old": "define_insn:TRNE_TLO",
+      "role": "insn"
+    },
+    {
+      "code": 180,
+      "new": "define_insn:DMUL",
+      "old": "define_insn:DMUL",
+      "role": "insn"
+    },
+    {
+      "code": 181,
+      "new": "define_insn:IDIV",
+      "old": "define_insn:IDIV",
+      "role": "insn"
+    },
+    {
+      "code": 182,
+      "new": "define_insn:IDIVM",
+      "old": "define_insn:IDIVM",
+      "role": "insn"
+    },
+    {
+      "code": 183,
+      "new": "define_insn:pdp10_sdivmodsi4_166",
+      "old": "define_insn:pdp10_sdivmodsi4_166",
+      "role": "insn"
+    },
+    {
+      "code": 184,
+      "new": "define_insn:*DIV",
+      "old": "define_insn:*DIV",
+      "role": "insn"
+    },
+    {
+      "code": 185,
+      "new": "define_insn:*DIVM",
+      "old": "define_insn:*DIVM",
+      "role": "insn"
+    },
+    {
+      "code": 186,
+      "new": "define_insn:DDIV",
+      "old": "define_insn:DDIV",
+      "role": "insn"
+    },
+    {
+      "code": 187,
+      "new": "define_insn:pdp10_udivmodsi4_positive",
+      "old": "define_insn:pdp10_udivmodsi4_positive",
+      "role": "insn"
+    },
+    {
+      "code": 188,
+      "new": "define_insn:pdp10_udivmodsi4_general",
+      "old": "define_insn:pdp10_udivmodsi4_general",
+      "role": "insn"
+    },
+    {
+      "code": 189,
+      "new": "define_insn:xkl2_udivsi3",
+      "old": "define_insn:xkl2_udivsi3",
+      "role": "insn"
+    },
+    {
+      "code": 190,
+      "new": "define_insn:xkl2_umodsi3",
+      "old": "define_insn:xkl2_umodsi3",
+      "role": "insn"
+    },
+    {
+      "code": 191,
+      "new": "define_insn:negsi2",
+      "old": "define_insn:negsi2",
+      "role": "insn"
+    },
+    {
+      "code": 192,
+      "new": "define_insn:*MOVNI_reg",
+      "old": "define_insn:*MOVNI_reg",
+      "role": "insn"
+    },
+    {
+      "code": 193,
+      "new": "define_insn:*MOVNI_const_plus_reg",
+      "old": "define_insn:*MOVNI_const_plus_reg",
+      "role": "insn"
+    },
+    {
+      "code": 194,
+      "new": "define_insn:*MOVNS",
+      "old": "define_insn:*MOVNS",
+      "role": "insn"
+    },
+    {
+      "code": 195,
+      "new": "define_insn:*negdi2",
+      "old": "define_insn:*negdi2",
+      "role": "insn"
+    },
+    {
+      "code": 196,
+      "new": "define_insn:*negdi2_71_no_dmovn",
+      "old": "define_insn:*negdi2_71_no_dmovn",
+      "role": "insn"
+    },
+    {
+      "code": 197,
+      "new": "define_insn:*DMOVN",
+      "old": "define_insn:*DMOVN",
+      "role": "insn"
+    },
+    {
+      "code": 198,
+      "new": "define_insn:abssi2",
+      "old": "define_insn:abssi2",
+      "role": "insn"
+    },
+    {
+      "code": 199,
+      "new": "define_insn:*MOVMS",
+      "old": "define_insn:*MOVMS",
+      "role": "insn"
+    },
+    {
+      "code": 200,
+      "new": "define_insn:smaxsi3",
+      "old": "define_insn:smaxsi3",
+      "role": "insn"
+    },
+    {
+      "code": 201,
+      "new": "define_insn:*umaxsi3",
+      "old": "define_insn:*umaxsi3",
+      "role": "insn"
+    },
+    {
+      "code": 202,
+      "new": "define_insn:sminsi3",
+      "old": "define_insn:sminsi3",
+      "role": "insn"
+    },
+    {
+      "code": 203,
+      "new": "define_insn:*uminsi3",
+      "old": "define_insn:*uminsi3",
+      "role": "insn"
+    },
+    {
+      "code": 204,
+      "new": "define_insn:*FFS",
+      "old": "define_insn:*FFS",
+      "role": "insn"
+    },
+    {
+      "code": 205,
+      "new": "define_insn:zero_extendqisi2",
+      "old": "define_insn:zero_extendqisi2",
+      "role": "insn"
+    },
+    {
+      "code": 206,
+      "new": "define_insn:zero_extendhisi2",
+      "old": "define_insn:zero_extendhisi2",
+      "role": "insn"
+    },
+    {
+      "code": 207,
+      "new": "define_insn:zero_extendsi",
+      "old": "define_insn:zero_extendsi",
+      "role": "insn"
+    },
+    {
+      "code": 208,
+      "new": "define_insn:*extendqisi2_reg",
+      "old": "define_insn:*extendqisi2_reg",
+      "role": "insn"
+    },
+    {
+      "code": 209,
+      "new": "define_insn:*extendqisi2",
+      "old": "define_insn:*extendqisi2",
+      "role": "insn"
+    },
+    {
+      "code": 210,
+      "new": "define_insn:*extendqisi2_xkl2",
+      "old": "define_insn:*extendqisi2_xkl2",
+      "role": "insn"
+    },
+    {
+      "code": 211,
+      "new": "define_insn:extendhisi2",
+      "old": "define_insn:extendhisi2",
+      "role": "insn"
+    },
+    {
+      "code": 212,
+      "new": "define_insn:sign_extendsi",
+      "old": "define_insn:sign_extendsi",
+      "role": "insn"
+    },
+    {
+      "code": 213,
+      "new": "define_insn:pdp10_pointer_integer",
+      "old": "define_insn:pdp10_pointer_integer",
+      "role": "insn"
+    },
+    {
+      "code": 214,
+      "new": "define_insn:truncsiqi2",
+      "old": "define_insn:truncsiqi2",
+      "role": "insn"
+    },
+    {
+      "code": 215,
+      "new": "define_insn:truncsihi2",
+      "old": "define_insn:truncsihi2",
+      "role": "insn"
+    },
+    {
+      "code": 216,
+      "new": "define_insn:truncsi",
+      "old": "define_insn:truncsi",
+      "role": "insn"
+    },
+    {
+      "code": 217,
+      "new": "define_insn:divdi3_pow2_bias",
+      "old": "define_insn:divdi3_pow2_bias",
+      "role": "insn"
+    },
+    {
+      "code": 218,
+      "new": "define_insn:ASH_left_hi",
+      "old": "define_insn:ASH_left_hi",
+      "role": "insn"
+    },
+    {
+      "code": 219,
+      "new": "define_insn:LSH_right_hi",
+      "old": "define_insn:LSH_right_hi",
+      "role": "insn"
+    },
+    {
+      "code": 220,
+      "new": "define_insn:ASH_right_hi",
+      "old": "define_insn:ASH_right_hi",
+      "role": "insn"
+    },
+    {
+      "code": 221,
+      "new": "define_insn:real_ashlsi3",
+      "old": "define_insn:real_ashlsi3",
+      "role": "insn"
+    },
+    {
+      "code": 222,
+      "new": "define_insn:*ASH_left_plus",
+      "old": "define_insn:*ASH_left_plus",
+      "role": "insn"
+    },
+    {
+      "code": 223,
+      "new": "define_insn:LSH_right",
+      "old": "define_insn:LSH_right",
+      "role": "insn"
+    },
+    {
+      "code": 224,
+      "new": "define_insn:*LSH_right_plus",
+      "old": "define_insn:*LSH_right_plus",
+      "role": "insn"
+    },
+    {
+      "code": 225,
+      "new": "define_insn:real_ashldi3",
+      "old": "define_insn:real_ashldi3",
+      "role": "insn"
+    },
+    {
+      "code": 226,
+      "new": "define_insn:*ASHC",
+      "old": "define_insn:*ASHC",
+      "role": "insn"
+    },
+    {
+      "code": 227,
+      "new": "define_insn:LSHC_right_71",
+      "old": "define_insn:LSHC_right_71",
+      "role": "insn"
+    },
+    {
+      "code": 228,
+      "new": "define_insn:LSHC_right",
+      "old": "define_insn:LSHC_right",
+      "role": "insn"
+    },
+    {
+      "code": 229,
+      "new": "define_insn:*LSHC_right_plus_71",
+      "old": "define_insn:*LSHC_right_plus_71",
+      "role": "insn"
+    },
+    {
+      "code": 230,
+      "new": "define_insn:*LSHC_right_plus",
+      "old": "define_insn:*LSHC_right_plus",
+      "role": "insn"
+    },
+    {
+      "code": 231,
+      "new": "define_insn:ashlsi3",
+      "old": "define_insn:ashlsi3",
+      "role": "insn"
+    },
+    {
+      "code": 232,
+      "new": "define_insn:*LSH_left_plus",
+      "old": "define_insn:*LSH_left_plus",
+      "role": "insn"
+    },
+    {
+      "code": 233,
+      "new": "define_insn:ASH_right",
+      "old": "define_insn:ASH_right",
+      "role": "insn"
+    },
+    {
+      "code": 234,
+      "new": "define_insn:*ASH_right_plus",
+      "old": "define_insn:*ASH_right_plus",
+      "role": "insn"
+    },
+    {
+      "code": 235,
+      "new": "define_insn:*ashldi3",
+      "old": "define_insn:*ashldi3",
+      "role": "insn"
+    },
+    {
+      "code": 236,
+      "new": "define_insn:LSHC_left",
+      "old": "define_insn:LSHC_left",
+      "role": "insn"
+    },
+    {
+      "code": 237,
+      "new": "define_insn:*ashldi3_71bit",
+      "old": "define_insn:*ashldi3_71bit",
+      "role": "insn"
+    },
+    {
+      "code": 238,
+      "new": "define_insn:*LSHC_left_plus",
+      "old": "define_insn:*LSHC_left_plus",
+      "role": "insn"
+    },
+    {
+      "code": 239,
+      "new": "define_insn:*LSHC_left_plus_71bit",
+      "old": "define_insn:*LSHC_left_plus_71bit",
+      "role": "insn"
+    },
+    {
+      "code": 240,
+      "new": "define_insn:ashrdi3_36",
+      "old": "define_insn:ashrdi3_36",
+      "role": "insn"
+    },
+    {
+      "code": 241,
+      "new": "define_insn:sign_extension_di",
+      "old": "define_insn:sign_extension_di",
+      "role": "insn"
+    },
+    {
+      "code": 242,
+      "new": "define_insn:ASHC_right",
+      "old": "define_insn:ASHC_right",
+      "role": "insn"
+    },
+    {
+      "code": 243,
+      "new": "define_insn:ASHC",
+      "old": "define_insn:ASHC",
+      "role": "insn"
+    },
+    {
+      "code": 244,
+      "new": "define_insn:*ASHC_right_plus",
+      "old": "define_insn:*ASHC_right_plus",
+      "role": "insn"
+    },
+    {
+      "code": 245,
+      "new": "define_insn:rotlsi3",
+      "old": "define_insn:rotlsi3",
+      "role": "insn"
+    },
+    {
+      "code": 246,
+      "new": "define_insn:*ROT_left_plus",
+      "old": "define_insn:*ROT_left_plus",
+      "role": "insn"
+    },
+    {
+      "code": 247,
+      "new": "define_insn:*ROT_right",
+      "old": "define_insn:*ROT_right",
+      "role": "insn"
+    },
+    {
+      "code": 248,
+      "new": "define_insn:*ROT_right_plus",
+      "old": "define_insn:*ROT_right_plus",
+      "role": "insn"
+    },
+    {
+      "code": 249,
+      "new": "define_insn:rotldi3",
+      "old": "define_insn:rotldi3",
+      "role": "insn"
+    },
+    {
+      "code": 250,
+      "new": "define_insn:*ROTC_left_plus",
+      "old": "define_insn:*ROTC_left_plus",
+      "role": "insn"
+    },
+    {
+      "code": 251,
+      "new": "define_insn:*ROTC_right",
+      "old": "define_insn:*ROTC_right",
+      "role": "insn"
+    },
+    {
+      "code": 252,
+      "new": "define_insn:*ROTC_right_plus",
+      "old": "define_insn:*ROTC_right_plus",
+      "role": "insn"
+    },
+    {
+      "code": 253,
+      "new": "define_insn:c9b3ecd82433c6e8",
+      "old": "define_insn:c9b3ecd82433c6e8",
+      "role": "insn"
+    },
+    {
+      "code": 254,
+      "new": "define_insn:1b43f4c7a9b6c127",
+      "old": "define_insn:1b43f4c7a9b6c127",
+      "role": "insn"
+    },
+    {
+      "code": 255,
+      "new": "define_insn:*andsi3",
+      "old": "define_insn:*andsi3",
+      "role": "insn"
+    },
+    {
+      "code": 256,
+      "new": "define_insn:*ANDI_reg",
+      "old": "define_insn:*ANDI_reg",
+      "role": "insn"
+    },
+    {
+      "code": 257,
+      "new": "define_insn:*ANDI_const_plus_reg",
+      "old": "define_insn:*ANDI_const_plus_reg",
+      "role": "insn"
+    },
+    {
+      "code": 258,
+      "new": "define_insn:*TLZ_reg",
+      "old": "define_insn:*TLZ_reg",
+      "role": "insn"
+    },
+    {
+      "code": 259,
+      "new": "define_insn:*TLZ_const_plus_reg",
+      "old": "define_insn:*TLZ_const_plus_reg",
+      "role": "insn"
+    },
+    {
+      "code": 260,
+      "new": "define_insn:*ANDB1",
+      "old": "define_insn:*ANDB1",
+      "role": "insn"
+    },
+    {
+      "code": 261,
+      "new": "define_insn:*ANDB2",
+      "old": "define_insn:*ANDB2",
+      "role": "insn"
+    },
+    {
+      "code": 262,
+      "new": "define_insn:ANDCx",
+      "old": "define_insn:ANDCx",
+      "role": "insn"
+    },
+    {
+      "code": 263,
+      "new": "define_insn:*ANDCMI_reg",
+      "old": "define_insn:*ANDCMI_reg",
+      "role": "insn"
+    },
+    {
+      "code": 264,
+      "new": "define_insn:*ANDCMI_const_plus_reg",
+      "old": "define_insn:*ANDCMI_const_plus_reg",
+      "role": "insn"
+    },
+    {
+      "code": 265,
+      "new": "define_insn:*ANDCAB",
+      "old": "define_insn:*ANDCAB",
+      "role": "insn"
+    },
+    {
+      "code": 266,
+      "new": "define_insn:*ANDCMB",
+      "old": "define_insn:*ANDCMB",
+      "role": "insn"
+    },
+    {
+      "code": 267,
+      "new": "define_insn:xorsi3",
+      "old": "define_insn:xorsi3",
+      "role": "insn"
+    },
+    {
+      "code": 268,
+      "new": "define_insn:*XORI_reg",
+      "old": "define_insn:*XORI_reg",
+      "role": "insn"
+    },
+    {
+      "code": 269,
+      "new": "define_insn:*XORI_const_plus_reg",
+      "old": "define_insn:*XORI_const_plus_reg",
+      "role": "insn"
+    },
+    {
+      "code": 270,
+      "new": "define_insn:*TLC_reg",
+      "old": "define_insn:*TLC_reg",
+      "role": "insn"
+    },
+    {
+      "code": 271,
+      "new": "define_insn:*TLC_const_plus_reg",
+      "old": "define_insn:*TLC_const_plus_reg",
+      "role": "insn"
+    },
+    {
+      "code": 272,
+      "new": "define_insn:*XORB1",
+      "old": "define_insn:*XORB1",
+      "role": "insn"
+    },
+    {
+      "code": 273,
+      "new": "define_insn:*XORB2",
+      "old": "define_insn:*XORB2",
+      "role": "insn"
+    },
+    {
+      "code": 274,
+      "new": "define_insn:xordisi3",
+      "old": "define_insn:xordisi3",
+      "role": "insn"
+    },
+    {
+      "code": 275,
+      "new": "define_insn:iorsi3",
+      "old": "define_insn:iorsi3",
+      "role": "insn"
+    },
+    {
+      "code": 276,
+      "new": "define_insn:*IORI_reg",
+      "old": "define_insn:*IORI_reg",
+      "role": "insn"
+    },
+    {
+      "code": 277,
+      "new": "define_insn:*IORI_const_plus_reg",
+      "old": "define_insn:*IORI_const_plus_reg",
+      "role": "insn"
+    },
+    {
+      "code": 278,
+      "new": "define_insn:*TLO_reg",
+      "old": "define_insn:*TLO_reg",
+      "role": "insn"
+    },
+    {
+      "code": 279,
+      "new": "define_insn:*TLO_const_plus_reg",
+      "old": "define_insn:*TLO_const_plus_reg",
+      "role": "insn"
+    },
+    {
+      "code": 280,
+      "new": "define_insn:*IORB1",
+      "old": "define_insn:*IORB1",
+      "role": "insn"
+    },
+    {
+      "code": 281,
+      "new": "define_insn:*IORB2",
+      "old": "define_insn:*IORB2",
+      "role": "insn"
+    },
+    {
+      "code": 282,
+      "new": "define_insn:*ANCDB",
+      "old": "define_insn:*ANCDB",
+      "role": "insn"
+    },
+    {
+      "code": 283,
+      "new": "define_insn:*ANDCBI_reg",
+      "old": "define_insn:*ANDCBI_reg",
+      "role": "insn"
+    },
+    {
+      "code": 284,
+      "new": "define_insn:*ANDCBI_const_plus_reg",
+      "old": "define_insn:*ANDCBI_const_plus_reg",
+      "role": "insn"
+    },
+    {
+      "code": 285,
+      "new": "define_insn:*ANDCBB1",
+      "old": "define_insn:*ANDCBB1",
+      "role": "insn"
+    },
+    {
+      "code": 286,
+      "new": "define_insn:*ANDCBB2",
+      "old": "define_insn:*ANDCBB2",
+      "role": "insn"
+    },
+    {
+      "code": 287,
+      "new": "define_insn:*ANDCBB",
+      "old": "define_insn:*ANDCBB",
+      "role": "insn"
+    },
+    {
+      "code": 288,
+      "new": "define_insn:*EQV",
+      "old": "define_insn:*EQV",
+      "role": "insn"
+    },
+    {
+      "code": 289,
+      "new": "define_insn:*EQVI_reg",
+      "old": "define_insn:*EQVI_reg",
+      "role": "insn"
+    },
+    {
+      "code": 290,
+      "new": "define_insn:*EQVI_const_plus_reg",
+      "old": "define_insn:*EQVI_const_plus_reg",
+      "role": "insn"
+    },
+    {
+      "code": 291,
+      "new": "define_insn:*EQVB1",
+      "old": "define_insn:*EQVB1",
+      "role": "insn"
+    },
+    {
+      "code": 292,
+      "new": "define_insn:*EQVB2",
+      "old": "define_insn:*EQVB2",
+      "role": "insn"
+    },
+    {
+      "code": 293,
+      "new": "define_insn:one_cmplsi2",
+      "old": "define_insn:one_cmplsi2",
+      "role": "insn"
+    },
+    {
+      "code": 294,
+      "new": "define_insn:*SETCAB",
+      "old": "define_insn:*SETCAB",
+      "role": "insn"
+    },
+    {
+      "code": 295,
+      "new": "define_insn:*SETCMB",
+      "old": "define_insn:*SETCMB",
+      "role": "insn"
+    },
+    {
+      "code": 296,
+      "new": "define_insn:*ORCx",
+      "old": "define_insn:*ORCx",
+      "role": "insn"
+    },
+    {
+      "code": 297,
+      "new": "define_insn:*ORCMI_reg",
+      "old": "define_insn:*ORCMI_reg",
+      "role": "insn"
+    },
+    {
+      "code": 298,
+      "new": "define_insn:*ORCMI_const_plus_reg",
+      "old": "define_insn:*ORCMI_const_plus_reg",
+      "role": "insn"
+    },
+    {
+      "code": 299,
+      "new": "define_insn:*ORCAB1",
+      "old": "define_insn:*ORCAB1",
+      "role": "insn"
+    },
+    {
+      "code": 300,
+      "new": "define_insn:*ORCAB2",
+      "old": "define_insn:*ORCAB2",
+      "role": "insn"
+    },
+    {
+      "code": 301,
+      "new": "define_insn:*ORCMB1",
+      "old": "define_insn:*ORCMB1",
+      "role": "insn"
+    },
+    {
+      "code": 302,
+      "new": "define_insn:*ORCMB2",
+      "old": "define_insn:*ORCMB2",
+      "role": "insn"
+    },
+    {
+      "code": 303,
+      "new": "define_insn:*ORCB",
+      "old": "define_insn:*ORCB",
+      "role": "insn"
+    },
+    {
+      "code": 304,
+      "new": "define_insn:*ORCBI_reg",
+      "old": "define_insn:*ORCBI_reg",
+      "role": "insn"
+    },
+    {
+      "code": 305,
+      "new": "define_insn:*ORCBI_const_plus_reg",
+      "old": "define_insn:*ORCBI_const_plus_reg",
+      "role": "insn"
+    },
+    {
+      "code": 306,
+      "new": "define_insn:*ORCMB1:2",
+      "old": "define_insn:*ORCMB1:2",
+      "role": "insn"
+    },
+    {
+      "code": 307,
+      "new": "define_insn:*ORCMB2:2",
+      "old": "define_insn:*ORCMB2:2",
+      "role": "insn"
+    },
+    {
+      "code": 308,
+      "new": "define_insn:addsf3",
+      "old": "define_insn:addsf3",
+      "role": "insn"
+    },
+    {
+      "code": 309,
+      "new": "define_insn:*FADRB1",
+      "old": "define_insn:*FADRB1",
+      "role": "insn"
+    },
+    {
+      "code": 310,
+      "new": "define_insn:*FADRB2",
+      "old": "define_insn:*FADRB2",
+      "role": "insn"
+    },
+    {
+      "code": 311,
+      "new": "define_insn:DFAD",
+      "old": "define_insn:DFAD",
+      "role": "insn"
+    },
+    {
+      "code": 312,
+      "new": "define_insn:*GFAD",
+      "old": "define_insn:*GFAD",
+      "role": "insn"
+    },
+    {
+      "code": 313,
+      "new": "define_insn:subsf3",
+      "old": "define_insn:subsf3",
+      "role": "insn"
+    },
+    {
+      "code": 314,
+      "new": "define_insn:*FSBRB",
+      "old": "define_insn:*FSBRB",
+      "role": "insn"
+    },
+    {
+      "code": 315,
+      "new": "define_insn:*DFSB",
+      "old": "define_insn:*DFSB",
+      "role": "insn"
+    },
+    {
+      "code": 316,
+      "new": "define_insn:*GFSB",
+      "old": "define_insn:*GFSB",
+      "role": "insn"
+    },
+    {
+      "code": 317,
+      "new": "define_insn:abssf2",
+      "old": "define_insn:abssf2",
+      "role": "insn"
+    },
+    {
+      "code": 318,
+      "new": "define_insn:*MOVMSsf",
+      "old": "define_insn:*MOVMSsf",
+      "role": "insn"
+    },
+    {
+      "code": 319,
+      "new": "define_insn:negsf2",
+      "old": "define_insn:negsf2",
+      "role": "insn"
+    },
+    {
+      "code": 320,
+      "new": "define_insn:*MOVNS:2",
+      "old": "define_insn:*MOVNS:2",
+      "role": "insn"
+    },
+    {
+      "code": 321,
+      "new": "define_insn:negdf2",
+      "old": "define_insn:negdf2",
+      "role": "insn"
+    },
+    {
+      "code": 322,
+      "new": "define_insn:mulsf3",
+      "old": "define_insn:mulsf3",
+      "role": "insn"
+    },
+    {
+      "code": 323,
+      "new": "define_insn:*FMPRB1",
+      "old": "define_insn:*FMPRB1",
+      "role": "insn"
+    },
+    {
+      "code": 324,
+      "new": "define_insn:*FMPRB2",
+      "old": "define_insn:*FMPRB2",
+      "role": "insn"
+    },
+    {
+      "code": 325,
+      "new": "define_insn:*DFMP",
+      "old": "define_insn:*DFMP",
+      "role": "insn"
+    },
+    {
+      "code": 326,
+      "new": "define_insn:*GFMP",
+      "old": "define_insn:*GFMP",
+      "role": "insn"
+    },
+    {
+      "code": 327,
+      "new": "define_insn:divsf3",
+      "old": "define_insn:divsf3",
+      "role": "insn"
+    },
+    {
+      "code": 328,
+      "new": "define_insn:*FDVRB2",
+      "old": "define_insn:*FDVRB2",
+      "role": "insn"
+    },
+    {
+      "code": 329,
+      "new": "define_insn:*DFDV",
+      "old": "define_insn:*DFDV",
+      "role": "insn"
+    },
+    {
+      "code": 330,
+      "new": "define_insn:*GFDV",
+      "old": "define_insn:*GFDV",
+      "role": "insn"
+    },
+    {
+      "code": 331,
+      "new": "define_insn:sqrtsf2",
+      "old": "define_insn:sqrtsf2",
+      "role": "insn"
+    },
+    {
+      "code": 332,
+      "new": "define_insn:*DSQRT",
+      "old": "define_insn:*DSQRT",
+      "role": "insn"
+    },
+    {
+      "code": 333,
+      "new": "define_insn:*GSQRT",
+      "old": "define_insn:*GSQRT",
+      "role": "insn"
+    },
+    {
+      "code": 334,
+      "new": "define_insn:FSC",
+      "old": "define_insn:FSC",
+      "role": "insn"
+    },
+    {
+      "code": 335,
+      "new": "define_insn:DFSC_KI10",
+      "old": "define_insn:DFSC_KI10",
+      "role": "insn"
+    },
+    {
+      "code": 336,
+      "new": "define_insn:*DFSC",
+      "old": "define_insn:*DFSC",
+      "role": "insn"
+    },
+    {
+      "code": 337,
+      "new": "define_insn:GFSC",
+      "old": "define_insn:GFSC",
+      "role": "insn"
+    },
+    {
+      "code": 338,
+      "new": "define_insn:*fix_truncsfsi2",
+      "old": "define_insn:*fix_truncsfsi2",
+      "role": "insn"
+    },
+    {
+      "code": 339,
+      "new": "define_insn:*DFIX",
+      "old": "define_insn:*DFIX",
+      "role": "insn"
+    },
+    {
+      "code": 340,
+      "new": "define_insn:*GFIX",
+      "old": "define_insn:*GFIX",
+      "role": "insn"
+    },
+    {
+      "code": 341,
+      "new": "define_insn:*DDFIX",
+      "old": "define_insn:*DDFIX",
+      "role": "insn"
+    },
+    {
+      "code": 342,
+      "new": "define_insn:*GDFIX",
+      "old": "define_insn:*GDFIX",
+      "role": "insn"
+    },
+    {
+      "code": 343,
+      "new": "define_insn:floatunsqisf2",
+      "old": "define_insn:floatunsqisf2",
+      "role": "insn"
+    },
+    {
+      "code": 344,
+      "new": "define_insn:floatunshisf2",
+      "old": "define_insn:floatunshisf2",
+      "role": "insn"
+    },
+    {
+      "code": 345,
+      "new": "define_insn:*floatsisf2",
+      "old": "define_insn:*floatsisf2",
+      "role": "insn"
+    },
+    {
+      "code": 346,
+      "new": "define_insn:*floatunssisf2_ki10",
+      "old": "define_insn:*floatunssisf2_ki10",
+      "role": "insn"
+    },
+    {
+      "code": 347,
+      "new": "define_insn:floatunsqidf2",
+      "old": "define_insn:floatunsqidf2",
+      "role": "insn"
+    },
+    {
+      "code": 348,
+      "new": "define_insn:floatunshidf2",
+      "old": "define_insn:floatunshidf2",
+      "role": "insn"
+    },
+    {
+      "code": 349,
+      "new": "define_insn:pdp10_normalize_dfloat",
+      "old": "define_insn:pdp10_normalize_dfloat",
+      "role": "insn"
+    },
+    {
+      "code": 350,
+      "new": "define_insn:*DFLTR",
+      "old": "define_insn:*DFLTR",
+      "role": "insn"
+    },
+    {
+      "code": 351,
+      "new": "define_insn:*GFLTR",
+      "old": "define_insn:*GFLTR",
+      "role": "insn"
+    },
+    {
+      "code": 352,
+      "new": "define_insn:*UDFLTR",
+      "old": "define_insn:*UDFLTR",
+      "role": "insn"
+    },
+    {
+      "code": 353,
+      "new": "define_insn:*UGFLTR",
+      "old": "define_insn:*UGFLTR",
+      "role": "insn"
+    },
+    {
+      "code": 354,
+      "new": "define_insn:*DDFLTR",
+      "old": "define_insn:*DDFLTR",
+      "role": "insn"
+    },
+    {
+      "code": 355,
+      "new": "define_insn:*DGFLTR",
+      "old": "define_insn:*DGFLTR",
+      "role": "insn"
+    },
+    {
+      "code": 356,
+      "new": "define_insn:*extendsfdf2",
+      "old": "define_insn:*extendsfdf2",
+      "role": "insn"
+    },
+    {
+      "code": 357,
+      "new": "define_insn:*GSNGL",
+      "old": "define_insn:*GSNGL",
+      "role": "insn"
+    },
+    {
+      "code": 358,
+      "new": "define_insn:*truncdfsf2",
+      "old": "define_insn:*truncdfsf2",
+      "role": "insn"
+    },
+    {
+      "code": 359,
+      "new": "define_insn:*GDBLE",
+      "old": "define_insn:*GDBLE",
+      "role": "insn"
+    },
+    {
+      "code": 360,
+      "new": "define_insn:*ADJBP_0",
+      "old": "define_insn:*ADJBP_0",
+      "role": "insn"
+    },
+    {
+      "code": 361,
+      "new": "define_insn:IBP",
+      "old": "define_insn:IBP",
+      "role": "insn"
+    },
+    {
+      "code": 362,
+      "new": "define_insn:*ADJBP_noKL10up_minus_one",
+      "old": "define_insn:*ADJBP_noKL10up_minus_one",
+      "role": "insn"
+    },
+    {
+      "code": 363,
+      "new": "define_insn:*ADJBP_noKL10up_const",
+      "old": "define_insn:*ADJBP_noKL10up_const",
+      "role": "insn"
+    },
+    {
+      "code": 364,
+      "new": "define_insn:*ADJBP_noKL10up_dynamic",
+      "old": "define_insn:*ADJBP_noKL10up_dynamic",
+      "role": "insn"
+    },
+    {
+      "code": 365,
+      "new": "define_insn:ADJBP",
+      "old": "define_insn:ADJBP",
+      "role": "insn"
+    },
+    {
+      "code": 366,
+      "new": "define_insn:MOVEI",
+      "old": "define_insn:MOVEI",
+      "role": "insn"
+    },
+    {
+      "code": 367,
+      "new": "define_insn:MOVSI",
+      "old": "define_insn:MOVSI",
+      "role": "insn"
+    },
+    {
+      "code": 368,
+      "new": "define_insn:HRRI",
+      "old": "define_insn:HRRI",
+      "role": "insn"
+    },
+    {
+      "code": 369,
+      "new": "define_insn:HRLI",
+      "old": "define_insn:HRLI",
+      "role": "insn"
+    },
+    {
+      "code": 370,
+      "new": "define_insn:ADDI",
+      "old": "define_insn:ADDI",
+      "role": "insn"
+    },
+    {
+      "code": 371,
+      "new": "define_insn:ashrsi3_pointer",
+      "old": "define_insn:ashrsi3_pointer",
+      "role": "insn"
+    },
+    {
+      "code": 372,
+      "new": "define_insn:ashlsi3_pointer",
+      "old": "define_insn:ashlsi3_pointer",
+      "role": "insn"
+    },
+    {
+      "code": 373,
+      "new": "define_insn:SUBBP",
+      "old": "define_insn:SUBBP",
+      "role": "insn"
+    },
+    {
+      "code": 374,
+      "new": "define_insn:nop",
+      "old": "define_insn:nop",
+      "role": "insn"
+    },
+    {
+      "code": 375,
+      "new": "define_insn:jump",
+      "old": "define_insn:jump",
+      "role": "insn"
+    },
+    {
+      "code": 376,
+      "new": "define_insn:*indirect_jump",
+      "old": "define_insn:*indirect_jump",
+      "role": "insn"
+    },
+    {
+      "code": 377,
+      "new": "define_insn:*call_reg",
+      "old": "define_insn:*call_reg",
+      "role": "insn"
+    },
+    {
+      "code": 378,
+      "new": "define_insn:*call_mem2",
+      "old": "define_insn:*call_mem2",
+      "role": "insn"
+    },
+    {
+      "code": 379,
+      "new": "define_insn:*call_symbol",
+      "old": "define_insn:*call_symbol",
+      "role": "insn"
+    },
+    {
+      "code": 380,
+      "new": "define_insn:*call_mem1",
+      "old": "define_insn:*call_mem1",
+      "role": "insn"
+    },
+    {
+      "code": 381,
+      "new": "define_insn:*call_value_reg",
+      "old": "define_insn:*call_value_reg",
+      "role": "insn"
+    },
+    {
+      "code": 382,
+      "new": "define_insn:*call_value_mem1",
+      "old": "define_insn:*call_value_mem1",
+      "role": "insn"
+    },
+    {
+      "code": 383,
+      "new": "define_insn:*call_value_mem2",
+      "old": "define_insn:*call_value_mem2",
+      "role": "insn"
+    },
+    {
+      "code": 384,
+      "new": "define_insn:*call_value_symbol",
+      "old": "define_insn:*call_value_symbol",
+      "role": "insn"
+    },
+    {
+      "code": 385,
+      "new": "define_insn:*call_value_mem3",
+      "old": "define_insn:*call_value_mem3",
+      "role": "insn"
+    },
+    {
+      "code": 386,
+      "new": "define_insn:*PUSHJ",
+      "old": "define_insn:*PUSHJ",
+      "role": "insn"
+    },
+    {
+      "code": 387,
+      "new": "define_insn:*casesi_tablejump",
+      "old": "define_insn:*casesi_tablejump",
+      "role": "insn"
+    },
+    {
+      "code": 388,
+      "new": "define_insn:test_and_skip",
+      "old": "define_insn:test_and_skip",
+      "role": "insn"
+    },
+    {
+      "code": 389,
+      "new": "define_insn:test_extract_skip",
+      "old": "define_insn:test_extract_skip",
+      "role": "insn"
+    },
+    {
+      "code": 390,
+      "new": "define_insn:TLZN",
+      "old": "define_insn:TLZN",
+      "role": "insn"
+    },
+    {
+      "code": 391,
+      "new": "define_insn:TLNE_TLZA_TLO",
+      "old": "define_insn:TLNE_TLZA_TLO",
+      "role": "insn"
+    },
+    {
+      "code": 392,
+      "new": "define_insn:cbranchsi",
+      "old": "define_insn:cbranchsi",
+      "role": "insn"
+    },
+    {
+      "code": 393,
+      "new": "define_insn:*CAI_reg",
+      "old": "define_insn:*CAI_reg",
+      "role": "insn"
+    },
+    {
+      "code": 394,
+      "new": "define_insn:*CAI_const_plus_reg",
+      "old": "define_insn:*CAI_const_plus_reg",
+      "role": "insn"
+    },
+    {
+      "code": 395,
+      "new": "define_insn:*cbranchsf",
+      "old": "define_insn:*cbranchsf",
+      "role": "insn"
+    },
+    {
+      "code": 396,
+      "new": "define_insn:*cbranchdf",
+      "old": "define_insn:*cbranchdf",
+      "role": "insn"
+    },
+    {
+      "code": 397,
+      "new": "define_insn:doloop_end",
+      "old": "define_insn:doloop_end",
+      "role": "insn"
+    },
+    {
+      "code": 398,
+      "new": "define_insn:decrement_and_branch_until_zero",
+      "old": "define_insn:decrement_and_branch_until_zero",
+      "role": "insn"
+    },
+    {
+      "code": 399,
+      "new": "define_insn:*AOJ",
+      "old": "define_insn:*AOJ",
+      "role": "insn"
+    },
+    {
+      "code": 400,
+      "new": "define_insn:*SOJA",
+      "old": "define_insn:*SOJA",
+      "role": "insn"
+    },
+    {
+      "code": 401,
+      "new": "define_insn:*AOJA",
+      "old": "define_insn:*AOJA",
+      "role": "insn"
+    },
+    {
+      "code": 402,
+      "new": "define_insn:*SOSx_and_move",
+      "old": "define_insn:*SOSx_and_move",
+      "role": "insn"
+    },
+    {
+      "code": 403,
+      "new": "define_insn:*AOSx_and_move",
+      "old": "define_insn:*AOSx_and_move",
+      "role": "insn"
+    },
+    {
+      "code": 404,
+      "new": "define_insn:JFFO_branch",
+      "old": "define_insn:JFFO_branch",
+      "role": "insn"
+    },
+    {
+      "code": 405,
+      "new": "define_insn:JFFO_ac1",
+      "old": "define_insn:JFFO_ac1",
+      "role": "insn"
+    },
+    {
+      "code": 406,
+      "new": "define_insn:JFFO",
+      "old": "define_insn:JFFO",
+      "role": "insn"
+    },
+    {
+      "code": 407,
+      "new": "define_insn:CMPBP",
+      "old": "define_insn:CMPBP",
+      "role": "insn"
+    },
+    {
+      "code": 408,
+      "new": "define_insn:POPJ",
+      "old": "define_insn:POPJ",
+      "role": "insn"
+    },
+    {
+      "code": 409,
+      "new": "define_insn:POPJ_17",
+      "old": "define_insn:POPJ_17",
+      "role": "insn"
+    },
+    {
+      "code": 410,
+      "new": "define_insn:*ADJSP_KL10up",
+      "old": "define_insn:*ADJSP_KL10up",
+      "role": "insn"
+    },
+    {
+      "code": 411,
+      "new": "define_insn:ADJSP_noKL10up_const",
+      "old": "define_insn:ADJSP_noKL10up_const",
+      "role": "insn"
+    },
+    {
+      "code": 412,
+      "new": "define_insn:ADJSP_noKL10up_reg",
+      "old": "define_insn:ADJSP_noKL10up_reg",
+      "role": "insn"
+    },
+    {
+      "code": 413,
+      "new": "define_insn:PUSH",
+      "old": "define_insn:PUSH",
+      "role": "insn"
+    },
+    {
+      "code": 414,
+      "new": "define_insn:*pushsi_combine",
+      "old": "define_insn:*pushsi_combine",
+      "role": "insn"
+    },
+    {
+      "code": 415,
+      "new": "define_insn:*pushsf_combine",
+      "old": "define_insn:*pushsf_combine",
+      "role": "insn"
+    },
+    {
+      "code": 416,
+      "new": "define_insn:POP",
+      "old": "define_insn:POP",
+      "role": "insn"
+    },
+    {
+      "code": 417,
+      "new": "define_insn:*combine_nop_shift_left_right",
+      "old": "define_insn:*combine_nop_shift_left_right",
+      "role": "insn"
+    },
+    {
+      "code": 418,
+      "new": "define_insn:*combine_shift_left_right",
+      "old": "define_insn:*combine_shift_left_right",
+      "role": "insn"
+    },
+    {
+      "code": 419,
+      "new": "define_insn:*combine_nop_shift_right_left",
+      "old": "define_insn:*combine_nop_shift_right_left",
+      "role": "insn"
+    },
+    {
+      "code": 420,
+      "new": "define_insn:*combine_shift_right_left",
+      "old": "define_insn:*combine_shift_right_left",
+      "role": "insn"
+    },
+    {
+      "code": 421,
+      "new": "define_insn:blockage",
+      "old": "define_insn:blockage",
+      "role": "insn"
+    },
+    {
+      "code": 422,
+      "new": "define_insn:*movqi_subreg",
+      "old": "define_insn:*movqi_subreg",
+      "role": "insn"
+    },
+    {
+      "code": 423,
+      "new": "define_insn:fcd29afc6b5da0b9",
+      "old": "define_insn:fcd29afc6b5da0b9",
+      "role": "insn"
+    },
+    {
+      "code": 424,
+      "new": "define_insn:d9f577314529c049",
+      "old": "define_insn:d9f577314529c049",
+      "role": "insn"
+    },
+    {
+      "code": 425,
+      "new": "define_insn:01fc8f2853e1a36c",
+      "old": "define_insn:01fc8f2853e1a36c",
+      "role": "insn"
+    },
+    {
+      "code": 426,
+      "new": "define_insn:9dc040d3854de33b",
+      "old": "define_insn:9dc040d3854de33b",
+      "role": "insn"
+    },
+    {
+      "code": 427,
+      "new": "define_insn:da8bd3badb4483bb",
+      "old": "define_insn:da8bd3badb4483bb",
+      "role": "insn"
+    },
+    {
+      "code": 428,
+      "new": "define_insn:b001e06cbff977f6",
+      "old": "define_insn:b001e06cbff977f6",
+      "role": "insn"
+    },
+    {
+      "code": 429,
+      "new": "define_insn:TSC",
+      "old": "define_insn:TSC",
+      "role": "insn"
+    },
+    {
+      "code": 430,
+      "new": "define_insn:f793fd0952104300",
+      "old": "define_insn:f793fd0952104300",
+      "role": "insn"
+    },
+    {
+      "code": 431,
+      "new": "define_insn:a44ba888ce8d7b36",
+      "old": "define_insn:a44ba888ce8d7b36",
+      "role": "insn"
+    },
+    {
+      "code": 432,
+      "new": "define_insn:04e0e3c48c04fc90",
+      "old": "define_insn:04e0e3c48c04fc90",
+      "role": "insn"
+    },
+    {
+      "code": 433,
+      "new": "define_peephole2:405df17d6cd5e96d",
+      "old": "define_peephole2:405df17d6cd5e96d",
+      "role": "define_peephole2"
+    },
+    {
+      "code": 434,
+      "new": "define_peephole2:db281cc6d0c9f12b",
+      "old": "define_peephole2:db281cc6d0c9f12b",
+      "role": "define_peephole2"
+    },
+    {
+      "code": 435,
+      "new": "define_peephole2:d06b949718aafbcc",
+      "old": "define_peephole2:d06b949718aafbcc",
+      "role": "define_peephole2"
+    },
+    {
+      "code": 436,
+      "new": "define_expand:movqi",
+      "old": "define_expand:movqi",
+      "role": "define_expand"
+    },
+    {
+      "code": 437,
+      "new": "define_expand:movhi",
+      "old": "define_expand:movhi",
+      "role": "define_expand"
+    },
+    {
+      "code": 438,
+      "new": "define_expand:extv",
+      "old": "define_expand:extv",
+      "role": "define_expand"
+    },
+    {
+      "code": 439,
+      "new": "define_expand:extzv",
+      "old": "define_expand:extzv",
+      "role": "define_expand"
+    },
+    {
+      "code": 440,
+      "new": "define_insn_and_split:*extzv_di_mem_low9",
+      "old": "define_insn_and_split:*extzv_di_mem_low9",
+      "role": "split"
+    },
+    {
+      "code": 441,
+      "new": "define_expand:insv",
+      "old": "define_expand:insv",
+      "role": "define_expand"
+    },
+    {
+      "code": 442,
+      "new": "define_expand:movsi",
+      "old": "define_expand:movsi",
+      "role": "define_expand"
+    },
+    {
+      "code": 443,
+      "new": "define_expand:movdi",
+      "old": "define_expand:movdi",
+      "role": "define_expand"
+    },
+    {
+      "code": 444,
+      "new": "define_expand:movti",
+      "old": "define_expand:movti",
+      "role": "define_expand"
+    },
+    {
+      "code": 445,
+      "new": "define_expand:movdf",
+      "old": "define_expand:movdf",
+      "role": "define_expand"
+    },
+    {
+      "code": 446,
+      "new": "define_expand:movstrsi",
+      "old": "define_expand:movstrsi",
+      "role": "define_expand"
+    },
+    {
+      "code": 447,
+      "new": "define_expand:clrstrsi",
+      "old": "define_expand:clrstrsi",
+      "role": "define_expand"
+    },
+    {
+      "code": 448,
+      "new": "define_expand:seq",
+      "old": "define_expand:seq",
+      "role": "define_expand"
+    },
+    {
+      "code": 449,
+      "new": "define_expand:sne",
+      "old": "define_expand:sne",
+      "role": "define_expand"
+    },
+    {
+      "code": 450,
+      "new": "define_expand:slt",
+      "old": "define_expand:slt",
+      "role": "define_expand"
+    },
+    {
+      "code": 451,
+      "new": "define_expand:sgt",
+      "old": "define_expand:sgt",
+      "role": "define_expand"
+    },
+    {
+      "code": 452,
+      "new": "define_expand:sle",
+      "old": "define_expand:sle",
+      "role": "define_expand"
+    },
+    {
+      "code": 453,
+      "new": "define_expand:sge",
+      "old": "define_expand:sge",
+      "role": "define_expand"
+    },
+    {
+      "code": 454,
+      "new": "define_expand:sltu",
+      "old": "define_expand:sltu",
+      "role": "define_expand"
+    },
+    {
+      "code": 455,
+      "new": "define_expand:sgtu",
+      "old": "define_expand:sgtu",
+      "role": "define_expand"
+    },
+    {
+      "code": 456,
+      "new": "define_expand:sleu",
+      "old": "define_expand:sleu",
+      "role": "define_expand"
+    },
+    {
+      "code": 457,
+      "new": "define_expand:sgeu",
+      "old": "define_expand:sgeu",
+      "role": "define_expand"
+    },
+    {
+      "code": 458,
+      "new": "define_expand:addsi3",
+      "old": "define_expand:addsi3",
+      "role": "define_expand"
+    },
+    {
+      "code": 459,
+      "new": "define_expand:adddi3",
+      "old": "define_expand:adddi3",
+      "role": "define_expand"
+    },
+    {
+      "code": 460,
+      "new": "define_expand:subsi3",
+      "old": "define_expand:subsi3",
+      "role": "define_expand"
+    },
+    {
+      "code": 461,
+      "new": "define_expand:subdi3",
+      "old": "define_expand:subdi3",
+      "role": "define_expand"
+    },
+    {
+      "code": 462,
+      "new": "define_expand:mulsi3",
+      "old": "define_expand:mulsi3",
+      "role": "define_expand"
+    },
+    {
+      "code": 463,
+      "new": "define_expand:mulsidi3",
+      "old": "define_expand:mulsidi3",
+      "role": "define_expand"
+    },
+    {
+      "code": 464,
+      "new": "define_expand:smulsi3_highpart",
+      "old": "define_expand:smulsi3_highpart",
+      "role": "define_expand"
+    },
+    {
+      "code": 465,
+      "new": "define_expand:muldi3",
+      "old": "define_expand:muldi3",
+      "role": "define_expand"
+    },
+    {
+      "code": 466,
+      "new": "define_expand:mulditi3",
+      "old": "define_expand:mulditi3",
+      "role": "define_expand"
+    },
+    {
+      "code": 467,
+      "new": "define_expand:divsi3",
+      "old": "define_expand:divsi3",
+      "role": "define_expand"
+    },
+    {
+      "code": 468,
+      "new": "define_expand:modsi3",
+      "old": "define_expand:modsi3",
+      "role": "define_expand"
+    },
+    {
+      "code": 469,
+      "new": "define_expand:_divmodsi4",
+      "old": "define_expand:_divmodsi4",
+      "role": "define_expand"
+    },
+    {
+      "code": 470,
+      "new": "define_expand:divmoddi4",
+      "old": "define_expand:divmoddi4",
+      "role": "define_expand"
+    },
+    {
+      "code": 471,
+      "new": "define_expand:udivmodsi4",
+      "old": "define_expand:udivmodsi4",
+      "role": "define_expand"
+    },
+    {
+      "code": 472,
+      "new": "define_expand:udivsi3",
+      "old": "define_expand:udivsi3",
+      "role": "define_expand"
+    },
+    {
+      "code": 473,
+      "new": "define_expand:umodsi3",
+      "old": "define_expand:umodsi3",
+      "role": "define_expand"
+    },
+    {
+      "code": 474,
+      "new": "define_expand:negdi2",
+      "old": "define_expand:negdi2",
+      "role": "define_expand"
+    },
+    {
+      "code": 475,
+      "new": "define_expand:umaxsi3",
+      "old": "define_expand:umaxsi3",
+      "role": "define_expand"
+    },
+    {
+      "code": 476,
+      "new": "define_expand:uminsi3",
+      "old": "define_expand:uminsi3",
+      "role": "define_expand"
+    },
+    {
+      "code": 477,
+      "new": "define_expand:ffssi2",
+      "old": "define_expand:ffssi2",
+      "role": "define_expand"
+    },
+    {
+      "code": 478,
+      "new": "define_expand:extendqisi2",
+      "old": "define_expand:extendqisi2",
+      "role": "define_expand"
+    },
+    {
+      "code": 479,
+      "new": "define_expand:truncdisi2",
+      "old": "define_expand:truncdisi2",
+      "role": "define_expand"
+    },
+    {
+      "code": 480,
+      "new": "define_expand:divdi3",
+      "old": "define_expand:divdi3",
+      "role": "define_expand"
+    },
+    {
+      "code": 481,
+      "new": "define_expand:ashlhi3",
+      "old": "define_expand:ashlhi3",
+      "role": "define_expand"
+    },
+    {
+      "code": 482,
+      "new": "define_expand:lshrhi3",
+      "old": "define_expand:lshrhi3",
+      "role": "define_expand"
+    },
+    {
+      "code": 483,
+      "new": "define_expand:ashrhi3",
+      "old": "define_expand:ashrhi3",
+      "role": "define_expand"
+    },
+    {
+      "code": 484,
+      "new": "define_expand:lshrsi3",
+      "old": "define_expand:lshrsi3",
+      "role": "define_expand"
+    },
+    {
+      "code": 485,
+      "new": "define_expand:lshrdi3",
+      "old": "define_expand:lshrdi3",
+      "role": "define_expand"
+    },
+    {
+      "code": 486,
+      "new": "define_expand:ashrsi3",
+      "old": "define_expand:ashrsi3",
+      "role": "define_expand"
+    },
+    {
+      "code": 487,
+      "new": "define_expand:ashldi3",
+      "old": "define_expand:ashldi3",
+      "role": "define_expand"
+    },
+    {
+      "code": 488,
+      "new": "define_expand:ashrdi3",
+      "old": "define_expand:ashrdi3",
+      "role": "define_expand"
+    },
+    {
+      "code": 489,
+      "new": "define_expand:rotrsi3",
+      "old": "define_expand:rotrsi3",
+      "role": "define_expand"
+    },
+    {
+      "code": 490,
+      "new": "define_expand:rotrdi3",
+      "old": "define_expand:rotrdi3",
+      "role": "define_expand"
+    },
+    {
+      "code": 491,
+      "new": "define_expand:andsi3",
+      "old": "define_expand:andsi3",
+      "role": "define_expand"
+    },
+    {
+      "code": 492,
+      "new": "define_expand:adddf3",
+      "old": "define_expand:adddf3",
+      "role": "define_expand"
+    },
+    {
+      "code": 493,
+      "new": "define_expand:subdf3",
+      "old": "define_expand:subdf3",
+      "role": "define_expand"
+    },
+    {
+      "code": 494,
+      "new": "define_expand:muldf3",
+      "old": "define_expand:muldf3",
+      "role": "define_expand"
+    },
+    {
+      "code": 495,
+      "new": "define_expand:divdf3",
+      "old": "define_expand:divdf3",
+      "role": "define_expand"
+    },
+    {
+      "code": 496,
+      "new": "define_expand:sqrtdf2",
+      "old": "define_expand:sqrtdf2",
+      "role": "define_expand"
+    },
+    {
+      "code": 497,
+      "new": "define_expand:DFSC",
+      "old": "define_expand:DFSC",
+      "role": "define_expand"
+    },
+    {
+      "code": 498,
+      "new": "define_expand:fix_truncsfsi2",
+      "old": "define_expand:fix_truncsfsi2",
+      "role": "define_expand"
+    },
+    {
+      "code": 499,
+      "new": "define_expand:fixuns_truncsfsi2",
+      "old": "define_expand:fixuns_truncsfsi2",
+      "role": "define_expand"
+    },
+    {
+      "code": 500,
+      "new": "define_expand:fix_truncdfsi2",
+      "old": "define_expand:fix_truncdfsi2",
+      "role": "define_expand"
+    },
+    {
+      "code": 501,
+      "new": "define_expand:fix_truncdfdi2",
+      "old": "define_expand:fix_truncdfdi2",
+      "role": "define_expand"
+    },
+    {
+      "code": 502,
+      "new": "define_expand:floatsisf2",
+      "old": "define_expand:floatsisf2",
+      "role": "define_expand"
+    },
+    {
+      "code": 503,
+      "new": "define_expand:floatunssisf2",
+      "old": "define_expand:floatunssisf2",
+      "role": "define_expand"
+    },
+    {
+      "code": 504,
+      "new": "define_expand:floatunsdisf2",
+      "old": "define_expand:floatunsdisf2",
+      "role": "define_expand"
+    },
+    {
+      "code": 505,
+      "new": "define_expand:floatunsdidf2",
+      "old": "define_expand:floatunsdidf2",
+      "role": "define_expand"
+    },
+    {
+      "code": 506,
+      "new": "define_expand:floatsidf2",
+      "old": "define_expand:floatsidf2",
+      "role": "define_expand"
+    },
+    {
+      "code": 507,
+      "new": "define_expand:floatunssidf2",
+      "old": "define_expand:floatunssidf2",
+      "role": "define_expand"
+    },
+    {
+      "code": 508,
+      "new": "define_expand:floatdidf2",
+      "old": "define_expand:floatdidf2",
+      "role": "define_expand"
+    },
+    {
+      "code": 509,
+      "new": "define_expand:extendsfdf2",
+      "old": "define_expand:extendsfdf2",
+      "role": "define_expand"
+    },
+    {
+      "code": 510,
+      "new": "define_expand:truncdfsf2",
+      "old": "define_expand:truncdfsf2",
+      "role": "define_expand"
+    },
+    {
+      "code": 511,
+      "new": "define_expand:indirect_jump",
+      "old": "define_expand:indirect_jump",
+      "role": "define_expand"
+    },
+    {
+      "code": 512,
+      "new": "define_expand:call",
+      "old": "define_expand:call",
+      "role": "define_expand"
+    },
+    {
+      "code": 513,
+      "new": "define_expand:call_value",
+      "old": "define_expand:call_value",
+      "role": "define_expand"
+    },
+    {
+      "code": 514,
+      "new": "define_expand:untyped_call",
+      "old": "define_expand:untyped_call",
+      "role": "define_expand"
+    },
+    {
+      "code": 515,
+      "new": "define_expand:casesi",
+      "old": "define_expand:casesi",
+      "role": "define_expand"
+    },
+    {
+      "code": 516,
+      "new": "define_expand:cmpsi",
+      "old": "define_expand:cmpsi",
+      "role": "define_expand"
+    },
+    {
+      "code": 517,
+      "new": "define_expand:cmpsf",
+      "old": "define_expand:cmpsf",
+      "role": "define_expand"
+    },
+    {
+      "code": 518,
+      "new": "define_expand:cmpdf",
+      "old": "define_expand:cmpdf",
+      "role": "define_expand"
+    },
+    {
+      "code": 519,
+      "new": "define_expand:bne",
+      "old": "define_expand:bne",
+      "role": "define_expand"
+    },
+    {
+      "code": 520,
+      "new": "define_expand:beq",
+      "old": "define_expand:beq",
+      "role": "define_expand"
+    },
+    {
+      "code": 521,
+      "new": "define_expand:bge",
+      "old": "define_expand:bge",
+      "role": "define_expand"
+    },
+    {
+      "code": 522,
+      "new": "define_expand:bgt",
+      "old": "define_expand:bgt",
+      "role": "define_expand"
+    },
+    {
+      "code": 523,
+      "new": "define_expand:ble",
+      "old": "define_expand:ble",
+      "role": "define_expand"
+    },
+    {
+      "code": 524,
+      "new": "define_expand:blt",
+      "old": "define_expand:blt",
+      "role": "define_expand"
+    },
+    {
+      "code": 525,
+      "new": "define_expand:bgeu",
+      "old": "define_expand:bgeu",
+      "role": "define_expand"
+    },
+    {
+      "code": 526,
+      "new": "define_expand:bgtu",
+      "old": "define_expand:bgtu",
+      "role": "define_expand"
+    },
+    {
+      "code": 527,
+      "new": "define_expand:bleu",
+      "old": "define_expand:bleu",
+      "role": "define_expand"
+    },
+    {
+      "code": 528,
+      "new": "define_expand:bltu",
+      "old": "define_expand:bltu",
+      "role": "define_expand"
+    },
+    {
+      "code": 529,
+      "new": "define_expand:prologue",
+      "old": "define_expand:prologue",
+      "role": "define_expand"
+    },
+    {
+      "code": 530,
+      "new": "define_expand:epilogue",
+      "old": "define_expand:epilogue",
+      "role": "define_expand"
+    },
+    {
+      "code": 531,
+      "new": "define_expand:sibcall_epilogue",
+      "old": "define_expand:sibcall_epilogue",
+      "role": "define_expand"
+    },
+    {
+      "code": 532,
+      "new": "define_expand:allocate_stack",
+      "old": "define_expand:allocate_stack",
+      "role": "define_expand"
+    },
+    {
+      "code": 533,
+      "new": "define_expand:ADJSP",
+      "old": "define_expand:ADJSP",
+      "role": "define_expand"
+    },
+    {
+      "code": 534,
+      "new": "define_peephole2:859917304f195068",
+      "old": "define_peephole2:859917304f195068",
+      "role": "define_peephole2"
+    },
+    {
+      "code": 535,
+      "new": "define_peephole2:7f7213bd8e62a957",
+      "old": "define_peephole2:7f7213bd8e62a957",
+      "role": "define_peephole2"
+    },
+    {
+      "code": 536,
+      "new": "define_peephole2:4d6eb455d45bc4e3",
+      "old": "define_peephole2:dbf406304825a6f0",
+      "role": "define_peephole2"
+    },
+    {
+      "code": 537,
+      "new": "define_peephole2:767084a44e8eaf8f",
+      "old": "define_peephole2:3338675a0457160d",
+      "role": "define_peephole2"
+    },
+    {
+      "code": 538,
+      "new": "define_peephole2:3eea1d44f7e57349",
+      "old": "define_peephole2:02c1aab2042e3c14",
+      "role": "define_peephole2"
+    },
+    {
+      "code": 539,
+      "new": "define_peephole2:792d3d5352e07710",
+      "old": "define_peephole2:4dd97b793d1d39c7",
+      "role": "define_peephole2"
+    },
+    {
+      "code": 540,
+      "new": "define_peephole2:138cfefe9243ae14",
+      "old": "define_peephole2:138cfefe9243ae14",
+      "role": "define_peephole2"
+    },
+    {
+      "code": 541,
+      "new": "define_peephole2:9b4c8215e584e73c",
+      "old": "define_peephole2:9b4c8215e584e73c",
+      "role": "define_peephole2"
+    },
+    {
+      "code": 542,
+      "new": "define_peephole2:e81dbe1dfecb6856",
+      "old": "define_peephole2:e81dbe1dfecb6856",
+      "role": "define_peephole2"
+    },
+    {
+      "code": 543,
+      "new": "define_peephole2:ec5a799a78eb5ffb",
+      "old": "define_peephole2:ec5a799a78eb5ffb",
+      "role": "define_peephole2"
+    },
+    {
+      "code": 544,
+      "new": "define_peephole2:dd90fd43aa8c882c",
+      "old": "define_peephole2:dd90fd43aa8c882c",
+      "role": "define_peephole2"
+    },
+    {
+      "code": 545,
+      "new": "define_peephole2:85558f49ddee89f0",
+      "old": "define_peephole2:85558f49ddee89f0",
+      "role": "define_peephole2"
+    },
+    {
+      "code": 546,
+      "new": "define_peephole2:052a5e87c09752ef",
+      "old": "define_peephole2:052a5e87c09752ef",
+      "role": "define_peephole2"
+    },
+    {
+      "code": 547,
+      "new": "define_peephole2:744b8700b335b75b",
+      "old": "define_peephole2:744b8700b335b75b",
+      "role": "define_peephole2"
+    },
+    {
+      "code": 548,
+      "new": "define_peephole2:485d2ffba601f396",
+      "old": "define_peephole2:485d2ffba601f396",
+      "role": "define_peephole2"
+    },
+    {
+      "code": 549,
+      "new": "define_peephole2:dff5bab0a6844763",
+      "old": "define_peephole2:dff5bab0a6844763",
+      "role": "define_peephole2"
+    },
+    {
+      "code": 550,
+      "new": "define_peephole:822672bf64bc30ce",
+      "old": "define_peephole:822672bf64bc30ce",
+      "role": "define_peephole"
+    },
+    {
+      "code": 551,
+      "new": "define_peephole:d175992184c6db6f",
+      "old": "define_peephole:d175992184c6db6f",
+      "role": "define_peephole"
+    },
+    {
+      "code": 552,
+      "new": "define_peephole:0069fa78efbfd322",
+      "old": "define_peephole:0069fa78efbfd322",
+      "role": "define_peephole"
+    },
+    {
+      "code": 553,
+      "new": "define_peephole:d6aacaa97984fdd9",
+      "old": "define_peephole:d6aacaa97984fdd9",
+      "role": "define_peephole"
+    },
+    {
+      "code": 554,
+      "new": "define_peephole2:ae3d7ec656c3ace3",
+      "old": "define_peephole2:ae3d7ec656c3ace3",
+      "role": "define_peephole2"
+    },
+    {
+      "code": 555,
+      "new": "define_peephole2:96cb1287add4ab5d",
+      "old": "define_peephole2:96cb1287add4ab5d",
+      "role": "define_peephole2"
+    },
+    {
+      "code": 556,
+      "new": "define_peephole2:c9827c71e053fa1d",
+      "old": "define_peephole2:c9827c71e053fa1d",
+      "role": "define_peephole2"
+    },
+    {
+      "code": 557,
+      "new": "define_peephole2:6b80a422d0bb762b",
+      "old": "define_peephole2:6b80a422d0bb762b",
+      "role": "define_peephole2"
+    },
+    {
+      "code": 558,
+      "new": "define_peephole2:8e70db3421bebad5",
+      "old": "define_peephole2:8e70db3421bebad5",
+      "role": "define_peephole2"
+    },
+    {
+      "code": 559,
+      "new": "define_peephole:32dc8f4abd7dcb2f",
+      "old": "define_peephole:32dc8f4abd7dcb2f",
+      "role": "define_peephole"
+    },
+    {
+      "code": 560,
+      "new": "define_peephole2:f1ea0d8e245c40cf",
+      "old": "define_peephole2:f1ea0d8e245c40cf",
+      "role": "define_peephole2"
+    },
+    {
+      "code": 561,
+      "new": "define_peephole:5c7eeed753c257db",
+      "old": "define_peephole:5c7eeed753c257db",
+      "role": "define_peephole"
+    }
+  ],
+  "deployment_ready": false,
+  "dynamic_paths": 189,
+  "generated_codes_sha256": "6d1676bd3b2bf9e2d828ca9ed27be8de481e34a7d10cf6c281162a88128024a0",
+  "generated_emit_sha256": "8a7098d84fb8da4a280c19d22f238082bdbf8a887122710e897222377dc012db",
+  "generated_output_sha256": "8275afacb44b1c7ff76f1ac7c31d7ae5cf96b5e88f2738a3f716675cb923ab25",
+  "generated_recog_sha256": "a88ee827d65fd7ce09336fa28cb8030ae94a7d274fc1128d4863dc4d35d385e7",
+  "halfword_result_sha256": "de4daf3b934907036deed805d37e0a6654e9dc35b99446b2a547b29067e68b4f",
+  "helper_source": "/* Literal halfword construction must not confuse an encoded byte\n   pointer or global address with a local word address.  Symbolic\n   addends use the signed local displacement printer; accept only\n   nonnegative, representable addends in that domain.  An adjacent\n   pair additionally requires the next displacement to fit.  */\nint\npdp10_halfword_constant_v139 (x, adjacent)\n     rtx x;\n     int adjacent;\n{\n  HOST_WIDE_INT value;\n\n  if (GET_CODE (x) == CONST_INT)\n    {\n      value = INTVAL (x);\n      return value >= 0 && value <= 0777777 - adjacent;\n    }\n\n  if (TARGET_EXTENDED)\n    return 0;\n\n  if (GET_CODE (x) == SYMBOL_REF || GET_CODE (x) == LABEL_REF)\n    return 1;\n\n  if (GET_CODE (x) == CONST)\n    {\n      rtx expr = XEXP (x, 0);\n      if (GET_CODE (expr) == PLUS\n          && (GET_CODE (XEXP (expr, 0)) == SYMBOL_REF\n              || GET_CODE (XEXP (expr, 0)) == LABEL_REF)\n          && GET_CODE (XEXP (expr, 1)) == CONST_INT)\n        {\n          value = INTVAL (XEXP (expr, 1));\n          return value >= 0 && value <= 0377777 - adjacent;\n        }\n    }\n\n  return 0;\n}\n\n",
+  "negative_controls": {
+    "missing-guard-536": "missing required guard/action at code 536",
+    "missing-guard-537": "missing required guard/action at code 537",
+    "missing-guard-539": "missing required guard/action at code 539",
+    "missing-survivor": "unexpected definition IDs"
+  },
+  "old_prototypes_sha256": "f699aebfd089e62a03d990387cb71b9f9607ef87f1b0e226983e847cd947f45c",
+  "parents": {
+    "PDP6-GCC-MD-INVENTORY-20261204-V138.json": "488782144b781eaad852ccbf6cdc5a81e3093374a75a72d3d15dc9736476771e",
+    "PDP6-GCC-SCALAR-STORE-REBASE-20261204-V138.json": "8c9ad2631cc69f7690939159064f0cbff002db328cc96ec8f18aa5532b59cd3e"
+  },
+  "profile_states": 64,
+  "refreshed_md_sha256": "2d6b64576e24f2453a742dd2e325c30c83a4bf927a261ec8df8f0add551eaede",
+  "remaining_lowering_roots": [],
+  "reviewed_lowering_roots": [
+    "define_expand:ADJSP",
+    "define_expand:DFSC",
+    "define_expand:adddi3",
+    "define_expand:addsi3",
+    "define_expand:allocate_stack",
+    "define_expand:andsi3",
+    "define_expand:ashldi3",
+    "define_expand:ashlhi3",
+    "define_expand:ashrdi3",
+    "define_expand:ashrhi3",
+    "define_expand:ashrsi3",
+    "define_expand:beq",
+    "define_expand:bge",
+    "define_expand:bgeu",
+    "define_expand:bgt",
+    "define_expand:bgtu",
+    "define_expand:ble",
+    "define_expand:bleu",
+    "define_expand:blt",
+    "define_expand:bltu",
+    "define_expand:bne",
+    "define_expand:call",
+    "define_expand:call_value",
+    "define_expand:casesi",
+    "define_expand:clrstrsi",
+    "define_expand:cmpdf",
+    "define_expand:cmpsf",
+    "define_expand:cmpsi",
+    "define_expand:divdi3",
+    "define_expand:divsi3",
+    "define_expand:epilogue",
+    "define_expand:extendqisi2",
+    "define_expand:extendsfdf2",
+    "define_expand:extv",
+    "define_expand:extzv",
+    "define_expand:fix_truncsfsi2",
+    "define_expand:fixuns_truncsfsi2",
+    "define_expand:floatsisf2",
+    "define_expand:floatunsdidf2",
+    "define_expand:floatunsdisf2",
+    "define_expand:floatunssidf2",
+    "define_expand:floatunssisf2",
+    "define_expand:indirect_jump",
+    "define_expand:insv",
+    "define_expand:lshrdi3",
+    "define_expand:lshrhi3",
+    "define_expand:lshrsi3",
+    "define_expand:modsi3",
+    "define_expand:movdf",
+    "define_expand:movdi",
+    "define_expand:movhi",
+    "define_expand:movqi",
+    "define_expand:movsi",
+    "define_expand:movstrsi",
+    "define_expand:muldi3",
+    "define_expand:mulsi3",
+    "define_expand:mulsidi3",
+    "define_expand:negdi2",
+    "define_expand:prologue",
+    "define_expand:rotrdi3",
+    "define_expand:rotrsi3",
+    "define_expand:seq",
+    "define_expand:sge",
+    "define_expand:sgeu",
+    "define_expand:sgt",
+    "define_expand:sgtu",
+    "define_expand:sibcall_epilogue",
+    "define_expand:sle",
+    "define_expand:sleu",
+    "define_expand:slt",
+    "define_expand:sltu",
+    "define_expand:sne",
+    "define_expand:subdi3",
+    "define_expand:subsi3",
+    "define_expand:truncdfsf2",
+    "define_expand:truncdisi2",
+    "define_expand:udivmodsi4",
+    "define_expand:udivsi3",
+    "define_expand:umaxsi3",
+    "define_expand:uminsi3",
+    "define_expand:umodsi3",
+    "define_expand:untyped_call",
+    "define_insn_and_split:*extzv_di_mem_low9/split",
+    "define_peephole2:052a5e87c09752ef",
+    "define_peephole2:3eea1d44f7e57349",
+    "define_peephole2:405df17d6cd5e96d",
+    "define_peephole2:485d2ffba601f396",
+    "define_peephole2:4d6eb455d45bc4e3",
+    "define_peephole2:6b80a422d0bb762b",
+    "define_peephole2:744b8700b335b75b",
+    "define_peephole2:767084a44e8eaf8f",
+    "define_peephole2:792d3d5352e07710",
+    "define_peephole2:7f7213bd8e62a957",
+    "define_peephole2:85558f49ddee89f0",
+    "define_peephole2:859917304f195068",
+    "define_peephole2:8e70db3421bebad5",
+    "define_peephole2:96cb1287add4ab5d",
+    "define_peephole2:9b4c8215e584e73c",
+    "define_peephole2:ae3d7ec656c3ace3",
+    "define_peephole2:c9827c71e053fa1d",
+    "define_peephole2:d06b949718aafbcc",
+    "define_peephole2:db281cc6d0c9f12b",
+    "define_peephole2:dff5bab0a6844763",
+    "define_peephole2:f1ea0d8e245c40cf"
+  ],
+  "reviewed_output_paths": 576,
+  "schema": "gcc-pdp6-assignment-combine-rebase-v139",
+  "source_complete": false,
+  "source_sha256": {
+    "gcc/config/pdp10/none.h": "acdc31edae47e6f6167382a16b734bf2d837470eb49a2afc06c491365d9197bc",
+    "gcc/config/pdp10/pdp10-cpu-names-v71.h": "1bc11b6eb190d5733240f121a2d12297a6582fd818f3e64210252660d6eeaeca",
+    "gcc/config/pdp10/pdp10-protos.h": "1eadba20596cb80f7fcd0b175220fc98de21ae311452d12e1503b67ca95fcf4c",
+    "gcc/config/pdp10/pdp10.c": "5bc7b383abf279efd604156f248e23afbd1ebf299642cd99e37a7901a51c6c09",
+    "gcc/config/pdp10/pdp10.h": "6e6231cbddd2a248b13237f3b65beb5133165ba23346c1847457b9f4607b1f50",
+    "gcc/config/pdp10/pdp10.md": "f2dd2e2b1b9a8dc0cac19d99ae1d2f877f35a060bc0951879e0f7d6381eb56c2",
+    "gcc/gcc.c": "260c2e9d8edd758aa9050b101bcb58d0b71b0cdc7bc4ccb8bb0668e15531c791",
+    "gcc/gencodes.c": "8bdbbbcbb810964947fb15b87823cabd889b85d6335a78fc42c275d7cca6bf5e",
+    "gcc/genoutput.c": "cde225a83c47fb05805ae93a59e0db27395ca4f30acb5b74b6280d5b3afc2e85",
+    "gcc/gensupport.c": "f3f22a9a247d2770f8717e8b5eb640a97db33640e12b95cbca69c6b4fec3f6e2",
+    "gcc/read-rtl.c": "5f58ff0680f2a8cc8472a7c62a5853fea49612506e6c600d799ec05f1514e1e4"
+  },
+  "static_paths": 387,
+  "test_result_sha256": "8f7d0640d0a51ac46d54fabf3d34452a040d22d079d81a9ed5d4952b45c5b166",
+  "tool_sha256": "49d5014bb34676d123f55821d9959e6f06f51fd2875d19069bc66847f53d79e6",
+  "unchanged_definitions": 562,
+  "unchanged_dynamic_bodies": 132,
+  "unchanged_lowering_bodies": 120
+}

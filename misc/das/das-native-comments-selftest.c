@@ -31,7 +31,7 @@ static int expect_line(struct das_char_reader *reader, const char *want)
 {
     char line[96];
 
-    if (das_read_line(reader, line, sizeof(line)) != DAS_INPUT_OK)
+    if (das_read_line(reader, line, sizeof(line), 0) != DAS_INPUT_OK)
         return 1;
     return same_text(line, want) ? 0 : 1;
 }
@@ -88,7 +88,7 @@ int main(void)
         return 12;
     if (expect_line(&reader, " DONE") != 0)
         return 13;
-    if (das_read_line(&reader, line, sizeof(line)) != DAS_INPUT_EOF)
+    if (das_read_line(&reader, line, sizeof(line), 0) != DAS_INPUT_EOF)
         return 14;
     if ((reader.cstate & DAS_CSTATE_COMMENT) != 0U)
         return 15;
@@ -98,7 +98,7 @@ int main(void)
     reader.cstate = 0U;
     if (expect_line(&reader, "MOVEI 1,1  ") != 0)
         return 16;
-    if (das_read_line(&reader, line, sizeof(line)) != DAS_INPUT_EOF)
+    if (das_read_line(&reader, line, sizeof(line), 0) != DAS_INPUT_EOF)
         return 17;
     if ((reader.cstate & DAS_CSTATE_COMMENT) == 0U)
         return 18;

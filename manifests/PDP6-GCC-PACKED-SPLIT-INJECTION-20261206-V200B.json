@@ -1,0 +1,1877 @@
+{
+  "candidate_cases": 24,
+  "cc1_sha256": {
+    "candidate": "6594dfe77bf83d6e9144a08e5270cc6304c5b9faec4f9eda9ab796a39e275155",
+    "old": "4d041b003e170c12fdee43cb9196cf5edd766048c7e7caf4582dbc7f7deb0c24"
+  },
+  "gdb_sha256": "06cfa0308098634ea4895fe04f05da432bc5b24480caf02a4f1e2935ca6e4c0a",
+  "guest_runs": 26,
+  "natural_producer_proven": false,
+  "parent_sha256": "9a92ff147599b42ffbaf2d0d6010d7270479e0344a0bdc6fab5977bebd01fadc",
+  "rows": [
+    {
+      "aap_log_sha256": "663c87f47d27c964e8a4a00b52c92793b8dee7b7c8973e9c040a8ef4f5ba2142",
+      "arch": "base",
+      "artifacts": {
+        "gdb.log": "0c40897c5895d0f1ab5fd73476c8389e9f14a80ea10293aa2fa894f5a3304419",
+        "inject.gdb": "e3585de1d1013b85ec0f92150c5c693f2b5c5b6ace535233a66d7327dbef14af",
+        "oracle.c": "18b8e9f82052c806a11d4d36ff3571461af71adae49fe0595f207d1fe43b3353",
+        "oracle.dobj": "13e9e70e189bae358b5c4abb40e932d9745e501261ff2399a9a328ea70b78830",
+        "oracle.s": "226ccfa5cb65b02bcbd6df086b72c40467ab06057a135b1a06f5cdc0b7371c5c",
+        "probe.c": "ac591a683d2e0b4997299144d9bb242eee348490313588b8b416c5eb55403094",
+        "probe.dobj": "1b13958c6be7d7edb8049e4a07afab71708705cab160cbb6667a8429c1ded5bf",
+        "probe.s": "6c9c980a5e494a0a5c493ae0a7dc107be82632d9b0f72d8b8a875461c04fb1e2"
+      },
+      "bits": 71,
+      "cases": [
+        [
+          9,
+          0,
+          "nested"
+        ],
+        [
+          9,
+          -1,
+          "nested"
+        ],
+        [
+          9,
+          1,
+          "nested"
+        ],
+        [
+          9,
+          -262143,
+          "nested"
+        ],
+        [
+          9,
+          262143,
+          "nested"
+        ],
+        [
+          9,
+          -131072,
+          "nested"
+        ],
+        [
+          9,
+          131072,
+          "nested"
+        ],
+        [
+          18,
+          0,
+          "nested"
+        ],
+        [
+          18,
+          -1,
+          "nested"
+        ],
+        [
+          18,
+          1,
+          "nested"
+        ],
+        [
+          18,
+          -262143,
+          "nested"
+        ],
+        [
+          18,
+          262143,
+          "nested"
+        ],
+        [
+          18,
+          -131072,
+          "nested"
+        ],
+        [
+          18,
+          131072,
+          "nested"
+        ],
+        [
+          27,
+          0,
+          "nested"
+        ],
+        [
+          27,
+          -1,
+          "nested"
+        ],
+        [
+          27,
+          1,
+          "nested"
+        ],
+        [
+          27,
+          -262143,
+          "nested"
+        ],
+        [
+          27,
+          262143,
+          "nested"
+        ],
+        [
+          27,
+          -131072,
+          "nested"
+        ],
+        [
+          27,
+          131072,
+          "nested"
+        ],
+        [
+          9,
+          0,
+          "direct"
+        ],
+        [
+          18,
+          0,
+          "direct"
+        ],
+        [
+          27,
+          0,
+          "direct"
+        ]
+      ],
+      "expected": [
+        0,
+        0
+      ],
+      "image_sha256": "8cb814e99b8761fef8b013a36900d9c8afffe540df06c96b144e5ad189aab89d",
+      "map_sha256": "3b0c31e55661651ed4551f621fc71fed2b3e278afddb17065972c71479234fe1",
+      "opt": "O0",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "e6dc9a1feac6b98a8ed270b93668cc1956e12e9158df07c759532a636ed58e17",
+      "version": "candidate"
+    },
+    {
+      "aap_log_sha256": "3833c1a666df4545475829a23315ef4b575b5aef1e3fa68278a6e3b5a9a3f244",
+      "arch": "base",
+      "artifacts": {
+        "gdb.log": "2455dae504056355d7e4aa76b938b307536b87602cd046fc4e031701682fbe20",
+        "inject.gdb": "ee2ede44fa94e45d35cc22a6e6e4d3ec80e96ca5cd5198a0c23e7f3299c9c683",
+        "oracle.c": "18b8e9f82052c806a11d4d36ff3571461af71adae49fe0595f207d1fe43b3353",
+        "oracle.dobj": "b490a8dbfe0d79b3378ca04eabd030938aa7f3fba0033f5e1f80cdbe674fa4f6",
+        "oracle.s": "ec5510912b1273372e243106e43ca0d4fa9b15b01d027d6ac6fcbcfb2bba8234",
+        "probe.c": "ac591a683d2e0b4997299144d9bb242eee348490313588b8b416c5eb55403094",
+        "probe.dobj": "434a0782d9eb3c58c3b7d561fd746b4856ad8be5633a87041f2a8f4e61aee482",
+        "probe.s": "e45de36b0cdb8308cddb61827a7eba259638672fe6c3bdeb06f65446f91c986e"
+      },
+      "bits": 71,
+      "cases": [
+        [
+          9,
+          0,
+          "nested"
+        ],
+        [
+          9,
+          -1,
+          "nested"
+        ],
+        [
+          9,
+          1,
+          "nested"
+        ],
+        [
+          9,
+          -262143,
+          "nested"
+        ],
+        [
+          9,
+          262143,
+          "nested"
+        ],
+        [
+          9,
+          -131072,
+          "nested"
+        ],
+        [
+          9,
+          131072,
+          "nested"
+        ],
+        [
+          18,
+          0,
+          "nested"
+        ],
+        [
+          18,
+          -1,
+          "nested"
+        ],
+        [
+          18,
+          1,
+          "nested"
+        ],
+        [
+          18,
+          -262143,
+          "nested"
+        ],
+        [
+          18,
+          262143,
+          "nested"
+        ],
+        [
+          18,
+          -131072,
+          "nested"
+        ],
+        [
+          18,
+          131072,
+          "nested"
+        ],
+        [
+          27,
+          0,
+          "nested"
+        ],
+        [
+          27,
+          -1,
+          "nested"
+        ],
+        [
+          27,
+          1,
+          "nested"
+        ],
+        [
+          27,
+          -262143,
+          "nested"
+        ],
+        [
+          27,
+          262143,
+          "nested"
+        ],
+        [
+          27,
+          -131072,
+          "nested"
+        ],
+        [
+          27,
+          131072,
+          "nested"
+        ],
+        [
+          9,
+          0,
+          "direct"
+        ],
+        [
+          18,
+          0,
+          "direct"
+        ],
+        [
+          27,
+          0,
+          "direct"
+        ]
+      ],
+      "expected": [
+        0,
+        0
+      ],
+      "image_sha256": "21d872de1f82e9957ffe58d3b3ddf38d4eb7ecfc742ff5b34cf5fccb550d195b",
+      "map_sha256": "9ccd5668939165e3f3e28d7417b64f7f089935490384d4c9b0c7815f23ebd449",
+      "opt": "O2",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "ff95efd942cd8e23f4d86bf694ac370e82d10082fcd7858f675907e556574da6",
+      "version": "candidate"
+    },
+    {
+      "aap_log_sha256": "e4650b76b2c892337cfa57d543092b898daab2f8576b70d3cf8b55411e339be9",
+      "arch": "base",
+      "artifacts": {
+        "gdb.log": "8eb4c893d6dff6b777a04d843b4ab7f538367c10626c19675493b7249bbad343",
+        "inject.gdb": "976382cf2415dcaef02b636b0fc514d93e68dd61b595f6e44f60cf98c4096ff7",
+        "oracle.c": "18b8e9f82052c806a11d4d36ff3571461af71adae49fe0595f207d1fe43b3353",
+        "oracle.dobj": "82b7a31674fbe7ffaefa5ec7c4b5ebdf51e8fea242af3e11cc8c3e7ec0319b0d",
+        "oracle.s": "157404705edf71c0ecb16d4e67e4bb361e219dfdc2e5fade38849d87fbd6ed77",
+        "probe.c": "ac591a683d2e0b4997299144d9bb242eee348490313588b8b416c5eb55403094",
+        "probe.dobj": "434a0782d9eb3c58c3b7d561fd746b4856ad8be5633a87041f2a8f4e61aee482",
+        "probe.s": "e45de36b0cdb8308cddb61827a7eba259638672fe6c3bdeb06f65446f91c986e"
+      },
+      "bits": 71,
+      "cases": [
+        [
+          9,
+          0,
+          "nested"
+        ],
+        [
+          9,
+          -1,
+          "nested"
+        ],
+        [
+          9,
+          1,
+          "nested"
+        ],
+        [
+          9,
+          -262143,
+          "nested"
+        ],
+        [
+          9,
+          262143,
+          "nested"
+        ],
+        [
+          9,
+          -131072,
+          "nested"
+        ],
+        [
+          9,
+          131072,
+          "nested"
+        ],
+        [
+          18,
+          0,
+          "nested"
+        ],
+        [
+          18,
+          -1,
+          "nested"
+        ],
+        [
+          18,
+          1,
+          "nested"
+        ],
+        [
+          18,
+          -262143,
+          "nested"
+        ],
+        [
+          18,
+          262143,
+          "nested"
+        ],
+        [
+          18,
+          -131072,
+          "nested"
+        ],
+        [
+          18,
+          131072,
+          "nested"
+        ],
+        [
+          27,
+          0,
+          "nested"
+        ],
+        [
+          27,
+          -1,
+          "nested"
+        ],
+        [
+          27,
+          1,
+          "nested"
+        ],
+        [
+          27,
+          -262143,
+          "nested"
+        ],
+        [
+          27,
+          262143,
+          "nested"
+        ],
+        [
+          27,
+          -131072,
+          "nested"
+        ],
+        [
+          27,
+          131072,
+          "nested"
+        ],
+        [
+          9,
+          0,
+          "direct"
+        ],
+        [
+          18,
+          0,
+          "direct"
+        ],
+        [
+          27,
+          0,
+          "direct"
+        ]
+      ],
+      "expected": [
+        0,
+        0
+      ],
+      "image_sha256": "8aa7395217053fcc74cc3c046c19d16084cea4c59e158c4a1baa352d279f42f9",
+      "map_sha256": "27685cb61df9bd1b566affefaa9888fce41a32202999b8185f651616ce374c35",
+      "opt": "Os",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "94d3f6fd7949b497cf7bdc8e0992eff23cf8e1f193a8bb75b6245345691f18a7",
+      "version": "candidate"
+    },
+    {
+      "aap_log_sha256": "663c87f47d27c964e8a4a00b52c92793b8dee7b7c8973e9c040a8ef4f5ba2142",
+      "arch": "pdp6",
+      "artifacts": {
+        "gdb.log": "36b7013190121ee66b87a4162bf6e5e0140e99cda14bac2dee7089f35cbff56d",
+        "inject.gdb": "c3f36cf20151e5eb59edd5e35f86ece943d970e2bd120671d9cab414e876a7af",
+        "oracle.c": "18b8e9f82052c806a11d4d36ff3571461af71adae49fe0595f207d1fe43b3353",
+        "oracle.dobj": "13e9e70e189bae358b5c4abb40e932d9745e501261ff2399a9a328ea70b78830",
+        "oracle.s": "226ccfa5cb65b02bcbd6df086b72c40467ab06057a135b1a06f5cdc0b7371c5c",
+        "probe.c": "ac591a683d2e0b4997299144d9bb242eee348490313588b8b416c5eb55403094",
+        "probe.dobj": "1b13958c6be7d7edb8049e4a07afab71708705cab160cbb6667a8429c1ded5bf",
+        "probe.s": "6c9c980a5e494a0a5c493ae0a7dc107be82632d9b0f72d8b8a875461c04fb1e2"
+      },
+      "bits": 71,
+      "cases": [
+        [
+          9,
+          0,
+          "nested"
+        ],
+        [
+          9,
+          -1,
+          "nested"
+        ],
+        [
+          9,
+          1,
+          "nested"
+        ],
+        [
+          9,
+          -262143,
+          "nested"
+        ],
+        [
+          9,
+          262143,
+          "nested"
+        ],
+        [
+          9,
+          -131072,
+          "nested"
+        ],
+        [
+          9,
+          131072,
+          "nested"
+        ],
+        [
+          18,
+          0,
+          "nested"
+        ],
+        [
+          18,
+          -1,
+          "nested"
+        ],
+        [
+          18,
+          1,
+          "nested"
+        ],
+        [
+          18,
+          -262143,
+          "nested"
+        ],
+        [
+          18,
+          262143,
+          "nested"
+        ],
+        [
+          18,
+          -131072,
+          "nested"
+        ],
+        [
+          18,
+          131072,
+          "nested"
+        ],
+        [
+          27,
+          0,
+          "nested"
+        ],
+        [
+          27,
+          -1,
+          "nested"
+        ],
+        [
+          27,
+          1,
+          "nested"
+        ],
+        [
+          27,
+          -262143,
+          "nested"
+        ],
+        [
+          27,
+          262143,
+          "nested"
+        ],
+        [
+          27,
+          -131072,
+          "nested"
+        ],
+        [
+          27,
+          131072,
+          "nested"
+        ],
+        [
+          9,
+          0,
+          "direct"
+        ],
+        [
+          18,
+          0,
+          "direct"
+        ],
+        [
+          27,
+          0,
+          "direct"
+        ]
+      ],
+      "expected": [
+        0,
+        0
+      ],
+      "image_sha256": "8cb814e99b8761fef8b013a36900d9c8afffe540df06c96b144e5ad189aab89d",
+      "map_sha256": "3b0c31e55661651ed4551f621fc71fed2b3e278afddb17065972c71479234fe1",
+      "opt": "O0",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "e6dc9a1feac6b98a8ed270b93668cc1956e12e9158df07c759532a636ed58e17",
+      "version": "candidate"
+    },
+    {
+      "aap_log_sha256": "3833c1a666df4545475829a23315ef4b575b5aef1e3fa68278a6e3b5a9a3f244",
+      "arch": "pdp6",
+      "artifacts": {
+        "gdb.log": "9fb851bcb7935088753682bd7aa5454a1df46f80dc731c0909a041b1faca3289",
+        "inject.gdb": "da3df4db23b52efd3d2c2b2dcf39ff234cab49d3aced4b636822acee96d684fc",
+        "oracle.c": "18b8e9f82052c806a11d4d36ff3571461af71adae49fe0595f207d1fe43b3353",
+        "oracle.dobj": "b490a8dbfe0d79b3378ca04eabd030938aa7f3fba0033f5e1f80cdbe674fa4f6",
+        "oracle.s": "ec5510912b1273372e243106e43ca0d4fa9b15b01d027d6ac6fcbcfb2bba8234",
+        "probe.c": "ac591a683d2e0b4997299144d9bb242eee348490313588b8b416c5eb55403094",
+        "probe.dobj": "434a0782d9eb3c58c3b7d561fd746b4856ad8be5633a87041f2a8f4e61aee482",
+        "probe.s": "e45de36b0cdb8308cddb61827a7eba259638672fe6c3bdeb06f65446f91c986e"
+      },
+      "bits": 71,
+      "cases": [
+        [
+          9,
+          0,
+          "nested"
+        ],
+        [
+          9,
+          -1,
+          "nested"
+        ],
+        [
+          9,
+          1,
+          "nested"
+        ],
+        [
+          9,
+          -262143,
+          "nested"
+        ],
+        [
+          9,
+          262143,
+          "nested"
+        ],
+        [
+          9,
+          -131072,
+          "nested"
+        ],
+        [
+          9,
+          131072,
+          "nested"
+        ],
+        [
+          18,
+          0,
+          "nested"
+        ],
+        [
+          18,
+          -1,
+          "nested"
+        ],
+        [
+          18,
+          1,
+          "nested"
+        ],
+        [
+          18,
+          -262143,
+          "nested"
+        ],
+        [
+          18,
+          262143,
+          "nested"
+        ],
+        [
+          18,
+          -131072,
+          "nested"
+        ],
+        [
+          18,
+          131072,
+          "nested"
+        ],
+        [
+          27,
+          0,
+          "nested"
+        ],
+        [
+          27,
+          -1,
+          "nested"
+        ],
+        [
+          27,
+          1,
+          "nested"
+        ],
+        [
+          27,
+          -262143,
+          "nested"
+        ],
+        [
+          27,
+          262143,
+          "nested"
+        ],
+        [
+          27,
+          -131072,
+          "nested"
+        ],
+        [
+          27,
+          131072,
+          "nested"
+        ],
+        [
+          9,
+          0,
+          "direct"
+        ],
+        [
+          18,
+          0,
+          "direct"
+        ],
+        [
+          27,
+          0,
+          "direct"
+        ]
+      ],
+      "expected": [
+        0,
+        0
+      ],
+      "image_sha256": "21d872de1f82e9957ffe58d3b3ddf38d4eb7ecfc742ff5b34cf5fccb550d195b",
+      "map_sha256": "9ccd5668939165e3f3e28d7417b64f7f089935490384d4c9b0c7815f23ebd449",
+      "opt": "O2",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "ff95efd942cd8e23f4d86bf694ac370e82d10082fcd7858f675907e556574da6",
+      "version": "candidate"
+    },
+    {
+      "aap_log_sha256": "e4650b76b2c892337cfa57d543092b898daab2f8576b70d3cf8b55411e339be9",
+      "arch": "pdp6",
+      "artifacts": {
+        "gdb.log": "a4b1af427bc82f7f2ac3f6fbbaa728c5ba1e66b17c6ab056e746e80ec1d06d74",
+        "inject.gdb": "b57dc8c0f0937de2af03ad2ce8806a530029fc54f1b98351e83eb7f4595c5097",
+        "oracle.c": "18b8e9f82052c806a11d4d36ff3571461af71adae49fe0595f207d1fe43b3353",
+        "oracle.dobj": "82b7a31674fbe7ffaefa5ec7c4b5ebdf51e8fea242af3e11cc8c3e7ec0319b0d",
+        "oracle.s": "157404705edf71c0ecb16d4e67e4bb361e219dfdc2e5fade38849d87fbd6ed77",
+        "probe.c": "ac591a683d2e0b4997299144d9bb242eee348490313588b8b416c5eb55403094",
+        "probe.dobj": "434a0782d9eb3c58c3b7d561fd746b4856ad8be5633a87041f2a8f4e61aee482",
+        "probe.s": "e45de36b0cdb8308cddb61827a7eba259638672fe6c3bdeb06f65446f91c986e"
+      },
+      "bits": 71,
+      "cases": [
+        [
+          9,
+          0,
+          "nested"
+        ],
+        [
+          9,
+          -1,
+          "nested"
+        ],
+        [
+          9,
+          1,
+          "nested"
+        ],
+        [
+          9,
+          -262143,
+          "nested"
+        ],
+        [
+          9,
+          262143,
+          "nested"
+        ],
+        [
+          9,
+          -131072,
+          "nested"
+        ],
+        [
+          9,
+          131072,
+          "nested"
+        ],
+        [
+          18,
+          0,
+          "nested"
+        ],
+        [
+          18,
+          -1,
+          "nested"
+        ],
+        [
+          18,
+          1,
+          "nested"
+        ],
+        [
+          18,
+          -262143,
+          "nested"
+        ],
+        [
+          18,
+          262143,
+          "nested"
+        ],
+        [
+          18,
+          -131072,
+          "nested"
+        ],
+        [
+          18,
+          131072,
+          "nested"
+        ],
+        [
+          27,
+          0,
+          "nested"
+        ],
+        [
+          27,
+          -1,
+          "nested"
+        ],
+        [
+          27,
+          1,
+          "nested"
+        ],
+        [
+          27,
+          -262143,
+          "nested"
+        ],
+        [
+          27,
+          262143,
+          "nested"
+        ],
+        [
+          27,
+          -131072,
+          "nested"
+        ],
+        [
+          27,
+          131072,
+          "nested"
+        ],
+        [
+          9,
+          0,
+          "direct"
+        ],
+        [
+          18,
+          0,
+          "direct"
+        ],
+        [
+          27,
+          0,
+          "direct"
+        ]
+      ],
+      "expected": [
+        0,
+        0
+      ],
+      "image_sha256": "8aa7395217053fcc74cc3c046c19d16084cea4c59e158c4a1baa352d279f42f9",
+      "map_sha256": "27685cb61df9bd1b566affefaa9888fce41a32202999b8185f651616ce374c35",
+      "opt": "Os",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "94d3f6fd7949b497cf7bdc8e0992eff23cf8e1f193a8bb75b6245345691f18a7",
+      "version": "candidate"
+    },
+    {
+      "aap_log_sha256": "663c87f47d27c964e8a4a00b52c92793b8dee7b7c8973e9c040a8ef4f5ba2142",
+      "arch": "base",
+      "artifacts": {
+        "gdb.log": "649b7fd17d3da749719f95a394a0bfcc65d42c9fe5f4dadadc660ec1ad3d566c",
+        "inject.gdb": "891d25a758012c94012486e1e21fd4368275c76ca09f80a28f0fc7ba212d7745",
+        "oracle.c": "18b8e9f82052c806a11d4d36ff3571461af71adae49fe0595f207d1fe43b3353",
+        "oracle.dobj": "676d1e1afb9c3763fd296d75466d0107af52286624caaf9b5f5d06bfe021ee3e",
+        "oracle.s": "f668f4892803b8857223b6f73357431e24483dcc06231d46d1711f9d713a5a15",
+        "probe.c": "ac591a683d2e0b4997299144d9bb242eee348490313588b8b416c5eb55403094",
+        "probe.dobj": "a4949c87cf29741150d5b7fb14a740cd3722b5c7850ccb60c3fe87bdbe2cb288",
+        "probe.s": "5d03d0aba9315a9c70bb0a70435753a3d659b53dea5a68f946f7d6603febee91"
+      },
+      "bits": 72,
+      "cases": [
+        [
+          9,
+          0,
+          "nested"
+        ],
+        [
+          9,
+          -1,
+          "nested"
+        ],
+        [
+          9,
+          1,
+          "nested"
+        ],
+        [
+          9,
+          -262143,
+          "nested"
+        ],
+        [
+          9,
+          262143,
+          "nested"
+        ],
+        [
+          9,
+          -131072,
+          "nested"
+        ],
+        [
+          9,
+          131072,
+          "nested"
+        ],
+        [
+          18,
+          0,
+          "nested"
+        ],
+        [
+          18,
+          -1,
+          "nested"
+        ],
+        [
+          18,
+          1,
+          "nested"
+        ],
+        [
+          18,
+          -262143,
+          "nested"
+        ],
+        [
+          18,
+          262143,
+          "nested"
+        ],
+        [
+          18,
+          -131072,
+          "nested"
+        ],
+        [
+          18,
+          131072,
+          "nested"
+        ],
+        [
+          27,
+          0,
+          "nested"
+        ],
+        [
+          27,
+          -1,
+          "nested"
+        ],
+        [
+          27,
+          1,
+          "nested"
+        ],
+        [
+          27,
+          -262143,
+          "nested"
+        ],
+        [
+          27,
+          262143,
+          "nested"
+        ],
+        [
+          27,
+          -131072,
+          "nested"
+        ],
+        [
+          27,
+          131072,
+          "nested"
+        ],
+        [
+          9,
+          0,
+          "direct"
+        ],
+        [
+          18,
+          0,
+          "direct"
+        ],
+        [
+          27,
+          0,
+          "direct"
+        ]
+      ],
+      "expected": [
+        0,
+        0
+      ],
+      "image_sha256": "8cb814e99b8761fef8b013a36900d9c8afffe540df06c96b144e5ad189aab89d",
+      "map_sha256": "3b0c31e55661651ed4551f621fc71fed2b3e278afddb17065972c71479234fe1",
+      "opt": "O0",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "fbf0de1ee91bf53a96e511dc2f86c5168bf1755578e5552cb507a703f9517aee",
+      "version": "candidate"
+    },
+    {
+      "aap_log_sha256": "3833c1a666df4545475829a23315ef4b575b5aef1e3fa68278a6e3b5a9a3f244",
+      "arch": "base",
+      "artifacts": {
+        "gdb.log": "2630a5a48ecfb6979812ce2f29c754aaf10170cc1a700bec24cac6e437c6559d",
+        "inject.gdb": "635432984c799c2bbca275f8f021fa446e8c1786f7acfe560f6d376fa83704d2",
+        "oracle.c": "18b8e9f82052c806a11d4d36ff3571461af71adae49fe0595f207d1fe43b3353",
+        "oracle.dobj": "9c02465c005a7dc0167f0d7c345c8262aa48815842b41cef10a3551f63a9d874",
+        "oracle.s": "65d18b3539dcb78752cdae889f37609f877dce584a677fe2b94800571bdb67c2",
+        "probe.c": "ac591a683d2e0b4997299144d9bb242eee348490313588b8b416c5eb55403094",
+        "probe.dobj": "c6c547c156bd182a18699dfaf3dc6fba801ea17da1f5ed32afbbe11bc9c74798",
+        "probe.s": "78271e0272c57a8b47b0e031c08cdb391f0a53adcca9bf3d3bfc95c2f5fe6260"
+      },
+      "bits": 72,
+      "cases": [
+        [
+          9,
+          0,
+          "nested"
+        ],
+        [
+          9,
+          -1,
+          "nested"
+        ],
+        [
+          9,
+          1,
+          "nested"
+        ],
+        [
+          9,
+          -262143,
+          "nested"
+        ],
+        [
+          9,
+          262143,
+          "nested"
+        ],
+        [
+          9,
+          -131072,
+          "nested"
+        ],
+        [
+          9,
+          131072,
+          "nested"
+        ],
+        [
+          18,
+          0,
+          "nested"
+        ],
+        [
+          18,
+          -1,
+          "nested"
+        ],
+        [
+          18,
+          1,
+          "nested"
+        ],
+        [
+          18,
+          -262143,
+          "nested"
+        ],
+        [
+          18,
+          262143,
+          "nested"
+        ],
+        [
+          18,
+          -131072,
+          "nested"
+        ],
+        [
+          18,
+          131072,
+          "nested"
+        ],
+        [
+          27,
+          0,
+          "nested"
+        ],
+        [
+          27,
+          -1,
+          "nested"
+        ],
+        [
+          27,
+          1,
+          "nested"
+        ],
+        [
+          27,
+          -262143,
+          "nested"
+        ],
+        [
+          27,
+          262143,
+          "nested"
+        ],
+        [
+          27,
+          -131072,
+          "nested"
+        ],
+        [
+          27,
+          131072,
+          "nested"
+        ],
+        [
+          9,
+          0,
+          "direct"
+        ],
+        [
+          18,
+          0,
+          "direct"
+        ],
+        [
+          27,
+          0,
+          "direct"
+        ]
+      ],
+      "expected": [
+        0,
+        0
+      ],
+      "image_sha256": "21d872de1f82e9957ffe58d3b3ddf38d4eb7ecfc742ff5b34cf5fccb550d195b",
+      "map_sha256": "9ccd5668939165e3f3e28d7417b64f7f089935490384d4c9b0c7815f23ebd449",
+      "opt": "O2",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "ff95efd942cd8e23f4d86bf694ac370e82d10082fcd7858f675907e556574da6",
+      "version": "candidate"
+    },
+    {
+      "aap_log_sha256": "e4650b76b2c892337cfa57d543092b898daab2f8576b70d3cf8b55411e339be9",
+      "arch": "base",
+      "artifacts": {
+        "gdb.log": "cf3577c6c703c5e668802efc2df9aa7480fd5f61411632ff44c6cf75968d499b",
+        "inject.gdb": "865c5363bba158366c23d9226973b47b8785a93ce636e113ac85dff5d3a25eb7",
+        "oracle.c": "18b8e9f82052c806a11d4d36ff3571461af71adae49fe0595f207d1fe43b3353",
+        "oracle.dobj": "dfdbb9fbcd7cdbf8dd5b68a445fcd9bf96a5cbbf3a53d7ea31e7e7f6956806f5",
+        "oracle.s": "f207e9af01558b6d85efe618ec400f453c162b4fc23d848c6a72e48e2e1ef369",
+        "probe.c": "ac591a683d2e0b4997299144d9bb242eee348490313588b8b416c5eb55403094",
+        "probe.dobj": "c6c547c156bd182a18699dfaf3dc6fba801ea17da1f5ed32afbbe11bc9c74798",
+        "probe.s": "78271e0272c57a8b47b0e031c08cdb391f0a53adcca9bf3d3bfc95c2f5fe6260"
+      },
+      "bits": 72,
+      "cases": [
+        [
+          9,
+          0,
+          "nested"
+        ],
+        [
+          9,
+          -1,
+          "nested"
+        ],
+        [
+          9,
+          1,
+          "nested"
+        ],
+        [
+          9,
+          -262143,
+          "nested"
+        ],
+        [
+          9,
+          262143,
+          "nested"
+        ],
+        [
+          9,
+          -131072,
+          "nested"
+        ],
+        [
+          9,
+          131072,
+          "nested"
+        ],
+        [
+          18,
+          0,
+          "nested"
+        ],
+        [
+          18,
+          -1,
+          "nested"
+        ],
+        [
+          18,
+          1,
+          "nested"
+        ],
+        [
+          18,
+          -262143,
+          "nested"
+        ],
+        [
+          18,
+          262143,
+          "nested"
+        ],
+        [
+          18,
+          -131072,
+          "nested"
+        ],
+        [
+          18,
+          131072,
+          "nested"
+        ],
+        [
+          27,
+          0,
+          "nested"
+        ],
+        [
+          27,
+          -1,
+          "nested"
+        ],
+        [
+          27,
+          1,
+          "nested"
+        ],
+        [
+          27,
+          -262143,
+          "nested"
+        ],
+        [
+          27,
+          262143,
+          "nested"
+        ],
+        [
+          27,
+          -131072,
+          "nested"
+        ],
+        [
+          27,
+          131072,
+          "nested"
+        ],
+        [
+          9,
+          0,
+          "direct"
+        ],
+        [
+          18,
+          0,
+          "direct"
+        ],
+        [
+          27,
+          0,
+          "direct"
+        ]
+      ],
+      "expected": [
+        0,
+        0
+      ],
+      "image_sha256": "8aa7395217053fcc74cc3c046c19d16084cea4c59e158c4a1baa352d279f42f9",
+      "map_sha256": "27685cb61df9bd1b566affefaa9888fce41a32202999b8185f651616ce374c35",
+      "opt": "Os",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "94d3f6fd7949b497cf7bdc8e0992eff23cf8e1f193a8bb75b6245345691f18a7",
+      "version": "candidate"
+    },
+    {
+      "aap_log_sha256": "663c87f47d27c964e8a4a00b52c92793b8dee7b7c8973e9c040a8ef4f5ba2142",
+      "arch": "pdp6",
+      "artifacts": {
+        "gdb.log": "2e226ec1b210196c4086f8c629d798cd1f63801e32083ba700f7fe39f53a0422",
+        "inject.gdb": "aac8aaea6348d41035a62f8ed4200c657915079e1767337576037d9e18db4821",
+        "oracle.c": "18b8e9f82052c806a11d4d36ff3571461af71adae49fe0595f207d1fe43b3353",
+        "oracle.dobj": "676d1e1afb9c3763fd296d75466d0107af52286624caaf9b5f5d06bfe021ee3e",
+        "oracle.s": "f668f4892803b8857223b6f73357431e24483dcc06231d46d1711f9d713a5a15",
+        "probe.c": "ac591a683d2e0b4997299144d9bb242eee348490313588b8b416c5eb55403094",
+        "probe.dobj": "a4949c87cf29741150d5b7fb14a740cd3722b5c7850ccb60c3fe87bdbe2cb288",
+        "probe.s": "5d03d0aba9315a9c70bb0a70435753a3d659b53dea5a68f946f7d6603febee91"
+      },
+      "bits": 72,
+      "cases": [
+        [
+          9,
+          0,
+          "nested"
+        ],
+        [
+          9,
+          -1,
+          "nested"
+        ],
+        [
+          9,
+          1,
+          "nested"
+        ],
+        [
+          9,
+          -262143,
+          "nested"
+        ],
+        [
+          9,
+          262143,
+          "nested"
+        ],
+        [
+          9,
+          -131072,
+          "nested"
+        ],
+        [
+          9,
+          131072,
+          "nested"
+        ],
+        [
+          18,
+          0,
+          "nested"
+        ],
+        [
+          18,
+          -1,
+          "nested"
+        ],
+        [
+          18,
+          1,
+          "nested"
+        ],
+        [
+          18,
+          -262143,
+          "nested"
+        ],
+        [
+          18,
+          262143,
+          "nested"
+        ],
+        [
+          18,
+          -131072,
+          "nested"
+        ],
+        [
+          18,
+          131072,
+          "nested"
+        ],
+        [
+          27,
+          0,
+          "nested"
+        ],
+        [
+          27,
+          -1,
+          "nested"
+        ],
+        [
+          27,
+          1,
+          "nested"
+        ],
+        [
+          27,
+          -262143,
+          "nested"
+        ],
+        [
+          27,
+          262143,
+          "nested"
+        ],
+        [
+          27,
+          -131072,
+          "nested"
+        ],
+        [
+          27,
+          131072,
+          "nested"
+        ],
+        [
+          9,
+          0,
+          "direct"
+        ],
+        [
+          18,
+          0,
+          "direct"
+        ],
+        [
+          27,
+          0,
+          "direct"
+        ]
+      ],
+      "expected": [
+        0,
+        0
+      ],
+      "image_sha256": "8cb814e99b8761fef8b013a36900d9c8afffe540df06c96b144e5ad189aab89d",
+      "map_sha256": "3b0c31e55661651ed4551f621fc71fed2b3e278afddb17065972c71479234fe1",
+      "opt": "O0",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "e6dc9a1feac6b98a8ed270b93668cc1956e12e9158df07c759532a636ed58e17",
+      "version": "candidate"
+    },
+    {
+      "aap_log_sha256": "3833c1a666df4545475829a23315ef4b575b5aef1e3fa68278a6e3b5a9a3f244",
+      "arch": "pdp6",
+      "artifacts": {
+        "gdb.log": "32d8c7bb5bd994d5bc305fbce29687571703a67b6220f884272b751b6250f8a2",
+        "inject.gdb": "db76c99438ba3119bad8ecb2c896f53580dbc642d7bf370221c147a51b7c3255",
+        "oracle.c": "18b8e9f82052c806a11d4d36ff3571461af71adae49fe0595f207d1fe43b3353",
+        "oracle.dobj": "9c02465c005a7dc0167f0d7c345c8262aa48815842b41cef10a3551f63a9d874",
+        "oracle.s": "65d18b3539dcb78752cdae889f37609f877dce584a677fe2b94800571bdb67c2",
+        "probe.c": "ac591a683d2e0b4997299144d9bb242eee348490313588b8b416c5eb55403094",
+        "probe.dobj": "c6c547c156bd182a18699dfaf3dc6fba801ea17da1f5ed32afbbe11bc9c74798",
+        "probe.s": "78271e0272c57a8b47b0e031c08cdb391f0a53adcca9bf3d3bfc95c2f5fe6260"
+      },
+      "bits": 72,
+      "cases": [
+        [
+          9,
+          0,
+          "nested"
+        ],
+        [
+          9,
+          -1,
+          "nested"
+        ],
+        [
+          9,
+          1,
+          "nested"
+        ],
+        [
+          9,
+          -262143,
+          "nested"
+        ],
+        [
+          9,
+          262143,
+          "nested"
+        ],
+        [
+          9,
+          -131072,
+          "nested"
+        ],
+        [
+          9,
+          131072,
+          "nested"
+        ],
+        [
+          18,
+          0,
+          "nested"
+        ],
+        [
+          18,
+          -1,
+          "nested"
+        ],
+        [
+          18,
+          1,
+          "nested"
+        ],
+        [
+          18,
+          -262143,
+          "nested"
+        ],
+        [
+          18,
+          262143,
+          "nested"
+        ],
+        [
+          18,
+          -131072,
+          "nested"
+        ],
+        [
+          18,
+          131072,
+          "nested"
+        ],
+        [
+          27,
+          0,
+          "nested"
+        ],
+        [
+          27,
+          -1,
+          "nested"
+        ],
+        [
+          27,
+          1,
+          "nested"
+        ],
+        [
+          27,
+          -262143,
+          "nested"
+        ],
+        [
+          27,
+          262143,
+          "nested"
+        ],
+        [
+          27,
+          -131072,
+          "nested"
+        ],
+        [
+          27,
+          131072,
+          "nested"
+        ],
+        [
+          9,
+          0,
+          "direct"
+        ],
+        [
+          18,
+          0,
+          "direct"
+        ],
+        [
+          27,
+          0,
+          "direct"
+        ]
+      ],
+      "expected": [
+        0,
+        0
+      ],
+      "image_sha256": "21d872de1f82e9957ffe58d3b3ddf38d4eb7ecfc742ff5b34cf5fccb550d195b",
+      "map_sha256": "9ccd5668939165e3f3e28d7417b64f7f089935490384d4c9b0c7815f23ebd449",
+      "opt": "O2",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "ff95efd942cd8e23f4d86bf694ac370e82d10082fcd7858f675907e556574da6",
+      "version": "candidate"
+    },
+    {
+      "aap_log_sha256": "e4650b76b2c892337cfa57d543092b898daab2f8576b70d3cf8b55411e339be9",
+      "arch": "pdp6",
+      "artifacts": {
+        "gdb.log": "23dbb1b0730835ab3a78b9e3ca1ef26823eb9db69edce3b28fdbd4c20bd654ef",
+        "inject.gdb": "9b3be0e4a83348368f66cb113224510e65502f8124efb27aa007a46e81de4cb6",
+        "oracle.c": "18b8e9f82052c806a11d4d36ff3571461af71adae49fe0595f207d1fe43b3353",
+        "oracle.dobj": "dfdbb9fbcd7cdbf8dd5b68a445fcd9bf96a5cbbf3a53d7ea31e7e7f6956806f5",
+        "oracle.s": "f207e9af01558b6d85efe618ec400f453c162b4fc23d848c6a72e48e2e1ef369",
+        "probe.c": "ac591a683d2e0b4997299144d9bb242eee348490313588b8b416c5eb55403094",
+        "probe.dobj": "c6c547c156bd182a18699dfaf3dc6fba801ea17da1f5ed32afbbe11bc9c74798",
+        "probe.s": "78271e0272c57a8b47b0e031c08cdb391f0a53adcca9bf3d3bfc95c2f5fe6260"
+      },
+      "bits": 72,
+      "cases": [
+        [
+          9,
+          0,
+          "nested"
+        ],
+        [
+          9,
+          -1,
+          "nested"
+        ],
+        [
+          9,
+          1,
+          "nested"
+        ],
+        [
+          9,
+          -262143,
+          "nested"
+        ],
+        [
+          9,
+          262143,
+          "nested"
+        ],
+        [
+          9,
+          -131072,
+          "nested"
+        ],
+        [
+          9,
+          131072,
+          "nested"
+        ],
+        [
+          18,
+          0,
+          "nested"
+        ],
+        [
+          18,
+          -1,
+          "nested"
+        ],
+        [
+          18,
+          1,
+          "nested"
+        ],
+        [
+          18,
+          -262143,
+          "nested"
+        ],
+        [
+          18,
+          262143,
+          "nested"
+        ],
+        [
+          18,
+          -131072,
+          "nested"
+        ],
+        [
+          18,
+          131072,
+          "nested"
+        ],
+        [
+          27,
+          0,
+          "nested"
+        ],
+        [
+          27,
+          -1,
+          "nested"
+        ],
+        [
+          27,
+          1,
+          "nested"
+        ],
+        [
+          27,
+          -262143,
+          "nested"
+        ],
+        [
+          27,
+          262143,
+          "nested"
+        ],
+        [
+          27,
+          -131072,
+          "nested"
+        ],
+        [
+          27,
+          131072,
+          "nested"
+        ],
+        [
+          9,
+          0,
+          "direct"
+        ],
+        [
+          18,
+          0,
+          "direct"
+        ],
+        [
+          27,
+          0,
+          "direct"
+        ]
+      ],
+      "expected": [
+        0,
+        0
+      ],
+      "image_sha256": "8aa7395217053fcc74cc3c046c19d16084cea4c59e158c4a1baa352d279f42f9",
+      "map_sha256": "27685cb61df9bd1b566affefaa9888fce41a32202999b8185f651616ce374c35",
+      "opt": "Os",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "94d3f6fd7949b497cf7bdc8e0992eff23cf8e1f193a8bb75b6245345691f18a7",
+      "version": "candidate"
+    },
+    {
+      "aap_log_sha256": "4d6c276e1cca7abc1f79f81bb0673933ac5d4903fef685b793e082a805bc1c98",
+      "arch": "pdp6",
+      "artifacts": {
+        "gdb.log": "2535f3134c1f449c6eff213c24aaf28b17ccae56727ccf1529645b7a1a7e81e5",
+        "inject.gdb": "66a73c6068425049cacfc23fabed2c34debdc8b4697395b493dc7a7d33a161b9",
+        "oracle.c": "0abc92e15e162890eb3f39e911bb4c7e9bd07904b0c8c553e43c6655d1f0c82a",
+        "oracle.dobj": "a5a967a66520ae736c86c33c7933735342b28c7df2d2b74e41772b8999549d73",
+        "oracle.s": "774ea383664963a793a2743943cf33b70d85812ba4488c11881a1d59bedf42a5",
+        "probe.c": "157fac561e861cdac8cd4806d06db5463294f132b434229e1c29ae80b4767ef6",
+        "probe.dobj": "410bb3e8adf730622922af747b7e91b6b639d0a04ad2bd16ad995eb7cccc7798",
+        "probe.s": "9396564aadbcc7151f26d4b77a1372cd98f654894444e1171646ebba18a41fe7"
+      },
+      "bits": 71,
+      "cases": [
+        [
+          18,
+          0,
+          "nested"
+        ]
+      ],
+      "expected": [
+        1,
+        1
+      ],
+      "image_sha256": "a565577aa06c24da5b32b1f079b50340e7b2ea1f1173241fa208c7ad358a4cd1",
+      "map_sha256": "0f03b0e1ffaaf4efc5d727e8a9974f911e7d18768179e77fc61249094bf90ab7",
+      "opt": "O2",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "38e6d4e2fe85f9116b41a66ff129526a994838c06f1c3d6635704fc4bf74370b",
+      "version": "old"
+    }
+  ],
+  "schema": "gcc-pdp6-packed-split-injection-v200b",
+  "script_sha256": "3b4a85ea0afb97506af5ef8e0dc80bd5cb2bf72f0080b1858ca2466ae464fae3",
+  "semantic_sha256": "4d5be0a8911c6f83af48b2569f970c233addf84de93ac1cb5848fe9697173226"
+}

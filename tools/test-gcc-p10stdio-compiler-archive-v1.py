@@ -71,7 +71,7 @@ def cross_link(prefix, library, libdir):
     das = binpath / "das"
     dlink = binpath / "dlink"
     libgcc = subprocess.check_output(
-        [str(gcc), "-print-libgcc-file-name"], text=True).strip()
+        [str(gcc), "-march=pdp6", "-print-libgcc-file-name"], text=True).strip()
     if not Path(libgcc).is_file():
         raise ValueError("canonical GCC libgcc archive unavailable")
     temp_root = Path(os.environ.get("TMPDIR") or Path.home() / "tmp")

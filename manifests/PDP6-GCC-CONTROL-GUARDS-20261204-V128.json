@@ -1,0 +1,226 @@
+{
+  "cc1_sha256": "3281f1a8a6a818ca66c824d80ec08303812bfc1dc9d4bf6637c1f1d2ea049e1b",
+  "results": [
+    {
+      "arch": "base",
+      "assembly_sha256": "b994facc29465d50d43807264a190538e3409a28d83ce8216e62b186c3062691",
+      "checks": [
+        {
+          "kind": "aap",
+          "status": "PASS"
+        },
+        {
+          "kind": "simh",
+          "status": "PASS"
+        }
+      ],
+      "fixture": "tests/semantic/regression/gcc-pdp6-compare-v34.c",
+      "opt": "O2",
+      "source_sha256": "2ba57dbb3fd76e4090696718b45bebe40d254cee6e557cef6dde54bcc48efb8b",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly_sha256": "d926706b2405a4603acea019c715f5b2e2472ed18467fe7c1f532dfd78adb0c7",
+      "checks": [
+        {
+          "kind": "aap",
+          "status": "PASS"
+        },
+        {
+          "kind": "simh",
+          "status": "PASS"
+        }
+      ],
+      "fixture": "tests/semantic/regression/gcc-pdp6-compare-v34.c",
+      "opt": "Os",
+      "source_sha256": "2ba57dbb3fd76e4090696718b45bebe40d254cee6e557cef6dde54bcc48efb8b",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly_sha256": "b994facc29465d50d43807264a190538e3409a28d83ce8216e62b186c3062691",
+      "checks": [
+        {
+          "kind": "aap",
+          "status": "PASS"
+        },
+        {
+          "kind": "simh",
+          "status": "PASS"
+        }
+      ],
+      "fixture": "tests/semantic/regression/gcc-pdp6-compare-v34.c",
+      "opt": "O2",
+      "source_sha256": "2ba57dbb3fd76e4090696718b45bebe40d254cee6e557cef6dde54bcc48efb8b",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly_sha256": "d926706b2405a4603acea019c715f5b2e2472ed18467fe7c1f532dfd78adb0c7",
+      "checks": [
+        {
+          "kind": "aap",
+          "status": "PASS"
+        },
+        {
+          "kind": "simh",
+          "status": "PASS"
+        }
+      ],
+      "fixture": "tests/semantic/regression/gcc-pdp6-compare-v34.c",
+      "opt": "Os",
+      "source_sha256": "2ba57dbb3fd76e4090696718b45bebe40d254cee6e557cef6dde54bcc48efb8b",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly_sha256": "f730abe15371bbe1a26d2b6d3c37cfa9ccfd25c308eff85ffa1ddf9e57289dc7",
+      "checks": [
+        {
+          "kind": "aap",
+          "status": "PASS"
+        },
+        {
+          "kind": "simh",
+          "status": "PASS"
+        }
+      ],
+      "fixture": "tests/semantic/regression/gcc_live_inner_loop_label_v1.c",
+      "opt": "O2",
+      "source_sha256": "9136513576951cd90f54f5f1c995a3d3b5d7d6d1974c93bdc12e73ca81cb2e00",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly_sha256": "b3f6de937786be274d28ac7a0f1b558983aa48656ff8dfb6cbd1387c953cddee",
+      "checks": [
+        {
+          "kind": "aap",
+          "status": "PASS"
+        },
+        {
+          "kind": "simh",
+          "status": "PASS"
+        }
+      ],
+      "fixture": "tests/semantic/regression/gcc_live_inner_loop_label_v1.c",
+      "opt": "Os",
+      "source_sha256": "9136513576951cd90f54f5f1c995a3d3b5d7d6d1974c93bdc12e73ca81cb2e00",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly_sha256": "f730abe15371bbe1a26d2b6d3c37cfa9ccfd25c308eff85ffa1ddf9e57289dc7",
+      "checks": [
+        {
+          "kind": "aap",
+          "status": "PASS"
+        },
+        {
+          "kind": "simh",
+          "status": "PASS"
+        }
+      ],
+      "fixture": "tests/semantic/regression/gcc_live_inner_loop_label_v1.c",
+      "opt": "O2",
+      "source_sha256": "9136513576951cd90f54f5f1c995a3d3b5d7d6d1974c93bdc12e73ca81cb2e00",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly_sha256": "b3f6de937786be274d28ac7a0f1b558983aa48656ff8dfb6cbd1387c953cddee",
+      "checks": [
+        {
+          "kind": "aap",
+          "status": "PASS"
+        },
+        {
+          "kind": "simh",
+          "status": "PASS"
+        }
+      ],
+      "fixture": "tests/semantic/regression/gcc_live_inner_loop_label_v1.c",
+      "opt": "Os",
+      "source_sha256": "9136513576951cd90f54f5f1c995a3d3b5d7d6d1974c93bdc12e73ca81cb2e00",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly_sha256": "52e088eed713c6a4adb687f6f8bbc0b243a76c4dcb268474c5a1f1d3730b903d",
+      "checks": [
+        {
+          "kind": "assemble",
+          "object_sha256": "115d6f3dce31ae9a5e651dd0e55d3fd5c7a10e720a034fb11a65144f4bb787a4",
+          "status": "PASS"
+        }
+      ],
+      "fixture": "tests/codegen/upstream-gcc/compile/goto-1.c",
+      "opt": "O2",
+      "source_sha256": "cd326c83555b4f5dfd99f51d6b764c7c1a2d6182f608f6f518be4e967b0e440a",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly_sha256": "4572cc148099951d9b712d02ae3e6fe77b97759aff4a7ae2cdb2822ea450e9b2",
+      "checks": [
+        {
+          "kind": "assemble",
+          "object_sha256": "e6a3221589fc915cf9c4732a1c88a71a356cd9afbea14b7009a95542e393e878",
+          "status": "PASS"
+        }
+      ],
+      "fixture": "tests/codegen/upstream-gcc/compile/goto-1.c",
+      "opt": "Os",
+      "source_sha256": "cd326c83555b4f5dfd99f51d6b764c7c1a2d6182f608f6f518be4e967b0e440a",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly_sha256": "52e088eed713c6a4adb687f6f8bbc0b243a76c4dcb268474c5a1f1d3730b903d",
+      "checks": [
+        {
+          "kind": "assemble",
+          "object_sha256": "115d6f3dce31ae9a5e651dd0e55d3fd5c7a10e720a034fb11a65144f4bb787a4",
+          "status": "PASS"
+        }
+      ],
+      "fixture": "tests/codegen/upstream-gcc/compile/goto-1.c",
+      "opt": "O2",
+      "source_sha256": "cd326c83555b4f5dfd99f51d6b764c7c1a2d6182f608f6f518be4e967b0e440a",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly_sha256": "4572cc148099951d9b712d02ae3e6fe77b97759aff4a7ae2cdb2822ea450e9b2",
+      "checks": [
+        {
+          "kind": "assemble",
+          "object_sha256": "e6a3221589fc915cf9c4732a1c88a71a356cd9afbea14b7009a95542e393e878",
+          "status": "PASS"
+        }
+      ],
+      "fixture": "tests/codegen/upstream-gcc/compile/goto-1.c",
+      "opt": "Os",
+      "source_sha256": "cd326c83555b4f5dfd99f51d6b764c7c1a2d6182f608f6f518be4e967b0e440a",
+      "status": "PASS"
+    }
+  ],
+  "schema": "gcc-pdp6-control-guards-v128",
+  "support_sha256": {
+    "abort-v1.s": "bcb80573d72a67a8d9533bc6ae34f7c2f67978e88cf8a977242974967eb8b664",
+    "crt0-upstream-v1.s": "fceee2e5cf975594417e0b471e366b4ac3f1b079c46ee637028d971f79b61041",
+    "crt0.s": "c5389e9049262fbacbdd2ad3ac68d74dbab12e52982975a472cfb0836e6374b3",
+    "exit-v1.s": "e80999fc219de86b289998ab3402607ab8784670053cd40ec4e7dbbe2a216bf4"
+  },
+  "test_sha256": "b4fd565fa956babdd8371adf8f2c625d19d8d484a864f10c2347223376699524",
+  "tool_sha256": {
+    "dlink": "2caa083acf78091cdc20b44703ffa272503008a3996f9271c5126600feafb9c7",
+    "p10run": "a09c578582c66e979a58ae308e7b9a0d881dc6a450a3fab86cfe092f5be1a497",
+    "pdp10-dec-none-as": "c68cb67429737fb7c995214f4f2e7b3ea5ed8d3db2bc6da184dd05021db9ab55",
+    "pdp10-dec-none-gcc": "b31e2daada74ebf61b0fe62ef5197930c1a61d45e6fd94a82a60e550456c8ca5",
+    "pdp6": "17c73389d9d30ae64baa996fc8c86810f99e7b1cbe72710030e6d5a26a2ac5a3",
+    "pdp6-aap": "8473116416bc08bbbd38fa20377ccdcffa085fa12a4db605296aa6e4dd8d3041",
+    "pdp6-aap-batch-v1": "9fdceeba26e5cf3bd563a3dba1773428e24e7a0c3940969c41a45c21229f9b09"
+  }
+}

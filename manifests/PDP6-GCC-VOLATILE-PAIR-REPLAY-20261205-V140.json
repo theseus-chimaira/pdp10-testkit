@@ -1,0 +1,6552 @@
+{
+  "cc1_sha256": "631aa1f1881bdbd6f8800ae7c185b6c96a321b09c5477edc6752a6dd1527669d",
+  "fixture_sha256": {
+    "gcc-addressed-stack-parm-v60m.c": "d526679cb21ceb136e5f1c4ac3a9a8a216dd53f365537d066d1d911a43f67513",
+    "gcc-df-reload-overlap-v60w.c": "9589c1d5c4a19c8402783d41da14dbae455c1ab4b00255b8bc1dca7ecf8ffc49",
+    "gcc-indexed-bitfield-words-v59z.c": "9eb27b439f945572f3a612deff317b38f6792bb4d8343d251981890344e26e99",
+    "gcc-pdp6-aggregate-copy-v133.c": "9bddc78e9383464cf157a75dc0596a0272d0de461ea72f67e2b537cec3a9d870",
+    "gcc-pdp6-assignment-combine-v139.c": "c9462cda450b403d1b2f96be7b842d868ab2e0feaac0c689261e6aaf64a41f23",
+    "gcc-pdp6-scalar-store-v138.c": "18aebdd029cee17a2bd3148ac12116b2036091e3b671494b4d1adb3a99d538ba",
+    "gcc-pdp6-volatile-pair-v140.c": "39e37680580d2316395b0bed31fe2f374c9fedebb65202a9be140ce482eb8752",
+    "gcc-pdp6-wide-memory-v11.c": "b442097242c5569446b047e7d1c44c542a5fd9be4b2781566514d551d8ba1192"
+  },
+  "old_cc1_sha256": "9a2024d36d2edfbd5e7e7626348b899b7f955c16a54b74024d17886ec827f769",
+  "old_tools_sha256": {
+    "dlink": "2caa083acf78091cdc20b44703ffa272503008a3996f9271c5126600feafb9c7",
+    "p10run": "a09c578582c66e979a58ae308e7b9a0d881dc6a450a3fab86cfe092f5be1a497",
+    "pdp10-dec-none-as": "c68cb67429737fb7c995214f4f2e7b3ea5ed8d3db2bc6da184dd05021db9ab55",
+    "pdp10-dec-none-gcc": "dc992ce6d28c862880138c21dcc41ceef65045cb2bb42dcacb10ce83866cc190",
+    "pdp6": "17c73389d9d30ae64baa996fc8c86810f99e7b1cbe72710030e6d5a26a2ac5a3",
+    "pdp6-aap": "8473116416bc08bbbd38fa20377ccdcffa085fa12a4db605296aa6e4dd8d3041",
+    "pdp6-aap-batch-v1": "9fdceeba26e5cf3bd563a3dba1773428e24e7a0c3940969c41a45c21229f9b09"
+  },
+  "results": [
+    {
+      "access_controls": {
+        "copy_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              4
+            ],
+            [
+              "movem",
+              1,
+              3
+            ],
+            [
+              "move",
+              2,
+              4
+            ],
+            [
+              "movem",
+              2,
+              3
+            ]
+          ],
+          "fields": []
+        },
+        "copy_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              4
+            ],
+            [
+              "movem",
+              1,
+              3
+            ],
+            [
+              "move",
+              2,
+              4
+            ],
+            [
+              "movem",
+              2,
+              3
+            ]
+          ],
+          "fields": []
+        },
+        "discard_df": {
+          "accesses": [],
+          "q_mentions": 3
+        },
+        "discard_di": {
+          "accesses": [],
+          "q_mentions": 3
+        },
+        "discard_direct_df": {
+          "accesses": [],
+          "fields": []
+        },
+        "discard_direct_di": {
+          "accesses": [],
+          "fields": []
+        },
+        "load_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        },
+        "load_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        },
+        "low_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        },
+        "repeat_di": {
+          "accesses": [],
+          "q_mentions": 5
+        },
+        "store_df": {
+          "accesses": [
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        },
+        "store_di": {
+          "accesses": [
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        }
+      },
+      "arch": "base",
+      "assembly_sha256": "7e2cbd38fffcfd37a56488efdd9c934a9f54fed312240aec1baae9150048a883",
+      "bits": 71,
+      "checks": [],
+      "fixture": "gcc-pdp6-volatile-pair-v140.c",
+      "initial_rtl_sha256": "03a8670b9016135bdab0a299c732c0275d73b53242135492ef69cffb703af96e",
+      "mode": "old",
+      "name": "old-gcc-pdp6-volatile-pair-v140-71-base-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "access_controls": {
+        "copy_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              2
+            ],
+            [
+              "movem",
+              1,
+              1
+            ],
+            [
+              "move",
+              2,
+              2
+            ],
+            [
+              "movem",
+              2,
+              1
+            ]
+          ],
+          "fields": []
+        },
+        "copy_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              2
+            ],
+            [
+              "movem",
+              1,
+              1
+            ],
+            [
+              "move",
+              2,
+              2
+            ],
+            [
+              "movem",
+              2,
+              1
+            ]
+          ],
+          "fields": []
+        },
+        "discard_df": {
+          "accesses": [],
+          "q_mentions": 2
+        },
+        "discard_di": {
+          "accesses": [],
+          "q_mentions": 2
+        },
+        "discard_direct_df": {
+          "accesses": [],
+          "fields": []
+        },
+        "discard_direct_di": {
+          "accesses": [],
+          "fields": []
+        },
+        "load_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "load_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "low_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "repeat_di": {
+          "accesses": [],
+          "q_mentions": 3
+        },
+        "store_df": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "store_di": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        }
+      },
+      "arch": "base",
+      "assembly_sha256": "38f25d9e1aa69b8d18d3b3729a0d4c054680523b73d1e21ad4694f8f64a33b88",
+      "bits": 71,
+      "checks": [],
+      "fixture": "gcc-pdp6-volatile-pair-v140.c",
+      "initial_rtl_sha256": "92ad345abcaef43c15eac8eb07409e386608e61556ee2bbd640878974864cbfa",
+      "mode": "old",
+      "name": "old-gcc-pdp6-volatile-pair-v140-71-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "access_controls": {
+        "copy_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              4
+            ],
+            [
+              "movem",
+              1,
+              3
+            ],
+            [
+              "move",
+              2,
+              4
+            ],
+            [
+              "movem",
+              2,
+              3
+            ]
+          ],
+          "fields": []
+        },
+        "copy_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              4
+            ],
+            [
+              "movem",
+              1,
+              3
+            ],
+            [
+              "move",
+              2,
+              4
+            ],
+            [
+              "movem",
+              2,
+              3
+            ]
+          ],
+          "fields": []
+        },
+        "discard_df": {
+          "accesses": [],
+          "q_mentions": 3
+        },
+        "discard_di": {
+          "accesses": [],
+          "q_mentions": 3
+        },
+        "discard_direct_df": {
+          "accesses": [],
+          "fields": []
+        },
+        "discard_direct_di": {
+          "accesses": [],
+          "fields": []
+        },
+        "load_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        },
+        "load_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        },
+        "low_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        },
+        "repeat_di": {
+          "accesses": [],
+          "q_mentions": 5
+        },
+        "store_df": {
+          "accesses": [
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        },
+        "store_di": {
+          "accesses": [
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        }
+      },
+      "arch": "pdp6",
+      "assembly_sha256": "7e2cbd38fffcfd37a56488efdd9c934a9f54fed312240aec1baae9150048a883",
+      "bits": 71,
+      "checks": [],
+      "fixture": "gcc-pdp6-volatile-pair-v140.c",
+      "initial_rtl_sha256": "03dc2aa7aaf8c1b2307efc22ea39b3c3d1fa0388108f121a90d9175acbe7e352",
+      "mode": "old",
+      "name": "old-gcc-pdp6-volatile-pair-v140-71-pdp6-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "access_controls": {
+        "copy_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              2
+            ],
+            [
+              "movem",
+              1,
+              1
+            ],
+            [
+              "move",
+              2,
+              2
+            ],
+            [
+              "movem",
+              2,
+              1
+            ]
+          ],
+          "fields": []
+        },
+        "copy_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              2
+            ],
+            [
+              "movem",
+              1,
+              1
+            ],
+            [
+              "move",
+              2,
+              2
+            ],
+            [
+              "movem",
+              2,
+              1
+            ]
+          ],
+          "fields": []
+        },
+        "discard_df": {
+          "accesses": [],
+          "q_mentions": 2
+        },
+        "discard_di": {
+          "accesses": [],
+          "q_mentions": 2
+        },
+        "discard_direct_df": {
+          "accesses": [],
+          "fields": []
+        },
+        "discard_direct_di": {
+          "accesses": [],
+          "fields": []
+        },
+        "load_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "load_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "low_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "repeat_di": {
+          "accesses": [],
+          "q_mentions": 3
+        },
+        "store_df": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "store_di": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        }
+      },
+      "arch": "pdp6",
+      "assembly_sha256": "38f25d9e1aa69b8d18d3b3729a0d4c054680523b73d1e21ad4694f8f64a33b88",
+      "bits": 71,
+      "checks": [],
+      "fixture": "gcc-pdp6-volatile-pair-v140.c",
+      "initial_rtl_sha256": "879791da24e22ddd14098a1870b50929f4e8aeea076018d115b30a0f0010592e",
+      "mode": "old",
+      "name": "old-gcc-pdp6-volatile-pair-v140-71-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "access_controls": {
+        "copy_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              4
+            ],
+            [
+              "movem",
+              1,
+              3
+            ],
+            [
+              "move",
+              2,
+              4
+            ],
+            [
+              "movem",
+              2,
+              3
+            ]
+          ],
+          "fields": []
+        },
+        "copy_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              4
+            ],
+            [
+              "movem",
+              1,
+              3
+            ],
+            [
+              "move",
+              2,
+              4
+            ],
+            [
+              "movem",
+              2,
+              3
+            ]
+          ],
+          "fields": []
+        },
+        "discard_df": {
+          "accesses": [],
+          "q_mentions": 3
+        },
+        "discard_di": {
+          "accesses": [],
+          "q_mentions": 3
+        },
+        "discard_direct_df": {
+          "accesses": [],
+          "fields": []
+        },
+        "discard_direct_di": {
+          "accesses": [],
+          "fields": []
+        },
+        "load_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        },
+        "load_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        },
+        "low_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        },
+        "repeat_di": {
+          "accesses": [],
+          "q_mentions": 5
+        },
+        "store_df": {
+          "accesses": [
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        },
+        "store_di": {
+          "accesses": [
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        }
+      },
+      "arch": "base",
+      "assembly_sha256": "cd7fd79e0facbfa7387dbfe8e082d9d330380ffd2de326d4f4ed741fb15b597d",
+      "bits": 72,
+      "checks": [],
+      "fixture": "gcc-pdp6-volatile-pair-v140.c",
+      "initial_rtl_sha256": "b3d56131846d02108dece38e52960a47d759eaf4ea2eeb1ba823152f5cdd3ba4",
+      "mode": "old",
+      "name": "old-gcc-pdp6-volatile-pair-v140-72-base-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "access_controls": {
+        "copy_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              2
+            ],
+            [
+              "movem",
+              1,
+              1
+            ],
+            [
+              "move",
+              2,
+              2
+            ],
+            [
+              "movem",
+              2,
+              1
+            ]
+          ],
+          "fields": []
+        },
+        "copy_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              2
+            ],
+            [
+              "movem",
+              1,
+              1
+            ],
+            [
+              "move",
+              2,
+              2
+            ],
+            [
+              "movem",
+              2,
+              1
+            ]
+          ],
+          "fields": []
+        },
+        "discard_df": {
+          "accesses": [],
+          "q_mentions": 2
+        },
+        "discard_di": {
+          "accesses": [],
+          "q_mentions": 2
+        },
+        "discard_direct_df": {
+          "accesses": [],
+          "fields": []
+        },
+        "discard_direct_di": {
+          "accesses": [],
+          "fields": []
+        },
+        "load_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "load_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "low_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "repeat_di": {
+          "accesses": [],
+          "q_mentions": 3
+        },
+        "store_df": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "store_di": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        }
+      },
+      "arch": "base",
+      "assembly_sha256": "3fcea03e1f37a30d163f20b99ae7af8c903f59e550ea81ba516eae3f6a4931dc",
+      "bits": 72,
+      "checks": [],
+      "fixture": "gcc-pdp6-volatile-pair-v140.c",
+      "initial_rtl_sha256": "87dc5c64a937ded1df971f6976adbfa08a64c298f38c42d1b739dab9db596ef4",
+      "mode": "old",
+      "name": "old-gcc-pdp6-volatile-pair-v140-72-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "access_controls": {
+        "copy_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              4
+            ],
+            [
+              "movem",
+              1,
+              3
+            ],
+            [
+              "move",
+              2,
+              4
+            ],
+            [
+              "movem",
+              2,
+              3
+            ]
+          ],
+          "fields": []
+        },
+        "copy_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              4
+            ],
+            [
+              "movem",
+              1,
+              3
+            ],
+            [
+              "move",
+              2,
+              4
+            ],
+            [
+              "movem",
+              2,
+              3
+            ]
+          ],
+          "fields": []
+        },
+        "discard_df": {
+          "accesses": [],
+          "q_mentions": 3
+        },
+        "discard_di": {
+          "accesses": [],
+          "q_mentions": 3
+        },
+        "discard_direct_df": {
+          "accesses": [],
+          "fields": []
+        },
+        "discard_direct_di": {
+          "accesses": [],
+          "fields": []
+        },
+        "load_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        },
+        "load_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        },
+        "low_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        },
+        "repeat_di": {
+          "accesses": [],
+          "q_mentions": 5
+        },
+        "store_df": {
+          "accesses": [
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        },
+        "store_di": {
+          "accesses": [
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        }
+      },
+      "arch": "pdp6",
+      "assembly_sha256": "cd7fd79e0facbfa7387dbfe8e082d9d330380ffd2de326d4f4ed741fb15b597d",
+      "bits": 72,
+      "checks": [],
+      "fixture": "gcc-pdp6-volatile-pair-v140.c",
+      "initial_rtl_sha256": "d1e32058f351d57805494aa041748b50cafc7fe6ff17bea3b80c1f516567b7a0",
+      "mode": "old",
+      "name": "old-gcc-pdp6-volatile-pair-v140-72-pdp6-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "access_controls": {
+        "copy_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              2
+            ],
+            [
+              "movem",
+              1,
+              1
+            ],
+            [
+              "move",
+              2,
+              2
+            ],
+            [
+              "movem",
+              2,
+              1
+            ]
+          ],
+          "fields": []
+        },
+        "copy_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              2
+            ],
+            [
+              "movem",
+              1,
+              1
+            ],
+            [
+              "move",
+              2,
+              2
+            ],
+            [
+              "movem",
+              2,
+              1
+            ]
+          ],
+          "fields": []
+        },
+        "discard_df": {
+          "accesses": [],
+          "q_mentions": 2
+        },
+        "discard_di": {
+          "accesses": [],
+          "q_mentions": 2
+        },
+        "discard_direct_df": {
+          "accesses": [],
+          "fields": []
+        },
+        "discard_direct_di": {
+          "accesses": [],
+          "fields": []
+        },
+        "load_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "load_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "low_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "repeat_di": {
+          "accesses": [],
+          "q_mentions": 3
+        },
+        "store_df": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "store_di": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        }
+      },
+      "arch": "pdp6",
+      "assembly_sha256": "3fcea03e1f37a30d163f20b99ae7af8c903f59e550ea81ba516eae3f6a4931dc",
+      "bits": 72,
+      "checks": [],
+      "fixture": "gcc-pdp6-volatile-pair-v140.c",
+      "initial_rtl_sha256": "9d5d8f4e2209544f3086889b3681f6e8ac76bfd8ad537affca2c6288c0bf27d1",
+      "mode": "old",
+      "name": "old-gcc-pdp6-volatile-pair-v140-72-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "access_controls": {
+        "copy_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ],
+            [
+              "movem",
+              0,
+              3
+            ],
+            [
+              "movem",
+              1,
+              3
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "copy_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ],
+            [
+              "movem",
+              0,
+              3
+            ],
+            [
+              "movem",
+              1,
+              3
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "discard_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "discard_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "discard_direct_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "discard_direct_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "load_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "load_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "low_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "repeat_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ],
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        },
+        "store_df": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "store_di": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        }
+      },
+      "arch": "base",
+      "assembly_sha256": "3bd9861fbd9c6857dd10a36463fc31e29a0af530e1adc81a0110d4ef376ae1bb",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-volatile-pair-v140.c",
+      "initial_rtl_sha256": "070475fbf6d36efc6d40b5c5c54814389ede8dbc248cfea43106b159c3d52d57",
+      "mode": "new",
+      "name": "new-gcc-pdp6-volatile-pair-v140-71-base-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "access_controls": {
+        "copy_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              2
+            ],
+            [
+              "move",
+              2,
+              2
+            ],
+            [
+              "movem",
+              1,
+              1
+            ],
+            [
+              "movem",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "copy_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              2
+            ],
+            [
+              "move",
+              2,
+              2
+            ],
+            [
+              "movem",
+              1,
+              1
+            ],
+            [
+              "movem",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "discard_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "discard_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "discard_direct_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "discard_direct_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "load_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "load_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "low_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "repeat_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              1
+            ],
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        },
+        "store_df": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "store_di": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        }
+      },
+      "arch": "base",
+      "assembly_sha256": "8ad1172cbbd0f267ad1f570ab90f1ac044367c0a718ac35b46b4d942459a1dd8",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-volatile-pair-v140.c",
+      "initial_rtl_sha256": "45d4d86f82e31a2c2d95339fee3eda2acffed1c502dc340e91f3c1171d100e7a",
+      "mode": "new",
+      "name": "new-gcc-pdp6-volatile-pair-v140-71-base-O1",
+      "opt": "O1",
+      "status": "PASS"
+    },
+    {
+      "access_controls": {
+        "copy_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              2
+            ],
+            [
+              "move",
+              2,
+              2
+            ],
+            [
+              "movem",
+              1,
+              1
+            ],
+            [
+              "movem",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "copy_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              2
+            ],
+            [
+              "move",
+              2,
+              2
+            ],
+            [
+              "movem",
+              1,
+              1
+            ],
+            [
+              "movem",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "3",
+              "0"
+            ],
+            [
+              "3",
+              "4"
+            ],
+            [
+              "3",
+              "0"
+            ],
+            [
+              "3",
+              "4"
+            ]
+          ]
+        },
+        "discard_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "discard_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "discard_direct_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "discard_direct_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "3",
+              "0"
+            ],
+            [
+              "3",
+              "4"
+            ]
+          ]
+        },
+        "load_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "load_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "low_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "repeat_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              1
+            ],
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        },
+        "store_df": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "store_di": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        }
+      },
+      "arch": "base",
+      "assembly_sha256": "26f51d83b6e765ffcbaa77c4d4f08d70492cd8cf383dc7a70ff1b177eeb822d3",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-volatile-pair-v140.c",
+      "initial_rtl_sha256": "cecdecabe7851147eb83804b07cdd3a8333dba24ccf91228bc5ca1ff078bb0cc",
+      "mode": "new",
+      "name": "new-gcc-pdp6-volatile-pair-v140-71-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "access_controls": {
+        "copy_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              2
+            ],
+            [
+              "move",
+              2,
+              2
+            ],
+            [
+              "movem",
+              1,
+              1
+            ],
+            [
+              "movem",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "copy_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              2
+            ],
+            [
+              "move",
+              2,
+              2
+            ],
+            [
+              "movem",
+              1,
+              1
+            ],
+            [
+              "movem",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "3",
+              "0"
+            ],
+            [
+              "3",
+              "4"
+            ],
+            [
+              "3",
+              "0"
+            ],
+            [
+              "3",
+              "4"
+            ]
+          ]
+        },
+        "discard_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "discard_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "discard_direct_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "discard_direct_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "3",
+              "0"
+            ],
+            [
+              "3",
+              "4"
+            ]
+          ]
+        },
+        "load_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "load_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "low_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "repeat_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              1
+            ],
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        },
+        "store_df": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "store_di": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        }
+      },
+      "arch": "base",
+      "assembly_sha256": "f539ed89bcea93cbff79f37e337daf6a59df714021b31dc11562bb928e54185d",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-volatile-pair-v140.c",
+      "initial_rtl_sha256": "296ba66efc5d4f7b4881f53953e20bcda510e3f3c5d5ff07aabf5e76efe0ef7e",
+      "mode": "new",
+      "name": "new-gcc-pdp6-volatile-pair-v140-71-base-Os",
+      "opt": "Os",
+      "status": "PASS"
+    },
+    {
+      "access_controls": {
+        "copy_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ],
+            [
+              "movem",
+              0,
+              3
+            ],
+            [
+              "movem",
+              1,
+              3
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "copy_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ],
+            [
+              "movem",
+              0,
+              3
+            ],
+            [
+              "movem",
+              1,
+              3
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "discard_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "discard_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "discard_direct_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "discard_direct_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "load_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "load_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "low_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "repeat_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ],
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        },
+        "store_df": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "store_di": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        }
+      },
+      "arch": "pdp6",
+      "assembly_sha256": "3bd9861fbd9c6857dd10a36463fc31e29a0af530e1adc81a0110d4ef376ae1bb",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-volatile-pair-v140.c",
+      "initial_rtl_sha256": "f07d7c0cecc039c6f20a22437c4427103fcf337f1995467998f4ab4a6eab9880",
+      "mode": "new",
+      "name": "new-gcc-pdp6-volatile-pair-v140-71-pdp6-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "access_controls": {
+        "copy_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              2
+            ],
+            [
+              "move",
+              2,
+              2
+            ],
+            [
+              "movem",
+              1,
+              1
+            ],
+            [
+              "movem",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "copy_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              2
+            ],
+            [
+              "move",
+              2,
+              2
+            ],
+            [
+              "movem",
+              1,
+              1
+            ],
+            [
+              "movem",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "discard_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "discard_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "discard_direct_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "discard_direct_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "load_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "load_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "low_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "repeat_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              1
+            ],
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        },
+        "store_df": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "store_di": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        }
+      },
+      "arch": "pdp6",
+      "assembly_sha256": "8ad1172cbbd0f267ad1f570ab90f1ac044367c0a718ac35b46b4d942459a1dd8",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-volatile-pair-v140.c",
+      "initial_rtl_sha256": "716e7cc39d81c7e14e470e7a30ff8f1389e08ffd9cbe96a8c099a959abaabe2b",
+      "mode": "new",
+      "name": "new-gcc-pdp6-volatile-pair-v140-71-pdp6-O1",
+      "opt": "O1",
+      "status": "PASS"
+    },
+    {
+      "access_controls": {
+        "copy_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              2
+            ],
+            [
+              "move",
+              2,
+              2
+            ],
+            [
+              "movem",
+              1,
+              1
+            ],
+            [
+              "movem",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "copy_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              2
+            ],
+            [
+              "move",
+              2,
+              2
+            ],
+            [
+              "movem",
+              1,
+              1
+            ],
+            [
+              "movem",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "3",
+              "0"
+            ],
+            [
+              "3",
+              "4"
+            ],
+            [
+              "3",
+              "0"
+            ],
+            [
+              "3",
+              "4"
+            ]
+          ]
+        },
+        "discard_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "discard_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "discard_direct_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "discard_direct_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "3",
+              "0"
+            ],
+            [
+              "3",
+              "4"
+            ]
+          ]
+        },
+        "load_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "load_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "low_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "repeat_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              1
+            ],
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        },
+        "store_df": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "store_di": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        }
+      },
+      "arch": "pdp6",
+      "assembly_sha256": "26f51d83b6e765ffcbaa77c4d4f08d70492cd8cf383dc7a70ff1b177eeb822d3",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-volatile-pair-v140.c",
+      "initial_rtl_sha256": "86c20e29088724dc0f1da246c2544e4020d2fcb69a89e709e54005b332d4e0d5",
+      "mode": "new",
+      "name": "new-gcc-pdp6-volatile-pair-v140-71-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "access_controls": {
+        "copy_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              2
+            ],
+            [
+              "move",
+              2,
+              2
+            ],
+            [
+              "movem",
+              1,
+              1
+            ],
+            [
+              "movem",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "copy_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              2
+            ],
+            [
+              "move",
+              2,
+              2
+            ],
+            [
+              "movem",
+              1,
+              1
+            ],
+            [
+              "movem",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "3",
+              "0"
+            ],
+            [
+              "3",
+              "4"
+            ],
+            [
+              "3",
+              "0"
+            ],
+            [
+              "3",
+              "4"
+            ]
+          ]
+        },
+        "discard_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "discard_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "discard_direct_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "discard_direct_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "3",
+              "0"
+            ],
+            [
+              "3",
+              "4"
+            ]
+          ]
+        },
+        "load_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "load_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "low_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "repeat_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              1
+            ],
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        },
+        "store_df": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "store_di": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        }
+      },
+      "arch": "pdp6",
+      "assembly_sha256": "f539ed89bcea93cbff79f37e337daf6a59df714021b31dc11562bb928e54185d",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-volatile-pair-v140.c",
+      "initial_rtl_sha256": "26a01748207620683d50902e8d4774b9ea177e6b9f385b89a7e4f0291e0db9a1",
+      "mode": "new",
+      "name": "new-gcc-pdp6-volatile-pair-v140-71-pdp6-Os",
+      "opt": "Os",
+      "status": "PASS"
+    },
+    {
+      "access_controls": {
+        "copy_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ],
+            [
+              "movem",
+              0,
+              3
+            ],
+            [
+              "movem",
+              1,
+              3
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "copy_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ],
+            [
+              "movem",
+              0,
+              3
+            ],
+            [
+              "movem",
+              1,
+              3
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "discard_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "discard_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "discard_direct_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "discard_direct_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "load_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "load_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "low_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "repeat_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ],
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        },
+        "store_df": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "store_di": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        }
+      },
+      "arch": "base",
+      "assembly_sha256": "9ba6af2b714546e6a3e0fd352e1a0df54e1fa5b64dc1470b33d8169a664249d6",
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-volatile-pair-v140.c",
+      "initial_rtl_sha256": "7a15873a4b37ef1059acb68764fdfd360d977bf916ba276a77ec62ea4b6e3981",
+      "mode": "new",
+      "name": "new-gcc-pdp6-volatile-pair-v140-72-base-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "access_controls": {
+        "copy_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              2
+            ],
+            [
+              "move",
+              2,
+              2
+            ],
+            [
+              "movem",
+              1,
+              1
+            ],
+            [
+              "movem",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "copy_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              2
+            ],
+            [
+              "move",
+              2,
+              2
+            ],
+            [
+              "movem",
+              1,
+              1
+            ],
+            [
+              "movem",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "discard_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "discard_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "discard_direct_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "discard_direct_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "load_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "load_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "low_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "repeat_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              1
+            ],
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        },
+        "store_df": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "store_di": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        }
+      },
+      "arch": "base",
+      "assembly_sha256": "5c192029ef1a364442df139ac5fc4c567c82d3fc900f69d2d5e2ab70d7957d5d",
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-volatile-pair-v140.c",
+      "initial_rtl_sha256": "bcff6b18dfe5e512ca74d6406196be660c8f884213a9dd948786c29cd27a7ef3",
+      "mode": "new",
+      "name": "new-gcc-pdp6-volatile-pair-v140-72-base-O1",
+      "opt": "O1",
+      "status": "PASS"
+    },
+    {
+      "access_controls": {
+        "copy_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              2
+            ],
+            [
+              "move",
+              2,
+              2
+            ],
+            [
+              "movem",
+              1,
+              1
+            ],
+            [
+              "movem",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "copy_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              2
+            ],
+            [
+              "move",
+              2,
+              2
+            ],
+            [
+              "movem",
+              1,
+              1
+            ],
+            [
+              "movem",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "3",
+              "0"
+            ],
+            [
+              "3",
+              "4"
+            ],
+            [
+              "3",
+              "0"
+            ],
+            [
+              "3",
+              "4"
+            ]
+          ]
+        },
+        "discard_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "discard_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "discard_direct_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "discard_direct_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "3",
+              "0"
+            ],
+            [
+              "3",
+              "4"
+            ]
+          ]
+        },
+        "load_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "load_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "low_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "repeat_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              1
+            ],
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        },
+        "store_df": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "store_di": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        }
+      },
+      "arch": "base",
+      "assembly_sha256": "85232aed999e814706220fb21e74c309d467dd902556358dc0784a4fa09c32f9",
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-volatile-pair-v140.c",
+      "initial_rtl_sha256": "609bd23122706b7e93d9901df3c1eb35005cf183ee7cbbc4c76d9543e344dc3c",
+      "mode": "new",
+      "name": "new-gcc-pdp6-volatile-pair-v140-72-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "access_controls": {
+        "copy_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              2
+            ],
+            [
+              "move",
+              2,
+              2
+            ],
+            [
+              "movem",
+              1,
+              1
+            ],
+            [
+              "movem",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "copy_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              2
+            ],
+            [
+              "move",
+              2,
+              2
+            ],
+            [
+              "movem",
+              1,
+              1
+            ],
+            [
+              "movem",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "3",
+              "0"
+            ],
+            [
+              "3",
+              "4"
+            ],
+            [
+              "3",
+              "0"
+            ],
+            [
+              "3",
+              "4"
+            ]
+          ]
+        },
+        "discard_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "discard_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "discard_direct_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "discard_direct_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "3",
+              "0"
+            ],
+            [
+              "3",
+              "4"
+            ]
+          ]
+        },
+        "load_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "load_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "low_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "repeat_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              1
+            ],
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        },
+        "store_df": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "store_di": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        }
+      },
+      "arch": "base",
+      "assembly_sha256": "3ea2c1424036db19e58aea3e49d565f935a67dd76a39e0adc79852cc932503df",
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-volatile-pair-v140.c",
+      "initial_rtl_sha256": "6b7b838e084dce90c2a0020eae69aa724ee97edf02d62bfba0fe9ee6e3cac20e",
+      "mode": "new",
+      "name": "new-gcc-pdp6-volatile-pair-v140-72-base-Os",
+      "opt": "Os",
+      "status": "PASS"
+    },
+    {
+      "access_controls": {
+        "copy_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ],
+            [
+              "movem",
+              0,
+              3
+            ],
+            [
+              "movem",
+              1,
+              3
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "copy_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ],
+            [
+              "movem",
+              0,
+              3
+            ],
+            [
+              "movem",
+              1,
+              3
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "discard_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "discard_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "discard_direct_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "discard_direct_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "load_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "load_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "low_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "repeat_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ],
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        },
+        "store_df": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "store_di": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        }
+      },
+      "arch": "pdp6",
+      "assembly_sha256": "9ba6af2b714546e6a3e0fd352e1a0df54e1fa5b64dc1470b33d8169a664249d6",
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-volatile-pair-v140.c",
+      "initial_rtl_sha256": "e7ac3307ffa1c5fcb2c8458ad562c9453b8d52f165da1db7834c3ac676af070e",
+      "mode": "new",
+      "name": "new-gcc-pdp6-volatile-pair-v140-72-pdp6-O0",
+      "opt": "O0",
+      "status": "PASS"
+    },
+    {
+      "access_controls": {
+        "copy_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              2
+            ],
+            [
+              "move",
+              2,
+              2
+            ],
+            [
+              "movem",
+              1,
+              1
+            ],
+            [
+              "movem",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "copy_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              2
+            ],
+            [
+              "move",
+              2,
+              2
+            ],
+            [
+              "movem",
+              1,
+              1
+            ],
+            [
+              "movem",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "discard_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "discard_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "discard_direct_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "discard_direct_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "load_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "load_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "low_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "repeat_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              1
+            ],
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        },
+        "store_df": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "store_di": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        }
+      },
+      "arch": "pdp6",
+      "assembly_sha256": "5c192029ef1a364442df139ac5fc4c567c82d3fc900f69d2d5e2ab70d7957d5d",
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-volatile-pair-v140.c",
+      "initial_rtl_sha256": "19a4b2a66aee8657a8aded9c2283ca9ae7e543e172cfa9dcd1abc0ef2d96294a",
+      "mode": "new",
+      "name": "new-gcc-pdp6-volatile-pair-v140-72-pdp6-O1",
+      "opt": "O1",
+      "status": "PASS"
+    },
+    {
+      "access_controls": {
+        "copy_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              2
+            ],
+            [
+              "move",
+              2,
+              2
+            ],
+            [
+              "movem",
+              1,
+              1
+            ],
+            [
+              "movem",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "copy_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              2
+            ],
+            [
+              "move",
+              2,
+              2
+            ],
+            [
+              "movem",
+              1,
+              1
+            ],
+            [
+              "movem",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "3",
+              "0"
+            ],
+            [
+              "3",
+              "4"
+            ],
+            [
+              "3",
+              "0"
+            ],
+            [
+              "3",
+              "4"
+            ]
+          ]
+        },
+        "discard_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "discard_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "discard_direct_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "discard_direct_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "3",
+              "0"
+            ],
+            [
+              "3",
+              "4"
+            ]
+          ]
+        },
+        "load_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "load_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "low_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "repeat_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              1
+            ],
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        },
+        "store_df": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "store_di": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        }
+      },
+      "arch": "pdp6",
+      "assembly_sha256": "85232aed999e814706220fb21e74c309d467dd902556358dc0784a4fa09c32f9",
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-volatile-pair-v140.c",
+      "initial_rtl_sha256": "e160806f10cc6258f909a4c90f7662050a86f766617003012e240b04b0239b4c",
+      "mode": "new",
+      "name": "new-gcc-pdp6-volatile-pair-v140-72-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "access_controls": {
+        "copy_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              2
+            ],
+            [
+              "move",
+              2,
+              2
+            ],
+            [
+              "movem",
+              1,
+              1
+            ],
+            [
+              "movem",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "copy_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              2
+            ],
+            [
+              "move",
+              2,
+              2
+            ],
+            [
+              "movem",
+              1,
+              1
+            ],
+            [
+              "movem",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "3",
+              "0"
+            ],
+            [
+              "3",
+              "4"
+            ],
+            [
+              "3",
+              "0"
+            ],
+            [
+              "3",
+              "4"
+            ]
+          ]
+        },
+        "discard_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "discard_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "discard_direct_df": {
+          "accesses": [
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "discard_direct_di": {
+          "accesses": [
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              2,
+              1
+            ]
+          ],
+          "fields": [
+            [
+              "3",
+              "0"
+            ],
+            [
+              "3",
+              "4"
+            ]
+          ]
+        },
+        "load_df": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "load_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "low_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              3
+            ],
+            [
+              "move",
+              1,
+              3
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "repeat_di": {
+          "accesses": [
+            [
+              "move",
+              0,
+              1
+            ],
+            [
+              "move",
+              1,
+              1
+            ],
+            [
+              "move",
+              0,
+              4
+            ],
+            [
+              "move",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 3
+        },
+        "store_df": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        },
+        "store_di": {
+          "accesses": [
+            [
+              "movem",
+              0,
+              4
+            ],
+            [
+              "movem",
+              1,
+              4
+            ]
+          ],
+          "q_mentions": 2
+        }
+      },
+      "arch": "pdp6",
+      "assembly_sha256": "3ea2c1424036db19e58aea3e49d565f935a67dd76a39e0adc79852cc932503df",
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-volatile-pair-v140.c",
+      "initial_rtl_sha256": "202e4868a1ca43b972c354c7e6ac8b8736b7c2af4247a6b01b8535c8055dd610",
+      "mode": "new",
+      "name": "new-gcc-pdp6-volatile-pair-v140-72-pdp6-Os",
+      "opt": "Os",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly_sha256": "06c2fe7b61fbfaadfaf7066533aedc4c5791bd14eed0bb6ad89e42835c4b25da",
+      "before_assembly_sha256": "db7354e2f4dc6dba365902b82b88ba1e298e0cad0877b887d794f13e508659a3",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-df-reload-overlap-v60w.c",
+      "identical": false,
+      "initial_rtl_sha256": "d932a33d9d422f845a44afde18f9c914b97781d025223ebfd11c30cfc90e8f42",
+      "mode": "new",
+      "name": "new-gcc-df-reload-overlap-v60w-71-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly_sha256": "9aabc1543b1692e252cf85cd68b34478167d1458ec4622ee32a82a2beb53d2c1",
+      "before_assembly_sha256": "d3496b58b39aaacb970b8ea1e8f8d0dc358cdbc98288632bb5141d5c7b496d05",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-df-reload-overlap-v60w.c",
+      "identical": false,
+      "initial_rtl_sha256": "e4fb79215fc41eb6354dd411d23f2a95efc67c9ff0e502bb6b676cfe15dfab81",
+      "mode": "new",
+      "name": "new-gcc-df-reload-overlap-v60w-71-base-Os",
+      "opt": "Os",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly_sha256": "06c2fe7b61fbfaadfaf7066533aedc4c5791bd14eed0bb6ad89e42835c4b25da",
+      "before_assembly_sha256": "db7354e2f4dc6dba365902b82b88ba1e298e0cad0877b887d794f13e508659a3",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-df-reload-overlap-v60w.c",
+      "identical": false,
+      "initial_rtl_sha256": "35602f7fbbb065eb3623b67a8f9a6368b080a129dbaa2b1edcc79bd82645ed23",
+      "mode": "new",
+      "name": "new-gcc-df-reload-overlap-v60w-71-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly_sha256": "9aabc1543b1692e252cf85cd68b34478167d1458ec4622ee32a82a2beb53d2c1",
+      "before_assembly_sha256": "d3496b58b39aaacb970b8ea1e8f8d0dc358cdbc98288632bb5141d5c7b496d05",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-df-reload-overlap-v60w.c",
+      "identical": false,
+      "initial_rtl_sha256": "644e8807963594a6bd94f2d0e0e939354d370404e980753b185ba5fe6e4cd104",
+      "mode": "new",
+      "name": "new-gcc-df-reload-overlap-v60w-71-pdp6-Os",
+      "opt": "Os",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly_sha256": "20f6138a9d32e0423abe799ce52ce948d084d6de27439c32c8d1db7a33e57c61",
+      "before_assembly_sha256": "a7d44613efb9851725ea3f6405c379c424cb2d3f59c42d782e36707f5ced7abd",
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-df-reload-overlap-v60w.c",
+      "identical": false,
+      "initial_rtl_sha256": "e0d560e975f2ed497171da344310544279c187cb480af340047c97dc54948d80",
+      "mode": "new",
+      "name": "new-gcc-df-reload-overlap-v60w-72-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly_sha256": "3a3469ac4fb59aa6d069a00b518f7ae0cae7ec0f8b04cb862976402e9529e122",
+      "before_assembly_sha256": "de7943ce2bcda71a0ea1bbcd3e77b7e13297c006a5617f9a9a07b21954dbdb19",
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-df-reload-overlap-v60w.c",
+      "identical": false,
+      "initial_rtl_sha256": "331604291febdb84a47eb456dc04fb4001062becf540a26d01795fb11ff78e70",
+      "mode": "new",
+      "name": "new-gcc-df-reload-overlap-v60w-72-base-Os",
+      "opt": "Os",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly_sha256": "20f6138a9d32e0423abe799ce52ce948d084d6de27439c32c8d1db7a33e57c61",
+      "before_assembly_sha256": "a7d44613efb9851725ea3f6405c379c424cb2d3f59c42d782e36707f5ced7abd",
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-df-reload-overlap-v60w.c",
+      "identical": false,
+      "initial_rtl_sha256": "b2f5fac490c96db693269eccd5086f338e6b8e2b30f3edd19d860b1ba35f203c",
+      "mode": "new",
+      "name": "new-gcc-df-reload-overlap-v60w-72-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly_sha256": "3a3469ac4fb59aa6d069a00b518f7ae0cae7ec0f8b04cb862976402e9529e122",
+      "before_assembly_sha256": "de7943ce2bcda71a0ea1bbcd3e77b7e13297c006a5617f9a9a07b21954dbdb19",
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-df-reload-overlap-v60w.c",
+      "identical": false,
+      "initial_rtl_sha256": "32654b19890541b854d5a9eef289be6f4ab81844805ebae13cad86b8d0fa4797",
+      "mode": "new",
+      "name": "new-gcc-df-reload-overlap-v60w-72-pdp6-Os",
+      "opt": "Os",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly_sha256": "36d077de743e45bf834c83c845d9faf168999b5057e490a33c40efd3aa519d62",
+      "before_assembly_sha256": "2dd200ab5dc052825106139f0af6fb4349ce1c1bb178342dca6dd788922dff4d",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-aggregate-copy-v133.c",
+      "identical": false,
+      "initial_rtl_sha256": "9973ddfcd9f87589994ae14729035401ff2ec7a4674eff172dad72670b0e11bc",
+      "mode": "new",
+      "name": "new-gcc-pdp6-aggregate-copy-v133-71-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly_sha256": "72b9d1557da7d8559d768edc024189a0f5c01facb1b436deba6a87257164b29b",
+      "before_assembly_sha256": "9949263ec8f44874407bd415131fc4882b2d59825753cd22733ddef53bb1cbd8",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-aggregate-copy-v133.c",
+      "identical": false,
+      "initial_rtl_sha256": "c4be1c6866379739ee6efcec7029f73be96a4b2bcc49233608f7b7dab70bfc7b",
+      "mode": "new",
+      "name": "new-gcc-pdp6-aggregate-copy-v133-71-base-Os",
+      "opt": "Os",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly_sha256": "36d077de743e45bf834c83c845d9faf168999b5057e490a33c40efd3aa519d62",
+      "before_assembly_sha256": "a8430e666420f94449579ca0a50bf2d0f69781649c682571b34ea20f6b082122",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-aggregate-copy-v133.c",
+      "identical": false,
+      "initial_rtl_sha256": "e47578b555a3c71c2a4a48358c3d8a73e02f976463aed3f69514cae754732022",
+      "mode": "new",
+      "name": "new-gcc-pdp6-aggregate-copy-v133-71-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly_sha256": "72b9d1557da7d8559d768edc024189a0f5c01facb1b436deba6a87257164b29b",
+      "before_assembly_sha256": "9949263ec8f44874407bd415131fc4882b2d59825753cd22733ddef53bb1cbd8",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-aggregate-copy-v133.c",
+      "identical": false,
+      "initial_rtl_sha256": "3566c8a872138ad55348669a066f009635634ce74d79fe37d147d649464d15cc",
+      "mode": "new",
+      "name": "new-gcc-pdp6-aggregate-copy-v133-71-pdp6-Os",
+      "opt": "Os",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly_sha256": "d20e4d935e2804c72cf35e872d174b868985c1428cdd3ebe9d3bb6a37605e7b4",
+      "before_assembly_sha256": "d77c2ca6d5a8f219a4b2c39c142bb4a5245684bc3a180ea5d16900d4573428cb",
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-aggregate-copy-v133.c",
+      "identical": false,
+      "initial_rtl_sha256": "d388437e2b064d24ba8f58a2d50ea4c1f62e55699eca545f609fb01e2dd146ed",
+      "mode": "new",
+      "name": "new-gcc-pdp6-aggregate-copy-v133-72-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly_sha256": "75bca5ee0150a1ba8aa9379953c35040fa490ff2de197371dd34a1dc36ba7879",
+      "before_assembly_sha256": "d98df97462ad964c8bba6022cfaa966ab0d56db885003fa8425e942a91125224",
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-aggregate-copy-v133.c",
+      "identical": false,
+      "initial_rtl_sha256": "5260b0c48377178b0f883e572d01303d54814ea018b9823b130a0f25d2f0cf80",
+      "mode": "new",
+      "name": "new-gcc-pdp6-aggregate-copy-v133-72-base-Os",
+      "opt": "Os",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly_sha256": "d20e4d935e2804c72cf35e872d174b868985c1428cdd3ebe9d3bb6a37605e7b4",
+      "before_assembly_sha256": "d77c2ca6d5a8f219a4b2c39c142bb4a5245684bc3a180ea5d16900d4573428cb",
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-aggregate-copy-v133.c",
+      "identical": false,
+      "initial_rtl_sha256": "89ab994ddaa9977782fc1653a6d90f2eb3f996042c5e84e7767918fda16ddfc8",
+      "mode": "new",
+      "name": "new-gcc-pdp6-aggregate-copy-v133-72-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly_sha256": "75bca5ee0150a1ba8aa9379953c35040fa490ff2de197371dd34a1dc36ba7879",
+      "before_assembly_sha256": "d98df97462ad964c8bba6022cfaa966ab0d56db885003fa8425e942a91125224",
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-aggregate-copy-v133.c",
+      "identical": false,
+      "initial_rtl_sha256": "eaa85ebd6c7aff6a3c905344e2eb3f1585b1f228aa449b7e3ce79dcd30b1c68f",
+      "mode": "new",
+      "name": "new-gcc-pdp6-aggregate-copy-v133-72-pdp6-Os",
+      "opt": "Os",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly_sha256": "d4aa32b5526f13a5e8c787c2e5d70228c76674da5b4e167e99ce863c1517c190",
+      "before_assembly_sha256": "d4aa32b5526f13a5e8c787c2e5d70228c76674da5b4e167e99ce863c1517c190",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-addressed-stack-parm-v60m.c",
+      "identical": true,
+      "initial_rtl_sha256": "b97972031cee2c0e05f1c2aaa55642805823836bf89c3b97f0ce719d5362e58b",
+      "mode": "new",
+      "name": "new-gcc-addressed-stack-parm-v60m-71-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly_sha256": "681b0261470721bde2b2af71e56c07d0961b0da0a05bdfb8260a152f88c0e3a4",
+      "before_assembly_sha256": "681b0261470721bde2b2af71e56c07d0961b0da0a05bdfb8260a152f88c0e3a4",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-addressed-stack-parm-v60m.c",
+      "identical": true,
+      "initial_rtl_sha256": "0c4a72705bfab169aa0d9fdeee004033e76eb5851e8485efb3db0b0b9e6c8da7",
+      "mode": "new",
+      "name": "new-gcc-addressed-stack-parm-v60m-71-base-Os",
+      "opt": "Os",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly_sha256": "d4aa32b5526f13a5e8c787c2e5d70228c76674da5b4e167e99ce863c1517c190",
+      "before_assembly_sha256": "d4aa32b5526f13a5e8c787c2e5d70228c76674da5b4e167e99ce863c1517c190",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-addressed-stack-parm-v60m.c",
+      "identical": true,
+      "initial_rtl_sha256": "ff5d256a32e08de76fa60c04f61268e7443660f60bb8a0e5796c17b0161c355a",
+      "mode": "new",
+      "name": "new-gcc-addressed-stack-parm-v60m-71-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly_sha256": "681b0261470721bde2b2af71e56c07d0961b0da0a05bdfb8260a152f88c0e3a4",
+      "before_assembly_sha256": "681b0261470721bde2b2af71e56c07d0961b0da0a05bdfb8260a152f88c0e3a4",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-addressed-stack-parm-v60m.c",
+      "identical": true,
+      "initial_rtl_sha256": "e43713695c76748212787e8928d95dd5b85c42a24670b31699d2b3c3cf989769",
+      "mode": "new",
+      "name": "new-gcc-addressed-stack-parm-v60m-71-pdp6-Os",
+      "opt": "Os",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly_sha256": "2322923706111b927e16ec7d8daec27e84c843c64a6883ddd7998667d564effc",
+      "before_assembly_sha256": "2322923706111b927e16ec7d8daec27e84c843c64a6883ddd7998667d564effc",
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-addressed-stack-parm-v60m.c",
+      "identical": true,
+      "initial_rtl_sha256": "355cb4ebf05fc498e946f7edd6f6f1993c4fd488c62b8aa619f7802cd7e7a4d6",
+      "mode": "new",
+      "name": "new-gcc-addressed-stack-parm-v60m-72-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly_sha256": "3568c1042bfb758c8a07248eebbec9e488df744b7e26963e04fad18b3d4ef9ba",
+      "before_assembly_sha256": "3568c1042bfb758c8a07248eebbec9e488df744b7e26963e04fad18b3d4ef9ba",
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-addressed-stack-parm-v60m.c",
+      "identical": true,
+      "initial_rtl_sha256": "b57086065453da2a7fd5a4278cfb4efd8b455fbcafdb4132cd6dd869f9e4d76d",
+      "mode": "new",
+      "name": "new-gcc-addressed-stack-parm-v60m-72-base-Os",
+      "opt": "Os",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly_sha256": "2322923706111b927e16ec7d8daec27e84c843c64a6883ddd7998667d564effc",
+      "before_assembly_sha256": "2322923706111b927e16ec7d8daec27e84c843c64a6883ddd7998667d564effc",
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-addressed-stack-parm-v60m.c",
+      "identical": true,
+      "initial_rtl_sha256": "1c68f30b41fecf1249ed1afdec057e7ce37b06348e2867d2c6b50495d3462544",
+      "mode": "new",
+      "name": "new-gcc-addressed-stack-parm-v60m-72-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly_sha256": "3568c1042bfb758c8a07248eebbec9e488df744b7e26963e04fad18b3d4ef9ba",
+      "before_assembly_sha256": "3568c1042bfb758c8a07248eebbec9e488df744b7e26963e04fad18b3d4ef9ba",
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-addressed-stack-parm-v60m.c",
+      "identical": true,
+      "initial_rtl_sha256": "330856617205a8d03c69f0fd635f3c674cb2099eccde37ef28ddd2a7e1cb76c0",
+      "mode": "new",
+      "name": "new-gcc-addressed-stack-parm-v60m-72-pdp6-Os",
+      "opt": "Os",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly_sha256": "c0a13cf672ddeb872f411e23d97f22d6b394de7ee9de69cbc8ff9f217aa12114",
+      "before_assembly_sha256": "c0a13cf672ddeb872f411e23d97f22d6b394de7ee9de69cbc8ff9f217aa12114",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-scalar-store-v138.c",
+      "identical": true,
+      "initial_rtl_sha256": "8e5e3e28848b6073d9c17905bbeafe76b2c09188c9aed3127d62433a36d2e697",
+      "mode": "new",
+      "name": "new-gcc-pdp6-scalar-store-v138-71-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly_sha256": "b38353b90c1e7f6cc0229d0a4544588e42fcb54d5b0b26fe45581edda2e1eb12",
+      "before_assembly_sha256": "b38353b90c1e7f6cc0229d0a4544588e42fcb54d5b0b26fe45581edda2e1eb12",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-scalar-store-v138.c",
+      "identical": true,
+      "initial_rtl_sha256": "f7732daff3101df2c7b8f9c3939503c08ceabcded5ff9e62dbb8449d2bf84412",
+      "mode": "new",
+      "name": "new-gcc-pdp6-scalar-store-v138-71-base-Os",
+      "opt": "Os",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly_sha256": "c0a13cf672ddeb872f411e23d97f22d6b394de7ee9de69cbc8ff9f217aa12114",
+      "before_assembly_sha256": "c0a13cf672ddeb872f411e23d97f22d6b394de7ee9de69cbc8ff9f217aa12114",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-scalar-store-v138.c",
+      "identical": true,
+      "initial_rtl_sha256": "5d99a5669beec87e262f7888af1c9ca5a57c7a136ec8c01bb4a996363da9bab4",
+      "mode": "new",
+      "name": "new-gcc-pdp6-scalar-store-v138-71-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly_sha256": "b38353b90c1e7f6cc0229d0a4544588e42fcb54d5b0b26fe45581edda2e1eb12",
+      "before_assembly_sha256": "b38353b90c1e7f6cc0229d0a4544588e42fcb54d5b0b26fe45581edda2e1eb12",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-scalar-store-v138.c",
+      "identical": true,
+      "initial_rtl_sha256": "b20a996eafa6c8e18b4e0b5deed2b6c89782020411d718854b7afdaabb89a845",
+      "mode": "new",
+      "name": "new-gcc-pdp6-scalar-store-v138-71-pdp6-Os",
+      "opt": "Os",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly_sha256": "bba0ccc16af4f1b5d1d9d5b300ae389737124d0f3d7a994492fd39ffd29b566f",
+      "before_assembly_sha256": "bba0ccc16af4f1b5d1d9d5b300ae389737124d0f3d7a994492fd39ffd29b566f",
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-scalar-store-v138.c",
+      "identical": true,
+      "initial_rtl_sha256": "d37905c063acd5fe739367db6050694f37e3ba9c06e6477e89b042d08be448ee",
+      "mode": "new",
+      "name": "new-gcc-pdp6-scalar-store-v138-72-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly_sha256": "3d0bc94eb96df3ae43312b4bc3ffad435dd345b8a5cb34d3f3f9eb06ec707284",
+      "before_assembly_sha256": "3d0bc94eb96df3ae43312b4bc3ffad435dd345b8a5cb34d3f3f9eb06ec707284",
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-scalar-store-v138.c",
+      "identical": true,
+      "initial_rtl_sha256": "683ed2cebae4dff6518d52f5fffdd0ec30c658e19cc964a533690665e4c1a7db",
+      "mode": "new",
+      "name": "new-gcc-pdp6-scalar-store-v138-72-base-Os",
+      "opt": "Os",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly_sha256": "bba0ccc16af4f1b5d1d9d5b300ae389737124d0f3d7a994492fd39ffd29b566f",
+      "before_assembly_sha256": "bba0ccc16af4f1b5d1d9d5b300ae389737124d0f3d7a994492fd39ffd29b566f",
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-scalar-store-v138.c",
+      "identical": true,
+      "initial_rtl_sha256": "ccf171c4b964f18013002f1d4b2365de6439abc1617a06e68b9f1f92c3b062fb",
+      "mode": "new",
+      "name": "new-gcc-pdp6-scalar-store-v138-72-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly_sha256": "3d0bc94eb96df3ae43312b4bc3ffad435dd345b8a5cb34d3f3f9eb06ec707284",
+      "before_assembly_sha256": "3d0bc94eb96df3ae43312b4bc3ffad435dd345b8a5cb34d3f3f9eb06ec707284",
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-scalar-store-v138.c",
+      "identical": true,
+      "initial_rtl_sha256": "aaf9413a29c8730bdf6477026b5043227c6ec5ead5d355dd5836eee8a01d248a",
+      "mode": "new",
+      "name": "new-gcc-pdp6-scalar-store-v138-72-pdp6-Os",
+      "opt": "Os",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly_sha256": "1c965efc09363ec5bfc5b45662ebfa220d6d9d718b73293e6bd33628f0e8e0a2",
+      "before_assembly_sha256": "3b4f74c4b709ec1eae044948ac959b1bad87ed06e1c4dd9dd9af788144e8ba0d",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-indexed-bitfield-words-v59z.c",
+      "identical": false,
+      "initial_rtl_sha256": "ee0692e42d8ec043710a92ecf5a1c1cd19560def09dec404a68eb1ae1ad54cc3",
+      "mode": "new",
+      "name": "new-gcc-indexed-bitfield-words-v59z-71-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly_sha256": "dd8d78ebfa061ff22ac8cee3bc69f5fd52dd4920332ca5eb2a708ace300944e3",
+      "before_assembly_sha256": "495c51ddf544068958df51f90f171bee514dc11493e1a0d972436f577008315f",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-indexed-bitfield-words-v59z.c",
+      "identical": false,
+      "initial_rtl_sha256": "5eab298b69374a68472cbe423f8aec730f7f00cad520f31ff360868d064c9825",
+      "mode": "new",
+      "name": "new-gcc-indexed-bitfield-words-v59z-71-base-Os",
+      "opt": "Os",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly_sha256": "85013ff85f36a48205ab59558f953ec9b0471278d74ff98a8f4bc3f9bd3cfa6e",
+      "before_assembly_sha256": "31410a198f5df836a012ee62415091b31a82ef891b7abac28483606b6212b60c",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-indexed-bitfield-words-v59z.c",
+      "identical": false,
+      "initial_rtl_sha256": "4ef707dfa13cbb82556d76ec97637427cb554a724f919578f97531d996898277",
+      "mode": "new",
+      "name": "new-gcc-indexed-bitfield-words-v59z-71-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly_sha256": "dd8d78ebfa061ff22ac8cee3bc69f5fd52dd4920332ca5eb2a708ace300944e3",
+      "before_assembly_sha256": "495c51ddf544068958df51f90f171bee514dc11493e1a0d972436f577008315f",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-indexed-bitfield-words-v59z.c",
+      "identical": false,
+      "initial_rtl_sha256": "e6ea220edd71bd46cbc878f9930ccd87ad0a04f933c26be1b5a855aa8e5e4e94",
+      "mode": "new",
+      "name": "new-gcc-indexed-bitfield-words-v59z-71-pdp6-Os",
+      "opt": "Os",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly_sha256": "f720a8899eae5b265df756f35d61bee198ebfd71f00f288df302f90f21a06059",
+      "before_assembly_sha256": "d736a8b9074dbde2cdb7e79e915e5ce97d4ede572008080bc0d491d99d8fb04a",
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-indexed-bitfield-words-v59z.c",
+      "identical": false,
+      "initial_rtl_sha256": "19e554ee1e3c88c77629b46c3ffc6ddef094c1076a51d6d56234371069013421",
+      "mode": "new",
+      "name": "new-gcc-indexed-bitfield-words-v59z-72-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly_sha256": "bc4f77b4c630ba0c3b1b8bfda6a3e2912838d2e6d0eaa1dd9729549809bbcfcc",
+      "before_assembly_sha256": "b4cd21fde8737ed8f24e8b8498db8ed7ad471c24030f47cdef79d25e29d4511d",
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-indexed-bitfield-words-v59z.c",
+      "identical": false,
+      "initial_rtl_sha256": "3ce30cbbd834c1111432dbe37b5e71755b46f1baa0e5ffd6360bf22ca867dd54",
+      "mode": "new",
+      "name": "new-gcc-indexed-bitfield-words-v59z-72-base-Os",
+      "opt": "Os",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly_sha256": "ebe7697215e06ddd3911375d0a426c81ff58215458c84041b4ab865941d57866",
+      "before_assembly_sha256": "110d18124dfc5223653878bef8c61ee684cb4dbc8dd8578db07dbceaddb17fe3",
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-indexed-bitfield-words-v59z.c",
+      "identical": false,
+      "initial_rtl_sha256": "67a1ac9dc83ae7045d6006bfa0fa69d1211959c5e75b20eac920a678a1d3fd4c",
+      "mode": "new",
+      "name": "new-gcc-indexed-bitfield-words-v59z-72-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly_sha256": "bc4f77b4c630ba0c3b1b8bfda6a3e2912838d2e6d0eaa1dd9729549809bbcfcc",
+      "before_assembly_sha256": "b4cd21fde8737ed8f24e8b8498db8ed7ad471c24030f47cdef79d25e29d4511d",
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-indexed-bitfield-words-v59z.c",
+      "identical": false,
+      "initial_rtl_sha256": "87bf2d4d43cfeaf767e0608a0c358694fc44df5c268efa5b3f4bccd849f5a1b0",
+      "mode": "new",
+      "name": "new-gcc-indexed-bitfield-words-v59z-72-pdp6-Os",
+      "opt": "Os",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly_sha256": "a711df8bc5daab68a97140898ae15b6d015b10848a9d26c7763f668c393bc897",
+      "before_assembly_sha256": "a711df8bc5daab68a97140898ae15b6d015b10848a9d26c7763f668c393bc897",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-assignment-combine-v139.c",
+      "identical": true,
+      "initial_rtl_sha256": "dc914eb1bc35e33de20e932dbb4f2c45269823094abeeb10186ab35549635461",
+      "mode": "new",
+      "name": "new-gcc-pdp6-assignment-combine-v139-71-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly_sha256": "5c847802d2a89bb72236aa722c397d9b4f90f5d69bab9365df4d0193c43046df",
+      "before_assembly_sha256": "5c847802d2a89bb72236aa722c397d9b4f90f5d69bab9365df4d0193c43046df",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-assignment-combine-v139.c",
+      "identical": true,
+      "initial_rtl_sha256": "4ae5c3b3567a725cddb10b9e1145e7a6bca1fcc55b4db574bab12774943ce9a7",
+      "mode": "new",
+      "name": "new-gcc-pdp6-assignment-combine-v139-71-base-Os",
+      "opt": "Os",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly_sha256": "a711df8bc5daab68a97140898ae15b6d015b10848a9d26c7763f668c393bc897",
+      "before_assembly_sha256": "a711df8bc5daab68a97140898ae15b6d015b10848a9d26c7763f668c393bc897",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-assignment-combine-v139.c",
+      "identical": true,
+      "initial_rtl_sha256": "ed910a245b9fee16a61a0468e146f83dc5f213f3056ffa0544cc540d303164b8",
+      "mode": "new",
+      "name": "new-gcc-pdp6-assignment-combine-v139-71-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly_sha256": "5c847802d2a89bb72236aa722c397d9b4f90f5d69bab9365df4d0193c43046df",
+      "before_assembly_sha256": "5c847802d2a89bb72236aa722c397d9b4f90f5d69bab9365df4d0193c43046df",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-assignment-combine-v139.c",
+      "identical": true,
+      "initial_rtl_sha256": "a05d228f613347f7a321ab8a146edb0f514c9071a3a8833c30e180d2bdaaeac1",
+      "mode": "new",
+      "name": "new-gcc-pdp6-assignment-combine-v139-71-pdp6-Os",
+      "opt": "Os",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly_sha256": "53574fde32780d8a2e88e2cd386cdd5df1f504fa23cd853d507941a96241b662",
+      "before_assembly_sha256": "53574fde32780d8a2e88e2cd386cdd5df1f504fa23cd853d507941a96241b662",
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-assignment-combine-v139.c",
+      "identical": true,
+      "initial_rtl_sha256": "e3263bc7590049d2e59f1d7e17517866666bc1872e477381d7b33a8520304680",
+      "mode": "new",
+      "name": "new-gcc-pdp6-assignment-combine-v139-72-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly_sha256": "a3569cacef8de6dd1b8a3af48b85b92571173e9b3fe5719f8531fa733e013e6c",
+      "before_assembly_sha256": "a3569cacef8de6dd1b8a3af48b85b92571173e9b3fe5719f8531fa733e013e6c",
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-assignment-combine-v139.c",
+      "identical": true,
+      "initial_rtl_sha256": "af29dbf889a2f8adf1424db8bd217ea9dd8977c799e10f2543b9dd189573d910",
+      "mode": "new",
+      "name": "new-gcc-pdp6-assignment-combine-v139-72-base-Os",
+      "opt": "Os",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly_sha256": "53574fde32780d8a2e88e2cd386cdd5df1f504fa23cd853d507941a96241b662",
+      "before_assembly_sha256": "53574fde32780d8a2e88e2cd386cdd5df1f504fa23cd853d507941a96241b662",
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-assignment-combine-v139.c",
+      "identical": true,
+      "initial_rtl_sha256": "7cacd4bb6cf6d3bd29c8bf79678f62001d1155e0f5a593eff27a9f54ae787dac",
+      "mode": "new",
+      "name": "new-gcc-pdp6-assignment-combine-v139-72-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly_sha256": "a3569cacef8de6dd1b8a3af48b85b92571173e9b3fe5719f8531fa733e013e6c",
+      "before_assembly_sha256": "a3569cacef8de6dd1b8a3af48b85b92571173e9b3fe5719f8531fa733e013e6c",
+      "bits": 72,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-assignment-combine-v139.c",
+      "identical": true,
+      "initial_rtl_sha256": "52bfde87d916f6bdf2cdc5c0622d9bcc4005c5d191495f7621b809d11f291843",
+      "mode": "new",
+      "name": "new-gcc-pdp6-assignment-combine-v139-72-pdp6-Os",
+      "opt": "Os",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly_sha256": "8062b3cffd6541f444942bce65cd0f6d2a22165e10a02d36ca28fe733d78b825",
+      "before_assembly_sha256": "8062b3cffd6541f444942bce65cd0f6d2a22165e10a02d36ca28fe733d78b825",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-wide-memory-v11.c",
+      "identical": true,
+      "initial_rtl_sha256": "2581ae6a3a79e7bcd1248544a0f8fc0eeefa9c6762b0ca62bb250bf889113dbb",
+      "mode": "new",
+      "name": "new-gcc-pdp6-wide-memory-v11-71-base-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "base",
+      "assembly_sha256": "27b669369e50c7106ecf31139ef7534748d8539b358e57e075061bc4d617be2c",
+      "before_assembly_sha256": "27b669369e50c7106ecf31139ef7534748d8539b358e57e075061bc4d617be2c",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-wide-memory-v11.c",
+      "identical": true,
+      "initial_rtl_sha256": "c60b1a9e9eb2787b1c30d75a7f710f85f1038695c385348c856d6a01aae836d6",
+      "mode": "new",
+      "name": "new-gcc-pdp6-wide-memory-v11-71-base-Os",
+      "opt": "Os",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly_sha256": "4af471c824e4260e77e9eadc1a83558a69eaff86964d747ccd42cc4af213bede",
+      "before_assembly_sha256": "4af471c824e4260e77e9eadc1a83558a69eaff86964d747ccd42cc4af213bede",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-wide-memory-v11.c",
+      "identical": true,
+      "initial_rtl_sha256": "24b7baa57902c9ca270d157ef336186e7d0645a19363b898fecf5b5cbd37e6f3",
+      "mode": "new",
+      "name": "new-gcc-pdp6-wide-memory-v11-71-pdp6-O2",
+      "opt": "O2",
+      "status": "PASS"
+    },
+    {
+      "arch": "pdp6",
+      "assembly_sha256": "b70a28a2f976c6620f50dba50aac72aefce65bb8618df13a1d8327781bfd2dd8",
+      "before_assembly_sha256": "b70a28a2f976c6620f50dba50aac72aefce65bb8618df13a1d8327781bfd2dd8",
+      "bits": 71,
+      "checks": [
+        "aap",
+        "simh"
+      ],
+      "fixture": "gcc-pdp6-wide-memory-v11.c",
+      "identical": true,
+      "initial_rtl_sha256": "3d6fe412bc2534038240a4b5bbbce3aba700c6ec10ef53578c5735f439eca882",
+      "mode": "new",
+      "name": "new-gcc-pdp6-wide-memory-v11-71-pdp6-Os",
+      "opt": "Os",
+      "status": "PASS"
+    }
+  ],
+  "schema": "gcc-pdp6-volatile-pair-v140",
+  "support_sha256": {
+    "abort-v1.s": "bcb80573d72a67a8d9533bc6ae34f7c2f67978e88cf8a977242974967eb8b664",
+    "crt0-upstream-v1.s": "fceee2e5cf975594417e0b471e366b4ac3f1b079c46ee637028d971f79b61041",
+    "crt0.s": "c5389e9049262fbacbdd2ad3ac68d74dbab12e52982975a472cfb0836e6374b3",
+    "exit-v1.s": "e80999fc219de86b289998ab3402607ab8784670053cd40ec4e7dbbe2a216bf4"
+  },
+  "test_sha256": "c890d9276b30cc7e1dfa8f9a66ab84198e15e6f417fa545d3e3975fcf4b834a1",
+  "tools_sha256": {
+    "dlink": "2caa083acf78091cdc20b44703ffa272503008a3996f9271c5126600feafb9c7",
+    "p10run": "a09c578582c66e979a58ae308e7b9a0d881dc6a450a3fab86cfe092f5be1a497",
+    "pdp10-dec-none-as": "c68cb67429737fb7c995214f4f2e7b3ea5ed8d3db2bc6da184dd05021db9ab55",
+    "pdp10-dec-none-gcc": "7713807c2945b0f2617c9fd9a273759d846e8f0878447e40096af7bfa940c3f2",
+    "pdp6": "17c73389d9d30ae64baa996fc8c86810f99e7b1cbe72710030e6d5a26a2ac5a3",
+    "pdp6-aap": "8473116416bc08bbbd38fa20377ccdcffa085fa12a4db605296aa6e4dd8d3041",
+    "pdp6-aap-batch-v1": "9fdceeba26e5cf3bd563a3dba1773428e24e7a0c3940969c41a45c21229f9b09"
+  }
+}

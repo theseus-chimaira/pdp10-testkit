@@ -1,0 +1,1448 @@
+{
+  "archives": {
+    "freestanding/libp10c-v2.a": "26f580699b5daefbe50860a5ab82fdf9873f2a1e02d901ecec5aff51b504e0fa",
+    "freestanding/libp10ctype-c-locale-v1.a": "790b064ecef6857d98c9a30b326c638af839b70931b19fc603fbe9b10aee99a3",
+    "freestanding/libp10fp36-pdp6-v1.a": "de4aa2f79db32c5c95747a658c2f4d6366e69efbb626b0f2ff3b21f847e2e7b2",
+    "freestanding/libp10fp36-signed-df-pdp6-v1.a": "fad2b3371567a2dde082bfbe2227220cd183ec9322eef6eaba763efd5f252b73",
+    "freestanding/libp10heap-arena-v1.a": "b2ec1d4b394e5017fa401157746d9ea6509949f2c8cb8cbd6d08e627a9627b45",
+    "freestanding/libp10math-v1.a": "fb6ed679d077d5d730d9bbaaff4162511ffa7625e4a2d06c802082a0a86d34a7",
+    "freestanding/libp10stdio-daimos-v1.a": "9e3b09507d05a3c7922faae96a4fabf298a667985be22af23f9bae2a16511ce3",
+    "freestanding/libp10stdio-v1.a": "dd01519ad09b844760e4d3dbedf9104bdeb7fb9e43f6a3b7fac20b1365d13515",
+    "freestanding/libp10stdio-v2.a": "79e90cc426c55c95f72f07e0acdb48511008ac3024c871f90492756fe39c5ea5",
+    "freestanding/libp10stdio-v3.a": "21e4b3228107283e11c5211df8f894faae62a2f302ff8e3e0f1374e0b16c11a4",
+    "libgcc.a": "f3b82f016b8989e1f6e48c9bb163c7f880ab284b64b2233b37c454252f420ecd",
+    "pdp6/libgcc.a": "701a05248c800e67a9a132ec624190c361f8e1a0ab77618aeaaa075698888a04",
+    "pdp6/raw72/libgcc.a": "1a260ffdb9b3d60f3d452f7a76dd9b7fa8d1dfd4108e7ee1da6264e17d5ea28b",
+    "raw72/freestanding/libp10c-v2.a": "c17495e244ca670a7dd651c7b3a6cec4e2ee9629ea7787466f994357e49f8d5a",
+    "raw72/freestanding/libp10heap-arena-v1.a": "5916c7088ff030799ca14ab6ea1b587cf66da2f2c85bd6b229fc9bc441ffcfe0",
+    "raw72/freestanding/libp10math-v1.a": "0d2b51f483f629e3ec525530c7a3014fc38cc358676346c506fad5bedf62eb23",
+    "raw72/freestanding/libp10stdio-v1.a": "08548a6abe14f34b3500aefab2728c82b552d1b11d5d112d83c4f305b1752f40",
+    "raw72/freestanding/libp10stdio-v2.a": "5d6512702a6dafc29170103280257509d0de56433335ac6c810ee813a423e9d6",
+    "raw72/freestanding/libp10stdio-v3.a": "68ca74964de32f5899e5a99e0a20d3a9920490e6b90268d8c1d40d0e2503d28c",
+    "raw72/libgcc.a": "35a907ef88d82621f6c3f8c1df6eba5732bd41704b95babf4968f20429ae02ca"
+  },
+  "cc1_sha256": "631aa1f1881bdbd6f8800ae7c185b6c96a321b09c5477edc6752a6dd1527669d",
+  "deployment_ready": false,
+  "generated": {
+    "insn-codes.h": "6d1676bd3b2bf9e2d828ca9ed27be8de481e34a7d10cf6c281162a88128024a0",
+    "insn-emit.c": "8a7098d84fb8da4a280c19d22f238082bdbf8a887122710e897222377dc012db",
+    "insn-opinit.c": "66db7f89660976ceaf095f8d7252accf672ef55f2ed5d43cad6152653cfb4da5",
+    "insn-output.c": "8275afacb44b1c7ff76f1ac7c31d7ae5cf96b5e88f2738a3f716675cb923ab25",
+    "insn-recog.c": "a88ee827d65fd7ce09336fa28cb8030ae94a7d274fc1128d4863dc4d35d385e7"
+  },
+  "negative_controls": {
+    "0": "missing pair indirect rejection",
+    "1": "missing source or pointer stabilization",
+    "2": "incorrect field metadata units"
+  },
+  "parents": {
+    "PDP6-GCC-ASSIGNMENT-COMBINE-REBASE-20261205-V139.json": "fcc5218779a34879c1fa195cd05d7fca16f9336669955bf94c020ae26bee4da9",
+    "PDP6-GCC-MD-INVENTORY-20261205-V139.json": "2d6b64576e24f2453a742dd2e325c30c83a4bf927a261ec8df8f0add551eaede",
+    "PDP6-GCC-OPTABS-20261204-V137.json": "1bed2cb4588773dff6ac4bd0e21998539b8bf9ebab9b8ea5aa49bfa422580329"
+  },
+  "profile_states": 64,
+  "refreshed_md_sha256": "0360d4033ab3a12482ed6f74628e1203ed4cb28107a84c5e2ea663dcf34d98b5",
+  "remaining_lowering_roots": [],
+  "reviewed_lowering_roots": [
+    "define_expand:ADJSP",
+    "define_expand:DFSC",
+    "define_expand:adddi3",
+    "define_expand:addsi3",
+    "define_expand:allocate_stack",
+    "define_expand:andsi3",
+    "define_expand:ashldi3",
+    "define_expand:ashlhi3",
+    "define_expand:ashrdi3",
+    "define_expand:ashrhi3",
+    "define_expand:ashrsi3",
+    "define_expand:beq",
+    "define_expand:bge",
+    "define_expand:bgeu",
+    "define_expand:bgt",
+    "define_expand:bgtu",
+    "define_expand:ble",
+    "define_expand:bleu",
+    "define_expand:blt",
+    "define_expand:bltu",
+    "define_expand:bne",
+    "define_expand:call",
+    "define_expand:call_value",
+    "define_expand:casesi",
+    "define_expand:clrstrsi",
+    "define_expand:cmpdf",
+    "define_expand:cmpsf",
+    "define_expand:cmpsi",
+    "define_expand:divdi3",
+    "define_expand:divsi3",
+    "define_expand:epilogue",
+    "define_expand:extendqisi2",
+    "define_expand:extendsfdf2",
+    "define_expand:extv",
+    "define_expand:extzv",
+    "define_expand:fix_truncsfsi2",
+    "define_expand:fixuns_truncsfsi2",
+    "define_expand:floatsisf2",
+    "define_expand:floatunsdidf2",
+    "define_expand:floatunsdisf2",
+    "define_expand:floatunssidf2",
+    "define_expand:floatunssisf2",
+    "define_expand:indirect_jump",
+    "define_expand:insv",
+    "define_expand:lshrdi3",
+    "define_expand:lshrhi3",
+    "define_expand:lshrsi3",
+    "define_expand:modsi3",
+    "define_expand:movdf",
+    "define_expand:movdi",
+    "define_expand:movhi",
+    "define_expand:movqi",
+    "define_expand:movsi",
+    "define_expand:movstrsi",
+    "define_expand:muldi3",
+    "define_expand:mulsi3",
+    "define_expand:mulsidi3",
+    "define_expand:negdi2",
+    "define_expand:prologue",
+    "define_expand:rotrdi3",
+    "define_expand:rotrsi3",
+    "define_expand:seq",
+    "define_expand:sge",
+    "define_expand:sgeu",
+    "define_expand:sgt",
+    "define_expand:sgtu",
+    "define_expand:sibcall_epilogue",
+    "define_expand:sle",
+    "define_expand:sleu",
+    "define_expand:slt",
+    "define_expand:sltu",
+    "define_expand:sne",
+    "define_expand:subdi3",
+    "define_expand:subsi3",
+    "define_expand:truncdfsf2",
+    "define_expand:truncdisi2",
+    "define_expand:udivmodsi4",
+    "define_expand:udivsi3",
+    "define_expand:umaxsi3",
+    "define_expand:uminsi3",
+    "define_expand:umodsi3",
+    "define_expand:untyped_call",
+    "define_insn_and_split:*extzv_di_mem_low9/split",
+    "define_peephole2:052a5e87c09752ef",
+    "define_peephole2:3eea1d44f7e57349",
+    "define_peephole2:405df17d6cd5e96d",
+    "define_peephole2:485d2ffba601f396",
+    "define_peephole2:4d6eb455d45bc4e3",
+    "define_peephole2:6b80a422d0bb762b",
+    "define_peephole2:744b8700b335b75b",
+    "define_peephole2:767084a44e8eaf8f",
+    "define_peephole2:792d3d5352e07710",
+    "define_peephole2:7f7213bd8e62a957",
+    "define_peephole2:85558f49ddee89f0",
+    "define_peephole2:859917304f195068",
+    "define_peephole2:8e70db3421bebad5",
+    "define_peephole2:96cb1287add4ab5d",
+    "define_peephole2:9b4c8215e584e73c",
+    "define_peephole2:ae3d7ec656c3ace3",
+    "define_peephole2:c9827c71e053fa1d",
+    "define_peephole2:d06b949718aafbcc",
+    "define_peephole2:db281cc6d0c9f12b",
+    "define_peephole2:dff5bab0a6844763",
+    "define_peephole2:f1ea0d8e245c40cf"
+  ],
+  "reviewed_output_paths": 576,
+  "schema": "gcc-pdp6-volatile-pair-rebase-v140",
+  "size_comparisons": [
+    {
+      "after": {
+        "bss": 18,
+        "data": 0,
+        "resident_words": 483,
+        "sha256": "47ba7672ee5f8a129cd505860effb9f870a04637c23b5c43fa3b4f45858df3c1",
+        "text": 465
+      },
+      "arch": "base",
+      "before": {
+        "bss": 18,
+        "data": 0,
+        "resident_words": 442,
+        "sha256": "b9dfb695a40bfb0f3c0c6f48d311420e42d3ee45c1bab53b47437b0aa03a514a",
+        "text": 424
+      },
+      "bits": 71,
+      "delta_words": 41,
+      "fixture": "gcc-pdp6-volatile-pair-v140.c",
+      "opt": "O0"
+    },
+    {
+      "after": {
+        "bss": 18,
+        "data": 0,
+        "resident_words": 275,
+        "sha256": "2de068ba2b00cd384f4aee96c0ae548205a82ed1b27543e98ca82d382fa0a939",
+        "text": 257
+      },
+      "arch": "base",
+      "before": {
+        "bss": 18,
+        "data": 0,
+        "resident_words": 265,
+        "sha256": "65806eb134494a9bc7370667293831f6b95f08e2d9dfe4a675643f02b3030b57",
+        "text": 247
+      },
+      "bits": 71,
+      "delta_words": 10,
+      "fixture": "gcc-pdp6-volatile-pair-v140.c",
+      "opt": "O2"
+    },
+    {
+      "after": {
+        "bss": 18,
+        "data": 0,
+        "resident_words": 483,
+        "sha256": "47ba7672ee5f8a129cd505860effb9f870a04637c23b5c43fa3b4f45858df3c1",
+        "text": 465
+      },
+      "arch": "pdp6",
+      "before": {
+        "bss": 18,
+        "data": 0,
+        "resident_words": 442,
+        "sha256": "b9dfb695a40bfb0f3c0c6f48d311420e42d3ee45c1bab53b47437b0aa03a514a",
+        "text": 424
+      },
+      "bits": 71,
+      "delta_words": 41,
+      "fixture": "gcc-pdp6-volatile-pair-v140.c",
+      "opt": "O0"
+    },
+    {
+      "after": {
+        "bss": 18,
+        "data": 0,
+        "resident_words": 275,
+        "sha256": "2de068ba2b00cd384f4aee96c0ae548205a82ed1b27543e98ca82d382fa0a939",
+        "text": 257
+      },
+      "arch": "pdp6",
+      "before": {
+        "bss": 18,
+        "data": 0,
+        "resident_words": 265,
+        "sha256": "65806eb134494a9bc7370667293831f6b95f08e2d9dfe4a675643f02b3030b57",
+        "text": 247
+      },
+      "bits": 71,
+      "delta_words": 10,
+      "fixture": "gcc-pdp6-volatile-pair-v140.c",
+      "opt": "O2"
+    },
+    {
+      "after": {
+        "bss": 18,
+        "data": 0,
+        "resident_words": 470,
+        "sha256": "bf2d7f5ccfc4e4aef9569bb1938b50343e37f332eaecc015fd6c2e4a06f17455",
+        "text": 452
+      },
+      "arch": "base",
+      "before": {
+        "bss": 18,
+        "data": 0,
+        "resident_words": 428,
+        "sha256": "d456ac641ebeaa992a93929bd89b97317799b36e39b66488c4896632c623926c",
+        "text": 410
+      },
+      "bits": 72,
+      "delta_words": 42,
+      "fixture": "gcc-pdp6-volatile-pair-v140.c",
+      "opt": "O0"
+    },
+    {
+      "after": {
+        "bss": 18,
+        "data": 0,
+        "resident_words": 268,
+        "sha256": "6d7755e137201a98de307b26d5ff2ef15df5050b2f4c38bc0981bde3f525fe1e",
+        "text": 250
+      },
+      "arch": "base",
+      "before": {
+        "bss": 18,
+        "data": 0,
+        "resident_words": 255,
+        "sha256": "6d1f84efed634a56fb4962ad9063e06b2fa4fe8f9f1b2f6da588edb14cde3671",
+        "text": 237
+      },
+      "bits": 72,
+      "delta_words": 13,
+      "fixture": "gcc-pdp6-volatile-pair-v140.c",
+      "opt": "O2"
+    },
+    {
+      "after": {
+        "bss": 18,
+        "data": 0,
+        "resident_words": 470,
+        "sha256": "bf2d7f5ccfc4e4aef9569bb1938b50343e37f332eaecc015fd6c2e4a06f17455",
+        "text": 452
+      },
+      "arch": "pdp6",
+      "before": {
+        "bss": 18,
+        "data": 0,
+        "resident_words": 428,
+        "sha256": "d456ac641ebeaa992a93929bd89b97317799b36e39b66488c4896632c623926c",
+        "text": 410
+      },
+      "bits": 72,
+      "delta_words": 42,
+      "fixture": "gcc-pdp6-volatile-pair-v140.c",
+      "opt": "O0"
+    },
+    {
+      "after": {
+        "bss": 18,
+        "data": 0,
+        "resident_words": 268,
+        "sha256": "6d7755e137201a98de307b26d5ff2ef15df5050b2f4c38bc0981bde3f525fe1e",
+        "text": 250
+      },
+      "arch": "pdp6",
+      "before": {
+        "bss": 18,
+        "data": 0,
+        "resident_words": 255,
+        "sha256": "6d1f84efed634a56fb4962ad9063e06b2fa4fe8f9f1b2f6da588edb14cde3671",
+        "text": 237
+      },
+      "bits": 72,
+      "delta_words": 13,
+      "fixture": "gcc-pdp6-volatile-pair-v140.c",
+      "opt": "O2"
+    },
+    {
+      "after": {
+        "bss": 10,
+        "data": 0,
+        "resident_words": 219,
+        "sha256": "d31059171fa032691f0ff01dff059c45f9802386f2f03ce01b93714ad2514155",
+        "text": 209
+      },
+      "arch": "base",
+      "before": {
+        "bss": 10,
+        "data": 0,
+        "resident_words": 220,
+        "sha256": "073f2a14afcde7c810b4b6bc6ea66b37007f44e667973e4c89b5506b612faac2",
+        "text": 210
+      },
+      "bits": 71,
+      "delta_words": -1,
+      "fixture": "gcc-df-reload-overlap-v60w.c",
+      "opt": "O2"
+    },
+    {
+      "after": {
+        "bss": 10,
+        "data": 0,
+        "resident_words": 218,
+        "sha256": "e3876d8b4e33a6ffffb5e2a2deca88c5e274778532bca020929ece5564550a69",
+        "text": 208
+      },
+      "arch": "base",
+      "before": {
+        "bss": 10,
+        "data": 0,
+        "resident_words": 219,
+        "sha256": "43df42fc89d7ff827799af2f71a0087351d3f172f8c47325c3fac597c706cfa6",
+        "text": 209
+      },
+      "bits": 71,
+      "delta_words": -1,
+      "fixture": "gcc-df-reload-overlap-v60w.c",
+      "opt": "Os"
+    },
+    {
+      "after": {
+        "bss": 10,
+        "data": 0,
+        "resident_words": 219,
+        "sha256": "d31059171fa032691f0ff01dff059c45f9802386f2f03ce01b93714ad2514155",
+        "text": 209
+      },
+      "arch": "pdp6",
+      "before": {
+        "bss": 10,
+        "data": 0,
+        "resident_words": 220,
+        "sha256": "073f2a14afcde7c810b4b6bc6ea66b37007f44e667973e4c89b5506b612faac2",
+        "text": 210
+      },
+      "bits": 71,
+      "delta_words": -1,
+      "fixture": "gcc-df-reload-overlap-v60w.c",
+      "opt": "O2"
+    },
+    {
+      "after": {
+        "bss": 10,
+        "data": 0,
+        "resident_words": 218,
+        "sha256": "e3876d8b4e33a6ffffb5e2a2deca88c5e274778532bca020929ece5564550a69",
+        "text": 208
+      },
+      "arch": "pdp6",
+      "before": {
+        "bss": 10,
+        "data": 0,
+        "resident_words": 219,
+        "sha256": "43df42fc89d7ff827799af2f71a0087351d3f172f8c47325c3fac597c706cfa6",
+        "text": 209
+      },
+      "bits": 71,
+      "delta_words": -1,
+      "fixture": "gcc-df-reload-overlap-v60w.c",
+      "opt": "Os"
+    },
+    {
+      "after": {
+        "bss": 10,
+        "data": 0,
+        "resident_words": 219,
+        "sha256": "abfaaae3702c57b9cb6741471fd04b0630ad9794b971894f2d70d92b3f1b4fa2",
+        "text": 209
+      },
+      "arch": "base",
+      "before": {
+        "bss": 10,
+        "data": 0,
+        "resident_words": 220,
+        "sha256": "6971fae930280cfc4dd0a3eaf43b3d310a3d19e23c72d46f63239f428f35e361",
+        "text": 210
+      },
+      "bits": 72,
+      "delta_words": -1,
+      "fixture": "gcc-df-reload-overlap-v60w.c",
+      "opt": "O2"
+    },
+    {
+      "after": {
+        "bss": 10,
+        "data": 0,
+        "resident_words": 218,
+        "sha256": "8c8c1c73f078064d87f1ae6c0226f48219ac6c021b19df93076411d094a50107",
+        "text": 208
+      },
+      "arch": "base",
+      "before": {
+        "bss": 10,
+        "data": 0,
+        "resident_words": 219,
+        "sha256": "e1ee952e0dd811a685b024e1dcd42e3e293ff2cfcadb3b47be1661db7b79b3b6",
+        "text": 209
+      },
+      "bits": 72,
+      "delta_words": -1,
+      "fixture": "gcc-df-reload-overlap-v60w.c",
+      "opt": "Os"
+    },
+    {
+      "after": {
+        "bss": 10,
+        "data": 0,
+        "resident_words": 219,
+        "sha256": "abfaaae3702c57b9cb6741471fd04b0630ad9794b971894f2d70d92b3f1b4fa2",
+        "text": 209
+      },
+      "arch": "pdp6",
+      "before": {
+        "bss": 10,
+        "data": 0,
+        "resident_words": 220,
+        "sha256": "6971fae930280cfc4dd0a3eaf43b3d310a3d19e23c72d46f63239f428f35e361",
+        "text": 210
+      },
+      "bits": 72,
+      "delta_words": -1,
+      "fixture": "gcc-df-reload-overlap-v60w.c",
+      "opt": "O2"
+    },
+    {
+      "after": {
+        "bss": 10,
+        "data": 0,
+        "resident_words": 218,
+        "sha256": "8c8c1c73f078064d87f1ae6c0226f48219ac6c021b19df93076411d094a50107",
+        "text": 208
+      },
+      "arch": "pdp6",
+      "before": {
+        "bss": 10,
+        "data": 0,
+        "resident_words": 219,
+        "sha256": "e1ee952e0dd811a685b024e1dcd42e3e293ff2cfcadb3b47be1661db7b79b3b6",
+        "text": 209
+      },
+      "bits": 72,
+      "delta_words": -1,
+      "fixture": "gcc-df-reload-overlap-v60w.c",
+      "opt": "Os"
+    },
+    {
+      "after": {
+        "bss": 1,
+        "data": 8,
+        "resident_words": 83,
+        "sha256": "b3d34a02d8f4d0e09d14223f5ad1bf876427987e466b75d74231d4e104c16f2b",
+        "text": 74
+      },
+      "arch": "base",
+      "before": {
+        "bss": 1,
+        "data": 8,
+        "resident_words": 75,
+        "sha256": "810a5158fdcb064f38dd8c0021a5bd2cd01fa4066269fc176c622e6c45f3efe3",
+        "text": 66
+      },
+      "bits": 71,
+      "delta_words": 8,
+      "fixture": "gcc-pdp6-aggregate-copy-v133.c",
+      "opt": "O2"
+    },
+    {
+      "after": {
+        "bss": 1,
+        "data": 8,
+        "resident_words": 80,
+        "sha256": "ee6c3f7a7d1fc7744b678795ab382adf32b29802126bac6f3b34281d852a8aa9",
+        "text": 71
+      },
+      "arch": "base",
+      "before": {
+        "bss": 1,
+        "data": 8,
+        "resident_words": 75,
+        "sha256": "b2b65ccb7767b5fbe2fba674a0381eef50dc89ea7a8b5950a6032a3a0ac3c7d0",
+        "text": 66
+      },
+      "bits": 71,
+      "delta_words": 5,
+      "fixture": "gcc-pdp6-aggregate-copy-v133.c",
+      "opt": "Os"
+    },
+    {
+      "after": {
+        "bss": 1,
+        "data": 8,
+        "resident_words": 83,
+        "sha256": "b3d34a02d8f4d0e09d14223f5ad1bf876427987e466b75d74231d4e104c16f2b",
+        "text": 74
+      },
+      "arch": "pdp6",
+      "before": {
+        "bss": 1,
+        "data": 8,
+        "resident_words": 83,
+        "sha256": "816d6d74eaf80bf05208d72d27853f56449c2a8732c9bc7204ef7e78ae8f22ba",
+        "text": 74
+      },
+      "bits": 71,
+      "delta_words": 0,
+      "fixture": "gcc-pdp6-aggregate-copy-v133.c",
+      "opt": "O2"
+    },
+    {
+      "after": {
+        "bss": 1,
+        "data": 8,
+        "resident_words": 80,
+        "sha256": "ee6c3f7a7d1fc7744b678795ab382adf32b29802126bac6f3b34281d852a8aa9",
+        "text": 71
+      },
+      "arch": "pdp6",
+      "before": {
+        "bss": 1,
+        "data": 8,
+        "resident_words": 75,
+        "sha256": "b2b65ccb7767b5fbe2fba674a0381eef50dc89ea7a8b5950a6032a3a0ac3c7d0",
+        "text": 66
+      },
+      "bits": 71,
+      "delta_words": 5,
+      "fixture": "gcc-pdp6-aggregate-copy-v133.c",
+      "opt": "Os"
+    },
+    {
+      "after": {
+        "bss": 1,
+        "data": 8,
+        "resident_words": 83,
+        "sha256": "60acfc9efaf3a08fcca9e6f106207d6e3f3861550077277e06ee6515fda3283f",
+        "text": 74
+      },
+      "arch": "base",
+      "before": {
+        "bss": 1,
+        "data": 8,
+        "resident_words": 83,
+        "sha256": "5dac62baa4d169d6b90dfc32c93e17298ddeba78c4e8af205307ef9a41d36546",
+        "text": 74
+      },
+      "bits": 72,
+      "delta_words": 0,
+      "fixture": "gcc-pdp6-aggregate-copy-v133.c",
+      "opt": "O2"
+    },
+    {
+      "after": {
+        "bss": 1,
+        "data": 8,
+        "resident_words": 80,
+        "sha256": "4775807f296f8311c721598a19ebe755494493c23c81657923eb99e167333e93",
+        "text": 71
+      },
+      "arch": "base",
+      "before": {
+        "bss": 1,
+        "data": 8,
+        "resident_words": 80,
+        "sha256": "d9d621f6342fe0d92504809f37c388a50bcf51a359b72be33c5b2a752584cfc0",
+        "text": 71
+      },
+      "bits": 72,
+      "delta_words": 0,
+      "fixture": "gcc-pdp6-aggregate-copy-v133.c",
+      "opt": "Os"
+    },
+    {
+      "after": {
+        "bss": 1,
+        "data": 8,
+        "resident_words": 83,
+        "sha256": "60acfc9efaf3a08fcca9e6f106207d6e3f3861550077277e06ee6515fda3283f",
+        "text": 74
+      },
+      "arch": "pdp6",
+      "before": {
+        "bss": 1,
+        "data": 8,
+        "resident_words": 83,
+        "sha256": "5dac62baa4d169d6b90dfc32c93e17298ddeba78c4e8af205307ef9a41d36546",
+        "text": 74
+      },
+      "bits": 72,
+      "delta_words": 0,
+      "fixture": "gcc-pdp6-aggregate-copy-v133.c",
+      "opt": "O2"
+    },
+    {
+      "after": {
+        "bss": 1,
+        "data": 8,
+        "resident_words": 80,
+        "sha256": "4775807f296f8311c721598a19ebe755494493c23c81657923eb99e167333e93",
+        "text": 71
+      },
+      "arch": "pdp6",
+      "before": {
+        "bss": 1,
+        "data": 8,
+        "resident_words": 80,
+        "sha256": "d9d621f6342fe0d92504809f37c388a50bcf51a359b72be33c5b2a752584cfc0",
+        "text": 71
+      },
+      "bits": 72,
+      "delta_words": 0,
+      "fixture": "gcc-pdp6-aggregate-copy-v133.c",
+      "opt": "Os"
+    },
+    {
+      "after": {
+        "bss": 1,
+        "data": 8,
+        "resident_words": 178,
+        "sha256": "4266925e1bc4e02864bc2cd6969c427470fbf2baef0762b198e57b8d4b5f976e",
+        "text": 169
+      },
+      "arch": "base",
+      "before": {
+        "bss": 1,
+        "data": 8,
+        "resident_words": 178,
+        "sha256": "4266925e1bc4e02864bc2cd6969c427470fbf2baef0762b198e57b8d4b5f976e",
+        "text": 169
+      },
+      "bits": 71,
+      "delta_words": 0,
+      "fixture": "gcc-addressed-stack-parm-v60m.c",
+      "opt": "O2"
+    },
+    {
+      "after": {
+        "bss": 1,
+        "data": 8,
+        "resident_words": 178,
+        "sha256": "4266925e1bc4e02864bc2cd6969c427470fbf2baef0762b198e57b8d4b5f976e",
+        "text": 169
+      },
+      "arch": "base",
+      "before": {
+        "bss": 1,
+        "data": 8,
+        "resident_words": 178,
+        "sha256": "4266925e1bc4e02864bc2cd6969c427470fbf2baef0762b198e57b8d4b5f976e",
+        "text": 169
+      },
+      "bits": 71,
+      "delta_words": 0,
+      "fixture": "gcc-addressed-stack-parm-v60m.c",
+      "opt": "Os"
+    },
+    {
+      "after": {
+        "bss": 1,
+        "data": 8,
+        "resident_words": 178,
+        "sha256": "4266925e1bc4e02864bc2cd6969c427470fbf2baef0762b198e57b8d4b5f976e",
+        "text": 169
+      },
+      "arch": "pdp6",
+      "before": {
+        "bss": 1,
+        "data": 8,
+        "resident_words": 178,
+        "sha256": "4266925e1bc4e02864bc2cd6969c427470fbf2baef0762b198e57b8d4b5f976e",
+        "text": 169
+      },
+      "bits": 71,
+      "delta_words": 0,
+      "fixture": "gcc-addressed-stack-parm-v60m.c",
+      "opt": "O2"
+    },
+    {
+      "after": {
+        "bss": 1,
+        "data": 8,
+        "resident_words": 178,
+        "sha256": "4266925e1bc4e02864bc2cd6969c427470fbf2baef0762b198e57b8d4b5f976e",
+        "text": 169
+      },
+      "arch": "pdp6",
+      "before": {
+        "bss": 1,
+        "data": 8,
+        "resident_words": 178,
+        "sha256": "4266925e1bc4e02864bc2cd6969c427470fbf2baef0762b198e57b8d4b5f976e",
+        "text": 169
+      },
+      "bits": 71,
+      "delta_words": 0,
+      "fixture": "gcc-addressed-stack-parm-v60m.c",
+      "opt": "Os"
+    },
+    {
+      "after": {
+        "bss": 1,
+        "data": 8,
+        "resident_words": 178,
+        "sha256": "1ec297d1caafa7afed74f21de36e6c59ee11692122130c5010f1a5c26742c0ee",
+        "text": 169
+      },
+      "arch": "base",
+      "before": {
+        "bss": 1,
+        "data": 8,
+        "resident_words": 178,
+        "sha256": "1ec297d1caafa7afed74f21de36e6c59ee11692122130c5010f1a5c26742c0ee",
+        "text": 169
+      },
+      "bits": 72,
+      "delta_words": 0,
+      "fixture": "gcc-addressed-stack-parm-v60m.c",
+      "opt": "O2"
+    },
+    {
+      "after": {
+        "bss": 1,
+        "data": 8,
+        "resident_words": 178,
+        "sha256": "1ec297d1caafa7afed74f21de36e6c59ee11692122130c5010f1a5c26742c0ee",
+        "text": 169
+      },
+      "arch": "base",
+      "before": {
+        "bss": 1,
+        "data": 8,
+        "resident_words": 178,
+        "sha256": "1ec297d1caafa7afed74f21de36e6c59ee11692122130c5010f1a5c26742c0ee",
+        "text": 169
+      },
+      "bits": 72,
+      "delta_words": 0,
+      "fixture": "gcc-addressed-stack-parm-v60m.c",
+      "opt": "Os"
+    },
+    {
+      "after": {
+        "bss": 1,
+        "data": 8,
+        "resident_words": 178,
+        "sha256": "1ec297d1caafa7afed74f21de36e6c59ee11692122130c5010f1a5c26742c0ee",
+        "text": 169
+      },
+      "arch": "pdp6",
+      "before": {
+        "bss": 1,
+        "data": 8,
+        "resident_words": 178,
+        "sha256": "1ec297d1caafa7afed74f21de36e6c59ee11692122130c5010f1a5c26742c0ee",
+        "text": 169
+      },
+      "bits": 72,
+      "delta_words": 0,
+      "fixture": "gcc-addressed-stack-parm-v60m.c",
+      "opt": "O2"
+    },
+    {
+      "after": {
+        "bss": 1,
+        "data": 8,
+        "resident_words": 178,
+        "sha256": "1ec297d1caafa7afed74f21de36e6c59ee11692122130c5010f1a5c26742c0ee",
+        "text": 169
+      },
+      "arch": "pdp6",
+      "before": {
+        "bss": 1,
+        "data": 8,
+        "resident_words": 178,
+        "sha256": "1ec297d1caafa7afed74f21de36e6c59ee11692122130c5010f1a5c26742c0ee",
+        "text": 169
+      },
+      "bits": 72,
+      "delta_words": 0,
+      "fixture": "gcc-addressed-stack-parm-v60m.c",
+      "opt": "Os"
+    },
+    {
+      "after": {
+        "bss": 11,
+        "data": 0,
+        "resident_words": 543,
+        "sha256": "1457d5a2f45ffa7de2ca2a0f2dc556d88b7162b228f4eb6b3e701c8e8de46a41",
+        "text": 532
+      },
+      "arch": "base",
+      "before": {
+        "bss": 11,
+        "data": 0,
+        "resident_words": 543,
+        "sha256": "1457d5a2f45ffa7de2ca2a0f2dc556d88b7162b228f4eb6b3e701c8e8de46a41",
+        "text": 532
+      },
+      "bits": 71,
+      "delta_words": 0,
+      "fixture": "gcc-pdp6-scalar-store-v138.c",
+      "opt": "O2"
+    },
+    {
+      "after": {
+        "bss": 11,
+        "data": 0,
+        "resident_words": 544,
+        "sha256": "f6fb905e47b8f04268234d55eadecdb3807bb3cf54aad813709cc2cfa7b777af",
+        "text": 533
+      },
+      "arch": "base",
+      "before": {
+        "bss": 11,
+        "data": 0,
+        "resident_words": 544,
+        "sha256": "f6fb905e47b8f04268234d55eadecdb3807bb3cf54aad813709cc2cfa7b777af",
+        "text": 533
+      },
+      "bits": 71,
+      "delta_words": 0,
+      "fixture": "gcc-pdp6-scalar-store-v138.c",
+      "opt": "Os"
+    },
+    {
+      "after": {
+        "bss": 11,
+        "data": 0,
+        "resident_words": 543,
+        "sha256": "1457d5a2f45ffa7de2ca2a0f2dc556d88b7162b228f4eb6b3e701c8e8de46a41",
+        "text": 532
+      },
+      "arch": "pdp6",
+      "before": {
+        "bss": 11,
+        "data": 0,
+        "resident_words": 543,
+        "sha256": "1457d5a2f45ffa7de2ca2a0f2dc556d88b7162b228f4eb6b3e701c8e8de46a41",
+        "text": 532
+      },
+      "bits": 71,
+      "delta_words": 0,
+      "fixture": "gcc-pdp6-scalar-store-v138.c",
+      "opt": "O2"
+    },
+    {
+      "after": {
+        "bss": 11,
+        "data": 0,
+        "resident_words": 544,
+        "sha256": "f6fb905e47b8f04268234d55eadecdb3807bb3cf54aad813709cc2cfa7b777af",
+        "text": 533
+      },
+      "arch": "pdp6",
+      "before": {
+        "bss": 11,
+        "data": 0,
+        "resident_words": 544,
+        "sha256": "f6fb905e47b8f04268234d55eadecdb3807bb3cf54aad813709cc2cfa7b777af",
+        "text": 533
+      },
+      "bits": 71,
+      "delta_words": 0,
+      "fixture": "gcc-pdp6-scalar-store-v138.c",
+      "opt": "Os"
+    },
+    {
+      "after": {
+        "bss": 11,
+        "data": 0,
+        "resident_words": 543,
+        "sha256": "10f85bf18c6eb48569b159291eef218c2cb75fa1c15715f2a0958d814707dc1d",
+        "text": 532
+      },
+      "arch": "base",
+      "before": {
+        "bss": 11,
+        "data": 0,
+        "resident_words": 543,
+        "sha256": "10f85bf18c6eb48569b159291eef218c2cb75fa1c15715f2a0958d814707dc1d",
+        "text": 532
+      },
+      "bits": 72,
+      "delta_words": 0,
+      "fixture": "gcc-pdp6-scalar-store-v138.c",
+      "opt": "O2"
+    },
+    {
+      "after": {
+        "bss": 11,
+        "data": 0,
+        "resident_words": 544,
+        "sha256": "d95ba16ebee3d49c91091c08ab3e3bb2d876836fc89397df0a27717a82770f82",
+        "text": 533
+      },
+      "arch": "base",
+      "before": {
+        "bss": 11,
+        "data": 0,
+        "resident_words": 544,
+        "sha256": "d95ba16ebee3d49c91091c08ab3e3bb2d876836fc89397df0a27717a82770f82",
+        "text": 533
+      },
+      "bits": 72,
+      "delta_words": 0,
+      "fixture": "gcc-pdp6-scalar-store-v138.c",
+      "opt": "Os"
+    },
+    {
+      "after": {
+        "bss": 11,
+        "data": 0,
+        "resident_words": 543,
+        "sha256": "10f85bf18c6eb48569b159291eef218c2cb75fa1c15715f2a0958d814707dc1d",
+        "text": 532
+      },
+      "arch": "pdp6",
+      "before": {
+        "bss": 11,
+        "data": 0,
+        "resident_words": 543,
+        "sha256": "10f85bf18c6eb48569b159291eef218c2cb75fa1c15715f2a0958d814707dc1d",
+        "text": 532
+      },
+      "bits": 72,
+      "delta_words": 0,
+      "fixture": "gcc-pdp6-scalar-store-v138.c",
+      "opt": "O2"
+    },
+    {
+      "after": {
+        "bss": 11,
+        "data": 0,
+        "resident_words": 544,
+        "sha256": "d95ba16ebee3d49c91091c08ab3e3bb2d876836fc89397df0a27717a82770f82",
+        "text": 533
+      },
+      "arch": "pdp6",
+      "before": {
+        "bss": 11,
+        "data": 0,
+        "resident_words": 544,
+        "sha256": "d95ba16ebee3d49c91091c08ab3e3bb2d876836fc89397df0a27717a82770f82",
+        "text": 533
+      },
+      "bits": 72,
+      "delta_words": 0,
+      "fixture": "gcc-pdp6-scalar-store-v138.c",
+      "opt": "Os"
+    },
+    {
+      "after": {
+        "bss": 21,
+        "data": 1,
+        "resident_words": 294,
+        "sha256": "278c353a35d7d670472bc3a52794685c87cd9f6000e250741ce5e6b8efb22850",
+        "text": 272
+      },
+      "arch": "base",
+      "before": {
+        "bss": 21,
+        "data": 1,
+        "resident_words": 294,
+        "sha256": "d4a97249ceef96961a6ebfb2b2e5c8a099ac461dbb2854b997696733f0610d3c",
+        "text": 272
+      },
+      "bits": 71,
+      "delta_words": 0,
+      "fixture": "gcc-indexed-bitfield-words-v59z.c",
+      "opt": "O2"
+    },
+    {
+      "after": {
+        "bss": 21,
+        "data": 1,
+        "resident_words": 292,
+        "sha256": "7525a6aef9b4bfaadac1fc6445065f0416fb51201c44fd0aca6ec434fb4d279d",
+        "text": 270
+      },
+      "arch": "base",
+      "before": {
+        "bss": 21,
+        "data": 1,
+        "resident_words": 292,
+        "sha256": "7155a1bc0d3c9034a100147acc788525ee17744289df291d012684236671b3a9",
+        "text": 270
+      },
+      "bits": 71,
+      "delta_words": 0,
+      "fixture": "gcc-indexed-bitfield-words-v59z.c",
+      "opt": "Os"
+    },
+    {
+      "after": {
+        "bss": 21,
+        "data": 1,
+        "resident_words": 301,
+        "sha256": "39102e72fc1b8a73ac70cb68ba29b70f19ff740f79c0b5549efb1cb0aec32504",
+        "text": 279
+      },
+      "arch": "pdp6",
+      "before": {
+        "bss": 21,
+        "data": 1,
+        "resident_words": 301,
+        "sha256": "6025a4eda70f44268419a04298605bef6a46be8fd90b838f4913d6b9e90beb36",
+        "text": 279
+      },
+      "bits": 71,
+      "delta_words": 0,
+      "fixture": "gcc-indexed-bitfield-words-v59z.c",
+      "opt": "O2"
+    },
+    {
+      "after": {
+        "bss": 21,
+        "data": 1,
+        "resident_words": 292,
+        "sha256": "7525a6aef9b4bfaadac1fc6445065f0416fb51201c44fd0aca6ec434fb4d279d",
+        "text": 270
+      },
+      "arch": "pdp6",
+      "before": {
+        "bss": 21,
+        "data": 1,
+        "resident_words": 292,
+        "sha256": "7155a1bc0d3c9034a100147acc788525ee17744289df291d012684236671b3a9",
+        "text": 270
+      },
+      "bits": 71,
+      "delta_words": 0,
+      "fixture": "gcc-indexed-bitfield-words-v59z.c",
+      "opt": "Os"
+    },
+    {
+      "after": {
+        "bss": 21,
+        "data": 1,
+        "resident_words": 294,
+        "sha256": "2197d4a98bb0579e41393fc6a898473e8b18b1b2919665b4245522db4b960dae",
+        "text": 272
+      },
+      "arch": "base",
+      "before": {
+        "bss": 21,
+        "data": 1,
+        "resident_words": 294,
+        "sha256": "9054d80a5a63e37563f78c940a8bd497166b2fb469f4fa190c1611986c4d835e",
+        "text": 272
+      },
+      "bits": 72,
+      "delta_words": 0,
+      "fixture": "gcc-indexed-bitfield-words-v59z.c",
+      "opt": "O2"
+    },
+    {
+      "after": {
+        "bss": 21,
+        "data": 1,
+        "resident_words": 292,
+        "sha256": "842730d9bbc9ca69d87347f8fa1d46343171c6b63220534a3dad1e12f87a51ae",
+        "text": 270
+      },
+      "arch": "base",
+      "before": {
+        "bss": 21,
+        "data": 1,
+        "resident_words": 292,
+        "sha256": "fa1a68358bc84eed0b9761015046c5cc60881291f6cd138db0f9211582688820",
+        "text": 270
+      },
+      "bits": 72,
+      "delta_words": 0,
+      "fixture": "gcc-indexed-bitfield-words-v59z.c",
+      "opt": "Os"
+    },
+    {
+      "after": {
+        "bss": 21,
+        "data": 1,
+        "resident_words": 301,
+        "sha256": "71f15c27e75ecc2f01dae260ca2c6b5aa86289acc3ac6a530b7c0fe6585ad420",
+        "text": 279
+      },
+      "arch": "pdp6",
+      "before": {
+        "bss": 21,
+        "data": 1,
+        "resident_words": 301,
+        "sha256": "7b44918ab2286d1b018b8998fb8f9d578657ff3e05325adde562b6501c14512e",
+        "text": 279
+      },
+      "bits": 72,
+      "delta_words": 0,
+      "fixture": "gcc-indexed-bitfield-words-v59z.c",
+      "opt": "O2"
+    },
+    {
+      "after": {
+        "bss": 21,
+        "data": 1,
+        "resident_words": 292,
+        "sha256": "842730d9bbc9ca69d87347f8fa1d46343171c6b63220534a3dad1e12f87a51ae",
+        "text": 270
+      },
+      "arch": "pdp6",
+      "before": {
+        "bss": 21,
+        "data": 1,
+        "resident_words": 292,
+        "sha256": "fa1a68358bc84eed0b9761015046c5cc60881291f6cd138db0f9211582688820",
+        "text": 270
+      },
+      "bits": 72,
+      "delta_words": 0,
+      "fixture": "gcc-indexed-bitfield-words-v59z.c",
+      "opt": "Os"
+    },
+    {
+      "after": {
+        "bss": 17,
+        "data": 0,
+        "resident_words": 178,
+        "sha256": "e44ca14eaa8d44443060a74b1ad167d587c44535a46ef270c7f1941a1a1af4c7",
+        "text": 161
+      },
+      "arch": "base",
+      "before": {
+        "bss": 17,
+        "data": 0,
+        "resident_words": 178,
+        "sha256": "e44ca14eaa8d44443060a74b1ad167d587c44535a46ef270c7f1941a1a1af4c7",
+        "text": 161
+      },
+      "bits": 71,
+      "delta_words": 0,
+      "fixture": "gcc-pdp6-assignment-combine-v139.c",
+      "opt": "O2"
+    },
+    {
+      "after": {
+        "bss": 17,
+        "data": 0,
+        "resident_words": 178,
+        "sha256": "33462d354e6f717b49bc0c0679d70dbdb6f515784b6da09c561a98963622c181",
+        "text": 161
+      },
+      "arch": "base",
+      "before": {
+        "bss": 17,
+        "data": 0,
+        "resident_words": 178,
+        "sha256": "33462d354e6f717b49bc0c0679d70dbdb6f515784b6da09c561a98963622c181",
+        "text": 161
+      },
+      "bits": 71,
+      "delta_words": 0,
+      "fixture": "gcc-pdp6-assignment-combine-v139.c",
+      "opt": "Os"
+    },
+    {
+      "after": {
+        "bss": 17,
+        "data": 0,
+        "resident_words": 178,
+        "sha256": "e44ca14eaa8d44443060a74b1ad167d587c44535a46ef270c7f1941a1a1af4c7",
+        "text": 161
+      },
+      "arch": "pdp6",
+      "before": {
+        "bss": 17,
+        "data": 0,
+        "resident_words": 178,
+        "sha256": "e44ca14eaa8d44443060a74b1ad167d587c44535a46ef270c7f1941a1a1af4c7",
+        "text": 161
+      },
+      "bits": 71,
+      "delta_words": 0,
+      "fixture": "gcc-pdp6-assignment-combine-v139.c",
+      "opt": "O2"
+    },
+    {
+      "after": {
+        "bss": 17,
+        "data": 0,
+        "resident_words": 178,
+        "sha256": "33462d354e6f717b49bc0c0679d70dbdb6f515784b6da09c561a98963622c181",
+        "text": 161
+      },
+      "arch": "pdp6",
+      "before": {
+        "bss": 17,
+        "data": 0,
+        "resident_words": 178,
+        "sha256": "33462d354e6f717b49bc0c0679d70dbdb6f515784b6da09c561a98963622c181",
+        "text": 161
+      },
+      "bits": 71,
+      "delta_words": 0,
+      "fixture": "gcc-pdp6-assignment-combine-v139.c",
+      "opt": "Os"
+    },
+    {
+      "after": {
+        "bss": 17,
+        "data": 0,
+        "resident_words": 178,
+        "sha256": "af30564a379903827b4953c6645488d47ee0f0f34b53a45639140713dd17428a",
+        "text": 161
+      },
+      "arch": "base",
+      "before": {
+        "bss": 17,
+        "data": 0,
+        "resident_words": 178,
+        "sha256": "af30564a379903827b4953c6645488d47ee0f0f34b53a45639140713dd17428a",
+        "text": 161
+      },
+      "bits": 72,
+      "delta_words": 0,
+      "fixture": "gcc-pdp6-assignment-combine-v139.c",
+      "opt": "O2"
+    },
+    {
+      "after": {
+        "bss": 17,
+        "data": 0,
+        "resident_words": 178,
+        "sha256": "496f6f3a6735f6db469e747b717bd4b0f081bf03b227d4bc376783db28e1f832",
+        "text": 161
+      },
+      "arch": "base",
+      "before": {
+        "bss": 17,
+        "data": 0,
+        "resident_words": 178,
+        "sha256": "496f6f3a6735f6db469e747b717bd4b0f081bf03b227d4bc376783db28e1f832",
+        "text": 161
+      },
+      "bits": 72,
+      "delta_words": 0,
+      "fixture": "gcc-pdp6-assignment-combine-v139.c",
+      "opt": "Os"
+    },
+    {
+      "after": {
+        "bss": 17,
+        "data": 0,
+        "resident_words": 178,
+        "sha256": "af30564a379903827b4953c6645488d47ee0f0f34b53a45639140713dd17428a",
+        "text": 161
+      },
+      "arch": "pdp6",
+      "before": {
+        "bss": 17,
+        "data": 0,
+        "resident_words": 178,
+        "sha256": "af30564a379903827b4953c6645488d47ee0f0f34b53a45639140713dd17428a",
+        "text": 161
+      },
+      "bits": 72,
+      "delta_words": 0,
+      "fixture": "gcc-pdp6-assignment-combine-v139.c",
+      "opt": "O2"
+    },
+    {
+      "after": {
+        "bss": 17,
+        "data": 0,
+        "resident_words": 178,
+        "sha256": "496f6f3a6735f6db469e747b717bd4b0f081bf03b227d4bc376783db28e1f832",
+        "text": 161
+      },
+      "arch": "pdp6",
+      "before": {
+        "bss": 17,
+        "data": 0,
+        "resident_words": 178,
+        "sha256": "496f6f3a6735f6db469e747b717bd4b0f081bf03b227d4bc376783db28e1f832",
+        "text": 161
+      },
+      "bits": 72,
+      "delta_words": 0,
+      "fixture": "gcc-pdp6-assignment-combine-v139.c",
+      "opt": "Os"
+    },
+    {
+      "after": {
+        "bss": 2,
+        "data": 20,
+        "resident_words": 389,
+        "sha256": "2ad6ae53762a44fd8783d764ad90e73b5357d96c988c49035e50fd2650da66d3",
+        "text": 367
+      },
+      "arch": "base",
+      "before": {
+        "bss": 2,
+        "data": 20,
+        "resident_words": 389,
+        "sha256": "2ad6ae53762a44fd8783d764ad90e73b5357d96c988c49035e50fd2650da66d3",
+        "text": 367
+      },
+      "bits": 71,
+      "delta_words": 0,
+      "fixture": "gcc-pdp6-wide-memory-v11.c",
+      "opt": "O2"
+    },
+    {
+      "after": {
+        "bss": 2,
+        "data": 20,
+        "resident_words": 380,
+        "sha256": "1300bb6540fc64ef23aa3a8120a3be69dc05436dc306768a991fec82b7f4c227",
+        "text": 358
+      },
+      "arch": "base",
+      "before": {
+        "bss": 2,
+        "data": 20,
+        "resident_words": 380,
+        "sha256": "1300bb6540fc64ef23aa3a8120a3be69dc05436dc306768a991fec82b7f4c227",
+        "text": 358
+      },
+      "bits": 71,
+      "delta_words": 0,
+      "fixture": "gcc-pdp6-wide-memory-v11.c",
+      "opt": "Os"
+    },
+    {
+      "after": {
+        "bss": 2,
+        "data": 20,
+        "resident_words": 377,
+        "sha256": "0369e47e54a4d29f4fdf25536c4330161b972e97b9de9c74d53c1f5c608d42b3",
+        "text": 355
+      },
+      "arch": "pdp6",
+      "before": {
+        "bss": 2,
+        "data": 20,
+        "resident_words": 377,
+        "sha256": "0369e47e54a4d29f4fdf25536c4330161b972e97b9de9c74d53c1f5c608d42b3",
+        "text": 355
+      },
+      "bits": 71,
+      "delta_words": 0,
+      "fixture": "gcc-pdp6-wide-memory-v11.c",
+      "opt": "O2"
+    },
+    {
+      "after": {
+        "bss": 2,
+        "data": 20,
+        "resident_words": 376,
+        "sha256": "9cf7699a81250a6e247b0544fd2ba9c78576642068a6de7ca961180924bd28b3",
+        "text": 354
+      },
+      "arch": "pdp6",
+      "before": {
+        "bss": 2,
+        "data": 20,
+        "resident_words": 376,
+        "sha256": "9cf7699a81250a6e247b0544fd2ba9c78576642068a6de7ca961180924bd28b3",
+        "text": 354
+      },
+      "bits": 71,
+      "delta_words": 0,
+      "fixture": "gcc-pdp6-wide-memory-v11.c",
+      "opt": "Os"
+    }
+  ],
+  "source_complete": false,
+  "source_delta": [
+    {
+      "new": "/* Called by the GO_IF_LEGITIMATE_ADDRESS macro.  Returns nonzero if X\n   is a valid address for accessing something of mode MODE.  */\nint\npdp10_legitimate_address_p (mode, x, strict)\n     enum machine_mode mode;\n     rtx x;\n     int strict;\n{\n  /* A constant address is always ok.  */\n  if (CONSTANT_ADDRESS_P (x))\n    return 1;\n\n  switch (GET_CODE (x))\n    {\n      /* This seems to be needed sometimes.  */\n    case SUBREG:\n      x = SUBREG_REG (x);\n      if (GET_CODE (x) != REG)\n\treturn 0;\n      /* Fall through.  */\n\n      /* A register without an offset is always a valid address.\n\t Register 0 can be used with indirect addressing.  */\n    case REG:\n      return !strict || REGNO (x) < FIRST_PSEUDO_REGISTER;\n\n      /* A sum must be an index register plus a valid constant offset.  */\n    case PLUS:\n      if (!index_register (XEXP (x, 0), strict))\n\treturn 0;\n\n      /* In general, indexing can't be used with byte pointers.  Only\n\t allow it with the stack pointer as the index register.  */\n      if (BYTE_MODE_P (mode) && !REGNO_PTR_FRAME_P (REGNO (XEXP (x, 0))))\n\treturn 0;\n\n      x = XEXP (x, 1);\n      switch (GET_CODE (x))\n\t{\n\tcase CONST_INT:\n\t  /* Checking no_new_pseudos ensures that a global format\n\t     indirect word is not valid when generating RTL, but it's\n\t     valid when the instruction combination pass is running.  */\n\t  if (no_new_pseudos)\n\t    /* Global format indirect word.  */\n\t    return 1;\n\t  else\n\t    {\n\t      if (TARGET_EXTENDED)\n\t\treturn INTVAL (x) >= -0400000 && INTVAL (x) < 0400000;\n\t      else\n\t\treturn INTVAL (x) > -01000000 && INTVAL (x) < 01000000;\n\t    }\n\tcase CONST:\n\tcase LABEL_REF:\n\tcase SYMBOL_REF:\n\t  return !TARGET_EXTENDED || TARGET_SMALLISH;\n\tdefault:\n\t  return 0;\n\t}\n\n      /* Pre-incrementing works with byte pointers.  The ILDB/IDPB\n\t patterns can present PRE_INC addresses all the way to final\n\t operand printing, so this must be accepted by the strict address\n\t checker too.  */\n    case PRE_INC:\n      x = XEXP (x, 0);\n      if (GET_CODE (x) == SUBREG)\n\tx = SUBREG_REG (x);\n      return BYTE_MODE_P (mode)\n\t&& REG_P (x)\n\t&& (!strict || REGNO (x) < FIRST_PSEUDO_REGISTER);\n\n      /* Indirect addressing.  */\n    case MEM:\n      /* Pre-KI10 pair transfers are two word accesses.  A memory-held\n         pointer must be evaluated once, before either word access;\n         an indirect EA cannot be offset to address the next word.  */\n      if (!TARGET_KI10up && (mode == DImode || mode == DFmode))\n        return 0;\n      if (BYTE_MODE_P (mode))\n\treturn pdp10_legitimate_address_p (Pmode, XEXP (x, 0), strict);\n\n      x = XEXP (x, 0);\n      if (REG_P (x))\n\treturn index_register (x, strict);\n      else if (GET_CODE (x) == PLUS)\n\treturn\n\t  index_register (XEXP (x, 0), strict)\n\t  && (((!TARGET_EXTENDED || TARGET_SMALLISH)\n\t       && CONSTANT_ADDRESS_P (XEXP (x, 1)))\n\t      || (GET_CODE (XEXP (x, 1)) == CONST_INT\n\t\t  && pdp10_const_ok_for_letter_p (INTVAL (XEXP (x, 1)), 'K')));\n      /* Fall through.  */\n\n    default:\n      return 0;\n    }\n}\n\n",
+      "old": "/* Called by the GO_IF_LEGITIMATE_ADDRESS macro.  Returns nonzero if X\n   is a valid address for accessing something of mode MODE.  */\nint\npdp10_legitimate_address_p (mode, x, strict)\n     enum machine_mode mode;\n     rtx x;\n     int strict;\n{\n  /* A constant address is always ok.  */\n  if (CONSTANT_ADDRESS_P (x))\n    return 1;\n\n  switch (GET_CODE (x))\n    {\n      /* This seems to be needed sometimes.  */\n    case SUBREG:\n      x = SUBREG_REG (x);\n      if (GET_CODE (x) != REG)\n\treturn 0;\n      /* Fall through.  */\n\n      /* A register without an offset is always a valid address.\n\t Register 0 can be used with indirect addressing.  */\n    case REG:\n      return !strict || REGNO (x) < FIRST_PSEUDO_REGISTER;\n\n      /* A sum must be an index register plus a valid constant offset.  */\n    case PLUS:\n      if (!index_register (XEXP (x, 0), strict))\n\treturn 0;\n\n      /* In general, indexing can't be used with byte pointers.  Only\n\t allow it with the stack pointer as the index register.  */\n      if (BYTE_MODE_P (mode) && !REGNO_PTR_FRAME_P (REGNO (XEXP (x, 0))))\n\treturn 0;\n\n      x = XEXP (x, 1);\n      switch (GET_CODE (x))\n\t{\n\tcase CONST_INT:\n\t  /* Checking no_new_pseudos ensures that a global format\n\t     indirect word is not valid when generating RTL, but it's\n\t     valid when the instruction combination pass is running.  */\n\t  if (no_new_pseudos)\n\t    /* Global format indirect word.  */\n\t    return 1;\n\t  else\n\t    {\n\t      if (TARGET_EXTENDED)\n\t\treturn INTVAL (x) >= -0400000 && INTVAL (x) < 0400000;\n\t      else\n\t\treturn INTVAL (x) > -01000000 && INTVAL (x) < 01000000;\n\t    }\n\tcase CONST:\n\tcase LABEL_REF:\n\tcase SYMBOL_REF:\n\t  return !TARGET_EXTENDED || TARGET_SMALLISH;\n\tdefault:\n\t  return 0;\n\t}\n\n      /* Pre-incrementing works with byte pointers.  The ILDB/IDPB\n\t patterns can present PRE_INC addresses all the way to final\n\t operand printing, so this must be accepted by the strict address\n\t checker too.  */\n    case PRE_INC:\n      x = XEXP (x, 0);\n      if (GET_CODE (x) == SUBREG)\n\tx = SUBREG_REG (x);\n      return BYTE_MODE_P (mode)\n\t&& REG_P (x)\n\t&& (!strict || REGNO (x) < FIRST_PSEUDO_REGISTER);\n\n      /* Indirect addressing.  */\n    case MEM:\n      if (BYTE_MODE_P (mode))\n\treturn pdp10_legitimate_address_p (Pmode, XEXP (x, 0), strict);\n\n      x = XEXP (x, 0);\n      if (REG_P (x))\n\treturn index_register (x, strict);\n      else if (GET_CODE (x) == PLUS)\n\treturn\n\t  index_register (XEXP (x, 0), strict)\n\t  && (((!TARGET_EXTENDED || TARGET_SMALLISH)\n\t       && CONSTANT_ADDRESS_P (XEXP (x, 1)))\n\t      || (GET_CODE (XEXP (x, 1)) == CONST_INT\n\t\t  && pdp10_const_ok_for_letter_p (INTVAL (XEXP (x, 1)), 'K')));\n      /* Fall through.  */\n\n    default:\n      return 0;\n    }\n}\n\n"
+    },
+    {
+      "new": "/* If necessary, expand a double-word move without using DMOVE.\n   Return nonzero if an expansion was made.  */\nint\npdp10_expand_dmove (destination, source)\n     rtx destination;\n     rtx source;\n{\n  rtx destination0, destination1;\n  rtx source0, source1;\n  enum machine_mode mode0 = SImode;\n  enum machine_mode mode1 = SImode;\n\n  /* Many moves can be done in a single RTX insn that expands to two\n     machine instructions.  Non-KI10 targets, however, lower DImode\n     memory moves as two ordinary word moves using %Z for the second\n     word.  That requires an offsettable memory operand.  If reload has\n     produced a legitimate but non-offsettable address such as\n     SYMBOL(REG), split the double move here so each word gets its own\n     normal SImode address.  */\n  if ((GET_CODE (destination) != MEM\n       || (GET_CODE (XEXP (destination, 0)) != MEM\n\t   && offsettable_memref_p (destination)))\n      && (GET_CODE (source) != MEM\n\t  || (GET_CODE (XEXP (source, 0)) != MEM\n\t      && offsettable_memref_p (source))))\n    return 0;\n\n  /* Direct constructor callers may bypass emit_move_insn's address\n     validation.  Stabilize an indirect pair address before splitting.\n     After reload the target address predicate already excludes it.  */\n  if (GET_CODE (destination) == MEM\n      && GET_CODE (XEXP (destination, 0)) == MEM)\n    destination = replace_equiv_address (destination,\n                    force_reg (Pmode, XEXP (destination, 0)));\n  if (GET_CODE (source) == MEM && GET_CODE (XEXP (source, 0)) == MEM)\n    source = replace_equiv_address (source,\n               force_reg (Pmode, XEXP (source, 0)));\n\n  /* A pair SET reads its entire source before storing its destination.\n     Do not interleave the two reads with stores when splitting MEM/MEM\n     during expansion.  In particular, volatile copies must retain all\n     accesses and their read-before-write order.  Reload's pair patterns\n     require a register pair on one side.  */\n  if (GET_CODE (destination) == MEM && GET_CODE (source) == MEM)\n    source = force_reg (GET_MODE (source), source);\n\n  if (GET_CODE (destination) == MEM)\n    {\n      /* The physical address advances by one word; MEM_OFFSET and\n         MEM_SIZE are in C storage units (four units per word).  Keep\n         the original alias, object, and volatility information.  */\n      destination0 = adjust_address_nv (destination, mode0, 0);\n      destination1 = adjust_automodify_address_nv (destination, mode1,\n                       plus_constant (XEXP (destination, 0), 1),\n                       UNITS_PER_WORD);\n      set_mem_align (destination1, MIN (MEM_ALIGN (destination),\n                                       BITS_PER_WORD));\n    }\n  else\n    {\n      destination0 = gen_rtx_SUBREG (mode0, destination, 0);\n      destination1 = gen_rtx_SUBREG (mode1, destination, UNITS_PER_WORD);\n    }\n\n  if (GET_CODE (source) == CONST_INT || GET_CODE (source) == CONST_DOUBLE)\n    {\n      unsigned HOST_WIDE_INT high, low;\n\n      if (GET_CODE (source) == CONST_INT\n\t  || (GET_CODE (source) == CONST_DOUBLE\n\t      && GET_MODE (source) == VOIDmode))\n\tpdp10_split_integer_double (source, &high, &low);\n      else\n\t{\n\t  REAL_VALUE_TYPE r;\n\t  long y[3];\n\n\t  REAL_VALUE_FROM_CONST_DOUBLE (r, source);\n\t  REAL_VALUE_TO_TARGET_DOUBLE (r, y);\n\n\t  high = (((HOST_WIDE_INT)y[0] << 4)\n\t\t  + (HOST_WIDE_INT)((y[1] >> 28) & 0xfUL));\n\t  low = ((((HOST_WIDE_INT)y[1] << 8) & (HOST_WIDE_INT) PDP10_WORD36_MASK)\n\t\t + (HOST_WIDE_INT)((y[2] >> 24) & 0xffUL));\n\t}\n\n      source0 = gen_int_mode (high, SImode);\n      source1 = gen_int_mode (low, SImode);\n    }\n  else if (GET_CODE (source) == MEM)\n    {\n      source0 = adjust_address_nv (source, mode0, 0);\n      source1 = adjust_automodify_address_nv (source, mode1,\n                  plus_constant (XEXP (source, 0), 1), UNITS_PER_WORD);\n      set_mem_align (source1, MIN (MEM_ALIGN (source), BITS_PER_WORD));\n    }\n  else\n    {\n      if (GET_CODE (destination0) == SUBREG)\n\tabort (); /*return 0;*/\n      source0 = gen_rtx_SUBREG (mode0, source, 0);\n      source1 = gen_rtx_SUBREG (mode1, source, 4);\n    }\n\n  /* Reload may allocate the input address to the high destination AC\n     when reloading a tied DI/DF operand.  Do not destroy that address\n     before evaluating the second source word.  Decide here, while\n     the two scalar moves still describe a single pair transfer. */\n  if (pdp10_pair_load_low_first_v14 (destination, source))\n    {\n      emit_move_insn (destination1, source1);\n      emit_move_insn (destination0, source0);\n    }\n  else\n    {\n      emit_move_insn (destination0, source0);\n      emit_move_insn (destination1, source1);\n    }\n\n  return 1;\n}\n\n",
+      "old": "/* If necessary, expand a double-word move without using DMOVE.\n   Return nonzero if an expansion was made.  */\nint\npdp10_expand_dmove (destination, source)\n     rtx destination;\n     rtx source;\n{\n  rtx destination0, destination1;\n  rtx source0, source1;\n  enum machine_mode mode0 = SImode;\n  enum machine_mode mode1 = SImode;\n\n  /* Many moves can be done in a single RTX insn that expands to two\n     machine instructions.  Non-KI10 targets, however, lower DImode\n     memory moves as two ordinary word moves using %Z for the second\n     word.  That requires an offsettable memory operand.  If reload has\n     produced a legitimate but non-offsettable address such as\n     SYMBOL(REG), split the double move here so each word gets its own\n     normal SImode address.  */\n  if ((GET_CODE (destination) != MEM\n       || (GET_CODE (XEXP (destination, 0)) != MEM\n\t   && offsettable_memref_p (destination)))\n      && (GET_CODE (source) != MEM\n\t  || (GET_CODE (XEXP (source, 0)) != MEM\n\t      && offsettable_memref_p (source))))\n    return 0;\n\n  if (GET_CODE (destination) == MEM)\n    {\n      destination0 = gen_rtx_MEM (mode0, XEXP (destination, 0));\n      destination1 = gen_rtx_MEM (mode1,\n\t\t\t\t  plus_constant (XEXP (destination, 0), 1));\n    }\n  else\n    {\n      destination0 = gen_rtx_SUBREG (mode0, destination, 0);\n      destination1 = gen_rtx_SUBREG (mode1, destination, UNITS_PER_WORD);\n    }\n\n  if (GET_CODE (source) == CONST_INT || GET_CODE (source) == CONST_DOUBLE)\n    {\n      unsigned HOST_WIDE_INT high, low;\n\n      if (GET_CODE (source) == CONST_INT\n\t  || (GET_CODE (source) == CONST_DOUBLE\n\t      && GET_MODE (source) == VOIDmode))\n\tpdp10_split_integer_double (source, &high, &low);\n      else\n\t{\n\t  REAL_VALUE_TYPE r;\n\t  long y[3];\n\n\t  REAL_VALUE_FROM_CONST_DOUBLE (r, source);\n\t  REAL_VALUE_TO_TARGET_DOUBLE (r, y);\n\n\t  high = (((HOST_WIDE_INT)y[0] << 4)\n\t\t  + (HOST_WIDE_INT)((y[1] >> 28) & 0xfUL));\n\t  low = ((((HOST_WIDE_INT)y[1] << 8) & (HOST_WIDE_INT) PDP10_WORD36_MASK)\n\t\t + (HOST_WIDE_INT)((y[2] >> 24) & 0xffUL));\n\t}\n\n      source0 = gen_int_mode (high, SImode);\n      source1 = gen_int_mode (low, SImode);\n    }\n  else if (GET_CODE (source) == MEM)\n    {\n      source0 = gen_rtx_MEM (mode0, XEXP (source, 0));\n      source1 = gen_rtx_MEM (mode1,\n\t\t\t     plus_constant (XEXP (source, 0), 1));\n    }\n  else\n    {\n      if (GET_CODE (destination0) == SUBREG)\n\tabort (); /*return 0;*/\n      source0 = gen_rtx_SUBREG (mode0, source, 0);\n      source1 = gen_rtx_SUBREG (mode1, source, 4);\n    }\n\n  /* Reload may allocate the input address to the high destination AC\n     when reloading a tied DI/DF operand.  Do not destroy that address\n     before evaluating the second source word.  Decide here, while\n     the two scalar moves still describe a single pair transfer. */\n  if (pdp10_pair_load_low_first_v14 (destination, source))\n    {\n      emit_move_insn (destination1, source1);\n      emit_move_insn (destination0, source0);\n    }\n  else\n    {\n      emit_move_insn (destination0, source0);\n      emit_move_insn (destination1, source1);\n    }\n\n  return 1;\n}\n\n"
+    },
+    {
+      "new": "      /* Now build a reference to just the desired component.  */\n\n#if REAL_BITS_PER_UNIT == 36\n      {\n        /* The address is in physical words, but the field-relative\n           MEM offset (including the bias in expand_assignment) is in\n           C storage units.  Advance each in its own units.  */\n        HOST_WIDE_INT words = bitpos / BITS_PER_WORD;\n        to_rtx = adjust_automodify_address_nv (target, mode,\n                   plus_constant (XEXP (target, 0), words),\n                   words * UNITS_PER_WORD);\n        to_rtx = validize_mem (to_rtx);\n      }\n#else\n      to_rtx = adjust_address (target, mode, bitpos / BITS_PER_UNIT\n                               / (UNITS_PER_WORD / REAL_UNITS_PER_WORD));\n#endif\n\n",
+      "old": "      /* Now build a reference to just the desired component.  */\n\n      to_rtx = adjust_address (target, mode, bitpos / BITS_PER_UNIT\n\t\t\t       /* PDP-10.  */\n\t\t\t       / (UNITS_PER_WORD / REAL_UNITS_PER_WORD));\n\n"
+    }
+  ],
+  "source_sha256": {
+    "gcc/config/pdp10/none.h": "acdc31edae47e6f6167382a16b734bf2d837470eb49a2afc06c491365d9197bc",
+    "gcc/config/pdp10/pdp10-cpu-names-v71.h": "1bc11b6eb190d5733240f121a2d12297a6582fd818f3e64210252660d6eeaeca",
+    "gcc/config/pdp10/pdp10-protos.h": "1eadba20596cb80f7fcd0b175220fc98de21ae311452d12e1503b67ca95fcf4c",
+    "gcc/config/pdp10/pdp10.c": "44daf2ba2b75889b37565eb6f5e744338f3e695f091959ccb52e90b50d1b3fcb",
+    "gcc/config/pdp10/pdp10.h": "6e6231cbddd2a248b13237f3b65beb5133165ba23346c1847457b9f4607b1f50",
+    "gcc/config/pdp10/pdp10.md": "f2dd2e2b1b9a8dc0cac19d99ae1d2f877f35a060bc0951879e0f7d6381eb56c2",
+    "gcc/expr.c": "dfb3d39c1defc6145e10e5d8091518519b97e22e65400feb1e328abd1b0285b4",
+    "gcc/gcc.c": "260c2e9d8edd758aa9050b101bcb58d0b71b0cdc7bc4ccb8bb0668e15531c791",
+    "gcc/gencodes.c": "8bdbbbcbb810964947fb15b87823cabd889b85d6335a78fc42c275d7cca6bf5e",
+    "gcc/genoutput.c": "cde225a83c47fb05805ae93a59e0db27395ca4f30acb5b74b6280d5b3afc2e85",
+    "gcc/gensupport.c": "f3f22a9a247d2770f8717e8b5eb640a97db33640e12b95cbca69c6b4fec3f6e2",
+    "gcc/read-rtl.c": "5f58ff0680f2a8cc8472a7c62a5853fea49612506e6c600d799ec05f1514e1e4"
+  },
+  "test_result_sha256": "49c157922b00059ddc19967127acb576e0f56449feeaf4e34570a17a757a19a1",
+  "tool_sha256": "986f349528dcd532453db52d903414f68a988603f60fcbbf602d197044ee0cd5",
+  "unchanged_definitions": 567
+}

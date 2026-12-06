@@ -56,10 +56,18 @@ cat >tests/reloc.plan <<'EOF_PLAN'
 P10FOLD1
 FOLD	tests/reloc-b.dobj	1	tests/reloc-a.dobj	0	4
 EOF_PLAN
-"$dlink" --fold-plan tests/reloc.plan -M tests/reloc.map \
+# DXR's RH-only load map cannot preserve a relative LH18 field.
+if "$dlink" --fold-plan tests/reloc.plan -o tests/reloc-zero.dxr \
+        tests/reloc-a.dobj tests/reloc-b.dobj >tests/reloc-zero.log 2>&1; then
+        echo 'dlink accepted unrepresentable relative LH18 fold' >&2
+        exit 1
+fi
+test ! -e tests/reloc-zero.dxr
+grep -F 'LH18 relocation needs fixed-base DXR linking' tests/reloc-zero.log >/dev/null
+"$dlink" -b 1000 --fold-plan tests/reloc.plan -M tests/reloc.map \
         -o tests/reloc.dxr tests/reloc-a.dobj tests/reloc-b.dobj
 "$mk" check-reloc tests/reloc.dxr
-grep -E '^after_fold[[:space:]]+000007$' tests/reloc.map >/dev/null
+grep -E '^after_fold[[:space:]]+001007$' tests/reloc.map >/dev/null
 
 # A stale plan must not silently delete changed code.
 cat >tests/stale.plan <<'EOF_PLAN'

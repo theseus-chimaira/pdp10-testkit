@@ -1,0 +1,3579 @@
+{
+  "das2_sha256": "2d3fb537845e82ca3cc7aaec2b5d5f30956716ec2c3c5886215db27af0eb25bc",
+  "das_sha256": "beca8f052d1472406ab29c4d9d82653145ee21f8ba0f8382da2f9b680f58c044",
+  "deployment_ready": false,
+  "executions": [
+    {
+      "actual": [
+        35893526336,
+        65647984640,
+        2,
+        10,
+        11291066368,
+        49062425530,
+        35095134720,
+        35643719680,
+        35142056838
+      ],
+      "mode": "obj",
+      "sha256": "de08ce1a4a701e4a438af75e6e3432c798410f19116d8cc51c87deb2e45d3745",
+      "words": 40
+    },
+    {
+      "actual": [
+        35893526336,
+        65647984640,
+        2,
+        10,
+        11291066368,
+        49062425530,
+        35095134720,
+        35643719680,
+        35142056838
+      ],
+      "mode": "obj-fold",
+      "sha256": "de08ce1a4a701e4a438af75e6e3432c798410f19116d8cc51c87deb2e45d3745",
+      "words": 40
+    },
+    {
+      "actual": [
+        35893526336,
+        65647984640,
+        2,
+        10,
+        11291066368,
+        49062425530,
+        35095134720,
+        35643719680,
+        35142056838
+      ],
+      "mode": "file",
+      "sha256": "d8557120d03abafeb88e3d26094b5e7c54b397ce29373bbdfafbec9417c588c4",
+      "words": 40
+    },
+    {
+      "actual": [
+        35893526336,
+        65647984640,
+        2,
+        10,
+        11291066368,
+        49062425530,
+        35095134720,
+        35643719680,
+        35142056838
+      ],
+      "mode": "file-fold",
+      "sha256": "d8557120d03abafeb88e3d26094b5e7c54b397ce29373bbdfafbec9417c588c4",
+      "words": 40
+    },
+    {
+      "actual": [
+        35893526336,
+        65647984640,
+        2,
+        10,
+        11291066368,
+        49062425530,
+        35095134720,
+        35643719680,
+        35142056838
+      ],
+      "mode": "pipe-fold",
+      "sha256": "d8557120d03abafeb88e3d26094b5e7c54b397ce29373bbdfafbec9417c588c4",
+      "words": 40
+    }
+  ],
+  "expected": [
+    35893526336,
+    65647984640,
+    2,
+    10,
+    11291066368,
+    49062425530,
+    35095134720,
+    35643719680,
+    35142056838
+  ],
+  "fixture_sha256": "9244bfc9874caa2f138c44e5fb3e1759c7f006f91a0c412cf82d3f4bb0195e28",
+  "matrices": [
+    {
+      "mode": "obj",
+      "name": "ascii",
+      "relocations": 0,
+      "sha256": "dbb3804be4c3c497f7c4c732fb6646a1820bdf39b84fb54ead253523c8f93c97",
+      "source_sha256": "b4cba5fbb0d514453dad224c70f05379453d7b4f8cfc8f3cd99743f678a457ac",
+      "words": 94
+    },
+    {
+      "mode": "obj",
+      "name": "sixbit",
+      "relocations": 0,
+      "sha256": "232adee87fdf20e0e23c8e751c6c62cd7268e90aa03938dc57887963a5ce289d",
+      "source_sha256": "9cc8817b547e67b2051069d9506de04e07aad9dea86add14365a8830f2468439",
+      "words": 63
+    },
+    {
+      "mode": "obj",
+      "name": "literal",
+      "relocations": 63,
+      "sha256": "597a96eece90efad17e1a385ff20de042099b7ff8f062857d7a99577eb971a65",
+      "source_sha256": "d9a89e9b4c1b985ed92fef753afa6db82dbf2b430e1765b1544b9bc6f2218017",
+      "words": 126
+    },
+    {
+      "mode": "obj-fold",
+      "name": "ascii",
+      "relocations": 0,
+      "sha256": "dbb3804be4c3c497f7c4c732fb6646a1820bdf39b84fb54ead253523c8f93c97",
+      "source_sha256": "b4cba5fbb0d514453dad224c70f05379453d7b4f8cfc8f3cd99743f678a457ac",
+      "words": 94
+    },
+    {
+      "mode": "obj-fold",
+      "name": "sixbit",
+      "relocations": 0,
+      "sha256": "232adee87fdf20e0e23c8e751c6c62cd7268e90aa03938dc57887963a5ce289d",
+      "source_sha256": "9cc8817b547e67b2051069d9506de04e07aad9dea86add14365a8830f2468439",
+      "words": 63
+    },
+    {
+      "mode": "obj-fold",
+      "name": "literal",
+      "relocations": 63,
+      "sha256": "597a96eece90efad17e1a385ff20de042099b7ff8f062857d7a99577eb971a65",
+      "source_sha256": "d9a89e9b4c1b985ed92fef753afa6db82dbf2b430e1765b1544b9bc6f2218017",
+      "words": 126
+    },
+    {
+      "mode": "file",
+      "name": "ascii",
+      "relocations": 0,
+      "sha256": "770a2a5b7a61e76cbc7a156eade3bd88c8c89cbfd7e5d14ef932a982c74ea8e7",
+      "source_sha256": "b4cba5fbb0d514453dad224c70f05379453d7b4f8cfc8f3cd99743f678a457ac",
+      "words": 94
+    },
+    {
+      "mode": "file",
+      "name": "sixbit",
+      "relocations": 0,
+      "sha256": "67372f5af1cf619076c69904f4747cdb1ea916b2d1af16188ae100243b6ee1ed",
+      "source_sha256": "9cc8817b547e67b2051069d9506de04e07aad9dea86add14365a8830f2468439",
+      "words": 63
+    },
+    {
+      "mode": "file",
+      "name": "literal",
+      "relocations": 63,
+      "sha256": "51dbb2fb9d5bee1ac636f0e45a6921d4a245eb7f49b8fa984f1b94b4b6273ba8",
+      "source_sha256": "d9a89e9b4c1b985ed92fef753afa6db82dbf2b430e1765b1544b9bc6f2218017",
+      "words": 126
+    },
+    {
+      "mode": "file-fold",
+      "name": "ascii",
+      "relocations": 0,
+      "sha256": "770a2a5b7a61e76cbc7a156eade3bd88c8c89cbfd7e5d14ef932a982c74ea8e7",
+      "source_sha256": "b4cba5fbb0d514453dad224c70f05379453d7b4f8cfc8f3cd99743f678a457ac",
+      "words": 94
+    },
+    {
+      "mode": "file-fold",
+      "name": "sixbit",
+      "relocations": 0,
+      "sha256": "67372f5af1cf619076c69904f4747cdb1ea916b2d1af16188ae100243b6ee1ed",
+      "source_sha256": "9cc8817b547e67b2051069d9506de04e07aad9dea86add14365a8830f2468439",
+      "words": 63
+    },
+    {
+      "mode": "file-fold",
+      "name": "literal",
+      "relocations": 63,
+      "sha256": "51dbb2fb9d5bee1ac636f0e45a6921d4a245eb7f49b8fa984f1b94b4b6273ba8",
+      "source_sha256": "d9a89e9b4c1b985ed92fef753afa6db82dbf2b430e1765b1544b9bc6f2218017",
+      "words": 126
+    },
+    {
+      "mode": "pipe-fold",
+      "name": "ascii",
+      "relocations": 0,
+      "sha256": "770a2a5b7a61e76cbc7a156eade3bd88c8c89cbfd7e5d14ef932a982c74ea8e7",
+      "source_sha256": "b4cba5fbb0d514453dad224c70f05379453d7b4f8cfc8f3cd99743f678a457ac",
+      "words": 94
+    },
+    {
+      "mode": "pipe-fold",
+      "name": "sixbit",
+      "relocations": 0,
+      "sha256": "67372f5af1cf619076c69904f4747cdb1ea916b2d1af16188ae100243b6ee1ed",
+      "source_sha256": "9cc8817b547e67b2051069d9506de04e07aad9dea86add14365a8830f2468439",
+      "words": 63
+    },
+    {
+      "mode": "pipe-fold",
+      "name": "literal",
+      "relocations": 63,
+      "sha256": "51dbb2fb9d5bee1ac636f0e45a6921d4a245eb7f49b8fa984f1b94b4b6273ba8",
+      "source_sha256": "d9a89e9b4c1b985ed92fef753afa6db82dbf2b430e1765b1544b9bc6f2218017",
+      "words": 126
+    }
+  ],
+  "old_das2_sha256": "782f8a84a9c5b1dbd793e7cfcd2bea71119b03903b422f47769bf156d022505b",
+  "old_das_sha256": "0908f7fd75bc922adcf7f8b3d5ee471d68031ff3ca9c305b6e5c42115d15a93f",
+  "oracle_sha256": {
+    "audit-pdp6-gcc-price-forms-v7.py": "142e8d453ffa9de759b9e00be83ab997f2b385c533488aa271eb1cd7a25677da",
+    "test-das-signed-immediate-opaque-skip-v143.py": "464787b9f679c6395c96df30ae8e7b1cbc3426c72ab236056b22f81832f2dce6"
+  },
+  "parent_sha256": "932e36a4d9126239faef752cdb14b0fb282087a36e9e1342cee30deb7eb7709a",
+  "results": [
+    {
+      "expected": [
+        49062425530
+      ],
+      "mode": "obj",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "7a4ed308513cf5f3112673a10575febbd394055df88a3b9c5079cdd888e6c9eb"
+      },
+      "old": {
+        "accepted": true,
+        "correct": false,
+        "sha256": "fb2a301c8e81cc6630bcdb3461cda5b32d3a48ac5ebb908ed1f1cbedc72d080f"
+      },
+      "relocs": [],
+      "source": ".ascii /[123]/"
+    },
+    {
+      "expected": [
+        49062425530
+      ],
+      "mode": "obj-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "7a4ed308513cf5f3112673a10575febbd394055df88a3b9c5079cdd888e6c9eb"
+      },
+      "old": {
+        "accepted": true,
+        "correct": false,
+        "sha256": "fb2a301c8e81cc6630bcdb3461cda5b32d3a48ac5ebb908ed1f1cbedc72d080f"
+      },
+      "relocs": [],
+      "source": ".ascii /[123]/"
+    },
+    {
+      "expected": [
+        49062425530
+      ],
+      "mode": "file",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "f979871ff29a0054b3feec9c79957e6fe67d2ecf4d6b988898f1211a88beebf0"
+      },
+      "old": {
+        "accepted": true,
+        "correct": false,
+        "sha256": "be422fe7444aca74f7b758f7daf6c3749339bde53bc848a3b1dc2e5f76fdd807"
+      },
+      "relocs": [],
+      "source": ".ascii /[123]/"
+    },
+    {
+      "expected": [
+        49062425530
+      ],
+      "mode": "file-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "f979871ff29a0054b3feec9c79957e6fe67d2ecf4d6b988898f1211a88beebf0"
+      },
+      "old": {
+        "accepted": true,
+        "correct": false,
+        "sha256": "be422fe7444aca74f7b758f7daf6c3749339bde53bc848a3b1dc2e5f76fdd807"
+      },
+      "relocs": [],
+      "source": ".ascii /[123]/"
+    },
+    {
+      "expected": [
+        49062425530
+      ],
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "f979871ff29a0054b3feec9c79957e6fe67d2ecf4d6b988898f1211a88beebf0"
+      },
+      "old": {
+        "accepted": true,
+        "correct": false,
+        "sha256": "be422fe7444aca74f7b758f7daf6c3749339bde53bc848a3b1dc2e5f76fdd807"
+      },
+      "relocs": [],
+      "source": ".ascii /[123]/"
+    },
+    {
+      "expected": [
+        49063821312
+      ],
+      "mode": "obj",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "b393b0f476afd422bf67e97ac8c7162e0dc1c468e64e1c0f12a8d510d5839876"
+      },
+      "old": {
+        "accepted": true,
+        "correct": false,
+        "sha256": "7fc7459deaa021f7e816fa3197c482e7179f61cdb94600c4283c6379675c929b"
+      },
+      "relocs": [],
+      "source": ".asciz /[1]/"
+    },
+    {
+      "expected": [
+        49063821312
+      ],
+      "mode": "obj-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "b393b0f476afd422bf67e97ac8c7162e0dc1c468e64e1c0f12a8d510d5839876"
+      },
+      "old": {
+        "accepted": true,
+        "correct": false,
+        "sha256": "7fc7459deaa021f7e816fa3197c482e7179f61cdb94600c4283c6379675c929b"
+      },
+      "relocs": [],
+      "source": ".asciz /[1]/"
+    },
+    {
+      "expected": [
+        49063821312
+      ],
+      "mode": "file",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "df1a52e0bb70b8b62fd15a7d90bca02685bdb179e205311daacc45e79d41eae4"
+      },
+      "old": {
+        "accepted": true,
+        "correct": false,
+        "sha256": "f0f6ee016cf6a7c2a5640e56fec6c4dbd61e830f2abd0ddf68f59bf3faadc8e7"
+      },
+      "relocs": [],
+      "source": ".asciz /[1]/"
+    },
+    {
+      "expected": [
+        49063821312
+      ],
+      "mode": "file-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "df1a52e0bb70b8b62fd15a7d90bca02685bdb179e205311daacc45e79d41eae4"
+      },
+      "old": {
+        "accepted": true,
+        "correct": false,
+        "sha256": "f0f6ee016cf6a7c2a5640e56fec6c4dbd61e830f2abd0ddf68f59bf3faadc8e7"
+      },
+      "relocs": [],
+      "source": ".asciz /[1]/"
+    },
+    {
+      "expected": [
+        49063821312
+      ],
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "df1a52e0bb70b8b62fd15a7d90bca02685bdb179e205311daacc45e79d41eae4"
+      },
+      "old": {
+        "accepted": true,
+        "correct": false,
+        "sha256": "f0f6ee016cf6a7c2a5640e56fec6c4dbd61e830f2abd0ddf68f59bf3faadc8e7"
+      },
+      "relocs": [],
+      "source": ".asciz /[1]/"
+    },
+    {
+      "expected": [
+        63651971072
+      ],
+      "mode": "obj",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "cbbbd47a15421610741bb077fda8f322314e00b48500c61a00a92ff1da1ca825"
+      },
+      "old": {
+        "accepted": true,
+        "correct": false,
+        "sha256": "a9480a88a71711ea5e23902654e13fc1716842a9cf8675d7a7b2afefe9a23230"
+      },
+      "relocs": [],
+      "source": ".sixbit /[1]/"
+    },
+    {
+      "expected": [
+        63651971072
+      ],
+      "mode": "obj-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "cbbbd47a15421610741bb077fda8f322314e00b48500c61a00a92ff1da1ca825"
+      },
+      "old": {
+        "accepted": true,
+        "correct": false,
+        "sha256": "a9480a88a71711ea5e23902654e13fc1716842a9cf8675d7a7b2afefe9a23230"
+      },
+      "relocs": [],
+      "source": ".sixbit /[1]/"
+    },
+    {
+      "expected": [
+        63651971072
+      ],
+      "mode": "file",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "200d020a14b7387628b804c64f6d4d19817f63e5a66805a0ae57d65b736442cc"
+      },
+      "old": {
+        "accepted": true,
+        "correct": false,
+        "sha256": "0117f6c3626b1e31f5243c308989245ede9174bd1927838087b9e20f377093d2"
+      },
+      "relocs": [],
+      "source": ".sixbit /[1]/"
+    },
+    {
+      "expected": [
+        63651971072
+      ],
+      "mode": "file-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "200d020a14b7387628b804c64f6d4d19817f63e5a66805a0ae57d65b736442cc"
+      },
+      "old": {
+        "accepted": true,
+        "correct": false,
+        "sha256": "0117f6c3626b1e31f5243c308989245ede9174bd1927838087b9e20f377093d2"
+      },
+      "relocs": [],
+      "source": ".sixbit /[1]/"
+    },
+    {
+      "expected": [
+        63651971072
+      ],
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "200d020a14b7387628b804c64f6d4d19817f63e5a66805a0ae57d65b736442cc"
+      },
+      "old": {
+        "accepted": true,
+        "correct": false,
+        "sha256": "0117f6c3626b1e31f5243c308989245ede9174bd1927838087b9e20f377093d2"
+      },
+      "relocs": [],
+      "source": ".sixbit /[1]/"
+    },
+    {
+      "expected": [
+        35142056838
+      ],
+      "mode": "obj",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "d5f375b4a0637b3abcbc2d4b48bb43d4e68548a0dee050dd8176d103ade0d0d5"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": ".ascii /A:B;C/ ;comment"
+    },
+    {
+      "expected": [
+        35142056838
+      ],
+      "mode": "obj-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "d5f375b4a0637b3abcbc2d4b48bb43d4e68548a0dee050dd8176d103ade0d0d5"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": ".ascii /A:B;C/ ;comment"
+    },
+    {
+      "expected": [
+        35142056838
+      ],
+      "mode": "file",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "7edc900e2512e652b8951b962db5c3c60d6e9cbca61965a44bc6b76e00df7323"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": ".ascii /A:B;C/ ;comment"
+    },
+    {
+      "expected": [
+        35142056838
+      ],
+      "mode": "file-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "7edc900e2512e652b8951b962db5c3c60d6e9cbca61965a44bc6b76e00df7323"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": ".ascii /A:B;C/ ;comment"
+    },
+    {
+      "expected": [
+        35142056838
+      ],
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "7edc900e2512e652b8951b962db5c3c60d6e9cbca61965a44bc6b76e00df7323"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": ".ascii /A:B;C/ ;comment"
+    },
+    {
+      "expected": [
+        22821208064
+      ],
+      "mode": "obj",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "4fb384283ebe2ca98275e5f00944ed8cf3ba9bb08ab337da73b9828483e82dd4"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": "label: .ascii /*A/"
+    },
+    {
+      "expected": [
+        22821208064
+      ],
+      "mode": "obj-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "4fb384283ebe2ca98275e5f00944ed8cf3ba9bb08ab337da73b9828483e82dd4"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": "label: .ascii /*A/"
+    },
+    {
+      "expected": [
+        22821208064
+      ],
+      "mode": "file",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "d2a7542c5d2f7eda753744f8209b86c39c8e0a635f1a8a7d4e928a7d9f7c67d3"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": "label: .ascii /*A/"
+    },
+    {
+      "expected": [
+        22821208064
+      ],
+      "mode": "file-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "d2a7542c5d2f7eda753744f8209b86c39c8e0a635f1a8a7d4e928a7d9f7c67d3"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": "label: .ascii /*A/"
+    },
+    {
+      "expected": [
+        22821208064
+      ],
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "d2a7542c5d2f7eda753744f8209b86c39c8e0a635f1a8a7d4e928a7d9f7c67d3"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": "label: .ascii /*A/"
+    },
+    {
+      "expected": [
+        35095134720
+      ],
+      "mode": "obj",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "1b5fa2617820f28a12806cf1ac30c840870ae9f25512e6e38aaf1264d1e5061b"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": ".ascii |A/*B|"
+    },
+    {
+      "expected": [
+        35095134720
+      ],
+      "mode": "obj-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "1b5fa2617820f28a12806cf1ac30c840870ae9f25512e6e38aaf1264d1e5061b"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": ".ascii |A/*B|"
+    },
+    {
+      "expected": [
+        35095134720
+      ],
+      "mode": "file",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "8f502c8a55f7e128e5941399203e51daff095f45764572828d083a1a6a312f63"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": ".ascii |A/*B|"
+    },
+    {
+      "expected": [
+        35095134720
+      ],
+      "mode": "file-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "8f502c8a55f7e128e5941399203e51daff095f45764572828d083a1a6a312f63"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": ".ascii |A/*B|"
+    },
+    {
+      "expected": [
+        35095134720
+      ],
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "8f502c8a55f7e128e5941399203e51daff095f45764572828d083a1a6a312f63"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": ".ascii |A/*B|"
+    },
+    {
+      "expected": [
+        35283616256
+      ],
+      "mode": "obj",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "6a8e0a3f35f9e4ddf721769cd6f8250e6abce7c0038dcc3e95ed03a111773b3f"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "6a8e0a3f35f9e4ddf721769cd6f8250e6abce7c0038dcc3e95ed03a111773b3f"
+      },
+      "relocs": [],
+      "source": ".ascii \"A\\\"B\""
+    },
+    {
+      "expected": [
+        35283616256
+      ],
+      "mode": "obj-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "6a8e0a3f35f9e4ddf721769cd6f8250e6abce7c0038dcc3e95ed03a111773b3f"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "6a8e0a3f35f9e4ddf721769cd6f8250e6abce7c0038dcc3e95ed03a111773b3f"
+      },
+      "relocs": [],
+      "source": ".ascii \"A\\\"B\""
+    },
+    {
+      "expected": [
+        35283616256
+      ],
+      "mode": "file",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "f2bfd891822cff4049c404da1eb90c3c553dd6ffe1e1731996929ecf1679261e"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "f2bfd891822cff4049c404da1eb90c3c553dd6ffe1e1731996929ecf1679261e"
+      },
+      "relocs": [],
+      "source": ".ascii \"A\\\"B\""
+    },
+    {
+      "expected": [
+        35283616256
+      ],
+      "mode": "file-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "f2bfd891822cff4049c404da1eb90c3c553dd6ffe1e1731996929ecf1679261e"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "f2bfd891822cff4049c404da1eb90c3c553dd6ffe1e1731996929ecf1679261e"
+      },
+      "relocs": [],
+      "source": ".ascii \"A\\\"B\""
+    },
+    {
+      "expected": [
+        35283616256
+      ],
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "f2bfd891822cff4049c404da1eb90c3c553dd6ffe1e1731996929ecf1679261e"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "f2bfd891822cff4049c404da1eb90c3c553dd6ffe1e1731996929ecf1679261e"
+      },
+      "relocs": [],
+      "source": ".ascii \"A\\\"B\""
+    },
+    {
+      "expected": [
+        35643719680
+      ],
+      "mode": "obj",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "b05e099248bba957ead4af64068500c3fae5e19af8dbe0f24ce25e25cc86ab94"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": ".word SIXBIT /A,B/"
+    },
+    {
+      "expected": [
+        35643719680
+      ],
+      "mode": "obj-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "b05e099248bba957ead4af64068500c3fae5e19af8dbe0f24ce25e25cc86ab94"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": ".word SIXBIT /A,B/"
+    },
+    {
+      "expected": [
+        35643719680
+      ],
+      "mode": "file",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "33db24823f6dc49d14f0a8b3ac1b247a9200d72398bf3a3c213bf382c9c0133c"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": ".word SIXBIT /A,B/"
+    },
+    {
+      "expected": [
+        35643719680
+      ],
+      "mode": "file-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "33db24823f6dc49d14f0a8b3ac1b247a9200d72398bf3a3c213bf382c9c0133c"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": ".word SIXBIT /A,B/"
+    },
+    {
+      "expected": [
+        35643719680
+      ],
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "33db24823f6dc49d14f0a8b3ac1b247a9200d72398bf3a3c213bf382c9c0133c"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": ".word SIXBIT /A,B/"
+    },
+    {
+      "expected": [
+        35643719680
+      ],
+      "mode": "obj",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "b05e099248bba957ead4af64068500c3fae5e19af8dbe0f24ce25e25cc86ab94"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": ".word .SIXBIT /A,B/"
+    },
+    {
+      "expected": [
+        35643719680
+      ],
+      "mode": "obj-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "b05e099248bba957ead4af64068500c3fae5e19af8dbe0f24ce25e25cc86ab94"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": ".word .SIXBIT /A,B/"
+    },
+    {
+      "expected": [
+        35643719680
+      ],
+      "mode": "file",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "33db24823f6dc49d14f0a8b3ac1b247a9200d72398bf3a3c213bf382c9c0133c"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": ".word .SIXBIT /A,B/"
+    },
+    {
+      "expected": [
+        35643719680
+      ],
+      "mode": "file-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "33db24823f6dc49d14f0a8b3ac1b247a9200d72398bf3a3c213bf382c9c0133c"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": ".word .SIXBIT /A,B/"
+    },
+    {
+      "expected": [
+        35643719680
+      ],
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "33db24823f6dc49d14f0a8b3ac1b247a9200d72398bf3a3c213bf382c9c0133c"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": ".word .SIXBIT /A,B/"
+    },
+    {
+      "expected": [
+        35643719680,
+        83
+      ],
+      "mode": "obj",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "987846c1403856fe0dd865bd2eef0d9f939f93b66077892e557814d93fe3b0b6"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": ".long SIXBIT /A,B/,0123"
+    },
+    {
+      "expected": [
+        35643719680,
+        83
+      ],
+      "mode": "obj-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "987846c1403856fe0dd865bd2eef0d9f939f93b66077892e557814d93fe3b0b6"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": ".long SIXBIT /A,B/,0123"
+    },
+    {
+      "expected": [
+        35643719680,
+        83
+      ],
+      "mode": "file",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "9a5a9c719a45bb9df439db538795ae068d942b8a6306c5ec1ddd608fa330a471"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": ".long SIXBIT /A,B/,0123"
+    },
+    {
+      "expected": [
+        35643719680,
+        83
+      ],
+      "mode": "file-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "9a5a9c719a45bb9df439db538795ae068d942b8a6306c5ec1ddd608fa330a471"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": ".long SIXBIT /A,B/,0123"
+    },
+    {
+      "expected": [
+        35643719680,
+        83
+      ],
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "9a5a9c719a45bb9df439db538795ae068d942b8a6306c5ec1ddd608fa330a471"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": ".long SIXBIT /A,B/,0123"
+    },
+    {
+      "expected": [
+        17188257792,
+        63920406528
+      ],
+      "mode": "obj",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "4dd6dfd59a11c120526a472a7679ab1f010407212488e5b16ef60d91f35cf8ef"
+      },
+      "old": {
+        "accepted": true,
+        "correct": false,
+        "sha256": "9b4802b6946e641cb4b5a34e8eb4b1db46496b57ce72b85d94b65fcb8d1b5744"
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[SIXBIT /[A]/]"
+    },
+    {
+      "expected": [
+        17188257792,
+        63920406528
+      ],
+      "mode": "obj-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "4dd6dfd59a11c120526a472a7679ab1f010407212488e5b16ef60d91f35cf8ef"
+      },
+      "old": {
+        "accepted": true,
+        "correct": false,
+        "sha256": "9b4802b6946e641cb4b5a34e8eb4b1db46496b57ce72b85d94b65fcb8d1b5744"
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[SIXBIT /[A]/]"
+    },
+    {
+      "expected": [
+        17188257792,
+        63920406528
+      ],
+      "mode": "file",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "d6f07da4114ece43bffdaa125f451546c1dc233ec4b13e255907a7638c101be4"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[SIXBIT /[A]/]"
+    },
+    {
+      "expected": [
+        17188257792,
+        63920406528
+      ],
+      "mode": "file-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "d6f07da4114ece43bffdaa125f451546c1dc233ec4b13e255907a7638c101be4"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[SIXBIT /[A]/]"
+    },
+    {
+      "expected": [
+        17188257792,
+        63920406528
+      ],
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "d6f07da4114ece43bffdaa125f451546c1dc233ec4b13e255907a7638c101be4"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[SIXBIT /[A]/]"
+    },
+    {
+      "expected": [
+        17188257792,
+        65498251264
+      ],
+      "mode": "obj",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "a3dc5bdbcc74667be91897bda0ac72cafc22bd246bd18162b32bc99e7096022f"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[SIXBIT /]/]"
+    },
+    {
+      "expected": [
+        17188257792,
+        65498251264
+      ],
+      "mode": "obj-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "a3dc5bdbcc74667be91897bda0ac72cafc22bd246bd18162b32bc99e7096022f"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[SIXBIT /]/]"
+    },
+    {
+      "expected": [
+        17188257792,
+        65498251264
+      ],
+      "mode": "file",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "dfbd462744df49c6d113bc49fb79f229bcabc05bd2134882ee9ea52ada0d645b"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[SIXBIT /]/]"
+    },
+    {
+      "expected": [
+        17188257792,
+        65498251264
+      ],
+      "mode": "file-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "dfbd462744df49c6d113bc49fb79f229bcabc05bd2134882ee9ea52ada0d645b"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[SIXBIT /]/]"
+    },
+    {
+      "expected": [
+        17188257792,
+        65498251264
+      ],
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "dfbd462744df49c6d113bc49fb79f229bcabc05bd2134882ee9ea52ada0d645b"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[SIXBIT /]/]"
+    },
+    {
+      "expected": [
+        17188257792,
+        35893526336
+      ],
+      "mode": "obj",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "d3946097b5339f703243364f96680d42dd8dda1416ada514e6a7d782e6a170b0"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[SIXBIT /A;:[]/]"
+    },
+    {
+      "expected": [
+        17188257792,
+        35893526336
+      ],
+      "mode": "obj-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "d3946097b5339f703243364f96680d42dd8dda1416ada514e6a7d782e6a170b0"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[SIXBIT /A;:[]/]"
+    },
+    {
+      "expected": [
+        17188257792,
+        35893526336
+      ],
+      "mode": "file",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "19d19fa52fcf68d019602748432bb0aee2c1e574ea22300cc440e4f62698846e"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[SIXBIT /A;:[]/]"
+    },
+    {
+      "expected": [
+        17188257792,
+        35893526336
+      ],
+      "mode": "file-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "19d19fa52fcf68d019602748432bb0aee2c1e574ea22300cc440e4f62698846e"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[SIXBIT /A;:[]/]"
+    },
+    {
+      "expected": [
+        17188257792,
+        35893526336
+      ],
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "19d19fa52fcf68d019602748432bb0aee2c1e574ea22300cc440e4f62698846e"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[SIXBIT /A;:[]/]"
+    },
+    {
+      "expected": [
+        17188257792,
+        11291066368
+      ],
+      "mode": "obj",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "4488754ad8afc5e2021d126febcb9cef09aac3387a0f262fa2c6e20b78bd98d9"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[SIXBIT /*A/]"
+    },
+    {
+      "expected": [
+        17188257792,
+        11291066368
+      ],
+      "mode": "obj-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "4488754ad8afc5e2021d126febcb9cef09aac3387a0f262fa2c6e20b78bd98d9"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[SIXBIT /*A/]"
+    },
+    {
+      "expected": [
+        17188257792,
+        11291066368
+      ],
+      "mode": "file",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "53e4b27452657d3f9cd5ae27ff9c51a8df90505343e090a3f638a9e518ab1d7a"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[SIXBIT /*A/]"
+    },
+    {
+      "expected": [
+        17188257792,
+        11291066368
+      ],
+      "mode": "file-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "53e4b27452657d3f9cd5ae27ff9c51a8df90505343e090a3f638a9e518ab1d7a"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[SIXBIT /*A/]"
+    },
+    {
+      "expected": [
+        17188257792,
+        11291066368
+      ],
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "53e4b27452657d3f9cd5ae27ff9c51a8df90505343e090a3f638a9e518ab1d7a"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[SIXBIT /*A/]"
+    },
+    {
+      "expected": [
+        17188257792,
+        35643719680
+      ],
+      "mode": "obj",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "a1c0bb031baebef3525046b06753374f4034ad77e8c279a86d1571e3a09bb245"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[.WORD SIXBIT /A,B/]"
+    },
+    {
+      "expected": [
+        17188257792,
+        35643719680
+      ],
+      "mode": "obj-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "a1c0bb031baebef3525046b06753374f4034ad77e8c279a86d1571e3a09bb245"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[.WORD SIXBIT /A,B/]"
+    },
+    {
+      "expected": [
+        17188257792,
+        35643719680
+      ],
+      "mode": "file",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "5be16ea455da3c5253b69e3d1254461f568a08ffe3f5abca9114fa430a930b09"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[.WORD SIXBIT /A,B/]"
+    },
+    {
+      "expected": [
+        17188257792,
+        35643719680
+      ],
+      "mode": "file-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "5be16ea455da3c5253b69e3d1254461f568a08ffe3f5abca9114fa430a930b09"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[.WORD SIXBIT /A,B/]"
+    },
+    {
+      "expected": [
+        17188257792,
+        35643719680
+      ],
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "5be16ea455da3c5253b69e3d1254461f568a08ffe3f5abca9114fa430a930b09"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[.WORD SIXBIT /A,B/]"
+    },
+    {
+      "expected": [
+        29142024192,
+        65715077120
+      ],
+      "mode": "obj",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "947e1091d115e9d49b312dde2825f07b18964716388a40cf131d794e35cea878"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "POINT 9,[SIXBIT /],[( /],8"
+    },
+    {
+      "expected": [
+        29142024192,
+        65715077120
+      ],
+      "mode": "obj-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "947e1091d115e9d49b312dde2825f07b18964716388a40cf131d794e35cea878"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "POINT 9,[SIXBIT /],[( /],8"
+    },
+    {
+      "expected": [
+        29142024192,
+        65715077120
+      ],
+      "mode": "file",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "9305ae694410cd7c61f8dfb3526439791599b37a468edc6e42bff835e383ff34"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "POINT 9,[SIXBIT /],[( /],8"
+    },
+    {
+      "expected": [
+        29142024192,
+        65715077120
+      ],
+      "mode": "file-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "9305ae694410cd7c61f8dfb3526439791599b37a468edc6e42bff835e383ff34"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "POINT 9,[SIXBIT /],[( /],8"
+    },
+    {
+      "expected": [
+        29142024192,
+        65715077120
+      ],
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "9305ae694410cd7c61f8dfb3526439791599b37a468edc6e42bff835e383ff34"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "POINT 9,[SIXBIT /],[( /],8"
+    },
+    {
+      "expected": [
+        17188257792,
+        17196646400,
+        63920406528
+      ],
+      "mode": "obj",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "b28a67e8d841005e0344945a87b989a0cac9859cfe6386a90a4d32f2933fb32a"
+      },
+      "old": {
+        "accepted": true,
+        "correct": false,
+        "sha256": "f64d5278d81f2536491f9b06b3776755890aa649f2aa7a9b9952704c8f5234bd"
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          0,
+          2
+        ]
+      ],
+      "source": "MOVE 1,[MOVE 2,[SIXBIT /[A]/]]"
+    },
+    {
+      "expected": [
+        17188257792,
+        17196646400,
+        63920406528
+      ],
+      "mode": "obj-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "b28a67e8d841005e0344945a87b989a0cac9859cfe6386a90a4d32f2933fb32a"
+      },
+      "old": {
+        "accepted": true,
+        "correct": false,
+        "sha256": "f64d5278d81f2536491f9b06b3776755890aa649f2aa7a9b9952704c8f5234bd"
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          0,
+          2
+        ]
+      ],
+      "source": "MOVE 1,[MOVE 2,[SIXBIT /[A]/]]"
+    },
+    {
+      "expected": [
+        17188257792,
+        17196646400,
+        63920406528
+      ],
+      "mode": "file",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "a1b7491d9c1d0d23ed03c43b94d832eb205189364d9fb7a1624e6ecda7c36d52"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          0,
+          2
+        ]
+      ],
+      "source": "MOVE 1,[MOVE 2,[SIXBIT /[A]/]]"
+    },
+    {
+      "expected": [
+        17188257792,
+        17196646400,
+        63920406528
+      ],
+      "mode": "file-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "a1b7491d9c1d0d23ed03c43b94d832eb205189364d9fb7a1624e6ecda7c36d52"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          0,
+          2
+        ]
+      ],
+      "source": "MOVE 1,[MOVE 2,[SIXBIT /[A]/]]"
+    },
+    {
+      "expected": [
+        17188257792,
+        17196646400,
+        63920406528
+      ],
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "a1b7491d9c1d0d23ed03c43b94d832eb205189364d9fb7a1624e6ecda7c36d52"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          0,
+          2
+        ]
+      ],
+      "source": "MOVE 1,[MOVE 2,[SIXBIT /[A]/]]"
+    },
+    {
+      "expected": [
+        4
+      ],
+      "mode": "obj",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "f0cadc5b229379fe31a4f8b9488cab97f198d85e0c71c1bff3027bdc9ca740e5"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "f0cadc5b229379fe31a4f8b9488cab97f198d85e0c71c1bff3027bdc9ca740e5"
+      },
+      "relocs": [],
+      "source": ".equ SIXBIT,6\n.word 1+SIXBIT / 2 ;comment"
+    },
+    {
+      "expected": [
+        4
+      ],
+      "mode": "obj-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "f0cadc5b229379fe31a4f8b9488cab97f198d85e0c71c1bff3027bdc9ca740e5"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "f0cadc5b229379fe31a4f8b9488cab97f198d85e0c71c1bff3027bdc9ca740e5"
+      },
+      "relocs": [],
+      "source": ".equ SIXBIT,6\n.word 1+SIXBIT / 2 ;comment"
+    },
+    {
+      "expected": [
+        4
+      ],
+      "mode": "file",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "17aad0335a5a0702e039b04508a6384fcbd8701e4349263cd97786ace044e42a"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "17aad0335a5a0702e039b04508a6384fcbd8701e4349263cd97786ace044e42a"
+      },
+      "relocs": [],
+      "source": ".equ SIXBIT,6\n.word 1+SIXBIT / 2 ;comment"
+    },
+    {
+      "expected": [
+        4
+      ],
+      "mode": "file-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "17aad0335a5a0702e039b04508a6384fcbd8701e4349263cd97786ace044e42a"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "17aad0335a5a0702e039b04508a6384fcbd8701e4349263cd97786ace044e42a"
+      },
+      "relocs": [],
+      "source": ".equ SIXBIT,6\n.word 1+SIXBIT / 2 ;comment"
+    },
+    {
+      "expected": [
+        4
+      ],
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "17aad0335a5a0702e039b04508a6384fcbd8701e4349263cd97786ace044e42a"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "17aad0335a5a0702e039b04508a6384fcbd8701e4349263cd97786ace044e42a"
+      },
+      "relocs": [],
+      "source": ".equ SIXBIT,6\n.word 1+SIXBIT / 2 ;comment"
+    },
+    {
+      "expected": [
+        2
+      ],
+      "mode": "obj",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "26acb1c9b123649c54a0eb5035f5d70c775aa9128972613e08798aaca24e3c07"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "26acb1c9b123649c54a0eb5035f5d70c775aa9128972613e08798aaca24e3c07"
+      },
+      "relocs": [],
+      "source": ".equ SIXBIT,6\n.word 1+SIXBIT / 2 / 3 ;comment"
+    },
+    {
+      "expected": [
+        2
+      ],
+      "mode": "obj-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "26acb1c9b123649c54a0eb5035f5d70c775aa9128972613e08798aaca24e3c07"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "26acb1c9b123649c54a0eb5035f5d70c775aa9128972613e08798aaca24e3c07"
+      },
+      "relocs": [],
+      "source": ".equ SIXBIT,6\n.word 1+SIXBIT / 2 / 3 ;comment"
+    },
+    {
+      "expected": [
+        2
+      ],
+      "mode": "file",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "c0dc69d6bd340bb802e4151fed47c5576d2d1539eb2f256973e2ace6a368eb09"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "c0dc69d6bd340bb802e4151fed47c5576d2d1539eb2f256973e2ace6a368eb09"
+      },
+      "relocs": [],
+      "source": ".equ SIXBIT,6\n.word 1+SIXBIT / 2 / 3 ;comment"
+    },
+    {
+      "expected": [
+        2
+      ],
+      "mode": "file-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "c0dc69d6bd340bb802e4151fed47c5576d2d1539eb2f256973e2ace6a368eb09"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "c0dc69d6bd340bb802e4151fed47c5576d2d1539eb2f256973e2ace6a368eb09"
+      },
+      "relocs": [],
+      "source": ".equ SIXBIT,6\n.word 1+SIXBIT / 2 / 3 ;comment"
+    },
+    {
+      "expected": [
+        2
+      ],
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "c0dc69d6bd340bb802e4151fed47c5576d2d1539eb2f256973e2ace6a368eb09"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "c0dc69d6bd340bb802e4151fed47c5576d2d1539eb2f256973e2ace6a368eb09"
+      },
+      "relocs": [],
+      "source": ".equ SIXBIT,6\n.word 1+SIXBIT / 2 / 3 ;comment"
+    },
+    {
+      "expected": [
+        17188257792,
+        1,
+        2
+      ],
+      "mode": "obj",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "fa69dd28d49eef8522460a1762444e2e0e7baae0dd6ec404ced8f45649d3e21a"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "fa69dd28d49eef8522460a1762444e2e0e7baae0dd6ec404ced8f45649d3e21a"
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[1,2]"
+    },
+    {
+      "expected": [
+        17188257792,
+        1,
+        2
+      ],
+      "mode": "obj-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "fa69dd28d49eef8522460a1762444e2e0e7baae0dd6ec404ced8f45649d3e21a"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "fa69dd28d49eef8522460a1762444e2e0e7baae0dd6ec404ced8f45649d3e21a"
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[1,2]"
+    },
+    {
+      "expected": [
+        17188257792,
+        1,
+        2
+      ],
+      "mode": "file",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "a663c1b4d92d8fb2f182854f2adcbce3ecbf5ea5796e4fb054ab75363edd59f3"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "a663c1b4d92d8fb2f182854f2adcbce3ecbf5ea5796e4fb054ab75363edd59f3"
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[1,2]"
+    },
+    {
+      "expected": [
+        17188257792,
+        1,
+        2
+      ],
+      "mode": "file-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "a663c1b4d92d8fb2f182854f2adcbce3ecbf5ea5796e4fb054ab75363edd59f3"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "a663c1b4d92d8fb2f182854f2adcbce3ecbf5ea5796e4fb054ab75363edd59f3"
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[1,2]"
+    },
+    {
+      "expected": [
+        17188257792,
+        1,
+        2
+      ],
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "a663c1b4d92d8fb2f182854f2adcbce3ecbf5ea5796e4fb054ab75363edd59f3"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "a663c1b4d92d8fb2f182854f2adcbce3ecbf5ea5796e4fb054ab75363edd59f3"
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[1,2]"
+    },
+    {
+      "expected": [
+        17188257792,
+        262146
+      ],
+      "mode": "obj",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "38f66253d1c2e9d47bee2d129f17d77f6c55a74d1bad50dfb78866d3c2710420"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "38f66253d1c2e9d47bee2d129f17d77f6c55a74d1bad50dfb78866d3c2710420"
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[1,,2]"
+    },
+    {
+      "expected": [
+        17188257792,
+        262146
+      ],
+      "mode": "obj-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "38f66253d1c2e9d47bee2d129f17d77f6c55a74d1bad50dfb78866d3c2710420"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "38f66253d1c2e9d47bee2d129f17d77f6c55a74d1bad50dfb78866d3c2710420"
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[1,,2]"
+    },
+    {
+      "expected": [
+        17188257792,
+        262146
+      ],
+      "mode": "file",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "63d22b7641bbe7f1b4545346c4d43edf556bec1007f8b5b92d14f21ff1f4fe53"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "63d22b7641bbe7f1b4545346c4d43edf556bec1007f8b5b92d14f21ff1f4fe53"
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[1,,2]"
+    },
+    {
+      "expected": [
+        17188257792,
+        262146
+      ],
+      "mode": "file-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "63d22b7641bbe7f1b4545346c4d43edf556bec1007f8b5b92d14f21ff1f4fe53"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "63d22b7641bbe7f1b4545346c4d43edf556bec1007f8b5b92d14f21ff1f4fe53"
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[1,,2]"
+    },
+    {
+      "expected": [
+        17188257792,
+        262146
+      ],
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "63d22b7641bbe7f1b4545346c4d43edf556bec1007f8b5b92d14f21ff1f4fe53"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "63d22b7641bbe7f1b4545346c4d43edf556bec1007f8b5b92d14f21ff1f4fe53"
+      },
+      "relocs": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "MOVE 1,[1,,2]"
+    },
+    {
+      "expected": [
+        1,
+        2,
+        3
+      ],
+      "mode": "obj",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "4a47715e4ee72fb48358f4ce5ef928206f6262a3e51dfc787a99bc838a6d9c53"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "4a47715e4ee72fb48358f4ce5ef928206f6262a3e51dfc787a99bc838a6d9c53"
+      },
+      "relocs": [],
+      "source": ".long 1,2,3"
+    },
+    {
+      "expected": [
+        1,
+        2,
+        3
+      ],
+      "mode": "obj-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "4a47715e4ee72fb48358f4ce5ef928206f6262a3e51dfc787a99bc838a6d9c53"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "4a47715e4ee72fb48358f4ce5ef928206f6262a3e51dfc787a99bc838a6d9c53"
+      },
+      "relocs": [],
+      "source": ".long 1,2,3"
+    },
+    {
+      "expected": [
+        1,
+        2,
+        3
+      ],
+      "mode": "file",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "bdf658938052ce9d9793997be89be30bbc406a0f1e0f952fd052e0396523851d"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "bdf658938052ce9d9793997be89be30bbc406a0f1e0f952fd052e0396523851d"
+      },
+      "relocs": [],
+      "source": ".long 1,2,3"
+    },
+    {
+      "expected": [
+        1,
+        2,
+        3
+      ],
+      "mode": "file-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "bdf658938052ce9d9793997be89be30bbc406a0f1e0f952fd052e0396523851d"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "bdf658938052ce9d9793997be89be30bbc406a0f1e0f952fd052e0396523851d"
+      },
+      "relocs": [],
+      "source": ".long 1,2,3"
+    },
+    {
+      "expected": [
+        1,
+        2,
+        3
+      ],
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "bdf658938052ce9d9793997be89be30bbc406a0f1e0f952fd052e0396523851d"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "bdf658938052ce9d9793997be89be30bbc406a0f1e0f952fd052e0396523851d"
+      },
+      "relocs": [],
+      "source": ".long 1,2,3"
+    },
+    {
+      "expected": [
+        25232932864
+      ],
+      "mode": "obj",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "ef2f11c5c30f13de52200d1fc9b2f39844bb7994046ee5662c4202c29ba36296"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "ef2f11c5c30f13de52200d1fc9b2f39844bb7994046ee5662c4202c29ba36296"
+      },
+      "relocs": [],
+      "source": ".ascii |/|"
+    },
+    {
+      "expected": [
+        25232932864
+      ],
+      "mode": "obj-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "ef2f11c5c30f13de52200d1fc9b2f39844bb7994046ee5662c4202c29ba36296"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "ef2f11c5c30f13de52200d1fc9b2f39844bb7994046ee5662c4202c29ba36296"
+      },
+      "relocs": [],
+      "source": ".ascii |/|"
+    },
+    {
+      "expected": [
+        25232932864
+      ],
+      "mode": "file",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "c9e87010e5e86c8a31b301965ec51d7376c25c9ea0f535a0762cf780bf42d17b"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "c9e87010e5e86c8a31b301965ec51d7376c25c9ea0f535a0762cf780bf42d17b"
+      },
+      "relocs": [],
+      "source": ".ascii |/|"
+    },
+    {
+      "expected": [
+        25232932864
+      ],
+      "mode": "file-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "c9e87010e5e86c8a31b301965ec51d7376c25c9ea0f535a0762cf780bf42d17b"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "c9e87010e5e86c8a31b301965ec51d7376c25c9ea0f535a0762cf780bf42d17b"
+      },
+      "relocs": [],
+      "source": ".ascii |/|"
+    },
+    {
+      "expected": [
+        25232932864
+      ],
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "c9e87010e5e86c8a31b301965ec51d7376c25c9ea0f535a0762cf780bf42d17b"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "c9e87010e5e86c8a31b301965ec51d7376c25c9ea0f535a0762cf780bf42d17b"
+      },
+      "relocs": [],
+      "source": ".ascii |/|"
+    },
+    {
+      "expected": [
+        16106127360
+      ],
+      "mode": "obj",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "d70ccb569da1b733b0c2bc23d983503f0984b6c55ad79bd6c1b1f39841b8ba40"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "d70ccb569da1b733b0c2bc23d983503f0984b6c55ad79bd6c1b1f39841b8ba40"
+      },
+      "relocs": [],
+      "source": ".sixbit |/|"
+    },
+    {
+      "expected": [
+        16106127360
+      ],
+      "mode": "obj-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "d70ccb569da1b733b0c2bc23d983503f0984b6c55ad79bd6c1b1f39841b8ba40"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "d70ccb569da1b733b0c2bc23d983503f0984b6c55ad79bd6c1b1f39841b8ba40"
+      },
+      "relocs": [],
+      "source": ".sixbit |/|"
+    },
+    {
+      "expected": [
+        16106127360
+      ],
+      "mode": "file",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "f5c9444ce9d7c9f1ccd1636f252af1ada88112220e0e08d37efeca1c2df667a3"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "f5c9444ce9d7c9f1ccd1636f252af1ada88112220e0e08d37efeca1c2df667a3"
+      },
+      "relocs": [],
+      "source": ".sixbit |/|"
+    },
+    {
+      "expected": [
+        16106127360
+      ],
+      "mode": "file-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "f5c9444ce9d7c9f1ccd1636f252af1ada88112220e0e08d37efeca1c2df667a3"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "f5c9444ce9d7c9f1ccd1636f252af1ada88112220e0e08d37efeca1c2df667a3"
+      },
+      "relocs": [],
+      "source": ".sixbit |/|"
+    },
+    {
+      "expected": [
+        16106127360
+      ],
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "f5c9444ce9d7c9f1ccd1636f252af1ada88112220e0e08d37efeca1c2df667a3"
+      },
+      "old": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "f5c9444ce9d7c9f1ccd1636f252af1ada88112220e0e08d37efeca1c2df667a3"
+      },
+      "relocs": [],
+      "source": ".sixbit |/|"
+    },
+    {
+      "expected": [
+        22821208064
+      ],
+      "mode": "obj",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "4fb384283ebe2ca98275e5f00944ed8cf3ba9bb08ab337da73b9828483e82dd4"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": "/* comment */ label: .ascii /*A/ ;comment"
+    },
+    {
+      "expected": [
+        22821208064
+      ],
+      "mode": "obj-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "4fb384283ebe2ca98275e5f00944ed8cf3ba9bb08ab337da73b9828483e82dd4"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": "/* comment */ label: .ascii /*A/ ;comment"
+    },
+    {
+      "expected": [
+        22821208064
+      ],
+      "mode": "file",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "d2a7542c5d2f7eda753744f8209b86c39c8e0a635f1a8a7d4e928a7d9f7c67d3"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": "/* comment */ label: .ascii /*A/ ;comment"
+    },
+    {
+      "expected": [
+        22821208064
+      ],
+      "mode": "file-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "d2a7542c5d2f7eda753744f8209b86c39c8e0a635f1a8a7d4e928a7d9f7c67d3"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": "/* comment */ label: .ascii /*A/ ;comment"
+    },
+    {
+      "expected": [
+        22821208064
+      ],
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": true,
+        "correct": true,
+        "sha256": "d2a7542c5d2f7eda753744f8209b86c39c8e0a635f1a8a7d4e928a7d9f7c67d3"
+      },
+      "old": {
+        "accepted": false,
+        "correct": false
+      },
+      "relocs": [],
+      "source": "/* comment */ label: .ascii /*A/ ;comment"
+    },
+    {
+      "expected": null,
+      "mode": "obj",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": true,
+        "correct": false,
+        "sha256": "9007172bf9c737851cc453e3e639f95029a64d91cb4148795487cde68592e222"
+      },
+      "relocs": [],
+      "source": ".ascii /A/ garbage"
+    },
+    {
+      "expected": null,
+      "mode": "obj-fold",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": true,
+        "correct": false,
+        "sha256": "9007172bf9c737851cc453e3e639f95029a64d91cb4148795487cde68592e222"
+      },
+      "relocs": [],
+      "source": ".ascii /A/ garbage"
+    },
+    {
+      "expected": null,
+      "mode": "file",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": true,
+        "correct": false,
+        "sha256": "dffdff6207b7270d0d499c4d1a92fe7797237c5fc94a52ed08099e2341648cec"
+      },
+      "relocs": [],
+      "source": ".ascii /A/ garbage"
+    },
+    {
+      "expected": null,
+      "mode": "file-fold",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": true,
+        "correct": false,
+        "sha256": "dffdff6207b7270d0d499c4d1a92fe7797237c5fc94a52ed08099e2341648cec"
+      },
+      "relocs": [],
+      "source": ".ascii /A/ garbage"
+    },
+    {
+      "expected": null,
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": true,
+        "correct": false,
+        "sha256": "dffdff6207b7270d0d499c4d1a92fe7797237c5fc94a52ed08099e2341648cec"
+      },
+      "relocs": [],
+      "source": ".ascii /A/ garbage"
+    },
+    {
+      "expected": null,
+      "mode": "obj",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": true,
+        "correct": false,
+        "sha256": "7c34f0b999550346522ced6db6478b4403dc49c25fbc696dac35f295911bc905"
+      },
+      "relocs": [],
+      "source": ".ascii /A/B/"
+    },
+    {
+      "expected": null,
+      "mode": "obj-fold",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": true,
+        "correct": false,
+        "sha256": "7c34f0b999550346522ced6db6478b4403dc49c25fbc696dac35f295911bc905"
+      },
+      "relocs": [],
+      "source": ".ascii /A/B/"
+    },
+    {
+      "expected": null,
+      "mode": "file",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": true,
+        "correct": false,
+        "sha256": "3de64c2f213363a7e4b3f8cbace3d48af899ebbb266dcc667cc7a9bc058adad1"
+      },
+      "relocs": [],
+      "source": ".ascii /A/B/"
+    },
+    {
+      "expected": null,
+      "mode": "file-fold",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": true,
+        "correct": false,
+        "sha256": "3de64c2f213363a7e4b3f8cbace3d48af899ebbb266dcc667cc7a9bc058adad1"
+      },
+      "relocs": [],
+      "source": ".ascii /A/B/"
+    },
+    {
+      "expected": null,
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": true,
+        "correct": false,
+        "sha256": "3de64c2f213363a7e4b3f8cbace3d48af899ebbb266dcc667cc7a9bc058adad1"
+      },
+      "relocs": [],
+      "source": ".ascii /A/B/"
+    },
+    {
+      "expected": null,
+      "mode": "obj",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": ".ascii /[1]"
+    },
+    {
+      "expected": null,
+      "mode": "obj-fold",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": ".ascii /[1]"
+    },
+    {
+      "expected": null,
+      "mode": "file",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": ".ascii /[1]"
+    },
+    {
+      "expected": null,
+      "mode": "file-fold",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": ".ascii /[1]"
+    },
+    {
+      "expected": null,
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": ".ascii /[1]"
+    },
+    {
+      "expected": null,
+      "mode": "obj",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": "MOVE 1,[SIXBIT /A]"
+    },
+    {
+      "expected": null,
+      "mode": "obj-fold",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": "MOVE 1,[SIXBIT /A]"
+    },
+    {
+      "expected": null,
+      "mode": "file",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": "MOVE 1,[SIXBIT /A]"
+    },
+    {
+      "expected": null,
+      "mode": "file-fold",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": "MOVE 1,[SIXBIT /A]"
+    },
+    {
+      "expected": null,
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": "MOVE 1,[SIXBIT /A]"
+    },
+    {
+      "expected": null,
+      "mode": "obj",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": "MOVE 1,[SIXBIT /A/B/]"
+    },
+    {
+      "expected": null,
+      "mode": "obj-fold",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": "MOVE 1,[SIXBIT /A/B/]"
+    },
+    {
+      "expected": null,
+      "mode": "file",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": "MOVE 1,[SIXBIT /A/B/]"
+    },
+    {
+      "expected": null,
+      "mode": "file-fold",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": "MOVE 1,[SIXBIT /A/B/]"
+    },
+    {
+      "expected": null,
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": "MOVE 1,[SIXBIT /A/B/]"
+    },
+    {
+      "expected": null,
+      "mode": "obj",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": ".word SIXBIT /ABCDEFG/"
+    },
+    {
+      "expected": null,
+      "mode": "obj-fold",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": ".word SIXBIT /ABCDEFG/"
+    },
+    {
+      "expected": null,
+      "mode": "file",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": ".word SIXBIT /ABCDEFG/"
+    },
+    {
+      "expected": null,
+      "mode": "file-fold",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": ".word SIXBIT /ABCDEFG/"
+    },
+    {
+      "expected": null,
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": ".word SIXBIT /ABCDEFG/"
+    },
+    {
+      "expected": null,
+      "mode": "obj",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": ".word SIXBIT /A/ junk"
+    },
+    {
+      "expected": null,
+      "mode": "obj-fold",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": ".word SIXBIT /A/ junk"
+    },
+    {
+      "expected": null,
+      "mode": "file",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": ".word SIXBIT /A/ junk"
+    },
+    {
+      "expected": null,
+      "mode": "file-fold",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": ".word SIXBIT /A/ junk"
+    },
+    {
+      "expected": null,
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": ".word SIXBIT /A/ junk"
+    },
+    {
+      "expected": null,
+      "mode": "obj",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": ".ascii |A/*B"
+    },
+    {
+      "expected": null,
+      "mode": "obj-fold",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": ".ascii |A/*B"
+    },
+    {
+      "expected": null,
+      "mode": "file",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": ".ascii |A/*B"
+    },
+    {
+      "expected": null,
+      "mode": "file-fold",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": ".ascii |A/*B"
+    },
+    {
+      "expected": null,
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": ".ascii |A/*B"
+    },
+    {
+      "expected": null,
+      "mode": "obj",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": "MOVE 1,[MOVE 2,[SIXBIT /[A]/]"
+    },
+    {
+      "expected": null,
+      "mode": "obj-fold",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": "MOVE 1,[MOVE 2,[SIXBIT /[A]/]"
+    },
+    {
+      "expected": null,
+      "mode": "file",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": "MOVE 1,[MOVE 2,[SIXBIT /[A]/]"
+    },
+    {
+      "expected": null,
+      "mode": "file-fold",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": "MOVE 1,[MOVE 2,[SIXBIT /[A]/]"
+    },
+    {
+      "expected": null,
+      "mode": "pipe-fold",
+      "new": {
+        "accepted": false,
+        "correct": true
+      },
+      "old": {
+        "accepted": false,
+        "correct": true
+      },
+      "relocs": [],
+      "source": "MOVE 1,[MOVE 2,[SIXBIT /[A]/]"
+    }
+  ],
+  "schema": "das-quoted-literal-v147e",
+  "source_complete": false,
+  "source_sha256": "f41d7af64f292d61a7eab4b142a64c7c9096b4c767026b1bdf2d97dd0b0320c5",
+  "tool_sha256": "cd7fd3463aee1f47dde5e09acf9313fe130e7429973e9137729eba49382b6b6b",
+  "tools_sha256": {
+    "dlink": "2caa083acf78091cdc20b44703ffa272503008a3996f9271c5126600feafb9c7",
+    "dxrconvert": "3052044bfc1155a647a2c205d4a8645ed286d72bb0739f59f336a9e65327be91",
+    "pdp6": "17c73389d9d30ae64baa996fc8c86810f99e7b1cbe72710030e6d5a26a2ac5a3",
+    "pdp6-aap-batch-v1": "9fdceeba26e5cf3bd563a3dba1773428e24e7a0c3940969c41a45c21229f9b09"
+  }
+}

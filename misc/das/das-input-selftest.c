@@ -68,12 +68,12 @@ test_utf9_mask(void)
     reader.get = mem_char_get;
     reader.arg = &mem;
     reader.cstate = 0U;
-    rc = das_read_line(&reader, line, sizeof(line));
+    rc = das_read_line(&reader, line, sizeof(line), 0);
     if (rc != DAS_INPUT_OK)
         return 1;
     if (!same_string(line, "MOVEI 1,7"))
         return 2;
-    if (das_read_line(&reader, line, sizeof(line)) != DAS_INPUT_EOF)
+    if (das_read_line(&reader, line, sizeof(line), 0) != DAS_INPUT_EOF)
         return 3;
     return 0;
 }
@@ -102,16 +102,16 @@ test_s6rec(void)
     reader.get = das_s6_get;
     reader.arg = &s6;
     reader.cstate = 0U;
-    rc = das_read_line(&reader, line, sizeof(line));
+    rc = das_read_line(&reader, line, sizeof(line), 0);
     if (rc != DAS_INPUT_OK || !same_string(line, "MOVEI 1,7"))
         return 10;
-    rc = das_read_line(&reader, line, sizeof(line));
+    rc = das_read_line(&reader, line, sizeof(line), 0);
     if (rc != DAS_INPUT_OK || !same_string(line, "JRST"))
         return 11;
-    rc = das_read_line(&reader, line, sizeof(line));
+    rc = das_read_line(&reader, line, sizeof(line), 0);
     if (rc != DAS_INPUT_OK || !same_string(line, ""))
         return 12;
-    if (das_read_line(&reader, line, sizeof(line)) != DAS_INPUT_EOF)
+    if (das_read_line(&reader, line, sizeof(line), 0) != DAS_INPUT_EOF)
         return 13;
     return 0;
 }
@@ -132,11 +132,11 @@ test_long_line(void)
     reader.get = mem_char_get;
     reader.arg = &mem;
     reader.cstate = 0U;
-    if (das_read_line(&reader, line, sizeof(line)) != DAS_INPUT_TOOLONG)
+    if (das_read_line(&reader, line, sizeof(line), 0) != DAS_INPUT_TOOLONG)
         return 20;
     if (!same_string(line, "ABC"))
         return 21;
-    if (das_read_line(&reader, line, sizeof(line)) != DAS_INPUT_OK)
+    if (das_read_line(&reader, line, sizeof(line), 0) != DAS_INPUT_OK)
         return 22;
     if (!same_string(line, "X"))
         return 23;
@@ -163,7 +163,7 @@ test_truncated_s6rec(void)
     reader.get = das_s6_get;
     reader.arg = &s6;
     reader.cstate = 0U;
-    if (das_read_line(&reader, line, sizeof(line)) != DAS_INPUT_ERROR)
+    if (das_read_line(&reader, line, sizeof(line), 0) != DAS_INPUT_ERROR)
         return 30;
     return 0;
 }
@@ -187,7 +187,7 @@ test_nontext_s6rec(void)
     reader.get = das_s6_get;
     reader.arg = &s6;
     reader.cstate = 0U;
-    if (das_read_line(&reader, line, sizeof(line)) != DAS_INPUT_ERROR)
+    if (das_read_line(&reader, line, sizeof(line), 0) != DAS_INPUT_ERROR)
         return 40;
     return 0;
 }

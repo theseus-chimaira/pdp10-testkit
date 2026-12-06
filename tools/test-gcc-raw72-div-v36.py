@@ -116,13 +116,32 @@ int main(void)
     return ''.join(lines)
 
 
+def raw72_libc(libgcc):
+    directory = libgcc.parent
+    if directory.parent.name == 'pdp6':
+        directory = directory.parent.parent / 'raw72'
+    return directory / 'freestanding/libp10c-v2.a'
+
+
+def raw72_archives(prefix, env):
+    """Independent expected paths and decoded archives for static linking."""
+    result = {}
+    for arch in ('base', 'pdp6'):
+        lib = Path(subprocess.check_output([prefix/'bin/pdp10-dec-none-gcc',
+            '-march='+arch, '-mlong-long-72bit', '-print-libgcc-file-name'],
+            env=env, text=True).strip())
+        result[arch] = (lib, {'libgcc':audit.archive(lib),
+                            'libc':audit.archive(raw72_libc(lib))})
+    return result
+
+
 def verify(run,archives,symbols,libgcc,name='raw72-div-v36'):
     report = (run/(name+'.report.txt')).read_text()
     fields = dict(l.split('=',1) for l in report.splitlines()
                   if '=' in l and l.split('=',1)[0] in ('libgcc','libc','integer_abi','entry'))
     assert Path(fields['libgcc']).resolve()==libgcc.resolve()
     assert fields['entry']=='1000' and fields['integer_abi']=='72'
-    assert Path(fields['libc']).resolve()==(libgcc.parent/'freestanding/libp10c-v2.a').resolve()
+    assert Path(fields['libc']).resolve()==raw72_libc(libgcc).resolve()
     roots = [audit.object_data(audit.words(p))
              for p in sorted(run.glob('p10run-*.dobj'))]
     assert len(roots)==2
@@ -151,19 +170,16 @@ def main():
     work = Path(tempfile.mkdtemp(prefix='gcc-raw72-div-v36.',dir=tmp))
     active = prepare_script_prefix(work,prefix,'gcc')
     env = dict(os.environ,PDP10_PREFIX=str(active),P10PERF_AAP_V2='1')
-    libgcc = Path(subprocess.check_output([prefix/'bin/pdp10-dec-none-gcc',
-                         '-mlong-long-72bit','-print-libgcc-file-name'],
-                         env=env,text=True).strip())
-    archives = {'libc':audit.archive(libgcc.parent/'freestanding/libp10c-v2.a'),
-                'libgcc':audit.archive(libgcc)}
+    variants = raw72_archives(prefix, env)
     print('Evidence:',work,flush=True)
-    print('libgcc',archives['libgcc']['sha256'],flush=True)
+    print('libgcc', {k:a['libgcc']['sha256'] for k,(_,a) in variants.items()},flush=True)
     rows = cases()
     tasks = [(symbol,cpu,emu) for symbol in rows for cpu,emu in
              (('pdp6','aap'),('pdp6','simh'),('ka10','simh'),('ki10','simh'))]
 
     def run(task):
         symbol,cpu,emu = task
+        libgcc,archives = variants['pdp6' if cpu=='pdp6' else 'base']
         path = work/('-'.join(task))
         path.mkdir()
         src = path/'oracle-v36.s'
@@ -201,6 +217,7 @@ def main():
 
         def run_c(task):
             arch,cpu,emu,opt = task
+            libgcc,archives = variants['pdp6' if arch=='pdp6' else 'base']
             path = work/('-'.join(task))
             path.mkdir()
             asm = path/'expressions-v36.s'
@@ -215,7 +232,7 @@ def main():
                 text = asm.read_text(encoding='ascii')
                 assert all(symbol in text for symbol in rows)
                 proc = subprocess.run([prefix/'bin/p10run','--machine',cpu,
-                    '--emulator',emu,'--gcc-extra','-mlong-long-72bit','--mode','deposit','--exec-mode','step',
+                    '--emulator',emu,'--gcc-extra','-mlong-long-72bit','--gcc-extra','-march='+arch,'--mode','deposit','--exec-mode','step',
                     '--step-limit','6000000','--timeout','90','--workdir',run_dir,
                     '--name','raw72-div-v36','--expect','__test_exit=0',
                     '--expect','fail_id=0',ROOT/'support/crt0-upstream-v1.s',asm],

@@ -42,7 +42,7 @@ def main():
             run(gcc, '-std=c99', '-march=pdp6', '-O0', '-fno-builtin', '-fno-common', '-S', source, '-o', asm)
             run(das, '-F', '-C', '-O', obj, asm)
             run(dlink, '-b', '01000', '-o', work / (name + '.dxr'), '-M', mapping,
-                crt, obj, ARCHIVE, LIB / 'libgcc.a')
+                crt, obj, ARCHIVE, subprocess.check_output([str(gcc), '-march=pdp6', '-print-libgcc-file-name'],text=True).strip())
             text = mapping.read_text(encoding='ascii')
             for symbol in ('floor', 'pow', 'errno'):
                 count = len(re.findall(r'^' + symbol + r'\s+[0-7]+\s*$', text, re.M))

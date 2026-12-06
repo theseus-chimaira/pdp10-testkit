@@ -1,0 +1,853 @@
+{
+  "cc1_sha256": "e7a233f8742de2b3317dfe70b7b529103d96db32a026f746c96027f85909cb08",
+  "changed_definitions": [
+    {
+      "alternatives": [
+        {
+          "constraints": {
+            "0": "=x",
+            "1": "0",
+            "2": "n"
+          },
+          "id": "define_insn:*ADJBP_noKL10up_const/alt0",
+          "index": 0,
+          "template_ref": "action"
+        },
+        {
+          "constraints": {
+            "0": "&x",
+            "1": "rm",
+            "2": "n"
+          },
+          "id": "define_insn:*ADJBP_noKL10up_const/alt1",
+          "index": 1,
+          "template_ref": "action"
+        }
+      ],
+      "branches": [
+        {
+          "condition": "alternative0 positive RH immediate",
+          "id": "define_insn:*ADJBP_noKL10up_const/branch0",
+          "instruction_words": 5,
+          "sequence": [
+            {
+              "literals": [],
+              "mnemonic": "PUSH",
+              "text": "push 17,0"
+            },
+            {
+              "literals": [],
+              "mnemonic": "MOVEI",
+              "text": "movei 0,%2"
+            },
+            {
+              "literals": [],
+              "mnemonic": "IBP",
+              "text": "ibp %0"
+            },
+            {
+              "literals": [],
+              "mnemonic": "SOJG",
+              "text": "sojg 0,.-1"
+            },
+            {
+              "literals": [],
+              "mnemonic": "POP",
+              "text": "pop 17,0"
+            }
+          ]
+        },
+        {
+          "condition": "alternative0 positive full literal",
+          "id": "define_insn:*ADJBP_noKL10up_const/branch1",
+          "instruction_words": 5,
+          "sequence": [
+            {
+              "literals": [],
+              "mnemonic": "PUSH",
+              "text": "push 17,0"
+            },
+            {
+              "literals": [
+                {
+                  "kind": "operand-value",
+                  "text": "%2"
+                }
+              ],
+              "mnemonic": "MOVE",
+              "text": "move 0,[%2]"
+            },
+            {
+              "literals": [],
+              "mnemonic": "IBP",
+              "text": "ibp %0"
+            },
+            {
+              "literals": [],
+              "mnemonic": "SOJG",
+              "text": "sojg 0,.-1"
+            },
+            {
+              "literals": [],
+              "mnemonic": "POP",
+              "text": "pop 17,0"
+            }
+          ]
+        },
+        {
+          "condition": "alternative0 negative signed counter",
+          "id": "define_insn:*ADJBP_noKL10up_const/branch2",
+          "instruction_words": 24,
+          "sequence": [
+            {
+              "literals": [],
+              "mnemonic": "PUSH",
+              "text": "push 17,0"
+            },
+            {
+              "literals": [
+                {
+                  "kind": "operand-value",
+                  "text": "%2"
+                }
+              ],
+              "mnemonic": "MOVE",
+              "text": "move 0,[%2]"
+            },
+            {
+              "literals": [],
+              "mnemonic": "PUSH",
+              "text": "push 17,0"
+            },
+            {
+              "literals": [],
+              "mnemonic": "PUSH",
+              "text": "push 17,%0"
+            },
+            {
+              "literals": [
+                {
+                  "kind": "byte-pointer-data",
+                  "text": "POINT 6,%0,11"
+                }
+              ],
+              "mnemonic": "LDB",
+              "text": "ldb 0,[POINT 6,%0,11]"
+            },
+            {
+              "literals": [
+                {
+                  "kind": "byte-pointer-data",
+                  "text": "POINT 6,%0,5"
+                }
+              ],
+              "mnemonic": "LDB",
+              "text": "ldb %0,[POINT 6,%0,5]"
+            },
+            {
+              "literals": [],
+              "mnemonic": "ADD",
+              "text": "add %0,0"
+            },
+            {
+              "literals": [],
+              "mnemonic": "ADD",
+              "text": "add %0,0"
+            },
+            {
+              "literals": [],
+              "mnemonic": "CAIG",
+              "text": "caig %0,044"
+            },
+            {
+              "literals": [],
+              "mnemonic": "JRST",
+              "text": "jrst .+10"
+            },
+            {
+              "literals": [],
+              "mnemonic": "SUB",
+              "text": "sub %0,0"
+            },
+            {
+              "literals": [],
+              "mnemonic": "CAML",
+              "text": "caml %0,0"
+            },
+            {
+              "literals": [],
+              "mnemonic": "JRST",
+              "text": "jrst .-2"
+            },
+            {
+              "literals": [],
+              "mnemonic": "HRRZ",
+              "text": "hrrz 0,(17)"
+            },
+            {
+              "literals": [],
+              "mnemonic": "SUBI",
+              "text": "subi 0,1"
+            },
+            {
+              "literals": [],
+              "mnemonic": "HRRM",
+              "text": "hrrm 0,(17)"
+            },
+            {
+              "literals": [],
+              "mnemonic": "JRST",
+              "text": "jrst .+2"
+            },
+            {
+              "literals": [],
+              "mnemonic": "SUB",
+              "text": "sub %0,0"
+            },
+            {
+              "literals": [
+                {
+                  "kind": "byte-pointer-data",
+                  "text": "POINT 6,(17),5"
+                }
+              ],
+              "mnemonic": "DPB",
+              "text": "dpb %0,[POINT 6,(17),5]"
+            },
+            {
+              "literals": [],
+              "mnemonic": "POP",
+              "text": "pop 17,%0"
+            },
+            {
+              "literals": [],
+              "mnemonic": "AOSGE",
+              "text": "aosge (17)"
+            },
+            {
+              "literals": [],
+              "mnemonic": "JRST",
+              "text": "jrst .-22"
+            },
+            {
+              "literals": [],
+              "mnemonic": "POP",
+              "text": "pop 17,0"
+            },
+            {
+              "literals": [],
+              "mnemonic": "POP",
+              "text": "pop 17,0"
+            }
+          ]
+        },
+        {
+          "condition": "alternative1 positive RH immediate",
+          "id": "define_insn:*ADJBP_noKL10up_const/branch3",
+          "instruction_words": 6,
+          "sequence": [
+            {
+              "literals": [],
+              "mnemonic": "MOVE",
+              "text": "move %0,%1"
+            },
+            {
+              "literals": [],
+              "mnemonic": "PUSH",
+              "text": "push 17,0"
+            },
+            {
+              "literals": [],
+              "mnemonic": "MOVEI",
+              "text": "movei 0,%2"
+            },
+            {
+              "literals": [],
+              "mnemonic": "IBP",
+              "text": "ibp %0"
+            },
+            {
+              "literals": [],
+              "mnemonic": "SOJG",
+              "text": "sojg 0,.-1"
+            },
+            {
+              "literals": [],
+              "mnemonic": "POP",
+              "text": "pop 17,0"
+            }
+          ]
+        },
+        {
+          "condition": "alternative1 positive full literal",
+          "id": "define_insn:*ADJBP_noKL10up_const/branch4",
+          "instruction_words": 6,
+          "sequence": [
+            {
+              "literals": [],
+              "mnemonic": "MOVE",
+              "text": "move %0,%1"
+            },
+            {
+              "literals": [],
+              "mnemonic": "PUSH",
+              "text": "push 17,0"
+            },
+            {
+              "literals": [
+                {
+                  "kind": "operand-value",
+                  "text": "%2"
+                }
+              ],
+              "mnemonic": "MOVE",
+              "text": "move 0,[%2]"
+            },
+            {
+              "literals": [],
+              "mnemonic": "IBP",
+              "text": "ibp %0"
+            },
+            {
+              "literals": [],
+              "mnemonic": "SOJG",
+              "text": "sojg 0,.-1"
+            },
+            {
+              "literals": [],
+              "mnemonic": "POP",
+              "text": "pop 17,0"
+            }
+          ]
+        },
+        {
+          "condition": "alternative1 negative signed counter",
+          "id": "define_insn:*ADJBP_noKL10up_const/branch5",
+          "instruction_words": 25,
+          "sequence": [
+            {
+              "literals": [],
+              "mnemonic": "MOVE",
+              "text": "move %0,%1"
+            },
+            {
+              "literals": [],
+              "mnemonic": "PUSH",
+              "text": "push 17,0"
+            },
+            {
+              "literals": [
+                {
+                  "kind": "operand-value",
+                  "text": "%2"
+                }
+              ],
+              "mnemonic": "MOVE",
+              "text": "move 0,[%2]"
+            },
+            {
+              "literals": [],
+              "mnemonic": "PUSH",
+              "text": "push 17,0"
+            },
+            {
+              "literals": [],
+              "mnemonic": "PUSH",
+              "text": "push 17,%0"
+            },
+            {
+              "literals": [
+                {
+                  "kind": "byte-pointer-data",
+                  "text": "POINT 6,%0,11"
+                }
+              ],
+              "mnemonic": "LDB",
+              "text": "ldb 0,[POINT 6,%0,11]"
+            },
+            {
+              "literals": [
+                {
+                  "kind": "byte-pointer-data",
+                  "text": "POINT 6,%0,5"
+                }
+              ],
+              "mnemonic": "LDB",
+              "text": "ldb %0,[POINT 6,%0,5]"
+            },
+            {
+              "literals": [],
+              "mnemonic": "ADD",
+              "text": "add %0,0"
+            },
+            {
+              "literals": [],
+              "mnemonic": "ADD",
+              "text": "add %0,0"
+            },
+            {
+              "literals": [],
+              "mnemonic": "CAIG",
+              "text": "caig %0,044"
+            },
+            {
+              "literals": [],
+              "mnemonic": "JRST",
+              "text": "jrst .+10"
+            },
+            {
+              "literals": [],
+              "mnemonic": "SUB",
+              "text": "sub %0,0"
+            },
+            {
+              "literals": [],
+              "mnemonic": "CAML",
+              "text": "caml %0,0"
+            },
+            {
+              "literals": [],
+              "mnemonic": "JRST",
+              "text": "jrst .-2"
+            },
+            {
+              "literals": [],
+              "mnemonic": "HRRZ",
+              "text": "hrrz 0,(17)"
+            },
+            {
+              "literals": [],
+              "mnemonic": "SUBI",
+              "text": "subi 0,1"
+            },
+            {
+              "literals": [],
+              "mnemonic": "HRRM",
+              "text": "hrrm 0,(17)"
+            },
+            {
+              "literals": [],
+              "mnemonic": "JRST",
+              "text": "jrst .+2"
+            },
+            {
+              "literals": [],
+              "mnemonic": "SUB",
+              "text": "sub %0,0"
+            },
+            {
+              "literals": [
+                {
+                  "kind": "byte-pointer-data",
+                  "text": "POINT 6,(17),5"
+                }
+              ],
+              "mnemonic": "DPB",
+              "text": "dpb %0,[POINT 6,(17),5]"
+            },
+            {
+              "literals": [],
+              "mnemonic": "POP",
+              "text": "pop 17,%0"
+            },
+            {
+              "literals": [],
+              "mnemonic": "AOSGE",
+              "text": "aosge (17)"
+            },
+            {
+              "literals": [],
+              "mnemonic": "JRST",
+              "text": "jrst .-22"
+            },
+            {
+              "literals": [],
+              "mnemonic": "POP",
+              "text": "pop 17,0"
+            },
+            {
+              "literals": [],
+              "mnemonic": "POP",
+              "text": "pop 17,0"
+            }
+          ]
+        }
+      ],
+      "id": "define_insn:*ADJBP_noKL10up_const",
+      "new_line": 6285,
+      "new_sha256": "76920cf65f15b6f38101b4b78d8f33e9a187215fe1071787e5f1f35dd04c23fe",
+      "old_line": 6280,
+      "old_sha256": "547ab1302ee78a23f8c5caadc482ec382370f5e3703f460928f1444ac0499d5a"
+    },
+    {
+      "alternatives": [
+        {
+          "constraints": {
+            "0": "=x",
+            "1": "0"
+          },
+          "id": "define_insn:*ADJBP_noKL10up_minus_one/alt0",
+          "index": 0,
+          "template": "push 17,0\\;push 17,%0\\;ldb 0,[POINT 6,%0,11]\\;ldb %0,[POINT 6,%0,5]\\;add %0,0\\;add %0,0\\;caig %0,044\\;jrst .+10\\;sub %0,0\\;caml %0,0\\;jrst .-2\\;hrrz 0,(17)\\;subi 0,1\\;hrrm 0,(17)\\;jrst .+2\\;sub %0,0\\;dpb %0,[POINT 6,(17),5]\\;pop 17,%0\\;pop 17,0"
+        },
+        {
+          "constraints": {
+            "0": "&x",
+            "1": "rm"
+          },
+          "id": "define_insn:*ADJBP_noKL10up_minus_one/alt1",
+          "index": 1,
+          "template": "move %0,%1\\;push 17,0\\;push 17,%0\\;ldb 0,[POINT 6,%0,11]\\;ldb %0,[POINT 6,%0,5]\\;add %0,0\\;add %0,0\\;caig %0,044\\;jrst .+10\\;sub %0,0\\;caml %0,0\\;jrst .-2\\;hrrz 0,(17)\\;subi 0,1\\;hrrm 0,(17)\\;jrst .+2\\;sub %0,0\\;dpb %0,[POINT 6,(17),5]\\;pop 17,%0\\;pop 17,0"
+        }
+      ],
+      "branches": [
+        {
+          "condition": "alternative0",
+          "id": "define_insn:*ADJBP_noKL10up_minus_one/branch0",
+          "instruction_words": 19,
+          "sequence": [
+            {
+              "literals": [],
+              "mnemonic": "PUSH",
+              "text": "push 17,0"
+            },
+            {
+              "literals": [],
+              "mnemonic": "PUSH",
+              "text": "push 17,%0"
+            },
+            {
+              "literals": [
+                {
+                  "kind": "byte-pointer-data",
+                  "text": "POINT 6,%0,11"
+                }
+              ],
+              "mnemonic": "LDB",
+              "text": "ldb 0,[POINT 6,%0,11]"
+            },
+            {
+              "literals": [
+                {
+                  "kind": "byte-pointer-data",
+                  "text": "POINT 6,%0,5"
+                }
+              ],
+              "mnemonic": "LDB",
+              "text": "ldb %0,[POINT 6,%0,5]"
+            },
+            {
+              "literals": [],
+              "mnemonic": "ADD",
+              "text": "add %0,0"
+            },
+            {
+              "literals": [],
+              "mnemonic": "ADD",
+              "text": "add %0,0"
+            },
+            {
+              "literals": [],
+              "mnemonic": "CAIG",
+              "text": "caig %0,044"
+            },
+            {
+              "literals": [],
+              "mnemonic": "JRST",
+              "text": "jrst .+10"
+            },
+            {
+              "literals": [],
+              "mnemonic": "SUB",
+              "text": "sub %0,0"
+            },
+            {
+              "literals": [],
+              "mnemonic": "CAML",
+              "text": "caml %0,0"
+            },
+            {
+              "literals": [],
+              "mnemonic": "JRST",
+              "text": "jrst .-2"
+            },
+            {
+              "literals": [],
+              "mnemonic": "HRRZ",
+              "text": "hrrz 0,(17)"
+            },
+            {
+              "literals": [],
+              "mnemonic": "SUBI",
+              "text": "subi 0,1"
+            },
+            {
+              "literals": [],
+              "mnemonic": "HRRM",
+              "text": "hrrm 0,(17)"
+            },
+            {
+              "literals": [],
+              "mnemonic": "JRST",
+              "text": "jrst .+2"
+            },
+            {
+              "literals": [],
+              "mnemonic": "SUB",
+              "text": "sub %0,0"
+            },
+            {
+              "literals": [
+                {
+                  "kind": "byte-pointer-data",
+                  "text": "POINT 6,(17),5"
+                }
+              ],
+              "mnemonic": "DPB",
+              "text": "dpb %0,[POINT 6,(17),5]"
+            },
+            {
+              "literals": [],
+              "mnemonic": "POP",
+              "text": "pop 17,%0"
+            },
+            {
+              "literals": [],
+              "mnemonic": "POP",
+              "text": "pop 17,0"
+            }
+          ]
+        },
+        {
+          "condition": "alternative1",
+          "id": "define_insn:*ADJBP_noKL10up_minus_one/branch1",
+          "instruction_words": 20,
+          "sequence": [
+            {
+              "literals": [],
+              "mnemonic": "MOVE",
+              "text": "move %0,%1"
+            },
+            {
+              "literals": [],
+              "mnemonic": "PUSH",
+              "text": "push 17,0"
+            },
+            {
+              "literals": [],
+              "mnemonic": "PUSH",
+              "text": "push 17,%0"
+            },
+            {
+              "literals": [
+                {
+                  "kind": "byte-pointer-data",
+                  "text": "POINT 6,%0,11"
+                }
+              ],
+              "mnemonic": "LDB",
+              "text": "ldb 0,[POINT 6,%0,11]"
+            },
+            {
+              "literals": [
+                {
+                  "kind": "byte-pointer-data",
+                  "text": "POINT 6,%0,5"
+                }
+              ],
+              "mnemonic": "LDB",
+              "text": "ldb %0,[POINT 6,%0,5]"
+            },
+            {
+              "literals": [],
+              "mnemonic": "ADD",
+              "text": "add %0,0"
+            },
+            {
+              "literals": [],
+              "mnemonic": "ADD",
+              "text": "add %0,0"
+            },
+            {
+              "literals": [],
+              "mnemonic": "CAIG",
+              "text": "caig %0,044"
+            },
+            {
+              "literals": [],
+              "mnemonic": "JRST",
+              "text": "jrst .+10"
+            },
+            {
+              "literals": [],
+              "mnemonic": "SUB",
+              "text": "sub %0,0"
+            },
+            {
+              "literals": [],
+              "mnemonic": "CAML",
+              "text": "caml %0,0"
+            },
+            {
+              "literals": [],
+              "mnemonic": "JRST",
+              "text": "jrst .-2"
+            },
+            {
+              "literals": [],
+              "mnemonic": "HRRZ",
+              "text": "hrrz 0,(17)"
+            },
+            {
+              "literals": [],
+              "mnemonic": "SUBI",
+              "text": "subi 0,1"
+            },
+            {
+              "literals": [],
+              "mnemonic": "HRRM",
+              "text": "hrrm 0,(17)"
+            },
+            {
+              "literals": [],
+              "mnemonic": "JRST",
+              "text": "jrst .+2"
+            },
+            {
+              "literals": [],
+              "mnemonic": "SUB",
+              "text": "sub %0,0"
+            },
+            {
+              "literals": [
+                {
+                  "kind": "byte-pointer-data",
+                  "text": "POINT 6,(17),5"
+                }
+              ],
+              "mnemonic": "DPB",
+              "text": "dpb %0,[POINT 6,(17),5]"
+            },
+            {
+              "literals": [],
+              "mnemonic": "POP",
+              "text": "pop 17,%0"
+            },
+            {
+              "literals": [],
+              "mnemonic": "POP",
+              "text": "pop 17,0"
+            }
+          ]
+        }
+      ],
+      "id": "define_insn:*ADJBP_noKL10up_minus_one",
+      "new_line": 6257,
+      "new_sha256": "0e692b4db0a06833e7021751ced4941374ad41f248b4d5670f9a18a36e2d0517",
+      "old_line": 6255,
+      "old_sha256": "87c416bbe9f2f058f4f42c7bbc98c38d32e32b0869d6b49b15e1483ebb1398a3"
+    }
+  ],
+  "deployment_ready": false,
+  "dynamic_paths": 189,
+  "dynamic_roots": 119,
+  "encoder_probe": {
+    "count": 17,
+    "object_sha256": "4b324dddbcbaa3ca21b3b2dca723e21b430338ddf1713618633de09cde3fb9fc",
+    "source_sha256": "cfb4a0d98ad015ef59d90adfa4cd32974227ba27d72fa9bedeb87dab68dfa8f1",
+    "words": {
+      "ADD": "270040000200",
+      "AOSGE": "355040000200",
+      "CAIG": "307040000200",
+      "CAML": "311040000200",
+      "DPB": "137040000200",
+      "HRRM": "542040000200",
+      "HRRZ": "550040000200",
+      "IBP": "133040000200",
+      "JRST": "254040000200",
+      "LDB": "135040000200",
+      "MOVE": "200040000200",
+      "MOVEI": "201040000200",
+      "POP": "262040000200",
+      "PUSH": "261040000200",
+      "SOJG": "367040000200",
+      "SUB": "274040000200",
+      "SUBI": "275040000200"
+    }
+  },
+  "generated_emit_sha256": "c21a3f6ccb50cf4ee54cb67e3e2a68f9f47f02188eb2d5e1331a3c620a65ba82",
+  "generated_output_sha256": "010dc63ffc18da14963837685655b1a0a39cb34b761ab94361b902b794e4e8f1",
+  "new_spellings": [
+    "CAIG"
+  ],
+  "parent_sha256": {
+    "PDP6-GCC-ARITHMETIC-EMISSION-20261204-V125.json": "9cede124ea6a86584d4fdaeaba4e556149d66a7696b46d9ef36d9d123fd155ba",
+    "PDP6-GCC-BITFIELD-EMISSION-20261204-V124.json": "15afb5bb6cefe16c47cf840fb8600af945816866488e1c277fdd2993ce87b9ee",
+    "PDP6-GCC-EMISSION-20261204-V123.json": "5f03ce24ad29ccb0a4501e75a9a7ab62f44f3d3395927c075722df1180126cf1",
+    "PDP6-GCC-MD-INVENTORY-20261204-V122.json": "79273530f0488fb3e4e70558a49ce1b6828d8608655251828cb4eada16e82e4e"
+  },
+  "profile_states": 64,
+  "rebase_tool_sha256": "5d781bd638352454b12527d1fd8b21431c421393af254efa8e59b75e16e38183",
+  "refreshed_md_sha256": "c15d004e61bde443cc7126bafdba7215dc6ed0ef44a53cfb729cb7d878445c13",
+  "retained_execution_tools_sha256": {
+    "dlink": "2caa083acf78091cdc20b44703ffa272503008a3996f9271c5126600feafb9c7",
+    "p10run": "a09c578582c66e979a58ae308e7b9a0d881dc6a450a3fab86cfe092f5be1a497",
+    "pdp10-dec-none-as": "c68cb67429737fb7c995214f4f2e7b3ea5ed8d3db2bc6da184dd05021db9ab55",
+    "pdp10-dec-none-gcc": "4c6bd5e29bfe2a121fc669c70fb1a42707da6edd981201c44a827b17566d4b6d",
+    "pdp6": "17c73389d9d30ae64baa996fc8c86810f99e7b1cbe72710030e6d5a26a2ac5a3",
+    "pdp6-aap": "8473116416bc08bbbd38fa20377ccdcffa085fa12a4db605296aa6e4dd8d3041",
+    "pdp6-aap-batch-v1": "9fdceeba26e5cf3bd563a3dba1773428e24e7a0c3940969c41a45c21229f9b09"
+  },
+  "reviewed_dynamic_paths": 150,
+  "reviewed_dynamic_roots": 96,
+  "schema": "gcc-pdp6-md-rebase-v127",
+  "scope": "source-family rebase and targeted ADJBP execution; previous semantic evidence historical; dynamic nonpositive raw count reachability still to review",
+  "source_complete": false,
+  "source_sha256": {
+    "gcc/config/pdp10/none.h": "acdc31edae47e6f6167382a16b734bf2d837470eb49a2afc06c491365d9197bc",
+    "gcc/config/pdp10/pdp10-cpu-names-v71.h": "1bc11b6eb190d5733240f121a2d12297a6582fd818f3e64210252660d6eeaeca",
+    "gcc/config/pdp10/pdp10.c": "a772406f1e150519de48d33fe546d3d60ef7a347651b76a133a3ae3fae603355",
+    "gcc/config/pdp10/pdp10.h": "6e6231cbddd2a248b13237f3b65beb5133165ba23346c1847457b9f4607b1f50",
+    "gcc/config/pdp10/pdp10.md": "4491c53529b5a107f9affb8e453c38694fb8e7174209359904d4081d3735ee6a",
+    "gcc/gcc.c": "260c2e9d8edd758aa9050b101bcb58d0b71b0cdc7bc4ccb8bb0668e15531c791",
+    "gcc/gencodes.c": "8bdbbbcbb810964947fb15b87823cabd889b85d6335a78fc42c275d7cca6bf5e",
+    "gcc/genoutput.c": "cde225a83c47fb05805ae93a59e0db27395ca4f30acb5b74b6280d5b3afc2e85",
+    "gcc/gensupport.c": "f3f22a9a247d2770f8717e8b5eb640a97db33640e12b95cbca69c6b4fec3f6e2",
+    "gcc/read-rtl.c": "5f58ff0680f2a8cc8472a7c62a5853fea49612506e6c600d799ec05f1514e1e4"
+  },
+  "static_paths": 393,
+  "support_sha256": {
+    "abort-v1.s": "bcb80573d72a67a8d9533bc6ae34f7c2f67978e88cf8a977242974967eb8b664",
+    "crt0-upstream-v1.s": "fceee2e5cf975594417e0b471e366b4ac3f1b079c46ee637028d971f79b61041",
+    "exit-v1.s": "e80999fc219de86b289998ab3402607ab8784670053cd40ec4e7dbbe2a216bf4"
+  },
+  "template_fixture_sha256": "d63762707c7ad31386138c6acdbe65304bfa59909af53a0a4b9cd7a13978469b",
+  "test_result_sha256": "24104c72f261e795c352ff83fbb8192c9c17b902d238d45bf668d5922680ba69",
+  "test_tool_sha256": "2a5391f8261e5f109831dd09ba67f9b1181a219f9689be5ddc307f20649e23db",
+  "unchanged_definitions": 573,
+  "unresolved_dynamic_roots": [
+    "define_insn:*cbranchgeu",
+    "define_insn:*cbranchgeu_mem",
+    "define_insn:*cbranchgeu_plus",
+    "define_insn:*cbranchltu",
+    "define_insn:*cbranchltu_mem",
+    "define_insn:*cbranchltu_plus",
+    "define_insn:*move_and_skipsi",
+    "define_insn:*move_and_skipsf",
+    "define_insn:jump",
+    "define_insn:test_and_skip",
+    "define_insn:test_extract_skip",
+    "define_insn:TLZN",
+    "define_insn:cbranchsi",
+    "define_insn:*CAI_reg",
+    "define_insn:*CAI_const_plus_reg",
+    "define_insn:*cbranchsf",
+    "define_insn:*cbranchdf",
+    "define_insn:decrement_and_branch_until_zero",
+    "define_insn:*AOJ",
+    "define_insn:*SOJA",
+    "define_insn:*AOJA",
+    "define_insn:*SOSx_and_move",
+    "define_insn:*AOSx_and_move"
+  ]
+}

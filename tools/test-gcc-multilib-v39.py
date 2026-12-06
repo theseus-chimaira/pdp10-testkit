@@ -40,7 +40,7 @@ def main():
     def query(*flags):
         return subprocess.check_output([gcc, *flags], env=env, text=True).strip()
 
-    assert query('-print-multi-lib').splitlines() == ['.;', 'raw72;@mlong-long-72bit']
+    assert set(query('-print-multi-lib').splitlines()) == {'.;', 'raw72;@mlong-long-72bit', 'pdp6;@march=166', 'pdp6/raw72;@march=166@mlong-long-72bit'}
     paths = {bits: Path(query(flag, '-print-libgcc-file-name')).resolve()
              for bits, flag in ((71, NATIVE), (72, RAW))}
     assert paths[72] == paths[71].parent/'raw72/libgcc.a'
@@ -51,6 +51,11 @@ def main():
         assert Path(query(*flags, '-print-libgcc-file-name')).resolve() == paths[bits]
     libs = {71: (active/'lib/libc.a').resolve(),
             72: paths[72].parent/'freestanding/libp10c-v2.a'}
+    # p10run defaults to the explicit PDP-6 architecture for these
+    # guests. Preserve the portable paths for default-driver checks.
+    paths = {bits: Path(query('-march=pdp6', flag, '-print-libgcc-file-name')).resolve()
+             for bits, flag in ((71, NATIVE), (72, RAW))}
+    assert paths[72] == paths[71].parent/'raw72/libgcc.a'
     archives = {bits: {'libgcc':audit.archive(paths[bits]), 'libc':audit.archive(libs[bits])}
                 for bits in (71, 72)}
     for bits in (71, 72):

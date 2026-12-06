@@ -28,6 +28,93 @@ GCC_TARGET_REVIEW = (ROOT / "manifests" /
 # executed by an owning registered script/source; they must not be scheduled
 # as independent main programs.  Keep this map strict so new orphans fail.
 SUPPORT_SOURCE_OWNERS = {
+    "tests/semantic/regression/gcc-pdp6-large-local-offset-v207.c":
+        "tools/test-gcc-pdp6-large-local-offset-v207.py",
+    "tests/semantic/regression/gcc-pdp6-packed-di-roots-v199.c":
+        "tools/test-gcc-pdp6-packed-di-v199.py",
+    "tests/semantic/regression/gcc-pdp6-packed-di-v199.c":
+        "tools/test-gcc-pdp6-packed-di-v199.py",
+    "tests/semantic/regression/gcc-pdp6-packed-element-address-v204.c":
+        "tools/test-gcc-pdp6-packed-element-v204.py",
+    "tests/semantic/regression/gcc-pdp6-packed-pair-access-v198.c":
+        "tools/test-gcc-pdp6-packed-pair-access-v198.py",
+    "tests/semantic/regression/gcc-pdp6-packed-sf-param-v197.c":
+        "tools/test-gcc-pdp6-packed-sf-v197.py",
+    "tests/semantic/regression/gcc-pdp6-packed-sf-v197.c":
+        "tools/test-gcc-pdp6-packed-sf-v197.py",
+    "tests/semantic/regression/gcc-pdp6-packed-sf-volatile-v197.c":
+        "tools/test-gcc-pdp6-packed-sf-v197.py",
+    "tests/semantic/regression/gcc-pdp6-packed-transactions-v202.c":
+        "tools/test-gcc-pdp6-packed-transactions-v202.py",
+    "tests/semantic/regression/gcc-pdp6-packed-wide-field-v203.c":
+        "tools/test-gcc-pdp6-packed-wide-v203.py",
+    "tests/semantic/regression/gcc-pdp6-packed-wide-grid-v203.c":
+        "tools/test-gcc-pdp6-packed-wide-v203.py",
+    "tests/semantic/regression/gcc-pdp6-packed-wide-transactions-v203.c":
+        "tools/test-gcc-pdp6-packed-wide-transactions-v203.py",
+
+    "tests/semantic/regression/gcc-pdp6-packed-volatile-pair-v196.c":
+        "tools/test-gcc-pdp6-packed-volatile-pair-v196a.py",
+    "tests/semantic/regression/gcc-pdp6-packed-param-pair-v196.c":
+        "tools/test-gcc-pdp6-packed-volatile-pair-v196a.py",
+
+    "tests/semantic/regression/gcc-pdp6-packed-mixed-pair-v195.c":
+        "tools/test-gcc-pdp6-packed-mixed-pair-v195b.py",
+    "tests/semantic/regression/gcc-pdp6-packed-mixed-pair-words-v195.c":
+        "tools/test-gcc-pdp6-packed-mixed-pair-v195b.py",
+
+    "tests/semantic/regression/gcc-pdp6-packed-mixed-grid-v194.c":
+        "tools/test-gcc-pdp6-packed-mixed-grid-v194.py",
+    "tests/semantic/regression/gcc-pdp6-packed-mixed-byte-v194.c":
+        "tools/test-gcc-pdp6-packed-mixed-grid-v194.py",
+
+    "tests/semantic/regression/gcc-pdp6-packed-mixed-stride-v193.c":
+        "tools/test-gcc-pdp6-packed-mixed-stride-v193a.py",
+    "tests/semantic/regression/gcc-pdp6-packed-union-root-v192.c":
+        "tools/test-gcc-pdp6-packed-union-v192.py",
+    "tests/semantic/regression/gcc-pdp6-packed-union-width-v192.c":
+        "tools/test-gcc-pdp6-packed-union-v192.py",
+
+    "tests/semantic/regression/gcc-pdp6-packed-indirect-root-v191.c":
+        "tools/test-gcc-pdp6-packed-indirect-root-v191a.py",
+    "tests/semantic/regression/gcc-pdp6-packed-word-stride-v191.c":
+        "tools/test-gcc-pdp6-packed-indirect-root-v191a.py",
+
+    "tests/semantic/regression/gcc-pdp6-packed-nested-root-v190.c":
+        "tools/test-gcc-pdp6-packed-nested-root-v190a.py",
+    "tests/semantic/regression/gcc-pdp6-packed-param-array-v189.c":
+        "tools/test-gcc-pdp6-packed-param-array-v189a.py",
+    "tests/semantic/regression/gcc-pdp6-packed-volatile-array-v188.c":
+        "tools/test-gcc-pdp6-packed-volatile-array-v188a.py",
+    "tests/semantic/regression/gcc-pdp6-packed-volatile-param-v188.c":
+        "tools/test-gcc-pdp6-packed-volatile-array-v188a.py",
+    "tests/semantic/regression/gcc-pdp6-packed-volatile-grid-v188.c":
+        "tools/test-gcc-pdp6-packed-volatile-array-v188a.py",
+
+    "tests/semantic/regression/gcc-pdp6-packed-named-v187.c":
+        "tools/test-gcc-pdp6-packed-named-v187c.py",
+    "tests/semantic/regression/gcc-pdp6-packed-volatile-result-v187c.c":
+        "tools/test-gcc-pdp6-packed-named-v187c.py",
+    "tests/semantic/regression/gcc-pdp6-ac0-crossword-v186.c":
+        "tools/test-gcc-pdp6-ac0-packed-v186.py",
+    "tests/semantic/regression/gcc-pdp6-frame-slots-v176a.c":
+        "tools/test-gcc-pdp6-scalar-frame-v176a.py",
+    "tests/semantic/regression/gcc-pdp6-scalar-fields-v175a.c":
+        "tools/test-gcc-pdp6-scalar-fields-v175a.py",
+    "tests/semantic/regression/gcc-pdp6-halfword-member-array-v172a.c":
+        "tools/test-gcc-pdp6-scalar-domain-v172a.py",
+    "tests/semantic/regression/gcc-pdp6-scalar-domain-v172.c":
+        "tools/test-gcc-pdp6-scalar-domain-v172a.py",
+    "tests/semantic/regression/gcc-pdp6-typed-wrap-v142.c":
+        "tools/test-gcc-pdp6-typed-wrap-v142.py",
+    "tests/semantic/regression/gcc-pdp6-typed-wrap-v142b.c":
+        "tools/test-gcc-pdp6-typed-wrap-v142b.py",
+    "tests/semantic/regression/gcc-pdp6-pop-frame-v132.c":
+        "tools/test-gcc-pdp6-pop-frame-v132.py",
+    "tests/semantic/regression/gcc-pdp6-aggregate-copy-v133.c":
+        "tools/test-gcc-pdp6-repack-removal-v133.py",
+    "tests/semantic/regression/gcc-pdp6-aos-clamp-v134.c":
+        "tools/test-gcc-pdp6-aos-shift-v134.py",
     "tests/semantic/upstream/support/920428-1.s": "tools/test-p1-920428-kl10-toolchain-prereqs-v1.py",
     "tests/semantic/upstream/extensions/builtin-prefetch-1.c": "tests/semantic/regression/pdp10-prefetch-original-forms-v1.c",
     "tests/semantic/upstream/extensions/builtin-prefetch-2.c": "tests/semantic/regression/pdp10-prefetch-global-local-original-v1.c",

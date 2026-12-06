@@ -1,0 +1,153 @@
+{
+  "cc1_sha256": "a957f7bd01393e30819b7a027183c3e8e166bcb2b47ecec488bccf10dbe4a73b",
+  "current_das_requalified": false,
+  "deployment_ready": false,
+  "forms": [
+    [
+      "260",
+      15,
+      0,
+      0,
+      "core",
+      "none",
+      1
+    ],
+    [
+      "260",
+      15,
+      0,
+      0,
+      "relocation-unknown",
+      "none",
+      1
+    ],
+    [
+      "260",
+      15,
+      0,
+      3,
+      "effective-unknown",
+      "none",
+      0
+    ],
+    [
+      "260",
+      15,
+      0,
+      4,
+      "effective-unknown",
+      "none",
+      0
+    ],
+    [
+      "261",
+      15,
+      0,
+      0,
+      "ac",
+      "none",
+      0
+    ],
+    [
+      "261",
+      15,
+      0,
+      0,
+      "relocation-unknown",
+      "none",
+      1
+    ],
+    [
+      "261",
+      15,
+      0,
+      14,
+      "effective-unknown",
+      "none",
+      0
+    ],
+    [
+      "262",
+      15,
+      0,
+      0,
+      "ac",
+      "none",
+      0
+    ],
+    [
+      "263",
+      15,
+      0,
+      0,
+      "ac",
+      "none",
+      0
+    ]
+  ],
+  "historical_transfer_samples": 5442,
+  "host_cc_sha256": "62547cb8152392a089bccda18cd7e152680e06e595add701129372afab5a5f53",
+  "ledger_sha256": "1334e89594bc14d4323be29d555018dce229eec9ac94f61d43e422523d4c86b8",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "negative_controls": [
+    "missing",
+    "duplicate",
+    "wrong-tick"
+  ],
+  "parent_sha256": "34f660166cff71013b7e74912eb20f94c3ac3831a4c97e7476bd00ac7336c4f9",
+  "probe_sha256": "ad0ac1ab0ee4003dcf900edfea2256026fd292fedca8d9e59dd2711a22266b05",
+  "retained_source_drift": {
+    "das/Makefile": {
+      "current_sha256": "726b00791f3233d1a0e7c59b5c41dcb7ea7ba24fe45aba9010b1edb687a275ee",
+      "retained_sha256": "44f136418f95b7171e0a2c7dd91c4902343434d2d270fcb3b93b9188749b9a2a",
+      "snapshot": "candidate-v1/Makefile"
+    },
+    "das/das.c": {
+      "current_sha256": "7c130b06562d7e0490b9f0d57beef93b68d768c72a5917520c868999b766d5f1",
+      "retained_sha256": "484597cb8f0970596019799fd8a26cad940ad3a6c2b6fba968318a78bcdff21f",
+      "snapshot": "das.c"
+    },
+    "das/das_native_runtime.h": {
+      "current_sha256": "5adedda5c99a2cfb540a5979cb1739a7fdb15af67bcb8d5c7f3754c46705bc67",
+      "retained_sha256": "e12204786148c67d3f1a13aa5d0bd5b172c544ada4c20a899ed3c135fe33d854",
+      "snapshot": "das_native_runtime.h"
+    }
+  },
+  "samples": 21180,
+  "samples_sha256": "e963cf90832cc4286f0eed8e760455266a6a8bd7a5b66bcc186499b03c7e6e9f",
+  "schema": "gcc-pdp6-stack-price-v215",
+  "scope": "executive, core code, one 16K core bank, fast ACs; actual emitted direct/indexed stack shapes, nonwrapping RH, selected counter values, executive return flags, no interrupts",
+  "source_complete": false,
+  "source_sha256": {
+    "pdp10-testkit/misc/compat/test-aap-price-control-v1.c": "d346d62fd9dee020c5271583cd11b8b8df8468e4572b7179d798c2ce783e51f5",
+    "pdp10-testkit/misc/compat/test-aap-price-operands-v1.c": "6fc1966ecabce1e761e63069776703fc1a919fdf5a7e761f296fc7ec17b30d11",
+    "pdp10-testkit/misc/compat/test-aap-price-stack-v215.c": "e4547d472b7f62ed6e56432be580e23cd487131ec30ca586b58c0f4ac49e1447",
+    "pdp10-testkit/tools/audit-gcc-pdp6-address-price-v209.py": "7a0957d50c781c47bd264c185437a552c02c975139e6451fd05f81d6c7bdcbf2",
+    "pdp10-testkit/tools/audit-gcc-pdp6-stack-price-v215.py": "66e73dd6d15548ac5e7e2f17bc9a1679f3b0e3b1aa87aea4b948356b1c96424c",
+    "pdp10-testkit/tools/derive-pdp6-ea-price-v1.py": "c2224df47de7e4da7b229db8d03b4d67a10c7db38c0057bf6a7ad5dcd17a194a",
+    "pdp10-testkit/tools/derive-pdp6-transfer-price-v1.py": "135a6f7b01d4943d141798ebd96ec933eb305319dd97cb2379ac42d529d1d655",
+    "pdp6/emu/apr.c": "9515d0821e00ff2fc5ec560a915db1bfc729dbceadffe60a24a554f164d839c3",
+    "pdp6/emu/args.h": "541b16637e023858fb264f5a561735ebe5b0d6cc8b8a3a4811dbe932458ecfc1",
+    "pdp6/emu/mem.c": "33ef439288ea69d022ca069ddf999787374a0e379fb4b5e155442e0e9df2a948",
+    "pdp6/emu/mmregs.h": "6802e6f9a0634c6de8f931cc001b8ac466885e8f5f08665734a1861afd3b8815",
+    "pdp6/emu/pdp6.h": "c25197307c0e442d4a769c7346e8975f87435fc5cb56303f34731b87972101ef",
+    "pdp6/emu/threading.c": "6e0c6878adaac44554f9594ed1eea4575afc77ab6bb1d2b7f451c3a6c7c7f423",
+    "pdp6/emu/threading.h": "6bd14e5458da579f4127f05c3eda3f7c3c6439138556818fead019061fa694fd",
+    "pdp6/emu/util.h": "3554c5c43e26b5b8cc38f957f32e75b0aadaa5cf624ad14e3532b644879378d5",
+    "pdp6/tools/args.h": "fe8dfa4c73425d1785cd6fa61362b1260c24e9d6010f14d89710889bfb2d2e11",
+    "pdp6/tools/pdp6bin.h": "a8d4f42e1cdd4f505122eb087b732d4fbeb882e62f8fdcea98b61c110ee05dbc",
+    "pdp6/tools/pdp6common.c": "eaf1eb21f752bb3a508678dfa234bf2e599aa380a6ed333a54a839bfe4f8eab0",
+    "pdp6/tools/pdp6common.h": "d5c6ccbabfd8e0285f11ce8d0e5568ddc1595a0cd9814edf9a3b6ab3b10ae4a2"
+  },
+  "statistics": {
+    "index_operand_alias": 1920,
+    "index_top_alias": 768,
+    "indexed": 16992,
+    "operand_top_alias": 2352,
+    "overflow": 1765,
+    "stack_core": 12708,
+    "stack_fast": 8472,
+    "transfer": 9120
+  },
+  "vectors_sha256": "e7fd77d47137d4c349369ca921cfaf9d2ffe0ba81e4bc6995e03a0e25e3f37f8"
+}

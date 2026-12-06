@@ -1,0 +1,800 @@
+{
+  "archive_members": 263,
+  "archive_sha256": {
+    "freestanding/libp10c-v2.a": "26f580699b5daefbe50860a5ab82fdf9873f2a1e02d901ecec5aff51b504e0fa",
+    "freestanding/libp10ctype-c-locale-v1.a": "790b064ecef6857d98c9a30b326c638af839b70931b19fc603fbe9b10aee99a3",
+    "freestanding/libp10fp36-pdp6-v1.a": "de4aa2f79db32c5c95747a658c2f4d6366e69efbb626b0f2ff3b21f847e2e7b2",
+    "freestanding/libp10fp36-signed-df-pdp6-v1.a": "fad2b3371567a2dde082bfbe2227220cd183ec9322eef6eaba763efd5f252b73",
+    "freestanding/libp10heap-arena-v1.a": "440f8adddfed8ad1a130c068b25672055ec5797952fbdfdbd9f56992efaee8bb",
+    "freestanding/libp10math-v1.a": "fb6ed679d077d5d730d9bbaaff4162511ffa7625e4a2d06c802082a0a86d34a7",
+    "freestanding/libp10stdio-daimos-v1.a": "9e3b09507d05a3c7922faae96a4fabf298a667985be22af23f9bae2a16511ce3",
+    "freestanding/libp10stdio-v1.a": "e0b61289592228c9d7b147ea2405e64020218ff7a16305a431a7f50435287d11",
+    "freestanding/libp10stdio-v2.a": "e5b25e6c36f428758db99c8f0dafa8fd3923f15eeac79d67afcc27b459e119ec",
+    "freestanding/libp10stdio-v3.a": "d335ecf527b9a6664ed92f750f0df7ad44235e3fda56f5a61b0b5a9da06a94cb",
+    "libgcc.a": "f3b82f016b8989e1f6e48c9bb163c7f880ab284b64b2233b37c454252f420ecd",
+    "pdp6/libgcc.a": "701a05248c800e67a9a132ec624190c361f8e1a0ab77618aeaaa075698888a04",
+    "pdp6/raw72/libgcc.a": "1a260ffdb9b3d60f3d452f7a76dd9b7fa8d1dfd4108e7ee1da6264e17d5ea28b",
+    "raw72/freestanding/libp10c-v2.a": "c17495e244ca670a7dd651c7b3a6cec4e2ee9629ea7787466f994357e49f8d5a",
+    "raw72/freestanding/libp10heap-arena-v1.a": "6bba50cd4cbdfd2d623d3eb2652e91482984d0d88b56de16c6f0a42aa3a537a8",
+    "raw72/freestanding/libp10math-v1.a": "0d2b51f483f629e3ec525530c7a3014fc38cc358676346c506fad5bedf62eb23",
+    "raw72/freestanding/libp10stdio-v1.a": "8a647f441fb7bcfd01c772259b5f844939284c55da9f0cc256a841e074c961d4",
+    "raw72/freestanding/libp10stdio-v2.a": "5ffbed1d12c05fc151d190e46bd4c37d0f596b901a4a2fe2466ec2de62bcbabf",
+    "raw72/freestanding/libp10stdio-v3.a": "4f691a01a1a96af178dec6e26f77c5715ec061eed4eb4b5c59fad32ccbebb4f5",
+    "raw72/libgcc.a": "35a907ef88d82621f6c3f8c1df6eba5732bd41704b95babf4968f20429ae02ca"
+  },
+  "baseline_sha256": "04f8eb4beb5fc46909ad7fcdbce5437fcc2748104cd652c369f27b89bcce1342",
+  "changed_md_definitions": [
+    [
+      "define_expand",
+      "movsi"
+    ],
+    [
+      "define_insn",
+      "*movsi_cache"
+    ],
+    [
+      "define_insn",
+      "*movsi_nocache"
+    ]
+  ],
+  "deployment_ready": false,
+  "driver_selection": {
+    "as": "0bc84969235ff64ce95f801f586040c22c1b508d604bb1c3f096a86f0db0baf9",
+    "cc1": "6594dfe77bf83d6e9144a08e5270cc6304c5b9faec4f9eda9ab796a39e275155",
+    "dlink": "c5f26ce41ad6c533eb0585fb143201701144b983d5c5894ccb7e12bd9abcc133"
+  },
+  "gcc_objects": [
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 71,
+        "fixture": "gcc-packed-logical-adjbp-exact32-v128.c",
+        "object_sha256": "bbb847d041af842f94b015bd1e023f841e8e197f5e60e251ae983504417fc212",
+        "opt": "O0"
+      },
+      "object_sha256": "bbb847d041af842f94b015bd1e023f841e8e197f5e60e251ae983504417fc212"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 71,
+        "fixture": "gcc-packed-logical-adjbp-exact32-v128.c",
+        "object_sha256": "84526ba11985633d3d5502e7a18d3aad828f6bf0ef542d9e2ac5ab2f60b89f05",
+        "opt": "O2"
+      },
+      "object_sha256": "84526ba11985633d3d5502e7a18d3aad828f6bf0ef542d9e2ac5ab2f60b89f05"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 71,
+        "fixture": "gcc-packed-logical-adjbp-exact32-v128.c",
+        "object_sha256": "93a0b15a69692531a87371f95b673685c4f8172a2c9db6c9dd9f35ca1754e359",
+        "opt": "Os"
+      },
+      "object_sha256": "93a0b15a69692531a87371f95b673685c4f8172a2c9db6c9dd9f35ca1754e359"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 72,
+        "fixture": "gcc-packed-logical-adjbp-exact32-v128.c",
+        "object_sha256": "e0a4dfb34f394b882073cd64c634aac5e566df4b94ee1de8c41ae87d1b5c6ffc",
+        "opt": "O0"
+      },
+      "object_sha256": "e0a4dfb34f394b882073cd64c634aac5e566df4b94ee1de8c41ae87d1b5c6ffc"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 72,
+        "fixture": "gcc-packed-logical-adjbp-exact32-v128.c",
+        "object_sha256": "8131c17413cc98be93871e8433e694eeaf175cc6b24035ad1f0004f319263d86",
+        "opt": "O2"
+      },
+      "object_sha256": "8131c17413cc98be93871e8433e694eeaf175cc6b24035ad1f0004f319263d86"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 72,
+        "fixture": "gcc-packed-logical-adjbp-exact32-v128.c",
+        "object_sha256": "2ae233c7cf558f1e69a7d0663f2f57f9f5935cd4a77607f7fd3efb37cdf16e23",
+        "opt": "Os"
+      },
+      "object_sha256": "2ae233c7cf558f1e69a7d0663f2f57f9f5935cd4a77607f7fd3efb37cdf16e23"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 71,
+        "fixture": "gcc-packed-logical-adjbp-exact32-v128.c",
+        "object_sha256": "bbb847d041af842f94b015bd1e023f841e8e197f5e60e251ae983504417fc212",
+        "opt": "O0"
+      },
+      "object_sha256": "bbb847d041af842f94b015bd1e023f841e8e197f5e60e251ae983504417fc212"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 71,
+        "fixture": "gcc-packed-logical-adjbp-exact32-v128.c",
+        "object_sha256": "84526ba11985633d3d5502e7a18d3aad828f6bf0ef542d9e2ac5ab2f60b89f05",
+        "opt": "O2"
+      },
+      "object_sha256": "84526ba11985633d3d5502e7a18d3aad828f6bf0ef542d9e2ac5ab2f60b89f05"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 71,
+        "fixture": "gcc-packed-logical-adjbp-exact32-v128.c",
+        "object_sha256": "93a0b15a69692531a87371f95b673685c4f8172a2c9db6c9dd9f35ca1754e359",
+        "opt": "Os"
+      },
+      "object_sha256": "93a0b15a69692531a87371f95b673685c4f8172a2c9db6c9dd9f35ca1754e359"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 72,
+        "fixture": "gcc-packed-logical-adjbp-exact32-v128.c",
+        "object_sha256": "e0a4dfb34f394b882073cd64c634aac5e566df4b94ee1de8c41ae87d1b5c6ffc",
+        "opt": "O0"
+      },
+      "object_sha256": "e0a4dfb34f394b882073cd64c634aac5e566df4b94ee1de8c41ae87d1b5c6ffc"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 72,
+        "fixture": "gcc-packed-logical-adjbp-exact32-v128.c",
+        "object_sha256": "8131c17413cc98be93871e8433e694eeaf175cc6b24035ad1f0004f319263d86",
+        "opt": "O2"
+      },
+      "object_sha256": "8131c17413cc98be93871e8433e694eeaf175cc6b24035ad1f0004f319263d86"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 72,
+        "fixture": "gcc-packed-logical-adjbp-exact32-v128.c",
+        "object_sha256": "2ae233c7cf558f1e69a7d0663f2f57f9f5935cd4a77607f7fd3efb37cdf16e23",
+        "opt": "Os"
+      },
+      "object_sha256": "2ae233c7cf558f1e69a7d0663f2f57f9f5935cd4a77607f7fd3efb37cdf16e23"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 71,
+        "fixture": "gcc-packed-logical-adjbp-signed-v128.c",
+        "object_sha256": "5cfd136ae3070ebb53e6c17f3fac17937969d7507610010fccddc4a1086219c7",
+        "opt": "O0"
+      },
+      "object_sha256": "5cfd136ae3070ebb53e6c17f3fac17937969d7507610010fccddc4a1086219c7"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 71,
+        "fixture": "gcc-packed-logical-adjbp-signed-v128.c",
+        "object_sha256": "fa09fe2b491f40e727de53e1cf8f7314eaead8a6131798a4991438cb075b715e",
+        "opt": "O2"
+      },
+      "object_sha256": "fa09fe2b491f40e727de53e1cf8f7314eaead8a6131798a4991438cb075b715e"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 71,
+        "fixture": "gcc-packed-logical-adjbp-signed-v128.c",
+        "object_sha256": "78ac5faa8f0ca6ea21b1d6a32bd70ab4506a7ccce5adcf560c24b3efb1d07cb3",
+        "opt": "Os"
+      },
+      "object_sha256": "78ac5faa8f0ca6ea21b1d6a32bd70ab4506a7ccce5adcf560c24b3efb1d07cb3"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 72,
+        "fixture": "gcc-packed-logical-adjbp-signed-v128.c",
+        "object_sha256": "9d3bfedf81544daa405e8a4644d50dd72bfafaffa3a1f20ab195545fabbb6fde",
+        "opt": "O0"
+      },
+      "object_sha256": "9d3bfedf81544daa405e8a4644d50dd72bfafaffa3a1f20ab195545fabbb6fde"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 72,
+        "fixture": "gcc-packed-logical-adjbp-signed-v128.c",
+        "object_sha256": "438255d5c50a1d472f94fa237659138b22adba71257828841c025da46f9b4789",
+        "opt": "O2"
+      },
+      "object_sha256": "438255d5c50a1d472f94fa237659138b22adba71257828841c025da46f9b4789"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 72,
+        "fixture": "gcc-packed-logical-adjbp-signed-v128.c",
+        "object_sha256": "715da75ac58e485e36e0d18428715a89d613cdb861f10e2c49d2a3bc652d42aa",
+        "opt": "Os"
+      },
+      "object_sha256": "715da75ac58e485e36e0d18428715a89d613cdb861f10e2c49d2a3bc652d42aa"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 71,
+        "fixture": "gcc-packed-logical-adjbp-signed-v128.c",
+        "object_sha256": "5cfd136ae3070ebb53e6c17f3fac17937969d7507610010fccddc4a1086219c7",
+        "opt": "O0"
+      },
+      "object_sha256": "5cfd136ae3070ebb53e6c17f3fac17937969d7507610010fccddc4a1086219c7"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 71,
+        "fixture": "gcc-packed-logical-adjbp-signed-v128.c",
+        "object_sha256": "fa09fe2b491f40e727de53e1cf8f7314eaead8a6131798a4991438cb075b715e",
+        "opt": "O2"
+      },
+      "object_sha256": "fa09fe2b491f40e727de53e1cf8f7314eaead8a6131798a4991438cb075b715e"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 71,
+        "fixture": "gcc-packed-logical-adjbp-signed-v128.c",
+        "object_sha256": "78ac5faa8f0ca6ea21b1d6a32bd70ab4506a7ccce5adcf560c24b3efb1d07cb3",
+        "opt": "Os"
+      },
+      "object_sha256": "78ac5faa8f0ca6ea21b1d6a32bd70ab4506a7ccce5adcf560c24b3efb1d07cb3"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 72,
+        "fixture": "gcc-packed-logical-adjbp-signed-v128.c",
+        "object_sha256": "9d3bfedf81544daa405e8a4644d50dd72bfafaffa3a1f20ab195545fabbb6fde",
+        "opt": "O0"
+      },
+      "object_sha256": "9d3bfedf81544daa405e8a4644d50dd72bfafaffa3a1f20ab195545fabbb6fde"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 72,
+        "fixture": "gcc-packed-logical-adjbp-signed-v128.c",
+        "object_sha256": "438255d5c50a1d472f94fa237659138b22adba71257828841c025da46f9b4789",
+        "opt": "O2"
+      },
+      "object_sha256": "438255d5c50a1d472f94fa237659138b22adba71257828841c025da46f9b4789"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 72,
+        "fixture": "gcc-packed-logical-adjbp-signed-v128.c",
+        "object_sha256": "715da75ac58e485e36e0d18428715a89d613cdb861f10e2c49d2a3bc652d42aa",
+        "opt": "Os"
+      },
+      "object_sha256": "715da75ac58e485e36e0d18428715a89d613cdb861f10e2c49d2a3bc652d42aa"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 71,
+        "fixture": "gcc-packed-pointer-continuous-v60c.c",
+        "object_sha256": "da3fadce1b96b8e1c0f575e63327dbaeb29663a2ff1a13a2a794da9dd2ba5c73",
+        "opt": "O0"
+      },
+      "object_sha256": "da3fadce1b96b8e1c0f575e63327dbaeb29663a2ff1a13a2a794da9dd2ba5c73"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 71,
+        "fixture": "gcc-packed-pointer-continuous-v60c.c",
+        "object_sha256": "ca8845545d796807a4464e16c7ab335df7068284172d7d18981e58e5a40ef00b",
+        "opt": "O2"
+      },
+      "object_sha256": "ca8845545d796807a4464e16c7ab335df7068284172d7d18981e58e5a40ef00b"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 71,
+        "fixture": "gcc-packed-pointer-continuous-v60c.c",
+        "object_sha256": "dfa53a20d5bbb2e72c195e2d3601d9b30669d66785c675b92098d8b7833e672f",
+        "opt": "Os"
+      },
+      "object_sha256": "dfa53a20d5bbb2e72c195e2d3601d9b30669d66785c675b92098d8b7833e672f"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 72,
+        "fixture": "gcc-packed-pointer-continuous-v60c.c",
+        "object_sha256": "5acb5ff08f9713f534a9874d246a9d3fc520932d49fb782ed189a09b83184ba6",
+        "opt": "O0"
+      },
+      "object_sha256": "5acb5ff08f9713f534a9874d246a9d3fc520932d49fb782ed189a09b83184ba6"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 72,
+        "fixture": "gcc-packed-pointer-continuous-v60c.c",
+        "object_sha256": "5575ee47bffd5205c3d4188211506bb2cbda80e09be4e3aa494e09a69531e75b",
+        "opt": "O2"
+      },
+      "object_sha256": "5575ee47bffd5205c3d4188211506bb2cbda80e09be4e3aa494e09a69531e75b"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 72,
+        "fixture": "gcc-packed-pointer-continuous-v60c.c",
+        "object_sha256": "850fd2b1bf8884ed26116c5af24e9aaefcb7ed2c3d3fa6a96195e4faf1e9d82e",
+        "opt": "Os"
+      },
+      "object_sha256": "850fd2b1bf8884ed26116c5af24e9aaefcb7ed2c3d3fa6a96195e4faf1e9d82e"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 71,
+        "fixture": "gcc-packed-pointer-continuous-v60c.c",
+        "object_sha256": "b03e04931bb307696fe1c256571636155522c1b27ce0333d0ba3c9970112e376",
+        "opt": "O0"
+      },
+      "object_sha256": "b03e04931bb307696fe1c256571636155522c1b27ce0333d0ba3c9970112e376"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 71,
+        "fixture": "gcc-packed-pointer-continuous-v60c.c",
+        "object_sha256": "a9c070b43e91c3ddce86f1233914d4641fcf29722d8d7cd93e854901ef93244e",
+        "opt": "O2"
+      },
+      "object_sha256": "a9c070b43e91c3ddce86f1233914d4641fcf29722d8d7cd93e854901ef93244e"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 71,
+        "fixture": "gcc-packed-pointer-continuous-v60c.c",
+        "object_sha256": "dfa53a20d5bbb2e72c195e2d3601d9b30669d66785c675b92098d8b7833e672f",
+        "opt": "Os"
+      },
+      "object_sha256": "dfa53a20d5bbb2e72c195e2d3601d9b30669d66785c675b92098d8b7833e672f"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 72,
+        "fixture": "gcc-packed-pointer-continuous-v60c.c",
+        "object_sha256": "eb7c874ed14f9818abce0c3dd45b76a05d01ac97bb8f2657600aa53a8c8cc407",
+        "opt": "O0"
+      },
+      "object_sha256": "eb7c874ed14f9818abce0c3dd45b76a05d01ac97bb8f2657600aa53a8c8cc407"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 72,
+        "fixture": "gcc-packed-pointer-continuous-v60c.c",
+        "object_sha256": "9f32b98bed008cb3105603f3e048e15f7087e3a90c17e91e4abdc0005067a115",
+        "opt": "O2"
+      },
+      "object_sha256": "9f32b98bed008cb3105603f3e048e15f7087e3a90c17e91e4abdc0005067a115"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 72,
+        "fixture": "gcc-packed-pointer-continuous-v60c.c",
+        "object_sha256": "850fd2b1bf8884ed26116c5af24e9aaefcb7ed2c3d3fa6a96195e4faf1e9d82e",
+        "opt": "Os"
+      },
+      "object_sha256": "850fd2b1bf8884ed26116c5af24e9aaefcb7ed2c3d3fa6a96195e4faf1e9d82e"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 71,
+        "fixture": "gcc-packed-pointer-words-v60c.c",
+        "object_sha256": "91cc291b54acbf49daf1fc87f945b24f06a5b4f6b6d408191235f60af56ba273",
+        "opt": "O0"
+      },
+      "object_sha256": "91cc291b54acbf49daf1fc87f945b24f06a5b4f6b6d408191235f60af56ba273"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 71,
+        "fixture": "gcc-packed-pointer-words-v60c.c",
+        "object_sha256": "ac843d5d79d2e92d5604b4f02233363617ad6947eb7c5ce542b0ba61b4698436",
+        "opt": "O2"
+      },
+      "object_sha256": "ac843d5d79d2e92d5604b4f02233363617ad6947eb7c5ce542b0ba61b4698436"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 71,
+        "fixture": "gcc-packed-pointer-words-v60c.c",
+        "object_sha256": "008aa1f271b113734ce8a71ad308ce4ab42e8b43326c9f7674b841b492aee645",
+        "opt": "Os"
+      },
+      "object_sha256": "008aa1f271b113734ce8a71ad308ce4ab42e8b43326c9f7674b841b492aee645"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 72,
+        "fixture": "gcc-packed-pointer-words-v60c.c",
+        "object_sha256": "bf538fe25a86a84cc3135f4173ae104dec012a662aa28a4c5ccee4f4836057a3",
+        "opt": "O0"
+      },
+      "object_sha256": "bf538fe25a86a84cc3135f4173ae104dec012a662aa28a4c5ccee4f4836057a3"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 72,
+        "fixture": "gcc-packed-pointer-words-v60c.c",
+        "object_sha256": "6069f7b57a504eef139c7c66683f0cffdd2064e05a272f9d79b4543bddc8c6b2",
+        "opt": "O2"
+      },
+      "object_sha256": "6069f7b57a504eef139c7c66683f0cffdd2064e05a272f9d79b4543bddc8c6b2"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 72,
+        "fixture": "gcc-packed-pointer-words-v60c.c",
+        "object_sha256": "f8752b0d62dc3aff24f9cdd6b50d81bc6dfb5d715ac38267de6674a0b8e06126",
+        "opt": "Os"
+      },
+      "object_sha256": "f8752b0d62dc3aff24f9cdd6b50d81bc6dfb5d715ac38267de6674a0b8e06126"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 71,
+        "fixture": "gcc-packed-pointer-words-v60c.c",
+        "object_sha256": "91cc291b54acbf49daf1fc87f945b24f06a5b4f6b6d408191235f60af56ba273",
+        "opt": "O0"
+      },
+      "object_sha256": "91cc291b54acbf49daf1fc87f945b24f06a5b4f6b6d408191235f60af56ba273"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 71,
+        "fixture": "gcc-packed-pointer-words-v60c.c",
+        "object_sha256": "fdc5d02bc6bb972e3f9cbaf24165f39c8d80f2198da876a2bc48fe1126c7dfdd",
+        "opt": "O2"
+      },
+      "object_sha256": "fdc5d02bc6bb972e3f9cbaf24165f39c8d80f2198da876a2bc48fe1126c7dfdd"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 71,
+        "fixture": "gcc-packed-pointer-words-v60c.c",
+        "object_sha256": "008aa1f271b113734ce8a71ad308ce4ab42e8b43326c9f7674b841b492aee645",
+        "opt": "Os"
+      },
+      "object_sha256": "008aa1f271b113734ce8a71ad308ce4ab42e8b43326c9f7674b841b492aee645"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 72,
+        "fixture": "gcc-packed-pointer-words-v60c.c",
+        "object_sha256": "bf538fe25a86a84cc3135f4173ae104dec012a662aa28a4c5ccee4f4836057a3",
+        "opt": "O0"
+      },
+      "object_sha256": "bf538fe25a86a84cc3135f4173ae104dec012a662aa28a4c5ccee4f4836057a3"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 72,
+        "fixture": "gcc-packed-pointer-words-v60c.c",
+        "object_sha256": "cd41c8461527c2ae3fe386bf1acb15a2cf8b7cf124ed4bf2bcc50a4b91aef0f6",
+        "opt": "O2"
+      },
+      "object_sha256": "cd41c8461527c2ae3fe386bf1acb15a2cf8b7cf124ed4bf2bcc50a4b91aef0f6"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 72,
+        "fixture": "gcc-packed-pointer-words-v60c.c",
+        "object_sha256": "f8752b0d62dc3aff24f9cdd6b50d81bc6dfb5d715ac38267de6674a0b8e06126",
+        "opt": "Os"
+      },
+      "object_sha256": "f8752b0d62dc3aff24f9cdd6b50d81bc6dfb5d715ac38267de6674a0b8e06126"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 71,
+        "fixture": "gcc-same-base-pointer-units-v60x.c",
+        "object_sha256": "0fc6854e670fde9b82849f37ec65791aa805ae3802d9224ddd3c832184a7a197",
+        "opt": "O0"
+      },
+      "object_sha256": "0fc6854e670fde9b82849f37ec65791aa805ae3802d9224ddd3c832184a7a197"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 71,
+        "fixture": "gcc-same-base-pointer-units-v60x.c",
+        "object_sha256": "985932cfe724d4ed5dd72f9ace4b677c83bcdff1692e81ec525a39e06066a72a",
+        "opt": "O2"
+      },
+      "object_sha256": "985932cfe724d4ed5dd72f9ace4b677c83bcdff1692e81ec525a39e06066a72a"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 71,
+        "fixture": "gcc-same-base-pointer-units-v60x.c",
+        "object_sha256": "2a5443cac673f4d803cfd0e827373c8b081eac55ff6dabb1ad1d2234b0af56c9",
+        "opt": "Os"
+      },
+      "object_sha256": "2a5443cac673f4d803cfd0e827373c8b081eac55ff6dabb1ad1d2234b0af56c9"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 72,
+        "fixture": "gcc-same-base-pointer-units-v60x.c",
+        "object_sha256": "a197fd54646d948756e76c0cf50a220f3db59ab94ae07d4f3df2b814df53e191",
+        "opt": "O0"
+      },
+      "object_sha256": "a197fd54646d948756e76c0cf50a220f3db59ab94ae07d4f3df2b814df53e191"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 72,
+        "fixture": "gcc-same-base-pointer-units-v60x.c",
+        "object_sha256": "094fefe68f8831048d5a5b416ae3a5d7ea8a1fcbe3385400d6587b7a081eac3d",
+        "opt": "O2"
+      },
+      "object_sha256": "094fefe68f8831048d5a5b416ae3a5d7ea8a1fcbe3385400d6587b7a081eac3d"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 72,
+        "fixture": "gcc-same-base-pointer-units-v60x.c",
+        "object_sha256": "a62d33017d1e8667ebb47c5f7ad97fa7212d3afb02931c46abbafb4733bdab86",
+        "opt": "Os"
+      },
+      "object_sha256": "a62d33017d1e8667ebb47c5f7ad97fa7212d3afb02931c46abbafb4733bdab86"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 71,
+        "fixture": "gcc-same-base-pointer-units-v60x.c",
+        "object_sha256": "845461b698888222e4f417c79e08e21d92c537ad83d859c6feabc7ed9730b54b",
+        "opt": "O0"
+      },
+      "object_sha256": "845461b698888222e4f417c79e08e21d92c537ad83d859c6feabc7ed9730b54b"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 71,
+        "fixture": "gcc-same-base-pointer-units-v60x.c",
+        "object_sha256": "72ce07780f014cf40607aafba828a658162d4bf623c8ebfac3a06cb2d6616ea0",
+        "opt": "O2"
+      },
+      "object_sha256": "72ce07780f014cf40607aafba828a658162d4bf623c8ebfac3a06cb2d6616ea0"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 71,
+        "fixture": "gcc-same-base-pointer-units-v60x.c",
+        "object_sha256": "2a5443cac673f4d803cfd0e827373c8b081eac55ff6dabb1ad1d2234b0af56c9",
+        "opt": "Os"
+      },
+      "object_sha256": "2a5443cac673f4d803cfd0e827373c8b081eac55ff6dabb1ad1d2234b0af56c9"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 72,
+        "fixture": "gcc-same-base-pointer-units-v60x.c",
+        "object_sha256": "b530e086b84f766216d3f8bd8369ada03530d97692e5497debb1abf1feac6866",
+        "opt": "O0"
+      },
+      "object_sha256": "b530e086b84f766216d3f8bd8369ada03530d97692e5497debb1abf1feac6866"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 72,
+        "fixture": "gcc-same-base-pointer-units-v60x.c",
+        "object_sha256": "2ad8a5ca1b885c95e07a0c8a4421703d13be7e357b8e227b441c27cb1ae207ec",
+        "opt": "O2"
+      },
+      "object_sha256": "2ad8a5ca1b885c95e07a0c8a4421703d13be7e357b8e227b441c27cb1ae207ec"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 72,
+        "fixture": "gcc-same-base-pointer-units-v60x.c",
+        "object_sha256": "a62d33017d1e8667ebb47c5f7ad97fa7212d3afb02931c46abbafb4733bdab86",
+        "opt": "Os"
+      },
+      "object_sha256": "a62d33017d1e8667ebb47c5f7ad97fa7212d3afb02931c46abbafb4733bdab86"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 71,
+        "fixture": "pdp10-byte-pointer-torture-v1.c",
+        "object_sha256": "2c5533f0fc6746262516e40b4a0f378c9af749b0b20cc0e7d2026e6922bf7482",
+        "opt": "O0"
+      },
+      "object_sha256": "299f57f0f9d237805c5403caa4d1ce85b6439a29a7692f8a196f1e499ad9f234"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 71,
+        "fixture": "pdp10-byte-pointer-torture-v1.c",
+        "object_sha256": "e36dd0afc3a52435ee22bfa06ccace9d9563f8243dc15d89d8086cce2b4569d7",
+        "opt": "O2"
+      },
+      "object_sha256": "6835a742295553f3f00d5e6a28e84bbb7c40f4dcbc1272a92d2e12ea76f8ba9b"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 71,
+        "fixture": "pdp10-byte-pointer-torture-v1.c",
+        "object_sha256": "b78d2b0cb8d02aeb055561fd789eb87941e6e8688015b0d7072976254dcaf4a4",
+        "opt": "Os"
+      },
+      "object_sha256": "e8a8c4f3e4423b94dabca7a8559480f465f543fcd47326d96118e6786f1fcba1"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 72,
+        "fixture": "pdp10-byte-pointer-torture-v1.c",
+        "object_sha256": "7469e477dcd43cecc8e03d1c75aec6834538b3307f47c1e3546e25bf45653046",
+        "opt": "O0"
+      },
+      "object_sha256": "68587bb5eba921f6ed826edbf7f7e1ca614cf242a24f236d154b608a1eb7bac2"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 72,
+        "fixture": "pdp10-byte-pointer-torture-v1.c",
+        "object_sha256": "b4bdcb0fa40ca1a16e50eb1a2157317b162358dba0ee5694e4d98803ff2ca95a",
+        "opt": "O2"
+      },
+      "object_sha256": "4f1e6222d37d8b35a9f14d4430d399786b4455d903109d469f5a86000b67c464"
+    },
+    {
+      "configuration": {
+        "arch": "base",
+        "bits": 72,
+        "fixture": "pdp10-byte-pointer-torture-v1.c",
+        "object_sha256": "1d47901fc57e54a3ff72c8bb913ce4b096ef75554598166ed904d74a0c2c3279",
+        "opt": "Os"
+      },
+      "object_sha256": "8723b3b2cd6cf63ba7939651db55fb22faae155529ec081ce9b78f07bff70403"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 71,
+        "fixture": "pdp10-byte-pointer-torture-v1.c",
+        "object_sha256": "2c5533f0fc6746262516e40b4a0f378c9af749b0b20cc0e7d2026e6922bf7482",
+        "opt": "O0"
+      },
+      "object_sha256": "299f57f0f9d237805c5403caa4d1ce85b6439a29a7692f8a196f1e499ad9f234"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 71,
+        "fixture": "pdp10-byte-pointer-torture-v1.c",
+        "object_sha256": "0b3219dc9c4009e43122e0dbd8c31398e32ecab5768e44ff12ed8029f56a2aad",
+        "opt": "O2"
+      },
+      "object_sha256": "e1f7da10bf741287ad192bd67073426dcbb81d066615ae9e0bca549dc310621e"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 71,
+        "fixture": "pdp10-byte-pointer-torture-v1.c",
+        "object_sha256": "b78d2b0cb8d02aeb055561fd789eb87941e6e8688015b0d7072976254dcaf4a4",
+        "opt": "Os"
+      },
+      "object_sha256": "e8a8c4f3e4423b94dabca7a8559480f465f543fcd47326d96118e6786f1fcba1"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 72,
+        "fixture": "pdp10-byte-pointer-torture-v1.c",
+        "object_sha256": "7469e477dcd43cecc8e03d1c75aec6834538b3307f47c1e3546e25bf45653046",
+        "opt": "O0"
+      },
+      "object_sha256": "68587bb5eba921f6ed826edbf7f7e1ca614cf242a24f236d154b608a1eb7bac2"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 72,
+        "fixture": "pdp10-byte-pointer-torture-v1.c",
+        "object_sha256": "ceede1afe529488939a319a0833e5eed979346a30db00993cf8f4272008f725a",
+        "opt": "O2"
+      },
+      "object_sha256": "36b35a72584018b4858f12b887dd283f180c2e862350b13b993c30c2f8905f08"
+    },
+    {
+      "configuration": {
+        "arch": "pdp6",
+        "bits": 72,
+        "fixture": "pdp10-byte-pointer-torture-v1.c",
+        "object_sha256": "1d47901fc57e54a3ff72c8bb913ce4b096ef75554598166ed904d74a0c2c3279",
+        "opt": "Os"
+      },
+      "object_sha256": "8723b3b2cd6cf63ba7939651db55fb22faae155529ec081ce9b78f07bff70403"
+    }
+  ],
+  "generated": {
+    "insn-codes.h": "d237cc2261224a9d9600ad53cb2cc2df1cf40204790a9e15996ce6782ae4a2f2",
+    "insn-emit.c": "ee5c30c2885d3887c769958af41548ff729adb533d3770d47b4dcaa53cd4456f",
+    "insn-opinit.c": "66db7f89660976ceaf095f8d7252accf672ef55f2ed5d43cad6152653cfb4da5",
+    "insn-output.c": "0fa8766504c350797f8247f09837cf1d14115f8f91542ace236e1f07ac02d48f",
+    "insn-peep.c": "4e50dcd38a971c4a34c26e75258c91d28f037350007b0670b40c198a0d56de14",
+    "insn-recog.c": "e25b084d6880fca70f5c7e77a7cd6492de4b96b0435b1b17cbdf5c28f1c43075"
+  },
+  "generator_sha256": {
+    "gencodes": "d096c8a5ffb8c0fc82e15d96a2c5bc9d6c74286aaca9abc0d76ddefdabe1f075",
+    "genemit": "73c8c77415c85dffaa3e52b310afff32d626e1fceeaf97cfe024dc22eaf37dbc",
+    "genopinit": "ff23ef19f34c88079946858498d14131a9ba5d560a1eda7510c998074b68e940",
+    "genoutput": "9f01369695cab6a8eb1a08779ba6010108b97dafa70ac5e18387fb51522db05d",
+    "genpeep": "b093f4f7a4c011209fa68ff3e0906c8b8ec02245101663b7338af83f72c38378",
+    "genrecog": "08dfc660bc480bdbc73d3575853ab1799f0597300302a09de6312198c5e8f083"
+  },
+  "md_definition_count": 568,
+  "object_baseline_sha256": "367af566ab94601ed60c94eb6e0e9f7d21bc290f7663ade5b227545d3691656f",
+  "old_generated": {
+    "insn-codes.h": "d237cc2261224a9d9600ad53cb2cc2df1cf40204790a9e15996ce6782ae4a2f2",
+    "insn-emit.c": "2d1c9c3c4490f44fd36e87a3c9c5f1bf9eb403b539d350857443cfa2cd478902",
+    "insn-opinit.c": "66db7f89660976ceaf095f8d7252accf672ef55f2ed5d43cad6152653cfb4da5",
+    "insn-output.c": "bc5436a0803a08cf72c05b61ccf4b1b3ae2a90e78e2d0c4253a85d85e344a063",
+    "insn-peep.c": "4e50dcd38a971c4a34c26e75258c91d28f037350007b0670b40c198a0d56de14",
+    "insn-recog.c": "b8be15843e548c50ac2c5eea87a2c3a0b1556d6657f5f255bd92c4d295ecc9ac"
+  },
+  "parent_sha256": "9a92ff147599b42ffbaf2d0d6010d7270479e0344a0bdc6fab5977bebd01fadc",
+  "runtime_baseline_sha256": "463c8afbde036d3971e9f4c8ea7ec7201e778c137fb70c638fd056136704e61d",
+  "schema": "gcc-pdp6-candidate-recheck-v200",
+  "script_sha256": "b35aa7cd7b4e1d3a692e369f88a820601bee28dd48c428d43ac852dfff5f61d3",
+  "semantic_sha256": "4d5be0a8911c6f83af48b2569f970c233addf84de93ac1cb5848fe9697173226",
+  "source_complete": false
+}

@@ -82,9 +82,7 @@ def main():
     work=Path(tempfile.mkdtemp(prefix='gcc-raw72-cost-v41.',dir=tmp))
     active=prepare_script_prefix(work,prefix,'gcc')
     env=dict(os.environ,PDP10_PREFIX=str(active),P10PERF_AAP_V2='1')
-    libgcc=Path(subprocess.check_output([prefix/'bin/pdp10-dec-none-gcc',
-        '-mlong-long-72bit','-print-libgcc-file-name'],env=env,text=True).strip())
-    archives={'libgcc':audit.archive(libgcc),'libc':audit.archive(libgcc.parent/'freestanding/libp10c-v2.a')}
+    variants=ref['raw72_archives'](prefix,env)
     src=work/'constant-arithmetic-v41.c'; code,count=source();src.write_text(code,encoding='ascii')
     print('Evidence:',work,flush=True)
     configs=(('base','pdp6','aap'),('pdp6','pdp6','aap'),
@@ -93,6 +91,7 @@ def main():
 
     def run(task):
         arch,cpu,emu,opt=task
+        libgcc,archives=variants['pdp6' if arch=='pdp6' else 'base']
         path=work/('-'.join(task));path.mkdir();rd=path/'run'
         asm=path/'constant-arithmetic-v41.s'
         with (path/'run.log').open('w') as log:
@@ -102,7 +101,7 @@ def main():
             if c.returncode:
                 print('FAIL compile',path,flush=True);return False
             r=subprocess.run([prefix/'bin/p10run','--machine',cpu,'--emulator',emu,
-                '--gcc-extra','-mlong-long-72bit','--mode','deposit','--exec-mode','step',
+                '--gcc-extra','-mlong-long-72bit','--gcc-extra','-march='+arch,'--mode','deposit','--exec-mode','step',
                 '--step-limit','12000000','--timeout','120','--workdir',rd,'--name',NAME,
                 '--expect','__test_exit=0','--expect','fail_id=0',ROOT/'support/crt0-upstream-v1.s',asm],
                 env=env,stdout=log,stderr=subprocess.STDOUT)
