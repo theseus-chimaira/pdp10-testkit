@@ -1,0 +1,700 @@
+{
+  "cc1_sha256": "07e94c59a8589bc089b6f218e5aec012ddb28127d85f7c92cdc98d0600fe3864",
+  "deployment_ready": false,
+  "guests": [
+    {
+      "aap_log_sha256": "6a032be016fc30b957b49eed889679068b3a388c41b00815ce6eeaf4e6d7abce",
+      "cell": "pdp6-71-guest-000",
+      "checks": 36,
+      "expected": [
+        0,
+        0
+      ],
+      "image_sha256": "a1ce490e2b7497333813b3102f2ae90b5dbc4646bc2619fb64eecd506dd85f17",
+      "map_sha256": "d2f60467d891286a38d6f6c2c932f651a8a25b328b76b9dc26b27467fbaa7728",
+      "negative": false,
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "181f99e5109f0a0e09b9dec81d02dc870acdbe0c4c33f24bb2d2b394d9f75fa1"
+      ],
+      "profile": "pdp6-71",
+      "selected": [],
+      "simh_log_sha256": "15c9a021fdbaef948e1839af3dfd19a513e88de6332fad761f7b9a7ad07ce6ea",
+      "source_sha256": "02b9a3f2e4e4903ef7627476ea8c1c6af57116e3d31cb5214d405790df0e8d77"
+    },
+    {
+      "aap_log_sha256": "4e0ea84c27ed975919b3ce677109f1a75c4fa89b6f1a09280624f652632793e7",
+      "cell": "pdp6-71-neg-000",
+      "checks": 1,
+      "expected": [
+        1,
+        1
+      ],
+      "image_sha256": "501be777ecf89f2e46ebe83c8b4b5d98d0a1a025e1506c64a4b4317d660a0b4d",
+      "map_sha256": "f991aed0d76d2004bca28983019870776a3ebf27476545e3bbc44a515062a2a0",
+      "negative": true,
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "4ba1a49ccf606a03949734065b5baed791709fd2eadac2bde5092d51c5db5db5"
+      ],
+      "profile": "pdp6-71",
+      "selected": [],
+      "simh_log_sha256": "bab94f9eb487ce7940febfa8a0d153aed6d93ce0938c708e5fde4014ae04f7c3",
+      "source_sha256": "9ec23598f1f21047700f575667235ff3284cbd7279785ff4318215d9a0fafb84"
+    },
+    {
+      "aap_log_sha256": "d511421f5c2f5df843153dfc90209fa1634351f9ca552da770a92381c3a57c41",
+      "cell": "pdp6-72-guest-000",
+      "checks": 100,
+      "expected": [
+        0,
+        0
+      ],
+      "image_sha256": "8b90e8491eeab28220331aa72e6d819b776c64d3a907617f1101e1abb2fa928f",
+      "map_sha256": "cf0ecb76a633a08b8fcb601ce79a737fd62e6083dfd0576e1c07e88fc4e93af0",
+      "negative": false,
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "98d2f4dd84f4604e0556f01de7d7aa2923fc58cbd9baa07bfddf91026bd33250"
+      ],
+      "profile": "pdp6-72",
+      "selected": [],
+      "simh_log_sha256": "36b0a969d4cdf527a2ccecb86147ebe26a39156e93a4649bf9ea98ce5a5066a3",
+      "source_sha256": "47353d0409d47000bf517f8c82ff2c3a072997dc75744e41957bc138cf732ca6"
+    },
+    {
+      "aap_log_sha256": "fef7505d12ae440bd7a1488fcdfad8515320a55923445690e7973d1f8dd11d97",
+      "cell": "pdp6-72-guest-001",
+      "checks": 100,
+      "expected": [
+        0,
+        0
+      ],
+      "image_sha256": "831ba1325d27a30efe99dfd2c5484da09102db7cb9658472b5957ddd0006bc54",
+      "map_sha256": "4c6bf8f189dc3c71d5ae260823259c886b0c5621a89bbffd45ce961c24a37bb1",
+      "negative": false,
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "2820a858a80c03f3ed50a5ea38091e8d1f324ea719c7109e6e2e74f6a2063e0b"
+      ],
+      "profile": "pdp6-72",
+      "selected": [],
+      "simh_log_sha256": "9cdc067de45635834020f45ca78cf461aceb7af314b8436263f9812b318b70a1",
+      "source_sha256": "346737a20eb7688a0144282ef4298ffe3368db5a0b065a823f0e4b74b0cc2d67"
+    },
+    {
+      "aap_log_sha256": "c21377a303bd3c2b3ae56c83f214bd7882a90b9f3b3b26ecbc70a97306160dff",
+      "cell": "pdp6-72-guest-002",
+      "checks": 100,
+      "expected": [
+        0,
+        0
+      ],
+      "image_sha256": "5061a4a92bb15b0c9063b280d2928b2b07ea85cdce07251126052762ec9075c0",
+      "map_sha256": "cb65222e54f6654b092c95ff2513fa9ceae8d4d3dc10dad4d523f3eaf4c65088",
+      "negative": false,
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "d4c7cf66d341dd054e16430df946adbe4540358dd136c576bcffc4cefa691467"
+      ],
+      "profile": "pdp6-72",
+      "selected": [],
+      "simh_log_sha256": "71a9f4e0660600a94b20c90c39b6c5b40c2c63fa413996473d01d775dc69c03f",
+      "source_sha256": "b595ea5a2c43f1d6cb253ac0e49a2d3863cb41b5d97a0beb0a6aef0e50521bf9"
+    },
+    {
+      "aap_log_sha256": "3a8e6a84924398dcfea0a7788213888e38cb80a011ad164970d29a71be63a35d",
+      "cell": "pdp6-72-guest-003",
+      "checks": 72,
+      "expected": [
+        0,
+        0
+      ],
+      "image_sha256": "0e2a84b27367eb37abb84277c665dfa673032467c841f4b32071d95587baa476",
+      "map_sha256": "f95fd5f98b10fb918376fc2c5799a370e7ad015f5ffb18bec49578d1991cbad0",
+      "negative": false,
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "7f03f0ea57891bf0b3dbf3863eb7d4bfeca39cc86fe5d4e5900d6a9098f426b4"
+      ],
+      "profile": "pdp6-72",
+      "selected": [],
+      "simh_log_sha256": "320bed8ea45f71819c0ab658aaab7eb6e81da84f16b7a052fe2260a2e81be7a0",
+      "source_sha256": "7422930a3b9ed1b7f9567c20bd165044fb717e340679af06010ed5ea8af8f37a"
+    },
+    {
+      "aap_log_sha256": "616bad2b268593901db7321c02e969882fecd535b7b0a3c0b67168a923fd5c8a",
+      "cell": "pdp6-72-neg-000",
+      "checks": 1,
+      "expected": [
+        1,
+        1
+      ],
+      "image_sha256": "8c9c99fc9e7684bf0431d83716a1089b1a27205fa7cab15c665f0836b0f205a6",
+      "map_sha256": "b006bb3293200f1e1455b005bd424b34bbd25a54123bb281daccbe3f5c05036a",
+      "negative": true,
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "e076e076207782b1a522273de123877194f86f8943862c18dbdefb5e6fed8c39"
+      ],
+      "profile": "pdp6-72",
+      "selected": [],
+      "simh_log_sha256": "cdcf32234f03c5433342bd342c131b4b2d7ee31b0032827459a8fff1c6712d29",
+      "source_sha256": "123e14bb0feb3434354a165301492a7fe997d2b85e9629d4bf88c16945915ea7"
+    }
+  ],
+  "new_guest_runs": 14,
+  "parent_sha256": "41c53558a5fe206967a60616c4f925878e9a3c6c61523656adfde468da8f172d",
+  "paths": [
+    [
+      195,
+      0
+    ],
+    [
+      195,
+      1
+    ],
+    [
+      196,
+      0
+    ],
+    [
+      217,
+      0
+    ],
+    [
+      240,
+      0
+    ]
+  ],
+  "positive_checks": 816,
+  "profiles": [
+    {
+      "checks": 36,
+      "object_sha256": "7d4b4aa07b0ee2935f850999694dacc61c513ba87ad1597f088fa1173d832392",
+      "printer_cases": 3,
+      "printer_sha256": "817ff7e1e2b21a9b833046a98c4c0e13e80e3c6bbc8fa06d1de30b5ee4b8dff6",
+      "profile": "base-71",
+      "rows": [
+        [
+          196,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          196,
+          0,
+          4,
+          4,
+          0,
+          0
+        ],
+        [
+          196,
+          0,
+          11,
+          11,
+          0,
+          0
+        ]
+      ],
+      "script_sha256": "d322b0558795d7996c755d07dd551f6bc7f5c0664416383a6de08405540dad77",
+      "seed_sha256": "723b1f7a13290e299525127e975a092114f80b56ffc55af25435c96be2c8f287"
+    },
+    {
+      "checks": 36,
+      "object_sha256": "7d4b4aa07b0ee2935f850999694dacc61c513ba87ad1597f088fa1173d832392",
+      "printer_cases": 3,
+      "printer_sha256": "817ff7e1e2b21a9b833046a98c4c0e13e80e3c6bbc8fa06d1de30b5ee4b8dff6",
+      "profile": "pdp6-71",
+      "rows": [
+        [
+          196,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          196,
+          0,
+          4,
+          4,
+          0,
+          0
+        ],
+        [
+          196,
+          0,
+          11,
+          11,
+          0,
+          0
+        ]
+      ],
+      "script_sha256": "998d8fbb85c48d89055ec31a590fef828399e2b24ea9bceded4c744cd14f044e",
+      "seed_sha256": "723b1f7a13290e299525127e975a092114f80b56ffc55af25435c96be2c8f287"
+    },
+    {
+      "checks": 372,
+      "object_sha256": "7a81922b3c4136c0818b1e3033767919d725a06b255acb77b0f8bf96a07f7bb9",
+      "printer_cases": 27,
+      "printer_sha256": "eecb6a9da5115aff045353721df429afdf63194e9f0766bc1d7badde75f7864e",
+      "profile": "base-72",
+      "rows": [
+        [
+          195,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          195,
+          1,
+          1,
+          7,
+          0,
+          0
+        ],
+        [
+          195,
+          1,
+          1,
+          -1,
+          0,
+          0
+        ],
+        [
+          195,
+          1,
+          1,
+          -2,
+          0,
+          0
+        ],
+        [
+          217,
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          217,
+          0,
+          1,
+          1,
+          0,
+          3
+        ],
+        [
+          217,
+          0,
+          1,
+          1,
+          0,
+          511
+        ],
+        [
+          217,
+          0,
+          1,
+          1,
+          0,
+          262143
+        ],
+        [
+          240,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          195,
+          0,
+          4,
+          4,
+          0,
+          0
+        ],
+        [
+          195,
+          1,
+          4,
+          7,
+          0,
+          0
+        ],
+        [
+          195,
+          1,
+          4,
+          -1,
+          0,
+          0
+        ],
+        [
+          195,
+          1,
+          4,
+          -2,
+          0,
+          0
+        ],
+        [
+          217,
+          0,
+          4,
+          4,
+          0,
+          1
+        ],
+        [
+          217,
+          0,
+          4,
+          4,
+          0,
+          3
+        ],
+        [
+          217,
+          0,
+          4,
+          4,
+          0,
+          511
+        ],
+        [
+          217,
+          0,
+          4,
+          4,
+          0,
+          262143
+        ],
+        [
+          240,
+          0,
+          4,
+          4,
+          0,
+          0
+        ],
+        [
+          195,
+          0,
+          11,
+          11,
+          0,
+          0
+        ],
+        [
+          195,
+          1,
+          11,
+          7,
+          0,
+          0
+        ],
+        [
+          195,
+          1,
+          11,
+          -1,
+          0,
+          0
+        ],
+        [
+          195,
+          1,
+          11,
+          -2,
+          0,
+          0
+        ],
+        [
+          217,
+          0,
+          11,
+          11,
+          0,
+          1
+        ],
+        [
+          217,
+          0,
+          11,
+          11,
+          0,
+          3
+        ],
+        [
+          217,
+          0,
+          11,
+          11,
+          0,
+          511
+        ],
+        [
+          217,
+          0,
+          11,
+          11,
+          0,
+          262143
+        ],
+        [
+          240,
+          0,
+          11,
+          11,
+          0,
+          0
+        ]
+      ],
+      "script_sha256": "0539d9f631ea2b3771c5fc601ec9e9585ea2c4299b152f3205dc80536ba5cc20",
+      "seed_sha256": "53608ac3014b4faf0039560ef563a1d1ae6200c03f87ce8b1471d6479d0b1f9e"
+    },
+    {
+      "checks": 372,
+      "object_sha256": "7a81922b3c4136c0818b1e3033767919d725a06b255acb77b0f8bf96a07f7bb9",
+      "printer_cases": 27,
+      "printer_sha256": "eecb6a9da5115aff045353721df429afdf63194e9f0766bc1d7badde75f7864e",
+      "profile": "pdp6-72",
+      "rows": [
+        [
+          195,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          195,
+          1,
+          1,
+          7,
+          0,
+          0
+        ],
+        [
+          195,
+          1,
+          1,
+          -1,
+          0,
+          0
+        ],
+        [
+          195,
+          1,
+          1,
+          -2,
+          0,
+          0
+        ],
+        [
+          217,
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          217,
+          0,
+          1,
+          1,
+          0,
+          3
+        ],
+        [
+          217,
+          0,
+          1,
+          1,
+          0,
+          511
+        ],
+        [
+          217,
+          0,
+          1,
+          1,
+          0,
+          262143
+        ],
+        [
+          240,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          195,
+          0,
+          4,
+          4,
+          0,
+          0
+        ],
+        [
+          195,
+          1,
+          4,
+          7,
+          0,
+          0
+        ],
+        [
+          195,
+          1,
+          4,
+          -1,
+          0,
+          0
+        ],
+        [
+          195,
+          1,
+          4,
+          -2,
+          0,
+          0
+        ],
+        [
+          217,
+          0,
+          4,
+          4,
+          0,
+          1
+        ],
+        [
+          217,
+          0,
+          4,
+          4,
+          0,
+          3
+        ],
+        [
+          217,
+          0,
+          4,
+          4,
+          0,
+          511
+        ],
+        [
+          217,
+          0,
+          4,
+          4,
+          0,
+          262143
+        ],
+        [
+          240,
+          0,
+          4,
+          4,
+          0,
+          0
+        ],
+        [
+          195,
+          0,
+          11,
+          11,
+          0,
+          0
+        ],
+        [
+          195,
+          1,
+          11,
+          7,
+          0,
+          0
+        ],
+        [
+          195,
+          1,
+          11,
+          -1,
+          0,
+          0
+        ],
+        [
+          195,
+          1,
+          11,
+          -2,
+          0,
+          0
+        ],
+        [
+          217,
+          0,
+          11,
+          11,
+          0,
+          1
+        ],
+        [
+          217,
+          0,
+          11,
+          11,
+          0,
+          3
+        ],
+        [
+          217,
+          0,
+          11,
+          11,
+          0,
+          511
+        ],
+        [
+          217,
+          0,
+          11,
+          11,
+          0,
+          262143
+        ],
+        [
+          240,
+          0,
+          11,
+          11,
+          0,
+          0
+        ]
+      ],
+      "script_sha256": "0894ac7bf868b410a6099ecad86dccd62fb7c4049360c20b2f8deedcd1e53111",
+      "seed_sha256": "53608ac3014b4faf0039560ef563a1d1ae6200c03f87ce8b1471d6479d0b1f9e"
+    }
+  ],
+  "schema": "gcc-pdp6-pair-neg-bias-v253",
+  "script_sha256": "ebca4805765c6dda893aeaeea3af8a1e9b660112cffa4e98e2142c24cd576a2e",
+  "source_complete": false
+}

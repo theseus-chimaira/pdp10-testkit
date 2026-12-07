@@ -1,0 +1,4157 @@
+{
+  "cc1_sha256": "dec12b5071f2c3def59b4f4c5b907a55a95c7b36e203aa1546e474d87d3f7507",
+  "deployment_ready": false,
+  "historical_manifest_sha256": {
+    "PDP6-GCC-CONTROL-PRICE-20261206-V210.json": "7bedece744fa22807f5f46c59658315f6d9aa54091fb970e8a38b2a91ba5309b",
+    "PDP6-GCC-CONTROL-PRICE-FINAL-20261206-V210.json": "9168ad670e1b438ad72746838e1437bf089c193164c83a310774fee408baf03f",
+    "PDP6-GCC-STACK-PRICE-20261206-V215.json": "9632d16b7c3b1ea5a6851732981147c561738768b04c3093060680d4e8791ac1",
+    "PDP6-GCC-STACK-PRICE-FINAL-20261206-V215.json": "f86291e8e40cf8bcb0ed1b6e937e3f725c6d04964eae01307e66fdd0fdb8f031",
+    "PDP6-PRICE-CONTROL-FORMS-20261206-V210.tsv": "e339e5dc49c9c6d43ff69eb96e8c149f08bff7632a2a021a8fb3f3608c9a85fd",
+    "PDP6-PRICE-STACK-FORMS-20261206-V215.tsv": "e963cf90832cc4286f0eed8e760455266a6a8bd7a5b66bcc186499b03c7e6e9f"
+  },
+  "measurement_source_drift": {
+    "DAIMOS/userland/Makefile": {
+      "commit": "21b1aea01695",
+      "current_sha256": "c0cf5c5de092de38451085fa4dce6bf6dfb029fa32c53841c8deed540a1bbeff",
+      "retained_sha256": "c535b2863ebfb3a872914f915a498bf4e167b91a2b65522318cd4036454ebc86"
+    },
+    "das/DAS.SIXMD": {
+      "current_sha256": "2bc497cd24840577b00982874c041bd312619205623522c63c6e8448d77661cc",
+      "retained_sha256": "d3c7bfaefa26a18145ae21c391ad86eac81035647f5aab33abe00a11967b49bf",
+      "snapshot": "/home/theseus/tmp/gcc-provenance-v229.3gdTz2aU/das-v8-preview-v229/DAS.SIXMD"
+    },
+    "das/Makefile": {
+      "current_sha256": "c924f2e852e19355aee2519e7148a7bae65a9635c12de557f093e60ce6c33338",
+      "retained_sha256": "8660ebe8dc32d8787ac274756154ee00f13182c3e0e3ecc3f952e258531d040b",
+      "snapshot": "/home/theseus/tmp/gcc-provenance-v229.3gdTz2aU/das-v8-preview-v229/Makefile"
+    },
+    "das/das.c": {
+      "current_sha256": "cc90b3ef3f7c098cb27bca18a5d5f6e3ab1057ac8d57617c3de1bd770ba0296a",
+      "retained_sha256": "174dec1890bb0124a7623a6f0b2f05cc354666a4daca3668d02a491306888fa6",
+      "snapshot": "/home/theseus/tmp/gcc-provenance-v229.3gdTz2aU/das-v8-preview-v229/das.c"
+    },
+    "das/das_native_runtime.h": {
+      "current_sha256": "1100aec451ad109d27d4a63566627b8d08d83d53d327c2da75cb8ae3fb1f9758",
+      "retained_sha256": "fd1c47bf6023807616e0e28bf380c2868c2903d344970814bce9c5acf62586c1",
+      "snapshot": "/home/theseus/tmp/gcc-provenance-v229.3gdTz2aU/das-v8-preview-v229/das_native_runtime.h"
+    }
+  },
+  "parent_sha256": "a432e370bc13a66452382569008aeb4add24a5f46327cf6d8021465302758d33",
+  "paths": [
+    {
+      "cases": [
+        {
+          "first": 0,
+          "kind": "nop",
+          "last": 15,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "255000000000"
+        },
+        {
+          "first": 1312,
+          "kind": "nop",
+          "last": 1327,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "255000000000"
+        },
+        {
+          "first": 2624,
+          "kind": "nop",
+          "last": 2639,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "255000000000"
+        },
+        {
+          "first": 3936,
+          "kind": "nop",
+          "last": 3951,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "255000000000"
+        }
+      ],
+      "code": 374,
+      "id": "define_insn:nop/implicit",
+      "previous_status": "unobserved-template-context-review",
+      "template": "jfcl%; nop"
+    },
+    {
+      "cases": [
+        {
+          "first": 16,
+          "kind": "register-jump",
+          "last": 31,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254001000000"
+        },
+        {
+          "first": 32,
+          "kind": "register-jump",
+          "last": 47,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254002000000"
+        },
+        {
+          "first": 48,
+          "kind": "register-jump",
+          "last": 63,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254003000000"
+        },
+        {
+          "first": 64,
+          "kind": "register-jump",
+          "last": 79,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254004000000"
+        },
+        {
+          "first": 80,
+          "kind": "register-jump",
+          "last": 95,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254005000000"
+        },
+        {
+          "first": 96,
+          "kind": "register-jump",
+          "last": 111,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254006000000"
+        },
+        {
+          "first": 112,
+          "kind": "register-jump",
+          "last": 127,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254007000000"
+        },
+        {
+          "first": 128,
+          "kind": "register-jump",
+          "last": 143,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254010000000"
+        },
+        {
+          "first": 144,
+          "kind": "register-jump",
+          "last": 159,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254011000000"
+        },
+        {
+          "first": 160,
+          "kind": "register-jump",
+          "last": 175,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254012000000"
+        },
+        {
+          "first": 176,
+          "kind": "register-jump",
+          "last": 191,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254013000000"
+        },
+        {
+          "first": 192,
+          "kind": "register-jump",
+          "last": 207,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254014000000"
+        },
+        {
+          "first": 208,
+          "kind": "register-jump",
+          "last": 223,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254015000000"
+        },
+        {
+          "first": 224,
+          "kind": "register-jump",
+          "last": 239,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254016000000"
+        },
+        {
+          "first": 240,
+          "kind": "register-jump",
+          "last": 255,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254017000000"
+        },
+        {
+          "first": 1328,
+          "kind": "register-jump",
+          "last": 1343,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254001000000"
+        },
+        {
+          "first": 1344,
+          "kind": "register-jump",
+          "last": 1359,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254002000000"
+        },
+        {
+          "first": 1360,
+          "kind": "register-jump",
+          "last": 1375,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254003000000"
+        },
+        {
+          "first": 1376,
+          "kind": "register-jump",
+          "last": 1391,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254004000000"
+        },
+        {
+          "first": 1392,
+          "kind": "register-jump",
+          "last": 1407,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254005000000"
+        },
+        {
+          "first": 1408,
+          "kind": "register-jump",
+          "last": 1423,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254006000000"
+        },
+        {
+          "first": 1424,
+          "kind": "register-jump",
+          "last": 1439,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254007000000"
+        },
+        {
+          "first": 1440,
+          "kind": "register-jump",
+          "last": 1455,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254010000000"
+        },
+        {
+          "first": 1456,
+          "kind": "register-jump",
+          "last": 1471,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254011000000"
+        },
+        {
+          "first": 1472,
+          "kind": "register-jump",
+          "last": 1487,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254012000000"
+        },
+        {
+          "first": 1488,
+          "kind": "register-jump",
+          "last": 1503,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254013000000"
+        },
+        {
+          "first": 1504,
+          "kind": "register-jump",
+          "last": 1519,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254014000000"
+        },
+        {
+          "first": 1520,
+          "kind": "register-jump",
+          "last": 1535,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254015000000"
+        },
+        {
+          "first": 1536,
+          "kind": "register-jump",
+          "last": 1551,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254016000000"
+        },
+        {
+          "first": 1552,
+          "kind": "register-jump",
+          "last": 1567,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254017000000"
+        },
+        {
+          "first": 2640,
+          "kind": "register-jump",
+          "last": 2655,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254001000000"
+        },
+        {
+          "first": 2656,
+          "kind": "register-jump",
+          "last": 2671,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254002000000"
+        },
+        {
+          "first": 2672,
+          "kind": "register-jump",
+          "last": 2687,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254003000000"
+        },
+        {
+          "first": 2688,
+          "kind": "register-jump",
+          "last": 2703,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254004000000"
+        },
+        {
+          "first": 2704,
+          "kind": "register-jump",
+          "last": 2719,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254005000000"
+        },
+        {
+          "first": 2720,
+          "kind": "register-jump",
+          "last": 2735,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254006000000"
+        },
+        {
+          "first": 2736,
+          "kind": "register-jump",
+          "last": 2751,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254007000000"
+        },
+        {
+          "first": 2752,
+          "kind": "register-jump",
+          "last": 2767,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254010000000"
+        },
+        {
+          "first": 2768,
+          "kind": "register-jump",
+          "last": 2783,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254011000000"
+        },
+        {
+          "first": 2784,
+          "kind": "register-jump",
+          "last": 2799,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254012000000"
+        },
+        {
+          "first": 2800,
+          "kind": "register-jump",
+          "last": 2815,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254013000000"
+        },
+        {
+          "first": 2816,
+          "kind": "register-jump",
+          "last": 2831,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254014000000"
+        },
+        {
+          "first": 2832,
+          "kind": "register-jump",
+          "last": 2847,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254015000000"
+        },
+        {
+          "first": 2848,
+          "kind": "register-jump",
+          "last": 2863,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254016000000"
+        },
+        {
+          "first": 2864,
+          "kind": "register-jump",
+          "last": 2879,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254017000000"
+        },
+        {
+          "first": 3952,
+          "kind": "register-jump",
+          "last": 3967,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254001000000"
+        },
+        {
+          "first": 3968,
+          "kind": "register-jump",
+          "last": 3983,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254002000000"
+        },
+        {
+          "first": 3984,
+          "kind": "register-jump",
+          "last": 3999,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254003000000"
+        },
+        {
+          "first": 4000,
+          "kind": "register-jump",
+          "last": 4015,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254004000000"
+        },
+        {
+          "first": 4016,
+          "kind": "register-jump",
+          "last": 4031,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254005000000"
+        },
+        {
+          "first": 4032,
+          "kind": "register-jump",
+          "last": 4047,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254006000000"
+        },
+        {
+          "first": 4048,
+          "kind": "register-jump",
+          "last": 4063,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254007000000"
+        },
+        {
+          "first": 4064,
+          "kind": "register-jump",
+          "last": 4079,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254010000000"
+        },
+        {
+          "first": 4080,
+          "kind": "register-jump",
+          "last": 4095,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254011000000"
+        },
+        {
+          "first": 4096,
+          "kind": "register-jump",
+          "last": 4111,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254012000000"
+        },
+        {
+          "first": 4112,
+          "kind": "register-jump",
+          "last": 4127,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254013000000"
+        },
+        {
+          "first": 4128,
+          "kind": "register-jump",
+          "last": 4143,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254014000000"
+        },
+        {
+          "first": 4144,
+          "kind": "register-jump",
+          "last": 4159,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254015000000"
+        },
+        {
+          "first": 4160,
+          "kind": "register-jump",
+          "last": 4175,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254016000000"
+        },
+        {
+          "first": 4176,
+          "kind": "register-jump",
+          "last": 4191,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254017000000"
+        }
+      ],
+      "code": 376,
+      "id": "define_insn:*indirect_jump/alt0",
+      "previous_status": "unobserved-template-context-review",
+      "template": "jrst (%0)"
+    },
+    {
+      "cases": [
+        {
+          "first": 256,
+          "kind": "numeric-jump",
+          "last": 271,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254000001100"
+        },
+        {
+          "first": 272,
+          "kind": "numeric-jump",
+          "last": 287,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254000001400"
+        },
+        {
+          "first": 288,
+          "kind": "numeric-jump",
+          "last": 303,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254000037777"
+        },
+        {
+          "first": 304,
+          "kind": "label-jump",
+          "last": 319,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254000002172"
+        },
+        {
+          "first": 1568,
+          "kind": "numeric-jump",
+          "last": 1583,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254000001100"
+        },
+        {
+          "first": 1584,
+          "kind": "numeric-jump",
+          "last": 1599,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254000001400"
+        },
+        {
+          "first": 1600,
+          "kind": "numeric-jump",
+          "last": 1615,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254000037777"
+        },
+        {
+          "first": 1616,
+          "kind": "label-jump",
+          "last": 1631,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254000002172"
+        },
+        {
+          "first": 2880,
+          "kind": "numeric-jump",
+          "last": 2895,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254000001100"
+        },
+        {
+          "first": 2896,
+          "kind": "numeric-jump",
+          "last": 2911,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254000001400"
+        },
+        {
+          "first": 2912,
+          "kind": "numeric-jump",
+          "last": 2927,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254000037777"
+        },
+        {
+          "first": 2928,
+          "kind": "label-jump",
+          "last": 2943,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254000002172"
+        },
+        {
+          "first": 4192,
+          "kind": "numeric-jump",
+          "last": 4207,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254000001100"
+        },
+        {
+          "first": 4208,
+          "kind": "numeric-jump",
+          "last": 4223,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254000001400"
+        },
+        {
+          "first": 4224,
+          "kind": "numeric-jump",
+          "last": 4239,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254000037777"
+        },
+        {
+          "first": 4240,
+          "kind": "label-jump",
+          "last": 4255,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254000002172"
+        }
+      ],
+      "code": 376,
+      "id": "define_insn:*indirect_jump/alt1",
+      "previous_status": "unobserved-template-context-review",
+      "template": "jrst %0"
+    },
+    {
+      "cases": [
+        {
+          "first": 320,
+          "kind": "literal-jump",
+          "last": 335,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254020002173"
+        },
+        {
+          "first": 336,
+          "kind": "literal-jump",
+          "last": 351,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254020002174"
+        },
+        {
+          "first": 352,
+          "kind": "literal-jump",
+          "last": 367,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254020002175"
+        },
+        {
+          "first": 368,
+          "kind": "literal-jump",
+          "last": 383,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254020002176"
+        },
+        {
+          "first": 384,
+          "kind": "literal-jump",
+          "last": 399,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254020002177"
+        },
+        {
+          "first": 400,
+          "kind": "literal-jump",
+          "last": 415,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254020002200"
+        },
+        {
+          "first": 416,
+          "kind": "literal-jump",
+          "last": 431,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254020002201"
+        },
+        {
+          "first": 432,
+          "kind": "literal-jump",
+          "last": 447,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254020002202"
+        },
+        {
+          "first": 448,
+          "kind": "literal-jump",
+          "last": 463,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254020002203"
+        },
+        {
+          "first": 1632,
+          "kind": "literal-jump",
+          "last": 1647,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254020002173"
+        },
+        {
+          "first": 1648,
+          "kind": "literal-jump",
+          "last": 1663,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254020002174"
+        },
+        {
+          "first": 1664,
+          "kind": "literal-jump",
+          "last": 1679,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254020002175"
+        },
+        {
+          "first": 1680,
+          "kind": "literal-jump",
+          "last": 1695,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254020002176"
+        },
+        {
+          "first": 1696,
+          "kind": "literal-jump",
+          "last": 1711,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254020002177"
+        },
+        {
+          "first": 1712,
+          "kind": "literal-jump",
+          "last": 1727,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254020002200"
+        },
+        {
+          "first": 1728,
+          "kind": "literal-jump",
+          "last": 1743,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254020002201"
+        },
+        {
+          "first": 1744,
+          "kind": "literal-jump",
+          "last": 1759,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254020002202"
+        },
+        {
+          "first": 1760,
+          "kind": "literal-jump",
+          "last": 1775,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254020002203"
+        },
+        {
+          "first": 2944,
+          "kind": "literal-jump",
+          "last": 2959,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254020002173"
+        },
+        {
+          "first": 2960,
+          "kind": "literal-jump",
+          "last": 2975,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254020002174"
+        },
+        {
+          "first": 2976,
+          "kind": "literal-jump",
+          "last": 2991,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254020002175"
+        },
+        {
+          "first": 2992,
+          "kind": "literal-jump",
+          "last": 3007,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254020002176"
+        },
+        {
+          "first": 3008,
+          "kind": "literal-jump",
+          "last": 3023,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254020002177"
+        },
+        {
+          "first": 3024,
+          "kind": "literal-jump",
+          "last": 3039,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254020002200"
+        },
+        {
+          "first": 3040,
+          "kind": "literal-jump",
+          "last": 3055,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254020002201"
+        },
+        {
+          "first": 3056,
+          "kind": "literal-jump",
+          "last": 3071,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254020002202"
+        },
+        {
+          "first": 3072,
+          "kind": "literal-jump",
+          "last": 3087,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254020002203"
+        },
+        {
+          "first": 4256,
+          "kind": "literal-jump",
+          "last": 4271,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254020002173"
+        },
+        {
+          "first": 4272,
+          "kind": "literal-jump",
+          "last": 4287,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254020002174"
+        },
+        {
+          "first": 4288,
+          "kind": "literal-jump",
+          "last": 4303,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254020002175"
+        },
+        {
+          "first": 4304,
+          "kind": "literal-jump",
+          "last": 4319,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254020002176"
+        },
+        {
+          "first": 4320,
+          "kind": "literal-jump",
+          "last": 4335,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254020002177"
+        },
+        {
+          "first": 4336,
+          "kind": "literal-jump",
+          "last": 4351,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254020002200"
+        },
+        {
+          "first": 4352,
+          "kind": "literal-jump",
+          "last": 4367,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254020002201"
+        },
+        {
+          "first": 4368,
+          "kind": "literal-jump",
+          "last": 4383,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254020002202"
+        },
+        {
+          "first": 4384,
+          "kind": "literal-jump",
+          "last": 4399,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254020002203"
+        }
+      ],
+      "code": 376,
+      "id": "define_insn:*indirect_jump/alt2",
+      "previous_status": "unobserved-template-context-review",
+      "template": "jrst @[%0]"
+    },
+    {
+      "cases": [
+        {
+          "first": 464,
+          "kind": "register-pointer",
+          "last": 479,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254020000001"
+        },
+        {
+          "first": 480,
+          "kind": "register-pointer",
+          "last": 495,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254020000002"
+        },
+        {
+          "first": 496,
+          "kind": "register-pointer",
+          "last": 511,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254020000003"
+        },
+        {
+          "first": 512,
+          "kind": "register-pointer",
+          "last": 527,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254020000004"
+        },
+        {
+          "first": 528,
+          "kind": "register-pointer",
+          "last": 543,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254020000005"
+        },
+        {
+          "first": 544,
+          "kind": "register-pointer",
+          "last": 559,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254020000006"
+        },
+        {
+          "first": 560,
+          "kind": "register-pointer",
+          "last": 575,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254020000007"
+        },
+        {
+          "first": 576,
+          "kind": "register-pointer",
+          "last": 591,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254020000010"
+        },
+        {
+          "first": 592,
+          "kind": "register-pointer",
+          "last": 607,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254020000011"
+        },
+        {
+          "first": 608,
+          "kind": "register-pointer",
+          "last": 623,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254020000012"
+        },
+        {
+          "first": 624,
+          "kind": "register-pointer",
+          "last": 639,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254020000013"
+        },
+        {
+          "first": 640,
+          "kind": "register-pointer",
+          "last": 655,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254020000014"
+        },
+        {
+          "first": 656,
+          "kind": "register-pointer",
+          "last": 671,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254020000015"
+        },
+        {
+          "first": 672,
+          "kind": "register-pointer",
+          "last": 687,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254020000016"
+        },
+        {
+          "first": 688,
+          "kind": "register-pointer",
+          "last": 703,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254020000017"
+        },
+        {
+          "first": 704,
+          "kind": "memory-pointer",
+          "last": 719,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254020000003"
+        },
+        {
+          "first": 720,
+          "kind": "memory-pointer",
+          "last": 735,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254020001200"
+        },
+        {
+          "first": 736,
+          "kind": "memory-pointer",
+          "last": 751,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254020037777"
+        },
+        {
+          "first": 752,
+          "kind": "indexed-pointer",
+          "last": 767,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254021777777"
+        },
+        {
+          "first": 768,
+          "kind": "indexed-pointer",
+          "last": 783,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254021000000"
+        },
+        {
+          "first": 784,
+          "kind": "indexed-pointer",
+          "last": 799,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254021000001"
+        },
+        {
+          "first": 800,
+          "kind": "indexed-pointer",
+          "last": 815,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254027777777"
+        },
+        {
+          "first": 816,
+          "kind": "indexed-pointer",
+          "last": 831,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254027000000"
+        },
+        {
+          "first": 832,
+          "kind": "indexed-pointer",
+          "last": 847,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254027000001"
+        },
+        {
+          "first": 848,
+          "kind": "indexed-pointer",
+          "last": 863,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254036777777"
+        },
+        {
+          "first": 864,
+          "kind": "indexed-pointer",
+          "last": 879,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254036000000"
+        },
+        {
+          "first": 880,
+          "kind": "indexed-pointer",
+          "last": 895,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254036000001"
+        },
+        {
+          "first": 896,
+          "kind": "indexed-pointer",
+          "last": 911,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254037777777"
+        },
+        {
+          "first": 912,
+          "kind": "indexed-pointer",
+          "last": 927,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254037000000"
+        },
+        {
+          "first": 928,
+          "kind": "indexed-pointer",
+          "last": 943,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254037000001"
+        },
+        {
+          "first": 1776,
+          "kind": "register-pointer",
+          "last": 1791,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254020000001"
+        },
+        {
+          "first": 1792,
+          "kind": "register-pointer",
+          "last": 1807,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254020000002"
+        },
+        {
+          "first": 1808,
+          "kind": "register-pointer",
+          "last": 1823,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254020000003"
+        },
+        {
+          "first": 1824,
+          "kind": "register-pointer",
+          "last": 1839,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254020000004"
+        },
+        {
+          "first": 1840,
+          "kind": "register-pointer",
+          "last": 1855,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254020000005"
+        },
+        {
+          "first": 1856,
+          "kind": "register-pointer",
+          "last": 1871,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254020000006"
+        },
+        {
+          "first": 1872,
+          "kind": "register-pointer",
+          "last": 1887,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254020000007"
+        },
+        {
+          "first": 1888,
+          "kind": "register-pointer",
+          "last": 1903,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254020000010"
+        },
+        {
+          "first": 1904,
+          "kind": "register-pointer",
+          "last": 1919,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254020000011"
+        },
+        {
+          "first": 1920,
+          "kind": "register-pointer",
+          "last": 1935,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254020000012"
+        },
+        {
+          "first": 1936,
+          "kind": "register-pointer",
+          "last": 1951,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254020000013"
+        },
+        {
+          "first": 1952,
+          "kind": "register-pointer",
+          "last": 1967,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254020000014"
+        },
+        {
+          "first": 1968,
+          "kind": "register-pointer",
+          "last": 1983,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254020000015"
+        },
+        {
+          "first": 1984,
+          "kind": "register-pointer",
+          "last": 1999,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254020000016"
+        },
+        {
+          "first": 2000,
+          "kind": "register-pointer",
+          "last": 2015,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254020000017"
+        },
+        {
+          "first": 2016,
+          "kind": "memory-pointer",
+          "last": 2031,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254020000003"
+        },
+        {
+          "first": 2032,
+          "kind": "memory-pointer",
+          "last": 2047,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254020001200"
+        },
+        {
+          "first": 2048,
+          "kind": "memory-pointer",
+          "last": 2063,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254020037777"
+        },
+        {
+          "first": 2064,
+          "kind": "indexed-pointer",
+          "last": 2079,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254021777777"
+        },
+        {
+          "first": 2080,
+          "kind": "indexed-pointer",
+          "last": 2095,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254021000000"
+        },
+        {
+          "first": 2096,
+          "kind": "indexed-pointer",
+          "last": 2111,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254021000001"
+        },
+        {
+          "first": 2112,
+          "kind": "indexed-pointer",
+          "last": 2127,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254027777777"
+        },
+        {
+          "first": 2128,
+          "kind": "indexed-pointer",
+          "last": 2143,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254027000000"
+        },
+        {
+          "first": 2144,
+          "kind": "indexed-pointer",
+          "last": 2159,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254027000001"
+        },
+        {
+          "first": 2160,
+          "kind": "indexed-pointer",
+          "last": 2175,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254036777777"
+        },
+        {
+          "first": 2176,
+          "kind": "indexed-pointer",
+          "last": 2191,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254036000000"
+        },
+        {
+          "first": 2192,
+          "kind": "indexed-pointer",
+          "last": 2207,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254036000001"
+        },
+        {
+          "first": 2208,
+          "kind": "indexed-pointer",
+          "last": 2223,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254037777777"
+        },
+        {
+          "first": 2224,
+          "kind": "indexed-pointer",
+          "last": 2239,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254037000000"
+        },
+        {
+          "first": 2240,
+          "kind": "indexed-pointer",
+          "last": 2255,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254037000001"
+        },
+        {
+          "first": 3088,
+          "kind": "register-pointer",
+          "last": 3103,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254020000001"
+        },
+        {
+          "first": 3104,
+          "kind": "register-pointer",
+          "last": 3119,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254020000002"
+        },
+        {
+          "first": 3120,
+          "kind": "register-pointer",
+          "last": 3135,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254020000003"
+        },
+        {
+          "first": 3136,
+          "kind": "register-pointer",
+          "last": 3151,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254020000004"
+        },
+        {
+          "first": 3152,
+          "kind": "register-pointer",
+          "last": 3167,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254020000005"
+        },
+        {
+          "first": 3168,
+          "kind": "register-pointer",
+          "last": 3183,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254020000006"
+        },
+        {
+          "first": 3184,
+          "kind": "register-pointer",
+          "last": 3199,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254020000007"
+        },
+        {
+          "first": 3200,
+          "kind": "register-pointer",
+          "last": 3215,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254020000010"
+        },
+        {
+          "first": 3216,
+          "kind": "register-pointer",
+          "last": 3231,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254020000011"
+        },
+        {
+          "first": 3232,
+          "kind": "register-pointer",
+          "last": 3247,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254020000012"
+        },
+        {
+          "first": 3248,
+          "kind": "register-pointer",
+          "last": 3263,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254020000013"
+        },
+        {
+          "first": 3264,
+          "kind": "register-pointer",
+          "last": 3279,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254020000014"
+        },
+        {
+          "first": 3280,
+          "kind": "register-pointer",
+          "last": 3295,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254020000015"
+        },
+        {
+          "first": 3296,
+          "kind": "register-pointer",
+          "last": 3311,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254020000016"
+        },
+        {
+          "first": 3312,
+          "kind": "register-pointer",
+          "last": 3327,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254020000017"
+        },
+        {
+          "first": 3328,
+          "kind": "memory-pointer",
+          "last": 3343,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254020000003"
+        },
+        {
+          "first": 3344,
+          "kind": "memory-pointer",
+          "last": 3359,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254020001200"
+        },
+        {
+          "first": 3360,
+          "kind": "memory-pointer",
+          "last": 3375,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254020037777"
+        },
+        {
+          "first": 3376,
+          "kind": "indexed-pointer",
+          "last": 3391,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254021777777"
+        },
+        {
+          "first": 3392,
+          "kind": "indexed-pointer",
+          "last": 3407,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254021000000"
+        },
+        {
+          "first": 3408,
+          "kind": "indexed-pointer",
+          "last": 3423,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254021000001"
+        },
+        {
+          "first": 3424,
+          "kind": "indexed-pointer",
+          "last": 3439,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254027777777"
+        },
+        {
+          "first": 3440,
+          "kind": "indexed-pointer",
+          "last": 3455,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254027000000"
+        },
+        {
+          "first": 3456,
+          "kind": "indexed-pointer",
+          "last": 3471,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254027000001"
+        },
+        {
+          "first": 3472,
+          "kind": "indexed-pointer",
+          "last": 3487,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254036777777"
+        },
+        {
+          "first": 3488,
+          "kind": "indexed-pointer",
+          "last": 3503,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254036000000"
+        },
+        {
+          "first": 3504,
+          "kind": "indexed-pointer",
+          "last": 3519,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254036000001"
+        },
+        {
+          "first": 3520,
+          "kind": "indexed-pointer",
+          "last": 3535,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254037777777"
+        },
+        {
+          "first": 3536,
+          "kind": "indexed-pointer",
+          "last": 3551,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254037000000"
+        },
+        {
+          "first": 3552,
+          "kind": "indexed-pointer",
+          "last": 3567,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254037000001"
+        },
+        {
+          "first": 4400,
+          "kind": "register-pointer",
+          "last": 4415,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254020000001"
+        },
+        {
+          "first": 4416,
+          "kind": "register-pointer",
+          "last": 4431,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254020000002"
+        },
+        {
+          "first": 4432,
+          "kind": "register-pointer",
+          "last": 4447,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254020000003"
+        },
+        {
+          "first": 4448,
+          "kind": "register-pointer",
+          "last": 4463,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254020000004"
+        },
+        {
+          "first": 4464,
+          "kind": "register-pointer",
+          "last": 4479,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254020000005"
+        },
+        {
+          "first": 4480,
+          "kind": "register-pointer",
+          "last": 4495,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254020000006"
+        },
+        {
+          "first": 4496,
+          "kind": "register-pointer",
+          "last": 4511,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254020000007"
+        },
+        {
+          "first": 4512,
+          "kind": "register-pointer",
+          "last": 4527,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254020000010"
+        },
+        {
+          "first": 4528,
+          "kind": "register-pointer",
+          "last": 4543,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254020000011"
+        },
+        {
+          "first": 4544,
+          "kind": "register-pointer",
+          "last": 4559,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254020000012"
+        },
+        {
+          "first": 4560,
+          "kind": "register-pointer",
+          "last": 4575,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254020000013"
+        },
+        {
+          "first": 4576,
+          "kind": "register-pointer",
+          "last": 4591,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254020000014"
+        },
+        {
+          "first": 4592,
+          "kind": "register-pointer",
+          "last": 4607,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254020000015"
+        },
+        {
+          "first": 4608,
+          "kind": "register-pointer",
+          "last": 4623,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254020000016"
+        },
+        {
+          "first": 4624,
+          "kind": "register-pointer",
+          "last": 4639,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254020000017"
+        },
+        {
+          "first": 4640,
+          "kind": "memory-pointer",
+          "last": 4655,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254020000003"
+        },
+        {
+          "first": 4656,
+          "kind": "memory-pointer",
+          "last": 4671,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254020001200"
+        },
+        {
+          "first": 4672,
+          "kind": "memory-pointer",
+          "last": 4687,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254020037777"
+        },
+        {
+          "first": 4688,
+          "kind": "indexed-pointer",
+          "last": 4703,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254021777777"
+        },
+        {
+          "first": 4704,
+          "kind": "indexed-pointer",
+          "last": 4719,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254021000000"
+        },
+        {
+          "first": 4720,
+          "kind": "indexed-pointer",
+          "last": 4735,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254021000001"
+        },
+        {
+          "first": 4736,
+          "kind": "indexed-pointer",
+          "last": 4751,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254027777777"
+        },
+        {
+          "first": 4752,
+          "kind": "indexed-pointer",
+          "last": 4767,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254027000000"
+        },
+        {
+          "first": 4768,
+          "kind": "indexed-pointer",
+          "last": 4783,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254027000001"
+        },
+        {
+          "first": 4784,
+          "kind": "indexed-pointer",
+          "last": 4799,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254036777777"
+        },
+        {
+          "first": 4800,
+          "kind": "indexed-pointer",
+          "last": 4815,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254036000000"
+        },
+        {
+          "first": 4816,
+          "kind": "indexed-pointer",
+          "last": 4831,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254036000001"
+        },
+        {
+          "first": 4832,
+          "kind": "indexed-pointer",
+          "last": 4847,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254037777777"
+        },
+        {
+          "first": 4848,
+          "kind": "indexed-pointer",
+          "last": 4863,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254037000000"
+        },
+        {
+          "first": 4864,
+          "kind": "indexed-pointer",
+          "last": 4879,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254037000001"
+        }
+      ],
+      "code": 376,
+      "id": "define_insn:*indirect_jump/alt3",
+      "previous_status": "unobserved-template-context-review",
+      "template": "jrst @%0"
+    },
+    {
+      "cases": [
+        {
+          "first": 0,
+          "kind": "direct-call",
+          "last": 15,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "260740001100"
+        },
+        {
+          "first": 16,
+          "kind": "direct-call",
+          "last": 31,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "260740001400"
+        },
+        {
+          "first": 32,
+          "kind": "direct-call",
+          "last": 47,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "260740037777"
+        },
+        {
+          "first": 48,
+          "kind": "indexed-call",
+          "last": 63,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "260741777777"
+        },
+        {
+          "first": 64,
+          "kind": "indexed-call",
+          "last": 79,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "260741000000"
+        },
+        {
+          "first": 80,
+          "kind": "indexed-call",
+          "last": 95,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "260741000001"
+        },
+        {
+          "first": 96,
+          "kind": "indexed-call",
+          "last": 111,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "260747777777"
+        },
+        {
+          "first": 112,
+          "kind": "indexed-call",
+          "last": 127,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "260747000000"
+        },
+        {
+          "first": 128,
+          "kind": "indexed-call",
+          "last": 143,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "260747000001"
+        },
+        {
+          "first": 144,
+          "kind": "indexed-call",
+          "last": 159,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "260756777777"
+        },
+        {
+          "first": 160,
+          "kind": "indexed-call",
+          "last": 175,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "260756000000"
+        },
+        {
+          "first": 176,
+          "kind": "indexed-call",
+          "last": 191,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "260756000001"
+        },
+        {
+          "first": 640,
+          "kind": "direct-call",
+          "last": 655,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "260740001100"
+        },
+        {
+          "first": 656,
+          "kind": "direct-call",
+          "last": 671,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "260740001400"
+        },
+        {
+          "first": 672,
+          "kind": "direct-call",
+          "last": 687,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "260740037777"
+        },
+        {
+          "first": 688,
+          "kind": "indexed-call",
+          "last": 703,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "260741777777"
+        },
+        {
+          "first": 704,
+          "kind": "indexed-call",
+          "last": 719,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "260741000000"
+        },
+        {
+          "first": 720,
+          "kind": "indexed-call",
+          "last": 735,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "260741000001"
+        },
+        {
+          "first": 736,
+          "kind": "indexed-call",
+          "last": 751,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "260747777777"
+        },
+        {
+          "first": 752,
+          "kind": "indexed-call",
+          "last": 767,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "260747000000"
+        },
+        {
+          "first": 768,
+          "kind": "indexed-call",
+          "last": 783,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "260747000001"
+        },
+        {
+          "first": 784,
+          "kind": "indexed-call",
+          "last": 799,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "260756777777"
+        },
+        {
+          "first": 800,
+          "kind": "indexed-call",
+          "last": 815,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "260756000000"
+        },
+        {
+          "first": 816,
+          "kind": "indexed-call",
+          "last": 831,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "260756000001"
+        },
+        {
+          "first": 1280,
+          "kind": "direct-call",
+          "last": 1295,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "260740001100"
+        },
+        {
+          "first": 1296,
+          "kind": "direct-call",
+          "last": 1311,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "260740001400"
+        },
+        {
+          "first": 1312,
+          "kind": "direct-call",
+          "last": 1327,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "260740037777"
+        },
+        {
+          "first": 1328,
+          "kind": "indexed-call",
+          "last": 1343,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "260741777777"
+        },
+        {
+          "first": 1344,
+          "kind": "indexed-call",
+          "last": 1359,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "260741000000"
+        },
+        {
+          "first": 1360,
+          "kind": "indexed-call",
+          "last": 1375,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "260741000001"
+        },
+        {
+          "first": 1376,
+          "kind": "indexed-call",
+          "last": 1391,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "260747777777"
+        },
+        {
+          "first": 1392,
+          "kind": "indexed-call",
+          "last": 1407,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "260747000000"
+        },
+        {
+          "first": 1408,
+          "kind": "indexed-call",
+          "last": 1423,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "260747000001"
+        },
+        {
+          "first": 1424,
+          "kind": "indexed-call",
+          "last": 1439,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "260756777777"
+        },
+        {
+          "first": 1440,
+          "kind": "indexed-call",
+          "last": 1455,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "260756000000"
+        },
+        {
+          "first": 1456,
+          "kind": "indexed-call",
+          "last": 1471,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "260756000001"
+        },
+        {
+          "first": 1920,
+          "kind": "direct-call",
+          "last": 1935,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "260740001100"
+        },
+        {
+          "first": 1936,
+          "kind": "direct-call",
+          "last": 1951,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "260740001400"
+        },
+        {
+          "first": 1952,
+          "kind": "direct-call",
+          "last": 1967,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "260740037777"
+        },
+        {
+          "first": 1968,
+          "kind": "indexed-call",
+          "last": 1983,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "260741777777"
+        },
+        {
+          "first": 1984,
+          "kind": "indexed-call",
+          "last": 1999,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "260741000000"
+        },
+        {
+          "first": 2000,
+          "kind": "indexed-call",
+          "last": 2015,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "260741000001"
+        },
+        {
+          "first": 2016,
+          "kind": "indexed-call",
+          "last": 2031,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "260747777777"
+        },
+        {
+          "first": 2032,
+          "kind": "indexed-call",
+          "last": 2047,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "260747000000"
+        },
+        {
+          "first": 2048,
+          "kind": "indexed-call",
+          "last": 2063,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "260747000001"
+        },
+        {
+          "first": 2064,
+          "kind": "indexed-call",
+          "last": 2079,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "260756777777"
+        },
+        {
+          "first": 2080,
+          "kind": "indexed-call",
+          "last": 2095,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "260756000000"
+        },
+        {
+          "first": 2096,
+          "kind": "indexed-call",
+          "last": 2111,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "260756000001"
+        }
+      ],
+      "code": 386,
+      "id": "define_insn:*PUSHJ/alt0",
+      "previous_status": "unobserved-template-context-review",
+      "template": "pushj %2,%0"
+    },
+    {
+      "cases": [
+        {
+          "first": 944,
+          "kind": "table-jump",
+          "last": 959,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254021002172"
+        },
+        {
+          "first": 960,
+          "kind": "table-jump",
+          "last": 975,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254022002172"
+        },
+        {
+          "first": 976,
+          "kind": "table-jump",
+          "last": 991,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254023002172"
+        },
+        {
+          "first": 992,
+          "kind": "table-jump",
+          "last": 1007,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254024002172"
+        },
+        {
+          "first": 1008,
+          "kind": "table-jump",
+          "last": 1023,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254025002172"
+        },
+        {
+          "first": 1024,
+          "kind": "table-jump",
+          "last": 1039,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254026002172"
+        },
+        {
+          "first": 1040,
+          "kind": "table-jump",
+          "last": 1055,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254027002172"
+        },
+        {
+          "first": 1056,
+          "kind": "table-jump",
+          "last": 1071,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254030002172"
+        },
+        {
+          "first": 1072,
+          "kind": "table-jump",
+          "last": 1087,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254031002172"
+        },
+        {
+          "first": 1088,
+          "kind": "table-jump",
+          "last": 1103,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254032002172"
+        },
+        {
+          "first": 1104,
+          "kind": "table-jump",
+          "last": 1119,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254033002172"
+        },
+        {
+          "first": 1120,
+          "kind": "table-jump",
+          "last": 1135,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254034002172"
+        },
+        {
+          "first": 1136,
+          "kind": "table-jump",
+          "last": 1151,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254035002172"
+        },
+        {
+          "first": 1152,
+          "kind": "table-jump",
+          "last": 1167,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254036002172"
+        },
+        {
+          "first": 1168,
+          "kind": "table-jump",
+          "last": 1183,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "254037002172"
+        },
+        {
+          "first": 2256,
+          "kind": "table-jump",
+          "last": 2271,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254021002172"
+        },
+        {
+          "first": 2272,
+          "kind": "table-jump",
+          "last": 2287,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254022002172"
+        },
+        {
+          "first": 2288,
+          "kind": "table-jump",
+          "last": 2303,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254023002172"
+        },
+        {
+          "first": 2304,
+          "kind": "table-jump",
+          "last": 2319,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254024002172"
+        },
+        {
+          "first": 2320,
+          "kind": "table-jump",
+          "last": 2335,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254025002172"
+        },
+        {
+          "first": 2336,
+          "kind": "table-jump",
+          "last": 2351,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254026002172"
+        },
+        {
+          "first": 2352,
+          "kind": "table-jump",
+          "last": 2367,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254027002172"
+        },
+        {
+          "first": 2368,
+          "kind": "table-jump",
+          "last": 2383,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254030002172"
+        },
+        {
+          "first": 2384,
+          "kind": "table-jump",
+          "last": 2399,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254031002172"
+        },
+        {
+          "first": 2400,
+          "kind": "table-jump",
+          "last": 2415,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254032002172"
+        },
+        {
+          "first": 2416,
+          "kind": "table-jump",
+          "last": 2431,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254033002172"
+        },
+        {
+          "first": 2432,
+          "kind": "table-jump",
+          "last": 2447,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254034002172"
+        },
+        {
+          "first": 2448,
+          "kind": "table-jump",
+          "last": 2463,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254035002172"
+        },
+        {
+          "first": 2464,
+          "kind": "table-jump",
+          "last": 2479,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254036002172"
+        },
+        {
+          "first": 2480,
+          "kind": "table-jump",
+          "last": 2495,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "254037002172"
+        },
+        {
+          "first": 3568,
+          "kind": "table-jump",
+          "last": 3583,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254021002172"
+        },
+        {
+          "first": 3584,
+          "kind": "table-jump",
+          "last": 3599,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254022002172"
+        },
+        {
+          "first": 3600,
+          "kind": "table-jump",
+          "last": 3615,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254023002172"
+        },
+        {
+          "first": 3616,
+          "kind": "table-jump",
+          "last": 3631,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254024002172"
+        },
+        {
+          "first": 3632,
+          "kind": "table-jump",
+          "last": 3647,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254025002172"
+        },
+        {
+          "first": 3648,
+          "kind": "table-jump",
+          "last": 3663,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254026002172"
+        },
+        {
+          "first": 3664,
+          "kind": "table-jump",
+          "last": 3679,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254027002172"
+        },
+        {
+          "first": 3680,
+          "kind": "table-jump",
+          "last": 3695,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254030002172"
+        },
+        {
+          "first": 3696,
+          "kind": "table-jump",
+          "last": 3711,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254031002172"
+        },
+        {
+          "first": 3712,
+          "kind": "table-jump",
+          "last": 3727,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254032002172"
+        },
+        {
+          "first": 3728,
+          "kind": "table-jump",
+          "last": 3743,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254033002172"
+        },
+        {
+          "first": 3744,
+          "kind": "table-jump",
+          "last": 3759,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254034002172"
+        },
+        {
+          "first": 3760,
+          "kind": "table-jump",
+          "last": 3775,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254035002172"
+        },
+        {
+          "first": 3776,
+          "kind": "table-jump",
+          "last": 3791,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254036002172"
+        },
+        {
+          "first": 3792,
+          "kind": "table-jump",
+          "last": 3807,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "254037002172"
+        },
+        {
+          "first": 4880,
+          "kind": "table-jump",
+          "last": 4895,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254021002172"
+        },
+        {
+          "first": 4896,
+          "kind": "table-jump",
+          "last": 4911,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254022002172"
+        },
+        {
+          "first": 4912,
+          "kind": "table-jump",
+          "last": 4927,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254023002172"
+        },
+        {
+          "first": 4928,
+          "kind": "table-jump",
+          "last": 4943,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254024002172"
+        },
+        {
+          "first": 4944,
+          "kind": "table-jump",
+          "last": 4959,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254025002172"
+        },
+        {
+          "first": 4960,
+          "kind": "table-jump",
+          "last": 4975,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254026002172"
+        },
+        {
+          "first": 4976,
+          "kind": "table-jump",
+          "last": 4991,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254027002172"
+        },
+        {
+          "first": 4992,
+          "kind": "table-jump",
+          "last": 5007,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254030002172"
+        },
+        {
+          "first": 5008,
+          "kind": "table-jump",
+          "last": 5023,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254031002172"
+        },
+        {
+          "first": 5024,
+          "kind": "table-jump",
+          "last": 5039,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254032002172"
+        },
+        {
+          "first": 5040,
+          "kind": "table-jump",
+          "last": 5055,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254033002172"
+        },
+        {
+          "first": 5056,
+          "kind": "table-jump",
+          "last": 5071,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254034002172"
+        },
+        {
+          "first": 5072,
+          "kind": "table-jump",
+          "last": 5087,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254035002172"
+        },
+        {
+          "first": 5088,
+          "kind": "table-jump",
+          "last": 5103,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254036002172"
+        },
+        {
+          "first": 5104,
+          "kind": "table-jump",
+          "last": 5119,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "254037002172"
+        }
+      ],
+      "code": 387,
+      "id": "define_insn:*casesi_tablejump/alt0",
+      "previous_status": "unobserved-template-context-review",
+      "template": "jrst @%l1(%0)"
+    },
+    {
+      "cases": [
+        {
+          "first": 192,
+          "kind": "return",
+          "last": 207,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "263740000000"
+        },
+        {
+          "first": 832,
+          "kind": "return",
+          "last": 847,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "263740000000"
+        },
+        {
+          "first": 1472,
+          "kind": "return",
+          "last": 1487,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "263740000000"
+        },
+        {
+          "first": 2112,
+          "kind": "return",
+          "last": 2127,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "263740000000"
+        }
+      ],
+      "code": 408,
+      "id": "define_insn:POPJ/implicit",
+      "previous_status": "unobserved-template-context-review",
+      "template": "popj %P0,"
+    },
+    {
+      "cases": [
+        {
+          "first": 208,
+          "kind": "register-push",
+          "last": 223,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "261740000000"
+        },
+        {
+          "first": 224,
+          "kind": "register-push",
+          "last": 239,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "261740000001"
+        },
+        {
+          "first": 240,
+          "kind": "register-push",
+          "last": 255,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "261740000002"
+        },
+        {
+          "first": 256,
+          "kind": "register-push",
+          "last": 271,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "261740000003"
+        },
+        {
+          "first": 272,
+          "kind": "register-push",
+          "last": 287,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "261740000004"
+        },
+        {
+          "first": 288,
+          "kind": "register-push",
+          "last": 303,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "261740000005"
+        },
+        {
+          "first": 304,
+          "kind": "register-push",
+          "last": 319,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "261740000006"
+        },
+        {
+          "first": 320,
+          "kind": "register-push",
+          "last": 335,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "261740000007"
+        },
+        {
+          "first": 336,
+          "kind": "register-push",
+          "last": 351,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "261740000010"
+        },
+        {
+          "first": 352,
+          "kind": "register-push",
+          "last": 367,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "261740000011"
+        },
+        {
+          "first": 368,
+          "kind": "register-push",
+          "last": 383,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "261740000012"
+        },
+        {
+          "first": 384,
+          "kind": "register-push",
+          "last": 399,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "261740000013"
+        },
+        {
+          "first": 400,
+          "kind": "register-push",
+          "last": 415,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "261740000014"
+        },
+        {
+          "first": 416,
+          "kind": "register-push",
+          "last": 431,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "261740000015"
+        },
+        {
+          "first": 432,
+          "kind": "register-push",
+          "last": 447,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "261740000016"
+        },
+        {
+          "first": 448,
+          "kind": "memory-push",
+          "last": 463,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "261740000003"
+        },
+        {
+          "first": 464,
+          "kind": "memory-push",
+          "last": 479,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "261740001200"
+        },
+        {
+          "first": 480,
+          "kind": "memory-push",
+          "last": 495,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "261740037777"
+        },
+        {
+          "first": 496,
+          "kind": "indexed-push",
+          "last": 511,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "261741777777"
+        },
+        {
+          "first": 512,
+          "kind": "indexed-push",
+          "last": 527,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "261741000000"
+        },
+        {
+          "first": 528,
+          "kind": "indexed-push",
+          "last": 543,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "261741000001"
+        },
+        {
+          "first": 544,
+          "kind": "indexed-push",
+          "last": 559,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "261747777777"
+        },
+        {
+          "first": 560,
+          "kind": "indexed-push",
+          "last": 575,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "261747000000"
+        },
+        {
+          "first": 576,
+          "kind": "indexed-push",
+          "last": 591,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "261747000001"
+        },
+        {
+          "first": 592,
+          "kind": "indexed-push",
+          "last": 607,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "261756777777"
+        },
+        {
+          "first": 608,
+          "kind": "indexed-push",
+          "last": 623,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "261756000000"
+        },
+        {
+          "first": 624,
+          "kind": "indexed-push",
+          "last": 639,
+          "profile": "base-71",
+          "sample_family": "stack",
+          "word": "261756000001"
+        },
+        {
+          "first": 848,
+          "kind": "register-push",
+          "last": 863,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "261740000000"
+        },
+        {
+          "first": 864,
+          "kind": "register-push",
+          "last": 879,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "261740000001"
+        },
+        {
+          "first": 880,
+          "kind": "register-push",
+          "last": 895,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "261740000002"
+        },
+        {
+          "first": 896,
+          "kind": "register-push",
+          "last": 911,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "261740000003"
+        },
+        {
+          "first": 912,
+          "kind": "register-push",
+          "last": 927,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "261740000004"
+        },
+        {
+          "first": 928,
+          "kind": "register-push",
+          "last": 943,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "261740000005"
+        },
+        {
+          "first": 944,
+          "kind": "register-push",
+          "last": 959,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "261740000006"
+        },
+        {
+          "first": 960,
+          "kind": "register-push",
+          "last": 975,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "261740000007"
+        },
+        {
+          "first": 976,
+          "kind": "register-push",
+          "last": 991,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "261740000010"
+        },
+        {
+          "first": 992,
+          "kind": "register-push",
+          "last": 1007,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "261740000011"
+        },
+        {
+          "first": 1008,
+          "kind": "register-push",
+          "last": 1023,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "261740000012"
+        },
+        {
+          "first": 1024,
+          "kind": "register-push",
+          "last": 1039,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "261740000013"
+        },
+        {
+          "first": 1040,
+          "kind": "register-push",
+          "last": 1055,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "261740000014"
+        },
+        {
+          "first": 1056,
+          "kind": "register-push",
+          "last": 1071,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "261740000015"
+        },
+        {
+          "first": 1072,
+          "kind": "register-push",
+          "last": 1087,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "261740000016"
+        },
+        {
+          "first": 1088,
+          "kind": "memory-push",
+          "last": 1103,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "261740000003"
+        },
+        {
+          "first": 1104,
+          "kind": "memory-push",
+          "last": 1119,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "261740001200"
+        },
+        {
+          "first": 1120,
+          "kind": "memory-push",
+          "last": 1135,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "261740037777"
+        },
+        {
+          "first": 1136,
+          "kind": "indexed-push",
+          "last": 1151,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "261741777777"
+        },
+        {
+          "first": 1152,
+          "kind": "indexed-push",
+          "last": 1167,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "261741000000"
+        },
+        {
+          "first": 1168,
+          "kind": "indexed-push",
+          "last": 1183,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "261741000001"
+        },
+        {
+          "first": 1184,
+          "kind": "indexed-push",
+          "last": 1199,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "261747777777"
+        },
+        {
+          "first": 1200,
+          "kind": "indexed-push",
+          "last": 1215,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "261747000000"
+        },
+        {
+          "first": 1216,
+          "kind": "indexed-push",
+          "last": 1231,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "261747000001"
+        },
+        {
+          "first": 1232,
+          "kind": "indexed-push",
+          "last": 1247,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "261756777777"
+        },
+        {
+          "first": 1248,
+          "kind": "indexed-push",
+          "last": 1263,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "261756000000"
+        },
+        {
+          "first": 1264,
+          "kind": "indexed-push",
+          "last": 1279,
+          "profile": "pdp6-71",
+          "sample_family": "stack",
+          "word": "261756000001"
+        },
+        {
+          "first": 1488,
+          "kind": "register-push",
+          "last": 1503,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "261740000000"
+        },
+        {
+          "first": 1504,
+          "kind": "register-push",
+          "last": 1519,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "261740000001"
+        },
+        {
+          "first": 1520,
+          "kind": "register-push",
+          "last": 1535,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "261740000002"
+        },
+        {
+          "first": 1536,
+          "kind": "register-push",
+          "last": 1551,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "261740000003"
+        },
+        {
+          "first": 1552,
+          "kind": "register-push",
+          "last": 1567,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "261740000004"
+        },
+        {
+          "first": 1568,
+          "kind": "register-push",
+          "last": 1583,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "261740000005"
+        },
+        {
+          "first": 1584,
+          "kind": "register-push",
+          "last": 1599,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "261740000006"
+        },
+        {
+          "first": 1600,
+          "kind": "register-push",
+          "last": 1615,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "261740000007"
+        },
+        {
+          "first": 1616,
+          "kind": "register-push",
+          "last": 1631,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "261740000010"
+        },
+        {
+          "first": 1632,
+          "kind": "register-push",
+          "last": 1647,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "261740000011"
+        },
+        {
+          "first": 1648,
+          "kind": "register-push",
+          "last": 1663,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "261740000012"
+        },
+        {
+          "first": 1664,
+          "kind": "register-push",
+          "last": 1679,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "261740000013"
+        },
+        {
+          "first": 1680,
+          "kind": "register-push",
+          "last": 1695,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "261740000014"
+        },
+        {
+          "first": 1696,
+          "kind": "register-push",
+          "last": 1711,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "261740000015"
+        },
+        {
+          "first": 1712,
+          "kind": "register-push",
+          "last": 1727,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "261740000016"
+        },
+        {
+          "first": 1728,
+          "kind": "memory-push",
+          "last": 1743,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "261740000003"
+        },
+        {
+          "first": 1744,
+          "kind": "memory-push",
+          "last": 1759,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "261740001200"
+        },
+        {
+          "first": 1760,
+          "kind": "memory-push",
+          "last": 1775,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "261740037777"
+        },
+        {
+          "first": 1776,
+          "kind": "indexed-push",
+          "last": 1791,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "261741777777"
+        },
+        {
+          "first": 1792,
+          "kind": "indexed-push",
+          "last": 1807,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "261741000000"
+        },
+        {
+          "first": 1808,
+          "kind": "indexed-push",
+          "last": 1823,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "261741000001"
+        },
+        {
+          "first": 1824,
+          "kind": "indexed-push",
+          "last": 1839,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "261747777777"
+        },
+        {
+          "first": 1840,
+          "kind": "indexed-push",
+          "last": 1855,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "261747000000"
+        },
+        {
+          "first": 1856,
+          "kind": "indexed-push",
+          "last": 1871,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "261747000001"
+        },
+        {
+          "first": 1872,
+          "kind": "indexed-push",
+          "last": 1887,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "261756777777"
+        },
+        {
+          "first": 1888,
+          "kind": "indexed-push",
+          "last": 1903,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "261756000000"
+        },
+        {
+          "first": 1904,
+          "kind": "indexed-push",
+          "last": 1919,
+          "profile": "base-72",
+          "sample_family": "stack",
+          "word": "261756000001"
+        },
+        {
+          "first": 2128,
+          "kind": "register-push",
+          "last": 2143,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "261740000000"
+        },
+        {
+          "first": 2144,
+          "kind": "register-push",
+          "last": 2159,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "261740000001"
+        },
+        {
+          "first": 2160,
+          "kind": "register-push",
+          "last": 2175,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "261740000002"
+        },
+        {
+          "first": 2176,
+          "kind": "register-push",
+          "last": 2191,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "261740000003"
+        },
+        {
+          "first": 2192,
+          "kind": "register-push",
+          "last": 2207,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "261740000004"
+        },
+        {
+          "first": 2208,
+          "kind": "register-push",
+          "last": 2223,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "261740000005"
+        },
+        {
+          "first": 2224,
+          "kind": "register-push",
+          "last": 2239,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "261740000006"
+        },
+        {
+          "first": 2240,
+          "kind": "register-push",
+          "last": 2255,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "261740000007"
+        },
+        {
+          "first": 2256,
+          "kind": "register-push",
+          "last": 2271,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "261740000010"
+        },
+        {
+          "first": 2272,
+          "kind": "register-push",
+          "last": 2287,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "261740000011"
+        },
+        {
+          "first": 2288,
+          "kind": "register-push",
+          "last": 2303,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "261740000012"
+        },
+        {
+          "first": 2304,
+          "kind": "register-push",
+          "last": 2319,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "261740000013"
+        },
+        {
+          "first": 2320,
+          "kind": "register-push",
+          "last": 2335,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "261740000014"
+        },
+        {
+          "first": 2336,
+          "kind": "register-push",
+          "last": 2351,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "261740000015"
+        },
+        {
+          "first": 2352,
+          "kind": "register-push",
+          "last": 2367,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "261740000016"
+        },
+        {
+          "first": 2368,
+          "kind": "memory-push",
+          "last": 2383,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "261740000003"
+        },
+        {
+          "first": 2384,
+          "kind": "memory-push",
+          "last": 2399,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "261740001200"
+        },
+        {
+          "first": 2400,
+          "kind": "memory-push",
+          "last": 2415,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "261740037777"
+        },
+        {
+          "first": 2416,
+          "kind": "indexed-push",
+          "last": 2431,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "261741777777"
+        },
+        {
+          "first": 2432,
+          "kind": "indexed-push",
+          "last": 2447,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "261741000000"
+        },
+        {
+          "first": 2448,
+          "kind": "indexed-push",
+          "last": 2463,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "261741000001"
+        },
+        {
+          "first": 2464,
+          "kind": "indexed-push",
+          "last": 2479,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "261747777777"
+        },
+        {
+          "first": 2480,
+          "kind": "indexed-push",
+          "last": 2495,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "261747000000"
+        },
+        {
+          "first": 2496,
+          "kind": "indexed-push",
+          "last": 2511,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "261747000001"
+        },
+        {
+          "first": 2512,
+          "kind": "indexed-push",
+          "last": 2527,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "261756777777"
+        },
+        {
+          "first": 2528,
+          "kind": "indexed-push",
+          "last": 2543,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "261756000000"
+        },
+        {
+          "first": 2544,
+          "kind": "indexed-push",
+          "last": 2559,
+          "profile": "pdp6-72",
+          "sample_family": "stack",
+          "word": "261756000001"
+        }
+      ],
+      "code": 414,
+      "id": "define_insn:*pushsi_combine/alt0",
+      "previous_status": "unobserved-template-context-review",
+      "template": "push %0,%1"
+    },
+    {
+      "cases": [
+        {
+          "first": 1184,
+          "kind": "label-peephole",
+          "last": 1199,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "344040002172"
+        },
+        {
+          "first": 1200,
+          "kind": "label-peephole",
+          "last": 1215,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "344200002172"
+        },
+        {
+          "first": 1216,
+          "kind": "label-peephole",
+          "last": 1231,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "344540002172"
+        },
+        {
+          "first": 1232,
+          "kind": "label-peephole",
+          "last": 1247,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "344700002172"
+        },
+        {
+          "first": 2496,
+          "kind": "label-peephole",
+          "last": 2511,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "344040002172"
+        },
+        {
+          "first": 2512,
+          "kind": "label-peephole",
+          "last": 2527,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "344200002172"
+        },
+        {
+          "first": 2528,
+          "kind": "label-peephole",
+          "last": 2543,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "344540002172"
+        },
+        {
+          "first": 2544,
+          "kind": "label-peephole",
+          "last": 2559,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "344700002172"
+        },
+        {
+          "first": 3808,
+          "kind": "label-peephole",
+          "last": 3823,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "344040002172"
+        },
+        {
+          "first": 3824,
+          "kind": "label-peephole",
+          "last": 3839,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "344200002172"
+        },
+        {
+          "first": 3840,
+          "kind": "label-peephole",
+          "last": 3855,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "344540002172"
+        },
+        {
+          "first": 3856,
+          "kind": "label-peephole",
+          "last": 3871,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "344700002172"
+        },
+        {
+          "first": 5120,
+          "kind": "label-peephole",
+          "last": 5135,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "344040002172"
+        },
+        {
+          "first": 5136,
+          "kind": "label-peephole",
+          "last": 5151,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "344200002172"
+        },
+        {
+          "first": 5152,
+          "kind": "label-peephole",
+          "last": 5167,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "344540002172"
+        },
+        {
+          "first": 5168,
+          "kind": "label-peephole",
+          "last": 5183,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "344700002172"
+        }
+      ],
+      "code": 560,
+      "id": "define_peephole:32dc8f4abd7dcb2f/implicit",
+      "previous_status": "unobserved-template-context-review",
+      "template": "aoja %0,%l1"
+    },
+    {
+      "cases": [
+        {
+          "first": 1248,
+          "kind": "label-peephole",
+          "last": 1263,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "364040002172"
+        },
+        {
+          "first": 1264,
+          "kind": "label-peephole",
+          "last": 1279,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "364200002172"
+        },
+        {
+          "first": 1280,
+          "kind": "label-peephole",
+          "last": 1295,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "364540002172"
+        },
+        {
+          "first": 1296,
+          "kind": "label-peephole",
+          "last": 1311,
+          "profile": "base-71",
+          "sample_family": "control",
+          "word": "364700002172"
+        },
+        {
+          "first": 2560,
+          "kind": "label-peephole",
+          "last": 2575,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "364040002172"
+        },
+        {
+          "first": 2576,
+          "kind": "label-peephole",
+          "last": 2591,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "364200002172"
+        },
+        {
+          "first": 2592,
+          "kind": "label-peephole",
+          "last": 2607,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "364540002172"
+        },
+        {
+          "first": 2608,
+          "kind": "label-peephole",
+          "last": 2623,
+          "profile": "pdp6-71",
+          "sample_family": "control",
+          "word": "364700002172"
+        },
+        {
+          "first": 3872,
+          "kind": "label-peephole",
+          "last": 3887,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "364040002172"
+        },
+        {
+          "first": 3888,
+          "kind": "label-peephole",
+          "last": 3903,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "364200002172"
+        },
+        {
+          "first": 3904,
+          "kind": "label-peephole",
+          "last": 3919,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "364540002172"
+        },
+        {
+          "first": 3920,
+          "kind": "label-peephole",
+          "last": 3935,
+          "profile": "base-72",
+          "sample_family": "control",
+          "word": "364700002172"
+        },
+        {
+          "first": 5184,
+          "kind": "label-peephole",
+          "last": 5199,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "364040002172"
+        },
+        {
+          "first": 5200,
+          "kind": "label-peephole",
+          "last": 5215,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "364200002172"
+        },
+        {
+          "first": 5216,
+          "kind": "label-peephole",
+          "last": 5231,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "364540002172"
+        },
+        {
+          "first": 5232,
+          "kind": "label-peephole",
+          "last": 5247,
+          "profile": "pdp6-72",
+          "sample_family": "control",
+          "word": "364700002172"
+        }
+      ],
+      "code": 562,
+      "id": "define_peephole:5c7eeed753c257db/implicit",
+      "previous_status": "unobserved-template-context-review",
+      "template": "soja %0,%l1"
+    }
+  ],
+  "printer_cases": 488,
+  "profiles": [
+    {
+      "cases": 122,
+      "gdb_script_sha256": "295fdc5d64aef46de822cda3141083356c18d69a40264159b152375a78382d7d",
+      "label_relocations": 24,
+      "literal_relocations": 9,
+      "literal_words": 9,
+      "object_sha256": "fdbdd560b2fa11f348bd9589a508679c7b91476ee4edfbe7628d97d2c391cdcd",
+      "printer_sha256": "22fa9f080476f36b0f21612fc2026dc21f66cd0dbaf9072e18ef6e246802c2a2",
+      "profile": "base-71",
+      "seed_sha256": "723b1f7a13290e299525127e975a092114f80b56ffc55af25435c96be2c8f287"
+    },
+    {
+      "cases": 122,
+      "gdb_script_sha256": "a32243ff001fd025ad2860daa425b3a6c201e2bd302a0418dac75329af076a19",
+      "label_relocations": 24,
+      "literal_relocations": 9,
+      "literal_words": 9,
+      "object_sha256": "fdbdd560b2fa11f348bd9589a508679c7b91476ee4edfbe7628d97d2c391cdcd",
+      "printer_sha256": "22fa9f080476f36b0f21612fc2026dc21f66cd0dbaf9072e18ef6e246802c2a2",
+      "profile": "pdp6-71",
+      "seed_sha256": "723b1f7a13290e299525127e975a092114f80b56ffc55af25435c96be2c8f287"
+    },
+    {
+      "cases": 122,
+      "gdb_script_sha256": "1715346cd571897662a92bc6a533dc816224de54c4154c235ba5be5ff0c216ab",
+      "label_relocations": 24,
+      "literal_relocations": 9,
+      "literal_words": 9,
+      "object_sha256": "fdbdd560b2fa11f348bd9589a508679c7b91476ee4edfbe7628d97d2c391cdcd",
+      "printer_sha256": "22fa9f080476f36b0f21612fc2026dc21f66cd0dbaf9072e18ef6e246802c2a2",
+      "profile": "base-72",
+      "seed_sha256": "53608ac3014b4faf0039560ef563a1d1ae6200c03f87ce8b1471d6479d0b1f9e"
+    },
+    {
+      "cases": 122,
+      "gdb_script_sha256": "40f927bde0c2ffbf41a289874780b769efcb538849fad21ff17b1619fc7415bc",
+      "label_relocations": 24,
+      "literal_relocations": 9,
+      "literal_words": 9,
+      "object_sha256": "fdbdd560b2fa11f348bd9589a508679c7b91476ee4edfbe7628d97d2c391cdcd",
+      "printer_sha256": "22fa9f080476f36b0f21612fc2026dc21f66cd0dbaf9072e18ef6e246802c2a2",
+      "profile": "pdp6-72",
+      "seed_sha256": "53608ac3014b4faf0039560ef563a1d1ae6200c03f87ce8b1471d6479d0b1f9e"
+    }
+  ],
+  "reports": {
+    "control": {
+      "negative_controls": 3,
+      "probe_sha256": "8a2d46e37dd4f33086fd55a6d664fcf9e0927398f5b6a730d87dc2093cff0389",
+      "repeat_identical": true,
+      "samples": 5248,
+      "samples_sha256": "b2e913649a84208a71d3b6ee529f0807e1bd79fb991a5338aab9ca461ac0fa89",
+      "vectors_sha256": "dddabd8939a46bb5e718f9defd49fe5f33c6ac19d6effd7d039e72c069c8c3b0"
+    },
+    "stack": {
+      "negative_controls": 3,
+      "probe_sha256": "3275b3868be505a7a425e69486d85068ab02c7f861abfadb242f4ec59fcb27ee",
+      "repeat_identical": true,
+      "samples": 2560,
+      "samples_sha256": "898c3441a01d081d576f4aa81a67e79b75c91b5863b751d685c836aaca3c4f5a",
+      "vectors_sha256": "a5e5cd1a9a64f52e5d21f1167ac357f21ebdf556b6e833126c89e51bef463578"
+    }
+  },
+  "retained_source_drift": {
+    "DAIMOS/userland/Makefile": {
+      "commit": "21b1aea01695",
+      "current_sha256": "c0cf5c5de092de38451085fa4dce6bf6dfb029fa32c53841c8deed540a1bbeff",
+      "retained_sha256": "c535b2863ebfb3a872914f915a498bf4e167b91a2b65522318cd4036454ebc86"
+    },
+    "das/DAS.SIXMD": {
+      "current_sha256": "2bc497cd24840577b00982874c041bd312619205623522c63c6e8448d77661cc",
+      "retained_sha256": "d3c7bfaefa26a18145ae21c391ad86eac81035647f5aab33abe00a11967b49bf",
+      "snapshot": "/home/theseus/tmp/gcc-provenance-v229.3gdTz2aU/das-v8-preview-v229/DAS.SIXMD"
+    },
+    "das/Makefile": {
+      "current_sha256": "c924f2e852e19355aee2519e7148a7bae65a9635c12de557f093e60ce6c33338",
+      "retained_sha256": "8660ebe8dc32d8787ac274756154ee00f13182c3e0e3ecc3f952e258531d040b",
+      "snapshot": "/home/theseus/tmp/gcc-provenance-v229.3gdTz2aU/das-v8-preview-v229/Makefile"
+    },
+    "das/das.c": {
+      "current_sha256": "cc90b3ef3f7c098cb27bca18a5d5f6e3ab1057ac8d57617c3de1bd770ba0296a",
+      "retained_sha256": "174dec1890bb0124a7623a6f0b2f05cc354666a4daca3668d02a491306888fa6",
+      "snapshot": "/home/theseus/tmp/gcc-provenance-v229.3gdTz2aU/das-v8-preview-v229/das.c"
+    },
+    "das/das_native_runtime.h": {
+      "current_sha256": "1100aec451ad109d27d4a63566627b8d08d83d53d327c2da75cb8ae3fb1f9758",
+      "retained_sha256": "fd1c47bf6023807616e0e28bf380c2868c2903d344970814bce9c5acf62586c1",
+      "snapshot": "/home/theseus/tmp/gcc-provenance-v229.3gdTz2aU/das-v8-preview-v229/das_native_runtime.h"
+    }
+  },
+  "samples": 7808,
+  "schema": "gcc-pdp6-control-stack-v245",
+  "scope": "Selected control and conventional AC17 stack contexts; actual emitted instructions and local label/literal relocations, no arbitrary stack register, nested indirection, or full RTL recognition claim.",
+  "source_complete": false,
+  "source_sha256": {
+    "pdp10-testkit/misc/compat/test-aap-price-control-v1.c": "d346d62fd9dee020c5271583cd11b8b8df8468e4572b7179d798c2ce783e51f5",
+    "pdp10-testkit/misc/compat/test-aap-price-control-v210.c": "cfb7bde67b072a1d8dfb0b0799a6578c08ea9f05c851fed50d4b47e129f4c8d8",
+    "pdp10-testkit/misc/compat/test-aap-price-control-v245.c": "f8108e515d29e48a7a2ca8fbd0da7ffb9f10a495891e08eaf0b1b0c9e8916230",
+    "pdp10-testkit/misc/compat/test-aap-price-operands-v1.c": "6fc1966ecabce1e761e63069776703fc1a919fdf5a7e761f296fc7ec17b30d11",
+    "pdp10-testkit/misc/compat/test-aap-price-stack-v215.c": "e4547d472b7f62ed6e56432be580e23cd487131ec30ca586b58c0f4ac49e1447",
+    "pdp10-testkit/misc/compat/test-aap-price-stack-v245.c": "635818c55b7e653c354cf9f4c3ed01547e35efcbca4fa95bb2dffc561b5febe1",
+    "pdp10-testkit/tools/audit-gcc-pdp6-address-price-v209.py": "7a0957d50c781c47bd264c185437a552c02c975139e6451fd05f81d6c7bdcbf2",
+    "pdp10-testkit/tools/audit-gcc-pdp6-control-price-v210.py": "0b5378d997e1c309f434ad1fe0aa35279aeea79aec23ca71ff600cfafb39fdef",
+    "pdp10-testkit/tools/audit-gcc-pdp6-control-stack-v245.py": "ccc89abfa55f3c2ed163f26cb6cf2be0f5d062967b76358696b3a226481e39c9",
+    "pdp10-testkit/tools/audit-gcc-pdp6-stack-price-v215.py": "66e73dd6d15548ac5e7e2f17bc9a1679f3b0e3b1aa87aea4b948356b1c96424c",
+    "pdp10-testkit/tools/derive-pdp6-ea-price-v1.py": "c2224df47de7e4da7b229db8d03b4d67a10c7db38c0057bf6a7ad5dcd17a194a",
+    "pdp10-testkit/tools/derive-pdp6-transfer-price-v1.py": "135a6f7b01d4943d141798ebd96ec933eb305319dd97cb2379ac42d529d1d655",
+    "pdp10-testkit/tools/derive-pdp6-word-price-v1.py": "5c9420e6693206044fd308b17b1a3bbb7eb740d95a2ebe4a7d85eb9d001f91e4",
+    "pdp6/emu/apr.c": "9515d0821e00ff2fc5ec560a915db1bfc729dbceadffe60a24a554f164d839c3",
+    "pdp6/emu/args.h": "541b16637e023858fb264f5a561735ebe5b0d6cc8b8a3a4811dbe932458ecfc1",
+    "pdp6/emu/mem.c": "33ef439288ea69d022ca069ddf999787374a0e379fb4b5e155442e0e9df2a948",
+    "pdp6/emu/mmregs.h": "6802e6f9a0634c6de8f931cc001b8ac466885e8f5f08665734a1861afd3b8815",
+    "pdp6/emu/pdp6.h": "c25197307c0e442d4a769c7346e8975f87435fc5cb56303f34731b87972101ef",
+    "pdp6/emu/threading.c": "6e0c6878adaac44554f9594ed1eea4575afc77ab6bb1d2b7f451c3a6c7c7f423",
+    "pdp6/emu/threading.h": "6bd14e5458da579f4127f05c3eda3f7c3c6439138556818fead019061fa694fd",
+    "pdp6/emu/util.h": "3554c5c43e26b5b8cc38f957f32e75b0aadaa5cf624ad14e3532b644879378d5",
+    "pdp6/tools/args.h": "fe8dfa4c73425d1785cd6fa61362b1260c24e9d6010f14d89710889bfb2d2e11",
+    "pdp6/tools/pdp6bin.h": "a8d4f42e1cdd4f505122eb087b732d4fbeb882e62f8fdcea98b61c110ee05dbc",
+    "pdp6/tools/pdp6common.c": "eaf1eb21f752bb3a508678dfa234bf2e599aa380a6ed333a54a839bfe4f8eab0",
+    "pdp6/tools/pdp6common.h": "d5c6ccbabfd8e0285f11ce8d0e5568ddc1595a0cd9814edf9a3b6ab3b10ae4a2"
+  }
+}

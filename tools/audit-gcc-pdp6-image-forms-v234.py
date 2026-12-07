@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""Rebind exact linked words and bounded policies after MD length repair.
+
+Reassemble each distinct current root, check retained instruction/data
+provenance against the identical object words, and independently replay
+archive extraction, relocations and images. No guest timing extrapolation.
+"""
+import argparse
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import runpy
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[1]
+M = ROOT / 'manifests'
+F = runpy.run_path(str(ROOT/'tools/audit-gcc-pdp6-floating-rebind-v219.py'))
+O, T, V, D = (F[k] for k in ('O', 'T', 'V', 'D'))
+sha, require = F['sha'], F['require']
+PARENT = M/'PDP6-GCC-STATIC-LENGTH-FINAL-20261206-V233.json'
+
+
+def load(p):
+    return json.loads(p.read_text())
+
+
+def digest(x):
+    return hashlib.sha256(json.dumps(x, sort_keys=True, separators=(',', ':')).encode('ascii')).hexdigest()
+
+
+def counts(rows):
+    return Counter({tuple(f): n for f,n in rows})
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    for k in ('prefix','runtime-report','length-work','host-work','hooks','old-hooks','work','output'):
+        ap.add_argument('--'+k,type=Path,required=True)
+    ap.add_argument('--jobs',type=int,default=4)
+    a=ap.parse_args(); w=a.work; w.mkdir(); prior=load(PARENT)
+    require(sha(PARENT)=='598ee9d5c111d8e3e1282a366cf774f272d6b43a6c84198adde0303d60bd6d61','v233 anchor')
+    ancestry={PARENT.name:sha(PARENT)}
+    def bound(final,name):
+        f=M/final;q=M/name;require(sha(q)==load(f)['manifests'][name],'manifest '+name);ancestry[final]=sha(f);ancestry[name]=sha(q);return q
+    for n,h in prior['manifests'].items():require(sha(M/n)==h,'v233 report '+n);ancestry[n]=h
+    nat=load(bound('PDP6-GCC-RUNTIME-REBIND-FINAL-20261206-V226.json','PDP6-GCC-NATURAL-REBIND-20261206-V226.json'))
+    fp=load(bound('PDP6-GCC-RUNTIME-REBIND-FINAL-20261206-V226.json','PDP6-GCC-FLOATING-GRID-20261206-V226.json'))
+    hf=bound('PDP6-GCC-RUNTIME-REBIND-FINAL-20261206-V221.json','PDP6-GCC-HOST-REBIND-20261206-V221.json.gz')
+    host=json.load(gzip.open(hf,'rt'))
+    oldforms=load(bound('PDP6-GCC-FLOATING-JOIN-FINAL-20261206-V227.json','PDP6-GCC-FORM-REBIND-20261206-V227.json'))
+    hookref=load(bound('PDP6-GCC-RUNTIME-REBIND-FINAL-20261206-V226.json','PDP6-GCC-FORM-REBIND-20261206-V226.json'))
+    oldhookfile=bound('PDP6-GCC-NARROW-FLOAT-FINAL-20261206-V225.json','PDP6-GCC-NARROW-FLOAT-HOOKS-20261206-V225.json')
+    require(sha(a.hooks/'hooks-v116.json')==sha(a.old_hooks/'hooks-v116.json')==sha(oldhookfile),'hook outcomes')
+    runtime=load(a.runtime_report);require(runtime['parent_sha256']==sha(PARENT) and runtime['script_sha256']==sha(ROOT/'tools/recheck-gcc-pdp6-runtime-v234.py'),'runtime audit')
+    require(runtime['archive_sha256']==prior['archive_sha256'] and runtime['archive_members']==263 and runtime['changed_g3_objects']==0 and runtime['driver_selection']==prior['driver_selection'],'runtime identity')
+    lib=a.prefix/'lib/gcc-lib/pdp10-dec-none/3.2';bin=a.prefix/'bin';env=dict(os.environ,PDP10_PREFIX=str(a.prefix),TMPDIR=os.environ.get('TMPDIR') or str(Path.home()/'tmp'))
+    for n in ('DAS_SCRATCH','GCC_EXEC_PREFIX','COMPILER_PATH','LIBRARY_PATH','SIMH_PDP6'):env.pop(n,None)
+    def bind():
+        drift={}
+        for n,h in prior['source_sha256'].items():
+            c=sha(ROOT.parent/n)
+            if c==h:continue
+            d=prior['retained_source_drift'][n];require(d['retained_sha256']==h,'retained source '+n)
+            if 'snapshot' in d:require(sha(Path(d['snapshot']))==h,'snapshot '+n)
+            else:
+                repo,rel=n.split('/',1);blob=subprocess.check_output(['git','-C',ROOT.parent/repo,'show',d['commit']+':'+rel]);require(hashlib.sha256(blob).hexdigest()==h,'committed source '+n)
+            drift[n]=dict(d,current_sha256=c)
+        for n,h in prior['tools_sha256'].items():require(sha(bin/n)==h,'tool '+n)
+        for n,h in prior['archive_sha256'].items():require(sha(lib/n)==h,'archive '+n)
+        require(sha(lib/'cc1')==prior['driver_selection']['cc1'],'cc1');return drift
+    drift=bind();arcs={n:O['archive'](lib/n) for n in prior['archive_sha256']}
+    trace=a.host_work/'trace-v221';require(sha(trace)==host['trace_binary_sha256'],'trace binary')
+    def traced(p,r):
+        require(sha(p)==r['object_sha256'] and sha(p.with_suffix('.trace'))==r['trace_sha256'],'retained trace identity '+str(p))
+        obj=O['object_data'](O['words'](p));k,rewrite=T['trace'](p.with_suffix('.trace'),obj['text']+obj['data'])
+        require(rewrite==r['rewrites'] and 'I' not in k[len(obj['text']):],'retained trace classes')
+        return obj,k[:len(obj['text'])]
+    rt={};linked=Counter()
+    for i,r in enumerate(host['runtime_rows']):
+        key=r['archive'],r['offset'];obj,k=traced(a.host_work/'runtime'/('%03d.dobj'%i),r)
+        require(obj==arcs[key[0]]['members'][key[1]],'archive object mismatch '+str(key));rt[key]=(obj,k);linked.update(F['form_counts'](obj,k,obj['text'],False))
+    require(len(rt)==263,'runtime domain');print('PASS 263 exact runtime word/trace bindings',flush=True)
+    # The v233 plain replays are independently captured without -dp.
+    plain={r['cell']:r for r in load(M/'PDP6-GCC-STATIC-LENGTH-PLAIN-20261206-V233.json')};require(len(plain)==len(nat['rows'])==924,'natural domain')
+    srcs={};cells={}
+    for r in nat['rows']:
+        n=r['cell'];d=a.length_work/'plain-v233'/n;art=Path(r['prior_artifact']);q=plain[n]
+        require(q['identical'] and sha(d/'oracle.c')==r['source_sha256']==q['source_sha256'] and sha(d/'oracle.s')==r['assembly_sha256']==q['assembly_sha256'],'current source/assembly '+n)
+        for fn,key in (('oracle.dobj','object_sha256'),('guest.dxr','image_sha256'),('guest.map','map_sha256'),('aap.log','aap_log_sha256'),('simh.log','simh_log_sha256')):require(sha(art/fn)==r[key],'retained artifact '+n+' '+fn)
+        key=r['assembly_sha256'],r['object_sha256'];srcs[key]=d/'oracle.s';cells[n]=(r,art,key)
+    for n in ('crt0-upstream-v1.s','abort-v1.s'):
+        src=ROOT/'support'/n;rows=[r for r in host['natural_objects'] if r['assembly_sha256']==sha(src)];require(len(rows)==1,'startup identity');srcs[(sha(src),rows[0]['object_sha256'])]=src
+    require(len(srcs)==len(host['natural_objects'])==669,'distinct root domain');(w/'natural').mkdir()
+    def rootjob(item):
+        i,r=item;key=r['assembly_sha256'],r['object_sha256'];src=srcs[key];out=w/'natural'/('%04d.dobj'%i)
+        subprocess.run([bin/'das','-B','-F','-C','-o',out,src],env=env,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE,timeout=60)
+        require(sha(out)==key[1],'current root changed '+str(src));obj,k=traced(a.host_work/'natural'/out.name,r)
+        require(obj==O['object_data'](O['words'](out)),'root words');return key,(obj,k)
+    with ThreadPoolExecutor(max_workers=a.jobs) as ex:nd=dict(ex.map(rootjob,enumerate(host['natural_objects'])))
+    start=[next(nd[k] for k in nd if k[0]==sha(ROOT/'support'/n)) for n in ('crt0-upstream-v1.s','abort-v1.s')]
+    def replay(roots,names,art,known,old):
+        objs,selected,defs=O['resolve']([x[0] for x in roots],{n:arcs[n] for n in names})
+        tw,dw,bw,addr,image=O['replay_image'](objs,defs,0o1000)
+        want=[D['sixbit']('DXR2  ')&~D['MASK'],D['halves'](tw+dw,bw),D['halves'](tw,D['sixbit']('TX2   ')>>18),*image,*([0]*((tw+dw+35)//36))]
+        require(list(O['words'](art/'guest.dxr'))==want and sha(art/'guest.dxr')==known['image_sha256']==old['image_sha256'],'image replay '+str(art))
+        require(addr=={s:int(v,8) for s,v in (l.split() for l in (art/'guest.map').read_text().splitlines())} and sha(art/'guest.map')==known['map_sha256']==old['map_sha256'],'map replay '+str(art))
+        require(O['replay_entry'](objs,addr,0o1000,tw+dw)==0o1000 and [list(x) for x in selected]==known['selected']==old['selected'],'entry or archive extraction')
+        kinds=[x[1] for x in roots]+[rt[k][1] for k in selected];pos=0;forms=Counter()
+        for obj,k in zip(objs,kinds):forms.update(F['form_counts'](obj,k,image[pos:pos+len(k)],True));pos+=len(k)
+        require(pos==tw and forms==counts(old['forms']),'linked form mismatch '+str(art))
+        return forms,dict(image_sha256=known['image_sha256'],map_sha256=known['map_sha256'],selected=known['selected'],forms_sha256=digest(F['pairs'](forms)),linked_words=[tw,dw,bw])
+    def naturaljob(old):
+        r,art,key=cells[old['cell']];raw='raw72/' if r['bits']==72 else '';names=[raw+'freestanding/libp10c-v2.a',('pdp6/' if r['arch']=='pdp6' else '')+raw+'libgcc.a'];forms,row=replay([start[0],nd[key],start[1]],names,art,r,old)
+        return forms,dict(cell=r['cell'],object_sha256=key[1],assembly_sha256=key[0],aap_log_sha256=r['aap_log_sha256'],simh_log_sha256=r['simh_log_sha256'],**row)
+    with ThreadPoolExecutor(max_workers=a.jobs) as ex:natural=list(ex.map(naturaljob,host['natural_rows']))
+    for forms,_ in natural:linked.update(forms)
+    print('PASS 669 distinct roots; 924 exact linked image/map and form replays',flush=True)
+    # The corrected v233 FP replay covers 300 TUs. Reassemble all 426
+    # actual roots in their historical -c mode, including startup roots.
+    fpplain={(r['group'],r['cell']):r for r in load(M/'PDP6-GCC-STATIC-LENGTH-FLOATING-20261206-V233.json')};frefs={(r['group'],r['cell']):r for r in fp['rows']};require(len(frefs)==len(fpplain)==126,'floating domain')
+    comp=Path.home()/'tmp/gcc-frame-v220.5RpypukQ/gcc-pdp6-composed-cost-v115.zi_7am_r';fold=Path.home()/'tmp/gcc-pdp6-fold-exec-v77.8ypu37me';(w/'floating').mkdir()
+    def fpjob(item):
+        i,old=item;key=old['group'],old['cell'];r=frefs[key];q=fpplain[key];require(q['identical'],'floating translation mismatch')
+        art=(comp if key[0]=='composed' else fold)/key[1];crt=comp/'crt-v115.s' if key[0]=='composed' else ROOT/'support/crt0-upstream-v1.s';d=w/'floating'/('%03d'%i);d.mkdir();roots=[]
+        refs=sorted((art/'aap').glob('p10run-*.dobj'));require(len(refs)==len(old['roots'])==len(r['roots']),'FP roots')
+        compiled={v['name']:v for v in q['compiled']};require(len(compiled)==len(r['compiled']),'FP TUs')
+        for j,(ref,ro) in enumerate(zip(refs,old['roots'])):
+            stem=ref.name.split('-',2)[2][:-5];src=crt if j==0 else a.length_work/'floating-r2-v233'/key[0]/key[1]/(stem+'.s')
+            require(sha(src)==ro['assembly_sha256'] and sha(ref)==ro['object_sha256'],'FP root identity '+str(src))
+            if j:require(compiled[stem+'.c']['assembly_sha256']==sha(src),'current FP TU')
+            out=d/('%02d.dobj'%j);subprocess.run([bin/'das','-c','-o',out,src],env=env,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE,timeout=60)
+            require(sha(out)==ro['object_sha256'],'FP object changed');roots.append(traced(a.host_work/'floating'/d.name/out.name,ro))
+        for backend,b in r['reports'].items():
+            rd=art/backend;require(sha(rd/'guest.report.txt')==b['report_sha256'] and 'result=PASS\n' in (rd/'guest.report.txt').read_text(),'FP guest report');require(sha(rd/'guest.dxr')==b['image_sha256']==r['image_sha256'] and sha(rd/'guest.map')==b['map_sha256']==r['map_sha256'],'FP paired guest')
+        names=[('pdp6/' if r['arch']=='pdp6' else '')+('raw72/' if r['bits']==72 else '')+'libgcc.a'];forms,row=replay(roots,names,art/'aap',r,old)
+        return forms,dict(group=key[0],cell=key[1],root_count=len(roots),reports=r['reports'],**row)
+    with ThreadPoolExecutor(max_workers=a.jobs) as ex:floating=list(ex.map(fpjob,enumerate(host['floating_rows'])))
+    for forms,_ in floating:linked.update(forms)
+    require(sum(r['root_count'] for _,r in floating)==426 and linked==counts(host['forms']),'linked/runtime corpus')
+    print('PASS 426 FP roots; 126 exact FP image/map/form replays',flush=True)
+    hookrows=[];unlinked=Counter();href={r['cell']:r for r in hookref['hook_rows']};(w/'hooks').mkdir()
+    for r in load(a.hooks/'hooks-v116.json'):
+        n='%s-%s-%s-%d'%(r['arch'],r['tune'],r['opt'],r['bits']);src=a.hooks/n/'natural-v116.s';require(sha(src)==sha(a.old_hooks/n/src.name),'hook assembly '+n)
+        if r['arch']=='ka10':continue
+        old=href[n];d=w/'hooks'/n;d.mkdir();obj=d/'natural-v116.dobj';log=d/'trace.log';require(sha(src)==old['assembly_sha256'],'hook assembly binding')
+        subprocess.run([bin/'das','-c','-o',obj,src],env=env,check=True,timeout=60);require(sha(obj)==old['object_sha256'],'hook object')
+        with log.open('wb') as out:subprocess.run([trace,'-c','-o',obj,src],env=env,stdout=out,stderr=subprocess.STDOUT,check=True,timeout=60)
+        require(sha(obj)==old['object_sha256'] and sha(log)==old['trace_sha256'],'hook trace')
+        o=O['object_data'](O['words'](obj));ks,_=T['trace'](log,o['text']+o['data']);require('I' not in ks[len(o['text']):],'hook code in DATA')
+        rels={off for sec,typ,target,off,sym,add in o['relocs'] if sec==1};fs=Counter(V['classify'](word,i in rels,False) for i,(word,k) in enumerate(zip(o['text'],ks)) if k=='I');require(fs==counts(old['forms']),'hook forms');unlinked.update(fs);hookrows.append(old)
+    require(len(hookrows)==14,'hook domain');ledger={tuple(r['form']):r for r in oldforms['forms']};require(len(ledger)==2254 and set(ledger)==set(linked)|set(unlinked),'ledger domain')
+    for f,r in ledger.items():require(r['linked_and_runtime_instances']==linked[f] and r['hook_unlinked_instances']==unlinked[f] and not r['status'].startswith('pending'),'bounded policy identity '+str(f))
+    require(bind()==drift,'source change during replay');result=dict(schema='gcc-pdp6-image-forms-v234',parent_sha256=sha(PARENT),manifest_sha256=ancestry,cc1_sha256=sha(lib/'cc1'),runtime_report_sha256=sha(a.runtime_report),script_sha256=sha(Path(__file__)),retained_source_drift=drift,trace_binary_sha256=sha(trace),runtime_members=263,natural_roots=len(nd),natural=[r for _,r in natural],floating=[r for _,r in floating],hook_rows=hookrows,hook_results_sha256=sha(a.hooks/'hooks-v116.json'),forms=oldforms['forms'],policies=oldforms['policies'],counts=oldforms['counts'],new_guest_runs=0,source_complete=False,deployment_ready=False)
+    with a.output.open('x',encoding='ascii') as f:json.dump(result,f,indent=2,sort_keys=True);f.write('\n')
+    print('PASS 2254 current bounded forms; 14 exact hook objects',flush=True)
+
+
+if __name__=='__main__':main()
