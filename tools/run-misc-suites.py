@@ -51,8 +51,8 @@ def run_selected(test_id, allow_manual=False):
     require two explicit choices: the exact ID and --manual.  Do not
     silently reproduce group setup for DAS or independent tools: those
     suites prepare their sources/images before running any child.  The
-    manual DAS native-build root is self-contained and prepares its own
-    phase images, so it is safe to select individually.
+    current DAS native-overlay root is self-contained, so it is safe
+    to select individually.
     """
     matches = [row for row in registered_rows() if row["id"] == test_id]
     if len(matches) != 1:
@@ -66,7 +66,7 @@ def run_selected(test_id, allow_manual=False):
     if row["enabled"] == "manual" and not allow_manual:
         raise SystemExit("manual test requires explicit --manual: " + test_id)
     if row["group"] in ("das", "tools") and not (
-            test_id == "das-build-das-native" and row["enabled"] == "manual"):
+            test_id == "das-build-das-native-overlay-v327"):
         raise SystemExit("test requires suite preparation; use its named "
                          "suite instead: " + test_id)
     if row["runner"] not in ("sh", "python3"):

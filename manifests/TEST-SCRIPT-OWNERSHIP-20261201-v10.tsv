@@ -2,9 +2,7 @@ path	disposition	owner	reason
 misc/compat/test-s6rec-utf9-v1.py	delegated	misc/tools/cases/s6rec-utf9-v3.sh	UTF-9 converter check owned by independent tools registry case
 misc/compat/test-utf9-file-v1.py	delegated	misc/tools/cases/utf9-file-v3.sh	UTF-9 converter check owned by independent tools registry case
 misc/compat/test-utf9-s6rec-v1.py	delegated	misc/tools/cases/utf9-s6rec-v3.sh	UTF-9 converter check owned by independent tools registry case
-misc/das/check-das-native-chain.py	delegated	misc/das/build-das-native-phases.sh	DAS phase/format checker consumes owning assembly fixture
-misc/das/check-das-native-comments-asm.py	delegated	misc/das/build-das-native-phases.sh	DAS phase/format checker consumes owning assembly fixture
-misc/das/check-das-native-phases.py	delegated	misc/das/build-das-native-phases.sh	DAS phase/format checker consumes owning assembly fixture
+misc/das/check-das-native-chain.py	module-helper	tools/rebase-gcc-pdp6-das-encoding-v144.py	Historical G3 native-image parser retained for hash-bound replay; no live phase-chain test
 misc/das/check-dxr-block-expr.sh	delegated	misc/das/run-das-fast-tests.sh	DAS phase/format checker consumes owning assembly fixture
 misc/das/check-dxr-c-comments.sh	delegated	misc/das/run-das-fast-tests.sh	DAS phase/format checker consumes owning assembly fixture
 misc/das/check-dxr-conditional-rept-errors.sh	delegated	misc/das/run-das-fast-tests.sh	DAS phase/format checker consumes owning assembly fixture
