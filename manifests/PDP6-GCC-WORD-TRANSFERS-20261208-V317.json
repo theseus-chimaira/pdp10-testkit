@@ -1,0 +1,104 @@
+{
+  "cc1_sha256": "61203e355aae2fe34b1d137d675de0dc5370b1d20ac2b24f9f9d448330ba1c3d",
+  "cost_rebind_complete": false,
+  "default_length_deltas": 0,
+  "deployment_ready": false,
+  "dynamic_bounded_pass": 64,
+  "dynamic_failed_or_suspect": 4,
+  "dynamic_untested_in_bounded_ledger": 53,
+  "fresh_model_runs": 352,
+  "negative_guest_groups": 18,
+  "negative_model_runs": 36,
+  "obligations": [
+    {
+      "codes": [
+        106
+      ],
+      "id": "dynamic:define_insn:*movsi_cdi_subreg_0_0",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        107
+      ],
+      "id": "dynamic:define_insn:*movsi_cdi_subreg_0_4",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        108
+      ],
+      "id": "dynamic:define_insn:*movsi_cdi_subreg_8_0",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        109
+      ],
+      "id": "dynamic:define_insn:*movsi_cdi_subreg_8_4",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        110
+      ],
+      "id": "dynamic:define_insn:*movsi_from_cdi_subreg_0_0",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        111
+      ],
+      "id": "dynamic:define_insn:*movsi_from_cdi_subreg_0_4",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        112
+      ],
+      "id": "dynamic:define_insn:*movsi_from_cdi_subreg_8_0",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        113
+      ],
+      "id": "dynamic:define_insn:*movsi_from_cdi_subreg_8_4",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        128
+      ],
+      "id": "dynamic:define_insn:*movdf_notKI10up",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    }
+  ],
+  "original_queue_sha256": "fba5125e214200571b6fa5b9208f1b1498a5586d337c3dbcecf41bb3b50d7c45",
+  "original_v300_run_complete": false,
+  "parent_sha256": "289f03774531474860003920ec43a8d5b78411e169ca26df4f8fb7fde3ab7de7",
+  "positive_checks": 1896,
+  "positive_guest_groups": 158,
+  "printer_cases": 316,
+  "private_work": "/home/theseus/tmp/gcc-pdp6-word-transfers-v317.GHISEVuD",
+  "rejects": 0,
+  "removed_obsolete_files": 23,
+  "reports": {
+    "words-r2-v317.json": "4cc3be4883d34465c2552c3697e3d8835adb34df1d73b375a9fe7c89b2a3d48d"
+  },
+  "schema": "gcc-pdp6-word-transfers-v317",
+  "scope": "nested CDI/DI/SI scalar moves in all four words, register aliases, direct symbol memory; DF pair copies including overlap, direct loads/stores and zero loads/stores; no FP arithmetic or indexed pair-load qualification",
+  "scripts": {
+    "tools/test-gcc-pdp6-word-transfers-v317.py": "c8e806589d67acb0ae3e76a057fbdaaaefd90327ba1048d53b339bc9fdd733dd"
+  },
+  "source_complete": false
+}

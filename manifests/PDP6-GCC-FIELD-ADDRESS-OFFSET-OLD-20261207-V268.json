@@ -1,0 +1,116 @@
+{
+  "cases": 0,
+  "cc1_sha256": "b33f4149d2bc367a1e4bfc7ae505a163db8c90c161c9d2cecf590c389a3920d2",
+  "deployment_ready": false,
+  "deviations": 0,
+  "errors": [
+    {
+      "error": "Command '['gdb', '-nx', '-batch', '-x', 'probe.gdb', PosixPath('/home/theseus/tmp/gcc-mem-subreg-v267.zdKYqcjq/prefix-r3-v267/lib/gcc-lib/pdp10-dec-none/3.2/cc1')]' returned non-zero exit status 1.",
+      "profile": "('base', 71)"
+    },
+    {
+      "error": "Command '['gdb', '-nx', '-batch', '-x', 'probe.gdb', PosixPath('/home/theseus/tmp/gcc-mem-subreg-v267.zdKYqcjq/prefix-r3-v267/lib/gcc-lib/pdp10-dec-none/3.2/cc1')]' returned non-zero exit status 1.",
+      "profile": "('base', 72)"
+    },
+    {
+      "error": "Command '['gdb', '-nx', '-batch', '-x', 'probe.gdb', PosixPath('/home/theseus/tmp/gcc-mem-subreg-v267.zdKYqcjq/prefix-r3-v267/lib/gcc-lib/pdp10-dec-none/3.2/cc1')]' returned non-zero exit status 1.",
+      "profile": "('pdp6', 71)"
+    },
+    {
+      "error": "Command '['gdb', '-nx', '-batch', '-x', 'probe.gdb', PosixPath('/home/theseus/tmp/gcc-mem-subreg-v267.zdKYqcjq/prefix-r3-v267/lib/gcc-lib/pdp10-dec-none/3.2/cc1')]' returned non-zero exit status 1.",
+      "profile": "('pdp6', 72)"
+    }
+  ],
+  "operation": "offset",
+  "parent_sha256": "c0ad23e2b9604ddf174f1f2ab6fe7868fa96cb53478ae81bc2ce40e30fb3535b",
+  "profiles": [],
+  "rows": [
+    {
+      "mode": "QI",
+      "n": 9,
+      "op": "offset",
+      "pos": 0,
+      "volatile": 0
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "op": "offset",
+      "pos": 0,
+      "volatile": 1
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "op": "offset",
+      "pos": 9,
+      "volatile": 0
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "op": "offset",
+      "pos": 9,
+      "volatile": 1
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "op": "offset",
+      "pos": 18,
+      "volatile": 0
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "op": "offset",
+      "pos": 18,
+      "volatile": 1
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "op": "offset",
+      "pos": 27,
+      "volatile": 0
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "op": "offset",
+      "pos": 27,
+      "volatile": 1
+    },
+    {
+      "mode": "HI",
+      "n": 18,
+      "op": "offset",
+      "pos": 0,
+      "volatile": 0
+    },
+    {
+      "mode": "HI",
+      "n": 18,
+      "op": "offset",
+      "pos": 0,
+      "volatile": 1
+    },
+    {
+      "mode": "HI",
+      "n": 18,
+      "op": "offset",
+      "pos": 18,
+      "volatile": 0
+    },
+    {
+      "mode": "HI",
+      "n": 18,
+      "op": "offset",
+      "pos": 18,
+      "volatile": 1
+    }
+  ],
+  "schema": "gcc-pdp6-field-address-shape-v268",
+  "script_sha256": "2e50692409c5ae8dcb2792e856b35cd11a625bcda1b4c11195766b0bd93320db",
+  "source_complete": false
+}

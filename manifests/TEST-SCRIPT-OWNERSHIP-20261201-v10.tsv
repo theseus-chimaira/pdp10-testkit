@@ -157,3 +157,14 @@ tools/gcc-pdp6-derived-trace-v207.gdb.py	delegated	tools/audit-gcc-pdp6-derived-
 tools/gcc-pdp6-scalar-trace-v177.gdb.py	delegated	tools/audit-gcc-pdp6-scalar-provenance-v177.py	GDB scalar provenance observer sourced by registered audit
 tools/gcc-pdp6-scalar-trace-v206.gdb.py	delegated	tools/audit-gcc-pdp6-scalar-provenance-v206.py	GDB scalar declaration observer sourced by registered audit
 tools/gen-packed-wide-field-v203.py	delegated	tools/test-gcc-pdp6-packed-wide-v203.py	Versioned wide-field oracle generator checked by registered regression
+tools/audit-gcc-pdp6-subreg-producer-v264.py	delegated	tools/audit-gcc-pdp6-loadhi-subreg-final-v264.py	Historical replay dependency: original script identity or imported helper is consumed by the named owner
+tools/audit-gcc-pdp6-subreg-reprint-v266.py	delegated	tools/audit-gcc-pdp6-subreg-spill-final-v266.py	Historical replay dependency: original script identity or imported helper is consumed by the named owner
+tools/test-gcc-pdp6-halfword-loop-collect-v262.py	delegated	tools/audit-gcc-pdp6-loadhi-subreg-final-v264.py	Historical replay dependency: original script identity or imported helper is consumed by the named owner
+tools/test-gcc-pdp6-loadhi-context-r2-v263.py	module-helper	tools/test-gcc-pdp6-addition-v313.py	Historical replay dependency: original script identity or imported helper is consumed by the named owner
+tools/test-gcc-pdp6-loadhi-stack-r2-v263.py	delegated	tools/audit-gcc-pdp6-loadhi-final-v263.py	Historical replay dependency: original script identity or imported helper is consumed by the named owner
+tools/test-gcc-pdp6-loadhi-stack-v263.py	delegated	tools/audit-gcc-pdp6-loadhi-final-v263.py	Historical replay dependency: original script identity or imported helper is consumed by the named owner
+tools/test-gcc-pdp6-spilled-word-fields-v266.py	delegated	tools/audit-gcc-pdp6-subreg-spill-final-v266.py	Historical replay dependency: original script identity or imported helper is consumed by the named owner
+tools/test-gcc-pdp6-subreg-expand-v265.py	delegated	tools/audit-gcc-pdp6-subreg-repair-final-v265.py	Historical replay dependency: original script identity or imported helper is consumed by the named owner
+tools/test-gcc-pdp6-subreg-other-expand-v266.py	delegated	tools/audit-gcc-pdp6-subreg-spill-final-v266.py	Historical replay dependency: original script identity or imported helper is consumed by the named owner
+tools/test-gcc-pdp6-subreg-pressure-v266.py	delegated	tools/audit-gcc-pdp6-subreg-spill-final-v266.py	Historical replay dependency: original script identity or imported helper is consumed by the named owner
+tools/test-gcc-pdp6-subreg-strict-v264.py	delegated	tools/audit-gcc-pdp6-loadhi-subreg-final-v264.py	Historical replay dependency: original script identity or imported helper is consumed by the named owner

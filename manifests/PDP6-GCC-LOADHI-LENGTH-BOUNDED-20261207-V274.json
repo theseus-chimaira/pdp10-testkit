@@ -1,0 +1,421 @@
+{
+  "bounded_dynamic_reviews": [
+    {
+      "current_code": 76,
+      "global_qualification_complete": false,
+      "original_body_sha256": "d22ad6ea8464bd77e2ae285efb39b83e482e9c44a1ed22724d164477221c5a32",
+      "original_code": 76,
+      "original_id": "define_insn:*loadhi",
+      "residual": [
+        "native I=1 target addressing and fast-memory alias access requests",
+        "ordered native PRE_INC and indirect-slot execution requests",
+        "per-context execution timing and full producer rebind"
+      ],
+      "static_length_complete_in_tested_domain": true,
+      "status": "reviewed-bounded-v274",
+      "supported_scope": "local unsigned HI loads; strict register, core/stack pointer slot and canonical symbolic constants; native PRE_INC and indirect slot length/printer only"
+    },
+    {
+      "current_code": 77,
+      "global_qualification_complete": false,
+      "original_body_sha256": "d22ad6ea8464bd77e2ae285efb39b83e482e9c44a1ed22724d164477221c5a32",
+      "original_code": 77,
+      "original_id": "define_insn:*zloadhi",
+      "residual": [
+        "native I=1 target addressing and fast-memory alias access requests",
+        "ordered native PRE_INC and indirect-slot execution requests",
+        "per-context execution timing and full producer rebind"
+      ],
+      "static_length_complete_in_tested_domain": true,
+      "status": "reviewed-bounded-v274",
+      "supported_scope": "local unsigned HI loads; strict register, core/stack pointer slot and canonical symbolic constants; native PRE_INC and indirect slot length/printer only"
+    }
+  ],
+  "candidate_prefix": "/home/theseus/tmp/gcc-loadhi-length-v274.pyYDqRug/prefix-v274",
+  "cc1_sha256": "dfe7116b37860c394727d50fe5361406ae7dd358f953c8858519ddf8dc52daae",
+  "compiled_table_rows": 625,
+  "dependency_scoped_rebind_pending": true,
+  "deployment_ready": false,
+  "fresh_guest_runs": 0,
+  "generated": {
+    "insn-attrtab.c": "bf182498ea209cdd971d922c56f26b867788f945a454950b8dc95a705c1977e5",
+    "insn-emit.c": "c8c66af9ae102436de6d26a875512c82b61c1e55153dea8f3d62269b7172c610",
+    "insn-extract.c": "a8a865b745e86fb79c2f83ed5cda8d7a61f00223264de9c4b03421133a648223",
+    "insn-opinit.c": "66db7f89660976ceaf095f8d7252accf672ef55f2ed5d43cad6152653cfb4da5",
+    "insn-output.c": "1a45e714f49928e89638dcac0ac1034d71b2b014d5aeafbcc1100d26327bc038",
+    "insn-peep.c": "8290027044cd5a92dde48fa1368e5374cf38b2483874641dcd7531b24923b8b6",
+    "insn-recog.c": "d31361d527ea13bd072fae501a478a9599dc6c8dc78024f89a41bc4ae5b520c5"
+  },
+  "generated_changes": [
+    "insn-attrtab.c",
+    "insn-extract.c",
+    "insn-output.c"
+  ],
+  "invalid_historical_stack_cases": 32,
+  "length_reports": {
+    "native-address-v274": {
+      "cases": 96,
+      "deviations": 0
+    },
+    "new-v274": {
+      "cases": 576,
+      "deviations": 0
+    },
+    "old-v274": {
+      "cases": 576,
+      "deviations": 336
+    }
+  },
+  "natural": {
+    "gcc-native-narrow-index-v61a": 16,
+    "gcc-pdp6-halfword-signed-pointer-v262": 16,
+    "gcc-pdp6-narrow-pointer-v260": 16
+  },
+  "negative_guest_runs": 160,
+  "old_cc1_sha256": "c4ceb60739b7cb309d9d3d13362259c7927cacd1916be34300f594373e76c93b",
+  "old_execution_guest_runs": 1432,
+  "old_length_deviations": 336,
+  "original_dynamic_context_not_yet_reviewed": 119,
+  "original_dynamic_context_queue": 121,
+  "original_dynamic_full_qualification_pending": true,
+  "original_dynamic_inventory_sha256": "7dcb4d48f0d09a0293ea63c8f4298cb4bc963ab977b5ea48cad9bb8a9944b8a2",
+  "original_lowering_roots_pending": 104,
+  "parent_sha256": "c4d0536b94875116691e6c3a9a2ad748b8810213faa02cbf8e8a239b0091fc10",
+  "private_work": "/home/theseus/tmp/gcc-loadhi-length-v274.pyYDqRug",
+  "qualification_complete": false,
+  "qualified_compiler_sha256": "05c90a3705e0bdbd63c1807b64fb9b0f06f4f0a4e0733fd4345a03333b971009",
+  "report_sha256": {
+    "gcc-native-narrow-index-v61a-v274.json": "593bcfd513fdd53b12289eac649827ae719d9238194fa56cb57d11d55705485b",
+    "gcc-pdp6-halfword-signed-pointer-v262-v274.json": "e15ab9a72770d8e46f12dbaca0422424f9c07c61bf04a7737c7be2bdd836bdda",
+    "gcc-pdp6-narrow-pointer-v260-v274.json": "a8a577be50713a0374d792265e798284ce44ca35905783f38802d57f6532cb82",
+    "native-address-v274.json": "87e9497f2c2b75d10d4b0af2c145c927afa144ebecb42bf9e07cb97758d1f5a2",
+    "new-v274.json": "8d7be0676c44dcf708ad4bfe5c7f21c12a7776e3ba233a98c9d942502ad9079b",
+    "old-v274.json": "6b17240442a1ef6bd989b8a162fd4997af46d5795abe71ffe7ff1fbdfc102b0f",
+    "reprint-v274.json": "5a0d3f9810e07d3137a4fe00de1d98d67289f5ab4f04108db4b90816c1da2d42"
+  },
+  "reprinted_cases": 2032,
+  "retained_cost_images": [
+    {
+      "cell": "71-base-O0",
+      "image_sha256": "080933de7768372ee3f08951b4d90ff49e0e87991be72bf54797216f7c5f5db1",
+      "measurement": {
+        "bss": 9,
+        "data": 0,
+        "intervals": 23730,
+        "linked_bss": 522,
+        "linked_initialized": 1029,
+        "log_sha256": "c46dc48f779a6c3c207963482041814fd7e9440509d1c7be4fbde988b447f135",
+        "model": "33c65aac396d2b00949e34906201e53764a90eca5f1edbf8d2542101bd367593",
+        "stack_capacity": 512,
+        "stack_peak": 68,
+        "text": 1021,
+        "ticks": 187663941
+      }
+    },
+    {
+      "cell": "71-base-O1",
+      "image_sha256": "3e9e03708be339d8bb586a5e58ab7d82c883df5f8380cfcf08325bcac1389f2a",
+      "measurement": {
+        "bss": 9,
+        "data": 0,
+        "intervals": 16965,
+        "linked_bss": 522,
+        "linked_initialized": 779,
+        "log_sha256": "38f877579c208a03896c213c18d028ee53cd2061c6678ac54741d759dbbc1e87",
+        "model": "33c65aac396d2b00949e34906201e53764a90eca5f1edbf8d2542101bd367593",
+        "stack_capacity": 512,
+        "stack_peak": 30,
+        "text": 771,
+        "ticks": 119261854
+      }
+    },
+    {
+      "cell": "71-base-O2",
+      "image_sha256": "3c4d00c587cf46c81e6ab0a52cb44debc319f3ad33f792171e3998859a8920c8",
+      "measurement": {
+        "bss": 9,
+        "data": 0,
+        "intervals": 16381,
+        "linked_bss": 522,
+        "linked_initialized": 774,
+        "log_sha256": "9fd464a2ec12300ca0d0ffebcc56b4d76953402957e825c5ee921c6e793d2041",
+        "model": "33c65aac396d2b00949e34906201e53764a90eca5f1edbf8d2542101bd367593",
+        "stack_capacity": 512,
+        "stack_peak": 34,
+        "text": 766,
+        "ticks": 117782830
+      }
+    },
+    {
+      "cell": "71-base-Os",
+      "image_sha256": "592a7c1817c80e65a149e45554bc6f873fdc53941bdc172900f158beca19244c",
+      "measurement": {
+        "bss": 9,
+        "data": 0,
+        "intervals": 16532,
+        "linked_bss": 522,
+        "linked_initialized": 772,
+        "log_sha256": "852de8a70f30db75aaf9262aa09a8ea3cd1d844709adab1663cfbadf90408044",
+        "model": "33c65aac396d2b00949e34906201e53764a90eca5f1edbf8d2542101bd367593",
+        "stack_capacity": 512,
+        "stack_peak": 31,
+        "text": 764,
+        "ticks": 117823725
+      }
+    },
+    {
+      "cell": "71-pdp6-O0",
+      "image_sha256": "080933de7768372ee3f08951b4d90ff49e0e87991be72bf54797216f7c5f5db1",
+      "measurement": {
+        "bss": 9,
+        "data": 0,
+        "intervals": 23730,
+        "linked_bss": 522,
+        "linked_initialized": 1029,
+        "log_sha256": "c46dc48f779a6c3c207963482041814fd7e9440509d1c7be4fbde988b447f135",
+        "model": "33c65aac396d2b00949e34906201e53764a90eca5f1edbf8d2542101bd367593",
+        "stack_capacity": 512,
+        "stack_peak": 68,
+        "text": 1021,
+        "ticks": 187663941
+      }
+    },
+    {
+      "cell": "71-pdp6-O1",
+      "image_sha256": "3e9e03708be339d8bb586a5e58ab7d82c883df5f8380cfcf08325bcac1389f2a",
+      "measurement": {
+        "bss": 9,
+        "data": 0,
+        "intervals": 16965,
+        "linked_bss": 522,
+        "linked_initialized": 779,
+        "log_sha256": "38f877579c208a03896c213c18d028ee53cd2061c6678ac54741d759dbbc1e87",
+        "model": "33c65aac396d2b00949e34906201e53764a90eca5f1edbf8d2542101bd367593",
+        "stack_capacity": 512,
+        "stack_peak": 30,
+        "text": 771,
+        "ticks": 119261854
+      }
+    },
+    {
+      "cell": "71-pdp6-O2",
+      "image_sha256": "c895327f7bd6de896d3bba60e4997deff32ded3e1bf81bba4ab97b106328b451",
+      "measurement": {
+        "bss": 9,
+        "data": 0,
+        "intervals": 16411,
+        "linked_bss": 522,
+        "linked_initialized": 777,
+        "log_sha256": "9f2d9b44a8ee7901ef43830e77f38228e938759a328647cb675c3f91cf5a16f0",
+        "model": "33c65aac396d2b00949e34906201e53764a90eca5f1edbf8d2542101bd367593",
+        "stack_capacity": 512,
+        "stack_peak": 34,
+        "text": 769,
+        "ticks": 117922760
+      }
+    },
+    {
+      "cell": "71-pdp6-Os",
+      "image_sha256": "592a7c1817c80e65a149e45554bc6f873fdc53941bdc172900f158beca19244c",
+      "measurement": {
+        "bss": 9,
+        "data": 0,
+        "intervals": 16532,
+        "linked_bss": 522,
+        "linked_initialized": 772,
+        "log_sha256": "852de8a70f30db75aaf9262aa09a8ea3cd1d844709adab1663cfbadf90408044",
+        "model": "33c65aac396d2b00949e34906201e53764a90eca5f1edbf8d2542101bd367593",
+        "stack_capacity": 512,
+        "stack_peak": 31,
+        "text": 764,
+        "ticks": 117823725
+      }
+    },
+    {
+      "cell": "72-base-O0",
+      "image_sha256": "080933de7768372ee3f08951b4d90ff49e0e87991be72bf54797216f7c5f5db1",
+      "measurement": {
+        "bss": 9,
+        "data": 0,
+        "intervals": 23730,
+        "linked_bss": 522,
+        "linked_initialized": 1029,
+        "log_sha256": "c46dc48f779a6c3c207963482041814fd7e9440509d1c7be4fbde988b447f135",
+        "model": "33c65aac396d2b00949e34906201e53764a90eca5f1edbf8d2542101bd367593",
+        "stack_capacity": 512,
+        "stack_peak": 68,
+        "text": 1021,
+        "ticks": 187663941
+      }
+    },
+    {
+      "cell": "72-base-O1",
+      "image_sha256": "3e9e03708be339d8bb586a5e58ab7d82c883df5f8380cfcf08325bcac1389f2a",
+      "measurement": {
+        "bss": 9,
+        "data": 0,
+        "intervals": 16965,
+        "linked_bss": 522,
+        "linked_initialized": 779,
+        "log_sha256": "38f877579c208a03896c213c18d028ee53cd2061c6678ac54741d759dbbc1e87",
+        "model": "33c65aac396d2b00949e34906201e53764a90eca5f1edbf8d2542101bd367593",
+        "stack_capacity": 512,
+        "stack_peak": 30,
+        "text": 771,
+        "ticks": 119261854
+      }
+    },
+    {
+      "cell": "72-base-O2",
+      "image_sha256": "3c4d00c587cf46c81e6ab0a52cb44debc319f3ad33f792171e3998859a8920c8",
+      "measurement": {
+        "bss": 9,
+        "data": 0,
+        "intervals": 16381,
+        "linked_bss": 522,
+        "linked_initialized": 774,
+        "log_sha256": "9fd464a2ec12300ca0d0ffebcc56b4d76953402957e825c5ee921c6e793d2041",
+        "model": "33c65aac396d2b00949e34906201e53764a90eca5f1edbf8d2542101bd367593",
+        "stack_capacity": 512,
+        "stack_peak": 34,
+        "text": 766,
+        "ticks": 117782830
+      }
+    },
+    {
+      "cell": "72-base-Os",
+      "image_sha256": "592a7c1817c80e65a149e45554bc6f873fdc53941bdc172900f158beca19244c",
+      "measurement": {
+        "bss": 9,
+        "data": 0,
+        "intervals": 16532,
+        "linked_bss": 522,
+        "linked_initialized": 772,
+        "log_sha256": "852de8a70f30db75aaf9262aa09a8ea3cd1d844709adab1663cfbadf90408044",
+        "model": "33c65aac396d2b00949e34906201e53764a90eca5f1edbf8d2542101bd367593",
+        "stack_capacity": 512,
+        "stack_peak": 31,
+        "text": 764,
+        "ticks": 117823725
+      }
+    },
+    {
+      "cell": "72-pdp6-O0",
+      "image_sha256": "080933de7768372ee3f08951b4d90ff49e0e87991be72bf54797216f7c5f5db1",
+      "measurement": {
+        "bss": 9,
+        "data": 0,
+        "intervals": 23730,
+        "linked_bss": 522,
+        "linked_initialized": 1029,
+        "log_sha256": "c46dc48f779a6c3c207963482041814fd7e9440509d1c7be4fbde988b447f135",
+        "model": "33c65aac396d2b00949e34906201e53764a90eca5f1edbf8d2542101bd367593",
+        "stack_capacity": 512,
+        "stack_peak": 68,
+        "text": 1021,
+        "ticks": 187663941
+      }
+    },
+    {
+      "cell": "72-pdp6-O1",
+      "image_sha256": "3e9e03708be339d8bb586a5e58ab7d82c883df5f8380cfcf08325bcac1389f2a",
+      "measurement": {
+        "bss": 9,
+        "data": 0,
+        "intervals": 16965,
+        "linked_bss": 522,
+        "linked_initialized": 779,
+        "log_sha256": "38f877579c208a03896c213c18d028ee53cd2061c6678ac54741d759dbbc1e87",
+        "model": "33c65aac396d2b00949e34906201e53764a90eca5f1edbf8d2542101bd367593",
+        "stack_capacity": 512,
+        "stack_peak": 30,
+        "text": 771,
+        "ticks": 119261854
+      }
+    },
+    {
+      "cell": "72-pdp6-O2",
+      "image_sha256": "c895327f7bd6de896d3bba60e4997deff32ded3e1bf81bba4ab97b106328b451",
+      "measurement": {
+        "bss": 9,
+        "data": 0,
+        "intervals": 16411,
+        "linked_bss": 522,
+        "linked_initialized": 777,
+        "log_sha256": "9f2d9b44a8ee7901ef43830e77f38228e938759a328647cb675c3f91cf5a16f0",
+        "model": "33c65aac396d2b00949e34906201e53764a90eca5f1edbf8d2542101bd367593",
+        "stack_capacity": 512,
+        "stack_peak": 34,
+        "text": 769,
+        "ticks": 117922760
+      }
+    },
+    {
+      "cell": "72-pdp6-Os",
+      "image_sha256": "592a7c1817c80e65a149e45554bc6f873fdc53941bdc172900f158beca19244c",
+      "measurement": {
+        "bss": 9,
+        "data": 0,
+        "intervals": 16532,
+        "linked_bss": 522,
+        "linked_initialized": 772,
+        "log_sha256": "852de8a70f30db75aaf9262aa09a8ea3cd1d844709adab1663cfbadf90408044",
+        "model": "33c65aac396d2b00949e34906201e53764a90eca5f1edbf8d2542101bd367593",
+        "stack_capacity": 512,
+        "stack_peak": 31,
+        "text": 764,
+        "ticks": 117823725
+      }
+    }
+  ],
+  "retained_guest_runs": 1528,
+  "retained_md_sha256": "9c01455fa9c182d9d54ccd0babef168b28a060cd13d94387d16d43e0250a008a",
+  "retained_profile_states": 64,
+  "retained_request_report": {
+    "constant-v264": {
+      "cells": 444,
+      "guest_runs": 888,
+      "sha256": "174978958e20f2e4f2520cffecb1a5f201919799aaae1d62a4f711db85bbf38a"
+    },
+    "context-audit-v263": {
+      "cells": 200,
+      "guest_runs": 400,
+      "sha256": "44a3e987fed1901d609219940a4aea15c3ef2210a08e6f82bef17574e13fe300"
+    },
+    "stack-r2-v263": {
+      "cells": 24,
+      "guest_runs": 48,
+      "sha256": "d0c73fa1f16c3656194a3bbf7159a2a9e53bc1dfea02e3f25c9f43b0ceabaf27"
+    },
+    "stack-v263": {
+      "cells": 48,
+      "guest_runs": 96,
+      "sha256": "92a6fb90899fc1510136e2b37cfd8cb1fb2e1122088da71df0b7f683b6ffe62e"
+    }
+  },
+  "schema": "gcc-pdp6-loadhi-length-bounded-v274",
+  "script_sha256": "fdb8215a697733707eba54ccac5928dfd825d7f4a7e3f164c4030233082838c4",
+  "scripts_sha256": {
+    "audit-gcc-pdp6-loadhi-reprint-v274.py": "299b9f6f86d8f756cfb3a3ae4d9e9ddf625bd79c9310224d63082c2140d45622",
+    "test-gcc-pdp6-loadhi-length-natural-v274.py": "3f8664a83b5c3b26b731f3aed88083f5fee1503c0323e1a16805c558ed4ab422",
+    "test-gcc-pdp6-loadhi-length-v274.py": "3f2a2bc65d112446c85ab0e6cb56e8575337c2abb61725eab18ed60c2e53b88d",
+    "test-gcc-pdp6-loadhi-native-address-length-v274.py": "e8a9252f2712574e071aafc7e618c75f6999d823bb470490c795a99a8c841deb"
+  },
+  "semantic_groups_unreviewed": 197,
+  "source_complete": false,
+  "source_delta": {
+    "pdp10-gcc/gcc/config/pdp10/pdp10-protos.h": {
+      "new": "b76ce8557daa5ffa60ccf3dd02551257dbc32202cdc3e077931b62a14b428a10",
+      "old": "3e1d78a81828d7116400500b466504a87b0e6c7c4eff8848fc692e60d2519dc4"
+    },
+    "pdp10-gcc/gcc/config/pdp10/pdp10.c": {
+      "new": "2cb2d3ae257d8ccef584dddf708b2f6d239054b42a5a3208923d3262c06d55d8",
+      "old": "3423b56db975bf3eacc5d6dcfac207e06d4fe24ac587881d610b3f3294a1912a"
+    },
+    "pdp10-gcc/gcc/config/pdp10/pdp10.md": {
+      "new": "e9481970270f589a125209449f29939f317313287d3b3a02ae3dd5c028894c75",
+      "old": "2c224c1ced69a58c0f91a6683ad9cc5cf3219fdeb3e3e3bc172fc01427ea1806"
+    }
+  },
+  "strict_length_cases": 672
+}

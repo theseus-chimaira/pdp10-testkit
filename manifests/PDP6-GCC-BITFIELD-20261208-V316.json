@@ -1,0 +1,174 @@
+{
+  "cc1_sha256": "61203e355aae2fe34b1d137d675de0dc5370b1d20ac2b24f9f9d448330ba1c3d",
+  "conservative_default_lengths": {
+    "101": 4,
+    "89": 144,
+    "93": 16,
+    "94": 16
+  },
+  "cost_rebind_complete": false,
+  "defect": "code101 tied register insertion at position zero uses right shift instead of preserving non-field bits; zero_extended_p(reg,0) trivially true",
+  "deployment_ready": false,
+  "dynamic_bounded_pass": 55,
+  "dynamic_failed_or_suspect": 4,
+  "dynamic_untested_in_bounded_ledger": 62,
+  "failing_groups": 8,
+  "failing_model_runs": 16,
+  "natural_controls": [
+    {
+      "assembly_sha256": "cd1f453ac22e651736a006a9468728b3e1f0d80513d32ebd0e250a05cadfe96f",
+      "bits": 71,
+      "object_sha256": "4f60abe111f585235fd61f8eae30b07ae6d0b8883926284d7d48ed5808667a2d",
+      "opt": "O0",
+      "target_pattern_observed": false
+    },
+    {
+      "assembly_sha256": "1a3fd863eeb3f242baa50e09f139662ec6a046bb63047c115cb80bc61db2bf0f",
+      "bits": 71,
+      "object_sha256": "7ca3fb7abaa8f9676f20d2123547c427cdcaf065e75643795301079e5726f7d1",
+      "opt": "O2",
+      "target_pattern_observed": false
+    },
+    {
+      "assembly_sha256": "1a3fd863eeb3f242baa50e09f139662ec6a046bb63047c115cb80bc61db2bf0f",
+      "bits": 71,
+      "object_sha256": "7ca3fb7abaa8f9676f20d2123547c427cdcaf065e75643795301079e5726f7d1",
+      "opt": "Os",
+      "target_pattern_observed": false
+    },
+    {
+      "assembly_sha256": "4c3801fab9e0bab1b89f724066c3be906f6d95defc8b770b4c4798adf5f97209",
+      "bits": 72,
+      "object_sha256": "313acfe98d84e815eb1e187353696852d20812eeb5f3cde353b23f22cc90e4ac",
+      "opt": "O0",
+      "target_pattern_observed": false
+    },
+    {
+      "assembly_sha256": "b33c65b0093c11b11e9d93c3ca32d31e578975cd4100fbdf06cfe0c05be8a425",
+      "bits": 72,
+      "object_sha256": "434bd4a18e04935460af47cf01bf7703ad849a77ae3a410ef9701dc1d9d5df46",
+      "opt": "O2",
+      "target_pattern_observed": false
+    },
+    {
+      "assembly_sha256": "b33c65b0093c11b11e9d93c3ca32d31e578975cd4100fbdf06cfe0c05be8a425",
+      "bits": 72,
+      "object_sha256": "434bd4a18e04935460af47cf01bf7703ad849a77ae3a410ef9701dc1d9d5df46",
+      "opt": "Os",
+      "target_pattern_observed": false
+    }
+  ],
+  "natural_reachability_open": true,
+  "natural_source_sha256": "7b68505ce90fc5a9d672c95fd9400271d484541558b3305dcf626280dcac9265",
+  "negative_model_runs": 44,
+  "obligations": [
+    {
+      "codes": [
+        89
+      ],
+      "id": "dynamic:define_insn:*extzv_reg_sequence",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        93
+      ],
+      "id": "dynamic:define_insn:*extzv_memsi_sequence",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        94
+      ],
+      "id": "dynamic:define_insn:*extzv_mem_sequence",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        95
+      ],
+      "id": "dynamic:define_insn:*extzv_reg",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        96
+      ],
+      "id": "dynamic:define_insn:*extzv_mem",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        97
+      ],
+      "id": "dynamic:define_insn:*extzv_memsi",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        101
+      ],
+      "id": "dynamic:define_insn:*insv_reg",
+      "qualification_complete": false,
+      "state": "TARGET_FAIL"
+    },
+    {
+      "codes": [
+        102
+      ],
+      "id": "dynamic:define_insn:*insv_mem",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        103
+      ],
+      "id": "dynamic:define_insn:*insv_memsi_32",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        104
+      ],
+      "id": "dynamic:define_insn:*insv_memsi",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        105
+      ],
+      "id": "dynamic:define_insn:*insv_memblk",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    }
+  ],
+  "original_queue_sha256": "fba5125e214200571b6fa5b9208f1b1498a5586d337c3dbcecf41bb3b50d7c45",
+  "original_v300_run_complete": false,
+  "parent_sha256": "e09b6ed8b18f1e1ec17f6e74299c24d451996127d64ef988accaa93ebb329369",
+  "passing_model_runs": 1060,
+  "positive_checks": 8128,
+  "positive_guest_groups": 508,
+  "printer_cases": 1032,
+  "private_work": "/home/theseus/tmp/gcc-pdp6-bitfield-v316.wTkMlxNX",
+  "rejects": 0,
+  "removed_obsolete_files": 7834,
+  "reports": {
+    "failures-v316.json": "f88414674c7c79b912a2e0a7412ef8a12b16d861ff9655b35634b216d06563e8",
+    "fields-r3-v316.json": "0e21e0103dd82e469adb96db92c7be72df5d8318d854afda661532cda0572ac2"
+  },
+  "schema": "gcc-pdp6-bitfield-v316",
+  "scripts": {
+    "tools/test-gcc-pdp6-bitfield-v316.py": "747b000039102c287a051cd9faaf099681c2ee2d496c19144d7ac9bf3be5d1eb"
+  },
+  "source_complete": false,
+  "underestimated_default_lengths": 0
+}

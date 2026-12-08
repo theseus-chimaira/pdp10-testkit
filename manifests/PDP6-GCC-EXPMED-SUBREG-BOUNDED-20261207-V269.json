@@ -1,0 +1,120 @@
+{
+  "candidate_prefix": "/home/theseus/tmp/gcc-expmed-v269.LLOsErGH/prefix-v269",
+  "cc1_sha256": "742644a2546d6201617d669cac090527f8b88f42a0a32e5cb88e08387cd9ba59",
+  "compiled_table_rows": 625,
+  "deployment_ready": false,
+  "domains": {
+    "di-read-v269": {
+      "cells": 16,
+      "checks": 5376,
+      "injections": 384,
+      "positive_checks": 5376
+    },
+    "di-sign-v269": {
+      "cells": 16,
+      "checks": 5376,
+      "injections": 384,
+      "positive_checks": 5376
+    },
+    "di-write-v269": {
+      "cells": 16,
+      "checks": 5376,
+      "injections": 384,
+      "positive_checks": 5376
+    },
+    "read-new-v269": {
+      "cells": 16,
+      "checks": 8064,
+      "injections": 576,
+      "positive_checks": 8064
+    },
+    "read-old-v269": {
+      "cells": 16,
+      "checks": 8064,
+      "injections": 576,
+      "positive_checks": 0
+    },
+    "sign-new-v269": {
+      "cells": 16,
+      "checks": 8064,
+      "injections": 576,
+      "positive_checks": 8064
+    },
+    "sign-old-v269": {
+      "cells": 16,
+      "checks": 8064,
+      "injections": 576,
+      "positive_checks": 0
+    },
+    "write-new-v269": {
+      "cells": 16,
+      "checks": 8064,
+      "injections": 576,
+      "positive_checks": 8064
+    },
+    "write-old-v269": {
+      "cells": 16,
+      "checks": 8064,
+      "injections": 576,
+      "positive_checks": 0
+    }
+  },
+  "fresh_guest_runs": 192,
+  "generated": {
+    "insn-attrtab.c": "998a3565c9e1238665f05db81f07c3a0dfa99e7bfb4891308a23ed54dc478143",
+    "insn-emit.c": "c8c66af9ae102436de6d26a875512c82b61c1e55153dea8f3d62269b7172c610",
+    "insn-extract.c": "bc2c0296da5a321b9de2157c473d8d22f2488f036439314301fc0fa6ee8806cd",
+    "insn-opinit.c": "66db7f89660976ceaf095f8d7252accf672ef55f2ed5d43cad6152653cfb4da5",
+    "insn-output.c": "d4c1d49c786f5e7901097497faec32353f336efc324c90b747ea7c33c080937c",
+    "insn-peep.c": "8290027044cd5a92dde48fa1368e5374cf38b2483874641dcd7531b24923b8b6",
+    "insn-recog.c": "d31361d527ea13bd072fae501a478a9599dc6c8dc78024f89a41bc4ae5b520c5"
+  },
+  "injection_cells": 96,
+  "injections": 2880,
+  "natural_cells": 112,
+  "natural_reachability_of_failed_rtl_proven": false,
+  "old_cc1_sha256": "347122f583de8ac55c4765caac3c3c469dafc4387b2b489fe06a8cb0fa596ae8",
+  "old_wrong_result_cells": 48,
+  "other_subreg_consumers_pending": true,
+  "parent_sha256": "9d2c46d87b2a295d52f0fd19b9864322699d00a1e91fe95119b0e58c6b26403a",
+  "positive_checks": 40320,
+  "private_work": "/home/theseus/tmp/gcc-expmed-v269.LLOsErGH",
+  "profile_states": 64,
+  "qualification_complete": false,
+  "qualified_compiler_sha256": "05c90a3705e0bdbd63c1807b64fb9b0f06f4f0a4e0733fd4345a03333b971009",
+  "report_sha256": {
+    "di-read-v269.json": "69175577a407a8fd4aaf1306462b4d698facf6c6cd67e9aabf392d390e2c11af",
+    "di-sign-v269.json": "a98e0a9931b6043deeed437381359fb4a86a530433c7911b42fde0883096b5d2",
+    "di-write-v269.json": "a60758ed77c4f0007f6375a6bc22fc3c7f50c8722e382305d13fa7e068bf6ed6",
+    "gcc-native-narrow-index-v61a-v269.json": "917cf75019e1accc815a60a3ffb2d9c5ad390946d43efb6bde06aaf12ba968ea",
+    "gcc-pdp6-halfword-signed-pointer-v262-v269.json": "71aa28ab7049c47cf8692e37b7d531563908702a45757626a45ea2274a76235f",
+    "gcc-pdp6-narrow-pointer-v260-v269.json": "ca8cf43d6303206517e2ed46d142caa5eaee0de7d6d2cca01eed735848603d47",
+    "gcc-pdp6-packed-volatile-pair-v196-v269.json": "68610bbd031a94ff2be532087328e5a2fba6d6ad5b974d920b576e86fd39cc47",
+    "gcc-pdp6-packed-wide-field-v203-v269.json": "10c4c8f388666a6f9b032a40538d4c046bcee2f7e0b71263c24ca96cafa90364",
+    "gcc-pdp6-packed-word-stride-v191-v269.json": "bd5db4fb9023725387118ea60a2849b1fac8fc7188614ac4dff400b9864c03e6",
+    "gcc-pdp6-subreg-fields-v264-v269.json": "ffd5d50c7a134ff7888cd3b9c8c87354afb7c9d3b580bbcd69912d87d3cb236b",
+    "md-v269.json": "9c01455fa9c182d9d54ccd0babef168b28a060cd13d94387d16d43e0250a008a",
+    "read-new-v269.json": "65498ea983b920967cdff2dd94760f4fa225c30ffb9d2d71026acd154c101530",
+    "read-old-v269.json": "b4b94f33ad7db24d9992a4230c51adc72c31331fcad7ce1293834aa58c3b02b1",
+    "sign-new-v269.json": "d29dbc2e37680a7207e631029f1977765448c13824d953c4720bacfafbb68f27",
+    "sign-old-v269.json": "6860f6c097c4d44f42e846189fad2ba16f647ae8e7e0b9ca5f1641b90e8243a9",
+    "write-new-v269.json": "e7a38ec71f5836496728eb1f76fe7071a09d667fd85a8b4144e025ef28f1ed04",
+    "write-old-v269.json": "38428a4c5f38cf554b2fb1c5426fe34c24d852006b730ba363b7378714892893"
+  },
+  "retained_guest_runs": 224,
+  "schema": "gcc-pdp6-expmed-subreg-bounded-v269",
+  "script_sha256": "41a45360c40fdc3bba8d5ba46a2374f1be89d44e1789143dd097e8cb2f5a50fc",
+  "scripts_sha256": {
+    "inventory-gcc-pdp6-md-v122.py": "90e3bea0b473f0c35ce63d2d5b00642746ed14b220f08cf3616fd35418d12158",
+    "test-gcc-pdp6-expmed-distinct-di-v269.py": "770af29dd40fb5022db71b37bfa05e5fffede01e43418541dbdaaecf2e55985a",
+    "test-gcc-pdp6-expmed-natural-v269.py": "076931ac30faf2c529f3b5966d1431be50126cdf19e05ed84f588be421eea856",
+    "test-gcc-pdp6-expmed-subreg-v269.py": "b5cfe51b4df343d3395075ece8123c7a2d5345094b662fddc3909fc57163462d"
+  },
+  "source_complete": false,
+  "source_delta": {
+    "pdp10-gcc/gcc/expmed.c": {
+      "new": "91b26933f0e107c942249268627dfee872b0794306238031c0510b3e8c114446",
+      "old": "ba2b1bddfdd5277dfd950276c99b66e5b0e0d5f6cfaf99b6a08c1b9785a795ac"
+    }
+  }
+}

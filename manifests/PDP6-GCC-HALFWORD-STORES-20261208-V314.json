@@ -1,0 +1,55 @@
+{
+  "cc1_sha256": "61203e355aae2fe34b1d137d675de0dc5370b1d20ac2b24f9f9d448330ba1c3d",
+  "cost_rebind_complete": false,
+  "default_length_deltas": 0,
+  "defect_candidate": "codes 56/57 select left half for encoded right-half pointer with absent MEM_OFFSET; explicit offset=2 correct",
+  "deployment_ready": false,
+  "failing_groups": 32,
+  "failing_model_runs": 64,
+  "natural_reachability_open": true,
+  "negative_model_runs": 12,
+  "obligations": [
+    {
+      "codes": [
+        53
+      ],
+      "id": "dynamic:define_insn:*HLLM",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        56
+      ],
+      "id": "dynamic:define_insn:*HxRM",
+      "qualification_complete": false,
+      "state": "DIRECT_RTL_MISMATCH_REACHABILITY_OPEN"
+    },
+    {
+      "codes": [
+        57
+      ],
+      "id": "dynamic:define_insn:*HxLM",
+      "qualification_complete": false,
+      "state": "DIRECT_RTL_MISMATCH_REACHABILITY_OPEN"
+    }
+  ],
+  "original_queue_sha256": "fba5125e214200571b6fa5b9208f1b1498a5586d337c3dbcecf41bb3b50d7c45",
+  "original_v300_run_complete": false,
+  "parent_sha256": "7546df01733489981e2f16d1abf33b854d329355bfbf53d8ad9dbb1dc949f8f4",
+  "passing_model_runs": 172,
+  "positive_checks": 2560,
+  "printer_cases": 224,
+  "private_work": "/home/theseus/tmp/gcc-pdp6-halfword-stores-v314.bWt4uzPw",
+  "rejects": 0,
+  "removed_obsolete_files": 1387,
+  "reports": {
+    "failures-v314.json": "ec05a7d8185382d81881fa9e9777b6c9e3a2996bf0b7e538d838fbda2e81dc3d",
+    "stores-r2-v314.json": "6da13ea76afd086df9a87e2f2f7a70ff8e9ada553605c2f7ddf5bab090c413b4"
+  },
+  "schema": "gcc-pdp6-halfword-stores-v314",
+  "scripts": {
+    "tools/test-gcc-pdp6-halfword-stores-v314.py": "6b94e422ee2070b3d5272908c32712bf63ba0058daccc45e8fe8c8c1bd9ca4d8"
+  },
+  "source_complete": false
+}

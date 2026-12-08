@@ -1,0 +1,86 @@
+{
+  "archive_replacement": {
+    "base": {
+      "changed_members": [
+        1
+      ],
+      "member_count": 56,
+      "member_sha256": "0bd8c351fa66a3de0ded2dc0522c55d6917af158ba62d4120e9f8659e666a6bb",
+      "new_sha256": "f1b37aa44fbabb6b099275252f5f669cb601a66fa63a3e6a1dea4d48fc078527",
+      "new_words": 166,
+      "old_sha256": "f3b82f016b8989e1f6e48c9bb163c7f880ab284b64b2233b37c454252f420ecd",
+      "old_words": 162
+    },
+    "pdp6": {
+      "changed_members": [
+        1
+      ],
+      "member_count": 56,
+      "member_sha256": "0bd8c351fa66a3de0ded2dc0522c55d6917af158ba62d4120e9f8659e666a6bb",
+      "new_sha256": "2b04b3b2dd19b46ce6565d5ab870744f664f85793f5e9007eca7258ab9ceda6a",
+      "new_words": 166,
+      "old_sha256": "701a05248c800e67a9a132ec624190c361f8e1a0ab77618aeaaa075698888a04",
+      "old_words": 162
+    }
+  },
+  "before_source_sha256": {
+    "libgcc1.s": "c4b938fc97fae63353b4a84e7cf38ff71400bc1bb01cb8b5f17feacd928ec9b8",
+    "pdp10-protos.h": "3e1faf3dd27275490c941fbeb7a15f4ecb7ec0aa23fcb23c1f2eb17a7bb74c81",
+    "pdp10.c": "2c7789cf64e475285f96e66479d4e6ff7644e2b3e9456cad865dfdc634cfa231",
+    "pdp10.md": "f6044d85975444521e827f21051497a072deb6be68c23678b1ba246f51989827"
+  },
+  "cc1_sha256": "61203e355aae2fe34b1d137d675de0dc5370b1d20ac2b24f9f9d448330ba1c3d",
+  "changed_prefix_files": [
+    "lib/gcc-lib/pdp10-dec-none/3.2/cc1",
+    "lib/gcc-lib/pdp10-dec-none/3.2/libgcc.a",
+    "lib/gcc-lib/pdp10-dec-none/3.2/pdp6/libgcc.a"
+  ],
+  "classification": {
+    "corrected_historical_timing_harness": 2,
+    "outside_qualified_shift_rotate_count_domain": 19,
+    "removed_invalid_modular_imul_fold": 8,
+    "repaired_native71_public_divider_result": 7,
+    "repaired_unsigned_range": 96
+  },
+  "context_checks": 11132,
+  "cost_rebind_complete": false,
+  "deployment_ready": false,
+  "exact_image_replays": 406,
+  "fresh_guest_groups": 406,
+  "fresh_model_runs": 812,
+  "g2_complete": false,
+  "g5_complete": false,
+  "g6_complete": false,
+  "g7_complete": false,
+  "original_blocked_attempts": 94,
+  "original_failed_blocks": 132,
+  "original_results_sha256": "dce3ec4d76faeee014eb896f778ca162a6551ea4c94b02417afbb1b2e2dc3d9d",
+  "original_run_complete": false,
+  "parent_sha256": "647322e0c0c8192952b840775f9d9485c1f9d899158836903384f99ee38385ac",
+  "private_prefix": "/home/theseus/tmp/gcc-pdp6-repair-v301.VmYPON0y/prefix-v301",
+  "private_work": "/home/theseus/tmp/gcc-pdp6-repair-v301.VmYPON0y",
+  "range_vectors": 2180,
+  "repair_replay_complete": true,
+  "reports": {
+    "archive-v301/archive-v301.json": "3e656c53ef14ae74415211cb1fb395af45441818492c5b75d83f1edf62c784f9",
+    "context-v302.json": "55b129cca0bc2020e4a88b6bf2b46553c9e893d2592e6ef21fe4c98fc82f4486",
+    "final-v303.json": "b303be8a0cd30c3b1615fda4b45f15cba1749d5dcbd8f5e73f0276867a0001bc",
+    "replay-r3-v301.json": "04898433517839dd44fe76521ed8830e7b0269da9bcb590617300f5b1a035bd2",
+    "scalar-range-v303.json": "01011d4a2ea332cd2b6ddcfccb995d53f207920cd4e1e438f2120d2e52acfe5e"
+  },
+  "scalar_range_checks": 160,
+  "schema": "gcc-pdp6-repair-final-v303",
+  "scripts": {
+    "audit-gcc-pdp6-repair-final-v303.py": "7b11569186a178e489bdf7b302f22b3b176d502d2ef1f9ef2198f5b2fa00b915",
+    "test-gcc-pdp6-repair-context-v302.py": "ef7a29f0a97fa09deb2ffb7fa3ef537885489d8fdc8178505c47be4bd1b9d6ad",
+    "test-gcc-pdp6-repair-v301.py": "1562182c6e4ce62ee25a298d2442f7d633ac19e243673a29dd6bc281319bdc5e",
+    "test-gcc-pdp6-scalar-range-repair-v303.py": "bc9445d5985cce1abf8fc4ef21d8182fa5e1f6a70bd506c26bdf536f11e9cc2b"
+  },
+  "source_complete": false,
+  "source_sha256": {
+    "libgcc1.s": "c7448d6f26f37e44581aa07d33089eade91b70bc171e3142f4c37cb262d978c6",
+    "pdp10-protos.h": "0553daed5fee6e3d3c7e6b9918e108ad64de295d8ab227020169238c50f135a9",
+    "pdp10.c": "7110152a3f674814c5807cc3d6451f2a1f30ca61dd31d00994af1345a9bca263",
+    "pdp10.md": "70cd078ffbc3871b2ac66fbd5b6f73b003df37a7696b6aace95533e7a27aaa43"
+  }
+}

@@ -1,0 +1,3763 @@
+{
+  "cc1_sha256": "0ee90e7e77b9c5fbf9bc4bd20430fbad2486b08a09b8b07afde049b19ff4dc9e",
+  "completed_cells": 16,
+  "deployment_ready": false,
+  "errors": [],
+  "parent_sha256": "f91379c52d65386c3d48b044afdbc7a92f7118e18af70d6fdb7240983c673c15",
+  "planned_cells": 16,
+  "results": [
+    {
+      "aap_log_sha256": "c9873bebaae4cca31c5253477659988cebae15e887a51ee942182df4c69ecf44",
+      "assembly_sha256": "66432d6b14418c5103ed9d54733cc18eea3c0747b23113416942c5a8c217b45e",
+      "cell": "base-71-O0",
+      "checks": 196,
+      "error": "guest result /home/theseus/tmp/gcc-subreg-v266.yvjDJxeC/pressure-v266/base-71-O0 expected (0, 0) actual ['P10RUN_STOP_V1 HALT 000000 578', 'P10RUN_WORD_V1 0 024221 000000000001', 'P10RUN_WORD_V1 1 025275 000000000000']",
+      "image_sha256": "66b49963c20e55324fb3ace1987c9d361f369b30ab4bff9fb6ece857e60b7f65",
+      "injections": [
+        [
+          "0",
+          "HI",
+          "read",
+          "0",
+          "2"
+        ],
+        [
+          "1",
+          "HI",
+          "zero",
+          "0",
+          "2"
+        ],
+        [
+          "2",
+          "HI",
+          "sign",
+          "0",
+          "2"
+        ],
+        [
+          "3",
+          "HI",
+          "write",
+          "0",
+          "2"
+        ],
+        [
+          "4",
+          "HI",
+          "constant",
+          "0",
+          "2"
+        ],
+        [
+          "5",
+          "HI",
+          "same",
+          "0",
+          "2"
+        ],
+        [
+          "6",
+          "HI",
+          "cross",
+          "0",
+          "2"
+        ],
+        [
+          "7",
+          "QI",
+          "read",
+          "0",
+          "1"
+        ],
+        [
+          "8",
+          "QI",
+          "zero",
+          "0",
+          "1"
+        ],
+        [
+          "9",
+          "QI",
+          "sign",
+          "0",
+          "1"
+        ],
+        [
+          "10",
+          "QI",
+          "write",
+          "0",
+          "1"
+        ],
+        [
+          "11",
+          "QI",
+          "constant",
+          "0",
+          "1"
+        ],
+        [
+          "12",
+          "QI",
+          "same",
+          "0",
+          "1"
+        ],
+        [
+          "13",
+          "QI",
+          "cross",
+          "0",
+          "1"
+        ],
+        [
+          "14",
+          "QI",
+          "read",
+          "1",
+          "2"
+        ],
+        [
+          "15",
+          "QI",
+          "zero",
+          "1",
+          "2"
+        ],
+        [
+          "16",
+          "QI",
+          "sign",
+          "1",
+          "2"
+        ],
+        [
+          "17",
+          "QI",
+          "write",
+          "1",
+          "2"
+        ],
+        [
+          "18",
+          "QI",
+          "constant",
+          "1",
+          "2"
+        ],
+        [
+          "19",
+          "QI",
+          "same",
+          "1",
+          "2"
+        ],
+        [
+          "20",
+          "QI",
+          "cross",
+          "1",
+          "2"
+        ],
+        [
+          "21",
+          "QI",
+          "read",
+          "2",
+          "3"
+        ],
+        [
+          "22",
+          "QI",
+          "zero",
+          "2",
+          "3"
+        ],
+        [
+          "23",
+          "QI",
+          "sign",
+          "2",
+          "3"
+        ],
+        [
+          "24",
+          "QI",
+          "write",
+          "2",
+          "3"
+        ],
+        [
+          "25",
+          "QI",
+          "constant",
+          "2",
+          "3"
+        ],
+        [
+          "26",
+          "QI",
+          "same",
+          "2",
+          "3"
+        ],
+        [
+          "27",
+          "QI",
+          "cross",
+          "2",
+          "3"
+        ]
+      ],
+      "log_sha256": "bb06206a100d5cf5ed2d94b2f09d6672b171aaf0761f198781acb10cda424f73",
+      "map_sha256": "f2a5db27ed5c15c95331b80ff5596aa101bf76b5f60013ac64882c67be734b06",
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "510dc1104e1b8261b69fe250e62c7b09a1668045ef797e39cc23d04adb35d9a5"
+      ],
+      "script_sha256": "cc7819a164e8b30d3d67a0c16db95b1cdc27817cebc99441acd3852879402005",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "e66f8824d74530b6a7519f1e518afdee56cbab2d10280ba76d30e5201f7a577a",
+      "source_sha256": "923e5a84a7e8200cf3d1f822dcbe886dc870ee156066c7723740bbab1609b24b",
+      "status": "guest-fail"
+    },
+    {
+      "aap_log_sha256": "275daa0db8c78d8f90d49260aae61f893ce76e3d5e0d396faffe9fa31233c7a8",
+      "assembly_sha256": "78fc4474845e299ee22f6e893a50e72711ee42f4e443e0bc60fef170804c2b9c",
+      "cell": "base-71-O1",
+      "checks": 196,
+      "error": "guest result /home/theseus/tmp/gcc-subreg-v266.yvjDJxeC/pressure-v266/base-71-O1 expected (0, 0) actual ['P10RUN_STOP_V1 HALT 000000 336', 'P10RUN_WORD_V1 0 021311 000000000001', 'P10RUN_WORD_V1 1 022365 000000000000']",
+      "image_sha256": "fd76fc85d535d7acb33a682f7cf8456da1e27c078ecc7bb2c69b73de53dbc6a1",
+      "injections": [
+        [
+          "0",
+          "HI",
+          "read",
+          "0",
+          "2"
+        ],
+        [
+          "1",
+          "HI",
+          "zero",
+          "0",
+          "2"
+        ],
+        [
+          "2",
+          "HI",
+          "sign",
+          "0",
+          "2"
+        ],
+        [
+          "3",
+          "HI",
+          "write",
+          "0",
+          "2"
+        ],
+        [
+          "4",
+          "HI",
+          "constant",
+          "0",
+          "2"
+        ],
+        [
+          "5",
+          "HI",
+          "same",
+          "0",
+          "2"
+        ],
+        [
+          "6",
+          "HI",
+          "cross",
+          "0",
+          "2"
+        ],
+        [
+          "7",
+          "QI",
+          "read",
+          "0",
+          "1"
+        ],
+        [
+          "8",
+          "QI",
+          "zero",
+          "0",
+          "1"
+        ],
+        [
+          "9",
+          "QI",
+          "sign",
+          "0",
+          "1"
+        ],
+        [
+          "10",
+          "QI",
+          "write",
+          "0",
+          "1"
+        ],
+        [
+          "11",
+          "QI",
+          "constant",
+          "0",
+          "1"
+        ],
+        [
+          "12",
+          "QI",
+          "same",
+          "0",
+          "1"
+        ],
+        [
+          "13",
+          "QI",
+          "cross",
+          "0",
+          "1"
+        ],
+        [
+          "14",
+          "QI",
+          "read",
+          "1",
+          "2"
+        ],
+        [
+          "15",
+          "QI",
+          "zero",
+          "1",
+          "2"
+        ],
+        [
+          "16",
+          "QI",
+          "sign",
+          "1",
+          "2"
+        ],
+        [
+          "17",
+          "QI",
+          "write",
+          "1",
+          "2"
+        ],
+        [
+          "18",
+          "QI",
+          "constant",
+          "1",
+          "2"
+        ],
+        [
+          "19",
+          "QI",
+          "same",
+          "1",
+          "2"
+        ],
+        [
+          "20",
+          "QI",
+          "cross",
+          "1",
+          "2"
+        ],
+        [
+          "21",
+          "QI",
+          "read",
+          "2",
+          "3"
+        ],
+        [
+          "22",
+          "QI",
+          "zero",
+          "2",
+          "3"
+        ],
+        [
+          "23",
+          "QI",
+          "sign",
+          "2",
+          "3"
+        ],
+        [
+          "24",
+          "QI",
+          "write",
+          "2",
+          "3"
+        ],
+        [
+          "25",
+          "QI",
+          "constant",
+          "2",
+          "3"
+        ],
+        [
+          "26",
+          "QI",
+          "same",
+          "2",
+          "3"
+        ],
+        [
+          "27",
+          "QI",
+          "cross",
+          "2",
+          "3"
+        ]
+      ],
+      "log_sha256": "ae12ed14adbe846628414405202d9b11255990f6c29f6e027ac3576c74801039",
+      "map_sha256": "52327785a609072e621fe4660150bdaa18bde139f568efec01372ee55516fcb4",
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "ec0f5e4beff1555bda556e56665adae35336595b31542d2098edd6eee7bbd51b"
+      ],
+      "script_sha256": "f7b86ddd42955d3bf14b5ce07a625d295967d69be2ac80e4d27368daf04812bf",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "ef93700109ba1908a0da73938a0d67a7ea465a2d71ee21450b1d49737bc56094",
+      "source_sha256": "923e5a84a7e8200cf3d1f822dcbe886dc870ee156066c7723740bbab1609b24b",
+      "status": "guest-fail"
+    },
+    {
+      "aap_log_sha256": "6a6f3405b82ab56a168f694ba24dbc692c44f5095c0ce1f05d88371d7798cedd",
+      "assembly_sha256": "80c8be18c5c0a56abb8a7febe7bbabd2bf1cf6538a6e6942d6f56afe9483d741",
+      "cell": "base-71-O2",
+      "checks": 196,
+      "error": "guest result /home/theseus/tmp/gcc-subreg-v266.yvjDJxeC/pressure-v266/base-71-O2 expected (0, 0) actual ['P10RUN_STOP_V1 HALT 000000 232', 'P10RUN_WORD_V1 0 021244 000000000001', 'P10RUN_WORD_V1 1 022320 000000000000']",
+      "image_sha256": "141a475379041a8768b92f9f9b7a27473b444a692db5375e5fe2c5a31bcda2e6",
+      "injections": [
+        [
+          "0",
+          "HI",
+          "read",
+          "0",
+          "2"
+        ],
+        [
+          "1",
+          "HI",
+          "zero",
+          "0",
+          "2"
+        ],
+        [
+          "2",
+          "HI",
+          "sign",
+          "0",
+          "2"
+        ],
+        [
+          "3",
+          "HI",
+          "write",
+          "0",
+          "2"
+        ],
+        [
+          "4",
+          "HI",
+          "constant",
+          "0",
+          "2"
+        ],
+        [
+          "5",
+          "HI",
+          "same",
+          "0",
+          "2"
+        ],
+        [
+          "6",
+          "HI",
+          "cross",
+          "0",
+          "2"
+        ],
+        [
+          "7",
+          "QI",
+          "read",
+          "0",
+          "1"
+        ],
+        [
+          "8",
+          "QI",
+          "zero",
+          "0",
+          "1"
+        ],
+        [
+          "9",
+          "QI",
+          "sign",
+          "0",
+          "1"
+        ],
+        [
+          "10",
+          "QI",
+          "write",
+          "0",
+          "1"
+        ],
+        [
+          "11",
+          "QI",
+          "constant",
+          "0",
+          "1"
+        ],
+        [
+          "12",
+          "QI",
+          "same",
+          "0",
+          "1"
+        ],
+        [
+          "13",
+          "QI",
+          "cross",
+          "0",
+          "1"
+        ],
+        [
+          "14",
+          "QI",
+          "read",
+          "1",
+          "2"
+        ],
+        [
+          "15",
+          "QI",
+          "zero",
+          "1",
+          "2"
+        ],
+        [
+          "16",
+          "QI",
+          "sign",
+          "1",
+          "2"
+        ],
+        [
+          "17",
+          "QI",
+          "write",
+          "1",
+          "2"
+        ],
+        [
+          "18",
+          "QI",
+          "constant",
+          "1",
+          "2"
+        ],
+        [
+          "19",
+          "QI",
+          "same",
+          "1",
+          "2"
+        ],
+        [
+          "20",
+          "QI",
+          "cross",
+          "1",
+          "2"
+        ],
+        [
+          "21",
+          "QI",
+          "read",
+          "2",
+          "3"
+        ],
+        [
+          "22",
+          "QI",
+          "zero",
+          "2",
+          "3"
+        ],
+        [
+          "23",
+          "QI",
+          "sign",
+          "2",
+          "3"
+        ],
+        [
+          "24",
+          "QI",
+          "write",
+          "2",
+          "3"
+        ],
+        [
+          "25",
+          "QI",
+          "constant",
+          "2",
+          "3"
+        ],
+        [
+          "26",
+          "QI",
+          "same",
+          "2",
+          "3"
+        ],
+        [
+          "27",
+          "QI",
+          "cross",
+          "2",
+          "3"
+        ]
+      ],
+      "log_sha256": "831173e401b20aa4d34407b979f3f778669bf8cff90d3f5ef60b2011fa1cb2d1",
+      "map_sha256": "f6138e95634384b0c0e2466a9c05c710253f593eafbd57f759e1189be3c858d6",
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "9c70241b68c6ab99bdde5cd06427d52cae3b8b7d0784782c05c7db55ff09566d"
+      ],
+      "script_sha256": "d7f8155d4cf75d1ee157fdde5a3085f457dfe3e6f5daa9d7d24842c9210fcc35",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "e77744343392dc2c1f64ba1f4649854ec82cb78ca9813ab2ca2377c8baac2856",
+      "source_sha256": "923e5a84a7e8200cf3d1f822dcbe886dc870ee156066c7723740bbab1609b24b",
+      "status": "guest-fail"
+    },
+    {
+      "aap_log_sha256": "6a6f3405b82ab56a168f694ba24dbc692c44f5095c0ce1f05d88371d7798cedd",
+      "assembly_sha256": "b79c623d1017ab439e3c629367de359e57f1758880c656ef143e04d1205e5d69",
+      "cell": "base-71-Os",
+      "checks": 196,
+      "error": "guest result /home/theseus/tmp/gcc-subreg-v266.yvjDJxeC/pressure-v266/base-71-Os expected (0, 0) actual ['P10RUN_STOP_V1 HALT 000000 232', 'P10RUN_WORD_V1 0 021244 000000000001', 'P10RUN_WORD_V1 1 022320 000000000000']",
+      "image_sha256": "86957cc963616377d0960e10b805ac67bd687c660ccea1637e4aaf73cb0bb4bd",
+      "injections": [
+        [
+          "0",
+          "HI",
+          "read",
+          "0",
+          "2"
+        ],
+        [
+          "1",
+          "HI",
+          "zero",
+          "0",
+          "2"
+        ],
+        [
+          "2",
+          "HI",
+          "sign",
+          "0",
+          "2"
+        ],
+        [
+          "3",
+          "HI",
+          "write",
+          "0",
+          "2"
+        ],
+        [
+          "4",
+          "HI",
+          "constant",
+          "0",
+          "2"
+        ],
+        [
+          "5",
+          "HI",
+          "same",
+          "0",
+          "2"
+        ],
+        [
+          "6",
+          "HI",
+          "cross",
+          "0",
+          "2"
+        ],
+        [
+          "7",
+          "QI",
+          "read",
+          "0",
+          "1"
+        ],
+        [
+          "8",
+          "QI",
+          "zero",
+          "0",
+          "1"
+        ],
+        [
+          "9",
+          "QI",
+          "sign",
+          "0",
+          "1"
+        ],
+        [
+          "10",
+          "QI",
+          "write",
+          "0",
+          "1"
+        ],
+        [
+          "11",
+          "QI",
+          "constant",
+          "0",
+          "1"
+        ],
+        [
+          "12",
+          "QI",
+          "same",
+          "0",
+          "1"
+        ],
+        [
+          "13",
+          "QI",
+          "cross",
+          "0",
+          "1"
+        ],
+        [
+          "14",
+          "QI",
+          "read",
+          "1",
+          "2"
+        ],
+        [
+          "15",
+          "QI",
+          "zero",
+          "1",
+          "2"
+        ],
+        [
+          "16",
+          "QI",
+          "sign",
+          "1",
+          "2"
+        ],
+        [
+          "17",
+          "QI",
+          "write",
+          "1",
+          "2"
+        ],
+        [
+          "18",
+          "QI",
+          "constant",
+          "1",
+          "2"
+        ],
+        [
+          "19",
+          "QI",
+          "same",
+          "1",
+          "2"
+        ],
+        [
+          "20",
+          "QI",
+          "cross",
+          "1",
+          "2"
+        ],
+        [
+          "21",
+          "QI",
+          "read",
+          "2",
+          "3"
+        ],
+        [
+          "22",
+          "QI",
+          "zero",
+          "2",
+          "3"
+        ],
+        [
+          "23",
+          "QI",
+          "sign",
+          "2",
+          "3"
+        ],
+        [
+          "24",
+          "QI",
+          "write",
+          "2",
+          "3"
+        ],
+        [
+          "25",
+          "QI",
+          "constant",
+          "2",
+          "3"
+        ],
+        [
+          "26",
+          "QI",
+          "same",
+          "2",
+          "3"
+        ],
+        [
+          "27",
+          "QI",
+          "cross",
+          "2",
+          "3"
+        ]
+      ],
+      "log_sha256": "e199eec07042c108917cfd3a3ebf792f022691a88268a756e9bae1a7bd7419ed",
+      "map_sha256": "f6138e95634384b0c0e2466a9c05c710253f593eafbd57f759e1189be3c858d6",
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "7efa6e975951d2f05bacf0be7b0e55e55b477209ac962f706504f32f291ed93a"
+      ],
+      "script_sha256": "f112e8ec5c81d57a84e35a3ca6f8648e631287afa0c0b9c28a62ce6e1c26940e",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "e77744343392dc2c1f64ba1f4649854ec82cb78ca9813ab2ca2377c8baac2856",
+      "source_sha256": "923e5a84a7e8200cf3d1f822dcbe886dc870ee156066c7723740bbab1609b24b",
+      "status": "guest-fail"
+    },
+    {
+      "aap_log_sha256": "c9873bebaae4cca31c5253477659988cebae15e887a51ee942182df4c69ecf44",
+      "assembly_sha256": "1f866990010e57c38897885a876daa9126f49b5392dfabe314e0c2cf41c51655",
+      "cell": "base-72-O0",
+      "checks": 196,
+      "error": "guest result /home/theseus/tmp/gcc-subreg-v266.yvjDJxeC/pressure-v266/base-72-O0 expected (0, 0) actual ['P10RUN_STOP_V1 HALT 000000 578', 'P10RUN_WORD_V1 0 024221 000000000001', 'P10RUN_WORD_V1 1 025275 000000000000']",
+      "image_sha256": "66b49963c20e55324fb3ace1987c9d361f369b30ab4bff9fb6ece857e60b7f65",
+      "injections": [
+        [
+          "0",
+          "HI",
+          "read",
+          "0",
+          "2"
+        ],
+        [
+          "1",
+          "HI",
+          "zero",
+          "0",
+          "2"
+        ],
+        [
+          "2",
+          "HI",
+          "sign",
+          "0",
+          "2"
+        ],
+        [
+          "3",
+          "HI",
+          "write",
+          "0",
+          "2"
+        ],
+        [
+          "4",
+          "HI",
+          "constant",
+          "0",
+          "2"
+        ],
+        [
+          "5",
+          "HI",
+          "same",
+          "0",
+          "2"
+        ],
+        [
+          "6",
+          "HI",
+          "cross",
+          "0",
+          "2"
+        ],
+        [
+          "7",
+          "QI",
+          "read",
+          "0",
+          "1"
+        ],
+        [
+          "8",
+          "QI",
+          "zero",
+          "0",
+          "1"
+        ],
+        [
+          "9",
+          "QI",
+          "sign",
+          "0",
+          "1"
+        ],
+        [
+          "10",
+          "QI",
+          "write",
+          "0",
+          "1"
+        ],
+        [
+          "11",
+          "QI",
+          "constant",
+          "0",
+          "1"
+        ],
+        [
+          "12",
+          "QI",
+          "same",
+          "0",
+          "1"
+        ],
+        [
+          "13",
+          "QI",
+          "cross",
+          "0",
+          "1"
+        ],
+        [
+          "14",
+          "QI",
+          "read",
+          "1",
+          "2"
+        ],
+        [
+          "15",
+          "QI",
+          "zero",
+          "1",
+          "2"
+        ],
+        [
+          "16",
+          "QI",
+          "sign",
+          "1",
+          "2"
+        ],
+        [
+          "17",
+          "QI",
+          "write",
+          "1",
+          "2"
+        ],
+        [
+          "18",
+          "QI",
+          "constant",
+          "1",
+          "2"
+        ],
+        [
+          "19",
+          "QI",
+          "same",
+          "1",
+          "2"
+        ],
+        [
+          "20",
+          "QI",
+          "cross",
+          "1",
+          "2"
+        ],
+        [
+          "21",
+          "QI",
+          "read",
+          "2",
+          "3"
+        ],
+        [
+          "22",
+          "QI",
+          "zero",
+          "2",
+          "3"
+        ],
+        [
+          "23",
+          "QI",
+          "sign",
+          "2",
+          "3"
+        ],
+        [
+          "24",
+          "QI",
+          "write",
+          "2",
+          "3"
+        ],
+        [
+          "25",
+          "QI",
+          "constant",
+          "2",
+          "3"
+        ],
+        [
+          "26",
+          "QI",
+          "same",
+          "2",
+          "3"
+        ],
+        [
+          "27",
+          "QI",
+          "cross",
+          "2",
+          "3"
+        ]
+      ],
+      "log_sha256": "a245d3da24cbc376a1bb252772c0316d2b8ef2602383a0a2b283a213ec3fc0b8",
+      "map_sha256": "f2a5db27ed5c15c95331b80ff5596aa101bf76b5f60013ac64882c67be734b06",
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "b7b31b212c1bbcc980909902e59082753eaf0904214b428f7d789085fb83d20c"
+      ],
+      "script_sha256": "6b1bc45ab45d3ab0fe6c4d7ffe1871959c9fa14c93dc23b113aceba927a01c38",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "e66f8824d74530b6a7519f1e518afdee56cbab2d10280ba76d30e5201f7a577a",
+      "source_sha256": "923e5a84a7e8200cf3d1f822dcbe886dc870ee156066c7723740bbab1609b24b",
+      "status": "guest-fail"
+    },
+    {
+      "aap_log_sha256": "275daa0db8c78d8f90d49260aae61f893ce76e3d5e0d396faffe9fa31233c7a8",
+      "assembly_sha256": "c251e9038b244d107648846bef0033afc9f72fe9c7a042feb6010f5dc1363c18",
+      "cell": "base-72-O1",
+      "checks": 196,
+      "error": "guest result /home/theseus/tmp/gcc-subreg-v266.yvjDJxeC/pressure-v266/base-72-O1 expected (0, 0) actual ['P10RUN_STOP_V1 HALT 000000 336', 'P10RUN_WORD_V1 0 021311 000000000001', 'P10RUN_WORD_V1 1 022365 000000000000']",
+      "image_sha256": "fd76fc85d535d7acb33a682f7cf8456da1e27c078ecc7bb2c69b73de53dbc6a1",
+      "injections": [
+        [
+          "0",
+          "HI",
+          "read",
+          "0",
+          "2"
+        ],
+        [
+          "1",
+          "HI",
+          "zero",
+          "0",
+          "2"
+        ],
+        [
+          "2",
+          "HI",
+          "sign",
+          "0",
+          "2"
+        ],
+        [
+          "3",
+          "HI",
+          "write",
+          "0",
+          "2"
+        ],
+        [
+          "4",
+          "HI",
+          "constant",
+          "0",
+          "2"
+        ],
+        [
+          "5",
+          "HI",
+          "same",
+          "0",
+          "2"
+        ],
+        [
+          "6",
+          "HI",
+          "cross",
+          "0",
+          "2"
+        ],
+        [
+          "7",
+          "QI",
+          "read",
+          "0",
+          "1"
+        ],
+        [
+          "8",
+          "QI",
+          "zero",
+          "0",
+          "1"
+        ],
+        [
+          "9",
+          "QI",
+          "sign",
+          "0",
+          "1"
+        ],
+        [
+          "10",
+          "QI",
+          "write",
+          "0",
+          "1"
+        ],
+        [
+          "11",
+          "QI",
+          "constant",
+          "0",
+          "1"
+        ],
+        [
+          "12",
+          "QI",
+          "same",
+          "0",
+          "1"
+        ],
+        [
+          "13",
+          "QI",
+          "cross",
+          "0",
+          "1"
+        ],
+        [
+          "14",
+          "QI",
+          "read",
+          "1",
+          "2"
+        ],
+        [
+          "15",
+          "QI",
+          "zero",
+          "1",
+          "2"
+        ],
+        [
+          "16",
+          "QI",
+          "sign",
+          "1",
+          "2"
+        ],
+        [
+          "17",
+          "QI",
+          "write",
+          "1",
+          "2"
+        ],
+        [
+          "18",
+          "QI",
+          "constant",
+          "1",
+          "2"
+        ],
+        [
+          "19",
+          "QI",
+          "same",
+          "1",
+          "2"
+        ],
+        [
+          "20",
+          "QI",
+          "cross",
+          "1",
+          "2"
+        ],
+        [
+          "21",
+          "QI",
+          "read",
+          "2",
+          "3"
+        ],
+        [
+          "22",
+          "QI",
+          "zero",
+          "2",
+          "3"
+        ],
+        [
+          "23",
+          "QI",
+          "sign",
+          "2",
+          "3"
+        ],
+        [
+          "24",
+          "QI",
+          "write",
+          "2",
+          "3"
+        ],
+        [
+          "25",
+          "QI",
+          "constant",
+          "2",
+          "3"
+        ],
+        [
+          "26",
+          "QI",
+          "same",
+          "2",
+          "3"
+        ],
+        [
+          "27",
+          "QI",
+          "cross",
+          "2",
+          "3"
+        ]
+      ],
+      "log_sha256": "c8e31a2fc7b09a9486b5f13ef0615beeb9e83711e47ec37f96f85b8b3feb503c",
+      "map_sha256": "52327785a609072e621fe4660150bdaa18bde139f568efec01372ee55516fcb4",
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "c7d3f98f80b698e14cc1eece718cf41a4dd5a719a402559e1b9c48543d1b7c95"
+      ],
+      "script_sha256": "ce2b3a9520097733814be6aceb46acce4f359c2f8f9e60429f2c24f139d14178",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "ef93700109ba1908a0da73938a0d67a7ea465a2d71ee21450b1d49737bc56094",
+      "source_sha256": "923e5a84a7e8200cf3d1f822dcbe886dc870ee156066c7723740bbab1609b24b",
+      "status": "guest-fail"
+    },
+    {
+      "aap_log_sha256": "6a6f3405b82ab56a168f694ba24dbc692c44f5095c0ce1f05d88371d7798cedd",
+      "assembly_sha256": "8bc5ae9f5e89cb9fcf377e6fddf8495b13a707688a60fb3b00314e809729890e",
+      "cell": "base-72-O2",
+      "checks": 196,
+      "error": "guest result /home/theseus/tmp/gcc-subreg-v266.yvjDJxeC/pressure-v266/base-72-O2 expected (0, 0) actual ['P10RUN_STOP_V1 HALT 000000 232', 'P10RUN_WORD_V1 0 021244 000000000001', 'P10RUN_WORD_V1 1 022320 000000000000']",
+      "image_sha256": "141a475379041a8768b92f9f9b7a27473b444a692db5375e5fe2c5a31bcda2e6",
+      "injections": [
+        [
+          "0",
+          "HI",
+          "read",
+          "0",
+          "2"
+        ],
+        [
+          "1",
+          "HI",
+          "zero",
+          "0",
+          "2"
+        ],
+        [
+          "2",
+          "HI",
+          "sign",
+          "0",
+          "2"
+        ],
+        [
+          "3",
+          "HI",
+          "write",
+          "0",
+          "2"
+        ],
+        [
+          "4",
+          "HI",
+          "constant",
+          "0",
+          "2"
+        ],
+        [
+          "5",
+          "HI",
+          "same",
+          "0",
+          "2"
+        ],
+        [
+          "6",
+          "HI",
+          "cross",
+          "0",
+          "2"
+        ],
+        [
+          "7",
+          "QI",
+          "read",
+          "0",
+          "1"
+        ],
+        [
+          "8",
+          "QI",
+          "zero",
+          "0",
+          "1"
+        ],
+        [
+          "9",
+          "QI",
+          "sign",
+          "0",
+          "1"
+        ],
+        [
+          "10",
+          "QI",
+          "write",
+          "0",
+          "1"
+        ],
+        [
+          "11",
+          "QI",
+          "constant",
+          "0",
+          "1"
+        ],
+        [
+          "12",
+          "QI",
+          "same",
+          "0",
+          "1"
+        ],
+        [
+          "13",
+          "QI",
+          "cross",
+          "0",
+          "1"
+        ],
+        [
+          "14",
+          "QI",
+          "read",
+          "1",
+          "2"
+        ],
+        [
+          "15",
+          "QI",
+          "zero",
+          "1",
+          "2"
+        ],
+        [
+          "16",
+          "QI",
+          "sign",
+          "1",
+          "2"
+        ],
+        [
+          "17",
+          "QI",
+          "write",
+          "1",
+          "2"
+        ],
+        [
+          "18",
+          "QI",
+          "constant",
+          "1",
+          "2"
+        ],
+        [
+          "19",
+          "QI",
+          "same",
+          "1",
+          "2"
+        ],
+        [
+          "20",
+          "QI",
+          "cross",
+          "1",
+          "2"
+        ],
+        [
+          "21",
+          "QI",
+          "read",
+          "2",
+          "3"
+        ],
+        [
+          "22",
+          "QI",
+          "zero",
+          "2",
+          "3"
+        ],
+        [
+          "23",
+          "QI",
+          "sign",
+          "2",
+          "3"
+        ],
+        [
+          "24",
+          "QI",
+          "write",
+          "2",
+          "3"
+        ],
+        [
+          "25",
+          "QI",
+          "constant",
+          "2",
+          "3"
+        ],
+        [
+          "26",
+          "QI",
+          "same",
+          "2",
+          "3"
+        ],
+        [
+          "27",
+          "QI",
+          "cross",
+          "2",
+          "3"
+        ]
+      ],
+      "log_sha256": "f69b2bd67984bb915d9ffec0e2089117a9bfaa99f5792a6904d66450f9cdec87",
+      "map_sha256": "f6138e95634384b0c0e2466a9c05c710253f593eafbd57f759e1189be3c858d6",
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "e4a3e028274b24e05eb1d5607f81d4c13bc3a83e6caad81f37f5e4ff6e7b9652"
+      ],
+      "script_sha256": "a9b10490dcecf6c43eee69e0b40b52a24f51df848e5e9519a15fbd0c17966132",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "e77744343392dc2c1f64ba1f4649854ec82cb78ca9813ab2ca2377c8baac2856",
+      "source_sha256": "923e5a84a7e8200cf3d1f822dcbe886dc870ee156066c7723740bbab1609b24b",
+      "status": "guest-fail"
+    },
+    {
+      "aap_log_sha256": "6a6f3405b82ab56a168f694ba24dbc692c44f5095c0ce1f05d88371d7798cedd",
+      "assembly_sha256": "1a01274ae89b7b324a25ad70ec4383045e0a91795361c2ca94d6b3cc1f35e4a9",
+      "cell": "base-72-Os",
+      "checks": 196,
+      "error": "guest result /home/theseus/tmp/gcc-subreg-v266.yvjDJxeC/pressure-v266/base-72-Os expected (0, 0) actual ['P10RUN_STOP_V1 HALT 000000 232', 'P10RUN_WORD_V1 0 021244 000000000001', 'P10RUN_WORD_V1 1 022320 000000000000']",
+      "image_sha256": "86957cc963616377d0960e10b805ac67bd687c660ccea1637e4aaf73cb0bb4bd",
+      "injections": [
+        [
+          "0",
+          "HI",
+          "read",
+          "0",
+          "2"
+        ],
+        [
+          "1",
+          "HI",
+          "zero",
+          "0",
+          "2"
+        ],
+        [
+          "2",
+          "HI",
+          "sign",
+          "0",
+          "2"
+        ],
+        [
+          "3",
+          "HI",
+          "write",
+          "0",
+          "2"
+        ],
+        [
+          "4",
+          "HI",
+          "constant",
+          "0",
+          "2"
+        ],
+        [
+          "5",
+          "HI",
+          "same",
+          "0",
+          "2"
+        ],
+        [
+          "6",
+          "HI",
+          "cross",
+          "0",
+          "2"
+        ],
+        [
+          "7",
+          "QI",
+          "read",
+          "0",
+          "1"
+        ],
+        [
+          "8",
+          "QI",
+          "zero",
+          "0",
+          "1"
+        ],
+        [
+          "9",
+          "QI",
+          "sign",
+          "0",
+          "1"
+        ],
+        [
+          "10",
+          "QI",
+          "write",
+          "0",
+          "1"
+        ],
+        [
+          "11",
+          "QI",
+          "constant",
+          "0",
+          "1"
+        ],
+        [
+          "12",
+          "QI",
+          "same",
+          "0",
+          "1"
+        ],
+        [
+          "13",
+          "QI",
+          "cross",
+          "0",
+          "1"
+        ],
+        [
+          "14",
+          "QI",
+          "read",
+          "1",
+          "2"
+        ],
+        [
+          "15",
+          "QI",
+          "zero",
+          "1",
+          "2"
+        ],
+        [
+          "16",
+          "QI",
+          "sign",
+          "1",
+          "2"
+        ],
+        [
+          "17",
+          "QI",
+          "write",
+          "1",
+          "2"
+        ],
+        [
+          "18",
+          "QI",
+          "constant",
+          "1",
+          "2"
+        ],
+        [
+          "19",
+          "QI",
+          "same",
+          "1",
+          "2"
+        ],
+        [
+          "20",
+          "QI",
+          "cross",
+          "1",
+          "2"
+        ],
+        [
+          "21",
+          "QI",
+          "read",
+          "2",
+          "3"
+        ],
+        [
+          "22",
+          "QI",
+          "zero",
+          "2",
+          "3"
+        ],
+        [
+          "23",
+          "QI",
+          "sign",
+          "2",
+          "3"
+        ],
+        [
+          "24",
+          "QI",
+          "write",
+          "2",
+          "3"
+        ],
+        [
+          "25",
+          "QI",
+          "constant",
+          "2",
+          "3"
+        ],
+        [
+          "26",
+          "QI",
+          "same",
+          "2",
+          "3"
+        ],
+        [
+          "27",
+          "QI",
+          "cross",
+          "2",
+          "3"
+        ]
+      ],
+      "log_sha256": "40e22ab489fddf56ab01ba083290b06f2f428299af0d37e7cb75f098605a45ef",
+      "map_sha256": "f6138e95634384b0c0e2466a9c05c710253f593eafbd57f759e1189be3c858d6",
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "cb4daad7ed48b33b2f23432a2e37cf1fdcb51d22ebe30637399f2c6fff8b3a63"
+      ],
+      "script_sha256": "ef526f9ed65431456ee0b3c0f26cd08286a4f885e5cd193f94fbb6f1d3238e54",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "e77744343392dc2c1f64ba1f4649854ec82cb78ca9813ab2ca2377c8baac2856",
+      "source_sha256": "923e5a84a7e8200cf3d1f822dcbe886dc870ee156066c7723740bbab1609b24b",
+      "status": "guest-fail"
+    },
+    {
+      "aap_log_sha256": "c9873bebaae4cca31c5253477659988cebae15e887a51ee942182df4c69ecf44",
+      "assembly_sha256": "66432d6b14418c5103ed9d54733cc18eea3c0747b23113416942c5a8c217b45e",
+      "cell": "pdp6-71-O0",
+      "checks": 196,
+      "error": "guest result /home/theseus/tmp/gcc-subreg-v266.yvjDJxeC/pressure-v266/pdp6-71-O0 expected (0, 0) actual ['P10RUN_STOP_V1 HALT 000000 578', 'P10RUN_WORD_V1 0 024221 000000000001', 'P10RUN_WORD_V1 1 025275 000000000000']",
+      "image_sha256": "66b49963c20e55324fb3ace1987c9d361f369b30ab4bff9fb6ece857e60b7f65",
+      "injections": [
+        [
+          "0",
+          "HI",
+          "read",
+          "0",
+          "2"
+        ],
+        [
+          "1",
+          "HI",
+          "zero",
+          "0",
+          "2"
+        ],
+        [
+          "2",
+          "HI",
+          "sign",
+          "0",
+          "2"
+        ],
+        [
+          "3",
+          "HI",
+          "write",
+          "0",
+          "2"
+        ],
+        [
+          "4",
+          "HI",
+          "constant",
+          "0",
+          "2"
+        ],
+        [
+          "5",
+          "HI",
+          "same",
+          "0",
+          "2"
+        ],
+        [
+          "6",
+          "HI",
+          "cross",
+          "0",
+          "2"
+        ],
+        [
+          "7",
+          "QI",
+          "read",
+          "0",
+          "1"
+        ],
+        [
+          "8",
+          "QI",
+          "zero",
+          "0",
+          "1"
+        ],
+        [
+          "9",
+          "QI",
+          "sign",
+          "0",
+          "1"
+        ],
+        [
+          "10",
+          "QI",
+          "write",
+          "0",
+          "1"
+        ],
+        [
+          "11",
+          "QI",
+          "constant",
+          "0",
+          "1"
+        ],
+        [
+          "12",
+          "QI",
+          "same",
+          "0",
+          "1"
+        ],
+        [
+          "13",
+          "QI",
+          "cross",
+          "0",
+          "1"
+        ],
+        [
+          "14",
+          "QI",
+          "read",
+          "1",
+          "2"
+        ],
+        [
+          "15",
+          "QI",
+          "zero",
+          "1",
+          "2"
+        ],
+        [
+          "16",
+          "QI",
+          "sign",
+          "1",
+          "2"
+        ],
+        [
+          "17",
+          "QI",
+          "write",
+          "1",
+          "2"
+        ],
+        [
+          "18",
+          "QI",
+          "constant",
+          "1",
+          "2"
+        ],
+        [
+          "19",
+          "QI",
+          "same",
+          "1",
+          "2"
+        ],
+        [
+          "20",
+          "QI",
+          "cross",
+          "1",
+          "2"
+        ],
+        [
+          "21",
+          "QI",
+          "read",
+          "2",
+          "3"
+        ],
+        [
+          "22",
+          "QI",
+          "zero",
+          "2",
+          "3"
+        ],
+        [
+          "23",
+          "QI",
+          "sign",
+          "2",
+          "3"
+        ],
+        [
+          "24",
+          "QI",
+          "write",
+          "2",
+          "3"
+        ],
+        [
+          "25",
+          "QI",
+          "constant",
+          "2",
+          "3"
+        ],
+        [
+          "26",
+          "QI",
+          "same",
+          "2",
+          "3"
+        ],
+        [
+          "27",
+          "QI",
+          "cross",
+          "2",
+          "3"
+        ]
+      ],
+      "log_sha256": "6ffb9d0976ab7b1c9be5edc153eb2823201b0b91912c66877b5a172b5bb9216b",
+      "map_sha256": "f2a5db27ed5c15c95331b80ff5596aa101bf76b5f60013ac64882c67be734b06",
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "510dc1104e1b8261b69fe250e62c7b09a1668045ef797e39cc23d04adb35d9a5"
+      ],
+      "script_sha256": "8e670efccc9c2d1e17b4e339017418237cb90efc7d09a937ba4a0642ea1f0582",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "e66f8824d74530b6a7519f1e518afdee56cbab2d10280ba76d30e5201f7a577a",
+      "source_sha256": "923e5a84a7e8200cf3d1f822dcbe886dc870ee156066c7723740bbab1609b24b",
+      "status": "guest-fail"
+    },
+    {
+      "aap_log_sha256": "275daa0db8c78d8f90d49260aae61f893ce76e3d5e0d396faffe9fa31233c7a8",
+      "assembly_sha256": "78fc4474845e299ee22f6e893a50e72711ee42f4e443e0bc60fef170804c2b9c",
+      "cell": "pdp6-71-O1",
+      "checks": 196,
+      "error": "guest result /home/theseus/tmp/gcc-subreg-v266.yvjDJxeC/pressure-v266/pdp6-71-O1 expected (0, 0) actual ['P10RUN_STOP_V1 HALT 000000 336', 'P10RUN_WORD_V1 0 021311 000000000001', 'P10RUN_WORD_V1 1 022365 000000000000']",
+      "image_sha256": "fd76fc85d535d7acb33a682f7cf8456da1e27c078ecc7bb2c69b73de53dbc6a1",
+      "injections": [
+        [
+          "0",
+          "HI",
+          "read",
+          "0",
+          "2"
+        ],
+        [
+          "1",
+          "HI",
+          "zero",
+          "0",
+          "2"
+        ],
+        [
+          "2",
+          "HI",
+          "sign",
+          "0",
+          "2"
+        ],
+        [
+          "3",
+          "HI",
+          "write",
+          "0",
+          "2"
+        ],
+        [
+          "4",
+          "HI",
+          "constant",
+          "0",
+          "2"
+        ],
+        [
+          "5",
+          "HI",
+          "same",
+          "0",
+          "2"
+        ],
+        [
+          "6",
+          "HI",
+          "cross",
+          "0",
+          "2"
+        ],
+        [
+          "7",
+          "QI",
+          "read",
+          "0",
+          "1"
+        ],
+        [
+          "8",
+          "QI",
+          "zero",
+          "0",
+          "1"
+        ],
+        [
+          "9",
+          "QI",
+          "sign",
+          "0",
+          "1"
+        ],
+        [
+          "10",
+          "QI",
+          "write",
+          "0",
+          "1"
+        ],
+        [
+          "11",
+          "QI",
+          "constant",
+          "0",
+          "1"
+        ],
+        [
+          "12",
+          "QI",
+          "same",
+          "0",
+          "1"
+        ],
+        [
+          "13",
+          "QI",
+          "cross",
+          "0",
+          "1"
+        ],
+        [
+          "14",
+          "QI",
+          "read",
+          "1",
+          "2"
+        ],
+        [
+          "15",
+          "QI",
+          "zero",
+          "1",
+          "2"
+        ],
+        [
+          "16",
+          "QI",
+          "sign",
+          "1",
+          "2"
+        ],
+        [
+          "17",
+          "QI",
+          "write",
+          "1",
+          "2"
+        ],
+        [
+          "18",
+          "QI",
+          "constant",
+          "1",
+          "2"
+        ],
+        [
+          "19",
+          "QI",
+          "same",
+          "1",
+          "2"
+        ],
+        [
+          "20",
+          "QI",
+          "cross",
+          "1",
+          "2"
+        ],
+        [
+          "21",
+          "QI",
+          "read",
+          "2",
+          "3"
+        ],
+        [
+          "22",
+          "QI",
+          "zero",
+          "2",
+          "3"
+        ],
+        [
+          "23",
+          "QI",
+          "sign",
+          "2",
+          "3"
+        ],
+        [
+          "24",
+          "QI",
+          "write",
+          "2",
+          "3"
+        ],
+        [
+          "25",
+          "QI",
+          "constant",
+          "2",
+          "3"
+        ],
+        [
+          "26",
+          "QI",
+          "same",
+          "2",
+          "3"
+        ],
+        [
+          "27",
+          "QI",
+          "cross",
+          "2",
+          "3"
+        ]
+      ],
+      "log_sha256": "f76ae08f9dea259f7d1f23d940f53530187409013ba3f991682f8ab954b7926b",
+      "map_sha256": "52327785a609072e621fe4660150bdaa18bde139f568efec01372ee55516fcb4",
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "ec0f5e4beff1555bda556e56665adae35336595b31542d2098edd6eee7bbd51b"
+      ],
+      "script_sha256": "97ce4acd529b3f11007a66abc8aa3d74ab1a3bcb9bcbb1b34c2d8c3026feb973",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "ef93700109ba1908a0da73938a0d67a7ea465a2d71ee21450b1d49737bc56094",
+      "source_sha256": "923e5a84a7e8200cf3d1f822dcbe886dc870ee156066c7723740bbab1609b24b",
+      "status": "guest-fail"
+    },
+    {
+      "aap_log_sha256": "6a6f3405b82ab56a168f694ba24dbc692c44f5095c0ce1f05d88371d7798cedd",
+      "assembly_sha256": "80c8be18c5c0a56abb8a7febe7bbabd2bf1cf6538a6e6942d6f56afe9483d741",
+      "cell": "pdp6-71-O2",
+      "checks": 196,
+      "error": "guest result /home/theseus/tmp/gcc-subreg-v266.yvjDJxeC/pressure-v266/pdp6-71-O2 expected (0, 0) actual ['P10RUN_STOP_V1 HALT 000000 232', 'P10RUN_WORD_V1 0 021244 000000000001', 'P10RUN_WORD_V1 1 022320 000000000000']",
+      "image_sha256": "141a475379041a8768b92f9f9b7a27473b444a692db5375e5fe2c5a31bcda2e6",
+      "injections": [
+        [
+          "0",
+          "HI",
+          "read",
+          "0",
+          "2"
+        ],
+        [
+          "1",
+          "HI",
+          "zero",
+          "0",
+          "2"
+        ],
+        [
+          "2",
+          "HI",
+          "sign",
+          "0",
+          "2"
+        ],
+        [
+          "3",
+          "HI",
+          "write",
+          "0",
+          "2"
+        ],
+        [
+          "4",
+          "HI",
+          "constant",
+          "0",
+          "2"
+        ],
+        [
+          "5",
+          "HI",
+          "same",
+          "0",
+          "2"
+        ],
+        [
+          "6",
+          "HI",
+          "cross",
+          "0",
+          "2"
+        ],
+        [
+          "7",
+          "QI",
+          "read",
+          "0",
+          "1"
+        ],
+        [
+          "8",
+          "QI",
+          "zero",
+          "0",
+          "1"
+        ],
+        [
+          "9",
+          "QI",
+          "sign",
+          "0",
+          "1"
+        ],
+        [
+          "10",
+          "QI",
+          "write",
+          "0",
+          "1"
+        ],
+        [
+          "11",
+          "QI",
+          "constant",
+          "0",
+          "1"
+        ],
+        [
+          "12",
+          "QI",
+          "same",
+          "0",
+          "1"
+        ],
+        [
+          "13",
+          "QI",
+          "cross",
+          "0",
+          "1"
+        ],
+        [
+          "14",
+          "QI",
+          "read",
+          "1",
+          "2"
+        ],
+        [
+          "15",
+          "QI",
+          "zero",
+          "1",
+          "2"
+        ],
+        [
+          "16",
+          "QI",
+          "sign",
+          "1",
+          "2"
+        ],
+        [
+          "17",
+          "QI",
+          "write",
+          "1",
+          "2"
+        ],
+        [
+          "18",
+          "QI",
+          "constant",
+          "1",
+          "2"
+        ],
+        [
+          "19",
+          "QI",
+          "same",
+          "1",
+          "2"
+        ],
+        [
+          "20",
+          "QI",
+          "cross",
+          "1",
+          "2"
+        ],
+        [
+          "21",
+          "QI",
+          "read",
+          "2",
+          "3"
+        ],
+        [
+          "22",
+          "QI",
+          "zero",
+          "2",
+          "3"
+        ],
+        [
+          "23",
+          "QI",
+          "sign",
+          "2",
+          "3"
+        ],
+        [
+          "24",
+          "QI",
+          "write",
+          "2",
+          "3"
+        ],
+        [
+          "25",
+          "QI",
+          "constant",
+          "2",
+          "3"
+        ],
+        [
+          "26",
+          "QI",
+          "same",
+          "2",
+          "3"
+        ],
+        [
+          "27",
+          "QI",
+          "cross",
+          "2",
+          "3"
+        ]
+      ],
+      "log_sha256": "32387f9d1e8b57bfb057b696d73eb563773ca37e0b6e6159745b6b9678022548",
+      "map_sha256": "f6138e95634384b0c0e2466a9c05c710253f593eafbd57f759e1189be3c858d6",
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "9c70241b68c6ab99bdde5cd06427d52cae3b8b7d0784782c05c7db55ff09566d"
+      ],
+      "script_sha256": "274f7b081e01956664d68c359e132102bd438b3ce21d0f83e6844ecc7814535b",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "e77744343392dc2c1f64ba1f4649854ec82cb78ca9813ab2ca2377c8baac2856",
+      "source_sha256": "923e5a84a7e8200cf3d1f822dcbe886dc870ee156066c7723740bbab1609b24b",
+      "status": "guest-fail"
+    },
+    {
+      "aap_log_sha256": "6a6f3405b82ab56a168f694ba24dbc692c44f5095c0ce1f05d88371d7798cedd",
+      "assembly_sha256": "b79c623d1017ab439e3c629367de359e57f1758880c656ef143e04d1205e5d69",
+      "cell": "pdp6-71-Os",
+      "checks": 196,
+      "error": "guest result /home/theseus/tmp/gcc-subreg-v266.yvjDJxeC/pressure-v266/pdp6-71-Os expected (0, 0) actual ['P10RUN_STOP_V1 HALT 000000 232', 'P10RUN_WORD_V1 0 021244 000000000001', 'P10RUN_WORD_V1 1 022320 000000000000']",
+      "image_sha256": "86957cc963616377d0960e10b805ac67bd687c660ccea1637e4aaf73cb0bb4bd",
+      "injections": [
+        [
+          "0",
+          "HI",
+          "read",
+          "0",
+          "2"
+        ],
+        [
+          "1",
+          "HI",
+          "zero",
+          "0",
+          "2"
+        ],
+        [
+          "2",
+          "HI",
+          "sign",
+          "0",
+          "2"
+        ],
+        [
+          "3",
+          "HI",
+          "write",
+          "0",
+          "2"
+        ],
+        [
+          "4",
+          "HI",
+          "constant",
+          "0",
+          "2"
+        ],
+        [
+          "5",
+          "HI",
+          "same",
+          "0",
+          "2"
+        ],
+        [
+          "6",
+          "HI",
+          "cross",
+          "0",
+          "2"
+        ],
+        [
+          "7",
+          "QI",
+          "read",
+          "0",
+          "1"
+        ],
+        [
+          "8",
+          "QI",
+          "zero",
+          "0",
+          "1"
+        ],
+        [
+          "9",
+          "QI",
+          "sign",
+          "0",
+          "1"
+        ],
+        [
+          "10",
+          "QI",
+          "write",
+          "0",
+          "1"
+        ],
+        [
+          "11",
+          "QI",
+          "constant",
+          "0",
+          "1"
+        ],
+        [
+          "12",
+          "QI",
+          "same",
+          "0",
+          "1"
+        ],
+        [
+          "13",
+          "QI",
+          "cross",
+          "0",
+          "1"
+        ],
+        [
+          "14",
+          "QI",
+          "read",
+          "1",
+          "2"
+        ],
+        [
+          "15",
+          "QI",
+          "zero",
+          "1",
+          "2"
+        ],
+        [
+          "16",
+          "QI",
+          "sign",
+          "1",
+          "2"
+        ],
+        [
+          "17",
+          "QI",
+          "write",
+          "1",
+          "2"
+        ],
+        [
+          "18",
+          "QI",
+          "constant",
+          "1",
+          "2"
+        ],
+        [
+          "19",
+          "QI",
+          "same",
+          "1",
+          "2"
+        ],
+        [
+          "20",
+          "QI",
+          "cross",
+          "1",
+          "2"
+        ],
+        [
+          "21",
+          "QI",
+          "read",
+          "2",
+          "3"
+        ],
+        [
+          "22",
+          "QI",
+          "zero",
+          "2",
+          "3"
+        ],
+        [
+          "23",
+          "QI",
+          "sign",
+          "2",
+          "3"
+        ],
+        [
+          "24",
+          "QI",
+          "write",
+          "2",
+          "3"
+        ],
+        [
+          "25",
+          "QI",
+          "constant",
+          "2",
+          "3"
+        ],
+        [
+          "26",
+          "QI",
+          "same",
+          "2",
+          "3"
+        ],
+        [
+          "27",
+          "QI",
+          "cross",
+          "2",
+          "3"
+        ]
+      ],
+      "log_sha256": "f631af563a213e675415a999280ec816d9f362d9867c38971a1d14f54925ae1a",
+      "map_sha256": "f6138e95634384b0c0e2466a9c05c710253f593eafbd57f759e1189be3c858d6",
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "7efa6e975951d2f05bacf0be7b0e55e55b477209ac962f706504f32f291ed93a"
+      ],
+      "script_sha256": "e920b83ada477e156c5e11106e5742a164cb1e4ad0491733b585d933dcd591e7",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "e77744343392dc2c1f64ba1f4649854ec82cb78ca9813ab2ca2377c8baac2856",
+      "source_sha256": "923e5a84a7e8200cf3d1f822dcbe886dc870ee156066c7723740bbab1609b24b",
+      "status": "guest-fail"
+    },
+    {
+      "aap_log_sha256": "c9873bebaae4cca31c5253477659988cebae15e887a51ee942182df4c69ecf44",
+      "assembly_sha256": "1f866990010e57c38897885a876daa9126f49b5392dfabe314e0c2cf41c51655",
+      "cell": "pdp6-72-O0",
+      "checks": 196,
+      "error": "guest result /home/theseus/tmp/gcc-subreg-v266.yvjDJxeC/pressure-v266/pdp6-72-O0 expected (0, 0) actual ['P10RUN_STOP_V1 HALT 000000 578', 'P10RUN_WORD_V1 0 024221 000000000001', 'P10RUN_WORD_V1 1 025275 000000000000']",
+      "image_sha256": "66b49963c20e55324fb3ace1987c9d361f369b30ab4bff9fb6ece857e60b7f65",
+      "injections": [
+        [
+          "0",
+          "HI",
+          "read",
+          "0",
+          "2"
+        ],
+        [
+          "1",
+          "HI",
+          "zero",
+          "0",
+          "2"
+        ],
+        [
+          "2",
+          "HI",
+          "sign",
+          "0",
+          "2"
+        ],
+        [
+          "3",
+          "HI",
+          "write",
+          "0",
+          "2"
+        ],
+        [
+          "4",
+          "HI",
+          "constant",
+          "0",
+          "2"
+        ],
+        [
+          "5",
+          "HI",
+          "same",
+          "0",
+          "2"
+        ],
+        [
+          "6",
+          "HI",
+          "cross",
+          "0",
+          "2"
+        ],
+        [
+          "7",
+          "QI",
+          "read",
+          "0",
+          "1"
+        ],
+        [
+          "8",
+          "QI",
+          "zero",
+          "0",
+          "1"
+        ],
+        [
+          "9",
+          "QI",
+          "sign",
+          "0",
+          "1"
+        ],
+        [
+          "10",
+          "QI",
+          "write",
+          "0",
+          "1"
+        ],
+        [
+          "11",
+          "QI",
+          "constant",
+          "0",
+          "1"
+        ],
+        [
+          "12",
+          "QI",
+          "same",
+          "0",
+          "1"
+        ],
+        [
+          "13",
+          "QI",
+          "cross",
+          "0",
+          "1"
+        ],
+        [
+          "14",
+          "QI",
+          "read",
+          "1",
+          "2"
+        ],
+        [
+          "15",
+          "QI",
+          "zero",
+          "1",
+          "2"
+        ],
+        [
+          "16",
+          "QI",
+          "sign",
+          "1",
+          "2"
+        ],
+        [
+          "17",
+          "QI",
+          "write",
+          "1",
+          "2"
+        ],
+        [
+          "18",
+          "QI",
+          "constant",
+          "1",
+          "2"
+        ],
+        [
+          "19",
+          "QI",
+          "same",
+          "1",
+          "2"
+        ],
+        [
+          "20",
+          "QI",
+          "cross",
+          "1",
+          "2"
+        ],
+        [
+          "21",
+          "QI",
+          "read",
+          "2",
+          "3"
+        ],
+        [
+          "22",
+          "QI",
+          "zero",
+          "2",
+          "3"
+        ],
+        [
+          "23",
+          "QI",
+          "sign",
+          "2",
+          "3"
+        ],
+        [
+          "24",
+          "QI",
+          "write",
+          "2",
+          "3"
+        ],
+        [
+          "25",
+          "QI",
+          "constant",
+          "2",
+          "3"
+        ],
+        [
+          "26",
+          "QI",
+          "same",
+          "2",
+          "3"
+        ],
+        [
+          "27",
+          "QI",
+          "cross",
+          "2",
+          "3"
+        ]
+      ],
+      "log_sha256": "d2b3f5456aeb18f8d9394bb24a0ce5cbe0d18636fd41677ce03c77d9fa70b7d6",
+      "map_sha256": "f2a5db27ed5c15c95331b80ff5596aa101bf76b5f60013ac64882c67be734b06",
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "b7b31b212c1bbcc980909902e59082753eaf0904214b428f7d789085fb83d20c"
+      ],
+      "script_sha256": "643dddce9660611e1d22fb930c5884528e69eca3eae28032a6470353e6c8166c",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "e66f8824d74530b6a7519f1e518afdee56cbab2d10280ba76d30e5201f7a577a",
+      "source_sha256": "923e5a84a7e8200cf3d1f822dcbe886dc870ee156066c7723740bbab1609b24b",
+      "status": "guest-fail"
+    },
+    {
+      "aap_log_sha256": "275daa0db8c78d8f90d49260aae61f893ce76e3d5e0d396faffe9fa31233c7a8",
+      "assembly_sha256": "c251e9038b244d107648846bef0033afc9f72fe9c7a042feb6010f5dc1363c18",
+      "cell": "pdp6-72-O1",
+      "checks": 196,
+      "error": "guest result /home/theseus/tmp/gcc-subreg-v266.yvjDJxeC/pressure-v266/pdp6-72-O1 expected (0, 0) actual ['P10RUN_STOP_V1 HALT 000000 336', 'P10RUN_WORD_V1 0 021311 000000000001', 'P10RUN_WORD_V1 1 022365 000000000000']",
+      "image_sha256": "fd76fc85d535d7acb33a682f7cf8456da1e27c078ecc7bb2c69b73de53dbc6a1",
+      "injections": [
+        [
+          "0",
+          "HI",
+          "read",
+          "0",
+          "2"
+        ],
+        [
+          "1",
+          "HI",
+          "zero",
+          "0",
+          "2"
+        ],
+        [
+          "2",
+          "HI",
+          "sign",
+          "0",
+          "2"
+        ],
+        [
+          "3",
+          "HI",
+          "write",
+          "0",
+          "2"
+        ],
+        [
+          "4",
+          "HI",
+          "constant",
+          "0",
+          "2"
+        ],
+        [
+          "5",
+          "HI",
+          "same",
+          "0",
+          "2"
+        ],
+        [
+          "6",
+          "HI",
+          "cross",
+          "0",
+          "2"
+        ],
+        [
+          "7",
+          "QI",
+          "read",
+          "0",
+          "1"
+        ],
+        [
+          "8",
+          "QI",
+          "zero",
+          "0",
+          "1"
+        ],
+        [
+          "9",
+          "QI",
+          "sign",
+          "0",
+          "1"
+        ],
+        [
+          "10",
+          "QI",
+          "write",
+          "0",
+          "1"
+        ],
+        [
+          "11",
+          "QI",
+          "constant",
+          "0",
+          "1"
+        ],
+        [
+          "12",
+          "QI",
+          "same",
+          "0",
+          "1"
+        ],
+        [
+          "13",
+          "QI",
+          "cross",
+          "0",
+          "1"
+        ],
+        [
+          "14",
+          "QI",
+          "read",
+          "1",
+          "2"
+        ],
+        [
+          "15",
+          "QI",
+          "zero",
+          "1",
+          "2"
+        ],
+        [
+          "16",
+          "QI",
+          "sign",
+          "1",
+          "2"
+        ],
+        [
+          "17",
+          "QI",
+          "write",
+          "1",
+          "2"
+        ],
+        [
+          "18",
+          "QI",
+          "constant",
+          "1",
+          "2"
+        ],
+        [
+          "19",
+          "QI",
+          "same",
+          "1",
+          "2"
+        ],
+        [
+          "20",
+          "QI",
+          "cross",
+          "1",
+          "2"
+        ],
+        [
+          "21",
+          "QI",
+          "read",
+          "2",
+          "3"
+        ],
+        [
+          "22",
+          "QI",
+          "zero",
+          "2",
+          "3"
+        ],
+        [
+          "23",
+          "QI",
+          "sign",
+          "2",
+          "3"
+        ],
+        [
+          "24",
+          "QI",
+          "write",
+          "2",
+          "3"
+        ],
+        [
+          "25",
+          "QI",
+          "constant",
+          "2",
+          "3"
+        ],
+        [
+          "26",
+          "QI",
+          "same",
+          "2",
+          "3"
+        ],
+        [
+          "27",
+          "QI",
+          "cross",
+          "2",
+          "3"
+        ]
+      ],
+      "log_sha256": "dc6bfc1f18deb133a8b9502426acc125cba2fe1b1feab7c34914cb6ee74f5493",
+      "map_sha256": "52327785a609072e621fe4660150bdaa18bde139f568efec01372ee55516fcb4",
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "c7d3f98f80b698e14cc1eece718cf41a4dd5a719a402559e1b9c48543d1b7c95"
+      ],
+      "script_sha256": "06b6fb41770cec9515608a8c42cf61aa4df398f2e974746e6a0b656a76959367",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "ef93700109ba1908a0da73938a0d67a7ea465a2d71ee21450b1d49737bc56094",
+      "source_sha256": "923e5a84a7e8200cf3d1f822dcbe886dc870ee156066c7723740bbab1609b24b",
+      "status": "guest-fail"
+    },
+    {
+      "aap_log_sha256": "6a6f3405b82ab56a168f694ba24dbc692c44f5095c0ce1f05d88371d7798cedd",
+      "assembly_sha256": "8bc5ae9f5e89cb9fcf377e6fddf8495b13a707688a60fb3b00314e809729890e",
+      "cell": "pdp6-72-O2",
+      "checks": 196,
+      "error": "guest result /home/theseus/tmp/gcc-subreg-v266.yvjDJxeC/pressure-v266/pdp6-72-O2 expected (0, 0) actual ['P10RUN_STOP_V1 HALT 000000 232', 'P10RUN_WORD_V1 0 021244 000000000001', 'P10RUN_WORD_V1 1 022320 000000000000']",
+      "image_sha256": "141a475379041a8768b92f9f9b7a27473b444a692db5375e5fe2c5a31bcda2e6",
+      "injections": [
+        [
+          "0",
+          "HI",
+          "read",
+          "0",
+          "2"
+        ],
+        [
+          "1",
+          "HI",
+          "zero",
+          "0",
+          "2"
+        ],
+        [
+          "2",
+          "HI",
+          "sign",
+          "0",
+          "2"
+        ],
+        [
+          "3",
+          "HI",
+          "write",
+          "0",
+          "2"
+        ],
+        [
+          "4",
+          "HI",
+          "constant",
+          "0",
+          "2"
+        ],
+        [
+          "5",
+          "HI",
+          "same",
+          "0",
+          "2"
+        ],
+        [
+          "6",
+          "HI",
+          "cross",
+          "0",
+          "2"
+        ],
+        [
+          "7",
+          "QI",
+          "read",
+          "0",
+          "1"
+        ],
+        [
+          "8",
+          "QI",
+          "zero",
+          "0",
+          "1"
+        ],
+        [
+          "9",
+          "QI",
+          "sign",
+          "0",
+          "1"
+        ],
+        [
+          "10",
+          "QI",
+          "write",
+          "0",
+          "1"
+        ],
+        [
+          "11",
+          "QI",
+          "constant",
+          "0",
+          "1"
+        ],
+        [
+          "12",
+          "QI",
+          "same",
+          "0",
+          "1"
+        ],
+        [
+          "13",
+          "QI",
+          "cross",
+          "0",
+          "1"
+        ],
+        [
+          "14",
+          "QI",
+          "read",
+          "1",
+          "2"
+        ],
+        [
+          "15",
+          "QI",
+          "zero",
+          "1",
+          "2"
+        ],
+        [
+          "16",
+          "QI",
+          "sign",
+          "1",
+          "2"
+        ],
+        [
+          "17",
+          "QI",
+          "write",
+          "1",
+          "2"
+        ],
+        [
+          "18",
+          "QI",
+          "constant",
+          "1",
+          "2"
+        ],
+        [
+          "19",
+          "QI",
+          "same",
+          "1",
+          "2"
+        ],
+        [
+          "20",
+          "QI",
+          "cross",
+          "1",
+          "2"
+        ],
+        [
+          "21",
+          "QI",
+          "read",
+          "2",
+          "3"
+        ],
+        [
+          "22",
+          "QI",
+          "zero",
+          "2",
+          "3"
+        ],
+        [
+          "23",
+          "QI",
+          "sign",
+          "2",
+          "3"
+        ],
+        [
+          "24",
+          "QI",
+          "write",
+          "2",
+          "3"
+        ],
+        [
+          "25",
+          "QI",
+          "constant",
+          "2",
+          "3"
+        ],
+        [
+          "26",
+          "QI",
+          "same",
+          "2",
+          "3"
+        ],
+        [
+          "27",
+          "QI",
+          "cross",
+          "2",
+          "3"
+        ]
+      ],
+      "log_sha256": "2825a2403a994e8caf1ec84b6c71328aa3bf678cda8043d7737f97158ed3e2ca",
+      "map_sha256": "f6138e95634384b0c0e2466a9c05c710253f593eafbd57f759e1189be3c858d6",
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "e4a3e028274b24e05eb1d5607f81d4c13bc3a83e6caad81f37f5e4ff6e7b9652"
+      ],
+      "script_sha256": "a8b99302ba4fb94477ec6f54d4872f862516707a3eb97ca222a82e180f69d0d4",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "e77744343392dc2c1f64ba1f4649854ec82cb78ca9813ab2ca2377c8baac2856",
+      "source_sha256": "923e5a84a7e8200cf3d1f822dcbe886dc870ee156066c7723740bbab1609b24b",
+      "status": "guest-fail"
+    },
+    {
+      "aap_log_sha256": "6a6f3405b82ab56a168f694ba24dbc692c44f5095c0ce1f05d88371d7798cedd",
+      "assembly_sha256": "1a01274ae89b7b324a25ad70ec4383045e0a91795361c2ca94d6b3cc1f35e4a9",
+      "cell": "pdp6-72-Os",
+      "checks": 196,
+      "error": "guest result /home/theseus/tmp/gcc-subreg-v266.yvjDJxeC/pressure-v266/pdp6-72-Os expected (0, 0) actual ['P10RUN_STOP_V1 HALT 000000 232', 'P10RUN_WORD_V1 0 021244 000000000001', 'P10RUN_WORD_V1 1 022320 000000000000']",
+      "image_sha256": "86957cc963616377d0960e10b805ac67bd687c660ccea1637e4aaf73cb0bb4bd",
+      "injections": [
+        [
+          "0",
+          "HI",
+          "read",
+          "0",
+          "2"
+        ],
+        [
+          "1",
+          "HI",
+          "zero",
+          "0",
+          "2"
+        ],
+        [
+          "2",
+          "HI",
+          "sign",
+          "0",
+          "2"
+        ],
+        [
+          "3",
+          "HI",
+          "write",
+          "0",
+          "2"
+        ],
+        [
+          "4",
+          "HI",
+          "constant",
+          "0",
+          "2"
+        ],
+        [
+          "5",
+          "HI",
+          "same",
+          "0",
+          "2"
+        ],
+        [
+          "6",
+          "HI",
+          "cross",
+          "0",
+          "2"
+        ],
+        [
+          "7",
+          "QI",
+          "read",
+          "0",
+          "1"
+        ],
+        [
+          "8",
+          "QI",
+          "zero",
+          "0",
+          "1"
+        ],
+        [
+          "9",
+          "QI",
+          "sign",
+          "0",
+          "1"
+        ],
+        [
+          "10",
+          "QI",
+          "write",
+          "0",
+          "1"
+        ],
+        [
+          "11",
+          "QI",
+          "constant",
+          "0",
+          "1"
+        ],
+        [
+          "12",
+          "QI",
+          "same",
+          "0",
+          "1"
+        ],
+        [
+          "13",
+          "QI",
+          "cross",
+          "0",
+          "1"
+        ],
+        [
+          "14",
+          "QI",
+          "read",
+          "1",
+          "2"
+        ],
+        [
+          "15",
+          "QI",
+          "zero",
+          "1",
+          "2"
+        ],
+        [
+          "16",
+          "QI",
+          "sign",
+          "1",
+          "2"
+        ],
+        [
+          "17",
+          "QI",
+          "write",
+          "1",
+          "2"
+        ],
+        [
+          "18",
+          "QI",
+          "constant",
+          "1",
+          "2"
+        ],
+        [
+          "19",
+          "QI",
+          "same",
+          "1",
+          "2"
+        ],
+        [
+          "20",
+          "QI",
+          "cross",
+          "1",
+          "2"
+        ],
+        [
+          "21",
+          "QI",
+          "read",
+          "2",
+          "3"
+        ],
+        [
+          "22",
+          "QI",
+          "zero",
+          "2",
+          "3"
+        ],
+        [
+          "23",
+          "QI",
+          "sign",
+          "2",
+          "3"
+        ],
+        [
+          "24",
+          "QI",
+          "write",
+          "2",
+          "3"
+        ],
+        [
+          "25",
+          "QI",
+          "constant",
+          "2",
+          "3"
+        ],
+        [
+          "26",
+          "QI",
+          "same",
+          "2",
+          "3"
+        ],
+        [
+          "27",
+          "QI",
+          "cross",
+          "2",
+          "3"
+        ]
+      ],
+      "log_sha256": "b51c4ee45789c438bbad248a3aeed49ada44c33bf7a747640b59ee60fd93b586",
+      "map_sha256": "f6138e95634384b0c0e2466a9c05c710253f593eafbd57f759e1189be3c858d6",
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "cb4daad7ed48b33b2f23432a2e37cf1fdcb51d22ebe30637399f2c6fff8b3a63"
+      ],
+      "script_sha256": "3eac1955adb2e5c85b4dc681f5f61e2227f885129ec5df89c825c4168b8f3941",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "e77744343392dc2c1f64ba1f4649854ec82cb78ca9813ab2ca2377c8baac2856",
+      "source_sha256": "923e5a84a7e8200cf3d1f822dcbe886dc870ee156066c7723740bbab1609b24b",
+      "status": "guest-fail"
+    }
+  ],
+  "rows": [
+    {
+      "mode": "HI",
+      "n": 18,
+      "off": 0,
+      "op": "read",
+      "source_off": 2
+    },
+    {
+      "mode": "HI",
+      "n": 18,
+      "off": 0,
+      "op": "zero",
+      "source_off": 2
+    },
+    {
+      "mode": "HI",
+      "n": 18,
+      "off": 0,
+      "op": "sign",
+      "source_off": 2
+    },
+    {
+      "mode": "HI",
+      "n": 18,
+      "off": 0,
+      "op": "write",
+      "source_off": 2
+    },
+    {
+      "mode": "HI",
+      "n": 18,
+      "off": 0,
+      "op": "constant",
+      "source_off": 2
+    },
+    {
+      "mode": "HI",
+      "n": 18,
+      "off": 0,
+      "op": "same",
+      "source_off": 2
+    },
+    {
+      "mode": "HI",
+      "n": 18,
+      "off": 0,
+      "op": "cross",
+      "source_off": 2
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "off": 0,
+      "op": "read",
+      "source_off": 1
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "off": 0,
+      "op": "zero",
+      "source_off": 1
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "off": 0,
+      "op": "sign",
+      "source_off": 1
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "off": 0,
+      "op": "write",
+      "source_off": 1
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "off": 0,
+      "op": "constant",
+      "source_off": 1
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "off": 0,
+      "op": "same",
+      "source_off": 1
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "off": 0,
+      "op": "cross",
+      "source_off": 1
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "off": 1,
+      "op": "read",
+      "source_off": 2
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "off": 1,
+      "op": "zero",
+      "source_off": 2
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "off": 1,
+      "op": "sign",
+      "source_off": 2
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "off": 1,
+      "op": "write",
+      "source_off": 2
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "off": 1,
+      "op": "constant",
+      "source_off": 2
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "off": 1,
+      "op": "same",
+      "source_off": 2
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "off": 1,
+      "op": "cross",
+      "source_off": 2
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "off": 2,
+      "op": "read",
+      "source_off": 3
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "off": 2,
+      "op": "zero",
+      "source_off": 3
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "off": 2,
+      "op": "sign",
+      "source_off": 3
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "off": 2,
+      "op": "write",
+      "source_off": 3
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "off": 2,
+      "op": "constant",
+      "source_off": 3
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "off": 2,
+      "op": "same",
+      "source_off": 3
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "off": 2,
+      "op": "cross",
+      "source_off": 3
+    }
+  ],
+  "schema": "gcc-pdp6-subreg-pressure-v266",
+  "script_sha256": "7d3c15943a0b8ae790f955d29489043c04f83afe3f6286d3aa985ae5b6fbad6a",
+  "source_complete": false
+}

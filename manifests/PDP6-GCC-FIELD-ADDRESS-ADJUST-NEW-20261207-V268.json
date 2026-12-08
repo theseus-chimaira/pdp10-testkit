@@ -1,0 +1,2052 @@
+{
+  "cases": 48,
+  "cc1_sha256": "347122f583de8ac55c4765caac3c3c469dafc4387b2b489fe06a8cb0fa596ae8",
+  "deployment_ready": false,
+  "deviations": 0,
+  "errors": [],
+  "operation": "adjust",
+  "parent_sha256": "c0ad23e2b9604ddf174f1f2ab6fe7868fa96cb53478ae81bc2ce40e30fb3535b",
+  "profiles": [
+    {
+      "log_sha256": "9f78d232f7d81db4c37cf438ce5eedbd8d8b32880a05e2ebfce8f2e3523bc9a3",
+      "profile": "base-71",
+      "results": [
+        {
+          "actual": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              0,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              0,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 0,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              0,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              0,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 1,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              9,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              9,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 2,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              9,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              9,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 3,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              18,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              18,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 4,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              18,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              18,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 5,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              27,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              27,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 6,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              27,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              27,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 7,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            2,
+            [
+              "extract",
+              18,
+              0,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            2,
+            [
+              "extract",
+              18,
+              0,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 8,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            2,
+            [
+              "extract",
+              18,
+              0,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            2,
+            [
+              "extract",
+              18,
+              0,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 9,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            2,
+            [
+              "extract",
+              18,
+              18,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            2,
+            [
+              "extract",
+              18,
+              18,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 10,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            2,
+            [
+              "extract",
+              18,
+              18,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            2,
+            [
+              "extract",
+              18,
+              18,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 11,
+          "pass_shape": true
+        }
+      ],
+      "script_sha256": "c9828a0e668bb0eb4428b60d870f684581614d12566e02f3e2d674c7e17e37bc",
+      "seed_sha256": "723b1f7a13290e299525127e975a092114f80b56ffc55af25435c96be2c8f287"
+    },
+    {
+      "log_sha256": "7e35d82673cf37ab8427ca6d9ed212d3526a697c54ce4910a6bdd2ea971e4d21",
+      "profile": "base-72",
+      "results": [
+        {
+          "actual": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              0,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              0,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 0,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              0,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              0,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 1,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              9,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              9,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 2,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              9,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              9,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 3,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              18,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              18,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 4,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              18,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              18,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 5,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              27,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              27,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 6,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              27,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              27,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 7,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            2,
+            [
+              "extract",
+              18,
+              0,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            2,
+            [
+              "extract",
+              18,
+              0,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 8,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            2,
+            [
+              "extract",
+              18,
+              0,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            2,
+            [
+              "extract",
+              18,
+              0,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 9,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            2,
+            [
+              "extract",
+              18,
+              18,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            2,
+            [
+              "extract",
+              18,
+              18,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 10,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            2,
+            [
+              "extract",
+              18,
+              18,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            2,
+            [
+              "extract",
+              18,
+              18,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 11,
+          "pass_shape": true
+        }
+      ],
+      "script_sha256": "72446067906f98e901a267f50be54ceac551e0677ee416d31e83fcb891ac1058",
+      "seed_sha256": "53608ac3014b4faf0039560ef563a1d1ae6200c03f87ce8b1471d6479d0b1f9e"
+    },
+    {
+      "log_sha256": "8f78c2a7f62a52606afcbb0680cf67517e74d196e0d3ed5a2287a27a5241fbb3",
+      "profile": "pdp6-71",
+      "results": [
+        {
+          "actual": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              0,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              0,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 0,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              0,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              0,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 1,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              9,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              9,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 2,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              9,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              9,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 3,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              18,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              18,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 4,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              18,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              18,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 5,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              27,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              27,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 6,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              27,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              27,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 7,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            2,
+            [
+              "extract",
+              18,
+              0,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            2,
+            [
+              "extract",
+              18,
+              0,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 8,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            2,
+            [
+              "extract",
+              18,
+              0,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            2,
+            [
+              "extract",
+              18,
+              0,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 9,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            2,
+            [
+              "extract",
+              18,
+              18,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            2,
+            [
+              "extract",
+              18,
+              18,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 10,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            2,
+            [
+              "extract",
+              18,
+              18,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            2,
+            [
+              "extract",
+              18,
+              18,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 11,
+          "pass_shape": true
+        }
+      ],
+      "script_sha256": "d909f11425b408f0a6b66948fce61030e3e7da1fc01b99ab9909b13085916971",
+      "seed_sha256": "723b1f7a13290e299525127e975a092114f80b56ffc55af25435c96be2c8f287"
+    },
+    {
+      "log_sha256": "188c66bfaf446b05e2c3ac6f413d2a6ac5c052a64088b906dad3baba8f91ef1e",
+      "profile": "pdp6-72",
+      "results": [
+        {
+          "actual": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              0,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              0,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 0,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              0,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              0,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 1,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              9,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              9,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 2,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              9,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              9,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 3,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              18,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              18,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 4,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              18,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              18,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 5,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              27,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              27,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 6,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              27,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            3,
+            [
+              "extract",
+              9,
+              27,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 7,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            2,
+            [
+              "extract",
+              18,
+              0,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            2,
+            [
+              "extract",
+              18,
+              0,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 8,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            2,
+            [
+              "extract",
+              18,
+              0,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            2,
+            [
+              "extract",
+              18,
+              0,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 9,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            2,
+            [
+              "extract",
+              18,
+              18,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            2,
+            [
+              "extract",
+              18,
+              18,
+              [
+                "mem",
+                "SImode",
+                0,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 10,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "subreg",
+            2,
+            [
+              "extract",
+              18,
+              18,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "expected": [
+            "subreg",
+            2,
+            [
+              "extract",
+              18,
+              18,
+              [
+                "mem",
+                "SImode",
+                1,
+                [
+                  "int",
+                  10241
+                ]
+              ]
+            ]
+          ],
+          "index": 11,
+          "pass_shape": true
+        }
+      ],
+      "script_sha256": "a18ef5af40ccf16098a13500c4f02c4a41f1730a51c35ade6d5ed0d961ee102a",
+      "seed_sha256": "53608ac3014b4faf0039560ef563a1d1ae6200c03f87ce8b1471d6479d0b1f9e"
+    }
+  ],
+  "rows": [
+    {
+      "mode": "QI",
+      "n": 9,
+      "op": "adjust",
+      "pos": 0,
+      "volatile": 0
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "op": "adjust",
+      "pos": 0,
+      "volatile": 1
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "op": "adjust",
+      "pos": 9,
+      "volatile": 0
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "op": "adjust",
+      "pos": 9,
+      "volatile": 1
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "op": "adjust",
+      "pos": 18,
+      "volatile": 0
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "op": "adjust",
+      "pos": 18,
+      "volatile": 1
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "op": "adjust",
+      "pos": 27,
+      "volatile": 0
+    },
+    {
+      "mode": "QI",
+      "n": 9,
+      "op": "adjust",
+      "pos": 27,
+      "volatile": 1
+    },
+    {
+      "mode": "HI",
+      "n": 18,
+      "op": "adjust",
+      "pos": 0,
+      "volatile": 0
+    },
+    {
+      "mode": "HI",
+      "n": 18,
+      "op": "adjust",
+      "pos": 0,
+      "volatile": 1
+    },
+    {
+      "mode": "HI",
+      "n": 18,
+      "op": "adjust",
+      "pos": 18,
+      "volatile": 0
+    },
+    {
+      "mode": "HI",
+      "n": 18,
+      "op": "adjust",
+      "pos": 18,
+      "volatile": 1
+    }
+  ],
+  "schema": "gcc-pdp6-field-address-shape-v268",
+  "script_sha256": "2e50692409c5ae8dcb2792e856b35cd11a625bcda1b4c11195766b0bd93320db",
+  "source_complete": false
+}

@@ -1,0 +1,807 @@
+{
+  "cases": 32,
+  "cc1_sha256": "335d5f99d485aae3ed60434d69b4d43ccc140bd074d058cf41a47ab2a0dc219c",
+  "deployment_ready": false,
+  "deviations": 16,
+  "errors": [],
+  "parent_sha256": "ed7cd7493fc85256be84ca4219750da3cc5205b701ff52dd11ff3b5cbc404c3b",
+  "profiles": [
+    {
+      "log_sha256": "52d9622ae4c3b06f6c0ca755d86e34cbb8edddc2e05cb8aa5cac81711c5ec9b9",
+      "profile": "base-71",
+      "results": [
+        {
+          "actual": [
+            "mem",
+            "SImode",
+            0,
+            [
+              "int",
+              10240
+            ]
+          ],
+          "expected": [
+            "mem",
+            "SImode",
+            0,
+            [
+              "int",
+              10240
+            ]
+          ],
+          "index": 0,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "mem",
+            "SImode",
+            0,
+            [
+              "int",
+              16380
+            ]
+          ],
+          "expected": [
+            "mem",
+            "SImode",
+            0,
+            [
+              "int",
+              16380
+            ]
+          ],
+          "index": 1,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "mem",
+            "SImode",
+            1,
+            [
+              "int",
+              10240
+            ]
+          ],
+          "expected": [
+            "mem",
+            "SImode",
+            1,
+            [
+              "int",
+              10240
+            ]
+          ],
+          "index": 2,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "mem",
+            "SImode",
+            1,
+            [
+              "int",
+              16380
+            ]
+          ],
+          "expected": [
+            "mem",
+            "SImode",
+            1,
+            [
+              "int",
+              16380
+            ]
+          ],
+          "index": 3,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "mem",
+            "SImode",
+            0,
+            [
+              "int",
+              10244
+            ]
+          ],
+          "expected": [
+            "mem",
+            "SImode",
+            0,
+            [
+              "int",
+              10241
+            ]
+          ],
+          "index": 4,
+          "pass_shape": false
+        },
+        {
+          "actual": [
+            "mem",
+            "SImode",
+            0,
+            [
+              "int",
+              16384
+            ]
+          ],
+          "expected": [
+            "mem",
+            "SImode",
+            0,
+            [
+              "int",
+              16381
+            ]
+          ],
+          "index": 5,
+          "pass_shape": false
+        },
+        {
+          "actual": [
+            "mem",
+            "SImode",
+            1,
+            [
+              "int",
+              10244
+            ]
+          ],
+          "expected": [
+            "mem",
+            "SImode",
+            1,
+            [
+              "int",
+              10241
+            ]
+          ],
+          "index": 6,
+          "pass_shape": false
+        },
+        {
+          "actual": [
+            "mem",
+            "SImode",
+            1,
+            [
+              "int",
+              16384
+            ]
+          ],
+          "expected": [
+            "mem",
+            "SImode",
+            1,
+            [
+              "int",
+              16381
+            ]
+          ],
+          "index": 7,
+          "pass_shape": false
+        }
+      ],
+      "script_sha256": "779496b1a243f75141fa4eb6366c9f7ed2a275a7b31ba1c693c3ee0d6d5b162c",
+      "seed_sha256": "723b1f7a13290e299525127e975a092114f80b56ffc55af25435c96be2c8f287"
+    },
+    {
+      "log_sha256": "1081b3b0fa8cf4edfba651bdc077d4c8f4660553a4755aaf3079fc1c8397cff8",
+      "profile": "base-72",
+      "results": [
+        {
+          "actual": [
+            "mem",
+            "SImode",
+            0,
+            [
+              "int",
+              10240
+            ]
+          ],
+          "expected": [
+            "mem",
+            "SImode",
+            0,
+            [
+              "int",
+              10240
+            ]
+          ],
+          "index": 0,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "mem",
+            "SImode",
+            0,
+            [
+              "int",
+              16380
+            ]
+          ],
+          "expected": [
+            "mem",
+            "SImode",
+            0,
+            [
+              "int",
+              16380
+            ]
+          ],
+          "index": 1,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "mem",
+            "SImode",
+            1,
+            [
+              "int",
+              10240
+            ]
+          ],
+          "expected": [
+            "mem",
+            "SImode",
+            1,
+            [
+              "int",
+              10240
+            ]
+          ],
+          "index": 2,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "mem",
+            "SImode",
+            1,
+            [
+              "int",
+              16380
+            ]
+          ],
+          "expected": [
+            "mem",
+            "SImode",
+            1,
+            [
+              "int",
+              16380
+            ]
+          ],
+          "index": 3,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "mem",
+            "SImode",
+            0,
+            [
+              "int",
+              10244
+            ]
+          ],
+          "expected": [
+            "mem",
+            "SImode",
+            0,
+            [
+              "int",
+              10241
+            ]
+          ],
+          "index": 4,
+          "pass_shape": false
+        },
+        {
+          "actual": [
+            "mem",
+            "SImode",
+            0,
+            [
+              "int",
+              16384
+            ]
+          ],
+          "expected": [
+            "mem",
+            "SImode",
+            0,
+            [
+              "int",
+              16381
+            ]
+          ],
+          "index": 5,
+          "pass_shape": false
+        },
+        {
+          "actual": [
+            "mem",
+            "SImode",
+            1,
+            [
+              "int",
+              10244
+            ]
+          ],
+          "expected": [
+            "mem",
+            "SImode",
+            1,
+            [
+              "int",
+              10241
+            ]
+          ],
+          "index": 6,
+          "pass_shape": false
+        },
+        {
+          "actual": [
+            "mem",
+            "SImode",
+            1,
+            [
+              "int",
+              16384
+            ]
+          ],
+          "expected": [
+            "mem",
+            "SImode",
+            1,
+            [
+              "int",
+              16381
+            ]
+          ],
+          "index": 7,
+          "pass_shape": false
+        }
+      ],
+      "script_sha256": "593c780c485eaa34dbd242655526e4a47b52d56596cd3a79be461ba44d05a754",
+      "seed_sha256": "53608ac3014b4faf0039560ef563a1d1ae6200c03f87ce8b1471d6479d0b1f9e"
+    },
+    {
+      "log_sha256": "0bf8639cb27d97b8f947fa2e6ae8cd1afb36343ee297f5a3ca46174b9aa1be0d",
+      "profile": "pdp6-71",
+      "results": [
+        {
+          "actual": [
+            "mem",
+            "SImode",
+            0,
+            [
+              "int",
+              10240
+            ]
+          ],
+          "expected": [
+            "mem",
+            "SImode",
+            0,
+            [
+              "int",
+              10240
+            ]
+          ],
+          "index": 0,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "mem",
+            "SImode",
+            0,
+            [
+              "int",
+              16380
+            ]
+          ],
+          "expected": [
+            "mem",
+            "SImode",
+            0,
+            [
+              "int",
+              16380
+            ]
+          ],
+          "index": 1,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "mem",
+            "SImode",
+            1,
+            [
+              "int",
+              10240
+            ]
+          ],
+          "expected": [
+            "mem",
+            "SImode",
+            1,
+            [
+              "int",
+              10240
+            ]
+          ],
+          "index": 2,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "mem",
+            "SImode",
+            1,
+            [
+              "int",
+              16380
+            ]
+          ],
+          "expected": [
+            "mem",
+            "SImode",
+            1,
+            [
+              "int",
+              16380
+            ]
+          ],
+          "index": 3,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "mem",
+            "SImode",
+            0,
+            [
+              "int",
+              10244
+            ]
+          ],
+          "expected": [
+            "mem",
+            "SImode",
+            0,
+            [
+              "int",
+              10241
+            ]
+          ],
+          "index": 4,
+          "pass_shape": false
+        },
+        {
+          "actual": [
+            "mem",
+            "SImode",
+            0,
+            [
+              "int",
+              16384
+            ]
+          ],
+          "expected": [
+            "mem",
+            "SImode",
+            0,
+            [
+              "int",
+              16381
+            ]
+          ],
+          "index": 5,
+          "pass_shape": false
+        },
+        {
+          "actual": [
+            "mem",
+            "SImode",
+            1,
+            [
+              "int",
+              10244
+            ]
+          ],
+          "expected": [
+            "mem",
+            "SImode",
+            1,
+            [
+              "int",
+              10241
+            ]
+          ],
+          "index": 6,
+          "pass_shape": false
+        },
+        {
+          "actual": [
+            "mem",
+            "SImode",
+            1,
+            [
+              "int",
+              16384
+            ]
+          ],
+          "expected": [
+            "mem",
+            "SImode",
+            1,
+            [
+              "int",
+              16381
+            ]
+          ],
+          "index": 7,
+          "pass_shape": false
+        }
+      ],
+      "script_sha256": "f56195602b63c3fd70db409fff042b79350f5438089c12b0fd0cfa2497446a72",
+      "seed_sha256": "723b1f7a13290e299525127e975a092114f80b56ffc55af25435c96be2c8f287"
+    },
+    {
+      "log_sha256": "604a3125ba8206ed7acf80dd43657c5fdd006b64c5d5b42a768992ee13651b75",
+      "profile": "pdp6-72",
+      "results": [
+        {
+          "actual": [
+            "mem",
+            "SImode",
+            0,
+            [
+              "int",
+              10240
+            ]
+          ],
+          "expected": [
+            "mem",
+            "SImode",
+            0,
+            [
+              "int",
+              10240
+            ]
+          ],
+          "index": 0,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "mem",
+            "SImode",
+            0,
+            [
+              "int",
+              16380
+            ]
+          ],
+          "expected": [
+            "mem",
+            "SImode",
+            0,
+            [
+              "int",
+              16380
+            ]
+          ],
+          "index": 1,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "mem",
+            "SImode",
+            1,
+            [
+              "int",
+              10240
+            ]
+          ],
+          "expected": [
+            "mem",
+            "SImode",
+            1,
+            [
+              "int",
+              10240
+            ]
+          ],
+          "index": 2,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "mem",
+            "SImode",
+            1,
+            [
+              "int",
+              16380
+            ]
+          ],
+          "expected": [
+            "mem",
+            "SImode",
+            1,
+            [
+              "int",
+              16380
+            ]
+          ],
+          "index": 3,
+          "pass_shape": true
+        },
+        {
+          "actual": [
+            "mem",
+            "SImode",
+            0,
+            [
+              "int",
+              10244
+            ]
+          ],
+          "expected": [
+            "mem",
+            "SImode",
+            0,
+            [
+              "int",
+              10241
+            ]
+          ],
+          "index": 4,
+          "pass_shape": false
+        },
+        {
+          "actual": [
+            "mem",
+            "SImode",
+            0,
+            [
+              "int",
+              16384
+            ]
+          ],
+          "expected": [
+            "mem",
+            "SImode",
+            0,
+            [
+              "int",
+              16381
+            ]
+          ],
+          "index": 5,
+          "pass_shape": false
+        },
+        {
+          "actual": [
+            "mem",
+            "SImode",
+            1,
+            [
+              "int",
+              10244
+            ]
+          ],
+          "expected": [
+            "mem",
+            "SImode",
+            1,
+            [
+              "int",
+              10241
+            ]
+          ],
+          "index": 6,
+          "pass_shape": false
+        },
+        {
+          "actual": [
+            "mem",
+            "SImode",
+            1,
+            [
+              "int",
+              16384
+            ]
+          ],
+          "expected": [
+            "mem",
+            "SImode",
+            1,
+            [
+              "int",
+              16381
+            ]
+          ],
+          "index": 7,
+          "pass_shape": false
+        }
+      ],
+      "script_sha256": "10055806af57882872ba6d601e17017111a15e3fcd02493624385ec206c7aa7d",
+      "seed_sha256": "53608ac3014b4faf0039560ef563a1d1ae6200c03f87ce8b1471d6479d0b1f9e"
+    }
+  ],
+  "rows": [
+    {
+      "base": 10240,
+      "inner": "DI",
+      "mid": "SI",
+      "off": 0,
+      "volatile": 0
+    },
+    {
+      "base": 16380,
+      "inner": "DI",
+      "mid": "SI",
+      "off": 0,
+      "volatile": 0
+    },
+    {
+      "base": 10240,
+      "inner": "DI",
+      "mid": "SI",
+      "off": 0,
+      "volatile": 1
+    },
+    {
+      "base": 16380,
+      "inner": "DI",
+      "mid": "SI",
+      "off": 0,
+      "volatile": 1
+    },
+    {
+      "base": 10240,
+      "inner": "DI",
+      "mid": "SI",
+      "off": 4,
+      "volatile": 0
+    },
+    {
+      "base": 16380,
+      "inner": "DI",
+      "mid": "SI",
+      "off": 4,
+      "volatile": 0
+    },
+    {
+      "base": 10240,
+      "inner": "DI",
+      "mid": "SI",
+      "off": 4,
+      "volatile": 1
+    },
+    {
+      "base": 16380,
+      "inner": "DI",
+      "mid": "SI",
+      "off": 4,
+      "volatile": 1
+    }
+  ],
+  "schema": "gcc-pdp6-reload-word-address-v273",
+  "script_sha256": "4b54803ab2c2d27d9e6cb8b30a6600efb674cbc6e361b31f2dff42193e496571",
+  "source_complete": false
+}

@@ -1,0 +1,606 @@
+{
+  "cc1_sha256": "e701ce821acfd6d3715a5cbb3e11e9507a9e8d5a2e0e69b3f9e630ff7aacd0a7",
+  "completed_cells": 4,
+  "deployment_ready": false,
+  "domain": "write",
+  "errors": [
+    {
+      "cell": "('base', 71, 'O0')",
+      "error": "injection completion"
+    },
+    {
+      "cell": "('base', 72, 'O0')",
+      "error": "injection completion"
+    },
+    {
+      "cell": "('pdp6', 71, 'O0')",
+      "error": "injection completion"
+    },
+    {
+      "cell": "('pdp6', 72, 'O0')",
+      "error": "injection completion"
+    }
+  ],
+  "family": "nested",
+  "parent_sha256": "174d86f452edf6c13053aa888fff1e8ee942d54be828621d9cc94209a7e79794",
+  "planned_cells": 8,
+  "results": [
+    {
+      "aap_log_sha256": "01ee9464a53736c122c8b892b7c621b5fb0d54ce6100afe5f6172d91533993e9",
+      "assembly_sha256": "cfbe38c55aca99cfc244010db24d132d1cde9ebc112acf8370725fb8e8f1ccfe",
+      "cell": "base-71-O2",
+      "checks": 72,
+      "error": "guest result /home/theseus/tmp/gcc-expmed-memory-v271.syw3nQox/nested-write-old-v271/base-71-O2 expected (0, 0) actual ['P10RUN_STOP_V1 HALT 000000 35', 'P10RUN_WORD_V1 0 003601 000000000001', 'P10RUN_WORD_V1 1 004606 000000000001']",
+      "image_sha256": "f435af1772f36d4898b321c5138a0f84a86c818bfb5deda4cd388ffdcc3b2f76",
+      "injections": [
+        [
+          "0",
+          "HI",
+          "write",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "HI",
+          "write",
+          "0",
+          "0"
+        ],
+        [
+          "2",
+          "HI",
+          "write",
+          "0",
+          "0"
+        ],
+        [
+          "3",
+          "HI",
+          "write",
+          "0",
+          "1"
+        ],
+        [
+          "4",
+          "HI",
+          "write",
+          "0",
+          "1"
+        ],
+        [
+          "5",
+          "HI",
+          "write",
+          "0",
+          "1"
+        ],
+        [
+          "6",
+          "HI",
+          "write",
+          "2",
+          "2"
+        ],
+        [
+          "7",
+          "HI",
+          "write",
+          "2",
+          "2"
+        ],
+        [
+          "8",
+          "HI",
+          "write",
+          "2",
+          "2"
+        ],
+        [
+          "9",
+          "HI",
+          "write",
+          "2",
+          "3"
+        ],
+        [
+          "10",
+          "HI",
+          "write",
+          "2",
+          "3"
+        ],
+        [
+          "11",
+          "HI",
+          "write",
+          "2",
+          "3"
+        ]
+      ],
+      "log_sha256": "c379c1979eb7c0725c61f19d2833792f78788445821f3de78610f764572db3e7",
+      "map_sha256": "694b3a34471798efa97a206caf7f289e75731c7d2e79a14d166f3be42065c9bd",
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "7e59a53de4cc7df02168b5ebc6e53fe3c8ba97a8a5d8bfa7e4bbc7a130eea934"
+      ],
+      "script_sha256": "e904d87491520b8cdfe38866e8a41d4561f4ef43563c46b77fe63f2209242172",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "7d397e61b1204755eb642d2dc4a0b7c7210e91b72222b5028216163d56bc8286",
+      "source_sha256": "8334d71f85ba2f03308f92581cbb76bcadc74635528b7b97425e0c0f3b76da26",
+      "status": "guest-fail"
+    },
+    {
+      "aap_log_sha256": "01ee9464a53736c122c8b892b7c621b5fb0d54ce6100afe5f6172d91533993e9",
+      "assembly_sha256": "8ec9bd4ea9fa07ea86c0a7d5e2264804484a92edf225c1409dcc85e137acf451",
+      "cell": "base-72-O2",
+      "checks": 72,
+      "error": "guest result /home/theseus/tmp/gcc-expmed-memory-v271.syw3nQox/nested-write-old-v271/base-72-O2 expected (0, 0) actual ['P10RUN_STOP_V1 HALT 000000 35', 'P10RUN_WORD_V1 0 003601 000000000001', 'P10RUN_WORD_V1 1 004606 000000000001']",
+      "image_sha256": "f435af1772f36d4898b321c5138a0f84a86c818bfb5deda4cd388ffdcc3b2f76",
+      "injections": [
+        [
+          "0",
+          "HI",
+          "write",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "HI",
+          "write",
+          "0",
+          "0"
+        ],
+        [
+          "2",
+          "HI",
+          "write",
+          "0",
+          "0"
+        ],
+        [
+          "3",
+          "HI",
+          "write",
+          "0",
+          "1"
+        ],
+        [
+          "4",
+          "HI",
+          "write",
+          "0",
+          "1"
+        ],
+        [
+          "5",
+          "HI",
+          "write",
+          "0",
+          "1"
+        ],
+        [
+          "6",
+          "HI",
+          "write",
+          "2",
+          "2"
+        ],
+        [
+          "7",
+          "HI",
+          "write",
+          "2",
+          "2"
+        ],
+        [
+          "8",
+          "HI",
+          "write",
+          "2",
+          "2"
+        ],
+        [
+          "9",
+          "HI",
+          "write",
+          "2",
+          "3"
+        ],
+        [
+          "10",
+          "HI",
+          "write",
+          "2",
+          "3"
+        ],
+        [
+          "11",
+          "HI",
+          "write",
+          "2",
+          "3"
+        ]
+      ],
+      "log_sha256": "39e6a75d43690f819105672b19907fa05d087074d1e4308a49879db547ec0e38",
+      "map_sha256": "694b3a34471798efa97a206caf7f289e75731c7d2e79a14d166f3be42065c9bd",
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "16f9bec3bfcff4bd4b5b3a5389fa79b12e3015a6a64d51d5f630a411921dd14b"
+      ],
+      "script_sha256": "9262b7cbd48940b16bce9516bbbdf252279cf7aa17c87aabf20d747aa624c0d9",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "7d397e61b1204755eb642d2dc4a0b7c7210e91b72222b5028216163d56bc8286",
+      "source_sha256": "8334d71f85ba2f03308f92581cbb76bcadc74635528b7b97425e0c0f3b76da26",
+      "status": "guest-fail"
+    },
+    {
+      "aap_log_sha256": "01ee9464a53736c122c8b892b7c621b5fb0d54ce6100afe5f6172d91533993e9",
+      "assembly_sha256": "cfbe38c55aca99cfc244010db24d132d1cde9ebc112acf8370725fb8e8f1ccfe",
+      "cell": "pdp6-71-O2",
+      "checks": 72,
+      "error": "guest result /home/theseus/tmp/gcc-expmed-memory-v271.syw3nQox/nested-write-old-v271/pdp6-71-O2 expected (0, 0) actual ['P10RUN_STOP_V1 HALT 000000 35', 'P10RUN_WORD_V1 0 003601 000000000001', 'P10RUN_WORD_V1 1 004606 000000000001']",
+      "image_sha256": "f435af1772f36d4898b321c5138a0f84a86c818bfb5deda4cd388ffdcc3b2f76",
+      "injections": [
+        [
+          "0",
+          "HI",
+          "write",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "HI",
+          "write",
+          "0",
+          "0"
+        ],
+        [
+          "2",
+          "HI",
+          "write",
+          "0",
+          "0"
+        ],
+        [
+          "3",
+          "HI",
+          "write",
+          "0",
+          "1"
+        ],
+        [
+          "4",
+          "HI",
+          "write",
+          "0",
+          "1"
+        ],
+        [
+          "5",
+          "HI",
+          "write",
+          "0",
+          "1"
+        ],
+        [
+          "6",
+          "HI",
+          "write",
+          "2",
+          "2"
+        ],
+        [
+          "7",
+          "HI",
+          "write",
+          "2",
+          "2"
+        ],
+        [
+          "8",
+          "HI",
+          "write",
+          "2",
+          "2"
+        ],
+        [
+          "9",
+          "HI",
+          "write",
+          "2",
+          "3"
+        ],
+        [
+          "10",
+          "HI",
+          "write",
+          "2",
+          "3"
+        ],
+        [
+          "11",
+          "HI",
+          "write",
+          "2",
+          "3"
+        ]
+      ],
+      "log_sha256": "f5116ed667484b79b7a998627b32c72db6e21de4bfa5823f898b5695b2338884",
+      "map_sha256": "694b3a34471798efa97a206caf7f289e75731c7d2e79a14d166f3be42065c9bd",
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "7e59a53de4cc7df02168b5ebc6e53fe3c8ba97a8a5d8bfa7e4bbc7a130eea934"
+      ],
+      "script_sha256": "71708f66e78f06ea7c917349af515f7260abb0f3f8dec8ce758f85abc8a8aa48",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "7d397e61b1204755eb642d2dc4a0b7c7210e91b72222b5028216163d56bc8286",
+      "source_sha256": "8334d71f85ba2f03308f92581cbb76bcadc74635528b7b97425e0c0f3b76da26",
+      "status": "guest-fail"
+    },
+    {
+      "aap_log_sha256": "01ee9464a53736c122c8b892b7c621b5fb0d54ce6100afe5f6172d91533993e9",
+      "assembly_sha256": "8ec9bd4ea9fa07ea86c0a7d5e2264804484a92edf225c1409dcc85e137acf451",
+      "cell": "pdp6-72-O2",
+      "checks": 72,
+      "error": "guest result /home/theseus/tmp/gcc-expmed-memory-v271.syw3nQox/nested-write-old-v271/pdp6-72-O2 expected (0, 0) actual ['P10RUN_STOP_V1 HALT 000000 35', 'P10RUN_WORD_V1 0 003601 000000000001', 'P10RUN_WORD_V1 1 004606 000000000001']",
+      "image_sha256": "f435af1772f36d4898b321c5138a0f84a86c818bfb5deda4cd388ffdcc3b2f76",
+      "injections": [
+        [
+          "0",
+          "HI",
+          "write",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "HI",
+          "write",
+          "0",
+          "0"
+        ],
+        [
+          "2",
+          "HI",
+          "write",
+          "0",
+          "0"
+        ],
+        [
+          "3",
+          "HI",
+          "write",
+          "0",
+          "1"
+        ],
+        [
+          "4",
+          "HI",
+          "write",
+          "0",
+          "1"
+        ],
+        [
+          "5",
+          "HI",
+          "write",
+          "0",
+          "1"
+        ],
+        [
+          "6",
+          "HI",
+          "write",
+          "2",
+          "2"
+        ],
+        [
+          "7",
+          "HI",
+          "write",
+          "2",
+          "2"
+        ],
+        [
+          "8",
+          "HI",
+          "write",
+          "2",
+          "2"
+        ],
+        [
+          "9",
+          "HI",
+          "write",
+          "2",
+          "3"
+        ],
+        [
+          "10",
+          "HI",
+          "write",
+          "2",
+          "3"
+        ],
+        [
+          "11",
+          "HI",
+          "write",
+          "2",
+          "3"
+        ]
+      ],
+      "log_sha256": "f8ffdee188a51d18fb7e691aaecd1c866b8811de1e90ebf65442d25a74e81471",
+      "map_sha256": "694b3a34471798efa97a206caf7f289e75731c7d2e79a14d166f3be42065c9bd",
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "16f9bec3bfcff4bd4b5b3a5389fa79b12e3015a6a64d51d5f630a411921dd14b"
+      ],
+      "script_sha256": "a988e9e621904ffb248629aad46e5926d27bb47c5445696c3955ad49a48f903c",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "7d397e61b1204755eb642d2dc4a0b7c7210e91b72222b5028216163d56bc8286",
+      "source_sha256": "8334d71f85ba2f03308f92581cbb76bcadc74635528b7b97425e0c0f3b76da26",
+      "status": "guest-fail"
+    }
+  ],
+  "rows": [
+    {
+      "inner": "SI",
+      "mode": "HI",
+      "n": 18,
+      "nested": 0,
+      "off": 0,
+      "op": "write",
+      "pos": 0,
+      "source_off": 0,
+      "width": 3
+    },
+    {
+      "inner": "SI",
+      "mode": "HI",
+      "n": 18,
+      "nested": 0,
+      "off": 0,
+      "op": "write",
+      "pos": 4,
+      "source_off": 0,
+      "width": 5
+    },
+    {
+      "inner": "SI",
+      "mode": "HI",
+      "n": 18,
+      "nested": 0,
+      "off": 0,
+      "op": "write",
+      "pos": 0,
+      "source_off": 0,
+      "width": 9
+    },
+    {
+      "inner": "SI",
+      "mode": "HI",
+      "n": 18,
+      "nested": 1,
+      "off": 0,
+      "op": "write",
+      "pos": 0,
+      "source_off": 1,
+      "width": 3
+    },
+    {
+      "inner": "SI",
+      "mode": "HI",
+      "n": 18,
+      "nested": 1,
+      "off": 0,
+      "op": "write",
+      "pos": 4,
+      "source_off": 1,
+      "width": 5
+    },
+    {
+      "inner": "SI",
+      "mode": "HI",
+      "n": 18,
+      "nested": 1,
+      "off": 0,
+      "op": "write",
+      "pos": 0,
+      "source_off": 1,
+      "width": 9
+    },
+    {
+      "inner": "SI",
+      "mode": "HI",
+      "n": 18,
+      "nested": 0,
+      "off": 2,
+      "op": "write",
+      "pos": 0,
+      "source_off": 2,
+      "width": 3
+    },
+    {
+      "inner": "SI",
+      "mode": "HI",
+      "n": 18,
+      "nested": 0,
+      "off": 2,
+      "op": "write",
+      "pos": 4,
+      "source_off": 2,
+      "width": 5
+    },
+    {
+      "inner": "SI",
+      "mode": "HI",
+      "n": 18,
+      "nested": 0,
+      "off": 2,
+      "op": "write",
+      "pos": 0,
+      "source_off": 2,
+      "width": 9
+    },
+    {
+      "inner": "SI",
+      "mode": "HI",
+      "n": 18,
+      "nested": 1,
+      "off": 2,
+      "op": "write",
+      "pos": 0,
+      "source_off": 3,
+      "width": 3
+    },
+    {
+      "inner": "SI",
+      "mode": "HI",
+      "n": 18,
+      "nested": 1,
+      "off": 2,
+      "op": "write",
+      "pos": 4,
+      "source_off": 3,
+      "width": 5
+    },
+    {
+      "inner": "SI",
+      "mode": "HI",
+      "n": 18,
+      "nested": 1,
+      "off": 2,
+      "op": "write",
+      "pos": 0,
+      "source_off": 3,
+      "width": 9
+    }
+  ],
+  "schema": "gcc-pdp6-expmed-memory-v271",
+  "script_sha256": "c5f9a292e9e0ac231f8195245111cdad76962839e5e1fbcc249bb16cd39cd95b",
+  "source_complete": false
+}

@@ -1,0 +1,71 @@
+{
+  "cc1_sha256": "61203e355aae2fe34b1d137d675de0dc5370b1d20ac2b24f9f9d448330ba1c3d",
+  "cost_rebind_complete": false,
+  "default_length_deltas": 0,
+  "deployment_ready": false,
+  "dynamic_bounded_pass": 45,
+  "dynamic_failed_or_suspect": 3,
+  "dynamic_untested_in_bounded_ledger": 73,
+  "fresh_model_runs": 736,
+  "negative_guest_groups": 10,
+  "negative_model_runs": 20,
+  "obligations": [
+    {
+      "codes": [
+        208
+      ],
+      "id": "dynamic:define_insn:*extendqisi2_reg",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        213
+      ],
+      "id": "dynamic:define_insn:pdp10_pointer_integer",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        216
+      ],
+      "id": "dynamic:define_insn:truncsi",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        366
+      ],
+      "id": "dynamic:define_insn:MOVEI",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        411
+      ],
+      "id": "dynamic:define_insn:ADJSP_noKL10up_const",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    }
+  ],
+  "original_queue_sha256": "fba5125e214200571b6fa5b9208f1b1498a5586d337c3dbcecf41bb3b50d7c45",
+  "original_v300_run_complete": false,
+  "parent_sha256": "c640f0896f550470ed96d93679a418b81d5bcbb83df4892c8dea509434ee078a",
+  "positive_checks": 5728,
+  "positive_guest_groups": 358,
+  "printer_cases": 716,
+  "private_work": "/home/theseus/tmp/gcc-pdp6-scalar-address-v315.V3KHTqrw",
+  "rejects": 0,
+  "reports": {
+    "scalar-v315.json": "8cb493fb9488b57ad00219ad0ca9fe7069ba58691d21a07868c31f429f4b5148"
+  },
+  "schema": "gcc-pdp6-scalar-address-v315",
+  "scope": "register sign extension, pointer representation, truncation widths 1..35, direct and indexed effective addresses, constant stack adjustment without address-half wrap",
+  "scripts": {
+    "tools/test-gcc-pdp6-scalar-address-v315.py": "dc23102138fab47803634f6d1289acf9c8c382da2b8068d1cfd62afda0fa334f"
+  },
+  "source_complete": false
+}

@@ -1,0 +1,98 @@
+{
+  "cc1_sha256": "61203e355aae2fe34b1d137d675de0dc5370b1d20ac2b24f9f9d448330ba1c3d",
+  "conservative_default_lengths": {
+    "241": 2
+  },
+  "cost_rebind_complete": false,
+  "deployment_ready": false,
+  "dynamic_bounded_pass": 72,
+  "dynamic_failed_or_suspect": 4,
+  "dynamic_untested_in_bounded_ledger": 45,
+  "fresh_model_runs": 148,
+  "negative_guest_groups": 9,
+  "negative_model_runs": 18,
+  "obligations": [
+    {
+      "codes": [
+        154
+      ],
+      "id": "dynamic:define_insn:adddi3_71_no_dadd",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        162
+      ],
+      "id": "dynamic:define_insn:subdi3_71_no_dadd",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        163
+      ],
+      "id": "dynamic:define_insn:subdi3_raw72",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        178
+      ],
+      "id": "dynamic:define_insn:muldi3_raw72",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        183
+      ],
+      "id": "dynamic:define_insn:pdp10_sdivmodsi4_166",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        227
+      ],
+      "id": "dynamic:define_insn:LSHC_right_71",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        237
+      ],
+      "id": "dynamic:define_insn:*ashldi3_71bit",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        241
+      ],
+      "id": "dynamic:define_insn:sign_extension_di",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    }
+  ],
+  "original_queue_sha256": "fba5125e214200571b6fa5b9208f1b1498a5586d337c3dbcecf41bb3b50d7c45",
+  "original_v300_run_complete": false,
+  "parent_sha256": "3c528ff9f1fcca833e510f1a473c50e7f101a0179772aac5914d57b6968473a2",
+  "positive_checks": 1748,
+  "positive_guest_groups": 65,
+  "printer_cases": 118,
+  "private_work": "/home/theseus/tmp/gcc-pdp6-wide-arith-v318.HXWj0xDy",
+  "rejects": 6,
+  "reports": {
+    "wide-v318.json": "9eeae17f18f32437746d8e9fbecf56117a4b2316bf31002302da0e711e842b97"
+  },
+  "schema": "gcc-pdp6-wide-arith-v318",
+  "scope": "bounded native71/raw72 pair arithmetic, direct register/memory add/sub, selected immediate add, raw72 register multiply, scalar signed quotient/remainder, immediate and register native71 shifts 0..70, raw72 sign fill; PDP6 guest runs, base printer controls; no arbitrary overlap, memory-count, timing or request closure",
+  "scripts": {
+    "tools/test-gcc-pdp6-wide-arith-v318.py": "f3829fd7ff56fd6a9f60da1e01625bd0901b18ea5ae4743fd64c94453225a361"
+  },
+  "source_complete": false,
+  "underestimated_default_lengths": 0
+}

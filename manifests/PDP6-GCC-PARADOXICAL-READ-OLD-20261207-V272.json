@@ -1,0 +1,153 @@
+{
+  "cc1_sha256": "181e7e382bfd9d757a4b1090350d2801b3f8526a1830b2aba1a5784fffa3e4f2",
+  "completed_cells": 0,
+  "deployment_ready": false,
+  "domain": "read",
+  "errors": [
+    {
+      "cell": "('base', 71, 'O0')",
+      "error": "Command '['gdb', '-nx', '-batch', '-x', 'probe.gdb', PosixPath('/home/theseus/tmp/gcc-expmed-memory-v271.syw3nQox/prefix-v271/lib/gcc-lib/pdp10-dec-none/3.2/cc1')]' returned non-zero exit status 1."
+    },
+    {
+      "cell": "('base', 71, 'O2')",
+      "error": "Command '['gdb', '-nx', '-batch', '-x', 'probe.gdb', PosixPath('/home/theseus/tmp/gcc-expmed-memory-v271.syw3nQox/prefix-v271/lib/gcc-lib/pdp10-dec-none/3.2/cc1')]' returned non-zero exit status 1."
+    },
+    {
+      "cell": "('base', 72, 'O0')",
+      "error": "Command '['gdb', '-nx', '-batch', '-x', 'probe.gdb', PosixPath('/home/theseus/tmp/gcc-expmed-memory-v271.syw3nQox/prefix-v271/lib/gcc-lib/pdp10-dec-none/3.2/cc1')]' returned non-zero exit status 1."
+    },
+    {
+      "cell": "('base', 72, 'O2')",
+      "error": "Command '['gdb', '-nx', '-batch', '-x', 'probe.gdb', PosixPath('/home/theseus/tmp/gcc-expmed-memory-v271.syw3nQox/prefix-v271/lib/gcc-lib/pdp10-dec-none/3.2/cc1')]' returned non-zero exit status 1."
+    },
+    {
+      "cell": "('pdp6', 71, 'O0')",
+      "error": "Command '['gdb', '-nx', '-batch', '-x', 'probe.gdb', PosixPath('/home/theseus/tmp/gcc-expmed-memory-v271.syw3nQox/prefix-v271/lib/gcc-lib/pdp10-dec-none/3.2/cc1')]' returned non-zero exit status 1."
+    },
+    {
+      "cell": "('pdp6', 71, 'O2')",
+      "error": "Command '['gdb', '-nx', '-batch', '-x', 'probe.gdb', PosixPath('/home/theseus/tmp/gcc-expmed-memory-v271.syw3nQox/prefix-v271/lib/gcc-lib/pdp10-dec-none/3.2/cc1')]' returned non-zero exit status 1."
+    },
+    {
+      "cell": "('pdp6', 72, 'O0')",
+      "error": "Command '['gdb', '-nx', '-batch', '-x', 'probe.gdb', PosixPath('/home/theseus/tmp/gcc-expmed-memory-v271.syw3nQox/prefix-v271/lib/gcc-lib/pdp10-dec-none/3.2/cc1')]' returned non-zero exit status 1."
+    },
+    {
+      "cell": "('pdp6', 72, 'O2')",
+      "error": "Command '['gdb', '-nx', '-batch', '-x', 'probe.gdb', PosixPath('/home/theseus/tmp/gcc-expmed-memory-v271.syw3nQox/prefix-v271/lib/gcc-lib/pdp10-dec-none/3.2/cc1')]' returned non-zero exit status 1."
+    }
+  ],
+  "family": "hi",
+  "parent_sha256": "8fcb8754b31ac121e4c34de2b7837d8f1ef4d1fe1e22c13166d2567bef99fb4a",
+  "planned_cells": 8,
+  "results": [],
+  "rows": [
+    {
+      "inner": "HI",
+      "mid": "SI",
+      "mode": "QI",
+      "n": 9,
+      "off": 0,
+      "op": "read",
+      "pos": 0,
+      "qoff": 2,
+      "shift": 9,
+      "source_off": 2,
+      "width": 3
+    },
+    {
+      "inner": "HI",
+      "mid": "SI",
+      "mode": "QI",
+      "n": 9,
+      "off": 0,
+      "op": "read",
+      "pos": 4,
+      "qoff": 2,
+      "shift": 9,
+      "source_off": 2,
+      "width": 5
+    },
+    {
+      "inner": "HI",
+      "mid": "SI",
+      "mode": "QI",
+      "n": 9,
+      "off": 0,
+      "op": "read",
+      "pos": 0,
+      "qoff": 3,
+      "shift": 0,
+      "source_off": 3,
+      "width": 3
+    },
+    {
+      "inner": "HI",
+      "mid": "SI",
+      "mode": "QI",
+      "n": 9,
+      "off": 0,
+      "op": "read",
+      "pos": 4,
+      "qoff": 3,
+      "shift": 0,
+      "source_off": 3,
+      "width": 5
+    },
+    {
+      "inner": "HI",
+      "mid": "DI",
+      "mode": "QI",
+      "n": 9,
+      "off": 0,
+      "op": "read",
+      "pos": 0,
+      "qoff": 6,
+      "shift": 9,
+      "source_off": 6,
+      "width": 3
+    },
+    {
+      "inner": "HI",
+      "mid": "DI",
+      "mode": "QI",
+      "n": 9,
+      "off": 0,
+      "op": "read",
+      "pos": 4,
+      "qoff": 6,
+      "shift": 9,
+      "source_off": 6,
+      "width": 5
+    },
+    {
+      "inner": "HI",
+      "mid": "DI",
+      "mode": "QI",
+      "n": 9,
+      "off": 0,
+      "op": "read",
+      "pos": 0,
+      "qoff": 7,
+      "shift": 0,
+      "source_off": 7,
+      "width": 3
+    },
+    {
+      "inner": "HI",
+      "mid": "DI",
+      "mode": "QI",
+      "n": 9,
+      "off": 0,
+      "op": "read",
+      "pos": 4,
+      "qoff": 7,
+      "shift": 0,
+      "source_off": 7,
+      "width": 5
+    }
+  ],
+  "schema": "gcc-pdp6-expmed-paradoxical-v272",
+  "script_sha256": "38b3bbf4bc4346bc7bf55afa03ae964d4e8a651f593da0dfae29b7a8ae1af14c",
+  "source_complete": false
+}

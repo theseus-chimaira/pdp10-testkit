@@ -1,0 +1,155 @@
+{
+  "cc1_sha256": "05c90a3705e0bdbd63c1807b64fb9b0f06f4f0a4e0733fd4345a03333b971009",
+  "deployment_ready": false,
+  "fixture_sha256": "6aa840a19e9fde9bb0627c9a2203332a47ebc29e57da9ee43c716db7cc03ba57",
+  "parent_sha256": "5bf62ffa4e28faa1a547c7a424350f92b35b972d166c77d684e18da90ea6df7d",
+  "rows": [
+    {
+      "assembly_sha256": null,
+      "cell": "old-71-base",
+      "command": [
+        "/home/theseus/tmp/gcc-narrow-v258.0cFpkLJQ/prefix-v258/lib/gcc-lib/pdp10-dec-none/3.2/cc1",
+        "-march=base",
+        "-mlong-long-71bit",
+        "-O0",
+        "-std=c99",
+        "-quiet",
+        "oracle.c",
+        "-o",
+        "oracle.s"
+      ],
+      "compiler": "df569e06336ce8baf504757dc04ac2ba9224b5959f8ca0c2dd1dc1b611ca236c",
+      "log_sha256": "85716b3cb371fd454bed5d6f2d51ccdc1726aacf68a9fba403114b2667d98040",
+      "returncode": 1
+    },
+    {
+      "assembly_sha256": null,
+      "cell": "old-71-pdp6",
+      "command": [
+        "/home/theseus/tmp/gcc-narrow-v258.0cFpkLJQ/prefix-v258/lib/gcc-lib/pdp10-dec-none/3.2/cc1",
+        "-march=pdp6",
+        "-mlong-long-71bit",
+        "-O0",
+        "-std=c99",
+        "-quiet",
+        "oracle.c",
+        "-o",
+        "oracle.s"
+      ],
+      "compiler": "df569e06336ce8baf504757dc04ac2ba9224b5959f8ca0c2dd1dc1b611ca236c",
+      "log_sha256": "85716b3cb371fd454bed5d6f2d51ccdc1726aacf68a9fba403114b2667d98040",
+      "returncode": 1
+    },
+    {
+      "assembly_sha256": null,
+      "cell": "old-72-base",
+      "command": [
+        "/home/theseus/tmp/gcc-narrow-v258.0cFpkLJQ/prefix-v258/lib/gcc-lib/pdp10-dec-none/3.2/cc1",
+        "-march=base",
+        "-mlong-long-72bit",
+        "-O0",
+        "-std=c99",
+        "-quiet",
+        "oracle.c",
+        "-o",
+        "oracle.s"
+      ],
+      "compiler": "df569e06336ce8baf504757dc04ac2ba9224b5959f8ca0c2dd1dc1b611ca236c",
+      "log_sha256": "85716b3cb371fd454bed5d6f2d51ccdc1726aacf68a9fba403114b2667d98040",
+      "returncode": 1
+    },
+    {
+      "assembly_sha256": null,
+      "cell": "old-72-pdp6",
+      "command": [
+        "/home/theseus/tmp/gcc-narrow-v258.0cFpkLJQ/prefix-v258/lib/gcc-lib/pdp10-dec-none/3.2/cc1",
+        "-march=pdp6",
+        "-mlong-long-72bit",
+        "-O0",
+        "-std=c99",
+        "-quiet",
+        "oracle.c",
+        "-o",
+        "oracle.s"
+      ],
+      "compiler": "df569e06336ce8baf504757dc04ac2ba9224b5959f8ca0c2dd1dc1b611ca236c",
+      "log_sha256": "85716b3cb371fd454bed5d6f2d51ccdc1726aacf68a9fba403114b2667d98040",
+      "returncode": 1
+    },
+    {
+      "assembly_sha256": "b35c4df9e7d0cefb3c42d097e5b22ee68bedfcb4d08423d8f3a5c4d7dbddc548",
+      "cell": "new-71-base",
+      "command": [
+        "/home/theseus/tmp/gcc-narrow-v260.K6vwgP5M/prefix-r4-v260/lib/gcc-lib/pdp10-dec-none/3.2/cc1",
+        "-march=base",
+        "-mlong-long-71bit",
+        "-O0",
+        "-std=c99",
+        "-quiet",
+        "oracle.c",
+        "-o",
+        "oracle.s"
+      ],
+      "compiler": "05c90a3705e0bdbd63c1807b64fb9b0f06f4f0a4e0733fd4345a03333b971009",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0
+    },
+    {
+      "assembly_sha256": "b35c4df9e7d0cefb3c42d097e5b22ee68bedfcb4d08423d8f3a5c4d7dbddc548",
+      "cell": "new-71-pdp6",
+      "command": [
+        "/home/theseus/tmp/gcc-narrow-v260.K6vwgP5M/prefix-r4-v260/lib/gcc-lib/pdp10-dec-none/3.2/cc1",
+        "-march=pdp6",
+        "-mlong-long-71bit",
+        "-O0",
+        "-std=c99",
+        "-quiet",
+        "oracle.c",
+        "-o",
+        "oracle.s"
+      ],
+      "compiler": "05c90a3705e0bdbd63c1807b64fb9b0f06f4f0a4e0733fd4345a03333b971009",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0
+    },
+    {
+      "assembly_sha256": "9feed342e0dd507b3bb11c44b54dc61ceebd38c482b9262d07f0dd414da427b1",
+      "cell": "new-72-base",
+      "command": [
+        "/home/theseus/tmp/gcc-narrow-v260.K6vwgP5M/prefix-r4-v260/lib/gcc-lib/pdp10-dec-none/3.2/cc1",
+        "-march=base",
+        "-mlong-long-72bit",
+        "-O0",
+        "-std=c99",
+        "-quiet",
+        "oracle.c",
+        "-o",
+        "oracle.s"
+      ],
+      "compiler": "05c90a3705e0bdbd63c1807b64fb9b0f06f4f0a4e0733fd4345a03333b971009",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0
+    },
+    {
+      "assembly_sha256": "9feed342e0dd507b3bb11c44b54dc61ceebd38c482b9262d07f0dd414da427b1",
+      "cell": "new-72-pdp6",
+      "command": [
+        "/home/theseus/tmp/gcc-narrow-v260.K6vwgP5M/prefix-r4-v260/lib/gcc-lib/pdp10-dec-none/3.2/cc1",
+        "-march=pdp6",
+        "-mlong-long-72bit",
+        "-O0",
+        "-std=c99",
+        "-quiet",
+        "oracle.c",
+        "-o",
+        "oracle.s"
+      ],
+      "compiler": "05c90a3705e0bdbd63c1807b64fb9b0f06f4f0a4e0733fd4345a03333b971009",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0
+    }
+  ],
+  "schema": "gcc-pdp6-narrow-ice-v260",
+  "script_sha256": "87feac5ac8a66ecc9e7f008027385e07f0cd3d37964bf4547aec065b1bbd6a38",
+  "source_complete": false
+}

@@ -1,0 +1,1134 @@
+{
+  "cases": 98,
+  "cc1_sha256": "373ce37d744683358c829ed65e847c7709f3f48d3f9839d9705e3b9706fa3f4e",
+  "deviations": 2,
+  "errors": [],
+  "rows": [
+    {
+      "assembly_sha256": "ac52a6ae492805cd682ffd18fa49964561cd6997a864af8ede90bd5b5e6ccc7b",
+      "bits": 71,
+      "cell": "gcc-pdp6-packed-mixed-byte-v194-71-O0",
+      "fixture": "gcc-pdp6-packed-mixed-byte-v194",
+      "opt": "O0",
+      "rows": [
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 88
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 179
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 3,4"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 132
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,7"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 185
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,7"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 329
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,7"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 384
+        }
+      ],
+      "source_sha256": "a8bd11eb1b052b03527a98062a369e82cec652fa16a1f6b5b164a75de97985f7"
+    },
+    {
+      "assembly_sha256": "0bb18790eb26110e6541d27f52e18e51b0ac5da45df6c0d46ad24e4e7f147e68",
+      "bits": 71,
+      "cell": "gcc-pdp6-packed-mixed-byte-v194-71-O2",
+      "fixture": "gcc-pdp6-packed-mixed-byte-v194",
+      "opt": "O2",
+      "rows": [
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 6,4"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 90
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 6,4"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 169
+        },
+        {
+          "emitted": 3,
+          "instructions": [
+            "ldb 3,4",
+            "trne 3,0400",
+            "orcmi 3,0777"
+          ],
+          "length": 3,
+          "root": "LDBEqi_sequence",
+          "uid": 414
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 6,4"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 126
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 6,4"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 174
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 6,4"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 309
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 6,4"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 359
+        }
+      ],
+      "source_sha256": "a8bd11eb1b052b03527a98062a369e82cec652fa16a1f6b5b164a75de97985f7"
+    },
+    {
+      "assembly_sha256": "4bdb203598ed8a8988479fbc4399329e2cd0aea7b488cf31849d41fd62391a30",
+      "bits": 72,
+      "cell": "gcc-pdp6-packed-mixed-byte-v194-72-O0",
+      "fixture": "gcc-pdp6-packed-mixed-byte-v194",
+      "opt": "O0",
+      "rows": [
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 88
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 179
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 3,4"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 132
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,7"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 185
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,7"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 329
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,7"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 384
+        }
+      ],
+      "source_sha256": "a8bd11eb1b052b03527a98062a369e82cec652fa16a1f6b5b164a75de97985f7"
+    },
+    {
+      "assembly_sha256": "78886f259075b417199db44b332c890385e64ac1efb6b1d983c53c09f77673aa",
+      "bits": 72,
+      "cell": "gcc-pdp6-packed-mixed-byte-v194-72-O2",
+      "fixture": "gcc-pdp6-packed-mixed-byte-v194",
+      "opt": "O2",
+      "rows": [
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 6,4"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 90
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 6,4"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 169
+        },
+        {
+          "emitted": 3,
+          "instructions": [
+            "ldb 3,4",
+            "trne 3,0400",
+            "orcmi 3,0777"
+          ],
+          "length": 3,
+          "root": "LDBEqi_sequence",
+          "uid": 414
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 6,4"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 126
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 6,4"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 174
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 6,4"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 309
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 6,4"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 359
+        }
+      ],
+      "source_sha256": "a8bd11eb1b052b03527a98062a369e82cec652fa16a1f6b5b164a75de97985f7"
+    },
+    {
+      "assembly_sha256": "8854eab45c2ba53d1ea166d729492c04236506a62821541a8a0e01a0fedb27c0",
+      "bits": 71,
+      "cell": "gcc-packed-record-byte-position-v48d-71-O0",
+      "fixture": "gcc-packed-record-byte-position-v48d",
+      "opt": "O0",
+      "rows": [
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,3"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 21
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 101
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 61
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 106
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 152
+        }
+      ],
+      "source_sha256": "9b3eae3e338edec176fc33154262386b868384bb1caf1aef9763a058bf66ec01"
+    },
+    {
+      "assembly_sha256": "cec7e33dab413c3e9a8212a5eb64e5b0c59f069b052c8f554171c409b8d1c63a",
+      "bits": 71,
+      "cell": "gcc-packed-record-byte-position-v48d-71-O2",
+      "fixture": "gcc-packed-record-byte-position-v48d",
+      "opt": "O2",
+      "rows": [
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 2,1"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 15
+        },
+        {
+          "emitted": 2,
+          "instructions": [
+            "dpb 5,4",
+            "ldb 014,1"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 87
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 011,1"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 59
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 5,4"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 102
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 010,4"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 146
+        }
+      ],
+      "source_sha256": "9b3eae3e338edec176fc33154262386b868384bb1caf1aef9763a058bf66ec01"
+    },
+    {
+      "assembly_sha256": "6200baab413f71a2cea19dd26316bf9ddd052f74d71827218f708e53837825f5",
+      "bits": 72,
+      "cell": "gcc-packed-record-byte-position-v48d-72-O0",
+      "fixture": "gcc-packed-record-byte-position-v48d",
+      "opt": "O0",
+      "rows": [
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,3"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 21
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 101
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 61
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 106
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 152
+        }
+      ],
+      "source_sha256": "9b3eae3e338edec176fc33154262386b868384bb1caf1aef9763a058bf66ec01"
+    },
+    {
+      "assembly_sha256": "34a81cdd68501e4a147987c2db3a55370050cd68f6eb6bd3ee82b1a9886e2653",
+      "bits": 72,
+      "cell": "gcc-packed-record-byte-position-v48d-72-O2",
+      "fixture": "gcc-packed-record-byte-position-v48d",
+      "opt": "O2",
+      "rows": [
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 2,1"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 15
+        },
+        {
+          "emitted": 2,
+          "instructions": [
+            "dpb 5,4",
+            "ldb 014,1"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 87
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 011,1"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 59
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 5,4"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 102
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 010,4"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 146
+        }
+      ],
+      "source_sha256": "9b3eae3e338edec176fc33154262386b868384bb1caf1aef9763a058bf66ec01"
+    },
+    {
+      "assembly_sha256": "5074553754cebd54ef884f6f4533374f6df519a7541db8ccf39a03af3cadbec4",
+      "bits": 71,
+      "cell": "gcc-pdp6-scalar-domain-v172-71-O0",
+      "fixture": "gcc-pdp6-scalar-domain-v172",
+      "opt": "O0",
+      "rows": [
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 40
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 73
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 136
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 40
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 73
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 136
+        }
+      ],
+      "source_sha256": "3f57bc2b7c3fe056d53addc4a2a36924ce6a39166e790142c03f4201cdaf1b1f"
+    },
+    {
+      "assembly_sha256": "789369ea10a543e8a44da3d56cb51d9bc88fb3bec6d0984779e0d46dabac0d9e",
+      "bits": 71,
+      "cell": "gcc-pdp6-scalar-domain-v172-71-O2",
+      "fixture": "gcc-pdp6-scalar-domain-v172",
+      "opt": "O2",
+      "rows": [
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 2,1"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 14
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 2,4"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 36
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,1"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 78
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 6,1"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 198
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 2,1"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 14
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 2,4"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 36
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,1"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 78
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 6,1"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 198
+        }
+      ],
+      "source_sha256": "3f57bc2b7c3fe056d53addc4a2a36924ce6a39166e790142c03f4201cdaf1b1f"
+    },
+    {
+      "assembly_sha256": "0158b794fb196a983e6d4a820ac36022d657aab7f7c90d90a4ed3160bdb0bffd",
+      "bits": 72,
+      "cell": "gcc-pdp6-scalar-domain-v172-72-O0",
+      "fixture": "gcc-pdp6-scalar-domain-v172",
+      "opt": "O0",
+      "rows": [
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 40
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 73
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 136
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 40
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 73
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 136
+        }
+      ],
+      "source_sha256": "3f57bc2b7c3fe056d53addc4a2a36924ce6a39166e790142c03f4201cdaf1b1f"
+    },
+    {
+      "assembly_sha256": "be02bcea950f3468f96e47f87a460146e294e1342ddedc977a045d4e5865b462",
+      "bits": 72,
+      "cell": "gcc-pdp6-scalar-domain-v172-72-O2",
+      "fixture": "gcc-pdp6-scalar-domain-v172",
+      "opt": "O2",
+      "rows": [
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 2,1"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 14
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 2,4"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 36
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,1"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 78
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 6,1"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 198
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 2,1"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 14
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 2,4"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 36
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,1"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 78
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 6,1"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 198
+        }
+      ],
+      "source_sha256": "3f57bc2b7c3fe056d53addc4a2a36924ce6a39166e790142c03f4201cdaf1b1f"
+    },
+    {
+      "assembly_sha256": "914e0600206ca024b0cda054f4b21d1fb91ee12462cc0a29f822b079bb825c47",
+      "bits": 71,
+      "cell": "gcc-pdp6-packed-param-array-v189-71-O0",
+      "fixture": "gcc-pdp6-packed-param-array-v189",
+      "opt": "O0",
+      "rows": [
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 91
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 141
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,7"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 301
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 324
+        }
+      ],
+      "source_sha256": "b6f20785f108da7549e93e90c15f1ff5f2f5c843753498f5fcb8553bbeb4c3d6"
+    },
+    {
+      "assembly_sha256": "40cc23c976ce83aeee89f9dbdd8f35d0bea372f92cc5303ba3c35cbfba2bf46b",
+      "bits": 71,
+      "cell": "gcc-pdp6-packed-param-array-v189-71-O2",
+      "fixture": "gcc-pdp6-packed-param-array-v189",
+      "opt": "O2",
+      "rows": [
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 7,3"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 87
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 7,4"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 134
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,2"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 292
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,2"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 317
+        }
+      ],
+      "source_sha256": "b6f20785f108da7549e93e90c15f1ff5f2f5c843753498f5fcb8553bbeb4c3d6"
+    },
+    {
+      "assembly_sha256": "1bb4f8440c65bc99cf6ac3497ba9ef76d34693d1203b5f07995416e642c8d9d8",
+      "bits": 72,
+      "cell": "gcc-pdp6-packed-param-array-v189-72-O0",
+      "fixture": "gcc-pdp6-packed-param-array-v189",
+      "opt": "O0",
+      "rows": [
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 91
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 141
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,7"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 301
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 324
+        }
+      ],
+      "source_sha256": "b6f20785f108da7549e93e90c15f1ff5f2f5c843753498f5fcb8553bbeb4c3d6"
+    },
+    {
+      "assembly_sha256": "aa807f2a97561558ea21a533ad7b8e8507fd0b34317a596de76494fe7b6f462c",
+      "bits": 72,
+      "cell": "gcc-pdp6-packed-param-array-v189-72-O2",
+      "fixture": "gcc-pdp6-packed-param-array-v189",
+      "opt": "O2",
+      "rows": [
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 7,3"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 87
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 7,4"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 134
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,2"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 292
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,2"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 317
+        }
+      ],
+      "source_sha256": "b6f20785f108da7549e93e90c15f1ff5f2f5c843753498f5fcb8553bbeb4c3d6"
+    },
+    {
+      "assembly_sha256": "013b5c5ea34927545efef4ff72d9a083a84375c795f156b757ced8f7b9b5b731",
+      "bits": 71,
+      "cell": "gcc-native-narrow-index-v61a-71-O0",
+      "fixture": "gcc-native-narrow-index-v61a",
+      "opt": "O0",
+      "rows": [],
+      "source_sha256": "caccace396b520c7ab08aaa73254b6ae6c65695ab117c43909a41e6aa544fc1b"
+    },
+    {
+      "assembly_sha256": "2e22405ba8eb515d563c3cbecbfa060aadd9593a71ba1b4a50eb1d8f5e6578a0",
+      "bits": 71,
+      "cell": "gcc-native-narrow-index-v61a-71-O2",
+      "fixture": "gcc-native-narrow-index-v61a",
+      "opt": "O2",
+      "rows": [],
+      "source_sha256": "caccace396b520c7ab08aaa73254b6ae6c65695ab117c43909a41e6aa544fc1b"
+    },
+    {
+      "assembly_sha256": "dcf3cb691d9c47222fd58ed3f4f37d36f8cdffb4269f381c3015d20d1ba706da",
+      "bits": 72,
+      "cell": "gcc-native-narrow-index-v61a-72-O0",
+      "fixture": "gcc-native-narrow-index-v61a",
+      "opt": "O0",
+      "rows": [],
+      "source_sha256": "caccace396b520c7ab08aaa73254b6ae6c65695ab117c43909a41e6aa544fc1b"
+    },
+    {
+      "assembly_sha256": "296eb91ba165c9b1cbf29f5f3282723fe696fc10d38eed752351f402de61b2d8",
+      "bits": 72,
+      "cell": "gcc-native-narrow-index-v61a-72-O2",
+      "fixture": "gcc-native-narrow-index-v61a",
+      "opt": "O2",
+      "rows": [],
+      "source_sha256": "caccace396b520c7ab08aaa73254b6ae6c65695ab117c43909a41e6aa544fc1b"
+    },
+    {
+      "assembly_sha256": "1623b0e0b63eaae7cb139b69474508dbc13f12ff5efba8f1fff95750da54560a",
+      "bits": 71,
+      "cell": "gcc-packed-qi-array-v1-71-O0",
+      "fixture": "gcc-packed-qi-array-v1",
+      "opt": "O0",
+      "rows": [
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 56
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 72
+        }
+      ],
+      "source_sha256": "bc668f01a2f62982b6df6c5e9edf7472779b23e5c255099a05c6f4b2eddc424e"
+    },
+    {
+      "assembly_sha256": "b1b8500666d6167f5bdd418502f841b953458e714fbdacce8238cd1282ef7ec2",
+      "bits": 71,
+      "cell": "gcc-packed-qi-array-v1-71-O2",
+      "fixture": "gcc-packed-qi-array-v1",
+      "opt": "O2",
+      "rows": [
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,2"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 52
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,3"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 68
+        }
+      ],
+      "source_sha256": "bc668f01a2f62982b6df6c5e9edf7472779b23e5c255099a05c6f4b2eddc424e"
+    },
+    {
+      "assembly_sha256": "c35d4a495bc3e406790e25111c40434c3dcaaeb8e0ed8175ec7845241a28ac21",
+      "bits": 72,
+      "cell": "gcc-packed-qi-array-v1-72-O0",
+      "fixture": "gcc-packed-qi-array-v1",
+      "opt": "O0",
+      "rows": [
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 56
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,6"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 72
+        }
+      ],
+      "source_sha256": "bc668f01a2f62982b6df6c5e9edf7472779b23e5c255099a05c6f4b2eddc424e"
+    },
+    {
+      "assembly_sha256": "2c4df61a22a7b44d8edc4c9c8c7fb9d95c7b552944da0ea7c341ca0175f7e08b",
+      "bits": 72,
+      "cell": "gcc-packed-qi-array-v1-72-O2",
+      "fixture": "gcc-packed-qi-array-v1",
+      "opt": "O2",
+      "rows": [
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,2"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 52
+        },
+        {
+          "emitted": 1,
+          "instructions": [
+            "dpb 4,3"
+          ],
+          "length": 1,
+          "root": "DPBqi",
+          "uid": 68
+        }
+      ],
+      "source_sha256": "bc668f01a2f62982b6df6c5e9edf7472779b23e5c255099a05c6f4b2eddc424e"
+    }
+  ],
+  "schema": "gcc-pdp6-byte-natural-context-v277",
+  "script_sha256": "3797b26a46845e1202cf210ab7392811404eae597f6279cac8cd21c427743d26"
+}

@@ -1,0 +1,80 @@
+{
+  "candidate_prefix": "/home/theseus/tmp/gcc-narrow-v262.PSYAFv9x/prefix-r3-v262",
+  "cc1_sha256": "0ac281535306d0266b1d940b1095ac8d77cfb280c84da66d990bb01466cf66c1",
+  "constant_guest_runs": 888,
+  "constant_intervals": 2604,
+  "constant_logical_pointer_pending": false,
+  "constant_negative_guest_runs": 24,
+  "constant_positive_checks": 5184,
+  "constant_strict_cases": 1728,
+  "dependency_scoped_rebind_pending": true,
+  "deployment_ready": false,
+  "movhi_subreg_producer_pending": true,
+  "natural_changed": 80,
+  "natural_guest_runs": 160,
+  "natural_identical": 8,
+  "natural_not_recompiled": 836,
+  "natural_selected": 88,
+  "natural_subreg_guest_runs": 32,
+  "new_semantic_closures": 0,
+  "parent_sha256": "8de5314f9be060ad7d1711dd98cc21ae1b040237b897ad15eb313e13df93759a",
+  "private_work": "/home/theseus/tmp/gcc-narrow-v262.PSYAFv9x",
+  "qualification_complete": false,
+  "qualified_compiler_sha256": "05c90a3705e0bdbd63c1807b64fb9b0f06f4f0a4e0733fd4345a03333b971009",
+  "qualified_parent_sha256": "a128524325bcd4b095853590a9c7b711cf634efb98832c52a3d557de60651986",
+  "report_sha256": {
+    "constant-v264.json": "174978958e20f2e4f2520cffecb1a5f201919799aaae1d62a4f711db85bbf38a",
+    "natural-scope-v264.json": "41730c856097b9fe664c4ee7bb347e451b740b5d867819ee3babeaa09367cfb6",
+    "subreg-fields-v264.json": "14f22ffd956cad1f3a65a43d64346ca6313c86e4359eafdf7c84acc2cc566a36",
+    "subreg-strict-retained-v264.json": "3647135b8cb22ba76c2d4ab3679a988f8ec30cc1d845947a957780b91b9b547c",
+    "subreg-strict-v264.json": "a63316fcba32a3296e4da6394b66e42ce30bb864a5ef56d6fdad961d56f09d63",
+    "subreg-trace-r2-v264.json": "9f6e5bef4cf176c496f5f01c2d689ded84946b3a974ef9c87437631bc4212bbc",
+    "subreg-trace-v264.json": "1a24378db1f13e6c6306794b990ea53cf5f0884c824fe27f1ac7768614585765"
+  },
+  "root_text_savings_range": [
+    57,
+    472
+  ],
+  "schema": "gcc-pdp6-loadhi-subreg-review-v264",
+  "script_sha256": "00d9feff99948f15f09cdd10ae7a2dbbc5e9432c2860cb30fd041c108422b2eb",
+  "scripts_sha256": {
+    "tools/audit-gcc-pdp6-loadhi-natural-scope-v264.py": "f30545adf27b8f6840ef9fd8a04c9ee5f2d3d261740de2997e0fb75ca81cb2c4",
+    "tools/audit-gcc-pdp6-subreg-producer-r2-v264.py": "030a7784f043181aeedd59ed29b71f185771bf4856870b79760daf337c6855a9",
+    "tools/audit-gcc-pdp6-subreg-producer-v264.py": "05ad433a79ab899947119c0a0d6e2a3aa86ae237a8a8fcc550b4dd0dc10891c7",
+    "tools/test-gcc-pdp6-halfword-loop-collect-v262.py": "ea980f8c33c3ac91520d31e3eedb197a08512f41c6f4ec23163a827148cf2d0a",
+    "tools/test-gcc-pdp6-loadhi-constant-v264.py": "0e9b0cd4e33639429afedee4abc7bd6163040c38deff06a4da744f2a7dc39388",
+    "tools/test-gcc-pdp6-subreg-strict-retained-v264.py": "4bcbcd659ebeec3e22fe760b03f2e3e2aa1960dbb141cd40808739b49382cf77",
+    "tools/test-gcc-pdp6-subreg-strict-v264.py": "1aea71da51d7ae8719fffadb2bc98942748367d6b6f800132047a61e9ebfd378"
+  },
+  "sentinel_values": 65536,
+  "source_complete": false,
+  "strict_subreg_cases": 48,
+  "strict_subreg_guest_runs": 80,
+  "subreg_trace_counts": [
+    [
+      "HARD",
+      "HI",
+      2,
+      56
+    ],
+    [
+      "HARD",
+      "QI",
+      3,
+      132
+    ],
+    [
+      "SIMPLIFY",
+      "HI",
+      2,
+      152
+    ],
+    [
+      "SIMPLIFY",
+      "QI",
+      3,
+      320
+    ]
+  ],
+  "synthetic_wrong_result_guest_runs": 32
+}

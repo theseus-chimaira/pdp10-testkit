@@ -1,0 +1,108 @@
+{
+  "cc1_sha256": "de3b1fa515fba2cb970c81f70f114146caff54d8be6756fab378f320f58d7403",
+  "comparable_cells": 308,
+  "comparison_counts": {
+    "FAIL/PASS": 4,
+    "PASS/PASS": 308,
+    "WRONG_RESULT/PASS": 612
+  },
+  "comparison_metrics": {
+    "candidate": {
+      "image_words": [
+        194256,
+        2098408,
+        160276
+      ],
+      "root_words": [
+        190688,
+        2098408,
+        2272
+      ],
+      "steps": 3355568
+    },
+    "installed": {
+      "image_words": [
+        188343,
+        2098408,
+        160276
+      ],
+      "root_words": [
+        184775,
+        2098408,
+        2272
+      ],
+      "steps": 3405706
+    }
+  },
+  "cost_rebind_complete": false,
+  "full_cross_cpu_sweep_complete": false,
+  "gained_passes": 616,
+  "global_context_qualification_complete": false,
+  "image_grew_cells": 133,
+  "installation_authorized": true,
+  "lost_passes": 0,
+  "overlay": {
+    "bin/pdp10-dec-none-gcc": {
+      "new": "fdd5bd63186db75aff544361f0984187d11db398b504cba77fe3edfe636ff39d",
+      "old": "ce93dc2daf983b2d4bdc0d54240bb02c76d263dc13cdbc97acd4a74ee9239a9c"
+    },
+    "lib/gcc-lib/pdp10-dec-none/3.2/cc1": {
+      "new": "de3b1fa515fba2cb970c81f70f114146caff54d8be6756fab378f320f58d7403",
+      "old": "58d7d66b6c749b31f87ebd2453e8f2d4f1c0f4735a30b360d3817fb8d21dd8e0"
+    },
+    "lib/gcc-lib/pdp10-dec-none/3.2/collect2": {
+      "new": "6a25463a9c3648e63b636ae3a9f09d55bcfd780119bb28fbeea19e2fd2ae477b",
+      "old": "d0561da8c6d7de5ae699d4d0710583b6ce2fbab422905acb0bd06717427669a0"
+    },
+    "lib/gcc-lib/pdp10-dec-none/3.2/include/float.h": {
+      "new": "dd4e243cf4164aee8e22149e74da72ea132426f6b8f6fdde9cb3e17f3a814da4",
+      "old": "d6ed16ed4f7c46b72b4fb791fac8cc5640fa35b452318f6d65f447243cc0adac"
+    },
+    "lib/gcc-lib/pdp10-dec-none/3.2/libgcc.a": {
+      "new": "f1b37aa44fbabb6b099275252f5f669cb601a66fa63a3e6a1dea4d48fc078527",
+      "old": "00c927d7121ffdd964116bedf062541c13843b46666abd14c993451b93b1a95d"
+    },
+    "lib/gcc-lib/pdp10-dec-none/3.2/pdp6/libgcc.a": {
+      "new": "2b04b3b2dd19b46ce6565d5ab870744f664f85793f5e9007eca7258ab9ceda6a",
+      "old": null
+    },
+    "lib/gcc-lib/pdp10-dec-none/3.2/pdp6/raw72/libgcc.a": {
+      "new": "1a260ffdb9b3d60f3d452f7a76dd9b7fa8d1dfd4108e7ee1da6264e17d5ea28b",
+      "old": null
+    },
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/libgcc.a": {
+      "new": "35a907ef88d82621f6c3f8c1df6eba5732bd41704b95babf4968f20429ae02ca",
+      "old": "ae477671babad38424111a9a3ef0f20a9a11f9591ce89a46bc51fcfcbfc03112"
+    },
+    "lib/gcc-lib/pdp10-dec-none/3.2/specs": {
+      "new": "dcc34f53530e2584bf33b0ddacb6efa5590fdcb5b6220c1b324174e644570453",
+      "old": "b8fa3f1e926956f761ad47528a937822483bb3898a18470ed35aa1e118870bd9"
+    },
+    "lib/gcc-lib/pdp10-dec-none/3.2/tradcpp0": {
+      "new": "af24176cbe3a628a7145010eab7792906282899b51719367fbfb42f12e1b2f8e",
+      "old": "88faaf25df7211c063e57fd964d6c095e22aa36702540b630e278b8a4b98e661"
+    }
+  },
+  "ownership_issues": 0,
+  "parent_sha256": "7514154c1dc11c09669674123834b8bb74754cddb150de10ee500a7169002e9e",
+  "private_work": "/home/theseus/tmp/gcc-pdp6-combined-repair-v322.iVavlCRt",
+  "quality_gate_passed": true,
+  "removed_redundant_attempt_files": 4185,
+  "reports": {
+    "compare-v324.json": "0444feb012b930006f6227f96931e65130a44ed25aae2b5bd653b64b59003af3",
+    "compare-v325.json": "56e966e438a6450be0c9b37ab71caedd51538c6b655760e5f276caac745c6cf3",
+    "copy-eight-v323.json": "34f47764f5607a6e1e5b2ff7e5c90177c4adf0d8e58e4fc038a119a8cd937fa9",
+    "install-overlay-v322.json": "a7ccd1b25ba7ae75f72993735952fb39fcbcf11c90d5965081619a78e2010c07",
+    "ownership-v325.log": "b42aa109eee3a6b277089b4633603e4fed7dd6c0900afb19cd9d819da1ea5478",
+    "prior-repairs-v323.json": "e6ba4689840139f35a2c58403d1dac9219dea11fbdf65f6d4a119a59a012e7ce"
+  },
+  "schema": "gcc-pdp6-install-candidate-v325",
+  "scope": "bounded base/PDP6 native71/raw72 release comparison; 924 natural cases and targeted repair regressions; preserve installed unrelated runtime libraries and host tools",
+  "scripts": {
+    "tools/compare-gcc-pdp6-installed-v323.py": "b0fa2e53ede9a2a0d50b6f0717d1199d2b59b7e7ad2aa6692e1390ea12c374ae",
+    "tools/compare-gcc-pdp6-installed-v324.py": "d0a82ac96b6b853d0fe5a2de7c8ecd3166f1a491e046940faced08297c92d2b2",
+    "tools/compare-gcc-pdp6-installed-v325.py": "53f3ca7742942168d4f5c1492f8416819812422b65097f7ed5b9b4e5395a4340"
+  },
+  "source_complete": false,
+  "steps_grew_cells": 168
+}

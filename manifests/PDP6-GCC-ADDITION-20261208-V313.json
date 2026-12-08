@@ -1,0 +1,50 @@
+{
+  "blocked_vectors": 120,
+  "cc1_sha256": "61203e355aae2fe34b1d137d675de0dc5370b1d20ac2b24f9f9d448330ba1c3d",
+  "conservative_default_length_cases": 96,
+  "cost_rebind_complete": false,
+  "defect": "code 147 sums host constants without target word normalization; -2^35 + -2^35 emits TOOBIG literal",
+  "deployment_ready": false,
+  "fresh_model_runs": 104,
+  "isolated_target_failures": 12,
+  "malformed_printer_cases": 24,
+  "natural_controls": 6,
+  "natural_reproduction": false,
+  "negative_model_runs": 8,
+  "obligations": [
+    {
+      "codes": [
+        147
+      ],
+      "id": "dynamic:define_insn:*addsi3_nested_const",
+      "qualification_complete": false,
+      "state": "TARGET_FAIL"
+    },
+    {
+      "codes": [
+        148
+      ],
+      "id": "dynamic:define_insn:*addsi3",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    }
+  ],
+  "original_queue_sha256": "fba5125e214200571b6fa5b9208f1b1498a5586d337c3dbcecf41bb3b50d7c45",
+  "original_v300_run_complete": false,
+  "parent_sha256": "fb842f5a89d4b9429d7a0db05e0cecad658e4d6ff9cfd8532db8b63f7c5946ec",
+  "positive_checks": 4400,
+  "printer_cases": 464,
+  "private_work": "/home/theseus/tmp/gcc-pdp6-addition-v313.h3Wf0epw",
+  "removed_redundant_failed_group_files": 48,
+  "reports": {
+    "add-v313.json": "023dfac0d6daca9d490fb0017e9cf3af9e0be18c5d7db3f0b06293d83ddfd533",
+    "isolate-v313.json": "36863ede336d72ece7df97a8d5f789337569879de400a6b5fb2b611b32c4f776"
+  },
+  "schema": "gcc-pdp6-addition-v313",
+  "scripts": {
+    "tools/audit-gcc-pdp6-addition-isolate-v313.py": "e8f7105f96202a0d5f806235c85343b96230c99909c4a29df69627515049071a",
+    "tools/test-gcc-pdp6-addition-v313.py": "6c3e0277847a18829fa3f4ee06ef39450bae817bf83917cd656693d066edb2cc"
+  },
+  "source_complete": false,
+  "underestimated_length_cases": 0
+}

@@ -1,0 +1,349 @@
+{
+  "cc1_sha256": "181e7e382bfd9d757a4b1090350d2801b3f8526a1830b2aba1a5784fffa3e4f2",
+  "completed_cells": 4,
+  "deployment_ready": false,
+  "domain": "read",
+  "errors": [],
+  "family": "hi",
+  "parent_sha256": "8fcb8754b31ac121e4c34de2b7837d8f1ef4d1fe1e22c13166d2567bef99fb4a",
+  "planned_cells": 4,
+  "results": [
+    {
+      "aap_log_sha256": "1f679f31d0c378df65b89378d113f50f8a50e83bd13fb4ac6a8abbda4a478a18",
+      "assembly_sha256": "46c7f14b726613081001b3782d6a01883fd6ab72d18f2facb7d7740e68ca07ac",
+      "cell": "base-71-O2",
+      "checks": 36,
+      "error": "guest result /home/theseus/tmp/gcc-paradoxical-v272.CBlt1fO7/fold-exec-old-v272/base-71-O2 expected (0, 0) actual ['P10RUN_STOP_V1 HALT 000000 74', 'P10RUN_WORD_V1 0 002144 000000000001', 'P10RUN_WORD_V1 1 003150 000000000003']",
+      "image_sha256": "c89b107635276e9e74596c758f0022bc91af54e64eb8c3a1ee33c475fb898dc0",
+      "injections": [
+        [
+          "0",
+          "QI",
+          "read",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "QI",
+          "read",
+          "3",
+          "3"
+        ],
+        [
+          "2",
+          "HI",
+          "read",
+          "0",
+          "0"
+        ],
+        [
+          "3",
+          "HI",
+          "read",
+          "2",
+          "2"
+        ],
+        [
+          "4",
+          "QI",
+          "read",
+          "0",
+          "0"
+        ],
+        [
+          "5",
+          "QI",
+          "read",
+          "1",
+          "1"
+        ]
+      ],
+      "log_sha256": "bbec4fe74f538b9f4862a9b670ddf805ce7bd319077bc70fa32617a90c5974dc",
+      "map_sha256": "46b73b1869c767b6d63ef6886c27e25fc6a887898db1a9301e451fe5d0aac715",
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "892483916106ebf756156de03e4b912cf6a4a3d45c18d485b6da674cfa62e03a"
+      ],
+      "script_sha256": "8640c329f6d410a9dd307f256749bb569ab7581c562f83bcc58f519e9213c0c8",
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "34db3bba7f8a6d859eca9d48e3279a2dbf76ceffd9f7dba5f05f3732eb123aa7",
+      "source_sha256": "0ae6c513381c0d099c3f9991b4d8c2a4877bb710300937ecd2beb632d30e4a03",
+      "status": "guest-fail"
+    },
+    {
+      "aap_log_sha256": "1f679f31d0c378df65b89378d113f50f8a50e83bd13fb4ac6a8abbda4a478a18",
+      "assembly_sha256": "e7b0eaeb69bd0c1fb89a41f36107740b17b0a5e6903ba44873c3de1dc28928af",
+      "cell": "base-72-O2",
+      "checks": 36,
+      "error": "guest result /home/theseus/tmp/gcc-paradoxical-v272.CBlt1fO7/fold-exec-old-v272/base-72-O2 expected (0, 0) actual ['P10RUN_STOP_V1 HALT 000000 74', 'P10RUN_WORD_V1 0 002144 000000000001', 'P10RUN_WORD_V1 1 003150 000000000003']",
+      "image_sha256": "c89b107635276e9e74596c758f0022bc91af54e64eb8c3a1ee33c475fb898dc0",
+      "injections": [
+        [
+          "0",
+          "QI",
+          "read",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "QI",
+          "read",
+          "3",
+          "3"
+        ],
+        [
+          "2",
+          "HI",
+          "read",
+          "0",
+          "0"
+        ],
+        [
+          "3",
+          "HI",
+          "read",
+          "2",
+          "2"
+        ],
+        [
+          "4",
+          "QI",
+          "read",
+          "0",
+          "0"
+        ],
+        [
+          "5",
+          "QI",
+          "read",
+          "1",
+          "1"
+        ]
+      ],
+      "log_sha256": "8b418e7f3eb2ae1dcc3e1ae54127ecc0ca206fe4f56602706766a8685f1d80bb",
+      "map_sha256": "46b73b1869c767b6d63ef6886c27e25fc6a887898db1a9301e451fe5d0aac715",
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "2c1c1fd7bf97ce7140df34966f3a1f9dbe685c5731c266940cc26f559b753f2f"
+      ],
+      "script_sha256": "30903e642b807f1c1067b1f65f89adf03dca01c8605d676ad462f4eb1184d36a",
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "34db3bba7f8a6d859eca9d48e3279a2dbf76ceffd9f7dba5f05f3732eb123aa7",
+      "source_sha256": "0ae6c513381c0d099c3f9991b4d8c2a4877bb710300937ecd2beb632d30e4a03",
+      "status": "guest-fail"
+    },
+    {
+      "aap_log_sha256": "1f679f31d0c378df65b89378d113f50f8a50e83bd13fb4ac6a8abbda4a478a18",
+      "assembly_sha256": "46c7f14b726613081001b3782d6a01883fd6ab72d18f2facb7d7740e68ca07ac",
+      "cell": "pdp6-71-O2",
+      "checks": 36,
+      "error": "guest result /home/theseus/tmp/gcc-paradoxical-v272.CBlt1fO7/fold-exec-old-v272/pdp6-71-O2 expected (0, 0) actual ['P10RUN_STOP_V1 HALT 000000 74', 'P10RUN_WORD_V1 0 002144 000000000001', 'P10RUN_WORD_V1 1 003150 000000000003']",
+      "image_sha256": "c89b107635276e9e74596c758f0022bc91af54e64eb8c3a1ee33c475fb898dc0",
+      "injections": [
+        [
+          "0",
+          "QI",
+          "read",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "QI",
+          "read",
+          "3",
+          "3"
+        ],
+        [
+          "2",
+          "HI",
+          "read",
+          "0",
+          "0"
+        ],
+        [
+          "3",
+          "HI",
+          "read",
+          "2",
+          "2"
+        ],
+        [
+          "4",
+          "QI",
+          "read",
+          "0",
+          "0"
+        ],
+        [
+          "5",
+          "QI",
+          "read",
+          "1",
+          "1"
+        ]
+      ],
+      "log_sha256": "9b57675b4fe83eb5f44079d3528a59c1c740f101bb4d0b0f5cb349050ad5d038",
+      "map_sha256": "46b73b1869c767b6d63ef6886c27e25fc6a887898db1a9301e451fe5d0aac715",
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "892483916106ebf756156de03e4b912cf6a4a3d45c18d485b6da674cfa62e03a"
+      ],
+      "script_sha256": "8131b75b9bcaf1d97c03dffa46dda85f469a7e04a847cb87ed9dc9eb4e93c589",
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "34db3bba7f8a6d859eca9d48e3279a2dbf76ceffd9f7dba5f05f3732eb123aa7",
+      "source_sha256": "0ae6c513381c0d099c3f9991b4d8c2a4877bb710300937ecd2beb632d30e4a03",
+      "status": "guest-fail"
+    },
+    {
+      "aap_log_sha256": "1f679f31d0c378df65b89378d113f50f8a50e83bd13fb4ac6a8abbda4a478a18",
+      "assembly_sha256": "e7b0eaeb69bd0c1fb89a41f36107740b17b0a5e6903ba44873c3de1dc28928af",
+      "cell": "pdp6-72-O2",
+      "checks": 36,
+      "error": "guest result /home/theseus/tmp/gcc-paradoxical-v272.CBlt1fO7/fold-exec-old-v272/pdp6-72-O2 expected (0, 0) actual ['P10RUN_STOP_V1 HALT 000000 74', 'P10RUN_WORD_V1 0 002144 000000000001', 'P10RUN_WORD_V1 1 003150 000000000003']",
+      "image_sha256": "c89b107635276e9e74596c758f0022bc91af54e64eb8c3a1ee33c475fb898dc0",
+      "injections": [
+        [
+          "0",
+          "QI",
+          "read",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "QI",
+          "read",
+          "3",
+          "3"
+        ],
+        [
+          "2",
+          "HI",
+          "read",
+          "0",
+          "0"
+        ],
+        [
+          "3",
+          "HI",
+          "read",
+          "2",
+          "2"
+        ],
+        [
+          "4",
+          "QI",
+          "read",
+          "0",
+          "0"
+        ],
+        [
+          "5",
+          "QI",
+          "read",
+          "1",
+          "1"
+        ]
+      ],
+      "log_sha256": "4258c4066a47656ce8c23ada18bb226e80ab007e28536418ea9cc8617bf2ecd1",
+      "map_sha256": "46b73b1869c767b6d63ef6886c27e25fc6a887898db1a9301e451fe5d0aac715",
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "2c1c1fd7bf97ce7140df34966f3a1f9dbe685c5731c266940cc26f559b753f2f"
+      ],
+      "script_sha256": "03ab1317a745355f69429c1bc10272af254a4e34bfd741813f6d176f5cb61907",
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "34db3bba7f8a6d859eca9d48e3279a2dbf76ceffd9f7dba5f05f3732eb123aa7",
+      "source_sha256": "0ae6c513381c0d099c3f9991b4d8c2a4877bb710300937ecd2beb632d30e4a03",
+      "status": "guest-fail"
+    }
+  ],
+  "rows": [
+    {
+      "inner": "SI",
+      "mid": "QI",
+      "mode": "QI",
+      "n": 9,
+      "off": 0,
+      "op": "read",
+      "size": 4,
+      "source_off": 0
+    },
+    {
+      "inner": "SI",
+      "mid": "QI",
+      "mode": "QI",
+      "n": 9,
+      "off": 3,
+      "op": "read",
+      "size": 4,
+      "source_off": 3
+    },
+    {
+      "inner": "SI",
+      "mid": "HI",
+      "mode": "HI",
+      "n": 18,
+      "off": 0,
+      "op": "read",
+      "size": 4,
+      "source_off": 0
+    },
+    {
+      "inner": "SI",
+      "mid": "HI",
+      "mode": "HI",
+      "n": 18,
+      "off": 2,
+      "op": "read",
+      "size": 4,
+      "source_off": 2
+    },
+    {
+      "inner": "HI",
+      "mid": "QI",
+      "mode": "QI",
+      "n": 9,
+      "off": 0,
+      "op": "read",
+      "size": 2,
+      "source_off": 0
+    },
+    {
+      "inner": "HI",
+      "mid": "QI",
+      "mode": "QI",
+      "n": 9,
+      "off": 1,
+      "op": "read",
+      "size": 2,
+      "source_off": 1
+    }
+  ],
+  "schema": "gcc-pdp6-paradoxical-fold-exec-v272",
+  "script_sha256": "9d7ad9515dc246042250b314d7f05f75382be94e4c020cf1b439f1cd53dc5eb7",
+  "source_complete": false
+}

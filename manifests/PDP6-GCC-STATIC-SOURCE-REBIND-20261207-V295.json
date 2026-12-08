@@ -1,0 +1,115 @@
+{
+  "cc1_sha256": "20dde6e79feda5cbcbd9f182c45021613b4f5cb074261b43e2a5e0891470fc75",
+  "cost_rebind_complete": false,
+  "deployment_ready": false,
+  "exact_objects": 58,
+  "focused_cases": 1504,
+  "focused_guest_groups": 138,
+  "focused_model_runs": 276,
+  "focused_negative_model_runs": 8,
+  "focused_new_paths": 66,
+  "focused_positive_model_checks": 10528,
+  "initial_exit_time_script_hash_misattributed": true,
+  "obligation_counts": {
+    "dynamic": 108,
+    "dynamic-residual": 13,
+    "lowering": 104,
+    "semantic": 197,
+    "semantic-residual": 86
+  },
+  "obligation_states": [
+    {
+      "count": 12,
+      "kind": "dynamic",
+      "state": "definition-changed"
+    },
+    {
+      "count": 94,
+      "kind": "dynamic",
+      "state": "exact"
+    },
+    {
+      "count": 2,
+      "kind": "dynamic",
+      "state": "successor"
+    },
+    {
+      "count": 13,
+      "kind": "dynamic-residual",
+      "state": "exact"
+    },
+    {
+      "count": 104,
+      "kind": "lowering",
+      "state": "exact"
+    },
+    {
+      "count": 195,
+      "kind": "semantic",
+      "state": "exact"
+    },
+    {
+      "count": 2,
+      "kind": "semantic",
+      "state": "successor"
+    },
+    {
+      "count": 86,
+      "kind": "semantic-residual",
+      "state": "exact"
+    }
+  ],
+  "observed_paths": 433,
+  "parent_sha256": "5d0f93bc48f1ccc4708bc57745211a5d7998b6acf1993aff1774084aaecdf94f",
+  "private_work": "/home/theseus/tmp/gcc-pdp6-strict-rebind-v295.fCwzn44K",
+  "remaining_unobserved_nonempty_paths": [
+    "define_insn:*ADJBP_noKL10up_dynamic/alt0",
+    "define_insn:*ADJBP_noKL10up_dynamic/alt1",
+    "define_insn:*ADJBP_noKL10up_minus_one/alt0",
+    "define_insn:*ADJBP_noKL10up_minus_one/alt1",
+    "define_insn:*DIV/alt2",
+    "define_insn:2e53bea5ebb736ca/alt0",
+    "define_insn:46fe45bfb916ff36/alt0",
+    "define_insn:4f2b805719bc120c/alt0",
+    "define_insn:4f2b805719bc120c/alt1",
+    "define_insn:953f887be61a4a9a/alt0",
+    "define_insn:c41f54cc6b3da023/alt0",
+    "define_insn:c41f54cc6b3da023/alt1"
+  ],
+  "replay_cases": 37952,
+  "replay_profiles": 64,
+  "reports": {
+    "initial-replay-v295.py": "3c18b8ad78811b66ffde09bf1875bee32088a56f652765fe7660c3a5cff2b4ca",
+    "joins-v295.json": "a7d6990ac115138b4bdbd39052267aec69bb96eb2ad01093cf7de1752e5c6243",
+    "joins-v295.log": "7e46debcd130c267de616143dd4c8658d7c7adced16a8caab29704671c932257",
+    "retry-replay-v295.py": "38b498d5fcc85eb5d9d4369af5dcd005b6b34ae778429043a7edf0b7e9169d6f",
+    "source-v295.json": "15c9362e3815c9039b8eaffb27bbc5d532ea60f04bfb3612e85588b9debd8bec",
+    "strict-r2-v295.json": "753169727e8749c7f70aef425f911c61f4cd8d8694e63360ddbfa3dd00c1a3db",
+    "strict-r2-v295.log": "c9766a3315c78fc6c3c77386e1499b9be5ed2149ad286f2b4c7cb13a6ac81a3b",
+    "strict-v295.json": "c26d378baded5f61747c52d16104b97cd9b1fa327f00498f8a32353daf634137",
+    "strict-v295.log": "5aab4d8d18dc5127b3aa23b4b5b93a54b64c6ee2f3caeac8881e452797448e67",
+    "subreg-v265-current.json": "b73f4cb710d08173f2459614244c899746c7592b18ae3269956cbbac374a756f",
+    "subreg-v266-current.json": "7cdf2cbb44efcc0fce0716cf7f1fed5ce5fa81a59dea690661ef3d24edb02958"
+  },
+  "schema": "gcc-pdp6-static-source-rebind-v295",
+  "scripts": {
+    "audit-gcc-pdp6-source-reconcile-v295.py": "250192a8adfb5a1fdd0889192576975a49a3a740f963a6e2760d811949df7bc4",
+    "audit-gcc-pdp6-static-joins-v295.py": "5056e8e7daef963ca50540e801ec3a4f259e0d7996063d7411804705df5fd445",
+    "audit-gcc-pdp6-strict-rebind-v295.py": "0393f2f6b3823ced3f918cfd12d6f43b5502eefc98aa75e4823ede1d5a10445b"
+  },
+  "source_complete": false,
+  "source_counts": {
+    "exact": 382,
+    "new": 66,
+    "successor": 2
+  },
+  "source_dispositions": [
+    "define_insn:*ADJBP_0/alt0",
+    "define_insn:*combine_nop_shift_left_right/alt0",
+    "define_insn:*combine_nop_shift_right_left/alt0",
+    "define_insn:blockage/implicit",
+    "define_insn_and_split:*extzv_di_mem_low9/alt0"
+  ],
+  "static_context_rebind_complete": false,
+  "static_paths": 450
+}

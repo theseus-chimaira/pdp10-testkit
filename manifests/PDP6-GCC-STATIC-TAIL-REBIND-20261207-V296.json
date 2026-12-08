@@ -1,0 +1,61 @@
+{
+  "accepted_cases": 976,
+  "cc1_sha256": "20dde6e79feda5cbcbd9f182c45021613b4f5cb074261b43e2a5e0891470fc75",
+  "cost_rebind_complete": false,
+  "deployment_ready": false,
+  "exact_objects": 14,
+  "new_guest_runs": 0,
+  "newly_rebound_paths": {
+    "define_insn:*ADJBP_noKL10up_dynamic/alt0": 36,
+    "define_insn:*ADJBP_noKL10up_dynamic/alt1": 156,
+    "define_insn:*ADJBP_noKL10up_minus_one/alt0": 12,
+    "define_insn:*ADJBP_noKL10up_minus_one/alt1": 36,
+    "define_insn:*DIV/alt2": 36,
+    "define_insn:2e53bea5ebb736ca/alt0": 8,
+    "define_insn:46fe45bfb916ff36/alt0": 312,
+    "define_insn:4f2b805719bc120c/alt0": 12,
+    "define_insn:4f2b805719bc120c/alt1": 12,
+    "define_insn:953f887be61a4a9a/alt0": 312,
+    "define_insn:c41f54cc6b3da023/alt0": 16,
+    "define_insn:c41f54cc6b3da023/alt1": 28
+  },
+  "nonempty_paths": 445,
+  "observed_paths": 445,
+  "parent_sha256": "c1080c0d9f03018dd574a0b00b0712116c675186375f32a66edfc0e94a0bda3b",
+  "private_work": "/home/theseus/tmp/gcc-pdp6-static-tail-v296.Pv89L3Ml",
+  "rejected_cases": 104,
+  "remaining_unobserved_nonempty_paths": [],
+  "reports": {
+    "evidence-v296.json": "b1030c7616c1cc6c7f73e14d3b0bce6b5b8729cad7054d985eccf7ebc34c1033",
+    "evidence-v296.log": "ee30e04a638641aeda21344af5c4228bcb6f34bd7c5d94d9b26f467e3d29ac93",
+    "replay-v296.json": "63cac05cbe6fc2c4a89cc80d393c712a6bff156246574926f093368c4d1cc4e2",
+    "replay-v296.log": "4e6ec608d899dbe2b65db58705a1f40ba03a5fcd3824f3386942508a5fb7d54a",
+    "static-ledger-v296.json": "313abe241352e83eb5db65a509849fe6fa30aff25e56ec5bacf5c50bb6b694bb"
+  },
+  "retained_guest_totals": {
+    "carry_groups": 22,
+    "div_groups": 2,
+    "groups": 448,
+    "intentional_negative_runs": 96,
+    "model_runs": 896,
+    "pointer_groups": 200,
+    "positive_checks": 59864,
+    "scalar_groups": 224
+  },
+  "schema": "gcc-pdp6-static-tail-rebind-v296",
+  "scripts": {
+    "audit-gcc-pdp6-static-tail-evidence-v296.py": "d997188f2a385e54f4c9683dace6d475d50ac3281312f3aeaf7091c095f11164",
+    "audit-gcc-pdp6-static-tail-v296.py": "957b6b38a1d5cd6b5208a6037e208cc9b5895d8a400a1cac8b11f57563394bd6"
+  },
+  "source_complete": false,
+  "source_dispositions": [
+    "define_insn:*ADJBP_0/alt0",
+    "define_insn:*combine_nop_shift_left_right/alt0",
+    "define_insn:*combine_nop_shift_right_left/alt0",
+    "define_insn:blockage/implicit",
+    "define_insn_and_split:*extzv_di_mem_low9/alt0"
+  ],
+  "static_context_rebind_complete": false,
+  "static_observation_rebind_complete": true,
+  "static_paths": 450
+}

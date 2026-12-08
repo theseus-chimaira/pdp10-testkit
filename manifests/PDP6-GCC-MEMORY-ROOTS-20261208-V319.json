@@ -1,0 +1,131 @@
+{
+  "cc1_sha256": "61203e355aae2fe34b1d137d675de0dc5370b1d20ac2b24f9f9d448330ba1c3d",
+  "conservative_default_lengths": {
+    "430": 24
+  },
+  "cost_rebind_complete": false,
+  "defect": "code100 eight-bit memory field copy emits POINT 9 instead of POINT 8; reproducible with natural nonvolatile C copy at O2/Os on both ABIs; volatile control and O0 pass",
+  "deployment_ready": false,
+  "dynamic_bounded_pass": 82,
+  "dynamic_failed_or_suspect": 5,
+  "dynamic_untested_in_bounded_ledger": 34,
+  "failing_groups": 8,
+  "failing_model_runs": 16,
+  "natural_controls": 6,
+  "natural_failing_model_runs": 8,
+  "natural_passing_model_runs": 4,
+  "natural_reproduction": true,
+  "negative_model_runs": 44,
+  "obligations": [
+    {
+      "codes": [
+        4
+      ],
+      "id": "dynamic:define_insn:e2d6d2960209ad9a",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        5
+      ],
+      "id": "dynamic:define_insn:73f593a43de9f87e",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        12
+      ],
+      "id": "dynamic:define_insn:9d979e6756aedf98",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        99
+      ],
+      "id": "dynamic:define_insn:*move_dpb",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        100
+      ],
+      "id": "dynamic:define_insn:*move_dpb2",
+      "qualification_complete": false,
+      "state": "TARGET_FAIL"
+    },
+    {
+      "codes": [
+        115
+      ],
+      "id": "dynamic:define_insn:*movsi_nocache",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        253
+      ],
+      "id": "dynamic:define_insn:c9b3ecd82433c6e8",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        428
+      ],
+      "id": "dynamic:define_insn:b001e06cbff977f6",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        430
+      ],
+      "id": "dynamic:define_insn:f793fd0952104300",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        431
+      ],
+      "id": "dynamic:define_insn:a44ba888ce8d7b36",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        432
+      ],
+      "id": "dynamic:define_insn:04e0e3c48c04fc90",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    }
+  ],
+  "original_queue_sha256": "fba5125e214200571b6fa5b9208f1b1498a5586d337c3dbcecf41bb3b50d7c45",
+  "original_v300_run_complete": false,
+  "parent_sha256": "f2eab1af9fd230fd944d2ee89969bdc5b2b7482e5f1dd2ff1358a16711a7b6b2",
+  "passing_model_runs": 360,
+  "positive_checks": 2212,
+  "positive_guest_groups": 158,
+  "printer_cases": 332,
+  "private_work": "/home/theseus/tmp/gcc-pdp6-memory-roots-v319.YoGT7v3v",
+  "rejects": 0,
+  "removed_obsolete_files": 45,
+  "reports": {
+    "failures-v319.json": "21a47fb72e37d869d61097021704b6d2bd8ba7684c5a767583b48014faa62d9d",
+    "memory-v319.json": "c358b80cec1345e6d62497f7cb30b7e3d10c5b85116993ba07ca939e03f3fa81",
+    "natural-guest-r2-v319.json": "95d596326dae4826bddb29dc56c6eb3ada82e48d97fe880879a5500abde913fb"
+  },
+  "schema": "gcc-pdp6-memory-roots-v319",
+  "scripts": {
+    "tools/test-gcc-pdp6-copy-eight-natural-v319.py": "3c9d18cbda3007a841b2813f4f5c6cfd61f4f7059509acf1bb6a5c1bd639cfd5",
+    "tools/test-gcc-pdp6-memory-roots-v319.py": "9aa4e0dcbf7f5ad4f778c0efd6d516802a4ff2132493a66e4c6bc2d5d4ac4eb4"
+  },
+  "source_complete": false,
+  "underestimated_default_lengths": 0
+}

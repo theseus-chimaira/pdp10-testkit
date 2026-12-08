@@ -1,0 +1,254 @@
+{
+  "cc1_sha256": "61203e355aae2fe34b1d137d675de0dc5370b1d20ac2b24f9f9d448330ba1c3d",
+  "cost_rebind_complete": false,
+  "defect": "code390 long template prints CODE_LABEL with bare %2; short template prints full-word left mask without shifting to 18-bit Y field",
+  "deployment_ready": false,
+  "dynamic_bounded_pass": 108,
+  "dynamic_failed_or_suspect": 6,
+  "dynamic_untested_in_bounded_ledger": 7,
+  "natural_reachability_open": true,
+  "negative_guest_groups": 52,
+  "negative_model_runs": 104,
+  "obligations": [
+    {
+      "codes": [
+        145
+      ],
+      "id": "dynamic:define_insn:*move_and_skipsi",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        146
+      ],
+      "id": "dynamic:define_insn:*move_and_skipsf",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        375
+      ],
+      "id": "dynamic:define_insn:jump",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        377
+      ],
+      "id": "dynamic:define_insn:*call_reg",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        378
+      ],
+      "id": "dynamic:define_insn:*call_mem2",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        379
+      ],
+      "id": "dynamic:define_insn:*call_symbol",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        380
+      ],
+      "id": "dynamic:define_insn:*call_mem1",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        381
+      ],
+      "id": "dynamic:define_insn:*call_value_reg",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        382
+      ],
+      "id": "dynamic:define_insn:*call_value_mem1",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        383
+      ],
+      "id": "dynamic:define_insn:*call_value_mem2",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        384
+      ],
+      "id": "dynamic:define_insn:*call_value_symbol",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        385
+      ],
+      "id": "dynamic:define_insn:*call_value_mem3",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        388
+      ],
+      "id": "dynamic:define_insn:test_and_skip",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        389
+      ],
+      "id": "dynamic:define_insn:test_extract_skip",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        390
+      ],
+      "id": "dynamic:define_insn:TLZN",
+      "qualification_complete": false,
+      "state": "TARGET_FAIL"
+    },
+    {
+      "codes": [
+        392
+      ],
+      "id": "dynamic:define_insn:cbranchsi",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        393
+      ],
+      "id": "dynamic:define_insn:*CAI_reg",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        394
+      ],
+      "id": "dynamic:define_insn:*CAI_const_plus_reg",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        395
+      ],
+      "id": "dynamic:define_insn:*cbranchsf",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        396
+      ],
+      "id": "dynamic:define_insn:*cbranchdf",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        398
+      ],
+      "id": "dynamic:define_insn:decrement_and_branch_until_zero",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        399
+      ],
+      "id": "dynamic:define_insn:*AOJ",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        400
+      ],
+      "id": "dynamic:define_insn:*SOJA",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        401
+      ],
+      "id": "dynamic:define_insn:*AOJA",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        402
+      ],
+      "id": "dynamic:define_insn:*SOSx_and_move",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        403
+      ],
+      "id": "dynamic:define_insn:*AOSx_and_move",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        409
+      ],
+      "id": "dynamic:define_insn:POPJ_17",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    }
+  ],
+  "original_queue_sha256": "fba5125e214200571b6fa5b9208f1b1498a5586d337c3dbcecf41bb3b50d7c45",
+  "original_v300_run_complete": false,
+  "parent_sha256": "135647b6f4c0f2046ec9fa75bbb186094079457f541f26a18f2081bacd2df2a8",
+  "passing_model_runs": 848,
+  "positive_checks": 6664,
+  "positive_guest_groups": 372,
+  "printer_cases": 744,
+  "private_work": "/home/theseus/tmp/gcc-pdp6-control-roots-v320.f5N66Lnc",
+  "removed_obsolete_files": 7276,
+  "reports": {
+    "control-r6-v320.json": "62266f58bd65bf6157c347818861aaa17742b8b0e35e96c7a9fc6536e39b80e1",
+    "tlzn-isolated-r2-v320.json": "43082c718eaf047f35ca87f1484d185269579278f6314cc2e45dde8b1f3f17a9"
+  },
+  "schema": "gcc-pdp6-control-roots-v320",
+  "scope": "bounded direct long-layout printer contexts, explicit final branch length table (not actual branch shortening), scalar/FP zero and register branches, updates, direct/indexed/indirect calls including sibling flag and return; exact linked result tests; TLZN short encoding only and long printer rejection",
+  "scripts": {
+    "tools/audit-gcc-pdp6-tlzn-v320.py": "a2ac99a751fd49380f87e4145f048352dd6d6282f3627ce0dfd3a94cae887387",
+    "tools/test-gcc-pdp6-control-roots-v320.py": "0007db22b869051fcfab181efbb4a50e667506955392f3dd4a8ce40537cf5812"
+  },
+  "source_complete": false,
+  "tlzn_isolated_cases": 24,
+  "tlzn_long_printer_ice": 12,
+  "tlzn_short_encoded_y": 0,
+  "tlzn_short_wrong_mask": 12
+}

@@ -1,0 +1,407 @@
+{
+  "cc1_sha256": "335d5f99d485aae3ed60434d69b4d43ccc140bd074d058cf41a47ab2a0dc219c",
+  "completed_guests": 10,
+  "deployment_ready": false,
+  "errors": [],
+  "guests": [
+    {
+      "aap_log_sha256": "ec5d59f4c42e3093498100ccbc3babb868a02125abce85e811d9bc7bd0c87b19",
+      "cell": "pdp6-71-000-guest",
+      "checks": 7,
+      "error": null,
+      "image_sha256": "d7635608e678c4ae528bda1883de4258cf426e0f1634edce7d07ec402dcc2b7c",
+      "map_sha256": "0f3560b3949bf1f4d88c4416171700a2793842ae54d64435d7030ef1be91c8c6",
+      "negative": false,
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "cf2aae106ebb05507e84194bb7919adefab8a606f9c87a56ba9e0bb89f67a3d8"
+      ],
+      "profile": "pdp6-71",
+      "rows": [
+        0
+      ],
+      "selected": [],
+      "simh_log_sha256": "4021d154628e63daf5607f6b6a09f436adfc6bdd74785f4fa779ae5144f59d73",
+      "source_sha256": "842578db491cb6a7ddb33411badb21dc5cef39fa54ca3aaf4b6ba46c2ce680b4",
+      "status": "pass"
+    },
+    {
+      "aap_log_sha256": "ec5d59f4c42e3093498100ccbc3babb868a02125abce85e811d9bc7bd0c87b19",
+      "cell": "pdp6-71-001-guest",
+      "checks": 7,
+      "error": null,
+      "image_sha256": "8af86ded2dad0922f8e57998f1410bf8459a4659ba4ccf1016ad3de916599eb2",
+      "map_sha256": "0f3560b3949bf1f4d88c4416171700a2793842ae54d64435d7030ef1be91c8c6",
+      "negative": false,
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "97e418d4c18b1f276c885ddf499cecfd7b666065819e40e6f76c3c843a977910"
+      ],
+      "profile": "pdp6-71",
+      "rows": [
+        1
+      ],
+      "selected": [],
+      "simh_log_sha256": "4021d154628e63daf5607f6b6a09f436adfc6bdd74785f4fa779ae5144f59d73",
+      "source_sha256": "0f711fd6f04c8c21befa00008d10a93b6585ebf9a10478b7bf1eece9139a79a5",
+      "status": "pass"
+    },
+    {
+      "aap_log_sha256": "fe0f1a28a4e89b28ea92541729608f1fa62457116bd6a365a3b6dd01d954df7f",
+      "cell": "pdp6-71-002-guest",
+      "checks": 7,
+      "error": "guest result /home/theseus/tmp/gcc-reload-address-v273.ScYnhGWj/exec-old-v273/pdp6-71-002-guest expected (0, 0) actual ['P10RUN_STOP_V1 HALT 000000 48', 'P10RUN_WORD_V1 0 002247 000000000001', 'P10RUN_WORD_V1 1 003250 000000000001']",
+      "image_sha256": "b59101e0d1f1a0bbceede5f368baa7e44e174811c11c52164bcaebc6c3029bf4",
+      "map_sha256": "0f3560b3949bf1f4d88c4416171700a2793842ae54d64435d7030ef1be91c8c6",
+      "negative": false,
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "52f36d98d3ba7941c1759d36d6a97041ce42363ec96875c2ba4a953de8aba9c7"
+      ],
+      "profile": "pdp6-71",
+      "rows": [
+        2
+      ],
+      "selected": [],
+      "simh_log_sha256": "29def801c5d2d1eae6820e0cd18fb057189c4ed1be2d000295161f02c1fac9ea",
+      "source_sha256": "6b3a5d27d263a2c3de01b4ff88905748bc71c08e9f2d5dad7dd307f4431b95fc",
+      "status": "guest-fail"
+    },
+    {
+      "aap_log_sha256": "8487b36deaf1c86f2843eb01c2002361bb598109c9b3ee7b459951238acb1781",
+      "cell": "pdp6-71-003-guest",
+      "checks": 7,
+      "error": "guest result /home/theseus/tmp/gcc-reload-address-v273.ScYnhGWj/exec-old-v273/pdp6-71-003-guest expected (0, 0) actual ['P10RUN_STOP_V1 HALT 000000 65', 'P10RUN_WORD_V1 0 002247 000000000001', 'P10RUN_WORD_V1 1 003250 000000000001']",
+      "image_sha256": "dcbc0409ca0432760912c260d61f83374740416d638be2e2da37bbbd01f12dc0",
+      "map_sha256": "0f3560b3949bf1f4d88c4416171700a2793842ae54d64435d7030ef1be91c8c6",
+      "negative": false,
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "384ac076271abed0137e0e870b30d9bc6e9dad20431766b29753543f80eedba8"
+      ],
+      "profile": "pdp6-71",
+      "rows": [
+        3
+      ],
+      "selected": [],
+      "simh_log_sha256": "ef834a59e1695f0122732b53000b1ead42bdc0a23f6ce445877a31aebcbea776",
+      "source_sha256": "9c2af280073bbd411131bd52d25198012c7c058664daae826f5bbb859350d597",
+      "status": "guest-fail"
+    },
+    {
+      "aap_log_sha256": "b2958885d23530206dbc3b9c0448ac5a125429bacd3b8bb06d3b161b3754d683",
+      "cell": "pdp6-71-000-neg",
+      "checks": 7,
+      "error": null,
+      "image_sha256": "fad369d2abb16d9a7b206d56cacd2e341a95efe77f6b135bb3b12aff102f1718",
+      "map_sha256": "4b96834f4f09c478983e588419fc541e4a21d715e5e52d73fb57186982fd4112",
+      "negative": true,
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "3a959296f9358a57f2ddfa803cdc969a3e059013c7e8f4b2a622f23af09f1b2c"
+      ],
+      "profile": "pdp6-71",
+      "rows": [
+        0
+      ],
+      "selected": [],
+      "simh_log_sha256": "353ee4d6f96d66ffabfc9cd6ffb6454f67d286f037b403e2842f1db3474c8876",
+      "source_sha256": "5685f1fbf3dc831d9141803a5a3f9e5f6d3f821982bbe89fb6be6ad0f16a0fcf",
+      "status": "pass"
+    },
+    {
+      "aap_log_sha256": "ec5d59f4c42e3093498100ccbc3babb868a02125abce85e811d9bc7bd0c87b19",
+      "cell": "pdp6-72-000-guest",
+      "checks": 7,
+      "error": null,
+      "image_sha256": "d7635608e678c4ae528bda1883de4258cf426e0f1634edce7d07ec402dcc2b7c",
+      "map_sha256": "0f3560b3949bf1f4d88c4416171700a2793842ae54d64435d7030ef1be91c8c6",
+      "negative": false,
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "cf2aae106ebb05507e84194bb7919adefab8a606f9c87a56ba9e0bb89f67a3d8"
+      ],
+      "profile": "pdp6-72",
+      "rows": [
+        0
+      ],
+      "selected": [],
+      "simh_log_sha256": "4021d154628e63daf5607f6b6a09f436adfc6bdd74785f4fa779ae5144f59d73",
+      "source_sha256": "842578db491cb6a7ddb33411badb21dc5cef39fa54ca3aaf4b6ba46c2ce680b4",
+      "status": "pass"
+    },
+    {
+      "aap_log_sha256": "ec5d59f4c42e3093498100ccbc3babb868a02125abce85e811d9bc7bd0c87b19",
+      "cell": "pdp6-72-001-guest",
+      "checks": 7,
+      "error": null,
+      "image_sha256": "8af86ded2dad0922f8e57998f1410bf8459a4659ba4ccf1016ad3de916599eb2",
+      "map_sha256": "0f3560b3949bf1f4d88c4416171700a2793842ae54d64435d7030ef1be91c8c6",
+      "negative": false,
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "97e418d4c18b1f276c885ddf499cecfd7b666065819e40e6f76c3c843a977910"
+      ],
+      "profile": "pdp6-72",
+      "rows": [
+        1
+      ],
+      "selected": [],
+      "simh_log_sha256": "4021d154628e63daf5607f6b6a09f436adfc6bdd74785f4fa779ae5144f59d73",
+      "source_sha256": "0f711fd6f04c8c21befa00008d10a93b6585ebf9a10478b7bf1eece9139a79a5",
+      "status": "pass"
+    },
+    {
+      "aap_log_sha256": "fe0f1a28a4e89b28ea92541729608f1fa62457116bd6a365a3b6dd01d954df7f",
+      "cell": "pdp6-72-002-guest",
+      "checks": 7,
+      "error": "guest result /home/theseus/tmp/gcc-reload-address-v273.ScYnhGWj/exec-old-v273/pdp6-72-002-guest expected (0, 0) actual ['P10RUN_STOP_V1 HALT 000000 48', 'P10RUN_WORD_V1 0 002247 000000000001', 'P10RUN_WORD_V1 1 003250 000000000001']",
+      "image_sha256": "b59101e0d1f1a0bbceede5f368baa7e44e174811c11c52164bcaebc6c3029bf4",
+      "map_sha256": "0f3560b3949bf1f4d88c4416171700a2793842ae54d64435d7030ef1be91c8c6",
+      "negative": false,
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "52f36d98d3ba7941c1759d36d6a97041ce42363ec96875c2ba4a953de8aba9c7"
+      ],
+      "profile": "pdp6-72",
+      "rows": [
+        2
+      ],
+      "selected": [],
+      "simh_log_sha256": "29def801c5d2d1eae6820e0cd18fb057189c4ed1be2d000295161f02c1fac9ea",
+      "source_sha256": "6b3a5d27d263a2c3de01b4ff88905748bc71c08e9f2d5dad7dd307f4431b95fc",
+      "status": "guest-fail"
+    },
+    {
+      "aap_log_sha256": "8487b36deaf1c86f2843eb01c2002361bb598109c9b3ee7b459951238acb1781",
+      "cell": "pdp6-72-003-guest",
+      "checks": 7,
+      "error": "guest result /home/theseus/tmp/gcc-reload-address-v273.ScYnhGWj/exec-old-v273/pdp6-72-003-guest expected (0, 0) actual ['P10RUN_STOP_V1 HALT 000000 65', 'P10RUN_WORD_V1 0 002247 000000000001', 'P10RUN_WORD_V1 1 003250 000000000001']",
+      "image_sha256": "dcbc0409ca0432760912c260d61f83374740416d638be2e2da37bbbd01f12dc0",
+      "map_sha256": "0f3560b3949bf1f4d88c4416171700a2793842ae54d64435d7030ef1be91c8c6",
+      "negative": false,
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "384ac076271abed0137e0e870b30d9bc6e9dad20431766b29753543f80eedba8"
+      ],
+      "profile": "pdp6-72",
+      "rows": [
+        3
+      ],
+      "selected": [],
+      "simh_log_sha256": "ef834a59e1695f0122732b53000b1ead42bdc0a23f6ce445877a31aebcbea776",
+      "source_sha256": "9c2af280073bbd411131bd52d25198012c7c058664daae826f5bbb859350d597",
+      "status": "guest-fail"
+    },
+    {
+      "aap_log_sha256": "b2958885d23530206dbc3b9c0448ac5a125429bacd3b8bb06d3b161b3754d683",
+      "cell": "pdp6-72-000-neg",
+      "checks": 7,
+      "error": null,
+      "image_sha256": "fad369d2abb16d9a7b206d56cacd2e341a95efe77f6b135bb3b12aff102f1718",
+      "map_sha256": "4b96834f4f09c478983e588419fc541e4a21d715e5e52d73fb57186982fd4112",
+      "negative": true,
+      "objects": [
+        "991b2fb890a9e657621ea00dbd3c8fc6d84853eab8db415cee18cff44d8b5871",
+        "3a959296f9358a57f2ddfa803cdc969a3e059013c7e8f4b2a622f23af09f1b2c"
+      ],
+      "profile": "pdp6-72",
+      "rows": [
+        0
+      ],
+      "selected": [],
+      "simh_log_sha256": "353ee4d6f96d66ffabfc9cd6ffb6454f67d286f037b403e2842f1db3474c8876",
+      "source_sha256": "5685f1fbf3dc831d9141803a5a3f9e5f6d3f821982bbe89fb6be6ad0f16a0fcf",
+      "status": "pass"
+    }
+  ],
+  "parent_sha256": "ed7cd7493fc85256be84ca4219750da3cc5205b701ff52dd11ff3b5cbc404c3b",
+  "planned_guests": 10,
+  "profiles": [
+    {
+      "accepted": 4,
+      "log_sha256": "02e2f11f0314f6a35cf92d44a49d26f84cf3cfd016449ea6b5c7e216b8a4cc06",
+      "profile": "base-71",
+      "recognized": [
+        [
+          0,
+          115,
+          0
+        ],
+        [
+          1,
+          115,
+          10
+        ],
+        [
+          2,
+          115,
+          0
+        ],
+        [
+          3,
+          115,
+          10
+        ]
+      ],
+      "rejects": [],
+      "script_sha256": "1f49a2e42bc4254e5f39ba028cd5f05f42c1f2b81bb217c453beb9eafbce63d5",
+      "sequences": {
+        "0": "ce71b8d8cbbfc65103809ba81f0eae5f24b3d5756d4f6ba457a3fd6afaabec63",
+        "1": "9353e23f3027cac69e59cb40e5de4155d8afbf902c4dbb55ae1e83a6ce884965",
+        "2": "123eaee28d7148f26bf99de5618fe040673fac20f2bcdf5326460ab18ce8f632",
+        "3": "e8c7bf4ff142999ff4ffa75227ed1b79e04f07dcfd495b0b27bde28bbc7203b1"
+      },
+      "simplify": []
+    },
+    {
+      "accepted": 4,
+      "log_sha256": "c8682b0a9339b74959531bd5506ca4b8b5588447344064d8d1ba1c13c63205f6",
+      "profile": "base-72",
+      "recognized": [
+        [
+          0,
+          115,
+          0
+        ],
+        [
+          1,
+          115,
+          10
+        ],
+        [
+          2,
+          115,
+          0
+        ],
+        [
+          3,
+          115,
+          10
+        ]
+      ],
+      "rejects": [],
+      "script_sha256": "011f8907011560e3d3dfa3263e4df35d5defc0428114b9652caa80ba7f218b2e",
+      "sequences": {
+        "0": "ce71b8d8cbbfc65103809ba81f0eae5f24b3d5756d4f6ba457a3fd6afaabec63",
+        "1": "9353e23f3027cac69e59cb40e5de4155d8afbf902c4dbb55ae1e83a6ce884965",
+        "2": "123eaee28d7148f26bf99de5618fe040673fac20f2bcdf5326460ab18ce8f632",
+        "3": "e8c7bf4ff142999ff4ffa75227ed1b79e04f07dcfd495b0b27bde28bbc7203b1"
+      },
+      "simplify": []
+    },
+    {
+      "accepted": 4,
+      "log_sha256": "fb551e327940838f72d514a65b93b1abe86bf619c53f4f567d9d614aa1c7b49a",
+      "profile": "pdp6-71",
+      "recognized": [
+        [
+          0,
+          115,
+          0
+        ],
+        [
+          1,
+          115,
+          10
+        ],
+        [
+          2,
+          115,
+          0
+        ],
+        [
+          3,
+          115,
+          10
+        ]
+      ],
+      "rejects": [],
+      "script_sha256": "2b5db5fa81ce3feb1ec9616b1944944ebc1597999b6e3a3a395d1fa2248b76e4",
+      "sequences": {
+        "0": "ce71b8d8cbbfc65103809ba81f0eae5f24b3d5756d4f6ba457a3fd6afaabec63",
+        "1": "9353e23f3027cac69e59cb40e5de4155d8afbf902c4dbb55ae1e83a6ce884965",
+        "2": "123eaee28d7148f26bf99de5618fe040673fac20f2bcdf5326460ab18ce8f632",
+        "3": "e8c7bf4ff142999ff4ffa75227ed1b79e04f07dcfd495b0b27bde28bbc7203b1"
+      },
+      "simplify": []
+    },
+    {
+      "accepted": 4,
+      "log_sha256": "8e24805dd63938ca666502fd02246dabae0656b92b96843fff1d5f825486999d",
+      "profile": "pdp6-72",
+      "recognized": [
+        [
+          0,
+          115,
+          0
+        ],
+        [
+          1,
+          115,
+          10
+        ],
+        [
+          2,
+          115,
+          0
+        ],
+        [
+          3,
+          115,
+          10
+        ]
+      ],
+      "rejects": [],
+      "script_sha256": "a7b433b6be325bdcf68585e75dc5427027fe8b29bf8e141938c60a3b6e3a68fc",
+      "sequences": {
+        "0": "ce71b8d8cbbfc65103809ba81f0eae5f24b3d5756d4f6ba457a3fd6afaabec63",
+        "1": "9353e23f3027cac69e59cb40e5de4155d8afbf902c4dbb55ae1e83a6ce884965",
+        "2": "123eaee28d7148f26bf99de5618fe040673fac20f2bcdf5326460ab18ce8f632",
+        "3": "e8c7bf4ff142999ff4ffa75227ed1b79e04f07dcfd495b0b27bde28bbc7203b1"
+      },
+      "simplify": []
+    }
+  ],
+  "rows": [
+    {
+      "a": 1,
+      "b": 14,
+      "base": 12288,
+      "inner": "DI",
+      "mode": "SI",
+      "off": 0,
+      "op": "read"
+    },
+    {
+      "a": 1,
+      "b": 14,
+      "base": 12288,
+      "inner": "DI",
+      "mode": "SI",
+      "off": 0,
+      "op": "write"
+    },
+    {
+      "a": 1,
+      "b": 14,
+      "base": 12288,
+      "inner": "DI",
+      "mode": "SI",
+      "off": 4,
+      "op": "read"
+    },
+    {
+      "a": 1,
+      "b": 14,
+      "base": 12288,
+      "inner": "DI",
+      "mode": "SI",
+      "off": 4,
+      "op": "write"
+    }
+  ],
+  "schema": "gcc-pdp6-reload-address-exec-v273",
+  "script_sha256": "7f1ae9253887918f6b8f98ce3855c94ece84d605dc6b8733a0623e17d01f894c",
+  "source_complete": false
+}

@@ -1,0 +1,205 @@
+{
+  "bounded_dynamic_reviews": [
+    {
+      "current_code": 76,
+      "global_qualification_complete": false,
+      "original_body_sha256": "d22ad6ea8464bd77e2ae285efb39b83e482e9c44a1ed22724d164477221c5a32",
+      "original_code": 76,
+      "original_id": "define_insn:*loadhi",
+      "residual": [
+        "native I=1 target addressing and fast-memory alias access requests",
+        "ordered native PRE_INC and indirect-slot execution requests",
+        "per-context execution timing and full producer rebind"
+      ],
+      "static_length_complete_in_tested_domain": true,
+      "status": "reviewed-bounded-v274",
+      "supported_scope": "local unsigned HI loads; strict register, core/stack pointer slot and canonical symbolic constants; native PRE_INC and indirect slot length/printer only"
+    },
+    {
+      "current_code": 77,
+      "global_qualification_complete": false,
+      "original_body_sha256": "d22ad6ea8464bd77e2ae285efb39b83e482e9c44a1ed22724d164477221c5a32",
+      "original_code": 77,
+      "original_id": "define_insn:*zloadhi",
+      "residual": [
+        "native I=1 target addressing and fast-memory alias access requests",
+        "ordered native PRE_INC and indirect-slot execution requests",
+        "per-context execution timing and full producer rebind"
+      ],
+      "static_length_complete_in_tested_domain": true,
+      "status": "reviewed-bounded-v274",
+      "supported_scope": "local unsigned HI loads; strict register, core/stack pointer slot and canonical symbolic constants; native PRE_INC and indirect slot length/printer only"
+    },
+    {
+      "current_code": 78,
+      "global_qualification_complete": false,
+      "original_body_sha256": "f04dd195a14f9e124f356acda8872634f6634239db9e190feecbaec765875f35",
+      "original_code": 78,
+      "original_id": "define_insn:*sloadhi_1",
+      "residual": [
+        "signed logical and exact-width precision semantics outside natural fixtures",
+        "ordered memory request and timing evidence, other address classes",
+        "full producer rebind"
+      ],
+      "status": "reviewed-bounded-v275",
+      "supported_scope": "local signed native 18-bit loads, native and logical stores, strict lengths"
+    },
+    {
+      "current_code": 79,
+      "global_qualification_complete": false,
+      "original_body_sha256": "c7e4edf3ca136eed6870b1b8ec70238d2812e9f97b731452f8cd69b4c0eb8a8f",
+      "original_code": 79,
+      "original_id": "define_insn:*sloadhi_2",
+      "residual": [
+        "signed logical and exact-width precision semantics outside natural fixtures",
+        "ordered memory request and timing evidence, other address classes",
+        "full producer rebind"
+      ],
+      "status": "reviewed-bounded-v275",
+      "supported_scope": "local signed native 18-bit loads, native and logical stores, strict lengths"
+    },
+    {
+      "current_code": 80,
+      "global_qualification_complete": false,
+      "original_body_sha256": "d22ad6ea8464bd77e2ae285efb39b83e482e9c44a1ed22724d164477221c5a32",
+      "original_code": 80,
+      "original_id": "define_insn:storehi",
+      "residual": [
+        "signed logical and exact-width precision semantics outside natural fixtures",
+        "ordered memory request and timing evidence, other address classes",
+        "full producer rebind"
+      ],
+      "status": "reviewed-bounded-v275",
+      "supported_scope": "local signed native 18-bit loads, native and logical stores, strict lengths"
+    }
+  ],
+  "candidate_prefix": "/home/theseus/tmp/gcc-signed-storehi-v275.I4ngDAyt/prefix-v275",
+  "cc1_sha256": "806e8bf90c0ad5272c9f90928c8dec34eb4c1bb18f38a384eb2fcc165944d731",
+  "compiled_table_rows": 625,
+  "dependency_scoped_rebind_pending": true,
+  "deployment_ready": false,
+  "fresh_guest_runs": 56,
+  "generated": {
+    "insn-attrtab.c": "7bcb3b51b332665d370bdce33c9d249612e2db5c2872facc77fe95b25f0264d4",
+    "insn-emit.c": "c8c66af9ae102436de6d26a875512c82b61c1e55153dea8f3d62269b7172c610",
+    "insn-extract.c": "aa909b7ff122c03dbb6ae692bad5be02758b48e42481f5ccab25e37c549e40d3",
+    "insn-opinit.c": "66db7f89660976ceaf095f8d7252accf672ef55f2ed5d43cad6152653cfb4da5",
+    "insn-output.c": "c4cd9a4505f7c5f55401aee498d905c7cc6e91eba4a920305861bcd9142cdb06",
+    "insn-peep.c": "8290027044cd5a92dde48fa1368e5374cf38b2483874641dcd7531b24923b8b6",
+    "insn-recog.c": "d31361d527ea13bd072fae501a478a9599dc6c8dc78024f89a41bc4ae5b520c5"
+  },
+  "generated_changes": [
+    "insn-attrtab.c",
+    "insn-extract.c",
+    "insn-output.c"
+  ],
+  "length_reports": {
+    "new-v275": {
+      "cases": 720,
+      "deviations": 0,
+      "distribution": {
+        "78:constant:18:1": 24,
+        "78:constant:1:71": 24,
+        "78:direct:0:2": 24,
+        "78:reg:0:80": 48,
+        "78:stack:0:80": 24,
+        "79:constant:16:2": 48,
+        "79:constant:18:2": 24,
+        "79:constant:1:14": 48,
+        "79:indirect:0:21": 24,
+        "79:preinc:0:2": 24,
+        "79:reg:0:19": 48,
+        "79:slot:0:21": 24,
+        "80:constant:16:1": 48,
+        "80:constant:18:1": 48,
+        "80:constant:1:67": 72,
+        "80:direct:0:1": 24,
+        "80:indirect:0:75": 24,
+        "80:preinc:0:1": 24,
+        "80:reg:0:75": 48,
+        "80:slot:0:75": 24,
+        "80:stack:0:75": 24
+      }
+    },
+    "old-r3-v275": {
+      "cases": 720,
+      "deviations": 456,
+      "distribution": {
+        "78:constant:18:1": 24,
+        "78:constant:1:71": 24,
+        "78:direct:0:2": 24,
+        "78:reg:0:80": 48,
+        "78:stack:0:80": 24,
+        "79:constant:16:2": 48,
+        "79:constant:18:2": 24,
+        "79:constant:1:14": 48,
+        "79:indirect:0:21": 24,
+        "79:preinc:0:2": 24,
+        "79:reg:0:19": 48,
+        "79:slot:0:21": 24,
+        "80:constant:16:1": 48,
+        "80:constant:18:1": 48,
+        "80:constant:1:67": 72,
+        "80:direct:0:1": 24,
+        "80:indirect:0:75": 24,
+        "80:preinc:0:1": 24,
+        "80:reg:0:75": 48,
+        "80:slot:0:75": 24,
+        "80:stack:0:75": 24
+      }
+    }
+  },
+  "natural": {
+    "gcc-native-narrow-index-v61a": 16,
+    "gcc-pdp6-halfword-signed-pointer-v262": 16,
+    "gcc-pdp6-narrow-pointer-v260": 16
+  },
+  "negative_runs": 12,
+  "old_cc1_sha256": "dfe7116b37860c394727d50fe5361406ae7dd358f953c8858519ddf8dc52daae",
+  "old_length_deviations": 456,
+  "original_dynamic_context_not_yet_reviewed": 116,
+  "original_dynamic_context_queue": 121,
+  "original_dynamic_full_qualification_pending": true,
+  "original_dynamic_inventory_sha256": "7dcb4d48f0d09a0293ea63c8f4298cb4bc963ab977b5ea48cad9bb8a9944b8a2",
+  "original_lowering_roots_pending": 104,
+  "parent_sha256": "74538496f940aced7267cbc3343bcebe8d5f6f093fe651d6fb0599054bd6631b",
+  "positive_checks": 608,
+  "private_work": "/home/theseus/tmp/gcc-signed-storehi-v275.I4ngDAyt",
+  "qualification_complete": false,
+  "qualified_compiler_sha256": "05c90a3705e0bdbd63c1807b64fb9b0f06f4f0a4e0733fd4345a03333b971009",
+  "report_sha256": {
+    "exec-v275.json": "bc521cde43a878e31a6aa7a55137d86a0961082be32e9080879d63a91bf59047",
+    "gcc-native-narrow-index-v61a-v275.json": "f3f6f524532a952677c26873e333368693ee79d072d03f1d2140dbfe841d98e8",
+    "gcc-pdp6-halfword-signed-pointer-v262-v275.json": "77fe9be02e800b03b5ef16a0a0ced279038d60ce8f55ea12f90e8ae0c48485db",
+    "gcc-pdp6-narrow-pointer-v260-v275.json": "55c041e69ca96fcd9c7b8cf72356b8df01b07e3fe2832b7e0f75ed452b6147c6",
+    "new-v275.json": "6b67cf6222341a59a0c76d7fafbac7cedeb16fe0b8ab85b08ce6f710ec54c414",
+    "old-r3-v275.json": "f95f30ddd7f1551a1a8ca2a737c7af627079a2b369756545ab110e891aa7ce63"
+  },
+  "retained_guest_runs": 96,
+  "retained_md_sha256": "9c01455fa9c182d9d54ccd0babef168b28a060cd13d94387d16d43e0250a008a",
+  "retained_profile_states": 64,
+  "schema": "gcc-pdp6-signed-storehi-bounded-v275",
+  "script_sha256": "66a73444aedf40b5af84632563e5cfe2f6189d6c6a995370f886fdefba0f2f6a",
+  "scripts_sha256": {
+    "test-gcc-pdp6-signed-storehi-exec-v275.py": "9a49d8677f318f67880e724c8dd2af7df5fc16636a99496a964c496fb08c16ee",
+    "test-gcc-pdp6-signed-storehi-length-v275.py": "974162f4ca1017ac8d1439af8bf47f984e6064f12f4e4d16259744fa7206c5b2",
+    "test-gcc-pdp6-signed-storehi-natural-v275.py": "b8e7cc65c95e7f980b30042d62833c9d594f7ed336f34c4fc5c68eaa4a4840ab"
+  },
+  "semantic_groups_unreviewed": 197,
+  "source_complete": false,
+  "source_delta": {
+    "pdp10-gcc/gcc/config/pdp10/pdp10-protos.h": {
+      "new": "e9e2d826b49a667b5fdf1765d6ff9f39c2fec8d60036d8c18d5cda5725771d34",
+      "old": "b76ce8557daa5ffa60ccf3dd02551257dbc32202cdc3e077931b62a14b428a10"
+    },
+    "pdp10-gcc/gcc/config/pdp10/pdp10.c": {
+      "new": "848cdf0d2f5748aec0d2b26a62d156d0c8f3c3b7d9f3c534f1997aeeaafc134e",
+      "old": "2cb2d3ae257d8ccef584dddf708b2f6d239054b42a5a3208923d3262c06d55d8"
+    },
+    "pdp10-gcc/gcc/config/pdp10/pdp10.md": {
+      "new": "42e7e4dfb7299f6c4f073365624853f9b54aa1c4baae2bac38f47e7013891346",
+      "old": "e9481970270f589a125209449f29939f317313287d3b3a02ae3dd5c028894c75"
+    }
+  },
+  "strict_length_cases": 720
+}

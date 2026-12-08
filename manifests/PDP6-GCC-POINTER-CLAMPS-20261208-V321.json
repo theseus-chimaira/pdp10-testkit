@@ -1,0 +1,89 @@
+{
+  "cc1_sha256": "61203e355aae2fe34b1d137d675de0dc5370b1d20ac2b24f9f9d448330ba1c3d",
+  "control_parent_sha256": "f62a151c1d860255bfd2c7b823bf002ac95fad33a45c0bc4a5896b267d170f3b",
+  "cost_rebind_complete": false,
+  "default_length_deltas": 0,
+  "deployment_ready": false,
+  "dynamic_bounded_pass": 115,
+  "dynamic_failed_or_suspect": 6,
+  "dynamic_untested_in_bounded_ledger": 0,
+  "fresh_model_runs": 340,
+  "negative_guest_groups": 14,
+  "negative_model_runs": 28,
+  "obligations": [
+    {
+      "codes": [
+        363
+      ],
+      "id": "dynamic:define_insn:*ADJBP_noKL10up_const",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        418
+      ],
+      "id": "dynamic:define_insn:*combine_shift_left_right",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        420
+      ],
+      "id": "dynamic:define_insn:*combine_shift_right_left",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        613
+      ],
+      "id": "dynamic:define_peephole:822672bf64bc30ce",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        614
+      ],
+      "id": "dynamic:define_peephole:d175992184c6db6f",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        615
+      ],
+      "id": "dynamic:define_peephole:0069fa78efbfd322",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    },
+    {
+      "codes": [
+        616
+      ],
+      "id": "dynamic:define_peephole:d6aacaa97984fdd9",
+      "qualification_complete": false,
+      "state": "BOUNDED_PASS"
+    }
+  ],
+  "original_queue_sha256": "fba5125e214200571b6fa5b9208f1b1498a5586d337c3dbcecf41bb3b50d7c45",
+  "original_v300_run_complete": false,
+  "parent_sha256": "135647b6f4c0f2046ec9fa75bbb186094079457f541f26a18f2081bacd2df2a8",
+  "positive_checks": 5112,
+  "positive_guest_groups": 156,
+  "printer_cases": 312,
+  "private_work": "/home/theseus/tmp/gcc-pdp6-pointer-clamps-v321.o3mybNse",
+  "rejects": 144,
+  "removed_obsolete_files": 2715,
+  "reports": {
+    "pointers-r2-v321.json": "bf3a0610c6587f4a158a5a6b84e13060b09ebf4685611c9ec0386eaca70418f2"
+  },
+  "schema": "gcc-pdp6-pointer-clamps-v321",
+  "scope": "bounded canonical local pointer positions, signed constant count +/-2,7,19, tied/disjoint register and direct memory, raw positive IBP low30 carry vs negative Y-only adjustment; bounded nonoverflowing shift fusion; actual traditional peephole chain rewriting and guard rejections, signed clamp +/-1,0",
+  "scripts": {
+    "tools/test-gcc-pdp6-pointer-clamps-v321.py": "0e0d79045d28616eb1603d1091477cb807e313f8ee34c8bc003f1733fac908fe"
+  },
+  "source_complete": false
+}

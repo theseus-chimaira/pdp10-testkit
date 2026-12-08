@@ -1,0 +1,390 @@
+{
+  "cc1_sha256": "0ac281535306d0266b1d940b1095ac8d77cfb280c84da66d990bb01466cf66c1",
+  "completed_guests": 0,
+  "deployment_ready": false,
+  "errors": [
+    {
+      "cell": "base-71",
+      "error": "Command '['gdb', '-nx', '-batch', '-x', 'probe.gdb', PosixPath('/home/theseus/tmp/gcc-narrow-v262.PSYAFv9x/prefix-r3-v262/lib/gcc-lib/pdp10-dec-none/3.2/cc1')]' returned non-zero exit status 1."
+    },
+    {
+      "cell": "base-72",
+      "error": "Command '['gdb', '-nx', '-batch', '-x', 'probe.gdb', PosixPath('/home/theseus/tmp/gcc-narrow-v262.PSYAFv9x/prefix-r3-v262/lib/gcc-lib/pdp10-dec-none/3.2/cc1')]' returned non-zero exit status 1."
+    },
+    {
+      "cell": "pdp6-71",
+      "error": "Command '['gdb', '-nx', '-batch', '-x', 'probe.gdb', PosixPath('/home/theseus/tmp/gcc-narrow-v262.PSYAFv9x/prefix-r3-v262/lib/gcc-lib/pdp10-dec-none/3.2/cc1')]' returned non-zero exit status 1."
+    },
+    {
+      "cell": "pdp6-72",
+      "error": "Command '['gdb', '-nx', '-batch', '-x', 'probe.gdb', PosixPath('/home/theseus/tmp/gcc-narrow-v262.PSYAFv9x/prefix-r3-v262/lib/gcc-lib/pdp10-dec-none/3.2/cc1')]' returned non-zero exit status 1."
+    }
+  ],
+  "guests": [],
+  "observer": {
+    "adapter_sha256": "f2eb48c4ee8f1733701e7ec16fae99982dc65c485baa211c14a9cd2ad78136b7",
+    "generated_cpu_sha256": "bcf7ed9dca0f0e3804bbf55610d9f7842505fbe405a8147067c0119fceb7dc27",
+    "input_sha256": {
+      "daimos-tools/p10run-batch-v1.h": "b94bc969eec6fe60d626a6fe9612f83c31a454840c17a0cd4918e845f1b1095b",
+      "daimos-tools/pdp6-aap-batch-v1.c": "1972feb7e0e3aa9881e4378f9b15130d1a1e22302ef0221097df49e2227fc57a",
+      "pdp6/emu/apr.c": "9515d0821e00ff2fc5ec560a915db1bfc729dbceadffe60a24a554f164d839c3",
+      "pdp6/emu/args.h": "541b16637e023858fb264f5a561735ebe5b0d6cc8b8a3a4811dbe932458ecfc1",
+      "pdp6/emu/mem.c": "33ef439288ea69d022ca069ddf999787374a0e379fb4b5e155442e0e9df2a948",
+      "pdp6/emu/mmregs.h": "6802e6f9a0634c6de8f931cc001b8ac466885e8f5f08665734a1861afd3b8815",
+      "pdp6/emu/pdp6.h": "c25197307c0e442d4a769c7346e8975f87435fc5cb56303f34731b87972101ef",
+      "pdp6/emu/threading.c": "6e0c6878adaac44554f9594ed1eea4575afc77ab6bb1d2b7f451c3a6c7c7f423",
+      "pdp6/emu/threading.h": "6bd14e5458da579f4127f05c3eda3f7c3c6439138556818fead019061fa694fd",
+      "pdp6/emu/util.h": "3554c5c43e26b5b8cc38f957f32e75b0aadaa5cf624ad14e3532b644879378d5",
+      "pdp6/tools/args.h": "fe8dfa4c73425d1785cd6fa61362b1260c24e9d6010f14d89710889bfb2d2e11",
+      "pdp6/tools/pdp6bin.h": "a8d4f42e1cdd4f505122eb087b732d4fbeb882e62f8fdcea98b61c110ee05dbc",
+      "pdp6/tools/pdp6common.c": "eaf1eb21f752bb3a508678dfa234bf2e599aa380a6ed333a54a839bfe4f8eab0",
+      "pdp6/tools/pdp6common.h": "d5c6ccbabfd8e0285f11ce8d0e5568ddc1595a0cd9814edf9a3b6ab3b10ae4a2"
+    },
+    "model_id": "4d441cfa52f8dcafc6c47b8948b61b639a22c822c240eb702216a1bcf962ab26",
+    "observer_sha256": "49ad2610b539d8a27a91cd84a18648a4f1a3bec517035b6668030b8fecd33b28"
+  },
+  "parent_sha256": "a128524325bcd4b095853590a9c7b711cf634efb98832c52a3d557de60651986",
+  "planned_guests": 0,
+  "profiles": [],
+  "rows": [
+    {
+      "a": 1,
+      "code": 76,
+      "p": 4,
+      "shape": "reg",
+      "vol": 0
+    },
+    {
+      "a": 4,
+      "code": 76,
+      "p": 4,
+      "shape": "reg",
+      "vol": 0
+    },
+    {
+      "a": 0,
+      "code": 76,
+      "p": 4,
+      "shape": "reg",
+      "vol": 0
+    },
+    {
+      "a": 4,
+      "code": 76,
+      "p": 0,
+      "shape": "reg",
+      "vol": 0
+    },
+    {
+      "a": 0,
+      "code": 76,
+      "p": 0,
+      "shape": "reg",
+      "vol": 0
+    },
+    {
+      "a": 11,
+      "code": 76,
+      "p": 14,
+      "shape": "reg",
+      "vol": 0
+    },
+    {
+      "a": 14,
+      "code": 76,
+      "p": 11,
+      "shape": "reg",
+      "vol": 0
+    },
+    {
+      "a": 1,
+      "code": 76,
+      "p": 14,
+      "shape": "slot",
+      "vol": 0
+    },
+    {
+      "a": 14,
+      "code": 76,
+      "p": 14,
+      "shape": "slot",
+      "vol": 0
+    },
+    {
+      "a": 0,
+      "code": 76,
+      "p": 14,
+      "shape": "slot",
+      "vol": 0
+    },
+    {
+      "a": 4,
+      "code": 76,
+      "p": 4,
+      "shape": "slot",
+      "vol": 0
+    },
+    {
+      "a": 4,
+      "code": 76,
+      "p": 14,
+      "shape": "slot",
+      "vol": 0
+    },
+    {
+      "a": 1,
+      "code": 76,
+      "p": 4,
+      "shape": "reg",
+      "vol": 1
+    },
+    {
+      "a": 4,
+      "code": 76,
+      "p": 4,
+      "shape": "reg",
+      "vol": 1
+    },
+    {
+      "a": 0,
+      "code": 76,
+      "p": 4,
+      "shape": "reg",
+      "vol": 1
+    },
+    {
+      "a": 4,
+      "code": 76,
+      "p": 0,
+      "shape": "reg",
+      "vol": 1
+    },
+    {
+      "a": 0,
+      "code": 76,
+      "p": 0,
+      "shape": "reg",
+      "vol": 1
+    },
+    {
+      "a": 11,
+      "code": 76,
+      "p": 14,
+      "shape": "reg",
+      "vol": 1
+    },
+    {
+      "a": 14,
+      "code": 76,
+      "p": 11,
+      "shape": "reg",
+      "vol": 1
+    },
+    {
+      "a": 1,
+      "code": 76,
+      "p": 14,
+      "shape": "slot",
+      "vol": 1
+    },
+    {
+      "a": 14,
+      "code": 76,
+      "p": 14,
+      "shape": "slot",
+      "vol": 1
+    },
+    {
+      "a": 0,
+      "code": 76,
+      "p": 14,
+      "shape": "slot",
+      "vol": 1
+    },
+    {
+      "a": 4,
+      "code": 76,
+      "p": 4,
+      "shape": "slot",
+      "vol": 1
+    },
+    {
+      "a": 4,
+      "code": 76,
+      "p": 14,
+      "shape": "slot",
+      "vol": 1
+    },
+    {
+      "a": 1,
+      "code": 77,
+      "p": 4,
+      "shape": "reg",
+      "vol": 0
+    },
+    {
+      "a": 4,
+      "code": 77,
+      "p": 4,
+      "shape": "reg",
+      "vol": 0
+    },
+    {
+      "a": 0,
+      "code": 77,
+      "p": 4,
+      "shape": "reg",
+      "vol": 0
+    },
+    {
+      "a": 4,
+      "code": 77,
+      "p": 0,
+      "shape": "reg",
+      "vol": 0
+    },
+    {
+      "a": 0,
+      "code": 77,
+      "p": 0,
+      "shape": "reg",
+      "vol": 0
+    },
+    {
+      "a": 11,
+      "code": 77,
+      "p": 14,
+      "shape": "reg",
+      "vol": 0
+    },
+    {
+      "a": 14,
+      "code": 77,
+      "p": 11,
+      "shape": "reg",
+      "vol": 0
+    },
+    {
+      "a": 1,
+      "code": 77,
+      "p": 14,
+      "shape": "slot",
+      "vol": 0
+    },
+    {
+      "a": 14,
+      "code": 77,
+      "p": 14,
+      "shape": "slot",
+      "vol": 0
+    },
+    {
+      "a": 0,
+      "code": 77,
+      "p": 14,
+      "shape": "slot",
+      "vol": 0
+    },
+    {
+      "a": 4,
+      "code": 77,
+      "p": 4,
+      "shape": "slot",
+      "vol": 0
+    },
+    {
+      "a": 4,
+      "code": 77,
+      "p": 14,
+      "shape": "slot",
+      "vol": 0
+    },
+    {
+      "a": 1,
+      "code": 77,
+      "p": 4,
+      "shape": "reg",
+      "vol": 1
+    },
+    {
+      "a": 4,
+      "code": 77,
+      "p": 4,
+      "shape": "reg",
+      "vol": 1
+    },
+    {
+      "a": 0,
+      "code": 77,
+      "p": 4,
+      "shape": "reg",
+      "vol": 1
+    },
+    {
+      "a": 4,
+      "code": 77,
+      "p": 0,
+      "shape": "reg",
+      "vol": 1
+    },
+    {
+      "a": 0,
+      "code": 77,
+      "p": 0,
+      "shape": "reg",
+      "vol": 1
+    },
+    {
+      "a": 11,
+      "code": 77,
+      "p": 14,
+      "shape": "reg",
+      "vol": 1
+    },
+    {
+      "a": 14,
+      "code": 77,
+      "p": 11,
+      "shape": "reg",
+      "vol": 1
+    },
+    {
+      "a": 1,
+      "code": 77,
+      "p": 14,
+      "shape": "slot",
+      "vol": 1
+    },
+    {
+      "a": 14,
+      "code": 77,
+      "p": 14,
+      "shape": "slot",
+      "vol": 1
+    },
+    {
+      "a": 0,
+      "code": 77,
+      "p": 14,
+      "shape": "slot",
+      "vol": 1
+    },
+    {
+      "a": 4,
+      "code": 77,
+      "p": 4,
+      "shape": "slot",
+      "vol": 1
+    },
+    {
+      "a": 4,
+      "code": 77,
+      "p": 14,
+      "shape": "slot",
+      "vol": 1
+    }
+  ],
+  "schema": "gcc-pdp6-loadhi-context-v263",
+  "script_sha256": "61061dc10c4f8a7a6c23a5fda8b4b4a9bf7ceea2a8fc083c3a603119e420cefe",
+  "source_complete": false
+}

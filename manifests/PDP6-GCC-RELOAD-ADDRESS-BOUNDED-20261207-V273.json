@@ -1,0 +1,95 @@
+{
+  "build_objects": 170,
+  "candidate_prefix": "/home/theseus/tmp/gcc-reload-address-v273.ScYnhGWj/prefix-v273",
+  "cc1_sha256": "c4ceb60739b7cb309d9d3d13362259c7927cacd1916be34300f594373e76c93b",
+  "changed_build_objects": [
+    "reload.o"
+  ],
+  "compiled_table_rows": 625,
+  "current_shape_cases": 176,
+  "deployment_ready": false,
+  "domains": {
+    "exec-new-v273": {
+      "guest_runs": 20,
+      "negative_runs": 4,
+      "positive_checks": 1120,
+      "strict_cases": 160,
+      "wrong_cells": 0
+    },
+    "exec-old-v273": {
+      "guest_runs": 20,
+      "negative_runs": 4,
+      "positive_checks": 56,
+      "strict_cases": 16,
+      "wrong_cells": 4
+    },
+    "narrow-new-v273": {
+      "deviations": 0,
+      "shapes": 144
+    },
+    "narrow-old-v273": {
+      "deviations": 144,
+      "shapes": 144
+    },
+    "new-v273": {
+      "deviations": 0,
+      "shapes": 32
+    },
+    "old-v273": {
+      "deviations": 16,
+      "shapes": 32
+    }
+  },
+  "fresh_guest_runs": 20,
+  "generated": {
+    "insn-attrtab.c": "998a3565c9e1238665f05db81f07c3a0dfa99e7bfb4891308a23ed54dc478143",
+    "insn-emit.c": "c8c66af9ae102436de6d26a875512c82b61c1e55153dea8f3d62269b7172c610",
+    "insn-extract.c": "bc2c0296da5a321b9de2157c473d8d22f2488f036439314301fc0fa6ee8806cd",
+    "insn-opinit.c": "66db7f89660976ceaf095f8d7252accf672ef55f2ed5d43cad6152653cfb4da5",
+    "insn-output.c": "d4c1d49c786f5e7901097497faec32353f336efc324c90b747ea7c33c080937c",
+    "insn-peep.c": "8290027044cd5a92dde48fa1368e5374cf38b2483874641dcd7531b24923b8b6",
+    "insn-recog.c": "d31361d527ea13bd072fae501a478a9599dc6c8dc78024f89a41bc4ae5b520c5"
+  },
+  "natural_cells": 48,
+  "natural_reachability_of_failed_rtl_proven": false,
+  "negative_runs": 4,
+  "old_cc1_sha256": "335d5f99d485aae3ed60434d69b4d43ccc140bd074d058cf41a47ab2a0dc219c",
+  "old_shape_deviations": 160,
+  "old_wrong_result_cells": 4,
+  "other_subreg_consumers_pending": true,
+  "parent_sha256": "ed7cd7493fc85256be84ca4219750da3cc5205b701ff52dd11ff3b5cbc404c3b",
+  "positive_checks": 1120,
+  "private_work": "/home/theseus/tmp/gcc-reload-address-v273.ScYnhGWj",
+  "qualification_complete": false,
+  "qualified_compiler_sha256": "05c90a3705e0bdbd63c1807b64fb9b0f06f4f0a4e0733fd4345a03333b971009",
+  "report_sha256": {
+    "exec-new-v273.json": "af15750947a6ae444770f6806dd0c6b0c62d5e6394272b929ed6a011d2bb546e",
+    "exec-old-v273.json": "13319021bc9386c581ed433d157bff765702ee691b3e91b6bd81f83c14cfb876",
+    "gcc-pdp6-narrow-pointer-v260-v273.json": "d71431e5e18e1de2c83b24cd8f728477bb56c49cc2863d9dbbc782487c037c8a",
+    "gcc-pdp6-packed-wide-field-v203-v273.json": "58bcd1c7157d437538299f789f27647c0f04c1d8d39697c134e3f49a290dd131",
+    "gcc-pdp6-subreg-fields-v264-v273.json": "69bd69ede706ca6fc79b92bd33342973420d4f6c543b9b52e36b16a9b171f1c5",
+    "narrow-new-v273.json": "d1f9145dddb7613992e5971e2eadfbdf3e7801ce7ad6820235671e1a780100ed",
+    "narrow-old-v273.json": "6a12168897fffd45cf9332fef58eb59a7b50e5c27fbfde5ae29f776f5e243e5b",
+    "new-v273.json": "bffe82007502e7dff552b31d6f754bfeee4bc1a339e0fcf80c526ac2638419c5",
+    "old-v273.json": "7648385143983cb83325be332246e51f01d5a6f6842398172639db84dc57a6a7"
+  },
+  "retained_guest_runs": 96,
+  "retained_md_sha256": "9c01455fa9c182d9d54ccd0babef168b28a060cd13d94387d16d43e0250a008a",
+  "retained_profile_states": 64,
+  "schema": "gcc-pdp6-reload-address-bounded-v273",
+  "script_sha256": "ca9370aa04b24c6dffb3b22039cebfd531b2451ba1248de5064fa509f979d8d7",
+  "scripts_sha256": {
+    "test-gcc-pdp6-reload-address-exec-v273.py": "7f1ae9253887918f6b8f98ce3855c94ece84d605dc6b8733a0623e17d01f894c",
+    "test-gcc-pdp6-reload-address-natural-v273.py": "7147ce67c43e78b5c808da6f5657229578168ad26b90af37db7fd9a6db581fce",
+    "test-gcc-pdp6-reload-narrow-address-v273.py": "9eb65ef2dff547c3f738c0746dfc2836e157bf0199973a5a249e5ed1860fa769",
+    "test-gcc-pdp6-reload-word-address-v273.py": "4b54803ab2c2d27d9e6cb8b30a6600efb674cbc6e361b31f2dff42193e496571"
+  },
+  "source_complete": false,
+  "source_delta": {
+    "pdp10-gcc/gcc/reload.c": {
+      "new": "ef58b800da1336a77963ce4d9820cd4493e25150ff068ea982aa3ab69f025ac6",
+      "old": "72e5210d8a02999217c3ee01120c05ad01065d0a7b5250a0098204c6ab5d711b"
+    }
+  },
+  "strict_cases": 160
+}
