@@ -1,0 +1,185 @@
+{
+  "alias_clean_log_sha256": "df0db5b59aabe3b0cade45455d7b7d44cf4dbbef7e9a22e261a88f4b18533e82",
+  "alias_postinstall_log_sha256": "b2bd45de33f46b2d41267f714a9e06250c9c6ee6ade63f6ccdda74ccf9df24e7",
+  "backup": "/home/theseus/tmp/gcc-phase-g-reload-repair-v483.I8GulIQh/promotion-v494/cc1-before-v494",
+  "clean_fresh_model_runs": 88,
+  "clean_host_cases": 1336,
+  "clean_positive_guest_checks": 9264,
+  "compiler_sha256": "85ca282cf72c0f0b3c4f6e7b41f220090bb3a046111a4216bcce172c0cf81dd5",
+  "corpus": {
+    "exact_target_objects": 1386,
+    "path": "/home/theseus/tmp/gcc-phase-g-reload-repair-v483.I8GulIQh/corpus-v492/results.jsonl",
+    "retained_packed_runs": 32,
+    "script": "audit-gcc-pdp6-reload-corpus-v492.py",
+    "script_sha256": "f6c0139b1b5943995e0a4e074218fc5ac79a2ffc4f7cfda0d9aacd607dc57d10",
+    "sha256": "0460a41519806502585e9d7dd78621d8ff22b47386831faf19a6967768627951"
+  },
+  "full_phase_g_complete": false,
+  "generated_sha256": {
+    "insn-attr.h": "ff4165f4a5fab210af808e4568afdb3ade330710ef0a06735b6e3ea440b39fd3",
+    "insn-attrtab.c": "494013a8649ac65924362a6fc010cd6e435899fa6779a3f4934af8443dd8a849",
+    "insn-codes.h": "c69fc0c0e6f824779f4d7a16c50c75be977b2f09a3b071cfb1c51f7d4652e5e2",
+    "insn-constants.h": "728b98b8446ed90e09082d8fc85ee861937cea01e0e352f252dfcd523608d1b1",
+    "insn-emit.c": "5a0cbc0b2da2fd76b78ae007a237cb0622de1d0a31b87c5a3f7199b0ff286053",
+    "insn-extract.c": "82013700c0491e11612c9fb17ccc577c0ea38b14bf253f656bfcbf2344bbe166",
+    "insn-flags.h": "348db58ffdc5e18ea3191f9102f7091801500a0bbc94e73c7ef3948348867745",
+    "insn-opinit.c": "66db7f89660976ceaf095f8d7252accf672ef55f2ed5d43cad6152653cfb4da5",
+    "insn-output.c": "d5e6c3bb846ad6375800411a8487d2424bfedd40ede5bb9e3df0cae50a2a7047",
+    "insn-peep.c": "8290027044cd5a92dde48fa1368e5374cf38b2483874641dcd7531b24923b8b6",
+    "insn-recog.c": "00463ca36d64cb2b76d8455152517c5ef034b89020b0ac22a1e47854d1693b49"
+  },
+  "installed": true,
+  "installed_files": {
+    "bin/pdp10-dec-none-gcc": "fdd5bd63186db75aff544361f0984187d11db398b504cba77fe3edfe636ff39d",
+    "lib/gcc-lib/pdp10-dec-none/3.2/cc1": "85ca282cf72c0f0b3c4f6e7b41f220090bb3a046111a4216bcce172c0cf81dd5",
+    "lib/gcc-lib/pdp10-dec-none/3.2/collect2": "6a25463a9c3648e63b636ae3a9f09d55bcfd780119bb28fbeea19e2fd2ae477b",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/kcc-libc-memcmp-v2.s": "0e2d94d795b0e1204ef8eefc6b43182bfcd8252b788a0bcdf3c6d818cdfa197c",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/kcc-libc-memcpy-v1.s": "8cdde717372db10c331b9f84601231ab28031d8fa86448ea9e9dc0c6289d8e9c",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/kcc-libc-memmove-v1.s": "59e16d7be3b4fb4481e1370ea07efbf010d4b52c7fdd63859ac019efc010afd5",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/kcc-libc-memset-v1.s": "68182a56f59bfc8d52db50511985b90ee4f783ec44a7c5481183cadfb6099479",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10c-v2.a": "26f580699b5daefbe50860a5ab82fdf9873f2a1e02d901ecec5aff51b504e0fa",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10ctype-c-locale-v1.a": "790b064ecef6857d98c9a30b326c638af839b70931b19fc603fbe9b10aee99a3",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10fp36-pdp6-v1.a": "de4aa2f79db32c5c95747a658c2f4d6366e69efbb626b0f2ff3b21f847e2e7b2",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10fp36-signed-df-pdp6-v1.a": "fad2b3371567a2dde082bfbe2227220cd183ec9322eef6eaba763efd5f252b73",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10heap-arena-v1.a": "1d45e90f2aefe75028392832d6ee10442b84c4b6cbf50f801ff21af6311622c8",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10math-v1.a": "fb6ed679d077d5d730d9bbaaff4162511ffa7625e4a2d06c802082a0a86d34a7",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10stdio-daimos-v1.a": "9e3b09507d05a3c7922faae96a4fabf298a667985be22af23f9bae2a16511ce3",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10stdio-v1.a": "7723bd42ccfcc7712514514aba771c6decde0cc9b5ba122ee8d176efb56c4cdf",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10stdio-v2.a": "0b831f9f2fc73bd9d9209241e9dfe79b1cd6655ef6796dad06a674f812020689",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10stdio-v3.a": "b290ba235312b036f26260eb60600696a9474103d9d4a8a1e1a2942e1b0c0bc6",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/p10bytes-v2.s": "df99d0548d190f84810cd6c8a76c0d57a6533248903edbfd56591cc683362593",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/p10heap-arena-v1.s": "543067a48933505f272fc3cc4182d834cdc9175684cfe2d2a49ffab9bc7b2010",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/p10stdio-format-v1.s": "572cba1e62fa0f54e943cde264794256dc88fd695c67c52159edf7ebec3c1895",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/p10stdio-format-v2.s": "ec550982a76761ce34839d15dd5d81c5952b931cb39e02088f5e5a322f96fc9f",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/p10stdio-format-v3.s": "3847e510bbbd0f4a738b2a98d7809808fee8fb57fad6956b9fbe378226b27aed",
+    "lib/gcc-lib/pdp10-dec-none/3.2/include/float.h": "dd4e243cf4164aee8e22149e74da72ea132426f6b8f6fdde9cb3e17f3a814da4",
+    "lib/gcc-lib/pdp10-dec-none/3.2/libgcc.a": "f1b37aa44fbabb6b099275252f5f669cb601a66fa63a3e6a1dea4d48fc078527",
+    "lib/gcc-lib/pdp10-dec-none/3.2/pdp6/libgcc.a": "2b04b3b2dd19b46ce6565d5ab870744f664f85793f5e9007eca7258ab9ceda6a",
+    "lib/gcc-lib/pdp10-dec-none/3.2/pdp6/raw72/libgcc.a": "1a260ffdb9b3d60f3d452f7a76dd9b7fa8d1dfd4108e7ee1da6264e17d5ea28b",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10c-v2.a": "c17495e244ca670a7dd651c7b3a6cec4e2ee9629ea7787466f994357e49f8d5a",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10heap-arena-v1.a": "0156b7e604609f666ac2b90ec1dd88464e6fea0f055ddcd42061c09b63be6aa4",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10math-v1.a": "0d2b51f483f629e3ec525530c7a3014fc38cc358676346c506fad5bedf62eb23",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10stdio-v1.a": "ff071c7dca2da34c89e628b5ff64f271d20813e14cb2ec38d7c5ac0827c9b64c",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10stdio-v2.a": "d175e361dff47826ba1d3edc95894fb8c7903e8141e68bafb526ca5492f694b6",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10stdio-v3.a": "3847777263243c98bbd1aa135be1ef14581274edf2fcebdbbc351da8e1e6472f",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/p10heap-arena-v1.s": "7931db1955c906b265fe513c1711c86cc4631aa3653362d44c01df09e1e44264",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/p10stdio-format-v1.s": "d9ac0d7ffba62c7e61f7ca181113f314b0d96e37212764b13c1cf76cc35d740b",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/p10stdio-format-v2.s": "26f056807320e926cb093376a0e49c49d3c059e32eca9cbadf7a2ff8cb77e319",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/p10stdio-format-v3.s": "c637c0a79885be2b80683f90bd6b0c5904157e729a2a099f61eb7c776ab6c3f5",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/libgcc.a": "35a907ef88d82621f6c3f8c1df6eba5732bd41704b95babf4968f20429ae02ca",
+    "lib/gcc-lib/pdp10-dec-none/3.2/specs": "dcc34f53530e2584bf33b0ddacb6efa5590fdcb5b6220c1b324174e644570453",
+    "lib/gcc-lib/pdp10-dec-none/3.2/tradcpp0": "af24176cbe3a628a7145010eab7792906282899b51719367fbfb42f12e1b2f8e",
+    "lib/kcc/freestanding/kcc-libc-memcmp-v2.s": "0e2d94d795b0e1204ef8eefc6b43182bfcd8252b788a0bcdf3c6d818cdfa197c",
+    "lib/kcc/freestanding/kcc-libc-memcpy-v1.s": "8cdde717372db10c331b9f84601231ab28031d8fa86448ea9e9dc0c6289d8e9c",
+    "lib/kcc/freestanding/kcc-libc-memmove-v1.s": "59e16d7be3b4fb4481e1370ea07efbf010d4b52c7fdd63859ac019efc010afd5",
+    "lib/kcc/freestanding/kcc-libc-memset-v1.s": "68182a56f59bfc8d52db50511985b90ee4f783ec44a7c5481183cadfb6099479",
+    "lib/kcc/freestanding/libp10c-v2.a": "26f580699b5daefbe50860a5ab82fdf9873f2a1e02d901ecec5aff51b504e0fa",
+    "lib/kcc/freestanding/libp10heap-arena-v1.a": "1d45e90f2aefe75028392832d6ee10442b84c4b6cbf50f801ff21af6311622c8",
+    "lib/kcc/freestanding/p10bytes-v2.s": "df99d0548d190f84810cd6c8a76c0d57a6533248903edbfd56591cc683362593",
+    "lib/kcc/freestanding/p10heap-arena-v1.s": "543067a48933505f272fc3cc4182d834cdc9175684cfe2d2a49ffab9bc7b2010",
+    "lib/libc.a": "cdaf55d0f37b58677cf7190b2bb0fbffb90ac1bd3fb66fbc1fbf3b04ea3d0b5d"
+  },
+  "original_defect_traces": {
+    "reload-v481.log": {
+      "path": "/home/theseus/tmp/gcc-phase-g-reload-units-v481.fIazdIcx/reload-v481.log",
+      "sha256": "1c425e0013efbd5488d29bca30db51aca75374b2f9095d92be9b4ed6e9780f8d"
+    },
+    "spill-wide-v482.log": {
+      "path": "/home/theseus/tmp/gcc-phase-g-reload-units-v481.fIazdIcx/spill-wide-v482.log",
+      "sha256": "57e3533ed50c8324f3f5e813081fb31290635c3a3fb78d3c4e3f80bc7a31046b"
+    },
+    "trace.log": {
+      "path": "/home/theseus/tmp/gcc-phase-g-reload-units-v481.fIazdIcx/trace.log",
+      "sha256": "8a4d4af481e3af6f2069373938b75e8eb8378f8e6d259ffdcfefd55321733ae7"
+    }
+  },
+  "parent": {
+    "PDP6-GCC-PHASE-G-ALIAS-LOWPART-20261209-V480.json": "bfabf1d422c8b2b40a3400470f62506bff276e5809ec488d16809942af2c2d24"
+  },
+  "postinstall_model_runs": 32,
+  "previous_compiler_sha256": "ea61988580308912054b85bfd212d20f90c61d153d762d85f98c5c151a161b4a",
+  "private_pressure_checks": 6272,
+  "private_pressure_model_runs": 32,
+  "private_relink_sha256": "005b5984160158e74ade98b3c0ba46f535043e1494fac414c622b7b65b8798aa",
+  "push_log_sha256": "44a0e70b9719a85a30eba7694faebecd23247ea200ccf33ee54440cea110c247",
+  "pushed": true,
+  "release_ready": false,
+  "remote_branch": "refs/heads/master",
+  "reports": {
+    "fixup-clean-v492": {
+      "compiler_sha256": "85ca282cf72c0f0b3c4f6e7b41f220090bb3a046111a4216bcce172c0cf81dd5",
+      "path": "/home/theseus/tmp/gcc-phase-g-reload-repair-v483.I8GulIQh/fixup-clean-v492.json",
+      "script": "test-gcc-pdp6-fixup-subreg-guest-v487.py",
+      "script_sha256": "550779c1e9ccf1ddbaef08f72fe5f89747d60913b5ad717ab10c85aa879f0221",
+      "sha256": "133c5bba4ba880f17e7c9a7c7b405342fb8edf657f490e1c7fcff75aa7dc534c"
+    },
+    "fixup-guest-v487": {
+      "compiler_sha256": "005b5984160158e74ade98b3c0ba46f535043e1494fac414c622b7b65b8798aa",
+      "path": "/home/theseus/tmp/gcc-phase-g-reload-repair-v483.I8GulIQh/fixup-guest-v487.json",
+      "script": "test-gcc-pdp6-fixup-subreg-guest-v487.py",
+      "script_sha256": "550779c1e9ccf1ddbaef08f72fe5f89747d60913b5ad717ab10c85aa879f0221",
+      "sha256": "6aed3f8a55c648c1ef8da1038ba9a4a07c223497b0b1a758e5c190919ee755b8"
+    },
+    "host-clean-v492": {
+      "compiler_sha256": "85ca282cf72c0f0b3c4f6e7b41f220090bb3a046111a4216bcce172c0cf81dd5",
+      "path": "/home/theseus/tmp/gcc-phase-g-reload-repair-v483.I8GulIQh/host-clean-v492.json",
+      "script": "test-gcc-pdp6-reload-units-v491.py",
+      "script_sha256": "aaa8b6acbb646173cab8aada2d458c270702a8fe200ef3d452932766c878d393",
+      "sha256": "a99919f3866725c12625b849774c4907775118aa937e8b67b538ff33cb60c3e2"
+    },
+    "host-v491": {
+      "compiler_sha256": "005b5984160158e74ade98b3c0ba46f535043e1494fac414c622b7b65b8798aa",
+      "path": "/home/theseus/tmp/gcc-phase-g-reload-repair-v483.I8GulIQh/host-v491.json",
+      "script": "test-gcc-pdp6-reload-units-v491.py",
+      "script_sha256": "aaa8b6acbb646173cab8aada2d458c270702a8fe200ef3d452932766c878d393",
+      "sha256": "0299c2ecc24cacbc765761d42aa22dd83d5c23c7c236dc0083d6d646d1cb430d"
+    },
+    "lowpart-clean-v492": {
+      "compiler_sha256": "85ca282cf72c0f0b3c4f6e7b41f220090bb3a046111a4216bcce172c0cf81dd5",
+      "path": "/home/theseus/tmp/gcc-phase-g-reload-repair-v483.I8GulIQh/lowpart-clean-v492.json",
+      "script": "test-gcc-pdp6-lowpart-units-v473.py",
+      "script_sha256": "ee4a4c3bfe4903f84546b0b79bda7f2266f5ad31cbdb0c2a65c0b06b659801f2",
+      "sha256": "e71be6a04eeb2a7eb5c1c356b7be32031334ec5c7b8169bd2ef2f7a9b8b174c1"
+    },
+    "lowpart-guest-clean-v492": {
+      "compiler_sha256": "85ca282cf72c0f0b3c4f6e7b41f220090bb3a046111a4216bcce172c0cf81dd5",
+      "path": "/home/theseus/tmp/gcc-phase-g-reload-repair-v483.I8GulIQh/lowpart-guest-clean-v492.json",
+      "script": "test-gcc-pdp6-lowpart-guest-v477.py",
+      "script_sha256": "c6df91f387d18256561bfcc67556bcfa8e7ce9b7d93bce05a367812c54cce792",
+      "sha256": "40d629decd8eef1258b3c7038a6e603bb519522f7e87d4c94cac5fdefc968f08"
+    },
+    "pressure-v488": {
+      "compiler_sha256": "005b5984160158e74ade98b3c0ba46f535043e1494fac414c622b7b65b8798aa",
+      "path": "/home/theseus/tmp/gcc-phase-g-reload-repair-v483.I8GulIQh/pressure-v488.json",
+      "script": "test-gcc-pdp6-subreg-pressure-v488.py",
+      "script_sha256": "72242eb35f5523bdb03c25a25c4e921540819f4f897eee4660259655757023c9",
+      "sha256": "e309d673a4a9b49d002c05c4190a29565bacc13dccacdf51c884aa59be196fb9"
+    },
+    "rebind-v493": {
+      "compiler_sha256": "85ca282cf72c0f0b3c4f6e7b41f220090bb3a046111a4216bcce172c0cf81dd5",
+      "path": "/home/theseus/tmp/gcc-phase-g-reload-repair-v483.I8GulIQh/rebind-v493.json",
+      "script": "audit-gcc-pdp6-reload-rebind-v493.py",
+      "script_sha256": "51fa628e76fa09f156ff644ba3809b4fb1df193cb83c9e0ab96cb948245747ee",
+      "sha256": "5accd27d6d53c3e5d5a3ab25ea9edd48748421cea1fb4fa669ef90fc21476cfb"
+    }
+  },
+  "schema": "gcc-pdp6-phase-g-reload-promotion-v494",
+  "scope": "confirmed lowpart/fixup/eliminate/spill-slot unit defects repaired; not final G5/G6/G7 acceptance",
+  "source_commit": "5c706d2ccbffec9c92a7ae10364e445cc937263b",
+  "source_complete": false,
+  "source_patch": {
+    "path": "/home/theseus/tmp/gcc-phase-g-reload-repair-v483.I8GulIQh/source-v489.patch",
+    "sha256": "0137850b105e132cb9f9d9bf7de9187089f48e051835d7824ce884ed5d27737d"
+  },
+  "source_sha256": {
+    "gcc/combine.c": "6864459057e17077132e7efe01ef9252d2bdbded7cdb49c0aaaedac3367e6a45",
+    "gcc/cse.c": "f85107e8f307518af141ddb59f10dd112e1043a5e9f9b509663556cdfe684080",
+    "gcc/emit-rtl.c": "acf186df5907aff8d34d15bc25f5e5306e38910d3e467c6aba3688b9f0ffe2f5",
+    "gcc/function.c": "14870ad04953cb0a128d27a7057826f764f259931a201d61d9c723115c806219",
+    "gcc/reload.c": "817cb99951a0c7b87767851f2430543b8971ad5165a58f6be7eef17637e17346",
+    "gcc/reload1.c": "3090ca1d0d80a0a837203f431c88d0dc318086880037872b92d786fedcb5ba26",
+    "gcc/rtl.h": "717101ac4681a7622d620faf1ae7aacc42c8743fa6aa4f1605596354bb872134",
+    "gcc/simplify-rtx.c": "d1420d3f8e2b81293a874ae346b48f8e1bf675980681e963e7bcae6d7c1eeccc"
+  },
+  "work": "/home/theseus/tmp/gcc-phase-g-reload-repair-v483.I8GulIQh"
+}

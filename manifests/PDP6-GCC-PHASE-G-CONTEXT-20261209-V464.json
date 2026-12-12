@@ -1,0 +1,86 @@
+{
+  "byte_contexts": 696,
+  "byte_model_runs": 288,
+  "byte_negative_model_runs": 32,
+  "byte_positive_checks": 13056,
+  "byte_profiles": 4,
+  "compiler_sha256": "a29a058cd279d1f4922ec9b9fb6bfb11fcd248238c0552dcaebc0ed65bf6656f",
+  "div_retirement_rebound_profiles": 4,
+  "dynamic_cases": 5104,
+  "dynamic_context_alternatives": 34,
+  "dynamic_context_counts": {
+    "ELISION_OBSERVED": 672,
+    "PRINTER_OBSERVED": 4432,
+    "REJECTED": 80
+  },
+  "dynamic_guest_contexts": 844,
+  "dynamic_profiles": 48,
+  "dynamic_rejects": 80,
+  "dynamic_retained_model_runs": 136,
+  "dynamic_retained_negative_model_runs": 28,
+  "dynamic_retained_positive_checks": 4164,
+  "exact_static_profiles": 82,
+  "forced_retired_cases": 556,
+  "full_context_complete": false,
+  "full_phase_g_complete": false,
+  "original_lowering_reached": 104,
+  "original_obligations": 508,
+  "parents": {
+    "PDP6-GCC-PHASE-G-CURRENT-EVIDENCE-20261209-V457.json": "65f46933251d3bd965f43c499a1117f846dc8793d7d4033dffd4fd8b524571ce",
+    "PDP6-GCC-PHASE-G-SYSTEM-COMPILER-20261209-V444.json": "b6052a50b3bd93cabbaa0b232597a3cce759659b5ace202771ed7110978f6042"
+  },
+  "pdp6_lowering_reached": 103,
+  "release_ready": false,
+  "reports": {
+    "acceptance-v463": {
+      "path": "/home/theseus/tmp/gcc-phase-g-context-v458.HFT14K6q/acceptance-v463.json",
+      "script": "audit-gcc-pdp6-context-joins-v463.py",
+      "script_sha256": "ff74256d840724325883b2313c1de2dd15d227fc20c4472d3ecb15c3c419b641",
+      "sha256": "a2d2ac407c1f86e5b59e4b46969d09f123cfc98a213ad6a4e82e4ff89c7fddae"
+    },
+    "byte-v462": {
+      "path": "/home/theseus/tmp/gcc-phase-g-context-v458.HFT14K6q/byte-v462.json",
+      "script": "test-gcc-pdp6-byte-context-v462.py",
+      "script_sha256": "3dfdc9b3101bbbea4d1bb9a2487867043ea7c9629bfd8320d9fad10bf51e08f1",
+      "sha256": "9b492b956e34a5bc1339eba8386421a973e9007a399fc8f33fbe6ace9d17139f"
+    },
+    "dynamic-v459": {
+      "path": "/home/theseus/tmp/gcc-phase-g-context-v458.HFT14K6q/dynamic-v459.json",
+      "script": "audit-gcc-pdp6-dynamic-replay-v459.py",
+      "script_sha256": "2998eeaff346dd4696f427b32194d0c86d25cef7750a2bbe0043ae4397eff021",
+      "sha256": "52cdce1952c74318bbe622c44bf85aae38ae2fa904f75aad3c8d1a63e3aa6b0d"
+    },
+    "guests-v461": {
+      "path": "/home/theseus/tmp/gcc-phase-g-context-v458.HFT14K6q/guests-v461.json",
+      "script": "audit-gcc-pdp6-dynamic-guests-v461.py",
+      "script_sha256": "0c36b3c0eddc69719f106f34e98f416ac2c830aa905cbbd4904fe87bb1f93ca4",
+      "sha256": "8b2d5c70c743d9a79e556d5b977f9ec71a5454339ff78ef11bd2de59ece74a15"
+    },
+    "integer-v460": {
+      "path": "/home/theseus/tmp/gcc-phase-g-context-v458.HFT14K6q/integer-v460.json",
+      "script": "audit-gcc-pdp6-integer-rebind-v460.py",
+      "script_sha256": "0bbfcf725cc158f16a450e3ee6c448bf2ce1df8427002eb0feb3ec2545ff6686",
+      "sha256": "2ed62e141846fec4acbb4b3046839a5ce5f796b4711d90d690044d1bc3bb3c35"
+    },
+    "static-v458": {
+      "path": "/home/theseus/tmp/gcc-phase-g-context-v458.HFT14K6q/static-v458.json",
+      "script": "audit-gcc-pdp6-static-replay-v458.py",
+      "script_sha256": "62df55d2ed6cb8e9ea820de41458b2d3c671da66b4db9282ed87191b74ce5055",
+      "sha256": "65ebec06563691ee9bd92381dad88c3a9d5c64adc1f14ccc2edd5b366632a1f0"
+    }
+  },
+  "schema": "gcc-pdp6-phase-g-context-v464",
+  "scope": "current bounded static and dynamic observations; 696 byte contexts freshly executed; remaining individual timing/request and semantic joins open",
+  "source_commit": "f268c7a277750d5d088bd3b58afc1484a530913b",
+  "source_complete": false,
+  "static_div_rejections": 24,
+  "static_path_dispositions": {
+    "bounded_current_observation": 440,
+    "retired_DIV_negative": 1,
+    "retired_guard": 4,
+    "source_disposition": 5
+  },
+  "static_profiles": 86,
+  "static_successful_profile_records": 40408,
+  "work": "/home/theseus/tmp/gcc-phase-g-context-v458.HFT14K6q"
+}

@@ -1,0 +1,335 @@
+{
+  "candidate": {
+    "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/regmove-byte-leaf-v2130/cc1",
+    "sha256": "160d3797d3f6e1bff0e4e5ea4fa9084b42a85b528c0a2c6b1111417bd33f323e"
+  },
+  "g": {
+    "assembly_exact": 462,
+    "reference_report": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/extra-v2119/results.jsonl",
+      "sha256": "34171831f3b2447dba32b42ef6b2038370a442297c82d388cdaaf5f4f411bf04"
+    },
+    "report": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/extra-v2133/results.jsonl",
+      "sha256": "e502126fc5d013d2b95f284912f0af8a9407841c92fda185a724e78b125979bd"
+    }
+  },
+  "h": {
+    "legacy": {
+      "absolute_losses": 0,
+      "changed_cells": [
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-qi-array-v1",
+          "delta_words_ticks_stack": [
+            -1,
+            -24045,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-qi-array-v1",
+          "delta_words_ticks_stack": [
+            -1,
+            -24045,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-qi-array-v1",
+          "delta_words_ticks_stack": [
+            -1,
+            -24045,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-qi-array-v1",
+          "delta_words_ticks_stack": [
+            -1,
+            -24045,
+            0
+          ]
+        }
+      ],
+      "counts": {
+        "EXACT": 552,
+        "PASS": 4,
+        "REUSED": 468
+      },
+      "delta_words_ticks_stack": [
+        -4,
+        -96180,
+        0
+      ],
+      "rank_gaps": {
+        "O1": 0,
+        "O2": 2961488432,
+        "Os": 0
+      },
+      "ranks": {
+        "O1_win": 256,
+        "O2_loss": 112,
+        "O2_tie": 20,
+        "O2_win": 124,
+        "Os_tie": 48,
+        "Os_win": 208
+      },
+      "reference_report": {
+        "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/matrix-v2118/report.json",
+        "sha256": "4e4a840083111376fb65f2032d602befc38ff5c455dda584e98e0aab28b664ee"
+      },
+      "report": {
+        "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/matrix-v2132/report.json",
+        "sha256": "1e5b7fd1de1b1e90bab4996541d5f91053b43d29c6156fee290b21865d836882"
+      }
+    },
+    "nofold": {
+      "absolute_losses": 0,
+      "changed_cells": [
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-qi-array-v1",
+          "delta_words_ticks_stack": [
+            -1,
+            -24045,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-qi-array-v1",
+          "delta_words_ticks_stack": [
+            -1,
+            -24045,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-qi-array-v1",
+          "delta_words_ticks_stack": [
+            -1,
+            -24045,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-qi-array-v1",
+          "delta_words_ticks_stack": [
+            -1,
+            -24045,
+            0
+          ]
+        }
+      ],
+      "counts": {
+        "EXACT": 552,
+        "REUSED": 472
+      },
+      "delta_words_ticks_stack": [
+        -4,
+        -96180,
+        0
+      ],
+      "rank_gaps": {
+        "O1": 0,
+        "O2": 2959976632,
+        "Os": 0
+      },
+      "ranks": {
+        "O1_win": 256,
+        "O2_loss": 112,
+        "O2_tie": 20,
+        "O2_win": 124,
+        "Os_tie": 46,
+        "Os_win": 210
+      },
+      "reference_report": {
+        "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/matrix-v2117/report.json",
+        "sha256": "d4da8dccd2649218c32c4118dd615d8bf70a6b2892bf4293b4897c4163bce008"
+      },
+      "report": {
+        "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/matrix-v2131/report.json",
+        "sha256": "63c53542102ad33a605990658d30502696cc9b169485cfa9a9214402fc9ec5b8"
+      }
+    }
+  },
+  "kcc": {
+    "report": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/kcc-asm-v2135.json",
+      "sha256": "7a641c931ca9c5774622e1189947746562ad9fe90cced9c00a0f0a488644e092"
+    },
+    "scope": "Existing V1826 textual mnemonic inventory rerun on candidate O1 and frozen KCC objects; not independent KCC compilation or timing equivalence",
+    "summary": {
+      "cells": 80,
+      "equal": 30,
+      "gcc_shorter": 784,
+      "kcc_shorter": 0,
+      "label_pairs": 814
+    }
+  },
+  "limits": [
+    "V2125 old GCC CONST_INT_P macro link failure corrected in V2127. V2127 shared exit layout changes52 objects with no metric gain; reject. V2128 three-save leaf -120/-16236641/0 but2 absolute timing losses and2 relative Os deficits; nonleaf neutral. V2129 broad byte guard4 native timing losses. V2130 leaf-only passes, four changed QI arrays.",
+    "Fresh independent KCC run, scalar-specific physical observations and clean release remain open. No live install change."
+  ],
+  "parent": {
+    "path": "manifests/PDP6-GCC-PHASE-H-SCALAR-MASK-NATIVE18-20261212-V2123.json",
+    "sha256": "77f3c208589b89414f0ecd03248e2465903ca362c9184b9e596aafaa38dba60e"
+  },
+  "patch": {
+    "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/regmove-byte-leaf-v2130.patch",
+    "sha256": "8c8216c767d53f9870780ddab34d35d3629b71cb5421f1f70c8363077a1ef9d7"
+  },
+  "physical": {
+    "previous_report": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/packed-observer-v2083/report.json",
+      "sha256": "98554858c3d8534ea8b2d4ea4390fdfb6e0bc3e51f3a0868cb106748e85a4996"
+    },
+    "scope": "V202/V203 exact object rebind; no fresh ordered scalar memory observation"
+  },
+  "policy": [
+    "For local Type166 O2, suppress regmove backward destructive add/restore when the sole immediate use is a native QI extension in a leaf function; retain all other transformations."
+  ],
+  "production_rebase": {
+    "control_and_candidate_outcomes": 16,
+    "frozen_prefix": "/home/theseus/tmp/gcc-bitfield-rebase-v1991.zdS8tI1R/prefix-v1454",
+    "historical_baseline_objects_exact": 1024,
+    "installed_nofold": {
+      "path": "/home/theseus/tmp/gcc-bitfield-rebase-v1991.zdS8tI1R/matrix-v1994/report.json",
+      "sha256": "1107e3da5237429a0fbff0a63cedf13b1f6eaece3f1bba9004957a3497d5c40e"
+    },
+    "installed_v375": {
+      "path": "/home/theseus/tmp/gcc-bitfield-rebase-v1991.zdS8tI1R/installed-v375/cc1",
+      "sha256": "be26e59121359055c6cd719bdd101de4354ca4dcd8e2bf5dae63a65091c85053"
+    },
+    "previous": {
+      "path": "manifests/PDP6-GCC-PHASE-H-PRODUCTION-20261211-V1454.json",
+      "sha256": "ab2ae469bedfffb22c1576e8fa4b02005df228a7151377613a360bb2628eac92"
+    },
+    "project_state": "/home/theseus/git/DAIMOS/PROJECT-STATE.MD",
+    "regression": {
+      "path": "/home/theseus/tmp/gcc-bitfield-rebase-v1991.zdS8tI1R/cam/v373.log",
+      "sha256": "012bd669845687f08f58aac567d340c2ad49b0cc2aea5702f03267ee8aa07ac0"
+    },
+    "release_commit": "cfd635ef",
+    "source_commit": "28a55998638b5a1aa818a7041022bae162b2077e",
+    "verified_bound_files": 48
+  },
+  "reports": {
+    "push3_leaf": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/push3-leaf-v2128/matrix-v2128/report.json",
+      "sha256": "6b6ee8d44bd15930f000952f23cffaea31d0eada64482521adf9ab64cba4636d"
+    },
+    "push3_nonleaf": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/push3-nonleaf-v2128/matrix-v2128/report.json",
+      "sha256": "464e9064a82c917d03b06ed8f84b2c4b1b825373058d662d3359f58a55fc2b4f"
+    },
+    "regmove_byte": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/regmove-byte-v2129/matrix-v2129/report.json",
+      "sha256": "17e172416a102bdca6404a11fba2c93f34876f78e271f9c0e2640a1ae2688313"
+    },
+    "regmove_byte_leaf": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/regmove-byte-leaf-v2130/matrix-v2130/report.json",
+      "sha256": "f49c34bd5bf9a5298452ab70da3f5446463bb72c72a23b94b6641b66445b72ce"
+    },
+    "shared_exit": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/shared-check-exit-v2127/matrix-v2127/report.json",
+      "sha256": "6fc53ce9aa11279a6f97e3b1013258426f2299adec6fd516e970363d2de596e3"
+    }
+  },
+  "schema": "gcc-phase-h-regmove-byte-leaf-v2136",
+  "selector": {
+    "defined_report": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/scalar-selector-v2121/report.json",
+      "sha256": "4424fa703ebefb6353d3ee4aeec1d72d88a7d808bbbe76cf285ac4407ccfe5bf"
+    },
+    "defined_runs": 64,
+    "scope": "existing V1593/V1594 oracles, both candidates, all levels, ABIs, arch and both emulators; no new verification scheme",
+    "wrap_checks": 30720,
+    "wrap_report": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/wrap-v2122/report.json",
+      "sha256": "e7fa3d28f55728dc09f0a7e7ffb621e643c6f7902e8ee9735ec47a88f293b94a"
+    },
+    "wrap_runs": 64
+  },
+  "source_files": {
+    "gcc/Makefile.in": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/Makefile.in",
+      "sha256": "3afa5e5c45d782b02d1564df580f3205e0d61148c34d38398fbe1d2fd22b8059"
+    },
+    "gcc/basic-block.h": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/basic-block.h",
+      "sha256": "2ecbefd261160ed76838cd5950ad59dd3873584d0d905ea6bd0e53cbe8414a21"
+    },
+    "gcc/bb-reorder.c": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/terminal-local-v2058/bb-reorder.c",
+      "sha256": "665e873aea52d347212a11d805d772fc1bbcdd16ae42538eaadcb412b8ab1f04"
+    },
+    "gcc/config/pdp10/pdp10-protos.h": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/config/pdp10/pdp10-protos.h",
+      "sha256": "bb88584252c6ac8ef5a943d7d148f772634f18f6b106f208a18ed80fb4360be7"
+    },
+    "gcc/config/pdp10/pdp10.c": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/native18-defer-v2115/pdp10.c",
+      "sha256": "6a038a444647d315c7010057923c6f0bcd6ce33673ed254e174d23dde17f6dff"
+    },
+    "gcc/config/pdp10/pdp10.h": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/config/pdp10/pdp10.h",
+      "sha256": "8a2b6347976639bd617e7828726a27257d40d82296eccccd07fb5593c5ce5be7"
+    },
+    "gcc/config/pdp10/pdp10.md": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/config/pdp10/pdp10.md",
+      "sha256": "e4573603bb0f9ed6490839e621d3624fe164e2ebdb5ab139a9a65ec7fe19a3bc"
+    },
+    "gcc/cse.c": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/cse.c",
+      "sha256": "7eb7c223a890b4414817f755b2b8b57448e767662267d337f45cab0a8e6ba89d"
+    },
+    "gcc/expmed.c": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/expmed.c",
+      "sha256": "3491a002ba29e054842496c483c66717c7dc01436fd08b8d73b058ff3c3bfec5"
+    },
+    "gcc/expr.c": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/scalar-mask-store-v2107/expr.c",
+      "sha256": "9259ed3efaf2c31f9ddcd73290ef5693cbfa680a25f2dce6bddc9f0c9ca73f0f"
+    },
+    "gcc/gcse.c": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/72/gcse.c",
+      "sha256": "4baff542828f2ada123471f759cfbe224590a1f254ff367e66964f1a2de217b4"
+    },
+    "gcc/global.c": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/global.c",
+      "sha256": "9780105a7beec037704597c26648668aa662cdf430003551e0c37d8ce08d7f34"
+    },
+    "gcc/local-alloc.c": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/local-alloc.c",
+      "sha256": "7c36c8f7e6a8f3f491bdfd65840a676bac202d20ea4cedc8d26e48987b63f148"
+    },
+    "gcc/loop.c": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/loop-shift-v2039/loop.c",
+      "sha256": "61104a31bb60860b4f8a38f25e28da2a9749696595ac3b8a18aa194f3be15b05"
+    },
+    "gcc/regmove.c": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/regmove-byte-leaf-v2130/regmove.c",
+      "sha256": "8c84a22bc6aa2cd06d70154e7929b3f6e3b3eee7f45534d4e38d5671e2a67aaf"
+    },
+    "gcc/reload1.c": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/reload1.c",
+      "sha256": "26b87bf0f65f5236d8ecc27c3a4592aaa428b4215cd5487dc0b86c59dc10052f"
+    },
+    "gcc/rtl.h": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/rtl.h",
+      "sha256": "90c410d70e8d23eebbdf0620fbf217bcd077708a5021074e9ebf617e2c496bef"
+    },
+    "gcc/toplev.c": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/toplev.c",
+      "sha256": "3e9b9be5cae39fe709107aad08c93247b4c071e23fcee4df63c155be20a71fbd"
+    }
+  },
+  "source_root": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012",
+  "status": "Private scoped candidate; H1024 both modes; G462 exact; V373 PASS; O1 and Os rank closed; O2 rank112 open",
+  "testkit_files": {
+    "tools/audit-kcc-asm-v2135.py": "deed3770647d784e09f112308b8b28ec950790c84463f6aec6435c63190f190c"
+  },
+  "v373": {
+    "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/v373-v2134.log",
+    "sha256": "47cfa2a9e35409c9383f56eacd9357e6c4bccbe0c74f106b1219a0e33ebc1516"
+  }
+}

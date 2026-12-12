@@ -1,0 +1,1891 @@
+{
+  "candidate": {
+    "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/native18-defer-v2115/cc1",
+    "sha256": "fdc227fab6caa75564d2593f8811a6bc8ef26ec65471aba790abb1c85814f5f8"
+  },
+  "g": {
+    "absolute_losses": 0,
+    "assembly_exact": 458,
+    "changed_cells": [
+      [
+        "lowering",
+        "movement/gcc-packed-pointer-words-v60c-base-O2"
+      ],
+      [
+        "lowering",
+        "movement/gcc-packed-pointer-words-v60c-base-Os"
+      ],
+      [
+        "lowering",
+        "movement/gcc-packed-pointer-words-v60c-pdp6-O2"
+      ],
+      [
+        "lowering",
+        "movement/gcc-packed-pointer-words-v60c-pdp6-Os"
+      ]
+    ],
+    "intermediate_report": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/extra-v2112/results.jsonl",
+      "sha256": "e7231299da562aab12146b74f5fc1d5951be996fbe7d5e3f016bd98d7c553b27"
+    },
+    "profiles": 16,
+    "reference_report": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/extra-v2104/results.jsonl",
+      "sha256": "9d4fff821768890249398fcc0175e39550e07e5be523df65e8ddd0b54c1f885d"
+    },
+    "replay": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/g-replay-v2116/report.json",
+      "sha256": "cf020df15330727f92ab6842c3f1938efe572f940ec018b3f110c26159c5fcdc"
+    },
+    "report": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/extra-v2119/results.jsonl",
+      "sha256": "34171831f3b2447dba32b42ef6b2038370a442297c82d388cdaaf5f4f411bf04"
+    }
+  },
+  "h": {
+    "legacy": {
+      "absolute_losses": 0,
+      "changed_cells": [
+        {
+          "cell": "main-candidate-71-base-O2-gcc-dynamic-scalar-member-v1",
+          "delta_words_ticks_stack": [
+            -7,
+            -161166,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-halfword-member-array-v172a",
+          "delta_words_ticks_stack": [
+            -4,
+            -19110,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-indirect-root-v191",
+          "delta_words_ticks_stack": [
+            -1,
+            -219910,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-mixed-stride-v193",
+          "delta_words_ticks_stack": [
+            -2,
+            -186910,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-named-v187",
+          "delta_words_ticks_stack": [
+            -2,
+            -86570,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-nested-root-v190",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-sf-param-v197",
+          "delta_words_ticks_stack": [
+            -1,
+            -115395,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-union-root-v192",
+          "delta_words_ticks_stack": [
+            -2,
+            -181170,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-union-width-v192",
+          "delta_words_ticks_stack": [
+            -2,
+            -98900,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-volatile-array-v188",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-volatile-result-v187c",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-word-stride-v191",
+          "delta_words_ticks_stack": [
+            -2,
+            -183980,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-scalar-domain-v172",
+          "delta_words_ticks_stack": [
+            -4,
+            -2057760,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-indirect-root-v191",
+          "delta_words_ticks_stack": [
+            -1,
+            -48005,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-mixed-stride-v193",
+          "delta_words_ticks_stack": [
+            -2,
+            -181180,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-named-v187",
+          "delta_words_ticks_stack": [
+            -2,
+            -87750,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-nested-root-v190",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-pair-parameter-v204",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-sf-param-v197",
+          "delta_words_ticks_stack": [
+            -1,
+            -109595,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-union-root-v192",
+          "delta_words_ticks_stack": [
+            -2,
+            -190750,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-union-width-v192",
+          "delta_words_ticks_stack": [
+            -2,
+            -95000,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-volatile-array-v188",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-volatile-result-v187c",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-word-stride-v191",
+          "delta_words_ticks_stack": [
+            -2,
+            -186250,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-dynamic-scalar-member-v1",
+          "delta_words_ticks_stack": [
+            -7,
+            -161166,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-halfword-member-array-v172a",
+          "delta_words_ticks_stack": [
+            -4,
+            -19110,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-indirect-root-v191",
+          "delta_words_ticks_stack": [
+            -1,
+            -219910,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-stride-v193",
+          "delta_words_ticks_stack": [
+            -2,
+            -166920,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-named-v187",
+          "delta_words_ticks_stack": [
+            -2,
+            -86570,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-nested-root-v190",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+          "delta_words_ticks_stack": [
+            -1,
+            -111205,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-union-root-v192",
+          "delta_words_ticks_stack": [
+            -2,
+            -182685,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-union-width-v192",
+          "delta_words_ticks_stack": [
+            -2,
+            -98480,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-array-v188",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-result-v187c",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-word-stride-v191",
+          "delta_words_ticks_stack": [
+            -2,
+            -183980,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-scalar-domain-v172",
+          "delta_words_ticks_stack": [
+            -4,
+            -2057760,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-indirect-root-v191",
+          "delta_words_ticks_stack": [
+            -1,
+            -48005,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-mixed-stride-v193",
+          "delta_words_ticks_stack": [
+            -2,
+            -181180,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-named-v187",
+          "delta_words_ticks_stack": [
+            -2,
+            -87750,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-nested-root-v190",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-pair-parameter-v204",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-sf-param-v197",
+          "delta_words_ticks_stack": [
+            -1,
+            -109595,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-union-root-v192",
+          "delta_words_ticks_stack": [
+            -2,
+            -190750,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-union-width-v192",
+          "delta_words_ticks_stack": [
+            -2,
+            -95000,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-volatile-array-v188",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-volatile-result-v187c",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-word-stride-v191",
+          "delta_words_ticks_stack": [
+            -2,
+            -186250,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-dynamic-scalar-member-v1",
+          "delta_words_ticks_stack": [
+            -7,
+            -161166,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-halfword-member-array-v172a",
+          "delta_words_ticks_stack": [
+            -4,
+            -19110,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-indirect-root-v191",
+          "delta_words_ticks_stack": [
+            -1,
+            -219910,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-mixed-stride-v193",
+          "delta_words_ticks_stack": [
+            -2,
+            -186910,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-named-v187",
+          "delta_words_ticks_stack": [
+            -2,
+            -86570,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-nested-root-v190",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-sf-param-v197",
+          "delta_words_ticks_stack": [
+            -1,
+            -115395,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-union-root-v192",
+          "delta_words_ticks_stack": [
+            -2,
+            -181170,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-union-width-v192",
+          "delta_words_ticks_stack": [
+            -2,
+            -98900,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-volatile-array-v188",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-volatile-result-v187c",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-word-stride-v191",
+          "delta_words_ticks_stack": [
+            -2,
+            -183980,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-scalar-domain-v172",
+          "delta_words_ticks_stack": [
+            -4,
+            -2057760,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-indirect-root-v191",
+          "delta_words_ticks_stack": [
+            -1,
+            -48005,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-mixed-stride-v193",
+          "delta_words_ticks_stack": [
+            -2,
+            -181180,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-named-v187",
+          "delta_words_ticks_stack": [
+            -2,
+            -87750,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-nested-root-v190",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-pair-parameter-v204",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-sf-param-v197",
+          "delta_words_ticks_stack": [
+            -1,
+            -109595,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-union-root-v192",
+          "delta_words_ticks_stack": [
+            -2,
+            -190750,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-union-width-v192",
+          "delta_words_ticks_stack": [
+            -2,
+            -95000,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-volatile-array-v188",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-volatile-result-v187c",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-word-stride-v191",
+          "delta_words_ticks_stack": [
+            -2,
+            -186250,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-dynamic-scalar-member-v1",
+          "delta_words_ticks_stack": [
+            -7,
+            -161166,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-halfword-member-array-v172a",
+          "delta_words_ticks_stack": [
+            -4,
+            -19110,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-indirect-root-v191",
+          "delta_words_ticks_stack": [
+            -1,
+            -219910,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-stride-v193",
+          "delta_words_ticks_stack": [
+            -2,
+            -166920,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-named-v187",
+          "delta_words_ticks_stack": [
+            -2,
+            -86570,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-nested-root-v190",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+          "delta_words_ticks_stack": [
+            -1,
+            -111205,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-union-root-v192",
+          "delta_words_ticks_stack": [
+            -2,
+            -182685,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-union-width-v192",
+          "delta_words_ticks_stack": [
+            -2,
+            -98480,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-array-v188",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-result-v187c",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-word-stride-v191",
+          "delta_words_ticks_stack": [
+            -2,
+            -183980,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-scalar-domain-v172",
+          "delta_words_ticks_stack": [
+            -4,
+            -2057760,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-indirect-root-v191",
+          "delta_words_ticks_stack": [
+            -1,
+            -48005,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-mixed-stride-v193",
+          "delta_words_ticks_stack": [
+            -2,
+            -181180,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-named-v187",
+          "delta_words_ticks_stack": [
+            -2,
+            -87750,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-nested-root-v190",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-pair-parameter-v204",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-sf-param-v197",
+          "delta_words_ticks_stack": [
+            -1,
+            -109595,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-union-root-v192",
+          "delta_words_ticks_stack": [
+            -2,
+            -190750,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-union-width-v192",
+          "delta_words_ticks_stack": [
+            -2,
+            -95000,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-volatile-array-v188",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-volatile-result-v187c",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-word-stride-v191",
+          "delta_words_ticks_stack": [
+            -2,
+            -186250,
+            0
+          ]
+        }
+      ],
+      "counts": {
+        "EXACT": 552,
+        "PASS": 12,
+        "REUSED": 460
+      },
+      "delta_words_ticks_stack": [
+        -156,
+        -16791434,
+        0
+      ],
+      "rank_gaps": {
+        "O1": 0,
+        "O2": 2961584612,
+        "Os": 0
+      },
+      "ranks": {
+        "O1_win": 256,
+        "O2_loss": 112,
+        "O2_tie": 20,
+        "O2_win": 124,
+        "Os_tie": 44,
+        "Os_win": 212
+      },
+      "reference_report": {
+        "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/matrix-v2103/report.json",
+        "sha256": "fceeab4d1b82ddd82112279d5af4852e73f5d112442e785144234f1bdb88f2c4"
+      },
+      "report": {
+        "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/matrix-v2118/report.json",
+        "sha256": "4e4a840083111376fb65f2032d602befc38ff5c455dda584e98e0aab28b664ee"
+      }
+    },
+    "nofold": {
+      "absolute_losses": 0,
+      "changed_cells": [
+        {
+          "cell": "main-candidate-71-base-O2-gcc-dynamic-scalar-member-v1",
+          "delta_words_ticks_stack": [
+            -7,
+            -161166,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-halfword-member-array-v172a",
+          "delta_words_ticks_stack": [
+            -4,
+            -19110,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-indirect-root-v191",
+          "delta_words_ticks_stack": [
+            -1,
+            -219910,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-mixed-stride-v193",
+          "delta_words_ticks_stack": [
+            -2,
+            -186910,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-named-v187",
+          "delta_words_ticks_stack": [
+            -2,
+            -88090,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-nested-root-v190",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-sf-param-v197",
+          "delta_words_ticks_stack": [
+            -1,
+            -114035,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-union-root-v192",
+          "delta_words_ticks_stack": [
+            -2,
+            -181170,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-union-width-v192",
+          "delta_words_ticks_stack": [
+            -2,
+            -98900,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-volatile-array-v188",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-volatile-result-v187c",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-word-stride-v191",
+          "delta_words_ticks_stack": [
+            -2,
+            -183980,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-scalar-domain-v172",
+          "delta_words_ticks_stack": [
+            -4,
+            -2057760,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-indirect-root-v191",
+          "delta_words_ticks_stack": [
+            -1,
+            -48005,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-mixed-stride-v193",
+          "delta_words_ticks_stack": [
+            -2,
+            -181180,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-named-v187",
+          "delta_words_ticks_stack": [
+            -2,
+            -86490,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-nested-root-v190",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-pair-parameter-v204",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-sf-param-v197",
+          "delta_words_ticks_stack": [
+            -1,
+            -109595,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-union-root-v192",
+          "delta_words_ticks_stack": [
+            -2,
+            -190750,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-union-width-v192",
+          "delta_words_ticks_stack": [
+            -2,
+            -97740,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-volatile-array-v188",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-volatile-result-v187c",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-word-stride-v191",
+          "delta_words_ticks_stack": [
+            -2,
+            -186250,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-dynamic-scalar-member-v1",
+          "delta_words_ticks_stack": [
+            -7,
+            -161166,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-halfword-member-array-v172a",
+          "delta_words_ticks_stack": [
+            -4,
+            -19110,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-indirect-root-v191",
+          "delta_words_ticks_stack": [
+            -1,
+            -219910,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-stride-v193",
+          "delta_words_ticks_stack": [
+            -2,
+            -166920,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-named-v187",
+          "delta_words_ticks_stack": [
+            -2,
+            -88090,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-nested-root-v190",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+          "delta_words_ticks_stack": [
+            -1,
+            -111205,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-union-root-v192",
+          "delta_words_ticks_stack": [
+            -2,
+            -182685,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-union-width-v192",
+          "delta_words_ticks_stack": [
+            -2,
+            -98480,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-array-v188",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-result-v187c",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-word-stride-v191",
+          "delta_words_ticks_stack": [
+            -2,
+            -183980,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-scalar-domain-v172",
+          "delta_words_ticks_stack": [
+            -4,
+            -2057760,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-indirect-root-v191",
+          "delta_words_ticks_stack": [
+            -1,
+            -48005,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-mixed-stride-v193",
+          "delta_words_ticks_stack": [
+            -2,
+            -181180,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-named-v187",
+          "delta_words_ticks_stack": [
+            -2,
+            -86490,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-nested-root-v190",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-pair-parameter-v204",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-sf-param-v197",
+          "delta_words_ticks_stack": [
+            -1,
+            -109595,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-union-root-v192",
+          "delta_words_ticks_stack": [
+            -2,
+            -190750,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-union-width-v192",
+          "delta_words_ticks_stack": [
+            -2,
+            -97740,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-volatile-array-v188",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-volatile-result-v187c",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-word-stride-v191",
+          "delta_words_ticks_stack": [
+            -2,
+            -186250,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-dynamic-scalar-member-v1",
+          "delta_words_ticks_stack": [
+            -7,
+            -161166,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-halfword-member-array-v172a",
+          "delta_words_ticks_stack": [
+            -4,
+            -19110,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-indirect-root-v191",
+          "delta_words_ticks_stack": [
+            -1,
+            -219910,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-mixed-stride-v193",
+          "delta_words_ticks_stack": [
+            -2,
+            -186910,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-named-v187",
+          "delta_words_ticks_stack": [
+            -2,
+            -88090,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-nested-root-v190",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-sf-param-v197",
+          "delta_words_ticks_stack": [
+            -1,
+            -114035,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-union-root-v192",
+          "delta_words_ticks_stack": [
+            -2,
+            -181170,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-union-width-v192",
+          "delta_words_ticks_stack": [
+            -2,
+            -98900,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-volatile-array-v188",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-volatile-result-v187c",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-word-stride-v191",
+          "delta_words_ticks_stack": [
+            -2,
+            -183980,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-scalar-domain-v172",
+          "delta_words_ticks_stack": [
+            -4,
+            -2057760,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-indirect-root-v191",
+          "delta_words_ticks_stack": [
+            -1,
+            -48005,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-mixed-stride-v193",
+          "delta_words_ticks_stack": [
+            -2,
+            -181180,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-named-v187",
+          "delta_words_ticks_stack": [
+            -2,
+            -86490,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-nested-root-v190",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-pair-parameter-v204",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-sf-param-v197",
+          "delta_words_ticks_stack": [
+            -1,
+            -109595,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-union-root-v192",
+          "delta_words_ticks_stack": [
+            -2,
+            -190750,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-union-width-v192",
+          "delta_words_ticks_stack": [
+            -2,
+            -97740,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-volatile-array-v188",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-volatile-result-v187c",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-word-stride-v191",
+          "delta_words_ticks_stack": [
+            -2,
+            -186250,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-dynamic-scalar-member-v1",
+          "delta_words_ticks_stack": [
+            -7,
+            -161166,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-halfword-member-array-v172a",
+          "delta_words_ticks_stack": [
+            -4,
+            -19110,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-indirect-root-v191",
+          "delta_words_ticks_stack": [
+            -1,
+            -219910,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-stride-v193",
+          "delta_words_ticks_stack": [
+            -2,
+            -166920,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-named-v187",
+          "delta_words_ticks_stack": [
+            -2,
+            -88090,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-nested-root-v190",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+          "delta_words_ticks_stack": [
+            -1,
+            -111205,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-union-root-v192",
+          "delta_words_ticks_stack": [
+            -2,
+            -182685,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-union-width-v192",
+          "delta_words_ticks_stack": [
+            -2,
+            -98480,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-array-v188",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-result-v187c",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-word-stride-v191",
+          "delta_words_ticks_stack": [
+            -2,
+            -183980,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-scalar-domain-v172",
+          "delta_words_ticks_stack": [
+            -4,
+            -2057760,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-indirect-root-v191",
+          "delta_words_ticks_stack": [
+            -1,
+            -48005,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-mixed-stride-v193",
+          "delta_words_ticks_stack": [
+            -2,
+            -181180,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-named-v187",
+          "delta_words_ticks_stack": [
+            -2,
+            -86490,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-nested-root-v190",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-pair-parameter-v204",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-sf-param-v197",
+          "delta_words_ticks_stack": [
+            -1,
+            -109595,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-union-root-v192",
+          "delta_words_ticks_stack": [
+            -2,
+            -190750,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-union-width-v192",
+          "delta_words_ticks_stack": [
+            -2,
+            -97740,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-volatile-array-v188",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-volatile-result-v187c",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-word-stride-v191",
+          "delta_words_ticks_stack": [
+            -2,
+            -186250,
+            0
+          ]
+        }
+      ],
+      "counts": {
+        "EXACT": 552,
+        "REUSED": 472
+      },
+      "delta_words_ticks_stack": [
+        -156,
+        -16800714,
+        0
+      ],
+      "rank_gaps": {
+        "O1": 0,
+        "O2": 2960072812,
+        "Os": 0
+      },
+      "ranks": {
+        "O1_win": 256,
+        "O2_loss": 112,
+        "O2_tie": 20,
+        "O2_win": 124,
+        "Os_tie": 42,
+        "Os_win": 214
+      },
+      "reference_report": {
+        "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/matrix-v2102/report.json",
+        "sha256": "d3879ffce9d080860d24e3da198a667669f512547b4695b16b2df991aaee2547"
+      },
+      "report": {
+        "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/matrix-v2117/report.json",
+        "sha256": "d4da8dccd2649218c32c4118dd615d8bf70a6b2892bf4293b4897c4163bce008"
+      }
+    }
+  },
+  "limits": [
+    "V2107 mask plus V2096 union load four absolute size/time losses; V2109 known-cross bypass eight timing losses per variant. Do not adopt. Initial V2110 nofold reuse path error corrected by V2114.",
+    "Fresh KCC, scalar-specific physical observations and clean release remain open. No live install change."
+  ],
+  "parent": {
+    "path": "manifests/PDP6-GCC-PHASE-H-NAMED-SCALAR-STORE-20261212-V2106.json",
+    "sha256": "bd9fc8e675c9f6da22ebd8211292ade993b6f1ded7297e50133d0c79c623ce18"
+  },
+  "patch": {
+    "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/scalar-mask-native18-v2115.patch",
+    "sha256": "d9f41c2a31fec0f229e0e13ce93ff8d813ad004944bdfc898d500243f17a74e8"
+  },
+  "physical": {
+    "previous_report": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/packed-observer-v2083/report.json",
+      "sha256": "98554858c3d8534ea8b2d4ea4390fdfb6e0bc3e51f3a0868cb106748e85a4996"
+    },
+    "scope": "V202/V203 exact object rebind in both H modes; no fresh ordered scalar memory observation"
+  },
+  "policy": [
+    "For local Type166 O2/Os full scalar-word loads, omit first-word suffix mask when subsequent left shift discards the unwanted high bits. Preserve word accesses. Extend existing V1587 deferred native18 scalar selector to O2 using existing typed adjustment and wrap path."
+  ],
+  "production_rebase": {
+    "control_and_candidate_outcomes": 16,
+    "frozen_prefix": "/home/theseus/tmp/gcc-bitfield-rebase-v1991.zdS8tI1R/prefix-v1454",
+    "historical_baseline_objects_exact": 1024,
+    "installed_nofold": {
+      "path": "/home/theseus/tmp/gcc-bitfield-rebase-v1991.zdS8tI1R/matrix-v1994/report.json",
+      "sha256": "1107e3da5237429a0fbff0a63cedf13b1f6eaece3f1bba9004957a3497d5c40e"
+    },
+    "installed_v375": {
+      "path": "/home/theseus/tmp/gcc-bitfield-rebase-v1991.zdS8tI1R/installed-v375/cc1",
+      "sha256": "be26e59121359055c6cd719bdd101de4354ca4dcd8e2bf5dae63a65091c85053"
+    },
+    "previous": {
+      "path": "manifests/PDP6-GCC-PHASE-H-PRODUCTION-20261211-V1454.json",
+      "sha256": "ab2ae469bedfffb22c1576e8fa4b02005df228a7151377613a360bb2628eac92"
+    },
+    "project_state": "/home/theseus/git/DAIMOS/PROJECT-STATE.MD",
+    "regression": {
+      "path": "/home/theseus/tmp/gcc-bitfield-rebase-v1991.zdS8tI1R/cam/v373.log",
+      "sha256": "012bd669845687f08f58aac567d340c2ad49b0cc2aea5702f03267ee8aa07ac0"
+    },
+    "release_commit": "cfd635ef",
+    "source_commit": "28a55998638b5a1aa818a7041022bae162b2077e",
+    "verified_bound_files": 48
+  },
+  "reports": {
+    "cross_shared": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/scalar-known-cross-shared-v2109/matrix-v2109/report.json",
+      "sha256": "d5a51b58434a257362b1d51490da6dc6363cdf395293383c654e89a40379e856"
+    },
+    "cross_size": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/scalar-known-cross-size-v2109/matrix-v2109/report.json",
+      "sha256": "18ac9f74d57b1366187a7ee2283cc5a2bf145c39b29dbc38c57be4ce140debcf"
+    },
+    "mask_combined": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/scalar-mask-combined-v2107/matrix-v2107/report.json",
+      "sha256": "252e9f04f2d757d2aa86b38257c70cad83b37dc1b0743f494b7bc87f17da992c"
+    },
+    "mask_legacy": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/matrix-v2111/report.json",
+      "sha256": "d462179d5e1d3466f7271fa7ef13a79b4b85bf161d5d2a2cc007844d0aa049f0"
+    },
+    "mask_nofold": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/matrix-v2114/report.json",
+      "sha256": "ffeb322bfa444212cb57e66e2e9a52024a5afbf97f3bad549d503abf05ccae8a"
+    },
+    "mask_store": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/scalar-mask-store-v2107/matrix-v2107/report.json",
+      "sha256": "d3172620461ae753d3d2f868f45e8fa7e52252dd8665caa35290689557849428"
+    },
+    "native18": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/native18-defer-v2115/matrix-v2115/report.json",
+      "sha256": "8032420f3d30865114e8577f330abb07abf109cd9f9bee932280662a04e4eb7a"
+    }
+  },
+  "schema": "gcc-phase-h-scalar-mask-native18-v2123",
+  "selector": {
+    "defined_report": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/scalar-selector-v2121/report.json",
+      "sha256": "4424fa703ebefb6353d3ee4aeec1d72d88a7d808bbbe76cf285ac4407ccfe5bf"
+    },
+    "defined_runs": 64,
+    "scope": "existing V1593/V1594 oracles, both candidates, all levels, ABIs, arch and both emulators; no new verification scheme",
+    "wrap_checks": 30720,
+    "wrap_report": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/wrap-v2122/report.json",
+      "sha256": "e7fa3d28f55728dc09f0a7e7ffb621e643c6f7902e8ee9735ec47a88f293b94a"
+    },
+    "wrap_runs": 64
+  },
+  "source_files": {
+    "gcc/Makefile.in": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/Makefile.in",
+      "sha256": "3afa5e5c45d782b02d1564df580f3205e0d61148c34d38398fbe1d2fd22b8059"
+    },
+    "gcc/basic-block.h": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/basic-block.h",
+      "sha256": "2ecbefd261160ed76838cd5950ad59dd3873584d0d905ea6bd0e53cbe8414a21"
+    },
+    "gcc/bb-reorder.c": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/terminal-local-v2058/bb-reorder.c",
+      "sha256": "665e873aea52d347212a11d805d772fc1bbcdd16ae42538eaadcb412b8ab1f04"
+    },
+    "gcc/config/pdp10/pdp10-protos.h": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/config/pdp10/pdp10-protos.h",
+      "sha256": "bb88584252c6ac8ef5a943d7d148f772634f18f6b106f208a18ed80fb4360be7"
+    },
+    "gcc/config/pdp10/pdp10.c": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/native18-defer-v2115/pdp10.c",
+      "sha256": "6a038a444647d315c7010057923c6f0bcd6ce33673ed254e174d23dde17f6dff"
+    },
+    "gcc/config/pdp10/pdp10.h": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/config/pdp10/pdp10.h",
+      "sha256": "8a2b6347976639bd617e7828726a27257d40d82296eccccd07fb5593c5ce5be7"
+    },
+    "gcc/config/pdp10/pdp10.md": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/config/pdp10/pdp10.md",
+      "sha256": "e4573603bb0f9ed6490839e621d3624fe164e2ebdb5ab139a9a65ec7fe19a3bc"
+    },
+    "gcc/cse.c": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/cse.c",
+      "sha256": "7eb7c223a890b4414817f755b2b8b57448e767662267d337f45cab0a8e6ba89d"
+    },
+    "gcc/expmed.c": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/expmed.c",
+      "sha256": "3491a002ba29e054842496c483c66717c7dc01436fd08b8d73b058ff3c3bfec5"
+    },
+    "gcc/expr.c": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/scalar-mask-store-v2107/expr.c",
+      "sha256": "9259ed3efaf2c31f9ddcd73290ef5693cbfa680a25f2dce6bddc9f0c9ca73f0f"
+    },
+    "gcc/gcse.c": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/72/gcse.c",
+      "sha256": "4baff542828f2ada123471f759cfbe224590a1f254ff367e66964f1a2de217b4"
+    },
+    "gcc/global.c": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/global.c",
+      "sha256": "9780105a7beec037704597c26648668aa662cdf430003551e0c37d8ce08d7f34"
+    },
+    "gcc/local-alloc.c": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/local-alloc.c",
+      "sha256": "7c36c8f7e6a8f3f491bdfd65840a676bac202d20ea4cedc8d26e48987b63f148"
+    },
+    "gcc/loop.c": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/loop-shift-v2039/loop.c",
+      "sha256": "61104a31bb60860b4f8a38f25e28da2a9749696595ac3b8a18aa194f3be15b05"
+    },
+    "gcc/reload1.c": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/reload1.c",
+      "sha256": "26b87bf0f65f5236d8ecc27c3a4592aaa428b4215cd5487dc0b86c59dc10052f"
+    },
+    "gcc/rtl.h": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/rtl.h",
+      "sha256": "90c410d70e8d23eebbdf0620fbf217bcd077708a5021074e9ebf617e2c496bef"
+    },
+    "gcc/toplev.c": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/toplev.c",
+      "sha256": "3e9b9be5cae39fe709107aad08c93247b4c071e23fcee4df63c155be20a71fbd"
+    }
+  },
+  "source_root": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012",
+  "status": "Private scoped candidate; H1024 both modes; G458 exact and4 replayed; V373 and existing defined/wrap oracles PASS; O1 and Os rank closed; O2 rank112 open",
+  "testkit_files": {
+    "tools/replay-g-delta-v2116.py": "4d71c2b8c5e1abdf7545758311fc194405c74c5b262e60b9e243a67c7b5bb91f",
+    "tools/replay-scalar-selector-v2121.py": "aaee128f4b0c52569382479a5ff58e9af77cdbc7c97f1faef6522fbe68e1ef64",
+    "tools/replay-scalar-selector-wrap-v2122.py": "7084c3d90314006246dde7bb47f4e531f29e29b1980c0751390755c8fba75b80"
+  },
+  "v373": {
+    "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/v373-v2120.log",
+    "sha256": "feb2f14ff05fada2f9b26b6ac5548f616396cdd560d9e0769b3396bebfc329be"
+  }
+}

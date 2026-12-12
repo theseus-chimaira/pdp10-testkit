@@ -1,0 +1,139 @@
+{
+  "baseline": {
+    "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/matrix-v1112/report.json",
+    "sha256": "935481f2865d150e53db4244de0646b3b044979904a34bc143860150fbc703ba"
+  },
+  "baseline_source_patch": {
+    "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/source-v1112.patch",
+    "sha256": "9863db817d179675ccae0ee168aa5cdd76e4d709c5c466278332f0ad05e687e3"
+  },
+  "boundary": {
+    "path": "/home/theseus/tmp/gcc-kcc-residual-20261210-v1117.wrKyog/wrap-v1121/report.json",
+    "sha256": "bab13d3bd0a7b2ed5e7ee0a49237de80e0c7dc16dbe69afaa0f0ba4e9d6af30f"
+  },
+  "boundary_cases": 3540,
+  "boundary_replay": {
+    "path": "/home/theseus/git/pdp10-testkit/tools/replay-gcc-pdp6-carrier-v1121.py",
+    "sha256": "47a932789863338063d0602a0ec615b6ed3e216b970616fbcf2709c74686925c"
+  },
+  "candidate_source_delta": {
+    "path": "/home/theseus/tmp/gcc-kcc-residual-20261210-v1117.wrKyog/carrier-v1119.patch",
+    "sha256": "bd28d1643576f2434ef1c73c63df8a086b371599cfa55e22e4caad485086f875"
+  },
+  "changes": [
+    {
+      "cell": "main-candidate-71-base-O1-gcc-packed-record-byte-position-v48d",
+      "stack": 0,
+      "ticks": -19634,
+      "words": -1
+    },
+    {
+      "cell": "main-candidate-71-base-O2-gcc-packed-record-byte-position-v48d",
+      "stack": 0,
+      "ticks": -37364,
+      "words": -2
+    },
+    {
+      "cell": "main-candidate-71-base-Os-gcc-packed-record-byte-position-v48d",
+      "stack": 0,
+      "ticks": -38424,
+      "words": -2
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-packed-record-byte-position-v48d",
+      "stack": 0,
+      "ticks": -19634,
+      "words": -1
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O2-gcc-packed-record-byte-position-v48d",
+      "stack": 0,
+      "ticks": -37364,
+      "words": -2
+    },
+    {
+      "cell": "main-candidate-71-pdp6-Os-gcc-packed-record-byte-position-v48d",
+      "stack": 0,
+      "ticks": -38424,
+      "words": -2
+    },
+    {
+      "cell": "main-candidate-72-base-O1-gcc-packed-record-byte-position-v48d",
+      "stack": 0,
+      "ticks": -19634,
+      "words": -1
+    },
+    {
+      "cell": "main-candidate-72-base-O2-gcc-packed-record-byte-position-v48d",
+      "stack": 0,
+      "ticks": -37364,
+      "words": -2
+    },
+    {
+      "cell": "main-candidate-72-base-Os-gcc-packed-record-byte-position-v48d",
+      "stack": 0,
+      "ticks": -38424,
+      "words": -2
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O1-gcc-packed-record-byte-position-v48d",
+      "stack": 0,
+      "ticks": -19634,
+      "words": -1
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O2-gcc-packed-record-byte-position-v48d",
+      "stack": 0,
+      "ticks": -37364,
+      "words": -2
+    },
+    {
+      "cell": "main-candidate-72-pdp6-Os-gcc-packed-record-byte-position-v48d",
+      "stack": 0,
+      "ticks": -38424,
+      "words": -2
+    }
+  ],
+  "compiler": {
+    "path": "/home/theseus/tmp/gcc-kcc-residual-20261210-v1117.wrKyog/compiler-v1119/cc1",
+    "sha256": "3bc101f7f9be4717852e5131c7bc63f6053bd3bb3ecbf9337a60e658099c8c1a"
+  },
+  "counts": {
+    "EXACT": 616,
+    "PASS": 12,
+    "REUSED": 396
+  },
+  "date": "2026-12-10",
+  "delta_ticks": -381688,
+  "delta_words": -20,
+  "installed_unchanged": true,
+  "inventory": {
+    "path": "/home/theseus/tmp/gcc-kcc-residual-20261210-v1117.wrKyog/inventory-v1122.json",
+    "sha256": "6ce0c38b036ccfc6163754dac6add8ce1bbfdbd3e3e2f91c0c941fde94f601e5"
+  },
+  "inventory_script": {
+    "path": "/home/theseus/tmp/gcc-kcc-residual-20261210-v1117.wrKyog/audit-kcc-asm-v1122.py",
+    "sha256": "0abab9e970b0eee6280db9852b586c662f7b8f288b295dd8810c655957e5b1fa"
+  },
+  "inventory_summary": {
+    "cells": 80,
+    "equal": 16,
+    "gcc_shorter": 746,
+    "kcc_shorter": 52,
+    "label_pairs": 814
+  },
+  "limitations": [
+    "V1118 displaced existing reuse and was not promoted. V1119 prioritizes existing peepholes before carrier sharing.",
+    "H1024 comparison uses no-fold DAS and 12 fresh AAP/SIMH guests per emulator. The replay executes the exact emitted nine-instruction sequence with both outputs checked against the existing V142b oracle, not a separate compiler reachability guarantee.",
+    "Clean production build, legacy DAS, extra G and remaining production acceptance gates are still open. V1119 is private, not installed."
+  ],
+  "matrix": {
+    "path": "/home/theseus/tmp/gcc-kcc-residual-20261210-v1117.wrKyog/matrix-v1120/report.json",
+    "sha256": "aafd4e0f34f11b74704f45d69a532df53de11941911f930f08ddf504bb246b93"
+  },
+  "parent": {
+    "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-RECOVERED-SELECTOR-20261210-V1116.json",
+    "sha256": "1d49ebd4b70f2017def0f16d2f70c4b174bb82f1de4d06153bbbdd11d1743bdf"
+  },
+  "schema": "gcc-pdp6-phase-h-carrier-reuse-v1122"
+}

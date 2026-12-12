@@ -1,0 +1,2053 @@
+{
+  "absolute_regressions": 0,
+  "baseline": {
+    "path": "/home/theseus/tmp/gcc-kcc-regalloc-v1128.mLEU1q/matrix-v1135/report.json",
+    "sha256": "eaee05417f722ffd6d64490ac23a0b3038cf01555271b016497e4d87a8156840"
+  },
+  "candidate_parent": {
+    "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-POINTER-CSE-LIFETIME-20261210-V1139.json",
+    "sha256": "bcfaea8c0cee00957cdb47e6d95e93c1896a4020b833e70fbbfc0c41dcf039cf"
+  },
+  "changes": [
+    {
+      "cell": "main-candidate-71-base-O1-gcc-packed-complex-words-v1",
+      "stack": 0,
+      "ticks": -146527,
+      "words": -9
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-packed-mixed-align-v1",
+      "stack": -1,
+      "ticks": -53750,
+      "words": -8
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-ac0-crossword-v186",
+      "stack": 0,
+      "ticks": -1832735,
+      "words": -19
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-packed-pair-embedded-v204",
+      "stack": 0,
+      "ticks": -149347,
+      "words": -9
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-packed-pair-parameter-v204",
+      "stack": 0,
+      "ticks": -149162,
+      "words": -9
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-packed-sf-param-v197",
+      "stack": 0,
+      "ticks": -1378930,
+      "words": -14
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-packed-sf-v197",
+      "stack": 0,
+      "ticks": -1805710,
+      "words": -6
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-packed-sf-volatile-v197",
+      "stack": 0,
+      "ticks": -2248440,
+      "words": -9
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-packed-transactions-v202",
+      "stack": 0,
+      "ticks": -60845,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-71-base-O2-gcc-packed-complex-words-v1",
+      "stack": 0,
+      "ticks": -81381,
+      "words": -5
+    },
+    {
+      "cell": "main-candidate-71-base-O2-gcc-packed-mixed-align-v1",
+      "stack": -1,
+      "ticks": -51435,
+      "words": -8
+    },
+    {
+      "cell": "main-candidate-71-base-O2-gcc-pdp6-ac0-crossword-v186",
+      "stack": 0,
+      "ticks": -2111140,
+      "words": -22
+    },
+    {
+      "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-pair-embedded-v204",
+      "stack": 0,
+      "ticks": -80541,
+      "words": -5
+    },
+    {
+      "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+      "stack": 0,
+      "ticks": -84696,
+      "words": -5
+    },
+    {
+      "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-sf-param-v197",
+      "stack": 0,
+      "ticks": -1313349,
+      "words": -15
+    },
+    {
+      "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-sf-v197",
+      "stack": 0,
+      "ticks": -633545,
+      "words": -9
+    },
+    {
+      "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-sf-volatile-v197",
+      "stack": 0,
+      "ticks": -2582520,
+      "words": -10
+    },
+    {
+      "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-transactions-v202",
+      "stack": 0,
+      "ticks": -49235,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-71-base-Os-gcc-packed-complex-words-v1",
+      "stack": -1,
+      "ticks": -117589,
+      "words": -7
+    },
+    {
+      "cell": "main-candidate-71-base-Os-gcc-packed-mixed-align-v1",
+      "stack": -1,
+      "ticks": -35185,
+      "words": -5
+    },
+    {
+      "cell": "main-candidate-71-base-Os-gcc-pdp6-ac0-crossword-v186",
+      "stack": 0,
+      "ticks": -855700,
+      "words": -9
+    },
+    {
+      "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-pair-embedded-v204",
+      "stack": -1,
+      "ticks": -117714,
+      "words": -7
+    },
+    {
+      "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-pair-parameter-v204",
+      "stack": -1,
+      "ticks": -117134,
+      "words": -7
+    },
+    {
+      "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-sf-param-v197",
+      "stack": 0,
+      "ticks": -328295,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-sf-volatile-v197",
+      "stack": 0,
+      "ticks": -3138565,
+      "words": -13
+    },
+    {
+      "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-transactions-v202",
+      "stack": 0,
+      "ticks": -67275,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-packed-complex-words-v1",
+      "stack": 0,
+      "ticks": -54252,
+      "words": -4
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-packed-mixed-align-v1",
+      "stack": -1,
+      "ticks": -53750,
+      "words": -8
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-ac0-crossword-v186",
+      "stack": 0,
+      "ticks": -1835375,
+      "words": -19
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-packed-pair-embedded-v204",
+      "stack": 0,
+      "ticks": -49982,
+      "words": -4
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-packed-pair-parameter-v204",
+      "stack": 0,
+      "ticks": -48332,
+      "words": -4
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-packed-sf-param-v197",
+      "stack": 0,
+      "ticks": -1285773,
+      "words": -14
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-packed-sf-v197",
+      "stack": -1,
+      "ticks": -5371066,
+      "words": -10
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-packed-sf-volatile-v197",
+      "stack": -1,
+      "ticks": -6065656,
+      "words": -12
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-packed-transactions-v202",
+      "stack": 0,
+      "ticks": -27635,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O2-gcc-packed-complex-words-v1",
+      "stack": 0,
+      "ticks": -81381,
+      "words": -5
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O2-gcc-packed-mixed-align-v1",
+      "stack": -1,
+      "ticks": -51435,
+      "words": -8
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-ac0-crossword-v186",
+      "stack": 0,
+      "ticks": -2114600,
+      "words": -22
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-embedded-v204",
+      "stack": 0,
+      "ticks": -80541,
+      "words": -5
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-parameter-v204",
+      "stack": 0,
+      "ticks": -84696,
+      "words": -5
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+      "stack": 0,
+      "ticks": -1288270,
+      "words": -14
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-v197",
+      "stack": 0,
+      "ticks": -2943490,
+      "words": -11
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-volatile-v197",
+      "stack": 0,
+      "ticks": -2314130,
+      "words": -12
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-transactions-v202",
+      "stack": 0,
+      "ticks": -57430,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-71-pdp6-Os-gcc-packed-complex-words-v1",
+      "stack": -1,
+      "ticks": -117589,
+      "words": -7
+    },
+    {
+      "cell": "main-candidate-71-pdp6-Os-gcc-packed-mixed-align-v1",
+      "stack": -1,
+      "ticks": -35185,
+      "words": -5
+    },
+    {
+      "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-ac0-crossword-v186",
+      "stack": 0,
+      "ticks": -855700,
+      "words": -9
+    },
+    {
+      "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-pair-embedded-v204",
+      "stack": -1,
+      "ticks": -117714,
+      "words": -7
+    },
+    {
+      "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-pair-parameter-v204",
+      "stack": -1,
+      "ticks": -117134,
+      "words": -7
+    },
+    {
+      "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-sf-param-v197",
+      "stack": 0,
+      "ticks": -328295,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-sf-volatile-v197",
+      "stack": 0,
+      "ticks": -3138565,
+      "words": -13
+    },
+    {
+      "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-transactions-v202",
+      "stack": 0,
+      "ticks": -67275,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-72-base-O1-gcc-packed-complex-words-v1",
+      "stack": 0,
+      "ticks": -146527,
+      "words": -9
+    },
+    {
+      "cell": "main-candidate-72-base-O1-gcc-packed-mixed-align-v1",
+      "stack": -1,
+      "ticks": -53750,
+      "words": -8
+    },
+    {
+      "cell": "main-candidate-72-base-O1-gcc-pdp6-ac0-crossword-v186",
+      "stack": 0,
+      "ticks": -1832735,
+      "words": -19
+    },
+    {
+      "cell": "main-candidate-72-base-O1-gcc-pdp6-packed-pair-embedded-v204",
+      "stack": 0,
+      "ticks": -149347,
+      "words": -9
+    },
+    {
+      "cell": "main-candidate-72-base-O1-gcc-pdp6-packed-pair-parameter-v204",
+      "stack": 0,
+      "ticks": -149162,
+      "words": -9
+    },
+    {
+      "cell": "main-candidate-72-base-O1-gcc-pdp6-packed-sf-param-v197",
+      "stack": 0,
+      "ticks": -1378930,
+      "words": -14
+    },
+    {
+      "cell": "main-candidate-72-base-O1-gcc-pdp6-packed-sf-v197",
+      "stack": 0,
+      "ticks": -1805710,
+      "words": -6
+    },
+    {
+      "cell": "main-candidate-72-base-O1-gcc-pdp6-packed-sf-volatile-v197",
+      "stack": 0,
+      "ticks": -2248440,
+      "words": -9
+    },
+    {
+      "cell": "main-candidate-72-base-O1-gcc-pdp6-packed-transactions-v202",
+      "stack": 0,
+      "ticks": -60845,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-72-base-O2-gcc-packed-complex-words-v1",
+      "stack": 0,
+      "ticks": -81381,
+      "words": -5
+    },
+    {
+      "cell": "main-candidate-72-base-O2-gcc-packed-mixed-align-v1",
+      "stack": -1,
+      "ticks": -51435,
+      "words": -8
+    },
+    {
+      "cell": "main-candidate-72-base-O2-gcc-pdp6-ac0-crossword-v186",
+      "stack": 0,
+      "ticks": -2111140,
+      "words": -22
+    },
+    {
+      "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-pair-embedded-v204",
+      "stack": 0,
+      "ticks": -80541,
+      "words": -5
+    },
+    {
+      "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+      "stack": 0,
+      "ticks": -84696,
+      "words": -5
+    },
+    {
+      "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-sf-param-v197",
+      "stack": 0,
+      "ticks": -1313349,
+      "words": -15
+    },
+    {
+      "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-sf-v197",
+      "stack": 0,
+      "ticks": -633545,
+      "words": -9
+    },
+    {
+      "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-sf-volatile-v197",
+      "stack": 0,
+      "ticks": -2582520,
+      "words": -10
+    },
+    {
+      "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-transactions-v202",
+      "stack": 0,
+      "ticks": -47200,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-72-base-Os-gcc-packed-complex-words-v1",
+      "stack": -1,
+      "ticks": -117589,
+      "words": -7
+    },
+    {
+      "cell": "main-candidate-72-base-Os-gcc-packed-mixed-align-v1",
+      "stack": -1,
+      "ticks": -35185,
+      "words": -5
+    },
+    {
+      "cell": "main-candidate-72-base-Os-gcc-pdp6-ac0-crossword-v186",
+      "stack": 0,
+      "ticks": -855700,
+      "words": -9
+    },
+    {
+      "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-pair-embedded-v204",
+      "stack": -1,
+      "ticks": -117714,
+      "words": -7
+    },
+    {
+      "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-pair-parameter-v204",
+      "stack": -1,
+      "ticks": -117134,
+      "words": -7
+    },
+    {
+      "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-sf-param-v197",
+      "stack": 0,
+      "ticks": -328295,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-sf-volatile-v197",
+      "stack": 0,
+      "ticks": -3138565,
+      "words": -13
+    },
+    {
+      "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-transactions-v202",
+      "stack": 0,
+      "ticks": -67275,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O1-gcc-packed-complex-words-v1",
+      "stack": 0,
+      "ticks": -54252,
+      "words": -4
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O1-gcc-packed-mixed-align-v1",
+      "stack": -1,
+      "ticks": -53750,
+      "words": -8
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O1-gcc-pdp6-ac0-crossword-v186",
+      "stack": 0,
+      "ticks": -1835375,
+      "words": -19
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O1-gcc-pdp6-packed-pair-embedded-v204",
+      "stack": 0,
+      "ticks": -49982,
+      "words": -4
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O1-gcc-pdp6-packed-pair-parameter-v204",
+      "stack": 0,
+      "ticks": -48332,
+      "words": -4
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O1-gcc-pdp6-packed-sf-param-v197",
+      "stack": 0,
+      "ticks": -1285773,
+      "words": -14
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O1-gcc-pdp6-packed-sf-v197",
+      "stack": -1,
+      "ticks": -5371066,
+      "words": -10
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O1-gcc-pdp6-packed-sf-volatile-v197",
+      "stack": -1,
+      "ticks": -6065656,
+      "words": -12
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O1-gcc-pdp6-packed-transactions-v202",
+      "stack": 0,
+      "ticks": -27635,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O2-gcc-packed-complex-words-v1",
+      "stack": 0,
+      "ticks": -81381,
+      "words": -5
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O2-gcc-packed-mixed-align-v1",
+      "stack": -1,
+      "ticks": -51435,
+      "words": -8
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-ac0-crossword-v186",
+      "stack": 0,
+      "ticks": -2114600,
+      "words": -22
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-embedded-v204",
+      "stack": 0,
+      "ticks": -80541,
+      "words": -5
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-parameter-v204",
+      "stack": 0,
+      "ticks": -84696,
+      "words": -5
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+      "stack": 0,
+      "ticks": -1288270,
+      "words": -14
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-v197",
+      "stack": 0,
+      "ticks": -2943490,
+      "words": -11
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-volatile-v197",
+      "stack": 0,
+      "ticks": -2314130,
+      "words": -12
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-transactions-v202",
+      "stack": 0,
+      "ticks": -47525,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-72-pdp6-Os-gcc-packed-complex-words-v1",
+      "stack": -1,
+      "ticks": -117589,
+      "words": -7
+    },
+    {
+      "cell": "main-candidate-72-pdp6-Os-gcc-packed-mixed-align-v1",
+      "stack": -1,
+      "ticks": -35185,
+      "words": -5
+    },
+    {
+      "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-ac0-crossword-v186",
+      "stack": 0,
+      "ticks": -855700,
+      "words": -9
+    },
+    {
+      "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-pair-embedded-v204",
+      "stack": -1,
+      "ticks": -117714,
+      "words": -7
+    },
+    {
+      "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-pair-parameter-v204",
+      "stack": -1,
+      "ticks": -117134,
+      "words": -7
+    },
+    {
+      "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-sf-param-v197",
+      "stack": 0,
+      "ticks": -328295,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-sf-volatile-v197",
+      "stack": 0,
+      "ticks": -3138565,
+      "words": -13
+    },
+    {
+      "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-transactions-v202",
+      "stack": 0,
+      "ticks": -67275,
+      "words": -3
+    },
+    {
+      "cell": "sc-dynamic-71-base-O1",
+      "stack": 0,
+      "ticks": -49570,
+      "words": -3
+    },
+    {
+      "cell": "sc-dynamic-71-base-O2",
+      "stack": 0,
+      "ticks": -48828,
+      "words": -3
+    },
+    {
+      "cell": "sc-dynamic-71-base-Os",
+      "stack": 0,
+      "ticks": -44820,
+      "words": -3
+    },
+    {
+      "cell": "sc-dynamic-71-pdp6-O1",
+      "stack": 0,
+      "ticks": -39175,
+      "words": -3
+    },
+    {
+      "cell": "sc-dynamic-71-pdp6-O2",
+      "stack": 0,
+      "ticks": -50545,
+      "words": -3
+    },
+    {
+      "cell": "sc-dynamic-71-pdp6-Os",
+      "stack": 0,
+      "ticks": -44820,
+      "words": -3
+    },
+    {
+      "cell": "sc-dynamic-72-base-O1",
+      "stack": 0,
+      "ticks": -49570,
+      "words": -3
+    },
+    {
+      "cell": "sc-dynamic-72-base-O2",
+      "stack": 0,
+      "ticks": -48828,
+      "words": -3
+    },
+    {
+      "cell": "sc-dynamic-72-base-Os",
+      "stack": 0,
+      "ticks": -44820,
+      "words": -3
+    },
+    {
+      "cell": "sc-dynamic-72-pdp6-O1",
+      "stack": 0,
+      "ticks": -39175,
+      "words": -3
+    },
+    {
+      "cell": "sc-dynamic-72-pdp6-O2",
+      "stack": 0,
+      "ticks": -50545,
+      "words": -3
+    },
+    {
+      "cell": "sc-dynamic-72-pdp6-Os",
+      "stack": 0,
+      "ticks": -44820,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-fixed-71-base-O1",
+      "stack": 0,
+      "ticks": -46470,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-fixed-71-base-O2",
+      "stack": 0,
+      "ticks": -57350,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-fixed-71-base-Os",
+      "stack": 0,
+      "ticks": -57250,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-fixed-71-pdp6-O1",
+      "stack": 0,
+      "ticks": -58905,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-fixed-71-pdp6-O2",
+      "stack": 0,
+      "ticks": -49355,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-fixed-71-pdp6-Os",
+      "stack": 0,
+      "ticks": -57250,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-fixed-72-base-O1",
+      "stack": 0,
+      "ticks": -46470,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-fixed-72-base-O2",
+      "stack": 0,
+      "ticks": -57350,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-fixed-72-base-Os",
+      "stack": 0,
+      "ticks": -57250,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-fixed-72-pdp6-O1",
+      "stack": 0,
+      "ticks": -58905,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-fixed-72-pdp6-O2",
+      "stack": 0,
+      "ticks": -49355,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-fixed-72-pdp6-Os",
+      "stack": 0,
+      "ticks": -57250,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-fixed-parameter-71-base-O1",
+      "stack": 0,
+      "ticks": -60760,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-fixed-parameter-71-base-O2",
+      "stack": 0,
+      "ticks": -48805,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-fixed-parameter-71-base-Os",
+      "stack": 0,
+      "ticks": -42465,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-fixed-parameter-71-pdp6-O1",
+      "stack": 0,
+      "ticks": -47575,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-fixed-parameter-71-pdp6-O2",
+      "stack": 0,
+      "ticks": -46360,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-fixed-parameter-71-pdp6-Os",
+      "stack": 0,
+      "ticks": -42465,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-fixed-parameter-72-base-O1",
+      "stack": 0,
+      "ticks": -60760,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-fixed-parameter-72-base-O2",
+      "stack": 0,
+      "ticks": -48805,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-fixed-parameter-72-base-Os",
+      "stack": 0,
+      "ticks": -42465,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-fixed-parameter-72-pdp6-O1",
+      "stack": 0,
+      "ticks": -47575,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-fixed-parameter-72-pdp6-O2",
+      "stack": 0,
+      "ticks": -46360,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-fixed-parameter-72-pdp6-Os",
+      "stack": 0,
+      "ticks": -42465,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-parameter-71-base-O1",
+      "stack": 0,
+      "ticks": -57685,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-parameter-71-base-O2",
+      "stack": 0,
+      "ticks": -61993,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-parameter-71-base-Os",
+      "stack": 0,
+      "ticks": -47545,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-parameter-71-pdp6-O1",
+      "stack": 0,
+      "ticks": -41825,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-parameter-71-pdp6-O2",
+      "stack": 0,
+      "ticks": -62590,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-parameter-71-pdp6-Os",
+      "stack": 0,
+      "ticks": -47545,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-parameter-72-base-O1",
+      "stack": 0,
+      "ticks": -57685,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-parameter-72-base-O2",
+      "stack": 0,
+      "ticks": -61993,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-parameter-72-base-Os",
+      "stack": 0,
+      "ticks": -47545,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-parameter-72-pdp6-O1",
+      "stack": 0,
+      "ticks": -41825,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-parameter-72-pdp6-O2",
+      "stack": 0,
+      "ticks": -62590,
+      "words": -3
+    },
+    {
+      "cell": "sc-root-parameter-72-pdp6-Os",
+      "stack": 0,
+      "ticks": -47545,
+      "words": -3
+    }
+  ],
+  "compiler": {
+    "path": "/home/theseus/tmp/gcc-crossword-v1154.DeEAfd/compiler-v1154/cc1",
+    "sha256": "08f496764903e88cfd5a06e16b5881cecc7b1d7070f0e6194b48e23caf1511fb"
+  },
+  "counts": {
+    "EXACT": 600,
+    "PASS": 152,
+    "REUSED": 272
+  },
+  "delta": {
+    "stack": -28,
+    "ticks": -98763954,
+    "words": -1022
+  },
+  "extra": {
+    "path": "/home/theseus/tmp/gcc-crossword-v1154.DeEAfd/extra-v1156/results.jsonl",
+    "sha256": "08cfdbaf2bcd8cb6b1a9796e299e017c3f364174324d49fd1df8266e2f844ef4"
+  },
+  "extra_identical_assembly": 462,
+  "extra_reference": {
+    "path": "/home/theseus/tmp/gcc-kcc-regalloc-v1128.mLEU1q/extra-v1137/results.jsonl",
+    "sha256": "aa06f432bf01852dbb3365dd4a10952bd045ea48061841da466d6fb8d880d387"
+  },
+  "installed_unchanged": true,
+  "inventory": {
+    "path": "/home/theseus/tmp/gcc-crossword-v1154.DeEAfd/inventory-v1158.json",
+    "sha256": "fd861765d4e4de49c54bac587dce3777d91343d092cfd19c9b93ea3bafd4ad6b"
+  },
+  "inventory_script": {
+    "path": "/home/theseus/tmp/gcc-crossword-v1154.DeEAfd/audit-kcc-asm-v1158.py",
+    "sha256": "d4a2985db471001b236b3b40c371c33db437782ab19d8030c2020c5ff54f4058"
+  },
+  "inventory_summary": {
+    "cells": 80,
+    "equal": 16,
+    "gcc_shorter": 746,
+    "kcc_shorter": 52,
+    "label_pairs": 814
+  },
+  "limitations": [
+    "H1024 absolute gates passed; G462 compiler assembly exact to V1134. V202 observer rebind covers twelve changed cells, not every possible packed address or interruption.",
+    "No clean production build, legacy DAS, or remaining acceptance gates; V1154 private only. V1143 bitstream policy still open."
+  ],
+  "matrix": {
+    "path": "/home/theseus/tmp/gcc-crossword-v1154.DeEAfd/matrix-v1155/report.json",
+    "sha256": "db1f0bb1d1f7663bb886ca649c9286e9ce78d123a88e617794c68d4a7a943f79"
+  },
+  "observer": {
+    "path": "/home/theseus/tmp/gcc-crossword-v1154.DeEAfd/observer-v1157/report.json",
+    "sha256": "3ceba623b46452b71272f3b24ea6a051d5cf8a4761f99a2302cf105e6f22363a"
+  },
+  "observer_script": {
+    "path": "/home/theseus/git/pdp10-testkit/tools/observe-crossword-v1157.py",
+    "sha256": "e8a45ffbb316d082fe0ba4607f4f2c0ca0cfc9646c1ce6c189f16d40a344060b"
+  },
+  "parent": {
+    "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-BITSTREAM-EXEC-LAYOUT-20261210-V1153.json",
+    "sha256": "442a279de06d99a6d542b0f63187193b63341345dddf00bbb6cd4fe6c269e563"
+  },
+  "patch_relative_to_v1134": {
+    "path": "/home/theseus/tmp/gcc-crossword-v1154.DeEAfd/crossword-v1154.patch",
+    "sha256": "ec8f5fd3e8d464e820bbbba57efad2466057891bf2fd7911513556fad495b7e8"
+  },
+  "rank_census": {
+    "O2": {
+      "counts": {
+        "better": 88,
+        "equal": 12,
+        "worse": 156
+      },
+      "deficits": [
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 14987,
+          "test": "main-candidate-gcc-bitfield-word-displacement-v59x"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 14987,
+          "test": "main-candidate-gcc-bitfield-word-displacement-v59x"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 14987,
+          "test": "main-candidate-gcc-bitfield-word-displacement-v59x"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 14987,
+          "test": "main-candidate-gcc-bitfield-word-displacement-v59x"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 12419,
+          "test": "main-candidate-gcc-indirect-record-index-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 12419,
+          "test": "main-candidate-gcc-indirect-record-index-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 12419,
+          "test": "main-candidate-gcc-indirect-record-index-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 12419,
+          "test": "main-candidate-gcc-indirect-record-index-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 207151,
+          "test": "main-candidate-gcc-packed-complex-words-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 207151,
+          "test": "main-candidate-gcc-packed-complex-words-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 207151,
+          "test": "main-candidate-gcc-packed-complex-words-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 207151,
+          "test": "main-candidate-gcc-packed-complex-words-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 12878,
+          "test": "main-candidate-gcc-packed-double-words-v60d"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 12878,
+          "test": "main-candidate-gcc-packed-double-words-v60d"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 12878,
+          "test": "main-candidate-gcc-packed-double-words-v60d"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 12878,
+          "test": "main-candidate-gcc-packed-double-words-v60d"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 154876,
+          "test": "main-candidate-gcc-packed-mixed-align-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 154876,
+          "test": "main-candidate-gcc-packed-mixed-align-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 154876,
+          "test": "main-candidate-gcc-packed-mixed-align-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 154876,
+          "test": "main-candidate-gcc-packed-mixed-align-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 33280,
+          "test": "main-candidate-gcc-packed-pointer-words-v60c"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 33280,
+          "test": "main-candidate-gcc-packed-pointer-words-v60c"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 33280,
+          "test": "main-candidate-gcc-packed-pointer-words-v60c"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 33280,
+          "test": "main-candidate-gcc-packed-pointer-words-v60c"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 124078,
+          "test": "main-candidate-gcc-packed-qi-array-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 124078,
+          "test": "main-candidate-gcc-packed-qi-array-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 124078,
+          "test": "main-candidate-gcc-packed-qi-array-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 124078,
+          "test": "main-candidate-gcc-packed-qi-array-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 62675,
+          "test": "main-candidate-gcc-packed-record-byte-position-v48d"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 62675,
+          "test": "main-candidate-gcc-packed-record-byte-position-v48d"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 62675,
+          "test": "main-candidate-gcc-packed-record-byte-position-v48d"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 62675,
+          "test": "main-candidate-gcc-packed-record-byte-position-v48d"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 5645882,
+          "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 5645882,
+          "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 653893,
+          "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 653893,
+          "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 14080,
+          "test": "main-candidate-gcc-pdp6-halfword-member-array-v172a"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 14080,
+          "test": "main-candidate-gcc-pdp6-halfword-member-array-v172a"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 14080,
+          "test": "main-candidate-gcc-pdp6-halfword-member-array-v172a"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 14080,
+          "test": "main-candidate-gcc-pdp6-halfword-member-array-v172a"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 2208884,
+          "test": "main-candidate-gcc-pdp6-packed-di-roots-v199"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 2221859,
+          "test": "main-candidate-gcc-pdp6-packed-di-roots-v199"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 665716,
+          "test": "main-candidate-gcc-pdp6-packed-di-roots-v199"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 650701,
+          "test": "main-candidate-gcc-pdp6-packed-di-roots-v199"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 297138514,
+          "test": "main-candidate-gcc-pdp6-packed-di-v199"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 295683579,
+          "test": "main-candidate-gcc-pdp6-packed-di-v199"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 266057348,
+          "test": "main-candidate-gcc-pdp6-packed-di-v199"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 264602413,
+          "test": "main-candidate-gcc-pdp6-packed-di-v199"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 12089908,
+          "test": "main-candidate-gcc-pdp6-packed-mixed-pair-v195"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 12089908,
+          "test": "main-candidate-gcc-pdp6-packed-mixed-pair-v195"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 143324855,
+          "test": "main-candidate-gcc-pdp6-packed-mixed-pair-words-v195"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 143324855,
+          "test": "main-candidate-gcc-pdp6-packed-mixed-pair-words-v195"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 125949617,
+          "test": "main-candidate-gcc-pdp6-packed-mixed-pair-words-v195"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 125949617,
+          "test": "main-candidate-gcc-pdp6-packed-mixed-pair-words-v195"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 42283460,
+          "test": "main-candidate-gcc-pdp6-packed-mixed-stride-v193"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 42283460,
+          "test": "main-candidate-gcc-pdp6-packed-mixed-stride-v193"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 13693431,
+          "test": "main-candidate-gcc-pdp6-packed-mixed-stride-v193"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 13693431,
+          "test": "main-candidate-gcc-pdp6-packed-mixed-stride-v193"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 339570,
+          "test": "main-candidate-gcc-pdp6-packed-named-v187"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 339570,
+          "test": "main-candidate-gcc-pdp6-packed-named-v187"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 339570,
+          "test": "main-candidate-gcc-pdp6-packed-named-v187"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 339570,
+          "test": "main-candidate-gcc-pdp6-packed-named-v187"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 341896523,
+          "test": "main-candidate-gcc-pdp6-packed-pair-access-v198"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 341896523,
+          "test": "main-candidate-gcc-pdp6-packed-pair-access-v198"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 316494797,
+          "test": "main-candidate-gcc-pdp6-packed-pair-access-v198"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 316494797,
+          "test": "main-candidate-gcc-pdp6-packed-pair-access-v198"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 188916,
+          "test": "main-candidate-gcc-pdp6-packed-pair-embedded-v204"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 188916,
+          "test": "main-candidate-gcc-pdp6-packed-pair-embedded-v204"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 188916,
+          "test": "main-candidate-gcc-pdp6-packed-pair-embedded-v204"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 188916,
+          "test": "main-candidate-gcc-pdp6-packed-pair-embedded-v204"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 230490,
+          "test": "main-candidate-gcc-pdp6-packed-pair-parameter-v204"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 230490,
+          "test": "main-candidate-gcc-pdp6-packed-pair-parameter-v204"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 217410,
+          "test": "main-candidate-gcc-pdp6-packed-pair-parameter-v204"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 217410,
+          "test": "main-candidate-gcc-pdp6-packed-pair-parameter-v204"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 32361131,
+          "test": "main-candidate-gcc-pdp6-packed-param-array-v189"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 32361131,
+          "test": "main-candidate-gcc-pdp6-packed-param-array-v189"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 7600596,
+          "test": "main-candidate-gcc-pdp6-packed-param-array-v189"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 7600596,
+          "test": "main-candidate-gcc-pdp6-packed-param-array-v189"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 4333979,
+          "test": "main-candidate-gcc-pdp6-packed-param-pair-v196"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 4333979,
+          "test": "main-candidate-gcc-pdp6-packed-param-pair-v196"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 6479983,
+          "test": "main-candidate-gcc-pdp6-packed-param-pair-v196"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 6479983,
+          "test": "main-candidate-gcc-pdp6-packed-param-pair-v196"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 15230498,
+          "test": "main-candidate-gcc-pdp6-packed-sf-param-v197"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 15230498,
+          "test": "main-candidate-gcc-pdp6-packed-sf-param-v197"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 3915692,
+          "test": "main-candidate-gcc-pdp6-packed-sf-param-v197"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 3915692,
+          "test": "main-candidate-gcc-pdp6-packed-sf-param-v197"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 53529860,
+          "test": "main-candidate-gcc-pdp6-packed-sf-v197"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 53529860,
+          "test": "main-candidate-gcc-pdp6-packed-sf-v197"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 48141755,
+          "test": "main-candidate-gcc-pdp6-packed-sf-v197"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 48141755,
+          "test": "main-candidate-gcc-pdp6-packed-sf-v197"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 50433290,
+          "test": "main-candidate-gcc-pdp6-packed-sf-volatile-v197"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 50433290,
+          "test": "main-candidate-gcc-pdp6-packed-sf-volatile-v197"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 47147585,
+          "test": "main-candidate-gcc-pdp6-packed-sf-volatile-v197"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 47147585,
+          "test": "main-candidate-gcc-pdp6-packed-sf-volatile-v197"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 1391370,
+          "test": "main-candidate-gcc-pdp6-packed-union-root-v192"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 1391370,
+          "test": "main-candidate-gcc-pdp6-packed-union-root-v192"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 1661524,
+          "test": "main-candidate-gcc-pdp6-packed-union-root-v192"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 1661524,
+          "test": "main-candidate-gcc-pdp6-packed-union-root-v192"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 533510,
+          "test": "main-candidate-gcc-pdp6-packed-union-width-v192"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 533510,
+          "test": "main-candidate-gcc-pdp6-packed-union-width-v192"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 543877,
+          "test": "main-candidate-gcc-pdp6-packed-union-width-v192"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 543877,
+          "test": "main-candidate-gcc-pdp6-packed-union-width-v192"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 4838789,
+          "test": "main-candidate-gcc-pdp6-packed-volatile-array-v188"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 4838789,
+          "test": "main-candidate-gcc-pdp6-packed-volatile-array-v188"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 1962605,
+          "test": "main-candidate-gcc-pdp6-packed-volatile-array-v188"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 1962605,
+          "test": "main-candidate-gcc-pdp6-packed-volatile-array-v188"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 144341722,
+          "test": "main-candidate-gcc-pdp6-packed-volatile-pair-v196"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 144341722,
+          "test": "main-candidate-gcc-pdp6-packed-volatile-pair-v196"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 126930442,
+          "test": "main-candidate-gcc-pdp6-packed-volatile-pair-v196"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 126930442,
+          "test": "main-candidate-gcc-pdp6-packed-volatile-pair-v196"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 72650,
+          "test": "main-candidate-gcc-pdp6-packed-volatile-result-v187c"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 72650,
+          "test": "main-candidate-gcc-pdp6-packed-volatile-result-v187c"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 72650,
+          "test": "main-candidate-gcc-pdp6-packed-volatile-result-v187c"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 72650,
+          "test": "main-candidate-gcc-pdp6-packed-volatile-result-v187c"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 585122,
+          "test": "main-candidate-gcc-pdp6-packed-wide-field-v203"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 616736,
+          "test": "main-candidate-gcc-pdp6-packed-wide-field-v203"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 585122,
+          "test": "main-candidate-gcc-pdp6-packed-wide-field-v203"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 616736,
+          "test": "main-candidate-gcc-pdp6-packed-wide-field-v203"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 38739419,
+          "test": "main-candidate-gcc-pdp6-packed-wide-grid-v203"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 47880763,
+          "test": "main-candidate-gcc-pdp6-packed-wide-grid-v203"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 38739419,
+          "test": "main-candidate-gcc-pdp6-packed-wide-grid-v203"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 47880763,
+          "test": "main-candidate-gcc-pdp6-packed-wide-grid-v203"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 789852,
+          "test": "main-candidate-gcc-pdp6-packed-word-stride-v191"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 789852,
+          "test": "main-candidate-gcc-pdp6-packed-word-stride-v191"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 789852,
+          "test": "main-candidate-gcc-pdp6-packed-word-stride-v191"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 789852,
+          "test": "main-candidate-gcc-pdp6-packed-word-stride-v191"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 67733056,
+          "test": "main-candidate-gcc-pdp6-scalar-domain-v172"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 67733056,
+          "test": "main-candidate-gcc-pdp6-scalar-domain-v172"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 67733056,
+          "test": "main-candidate-gcc-pdp6-scalar-domain-v172"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 67733056,
+          "test": "main-candidate-gcc-pdp6-scalar-domain-v172"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 922920,
+          "test": "main-candidate-gcc-pdp6-scalar-store-v138"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 922920,
+          "test": "main-candidate-gcc-pdp6-scalar-store-v138"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 922920,
+          "test": "main-candidate-gcc-pdp6-scalar-store-v138"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 922920,
+          "test": "main-candidate-gcc-pdp6-scalar-store-v138"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 4655,
+          "test": "main-candidate-gcc-stack-narrow-reloc-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 4655,
+          "test": "main-candidate-gcc-stack-narrow-reloc-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 4655,
+          "test": "main-candidate-gcc-stack-narrow-reloc-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 4655,
+          "test": "main-candidate-gcc-stack-narrow-reloc-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 142103,
+          "test": "main-candidate-gcc-stack-pointer-insert-v60t"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 142103,
+          "test": "main-candidate-gcc-stack-pointer-insert-v60t"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 142103,
+          "test": "main-candidate-gcc-stack-pointer-insert-v60t"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 142103,
+          "test": "main-candidate-gcc-stack-pointer-insert-v60t"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 4700,
+          "test": "main-candidate-gcc-volatile-indexed-bitfields-v60a"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 4700,
+          "test": "main-candidate-gcc-volatile-indexed-bitfields-v60a"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 4700,
+          "test": "main-candidate-gcc-volatile-indexed-bitfields-v60a"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 4700,
+          "test": "main-candidate-gcc-volatile-indexed-bitfields-v60a"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 4700,
+          "test": "main-candidate-gcc-wide-bitfield-static-v60b"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 4700,
+          "test": "main-candidate-gcc-wide-bitfield-static-v60b"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 4700,
+          "test": "main-candidate-gcc-wide-bitfield-static-v60b"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 4700,
+          "test": "main-candidate-gcc-wide-bitfield-static-v60b"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 22595,
+          "test": "main-pdp10-packed-unaligned-complex-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 22595,
+          "test": "main-pdp10-packed-unaligned-complex-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 22595,
+          "test": "main-pdp10-packed-unaligned-complex-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 22595,
+          "test": "main-pdp10-packed-unaligned-complex-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 64562,
+          "test": "rh18"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 64562,
+          "test": "rh18"
+        }
+      ]
+    },
+    "Os": {
+      "counts": {
+        "better": 208,
+        "equal": 30,
+        "worse": 18
+      },
+      "deficits": [
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 5,
+          "test": "main-candidate-gcc-bitfield-cast-promotion-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 5,
+          "test": "main-candidate-gcc-bitfield-cast-promotion-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 5,
+          "test": "main-candidate-gcc-bitfield-cast-promotion-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 5,
+          "test": "main-candidate-gcc-bitfield-cast-promotion-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 20,
+          "test": "main-candidate-gcc-wide-bitfield-words-v60b"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 1,
+          "test": "main-candidate-gcc-wide-bitfield-words-v60b"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 20,
+          "test": "main-candidate-gcc-wide-bitfield-words-v60b"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 1,
+          "test": "main-candidate-gcc-wide-bitfield-words-v60b"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 5,
+          "test": "main-candidate-pdp10-packed-union-identifier-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 5,
+          "test": "main-candidate-pdp10-packed-union-identifier-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 5,
+          "test": "main-candidate-pdp10-packed-union-identifier-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 5,
+          "test": "main-candidate-pdp10-packed-union-identifier-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 2,
+          "test": "main-pdp10-packed-unaligned-complex-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 2,
+          "test": "main-pdp10-packed-unaligned-complex-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 2,
+          "test": "main-pdp10-packed-unaligned-complex-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 2,
+          "test": "main-pdp10-packed-unaligned-complex-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 3,
+          "test": "rh18"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 3,
+          "test": "rh18"
+        }
+      ]
+    }
+  },
+  "schema": "gcc-pdp6-phase-h-crossword-mask-reuse-v1158"
+}

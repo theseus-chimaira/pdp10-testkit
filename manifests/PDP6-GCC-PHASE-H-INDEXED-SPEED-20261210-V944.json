@@ -1,0 +1,496 @@
+{
+  "candidates": {
+    "940": {
+      "absolute_regressions": [
+        {
+          "cell": "main-candidate-71-base-O1-gcc-volatile-indexed-bitfields-v60a",
+          "delta_stack": 0,
+          "delta_ticks": 3549,
+          "delta_words": 3
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-volatile-indexed-bitfields-v60a",
+          "delta_stack": 0,
+          "delta_ticks": 3549,
+          "delta_words": 3
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-volatile-indexed-bitfields-v60a",
+          "delta_stack": 0,
+          "delta_ticks": 3549,
+          "delta_words": 3
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-volatile-indexed-bitfields-v60a",
+          "delta_stack": 0,
+          "delta_ticks": 3549,
+          "delta_words": 3
+        }
+      ],
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-phase-h-indexed-speed-v940.EDyG6s/compiler-v940/cc1",
+        "sha256": "52a53361eee6b4d03f95877c47c3394260d52bce4c0772ac4b5aeb238f0b6ad3"
+      },
+      "counts": {
+        "EXACT": 928,
+        "PASS": 66,
+        "REUSED": 30
+      },
+      "faster": 76,
+      "installed": false,
+      "lower_stack": 10,
+      "measurement_script": {
+        "path": "/home/theseus/git/pdp10-testkit/tools/measure-gcc-pdp6-phase-h-indexed-speed-v940.py",
+        "sha256": "7d5717c02ad1ec2fb4f54c32a9bd535e3ee217a87322dd02ce3ea4657b689f67"
+      },
+      "rank_better": [
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "metric": "Os_words",
+          "new": -1,
+          "old": 3,
+          "test": "main-candidate-gcc-pdp6-packed-nested-root-v190"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "metric": "Os_words",
+          "new": -1,
+          "old": 3,
+          "test": "main-candidate-gcc-pdp6-packed-nested-root-v190"
+        }
+      ],
+      "rank_counts": {
+        "O1_time": {
+          "better": 256
+        },
+        "O2_time": {
+          "better": 90,
+          "equal": 12,
+          "worse": 154
+        },
+        "Os_words": {
+          "better": 204,
+          "equal": 30,
+          "worse": 22
+        }
+      },
+      "rank_worse": [
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "metric": "O2_time",
+          "new": 23498,
+          "old": -37917,
+          "test": "main-candidate-gcc-indexed-bitfield-words-v59z"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "metric": "O2_time",
+          "new": 23498,
+          "old": -37917,
+          "test": "main-candidate-gcc-indexed-bitfield-words-v59z"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "metric": "Os_words",
+          "new": 1,
+          "old": 0,
+          "test": "main-candidate-gcc-pdp6-packed-word-stride-v191"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "metric": "Os_words",
+          "new": 1,
+          "old": 0,
+          "test": "main-candidate-gcc-pdp6-packed-word-stride-v191"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "metric": "Os_words",
+          "new": 1,
+          "old": 0,
+          "test": "main-candidate-gcc-pdp6-packed-word-stride-v191"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "metric": "Os_words",
+          "new": 1,
+          "old": 0,
+          "test": "main-candidate-gcc-pdp6-packed-word-stride-v191"
+        }
+      ],
+      "report": {
+        "path": "/home/theseus/tmp/gcc-phase-h-indexed-speed-v940.EDyG6s/matrix-v940/report.json",
+        "sha256": "1072e44049bb70e26885d6738e01f7bfb65e4d6969e8ea080951f5130cf62d0a"
+      },
+      "scope": "matrix",
+      "smaller": 66,
+      "source_patch": {
+        "path": "/home/theseus/tmp/gcc-phase-h-indexed-speed-v940.EDyG6s/source-v940.patch",
+        "sha256": "2b3d4f456931f4cb9b44368609912fd65b1bcea366996eb198b094df7e4e5681"
+      },
+      "sum_delta_words": -170
+    },
+    "941": {
+      "absolute_regressions": [
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-indexed-bitfield-words-v59z",
+          "delta_stack": 0,
+          "delta_ticks": -3684,
+          "delta_words": 1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-grid-v188",
+          "delta_stack": 0,
+          "delta_ticks": 173441,
+          "delta_words": -2
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-indexed-bitfield-words-v59z",
+          "delta_stack": 0,
+          "delta_ticks": -3684,
+          "delta_words": 1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-grid-v188",
+          "delta_stack": 0,
+          "delta_ticks": 173441,
+          "delta_words": -2
+        }
+      ],
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-phase-h-indexed-speed-v940.EDyG6s/compiler-v941/cc1",
+        "sha256": "7d2e2fbce506e6d23fef8ca479455867a0440eb0faefe56197ad98eb747f1419"
+      },
+      "counts": {
+        "EXACT": 60,
+        "PASS": 6,
+        "REUSED": 30
+      },
+      "faster": 34,
+      "installed": false,
+      "lower_stack": 10,
+      "measurement_script": {
+        "path": "/home/theseus/git/pdp10-testkit/tools/measure-gcc-pdp6-phase-h-indexed-speed-v941.py",
+        "sha256": "6964e8b3ab6aa8e905f6cfff4055e1ac912cf4e1da6677ad268fb58eff38390f"
+      },
+      "rank_better": [
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "metric": "Os_words",
+          "new": 0,
+          "old": 3,
+          "test": "main-candidate-gcc-pdp6-packed-nested-root-v190"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "metric": "Os_words",
+          "new": 0,
+          "old": 3,
+          "test": "main-candidate-gcc-pdp6-packed-nested-root-v190"
+        }
+      ],
+      "rank_counts": {
+        "O1_time": {
+          "better": 24
+        },
+        "O2_time": {
+          "better": 18,
+          "worse": 6
+        },
+        "Os_words": {
+          "better": 22,
+          "equal": 2
+        }
+      },
+      "rank_worse": [
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "metric": "O2_time",
+          "new": 19814,
+          "old": -37917,
+          "test": "main-candidate-gcc-indexed-bitfield-words-v59z"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "metric": "O2_time",
+          "new": 19814,
+          "old": -37917,
+          "test": "main-candidate-gcc-indexed-bitfield-words-v59z"
+        }
+      ],
+      "report": {
+        "path": "/home/theseus/tmp/gcc-phase-h-indexed-speed-v940.EDyG6s/focused-v941/report.json",
+        "sha256": "9559e283565ff36f46e327ae4736da47deb5c0b530cb92fc837f1e84dc51ef26"
+      },
+      "scope": "focused",
+      "smaller": 34,
+      "source_patch": {
+        "path": "/home/theseus/tmp/gcc-phase-h-indexed-speed-v940.EDyG6s/source-v941.patch",
+        "sha256": "ada349e29471e2a501c8da5ef7659737675e341b58c56adf9773acdd95235753"
+      },
+      "sum_delta_words": -116
+    },
+    "942": {
+      "absolute_regressions": [],
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-phase-h-indexed-speed-v940.EDyG6s/compiler-v942/cc1",
+        "sha256": "7ed3c8e20b7bb084d63c9f454c34b0406b6cdf0618b7f3a62afca612973a4a99"
+      },
+      "counts": {
+        "EXACT": 64,
+        "PASS": 2,
+        "REUSED": 30
+      },
+      "faster": 32,
+      "installed": false,
+      "lower_stack": 10,
+      "measurement_script": {
+        "path": "/home/theseus/git/pdp10-testkit/tools/measure-gcc-pdp6-phase-h-indexed-speed-v942.py",
+        "sha256": "cbf7d5a9144ffd68dd17d76c31cbc2d5e1ebda5d2732a728c8127a5e6da34fee"
+      },
+      "rank_better": [
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "metric": "Os_words",
+          "new": -1,
+          "old": 3,
+          "test": "main-candidate-gcc-pdp6-packed-nested-root-v190"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "metric": "Os_words",
+          "new": -1,
+          "old": 3,
+          "test": "main-candidate-gcc-pdp6-packed-nested-root-v190"
+        }
+      ],
+      "rank_counts": {
+        "O1_time": {
+          "better": 24
+        },
+        "O2_time": {
+          "better": 20,
+          "worse": 4
+        },
+        "Os_words": {
+          "better": 24
+        }
+      },
+      "rank_worse": [],
+      "report": {
+        "path": "/home/theseus/tmp/gcc-phase-h-indexed-speed-v940.EDyG6s/focused-v942/report.json",
+        "sha256": "ea82a0bc2039e288445f0a8c5e133dda2d3461d82736961bf37110186fa75726"
+      },
+      "scope": "focused",
+      "smaller": 32,
+      "source_patch": {
+        "path": "/home/theseus/tmp/gcc-phase-h-indexed-speed-v940.EDyG6s/source-v942.patch",
+        "sha256": "4d95731e6cccfe1b5fbf347cf1fb0b793558a1fe93e09c86732d7741ed45ce55"
+      },
+      "sum_delta_words": -116
+    },
+    "943": {
+      "absolute_regressions": [
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-transactions-v202",
+          "delta_stack": 1,
+          "delta_ticks": -490048,
+          "delta_words": 0
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-transactions-v202",
+          "delta_stack": 1,
+          "delta_ticks": -490048,
+          "delta_words": 0
+        },
+        {
+          "cell": "sc-dynamic-71-pdp6-O2",
+          "delta_stack": 1,
+          "delta_ticks": -490048,
+          "delta_words": 0
+        },
+        {
+          "cell": "sc-dynamic-72-pdp6-O2",
+          "delta_stack": 1,
+          "delta_ticks": -490048,
+          "delta_words": 0
+        },
+        {
+          "cell": "sc-root-fixed-71-pdp6-O2",
+          "delta_stack": 1,
+          "delta_ticks": -490048,
+          "delta_words": 0
+        },
+        {
+          "cell": "sc-root-fixed-72-pdp6-O2",
+          "delta_stack": 1,
+          "delta_ticks": -490048,
+          "delta_words": 0
+        },
+        {
+          "cell": "sc-root-fixed-parameter-71-pdp6-O2",
+          "delta_stack": 1,
+          "delta_ticks": -759285,
+          "delta_words": -1
+        },
+        {
+          "cell": "sc-root-fixed-parameter-72-pdp6-O2",
+          "delta_stack": 1,
+          "delta_ticks": -759285,
+          "delta_words": -1
+        },
+        {
+          "cell": "sc-root-parameter-71-pdp6-O2",
+          "delta_stack": 1,
+          "delta_ticks": -758453,
+          "delta_words": -1
+        },
+        {
+          "cell": "sc-root-parameter-72-pdp6-O2",
+          "delta_stack": 1,
+          "delta_ticks": -758453,
+          "delta_words": -1
+        }
+      ],
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-phase-h-indexed-speed-v940.EDyG6s/compiler-v943/cc1",
+        "sha256": "c9b1e89ea4589754eb4df09fed12f462f569266c39c8244463f20047f3872d38"
+      },
+      "counts": {
+        "EXACT": 954,
+        "PASS": 30,
+        "REUSED": 40
+      },
+      "faster": 56,
+      "installed": false,
+      "lower_stack": 6,
+      "measurement_script": {
+        "path": "/home/theseus/git/pdp10-testkit/tools/measure-gcc-pdp6-phase-h-indexed-speed-v943.py",
+        "sha256": "31f7699df748d2233c6ad41a48834d3e33330ccd20e3c58be09ac0d0d2bcb94e"
+      },
+      "rank_better": [
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "metric": "Os_words",
+          "new": -1,
+          "old": 3,
+          "test": "main-candidate-gcc-pdp6-packed-nested-root-v190"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "metric": "Os_words",
+          "new": -1,
+          "old": 3,
+          "test": "main-candidate-gcc-pdp6-packed-nested-root-v190"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "metric": "O2_time",
+          "new": -177137,
+          "old": 89048,
+          "test": "main-candidate-gcc-pdp6-packed-wide-transactions-v203"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "metric": "O2_time",
+          "new": -138175,
+          "old": 120070,
+          "test": "main-candidate-gcc-pdp6-packed-wide-transactions-v203"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "metric": "Os_words",
+          "new": -1,
+          "old": 0,
+          "test": "main-candidate-gcc-pdp6-packed-word-stride-v191"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "metric": "Os_words",
+          "new": -1,
+          "old": 0,
+          "test": "main-candidate-gcc-pdp6-packed-word-stride-v191"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "metric": "Os_words",
+          "new": -1,
+          "old": 0,
+          "test": "main-candidate-gcc-pdp6-packed-word-stride-v191"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "metric": "Os_words",
+          "new": -1,
+          "old": 0,
+          "test": "main-candidate-gcc-pdp6-packed-word-stride-v191"
+        }
+      ],
+      "rank_counts": {
+        "O1_time": {
+          "better": 256
+        },
+        "O2_time": {
+          "better": 94,
+          "equal": 12,
+          "worse": 150
+        },
+        "Os_words": {
+          "better": 208,
+          "equal": 30,
+          "worse": 18
+        }
+      },
+      "rank_worse": [],
+      "report": {
+        "path": "/home/theseus/tmp/gcc-phase-h-indexed-speed-v940.EDyG6s/matrix-v943/report.json",
+        "sha256": "8a4eaecf58df1ebc8f0214a024d05139f9fd6707aac2a762498a10a5c92833f6"
+      },
+      "scope": "matrix",
+      "smaller": 44,
+      "source_patch": {
+        "path": "/home/theseus/tmp/gcc-phase-h-indexed-speed-v940.EDyG6s/source-v943.patch",
+        "sha256": "214653f0efc3b7c97ee3071d657829071c07ea409404c0f06846c7f963b2a965"
+      },
+      "sum_delta_words": -102
+    }
+  },
+  "installed_compiler_sha256": "2e00875b75aab604b218fb49e4c2d407617c255fae47e7c1ae0195c8e8022214",
+  "installed_source_commit": "7bdcf819883905158fa33ab1a7080834914c7591",
+  "installed_unchanged": true,
+  "limitations": [
+    "No candidate installed or committed; no additional Phase G or clean production qualification.",
+    "V940 applies indexed physical EAs at all optimized levels; four O1 volatile-indexed-bitfields regressions.",
+    "V941 charges tied-shift copy, but produces size/timing regressions in focused checks.",
+    "V942 instead charges the copy of the invariant minuend of a native tied subtraction; focused tests pass and both PDP6 indexed-bitfield O2 deficits are removed.",
+    "V943 keeps indexed EAs in size mode or when expensive optimization is available, avoiding the V940 O1 regressions, but adds one stack word in ten scalar-transaction profiles.",
+    "Existing optimization policy and frozen workloads unchanged."
+  ],
+  "parent": {
+    "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-CLEAR-HALFWORD-20261210-V939.json",
+    "sha256": "c60a83ad440c3ddfe1f22efb826ddc6dc2079a27b15e80309a2db9c4136e13c8"
+  },
+  "schema": "gcc-pdp6-phase-h-indexed-speed-v944"
+}

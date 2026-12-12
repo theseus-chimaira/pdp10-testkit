@@ -1,0 +1,3601 @@
+{
+  "candidate_cc1": {
+    "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/compiler-v1718/cc1",
+    "sha256": "862a0264001ee78d136bda2ef1e5ed32e5a801f61bb6da7132248fb96e8086e0"
+  },
+  "experiments": {
+    "1710": {
+      "compiler_sha256": "809e67b616637be60b7202a7a8520f65068a914e84c0fbf135396c20e240cc4d",
+      "counts": {
+        "EXACT": 124,
+        "PASS": 40,
+        "REUSED": 92
+      },
+      "delta": [
+        -6316,
+        -2355005993,
+        -72
+      ],
+      "losses": [
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-complex-words-v1",
+          "delta": [
+            -69,
+            -1495636,
+            1
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-pair-embedded-v204",
+          "delta": [
+            -65,
+            -1384342,
+            1
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "delta": [
+            -65,
+            -1381362,
+            1
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-complex-words-v1",
+          "delta": [
+            -69,
+            -1495636,
+            1
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-pair-v195",
+          "delta": [
+            -74,
+            -53545473,
+            1
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+          "delta": [
+            -72,
+            -52491528,
+            1
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-embedded-v204",
+          "delta": [
+            -65,
+            -1384342,
+            1
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "delta": [
+            -65,
+            -1383567,
+            1
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+          "delta": [
+            -156,
+            -19251474,
+            3
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-pair-v196",
+          "delta": [
+            -68,
+            -51492758,
+            2
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-complex-words-v1",
+          "delta": [
+            -69,
+            -1495636,
+            1
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-pair-embedded-v204",
+          "delta": [
+            -65,
+            -1384342,
+            1
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "delta": [
+            -65,
+            -1381362,
+            1
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-complex-words-v1",
+          "delta": [
+            -69,
+            -1495636,
+            1
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-pair-v195",
+          "delta": [
+            -74,
+            -53545473,
+            1
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+          "delta": [
+            -72,
+            -52491528,
+            1
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-embedded-v204",
+          "delta": [
+            -65,
+            -1384342,
+            1
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "delta": [
+            -65,
+            -1383567,
+            1
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+          "delta": [
+            -156,
+            -19251474,
+            3
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-pair-v196",
+          "delta": [
+            -68,
+            -51492758,
+            2
+          ]
+        }
+      ],
+      "provisional_o2_deficits": [
+        {
+          "cell": "main-candidate-71-base-O2-gcc-bitfield-cast-promotion-v1",
+          "ticks": 26610
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-bitfield-cast-promotion-v1",
+          "ticks": 26610
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-bitfield-cast-promotion-v1",
+          "ticks": 26610
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-bitfield-cast-promotion-v1",
+          "ticks": 26610
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-bitfield-word-displacement-v59x",
+          "ticks": 14347
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-bitfield-word-displacement-v59x",
+          "ticks": 14347
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-bitfield-word-displacement-v59x",
+          "ticks": 14347
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-bitfield-word-displacement-v59x",
+          "ticks": 14347
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-dynamic-scalar-member-v1",
+          "ticks": 48366
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-dynamic-scalar-member-v1",
+          "ticks": 48366
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-dynamic-scalar-member-v1",
+          "ticks": 48366
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-dynamic-scalar-member-v1",
+          "ticks": 48366
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-indirect-record-index-v1",
+          "ticks": 17524
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-indirect-record-index-v1",
+          "ticks": 17524
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-indirect-record-index-v1",
+          "ticks": 17524
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-indirect-record-index-v1",
+          "ticks": 17524
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-double-words-v60d",
+          "ticks": 27712
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-double-words-v60d",
+          "ticks": 27712
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-double-words-v60d",
+          "ticks": 27712
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-double-words-v60d",
+          "ticks": 27712
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-mixed-align-v1",
+          "ticks": 158566
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-mixed-align-v1",
+          "ticks": 158566
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-mixed-align-v1",
+          "ticks": 158566
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-mixed-align-v1",
+          "ticks": 158566
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-pointer-words-v60c",
+          "ticks": 36295
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-pointer-words-v60c",
+          "ticks": 36274
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-pointer-words-v60c",
+          "ticks": 36295
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-pointer-words-v60c",
+          "ticks": 36274
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-qi-array-v1",
+          "ticks": 110112
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-qi-array-v1",
+          "ticks": 110112
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-qi-array-v1",
+          "ticks": 110112
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-qi-array-v1",
+          "ticks": 110112
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-ac0-crossword-v186",
+          "ticks": 5326744
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-ac0-crossword-v186",
+          "ticks": 1664763
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-ac0-crossword-v186",
+          "ticks": 5326744
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-ac0-crossword-v186",
+          "ticks": 1664763
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-halfword-member-array-v172a",
+          "ticks": 33290
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-halfword-member-array-v172a",
+          "ticks": 33290
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-halfword-member-array-v172a",
+          "ticks": 33290
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-halfword-member-array-v172a",
+          "ticks": 33290
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-di-v199",
+          "ticks": 252480947
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-di-v199",
+          "ticks": 236500150
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-di-v199",
+          "ticks": 252480947
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-di-v199",
+          "ticks": 236500150
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-element-address-v204",
+          "ticks": 1718094
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-element-address-v204",
+          "ticks": 1718094
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+          "ticks": 126696889
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+          "ticks": 122540938
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+          "ticks": 126696889
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+          "ticks": 122540938
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-mixed-stride-v193",
+          "ticks": 40758984
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-stride-v193",
+          "ticks": 13698131
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-mixed-stride-v193",
+          "ticks": 40758984
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-stride-v193",
+          "ticks": 13698131
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-named-v187",
+          "ticks": 340270
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-named-v187",
+          "ticks": 340270
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-named-v187",
+          "ticks": 340270
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-named-v187",
+          "ticks": 340270
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-pair-access-v198",
+          "ticks": 304185170
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-access-v198",
+          "ticks": 291223815
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-pair-access-v198",
+          "ticks": 304185170
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-access-v198",
+          "ticks": 291223815
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-param-array-v189",
+          "ticks": 30412565
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-param-array-v189",
+          "ticks": 7561506
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-param-array-v189",
+          "ticks": 30412565
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-param-array-v189",
+          "ticks": 7561506
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-sf-v197",
+          "ticks": 44485605
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-v197",
+          "ticks": 42722785
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-sf-v197",
+          "ticks": 44485605
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-v197",
+          "ticks": 42722785
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-sf-volatile-v197",
+          "ticks": 40333855
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-volatile-v197",
+          "ticks": 38353770
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-sf-volatile-v197",
+          "ticks": 40333855
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-volatile-v197",
+          "ticks": 38353770
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-union-root-v192",
+          "ticks": 1395330
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-union-root-v192",
+          "ticks": 1661529
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-union-root-v192",
+          "ticks": 1395330
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-union-root-v192",
+          "ticks": 1661529
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-union-width-v192",
+          "ticks": 688080
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-union-width-v192",
+          "ticks": 698227
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-union-width-v192",
+          "ticks": 688080
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-union-width-v192",
+          "ticks": 698227
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-volatile-array-v188",
+          "ticks": 3991065
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-array-v188",
+          "ticks": 1957305
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-volatile-array-v188",
+          "ticks": 3991065
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-array-v188",
+          "ticks": 1957305
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-volatile-pair-v196",
+          "ticks": 130652469
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-pair-v196",
+          "ticks": 124951198
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-volatile-pair-v196",
+          "ticks": 130652469
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-pair-v196",
+          "ticks": 124951198
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-volatile-result-v187c",
+          "ticks": 71650
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-result-v187c",
+          "ticks": 71650
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-volatile-result-v187c",
+          "ticks": 71650
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-result-v187c",
+          "ticks": 71650
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-wide-field-v203",
+          "ticks": 503356
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-wide-field-v203",
+          "ticks": 503356
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-wide-field-v203",
+          "ticks": 523301
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-wide-field-v203",
+          "ticks": 523301
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-wide-grid-v203",
+          "ticks": 4882395
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-wide-grid-v203",
+          "ticks": 4882395
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-wide-grid-v203",
+          "ticks": 17490076
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-wide-grid-v203",
+          "ticks": 17490076
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-word-stride-v191",
+          "ticks": 793062
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-word-stride-v191",
+          "ticks": 793062
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-word-stride-v191",
+          "ticks": 793062
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-word-stride-v191",
+          "ticks": 793062
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-scalar-store-v138",
+          "ticks": 434280
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-scalar-store-v138",
+          "ticks": 434280
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-scalar-store-v138",
+          "ticks": 434280
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-scalar-store-v138",
+          "ticks": 434280
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-stack-narrow-reloc-v1",
+          "ticks": 4655
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-stack-narrow-reloc-v1",
+          "ticks": 4655
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-stack-narrow-reloc-v1",
+          "ticks": 4655
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-stack-narrow-reloc-v1",
+          "ticks": 4655
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-stack-pointer-insert-v60t",
+          "ticks": 97279
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-stack-pointer-insert-v60t",
+          "ticks": 97279
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-stack-pointer-insert-v60t",
+          "ticks": 97279
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-stack-pointer-insert-v60t",
+          "ticks": 97279
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-volatile-indexed-bitfields-v60a",
+          "ticks": 4700
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-volatile-indexed-bitfields-v60a",
+          "ticks": 4700
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-volatile-indexed-bitfields-v60a",
+          "ticks": 4700
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-volatile-indexed-bitfields-v60a",
+          "ticks": 4700
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-wide-bitfield-static-v60b",
+          "ticks": 4700
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-wide-bitfield-static-v60b",
+          "ticks": 4700
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-wide-bitfield-static-v60b",
+          "ticks": 4700
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-wide-bitfield-static-v60b",
+          "ticks": 4700
+        },
+        {
+          "cell": "main-71-base-O2-pdp10-packed-unaligned-complex-v1",
+          "ticks": 44957
+        },
+        {
+          "cell": "main-71-pdp6-O2-pdp10-packed-unaligned-complex-v1",
+          "ticks": 44957
+        },
+        {
+          "cell": "main-72-base-O2-pdp10-packed-unaligned-complex-v1",
+          "ticks": 44957
+        },
+        {
+          "cell": "main-72-pdp6-O2-pdp10-packed-unaligned-complex-v1",
+          "ticks": 44957
+        },
+        {
+          "cell": "rh18-71-base-O2",
+          "ticks": 83311
+        },
+        {
+          "cell": "rh18-72-base-O2",
+          "ticks": 83311
+        }
+      ],
+      "provisional_o2_gap": 3789358164,
+      "provisional_os_deficits": [
+        {
+          "cell": "main-candidate-71-base-Os-gcc-packed-complex-words-v1",
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-packed-complex-words-v1",
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-packed-complex-words-v1",
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-packed-complex-words-v1",
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-packed-record-byte-position-v48d",
+          "words": 14
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-packed-record-byte-position-v48d",
+          "words": 14
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-packed-record-byte-position-v48d",
+          "words": 14
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-packed-record-byte-position-v48d",
+          "words": 14
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-di-roots-v199",
+          "words": 40
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-di-roots-v199",
+          "words": 46
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-di-roots-v199",
+          "words": 40
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-di-roots-v199",
+          "words": 46
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-pair-embedded-v204",
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-pair-embedded-v204",
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-pair-embedded-v204",
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-pair-embedded-v204",
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-pair-parameter-v204",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-pair-parameter-v204",
+          "words": 3
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-pair-parameter-v204",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-pair-parameter-v204",
+          "words": 3
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-param-pair-v196",
+          "words": 3
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-param-pair-v196",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-param-pair-v196",
+          "words": 3
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-param-pair-v196",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-sf-param-v197",
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-sf-param-v197",
+          "words": 13
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-sf-param-v197",
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-sf-param-v197",
+          "words": 13
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-sf-v197",
+          "words": 3
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-sf-v197",
+          "words": 3
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-sf-volatile-v197",
+          "words": 5
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-sf-volatile-v197",
+          "words": 9
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-sf-volatile-v197",
+          "words": 5
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-sf-volatile-v197",
+          "words": 9
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-wide-grid-v203",
+          "words": 5
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-wide-grid-v203",
+          "words": 5
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-wide-transactions-v203",
+          "words": 3
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-wide-transactions-v203",
+          "words": 1
+        }
+      ],
+      "report_sha256": "ea9bc35e8288ae01d0dc654bec9e1f980cc5606e9dfc1b1e56d677b41ac954a2",
+      "source_sha256": {
+        "gcc/basic-block.h": "2ecbefd261160ed76838cd5950ad59dd3873584d0d905ea6bd0e53cbe8414a21",
+        "gcc/bb-reorder.c": "88e31f83d1199d9b92ad3f0c40a131bd063ab1be18774f2fbf6d8a1c0b03490e",
+        "gcc/config/pdp10/pdp10-protos.h": "bb88584252c6ac8ef5a943d7d148f772634f18f6b106f208a18ed80fb4360be7",
+        "gcc/config/pdp10/pdp10.c": "812261340304c11e1be4340cfaa5180c673c40a2b0f24fd417980daf701702b0",
+        "gcc/config/pdp10/pdp10.h": "a539fa7945cd3fb6089c06fa767c77523983dc67c480922b9280a75a42fd9551",
+        "gcc/config/pdp10/pdp10.md": "250a04ef91b56508cc09d851ba50e24fcddbd29a9d8b283899973348158233dd",
+        "gcc/cse.c": "7eb7c223a890b4414817f755b2b8b57448e767662267d337f45cab0a8e6ba89d",
+        "gcc/expr.c": "06a10809dca90caf797e1e0f9a96e7789b39b418001f4cfe9d5e0f2752b9098d",
+        "gcc/loop.c": "915a72c61a35c86f0500c1c05dd6bde31b8bf06e008edf32ee02152cdd743ec6",
+        "gcc/reload1.c": "7e47baa38dd9ff300f2b89f44d8e6e3cf53e96df5d13fc5a05af0a4013afd332",
+        "gcc/rtl.h": "90c410d70e8d23eebbdf0620fbf217bcd077708a5021074e9ebf617e2c496bef",
+        "gcc/toplev.c": "7cab9d43400651ef96e6009da929a3e01b21285e2df7a5f0c8fd48ce523cd32d"
+      }
+    },
+    "1712": {
+      "compiler_sha256": "67936ebf9221657a8a1d4d4cd9cc5b8c8277a2bad1147aa01b42f05cc286ceb9",
+      "counts": {
+        "EXACT": 120,
+        "PASS": 22,
+        "REUSED": 114
+      },
+      "delta": [
+        -6504,
+        -2414566391,
+        -108
+      ],
+      "losses": [
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-mixed-grid-v194",
+          "delta": [
+            5,
+            1190030,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-pair-v195",
+          "delta": [
+            -74,
+            -53545473,
+            1
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+          "delta": [
+            -72,
+            -52491528,
+            1
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+          "delta": [
+            -156,
+            -19251474,
+            3
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-pair-v196",
+          "delta": [
+            -68,
+            -51492758,
+            2
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-mixed-grid-v194",
+          "delta": [
+            5,
+            1190030,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-pair-v195",
+          "delta": [
+            -74,
+            -53545473,
+            1
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+          "delta": [
+            -72,
+            -52491528,
+            1
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+          "delta": [
+            -156,
+            -19251474,
+            3
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-pair-v196",
+          "delta": [
+            -68,
+            -51492758,
+            2
+          ]
+        }
+      ],
+      "provisional_o2_deficits": [
+        {
+          "cell": "main-candidate-71-base-O2-gcc-bitfield-cast-promotion-v1",
+          "ticks": 26610
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-bitfield-cast-promotion-v1",
+          "ticks": 26610
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-bitfield-cast-promotion-v1",
+          "ticks": 26610
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-bitfield-cast-promotion-v1",
+          "ticks": 26610
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-bitfield-word-displacement-v59x",
+          "ticks": 14347
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-bitfield-word-displacement-v59x",
+          "ticks": 14347
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-bitfield-word-displacement-v59x",
+          "ticks": 14347
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-bitfield-word-displacement-v59x",
+          "ticks": 14347
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-dynamic-scalar-member-v1",
+          "ticks": 48366
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-dynamic-scalar-member-v1",
+          "ticks": 48366
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-dynamic-scalar-member-v1",
+          "ticks": 48366
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-dynamic-scalar-member-v1",
+          "ticks": 48366
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-indirect-record-index-v1",
+          "ticks": 17524
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-indirect-record-index-v1",
+          "ticks": 17524
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-indirect-record-index-v1",
+          "ticks": 17524
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-indirect-record-index-v1",
+          "ticks": 17524
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-double-words-v60d",
+          "ticks": 27712
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-double-words-v60d",
+          "ticks": 27712
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-double-words-v60d",
+          "ticks": 27712
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-double-words-v60d",
+          "ticks": 27712
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-mixed-align-v1",
+          "ticks": 158566
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-mixed-align-v1",
+          "ticks": 158566
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-mixed-align-v1",
+          "ticks": 158566
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-mixed-align-v1",
+          "ticks": 158566
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-pointer-words-v60c",
+          "ticks": 36295
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-pointer-words-v60c",
+          "ticks": 36274
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-pointer-words-v60c",
+          "ticks": 36295
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-pointer-words-v60c",
+          "ticks": 36274
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-qi-array-v1",
+          "ticks": 110112
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-qi-array-v1",
+          "ticks": 110112
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-qi-array-v1",
+          "ticks": 110112
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-qi-array-v1",
+          "ticks": 110112
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-ac0-crossword-v186",
+          "ticks": 5326744
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-ac0-crossword-v186",
+          "ticks": 1664763
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-ac0-crossword-v186",
+          "ticks": 5326744
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-ac0-crossword-v186",
+          "ticks": 1664763
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-halfword-member-array-v172a",
+          "ticks": 33290
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-halfword-member-array-v172a",
+          "ticks": 33290
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-halfword-member-array-v172a",
+          "ticks": 33290
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-halfword-member-array-v172a",
+          "ticks": 33290
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-di-v199",
+          "ticks": 235610666
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-di-v199",
+          "ticks": 236498835
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-di-v199",
+          "ticks": 235610666
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-di-v199",
+          "ticks": 236498834
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+          "ticks": 126696889
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+          "ticks": 122540938
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+          "ticks": 126696889
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+          "ticks": 122540938
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-mixed-stride-v193",
+          "ticks": 40758984
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-stride-v193",
+          "ticks": 13698131
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-mixed-stride-v193",
+          "ticks": 40758984
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-stride-v193",
+          "ticks": 13698131
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-named-v187",
+          "ticks": 340270
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-named-v187",
+          "ticks": 340270
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-named-v187",
+          "ticks": 340270
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-named-v187",
+          "ticks": 340270
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-pair-access-v198",
+          "ticks": 292892239
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-access-v198",
+          "ticks": 292468113
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-pair-access-v198",
+          "ticks": 292892239
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-access-v198",
+          "ticks": 292468113
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-param-array-v189",
+          "ticks": 30412565
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-param-array-v189",
+          "ticks": 7561506
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-param-array-v189",
+          "ticks": 30412565
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-param-array-v189",
+          "ticks": 7561506
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-sf-v197",
+          "ticks": 44485605
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-v197",
+          "ticks": 42722785
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-sf-v197",
+          "ticks": 44485605
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-v197",
+          "ticks": 42722785
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-sf-volatile-v197",
+          "ticks": 40333855
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-volatile-v197",
+          "ticks": 38353770
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-sf-volatile-v197",
+          "ticks": 40333855
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-volatile-v197",
+          "ticks": 38353770
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-union-root-v192",
+          "ticks": 1395330
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-union-root-v192",
+          "ticks": 1661529
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-union-root-v192",
+          "ticks": 1395330
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-union-root-v192",
+          "ticks": 1661529
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-union-width-v192",
+          "ticks": 688080
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-union-width-v192",
+          "ticks": 698227
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-union-width-v192",
+          "ticks": 688080
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-union-width-v192",
+          "ticks": 698227
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-volatile-array-v188",
+          "ticks": 3991065
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-array-v188",
+          "ticks": 1957305
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-volatile-array-v188",
+          "ticks": 3991065
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-array-v188",
+          "ticks": 1957305
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-volatile-pair-v196",
+          "ticks": 130652469
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-pair-v196",
+          "ticks": 124951198
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-volatile-pair-v196",
+          "ticks": 130652469
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-pair-v196",
+          "ticks": 124951198
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-volatile-result-v187c",
+          "ticks": 71650
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-result-v187c",
+          "ticks": 71650
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-volatile-result-v187c",
+          "ticks": 71650
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-result-v187c",
+          "ticks": 71650
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-wide-field-v203",
+          "ticks": 503356
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-wide-field-v203",
+          "ticks": 503356
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-wide-field-v203",
+          "ticks": 523301
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-wide-field-v203",
+          "ticks": 523301
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-wide-grid-v203",
+          "ticks": 4882395
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-wide-grid-v203",
+          "ticks": 4882395
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-wide-grid-v203",
+          "ticks": 17490076
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-wide-grid-v203",
+          "ticks": 17490076
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-word-stride-v191",
+          "ticks": 793062
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-word-stride-v191",
+          "ticks": 793062
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-word-stride-v191",
+          "ticks": 793062
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-word-stride-v191",
+          "ticks": 793062
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-scalar-store-v138",
+          "ticks": 434280
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-scalar-store-v138",
+          "ticks": 434280
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-scalar-store-v138",
+          "ticks": 434280
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-scalar-store-v138",
+          "ticks": 434280
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-stack-narrow-reloc-v1",
+          "ticks": 4655
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-stack-narrow-reloc-v1",
+          "ticks": 4655
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-stack-narrow-reloc-v1",
+          "ticks": 4655
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-stack-narrow-reloc-v1",
+          "ticks": 4655
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-stack-pointer-insert-v60t",
+          "ticks": 97279
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-stack-pointer-insert-v60t",
+          "ticks": 97279
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-stack-pointer-insert-v60t",
+          "ticks": 97279
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-stack-pointer-insert-v60t",
+          "ticks": 97279
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-volatile-indexed-bitfields-v60a",
+          "ticks": 4700
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-volatile-indexed-bitfields-v60a",
+          "ticks": 4700
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-volatile-indexed-bitfields-v60a",
+          "ticks": 4700
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-volatile-indexed-bitfields-v60a",
+          "ticks": 4700
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-wide-bitfield-static-v60b",
+          "ticks": 4700
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-wide-bitfield-static-v60b",
+          "ticks": 4700
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-wide-bitfield-static-v60b",
+          "ticks": 4700
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-wide-bitfield-static-v60b",
+          "ticks": 4700
+        },
+        {
+          "cell": "main-71-base-O2-pdp10-packed-unaligned-complex-v1",
+          "ticks": 44957
+        },
+        {
+          "cell": "main-71-pdp6-O2-pdp10-packed-unaligned-complex-v1",
+          "ticks": 44957
+        },
+        {
+          "cell": "main-72-base-O2-pdp10-packed-unaligned-complex-v1",
+          "ticks": 44957
+        },
+        {
+          "cell": "main-72-pdp6-O2-pdp10-packed-unaligned-complex-v1",
+          "ticks": 44957
+        },
+        {
+          "cell": "rh18-71-base-O2",
+          "ticks": 83311
+        },
+        {
+          "cell": "rh18-72-base-O2",
+          "ticks": 83311
+        }
+      ],
+      "provisional_o2_gap": 3732081517,
+      "provisional_os_deficits": [
+        {
+          "cell": "main-candidate-71-base-Os-gcc-packed-complex-words-v1",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-packed-complex-words-v1",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-packed-complex-words-v1",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-packed-complex-words-v1",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-packed-record-byte-position-v48d",
+          "words": 14
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-packed-record-byte-position-v48d",
+          "words": 14
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-packed-record-byte-position-v48d",
+          "words": 14
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-packed-record-byte-position-v48d",
+          "words": 14
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-di-roots-v199",
+          "words": 52
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-di-roots-v199",
+          "words": 46
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-di-roots-v199",
+          "words": 52
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-di-roots-v199",
+          "words": 46
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-di-v199",
+          "words": 11
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-di-v199",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-di-v199",
+          "words": 11
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-di-v199",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-pair-access-v198",
+          "words": 13
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-pair-access-v198",
+          "words": 7
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-pair-access-v198",
+          "words": 13
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-pair-access-v198",
+          "words": 7
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-pair-embedded-v204",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-pair-embedded-v204",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-pair-embedded-v204",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-pair-embedded-v204",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-pair-parameter-v204",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-pair-parameter-v204",
+          "words": 5
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-pair-parameter-v204",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-pair-parameter-v204",
+          "words": 5
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-param-pair-v196",
+          "words": 3
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-param-pair-v196",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-param-pair-v196",
+          "words": 3
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-param-pair-v196",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-sf-param-v197",
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-sf-param-v197",
+          "words": 13
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-sf-param-v197",
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-sf-param-v197",
+          "words": 13
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-sf-v197",
+          "words": 3
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-sf-v197",
+          "words": 3
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-sf-volatile-v197",
+          "words": 5
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-sf-volatile-v197",
+          "words": 9
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-sf-volatile-v197",
+          "words": 5
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-sf-volatile-v197",
+          "words": 9
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-wide-grid-v203",
+          "words": 5
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-wide-grid-v203",
+          "words": 5
+        }
+      ],
+      "report_sha256": "3beeee77c726c372a442927ae78234ac608dff3142bd59e4a91cb4373993b535",
+      "source_sha256": {
+        "gcc/basic-block.h": "2ecbefd261160ed76838cd5950ad59dd3873584d0d905ea6bd0e53cbe8414a21",
+        "gcc/bb-reorder.c": "88e31f83d1199d9b92ad3f0c40a131bd063ab1be18774f2fbf6d8a1c0b03490e",
+        "gcc/config/pdp10/pdp10-protos.h": "bb88584252c6ac8ef5a943d7d148f772634f18f6b106f208a18ed80fb4360be7",
+        "gcc/config/pdp10/pdp10.c": "859e71abcf94a8f04037797cd65857143875b1f91711e2660c5658fc310577f8",
+        "gcc/config/pdp10/pdp10.h": "af6cf9f58aba6887a7def71390e0727f8e3ceb4d0a8203025e55687db67acf64",
+        "gcc/config/pdp10/pdp10.md": "250a04ef91b56508cc09d851ba50e24fcddbd29a9d8b283899973348158233dd",
+        "gcc/cse.c": "7eb7c223a890b4414817f755b2b8b57448e767662267d337f45cab0a8e6ba89d",
+        "gcc/expr.c": "06a10809dca90caf797e1e0f9a96e7789b39b418001f4cfe9d5e0f2752b9098d",
+        "gcc/loop.c": "f79270d9abcd21f3d3a4f9aee4007dd17cf76a2e2c3920bd37a8e61ba8498bac",
+        "gcc/reload1.c": "7e47baa38dd9ff300f2b89f44d8e6e3cf53e96df5d13fc5a05af0a4013afd332",
+        "gcc/rtl.h": "90c410d70e8d23eebbdf0620fbf217bcd077708a5021074e9ebf617e2c496bef",
+        "gcc/toplev.c": "7cab9d43400651ef96e6009da929a3e01b21285e2df7a5f0c8fd48ce523cd32d"
+      }
+    },
+    "1715": {
+      "compiler_sha256": "1c3b894670d77d58ceaa9d079fa71387e0f5be3faedd1aa87b5b5d5465a90b2f",
+      "counts": {
+        "EXACT": 170,
+        "PASS": 18,
+        "REUSED": 68
+      },
+      "delta": [
+        -268,
+        -47291929,
+        -36
+      ],
+      "losses": [
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "delta": [
+            2,
+            25245,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "delta": [
+            2,
+            25245,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-parameter-71-base-O2",
+          "delta": [
+            4,
+            52050,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-parameter-72-base-O2",
+          "delta": [
+            4,
+            52050,
+            0
+          ]
+        }
+      ],
+      "provisional_o2_deficits": [
+        {
+          "cell": "main-candidate-71-base-O2-gcc-bitfield-cast-promotion-v1",
+          "ticks": 26610
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-bitfield-cast-promotion-v1",
+          "ticks": 26610
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-bitfield-cast-promotion-v1",
+          "ticks": 26610
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-bitfield-cast-promotion-v1",
+          "ticks": 26610
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-bitfield-word-displacement-v59x",
+          "ticks": 14347
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-bitfield-word-displacement-v59x",
+          "ticks": 14347
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-bitfield-word-displacement-v59x",
+          "ticks": 14347
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-bitfield-word-displacement-v59x",
+          "ticks": 14347
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-dynamic-scalar-member-v1",
+          "ticks": 48366
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-dynamic-scalar-member-v1",
+          "ticks": 48366
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-dynamic-scalar-member-v1",
+          "ticks": 48366
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-dynamic-scalar-member-v1",
+          "ticks": 48366
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-indirect-record-index-v1",
+          "ticks": 17524
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-indirect-record-index-v1",
+          "ticks": 17524
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-indirect-record-index-v1",
+          "ticks": 17524
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-indirect-record-index-v1",
+          "ticks": 17524
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-complex-words-v1",
+          "ticks": 1209369
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-complex-words-v1",
+          "ticks": 1209369
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-complex-words-v1",
+          "ticks": 1209369
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-complex-words-v1",
+          "ticks": 1209369
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-double-words-v60d",
+          "ticks": 27712
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-double-words-v60d",
+          "ticks": 27712
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-double-words-v60d",
+          "ticks": 27712
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-double-words-v60d",
+          "ticks": 27712
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-mixed-align-v1",
+          "ticks": 158566
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-mixed-align-v1",
+          "ticks": 158566
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-mixed-align-v1",
+          "ticks": 158566
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-mixed-align-v1",
+          "ticks": 158566
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-pointer-words-v60c",
+          "ticks": 36295
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-pointer-words-v60c",
+          "ticks": 36274
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-pointer-words-v60c",
+          "ticks": 36295
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-pointer-words-v60c",
+          "ticks": 36274
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-qi-array-v1",
+          "ticks": 110112
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-qi-array-v1",
+          "ticks": 110112
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-qi-array-v1",
+          "ticks": 110112
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-qi-array-v1",
+          "ticks": 110112
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-record-byte-position-v48d",
+          "ticks": 864955
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-record-byte-position-v48d",
+          "ticks": 864955
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-record-byte-position-v48d",
+          "ticks": 864955
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-record-byte-position-v48d",
+          "ticks": 864955
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-ac0-crossword-v186",
+          "ticks": 5326744
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-ac0-crossword-v186",
+          "ticks": 1664763
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-ac0-crossword-v186",
+          "ticks": 5326744
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-ac0-crossword-v186",
+          "ticks": 1664763
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-halfword-member-array-v172a",
+          "ticks": 33290
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-halfword-member-array-v172a",
+          "ticks": 33290
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-halfword-member-array-v172a",
+          "ticks": 33290
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-halfword-member-array-v172a",
+          "ticks": 33290
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-di-roots-v199",
+          "ticks": 3613480
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-di-roots-v199",
+          "ticks": 4224064
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-di-roots-v199",
+          "ticks": 3617728
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-di-roots-v199",
+          "ticks": 4225186
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-di-v199",
+          "ticks": 360836069
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-di-v199",
+          "ticks": 339988663
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-di-v199",
+          "ticks": 360836069
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-di-v199",
+          "ticks": 339988663
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-mixed-pair-v195",
+          "ticks": 49518708
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-pair-v195",
+          "ticks": 38997406
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-mixed-pair-v195",
+          "ticks": 49518708
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-pair-v195",
+          "ticks": 38997406
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+          "ticks": 188771323
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+          "ticks": 175032466
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+          "ticks": 188771323
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+          "ticks": 175032466
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-mixed-stride-v193",
+          "ticks": 40758984
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-stride-v193",
+          "ticks": 13698131
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-mixed-stride-v193",
+          "ticks": 40758984
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-stride-v193",
+          "ticks": 13698131
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-named-v187",
+          "ticks": 340270
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-named-v187",
+          "ticks": 340270
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-named-v187",
+          "ticks": 340270
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-named-v187",
+          "ticks": 340270
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-pair-access-v198",
+          "ticks": 393376808
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-access-v198",
+          "ticks": 380534680
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-pair-access-v198",
+          "ticks": 393376808
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-access-v198",
+          "ticks": 380534680
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-pair-embedded-v204",
+          "ticks": 1098659
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-embedded-v204",
+          "ticks": 1098659
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-pair-embedded-v204",
+          "ticks": 1098659
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-embedded-v204",
+          "ticks": 1098659
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "ticks": 1095174
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "ticks": 1075449
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "ticks": 1095174
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "ticks": 1075449
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-param-array-v189",
+          "ticks": 30412565
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-param-array-v189",
+          "ticks": 7561506
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-param-array-v189",
+          "ticks": 30412565
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-param-array-v189",
+          "ticks": 7561506
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-param-pair-v196",
+          "ticks": 8555236
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-param-pair-v196",
+          "ticks": 8478854
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-param-pair-v196",
+          "ticks": 8555236
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-param-pair-v196",
+          "ticks": 8478854
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-sf-param-v197",
+          "ticks": 26155014
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+          "ticks": 15116324
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-sf-param-v197",
+          "ticks": 26155014
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+          "ticks": 15116324
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-sf-v197",
+          "ticks": 101688285
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-v197",
+          "ticks": 100471885
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-sf-v197",
+          "ticks": 101688285
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-v197",
+          "ticks": 100471885
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-sf-volatile-v197",
+          "ticks": 97580840
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-volatile-v197",
+          "ticks": 96379120
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-sf-volatile-v197",
+          "ticks": 97580840
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-volatile-v197",
+          "ticks": 96379120
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-union-root-v192",
+          "ticks": 1395330
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-union-root-v192",
+          "ticks": 1661529
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-union-root-v192",
+          "ticks": 1395330
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-union-root-v192",
+          "ticks": 1661529
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-union-width-v192",
+          "ticks": 688080
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-union-width-v192",
+          "ticks": 698227
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-union-width-v192",
+          "ticks": 688080
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-union-width-v192",
+          "ticks": 698227
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-volatile-array-v188",
+          "ticks": 3991065
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-array-v188",
+          "ticks": 1957305
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-volatile-array-v188",
+          "ticks": 3991065
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-array-v188",
+          "ticks": 1957305
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-volatile-pair-v196",
+          "ticks": 191979758
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-pair-v196",
+          "ticks": 176443956
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-volatile-pair-v196",
+          "ticks": 191979758
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-pair-v196",
+          "ticks": 176443956
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-volatile-result-v187c",
+          "ticks": 71650
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-result-v187c",
+          "ticks": 71650
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-volatile-result-v187c",
+          "ticks": 71650
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-result-v187c",
+          "ticks": 71650
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-wide-field-v203",
+          "ticks": 754163
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-wide-field-v203",
+          "ticks": 754163
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-wide-field-v203",
+          "ticks": 770351
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-wide-field-v203",
+          "ticks": 770351
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-wide-grid-v203",
+          "ticks": 54628429
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-wide-grid-v203",
+          "ticks": 54628429
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-wide-grid-v203",
+          "ticks": 66606669
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-wide-grid-v203",
+          "ticks": 66606669
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-wide-transactions-v203",
+          "ticks": 167807
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-wide-transactions-v203",
+          "ticks": 167807
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-wide-transactions-v203",
+          "ticks": 202989
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-wide-transactions-v203",
+          "ticks": 202989
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-word-stride-v191",
+          "ticks": 793062
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-word-stride-v191",
+          "ticks": 793062
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-word-stride-v191",
+          "ticks": 793062
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-word-stride-v191",
+          "ticks": 793062
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-scalar-store-v138",
+          "ticks": 434280
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-scalar-store-v138",
+          "ticks": 434280
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-scalar-store-v138",
+          "ticks": 434280
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-scalar-store-v138",
+          "ticks": 434280
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-stack-narrow-reloc-v1",
+          "ticks": 4655
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-stack-narrow-reloc-v1",
+          "ticks": 4655
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-stack-narrow-reloc-v1",
+          "ticks": 4655
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-stack-narrow-reloc-v1",
+          "ticks": 4655
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-stack-pointer-insert-v60t",
+          "ticks": 97279
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-stack-pointer-insert-v60t",
+          "ticks": 97279
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-stack-pointer-insert-v60t",
+          "ticks": 97279
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-stack-pointer-insert-v60t",
+          "ticks": 97279
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-volatile-indexed-bitfields-v60a",
+          "ticks": 4700
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-volatile-indexed-bitfields-v60a",
+          "ticks": 4700
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-volatile-indexed-bitfields-v60a",
+          "ticks": 4700
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-volatile-indexed-bitfields-v60a",
+          "ticks": 4700
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-wide-bitfield-static-v60b",
+          "ticks": 4700
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-wide-bitfield-static-v60b",
+          "ticks": 4700
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-wide-bitfield-static-v60b",
+          "ticks": 4700
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-wide-bitfield-static-v60b",
+          "ticks": 4700
+        },
+        {
+          "cell": "main-71-base-O2-pdp10-packed-unaligned-complex-v1",
+          "ticks": 44957
+        },
+        {
+          "cell": "main-71-pdp6-O2-pdp10-packed-unaligned-complex-v1",
+          "ticks": 44957
+        },
+        {
+          "cell": "main-72-base-O2-pdp10-packed-unaligned-complex-v1",
+          "ticks": 44957
+        },
+        {
+          "cell": "main-72-pdp6-O2-pdp10-packed-unaligned-complex-v1",
+          "ticks": 44957
+        },
+        {
+          "cell": "rh18-71-base-O2",
+          "ticks": 83311
+        },
+        {
+          "cell": "rh18-72-base-O2",
+          "ticks": 83311
+        }
+      ],
+      "provisional_o2_gap": 6007653780,
+      "provisional_os_deficits": [],
+      "report_sha256": "5f5e2c7b47a418b15f7d54fd390b6453e876c3e81307bb42eb639f650e41d403",
+      "source_sha256": {
+        "gcc/basic-block.h": "2ecbefd261160ed76838cd5950ad59dd3873584d0d905ea6bd0e53cbe8414a21",
+        "gcc/bb-reorder.c": "88e31f83d1199d9b92ad3f0c40a131bd063ab1be18774f2fbf6d8a1c0b03490e",
+        "gcc/config/pdp10/pdp10-protos.h": "bb88584252c6ac8ef5a943d7d148f772634f18f6b106f208a18ed80fb4360be7",
+        "gcc/config/pdp10/pdp10.c": "c35f4e796b3778282aaa7efe3f1ee16aaf8fda47601895ad31136296a56ab662",
+        "gcc/config/pdp10/pdp10.h": "a539fa7945cd3fb6089c06fa767c77523983dc67c480922b9280a75a42fd9551",
+        "gcc/config/pdp10/pdp10.md": "250a04ef91b56508cc09d851ba50e24fcddbd29a9d8b283899973348158233dd",
+        "gcc/cse.c": "7eb7c223a890b4414817f755b2b8b57448e767662267d337f45cab0a8e6ba89d",
+        "gcc/expr.c": "06a10809dca90caf797e1e0f9a96e7789b39b418001f4cfe9d5e0f2752b9098d",
+        "gcc/loop.c": "915a72c61a35c86f0500c1c05dd6bde31b8bf06e008edf32ee02152cdd743ec6",
+        "gcc/reload1.c": "7e47baa38dd9ff300f2b89f44d8e6e3cf53e96df5d13fc5a05af0a4013afd332",
+        "gcc/rtl.h": "90c410d70e8d23eebbdf0620fbf217bcd077708a5021074e9ebf617e2c496bef",
+        "gcc/toplev.c": "7cab9d43400651ef96e6009da929a3e01b21285e2df7a5f0c8fd48ce523cd32d"
+      }
+    },
+    "1718": {
+      "compiler_sha256": "862a0264001ee78d136bda2ef1e5ed32e5a801f61bb6da7132248fb96e8086e0",
+      "counts": {
+        "EXACT": 170,
+        "PASS": 4,
+        "REUSED": 82
+      },
+      "delta": [
+        -280,
+        -47527399,
+        -36
+      ],
+      "losses": [],
+      "provisional_o2_deficits": [
+        {
+          "cell": "main-candidate-71-base-O2-gcc-bitfield-cast-promotion-v1",
+          "ticks": 26610
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-bitfield-cast-promotion-v1",
+          "ticks": 26610
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-bitfield-cast-promotion-v1",
+          "ticks": 26610
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-bitfield-cast-promotion-v1",
+          "ticks": 26610
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-bitfield-word-displacement-v59x",
+          "ticks": 14347
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-bitfield-word-displacement-v59x",
+          "ticks": 14347
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-bitfield-word-displacement-v59x",
+          "ticks": 14347
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-bitfield-word-displacement-v59x",
+          "ticks": 14347
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-dynamic-scalar-member-v1",
+          "ticks": 48366
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-dynamic-scalar-member-v1",
+          "ticks": 48366
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-dynamic-scalar-member-v1",
+          "ticks": 48366
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-dynamic-scalar-member-v1",
+          "ticks": 48366
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-indirect-record-index-v1",
+          "ticks": 17524
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-indirect-record-index-v1",
+          "ticks": 17524
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-indirect-record-index-v1",
+          "ticks": 17524
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-indirect-record-index-v1",
+          "ticks": 17524
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-complex-words-v1",
+          "ticks": 1209369
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-complex-words-v1",
+          "ticks": 1209369
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-complex-words-v1",
+          "ticks": 1209369
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-complex-words-v1",
+          "ticks": 1209369
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-double-words-v60d",
+          "ticks": 27712
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-double-words-v60d",
+          "ticks": 27712
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-double-words-v60d",
+          "ticks": 27712
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-double-words-v60d",
+          "ticks": 27712
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-mixed-align-v1",
+          "ticks": 158566
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-mixed-align-v1",
+          "ticks": 158566
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-mixed-align-v1",
+          "ticks": 158566
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-mixed-align-v1",
+          "ticks": 158566
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-pointer-words-v60c",
+          "ticks": 36295
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-pointer-words-v60c",
+          "ticks": 36274
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-pointer-words-v60c",
+          "ticks": 36295
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-pointer-words-v60c",
+          "ticks": 36274
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-qi-array-v1",
+          "ticks": 110112
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-qi-array-v1",
+          "ticks": 110112
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-qi-array-v1",
+          "ticks": 110112
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-qi-array-v1",
+          "ticks": 110112
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-record-byte-position-v48d",
+          "ticks": 864955
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-record-byte-position-v48d",
+          "ticks": 864955
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-record-byte-position-v48d",
+          "ticks": 864955
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-record-byte-position-v48d",
+          "ticks": 864955
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-ac0-crossword-v186",
+          "ticks": 5326744
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-ac0-crossword-v186",
+          "ticks": 1664763
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-ac0-crossword-v186",
+          "ticks": 5326744
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-ac0-crossword-v186",
+          "ticks": 1664763
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-halfword-member-array-v172a",
+          "ticks": 33290
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-halfword-member-array-v172a",
+          "ticks": 33290
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-halfword-member-array-v172a",
+          "ticks": 33290
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-halfword-member-array-v172a",
+          "ticks": 33290
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-di-roots-v199",
+          "ticks": 3613480
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-di-roots-v199",
+          "ticks": 4224064
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-di-roots-v199",
+          "ticks": 3617728
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-di-roots-v199",
+          "ticks": 4225186
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-di-v199",
+          "ticks": 360836069
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-di-v199",
+          "ticks": 339988663
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-di-v199",
+          "ticks": 360836069
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-di-v199",
+          "ticks": 339988663
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-mixed-pair-v195",
+          "ticks": 49518708
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-pair-v195",
+          "ticks": 38997406
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-mixed-pair-v195",
+          "ticks": 49518708
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-pair-v195",
+          "ticks": 38997406
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+          "ticks": 188771323
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+          "ticks": 175032466
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+          "ticks": 188771323
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+          "ticks": 175032466
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-mixed-stride-v193",
+          "ticks": 40758984
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-stride-v193",
+          "ticks": 13698131
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-mixed-stride-v193",
+          "ticks": 40758984
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-stride-v193",
+          "ticks": 13698131
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-named-v187",
+          "ticks": 340270
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-named-v187",
+          "ticks": 340270
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-named-v187",
+          "ticks": 340270
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-named-v187",
+          "ticks": 340270
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-pair-access-v198",
+          "ticks": 393376808
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-access-v198",
+          "ticks": 380534680
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-pair-access-v198",
+          "ticks": 393376808
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-access-v198",
+          "ticks": 380534680
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-pair-embedded-v204",
+          "ticks": 1098659
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-embedded-v204",
+          "ticks": 1098659
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-pair-embedded-v204",
+          "ticks": 1098659
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-embedded-v204",
+          "ticks": 1098659
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "ticks": 1056449
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "ticks": 1075449
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "ticks": 1056449
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "ticks": 1075449
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-param-array-v189",
+          "ticks": 30412565
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-param-array-v189",
+          "ticks": 7561506
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-param-array-v189",
+          "ticks": 30412565
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-param-array-v189",
+          "ticks": 7561506
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-param-pair-v196",
+          "ticks": 8555236
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-param-pair-v196",
+          "ticks": 8478854
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-param-pair-v196",
+          "ticks": 8555236
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-param-pair-v196",
+          "ticks": 8478854
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-sf-param-v197",
+          "ticks": 26155014
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+          "ticks": 15116324
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-sf-param-v197",
+          "ticks": 26155014
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+          "ticks": 15116324
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-sf-v197",
+          "ticks": 101688285
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-v197",
+          "ticks": 100471885
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-sf-v197",
+          "ticks": 101688285
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-v197",
+          "ticks": 100471885
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-sf-volatile-v197",
+          "ticks": 97580840
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-volatile-v197",
+          "ticks": 96379120
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-sf-volatile-v197",
+          "ticks": 97580840
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-volatile-v197",
+          "ticks": 96379120
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-union-root-v192",
+          "ticks": 1395330
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-union-root-v192",
+          "ticks": 1661529
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-union-root-v192",
+          "ticks": 1395330
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-union-root-v192",
+          "ticks": 1661529
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-union-width-v192",
+          "ticks": 688080
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-union-width-v192",
+          "ticks": 698227
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-union-width-v192",
+          "ticks": 688080
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-union-width-v192",
+          "ticks": 698227
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-volatile-array-v188",
+          "ticks": 3991065
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-array-v188",
+          "ticks": 1957305
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-volatile-array-v188",
+          "ticks": 3991065
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-array-v188",
+          "ticks": 1957305
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-volatile-pair-v196",
+          "ticks": 191979758
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-pair-v196",
+          "ticks": 176443956
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-volatile-pair-v196",
+          "ticks": 191979758
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-pair-v196",
+          "ticks": 176443956
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-volatile-result-v187c",
+          "ticks": 71650
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-result-v187c",
+          "ticks": 71650
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-volatile-result-v187c",
+          "ticks": 71650
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-result-v187c",
+          "ticks": 71650
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-wide-field-v203",
+          "ticks": 754163
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-wide-field-v203",
+          "ticks": 754163
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-wide-field-v203",
+          "ticks": 770351
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-wide-field-v203",
+          "ticks": 770351
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-wide-grid-v203",
+          "ticks": 54628429
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-wide-grid-v203",
+          "ticks": 54628429
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-wide-grid-v203",
+          "ticks": 66606669
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-wide-grid-v203",
+          "ticks": 66606669
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-wide-transactions-v203",
+          "ticks": 167807
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-wide-transactions-v203",
+          "ticks": 167807
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-wide-transactions-v203",
+          "ticks": 202989
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-wide-transactions-v203",
+          "ticks": 202989
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-word-stride-v191",
+          "ticks": 793062
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-word-stride-v191",
+          "ticks": 793062
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-word-stride-v191",
+          "ticks": 793062
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-word-stride-v191",
+          "ticks": 793062
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-scalar-store-v138",
+          "ticks": 434280
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-scalar-store-v138",
+          "ticks": 434280
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-scalar-store-v138",
+          "ticks": 434280
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-scalar-store-v138",
+          "ticks": 434280
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-stack-narrow-reloc-v1",
+          "ticks": 4655
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-stack-narrow-reloc-v1",
+          "ticks": 4655
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-stack-narrow-reloc-v1",
+          "ticks": 4655
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-stack-narrow-reloc-v1",
+          "ticks": 4655
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-stack-pointer-insert-v60t",
+          "ticks": 97279
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-stack-pointer-insert-v60t",
+          "ticks": 97279
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-stack-pointer-insert-v60t",
+          "ticks": 97279
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-stack-pointer-insert-v60t",
+          "ticks": 97279
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-volatile-indexed-bitfields-v60a",
+          "ticks": 4700
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-volatile-indexed-bitfields-v60a",
+          "ticks": 4700
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-volatile-indexed-bitfields-v60a",
+          "ticks": 4700
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-volatile-indexed-bitfields-v60a",
+          "ticks": 4700
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-wide-bitfield-static-v60b",
+          "ticks": 4700
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-wide-bitfield-static-v60b",
+          "ticks": 4700
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-wide-bitfield-static-v60b",
+          "ticks": 4700
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-wide-bitfield-static-v60b",
+          "ticks": 4700
+        },
+        {
+          "cell": "main-71-base-O2-pdp10-packed-unaligned-complex-v1",
+          "ticks": 44957
+        },
+        {
+          "cell": "main-71-pdp6-O2-pdp10-packed-unaligned-complex-v1",
+          "ticks": 44957
+        },
+        {
+          "cell": "main-72-base-O2-pdp10-packed-unaligned-complex-v1",
+          "ticks": 44957
+        },
+        {
+          "cell": "main-72-pdp6-O2-pdp10-packed-unaligned-complex-v1",
+          "ticks": 44957
+        },
+        {
+          "cell": "rh18-71-base-O2",
+          "ticks": 83311
+        },
+        {
+          "cell": "rh18-72-base-O2",
+          "ticks": 83311
+        }
+      ],
+      "provisional_o2_gap": 6007576330,
+      "provisional_os_deficits": [],
+      "report_sha256": "4b0ca4e0160c803224f8621070e3b8aef5f9e223898fd634ec00bd0dd391119d",
+      "source_sha256": {
+        "gcc/basic-block.h": "2ecbefd261160ed76838cd5950ad59dd3873584d0d905ea6bd0e53cbe8414a21",
+        "gcc/bb-reorder.c": "88e31f83d1199d9b92ad3f0c40a131bd063ab1be18774f2fbf6d8a1c0b03490e",
+        "gcc/config/pdp10/pdp10-protos.h": "bb88584252c6ac8ef5a943d7d148f772634f18f6b106f208a18ed80fb4360be7",
+        "gcc/config/pdp10/pdp10.c": "c35f4e796b3778282aaa7efe3f1ee16aaf8fda47601895ad31136296a56ab662",
+        "gcc/config/pdp10/pdp10.h": "a539fa7945cd3fb6089c06fa767c77523983dc67c480922b9280a75a42fd9551",
+        "gcc/config/pdp10/pdp10.md": "87605bdd35c48a464018fb4d97f5e79c8ce3dde7c78eeb93bd7af02c2cd1791c",
+        "gcc/cse.c": "7eb7c223a890b4414817f755b2b8b57448e767662267d337f45cab0a8e6ba89d",
+        "gcc/expr.c": "06a10809dca90caf797e1e0f9a96e7789b39b418001f4cfe9d5e0f2752b9098d",
+        "gcc/loop.c": "915a72c61a35c86f0500c1c05dd6bde31b8bf06e008edf32ee02152cdd743ec6",
+        "gcc/reload1.c": "7e47baa38dd9ff300f2b89f44d8e6e3cf53e96df5d13fc5a05af0a4013afd332",
+        "gcc/rtl.h": "90c410d70e8d23eebbdf0620fbf217bcd077708a5021074e9ebf617e2c496bef",
+        "gcc/toplev.c": "7cab9d43400651ef96e6009da929a3e01b21285e2df7a5f0c8fd48ce523cd32d"
+      }
+    }
+  },
+  "g": {
+    "asm_exact": 459,
+    "changed": [
+      "movement/pdp10-short16-pointer-scaling-v18-base-O2",
+      "movement/pdp10-short16-pointer-scaling-v18-pdp6-O2"
+    ],
+    "comment_only": 1,
+    "each_delta": [
+      -13,
+      -66625,
+      -4
+    ],
+    "objects_exact_both_modes": 460
+  },
+  "h": {
+    "legacy-v1721": {
+      "changed": [
+        "main-candidate-71-base-O2-gcc-pdp6-packed-di-roots-v199",
+        "main-candidate-71-base-O2-gcc-pdp6-packed-di-v199",
+        "main-candidate-71-base-O2-gcc-pdp6-packed-element-address-v204",
+        "main-candidate-71-base-O2-gcc-pdp6-packed-pair-access-v198",
+        "main-candidate-71-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+        "main-candidate-71-base-O2-gcc-pdp6-packed-transactions-v202",
+        "main-candidate-71-base-O2-gcc-pdp6-packed-wide-transactions-v203",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-element-address-v204",
+        "main-candidate-72-base-O2-gcc-pdp6-packed-di-roots-v199",
+        "main-candidate-72-base-O2-gcc-pdp6-packed-di-v199",
+        "main-candidate-72-base-O2-gcc-pdp6-packed-element-address-v204",
+        "main-candidate-72-base-O2-gcc-pdp6-packed-pair-access-v198",
+        "main-candidate-72-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+        "main-candidate-72-base-O2-gcc-pdp6-packed-transactions-v202",
+        "main-candidate-72-base-O2-gcc-pdp6-packed-wide-transactions-v203",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-element-address-v204",
+        "sc-dynamic-71-base-O2",
+        "sc-dynamic-72-base-O2",
+        "sc-root-parameter-71-base-O2",
+        "sc-root-parameter-72-base-O2"
+      ],
+      "comparisons": [
+        {
+          "absolute_losses": 0,
+          "baseline_sha256": "7df68ef790c93d6650fb81f5c7738f87c785a74bf1fa23eb7ae96385f8463f2b",
+          "delta": [
+            -280,
+            -47527649,
+            -36
+          ]
+        },
+        {
+          "absolute_losses": 0,
+          "baseline_sha256": "b8d100c73f9ff5118cf3efd8660b58008639bce34f6d22dfa55a2abf7461e890",
+          "delta": [
+            -11320,
+            -3777655063,
+            -340
+          ]
+        }
+      ],
+      "counts": {
+        "EXACT": 730,
+        "PASS": 20,
+        "REUSED": 274
+      }
+    },
+    "matrix-v1720": {
+      "changed": [
+        "main-candidate-71-base-O2-gcc-pdp6-packed-di-roots-v199",
+        "main-candidate-71-base-O2-gcc-pdp6-packed-di-v199",
+        "main-candidate-71-base-O2-gcc-pdp6-packed-element-address-v204",
+        "main-candidate-71-base-O2-gcc-pdp6-packed-pair-access-v198",
+        "main-candidate-71-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+        "main-candidate-71-base-O2-gcc-pdp6-packed-transactions-v202",
+        "main-candidate-71-base-O2-gcc-pdp6-packed-wide-transactions-v203",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-element-address-v204",
+        "main-candidate-72-base-O2-gcc-pdp6-packed-di-roots-v199",
+        "main-candidate-72-base-O2-gcc-pdp6-packed-di-v199",
+        "main-candidate-72-base-O2-gcc-pdp6-packed-element-address-v204",
+        "main-candidate-72-base-O2-gcc-pdp6-packed-pair-access-v198",
+        "main-candidate-72-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+        "main-candidate-72-base-O2-gcc-pdp6-packed-transactions-v202",
+        "main-candidate-72-base-O2-gcc-pdp6-packed-wide-transactions-v203",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-element-address-v204",
+        "sc-dynamic-71-base-O2",
+        "sc-dynamic-72-base-O2",
+        "sc-root-parameter-71-base-O2",
+        "sc-root-parameter-72-base-O2"
+      ],
+      "comparisons": [
+        {
+          "absolute_losses": 0,
+          "baseline_sha256": "79820179a0d0b499f960d2edc68a6fed2ccb3d62aa65216ff36ca4193eedc1d2",
+          "delta": [
+            -280,
+            -47527399,
+            -36
+          ]
+        },
+        {
+          "absolute_losses": 0,
+          "baseline_sha256": "6e89e8ad83b89ac3b7268f1cdd1731702ef81ee82d82cba64d0f9e36dbb15837",
+          "delta": [
+            -11312,
+            -3773729225,
+            -340
+          ]
+        }
+      ],
+      "counts": {
+        "EXACT": 730,
+        "PASS": 16,
+        "REUSED": 278
+      }
+    }
+  },
+  "limits": [
+    "V1710 and V1712 rejected for absolute stack/size/time losses; V1715 rejected for four size/time losses; not included in V1718 except isolated scale change.",
+    "V1718 standalone modular fixture does not select atomic shift/sub pattern at native PDP6 O2; other lowering and arithmetic checked.",
+    "Observer scope is SC parameter watched target objects, not all accesses or selector table reads.",
+    "Initial V1717 RTL dump attempt used missing generated fixture path, corrected using hash-bound V591 corpus source.",
+    "No clean release or promotion; V1454 installed hashes verified."
+  ],
+  "oracle": {
+    "modular_checks_per_run": 612,
+    "modular_runs": 32,
+    "physical_intervals": 128,
+    "physical_requests": 384,
+    "physical_runs": 8,
+    "physical_scope": "Exact H SC parameter O2 objects, both architectures/ABIs, parent and candidate, existing V206 observer",
+    "reached": [
+      {
+        "arch": "base",
+        "bits": 71,
+        "coefficients": [
+          11,
+          19,
+          23,
+          35,
+          39,
+          47,
+          71,
+          79,
+          95,
+          143,
+          159,
+          191,
+          1031,
+          163839,
+          393215,
+          12884901887
+        ],
+        "opt": "O2"
+      },
+      {
+        "arch": "base",
+        "bits": 71,
+        "coefficients": [
+          11,
+          19,
+          23,
+          35,
+          39,
+          47,
+          71,
+          79,
+          95,
+          143,
+          159,
+          191,
+          1031,
+          163839,
+          393215,
+          12884901887
+        ],
+        "opt": "Os"
+      },
+      {
+        "arch": "base",
+        "bits": 72,
+        "coefficients": [
+          11,
+          19,
+          23,
+          35,
+          39,
+          47,
+          71,
+          79,
+          95,
+          143,
+          159,
+          191,
+          1031,
+          163839,
+          393215,
+          12884901887
+        ],
+        "opt": "O2"
+      },
+      {
+        "arch": "base",
+        "bits": 72,
+        "coefficients": [
+          11,
+          19,
+          23,
+          35,
+          39,
+          47,
+          71,
+          79,
+          95,
+          143,
+          159,
+          191,
+          1031,
+          163839,
+          393215,
+          12884901887
+        ],
+        "opt": "Os"
+      },
+      {
+        "arch": "pdp6",
+        "bits": 71,
+        "coefficients": [],
+        "opt": "O2"
+      },
+      {
+        "arch": "pdp6",
+        "bits": 71,
+        "coefficients": [
+          11,
+          19,
+          23,
+          35,
+          39,
+          47,
+          71,
+          79,
+          95,
+          143,
+          159,
+          191,
+          1031,
+          163839,
+          393215,
+          12884901887
+        ],
+        "opt": "Os"
+      },
+      {
+        "arch": "pdp6",
+        "bits": 72,
+        "coefficients": [],
+        "opt": "O2"
+      },
+      {
+        "arch": "pdp6",
+        "bits": 72,
+        "coefficients": [
+          11,
+          19,
+          23,
+          35,
+          39,
+          47,
+          71,
+          79,
+          95,
+          143,
+          159,
+          191,
+          1031,
+          163839,
+          393215,
+          12884901887
+        ],
+        "opt": "Os"
+      }
+    ]
+  },
+  "parent_manifest_sha256": "9797703361de15658c040a9f3788d528a65b71110f8953e52f82c5a8bfdc4e02",
+  "patches": {
+    "consolidated-v1718.patch": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/consolidated-v1718.patch",
+      "sha256": "175f9b3720c9d63ab5eebe9fa9e1af7eec12c35cb20d3eaf8119be83431d18ad"
+    },
+    "o2-scale-frame-v1718.patch": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/o2-scale-frame-v1718.patch",
+      "sha256": "4ffeb45bac60796b38322bf0c7cb16656bcca0d5d0af148533ec6f5584db96d7"
+    }
+  },
+  "policy_sha256": "a64d3d1e5bd51dd1d7aac0c34cbf8932a59f18a914a4604c170abfaff8982981",
+  "production_manifest_sha256": "ab2ae469bedfffb22c1576e8fa4b02005df228a7151377613a360bb2628eac92",
+  "rank": {
+    "kcc_deficits": 0,
+    "kcc_ties": 30,
+    "kcc_total": 814,
+    "o1_deficits": 0,
+    "o2_deficits": 166,
+    "o2_gap_legacy": 6008843373,
+    "o2_gap_nofold": 6007576330,
+    "o2_ties": 12,
+    "os_deficits": 0,
+    "os_ties": 28
+  },
+  "reports": {
+    "command-v1711.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/command-v1711.json",
+      "sha256": "c40037d6f9635ae83eb2d0995cf69aa45457128ce22b781dc44303d8189f1a81"
+    },
+    "command-v1713.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/command-v1713.json",
+      "sha256": "05f43e44d966bd08f4a1ba7bc2b52efc65831411cad8b89a39dbf28860ea3308"
+    },
+    "command-v1716.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/command-v1716.json",
+      "sha256": "b6534205edd70ca399998e47daa5a51ccf0a72a871fb65f084a4fe17bed834b3"
+    },
+    "command-v1719.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/command-v1719.json",
+      "sha256": "44922d526879a21b184b874ec600bd523409077c9109735f4eb248a78e8c95da"
+    },
+    "command-v1720.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/command-v1720.json",
+      "sha256": "8e83df68123cf939538a48f71faa31cb6f835b8ae3e487c71b2841e01017a4e9"
+    },
+    "command-v1721.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/command-v1721.json",
+      "sha256": "8cd64ee328f999f9e3376fe4661b219527c4e2d649fe49c27069005dfab50d43"
+    },
+    "extra-legacy-v1724/report.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/extra-legacy-v1724/report.json",
+      "sha256": "ba86c4e3f98f7de40274844111b0db6f746827210ff676297cfd2b07a9140d75"
+    },
+    "extra-v1722/results.jsonl": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/extra-v1722/results.jsonl",
+      "sha256": "62ed9011523fb83e0e3705f0188f37b22d6d7337e25db927263cd3c84ecf8c5e"
+    },
+    "inventory-v1729.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/inventory-v1729.json",
+      "sha256": "7c65b2f69d0c46ebaa9f17229c64c833af34097901e4b1355944faf722c794c5"
+    },
+    "legacy-v1721/report.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/legacy-v1721/report.json",
+      "sha256": "8b943f418cbee592bad02ac83b075efd779c9501cd759b2ea887225d5d9675ac"
+    },
+    "matrix-v1720/report.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/matrix-v1720/report.json",
+      "sha256": "39ff998f0029a5dff1ce09e2d0879ea14c6e848d7987b9e679bc979f857e4f28"
+    },
+    "mul-low-check-v1723/mul-low-v1723.c": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/mul-low-check-v1723/mul-low-v1723.c",
+      "sha256": "36eddc182f61012db13a09124e200896ace2a6e29c0ac49b882022419a6be10d"
+    },
+    "mul-low-check-v1723/report.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/mul-low-check-v1723/report.json",
+      "sha256": "e43b35dbab7603a9256a5c3ad3abf9cebfb2dc7bce40e9797b465c8afb29a56d"
+    },
+    "o2-v1711/report.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/o2-v1711/report.json",
+      "sha256": "ea9bc35e8288ae01d0dc654bec9e1f980cc5606e9dfc1b1e56d677b41ac954a2"
+    },
+    "o2-v1713/report.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/o2-v1713/report.json",
+      "sha256": "3beeee77c726c372a442927ae78234ac608dff3142bd59e4a91cb4373993b535"
+    },
+    "o2-v1716/report.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/o2-v1716/report.json",
+      "sha256": "5f5e2c7b47a418b15f7d54fd390b6453e876c3e81307bb42eb639f650e41d403"
+    },
+    "o2-v1719/report.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/o2-v1719/report.json",
+      "sha256": "4b0ca4e0160c803224f8621070e3b8aef5f9e223898fd634ec00bd0dd391119d"
+    },
+    "programs-v1725/report.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/programs-v1725/report.json",
+      "sha256": "5242f109e45b3c4f98dde9654cb86bd86c45c8c04a97d3b7723bf22b51cb8a8b"
+    },
+    "programs-v1726/report.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/programs-v1726/report.json",
+      "sha256": "df026e3c58b61c922234f211c07c4aaeccc19f991db31d13407e2068cbd94210"
+    },
+    "ranks-v1728-legacy-v1721.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/ranks-v1728-legacy-v1721.json",
+      "sha256": "493431ab3d174d40c2c881a818e39027e030c864d0e01850aee5a06a7f5abc28"
+    },
+    "ranks-v1728-matrix-v1720.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/ranks-v1728-matrix-v1720.json",
+      "sha256": "abfeb5833e2a9a7b5c456290141a56a4f02c22b26efffb51dbd38532b460160e"
+    },
+    "sc-parameter-observer-v1727/report.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/sc-parameter-observer-v1727/report.json",
+      "sha256": "0cff71901ea38cb4ca2a7a3d10fb3e9efe13a7e4e892cdae0efaf570ef3c7e67"
+    }
+  },
+  "schema": "gcc-phase-h-o2-scale-frame-v1730",
+  "source_files": {
+    "gcc/basic-block.h": {
+      "parent_sha256": "2ecbefd261160ed76838cd5950ad59dd3873584d0d905ea6bd0e53cbe8414a21",
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/basic-block.h.v1718",
+      "production_sha256": "f7281f1c1f5ef6c800410a696b9702bebb6f082883949e35d16ec420dc15c514",
+      "sha256": "2ecbefd261160ed76838cd5950ad59dd3873584d0d905ea6bd0e53cbe8414a21"
+    },
+    "gcc/bb-reorder.c": {
+      "parent_sha256": "88e31f83d1199d9b92ad3f0c40a131bd063ab1be18774f2fbf6d8a1c0b03490e",
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/bb-reorder.c.v1718",
+      "production_sha256": "33a71baf032e0564efa71822ebfdd62b1bbe231abbb97a0775dda7bf27fb6e6f",
+      "sha256": "88e31f83d1199d9b92ad3f0c40a131bd063ab1be18774f2fbf6d8a1c0b03490e"
+    },
+    "gcc/config/pdp10/pdp10-protos.h": {
+      "parent_sha256": "bb88584252c6ac8ef5a943d7d148f772634f18f6b106f208a18ed80fb4360be7",
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/pdp10-protos.h.v1718",
+      "production_sha256": "f08ec8ec1df55d807332f6dfad9655e9ff799bb82e52a154f81501f138549782",
+      "sha256": "bb88584252c6ac8ef5a943d7d148f772634f18f6b106f208a18ed80fb4360be7"
+    },
+    "gcc/config/pdp10/pdp10.c": {
+      "parent_sha256": "cfd05acc39afbbae4c5cc3cc00c5dd52270015b3ac18afd45b1c9d21c67a4d0e",
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/pdp10.c.v1718",
+      "production_sha256": "1a698f11d25701ff450cfd68b5d36aa6dfd3339238d4577ec9d867d5630b0e26",
+      "sha256": "c35f4e796b3778282aaa7efe3f1ee16aaf8fda47601895ad31136296a56ab662"
+    },
+    "gcc/config/pdp10/pdp10.h": {
+      "parent_sha256": "a539fa7945cd3fb6089c06fa767c77523983dc67c480922b9280a75a42fd9551",
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/pdp10.h.v1718",
+      "production_sha256": "65d249580cff27171505ff7ab2dcad2bac483f7bda24932830d24bb2aacd16a3",
+      "sha256": "a539fa7945cd3fb6089c06fa767c77523983dc67c480922b9280a75a42fd9551"
+    },
+    "gcc/config/pdp10/pdp10.md": {
+      "parent_sha256": "250a04ef91b56508cc09d851ba50e24fcddbd29a9d8b283899973348158233dd",
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/pdp10.md.v1718",
+      "production_sha256": "21a216dc6fbc93b1339d1ac8b5c10325a4bb6050f88173d9aea1232c4965e2fb",
+      "sha256": "87605bdd35c48a464018fb4d97f5e79c8ce3dde7c78eeb93bd7af02c2cd1791c"
+    },
+    "gcc/cse.c": {
+      "parent_sha256": "7eb7c223a890b4414817f755b2b8b57448e767662267d337f45cab0a8e6ba89d",
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/cse.c.v1718",
+      "production_sha256": "8cbd0c1953e0534ca58b631620e3458da42af009d9b0ac5b44da89ab84cb3fb8",
+      "sha256": "7eb7c223a890b4414817f755b2b8b57448e767662267d337f45cab0a8e6ba89d"
+    },
+    "gcc/expr.c": {
+      "parent_sha256": "06a10809dca90caf797e1e0f9a96e7789b39b418001f4cfe9d5e0f2752b9098d",
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/expr.c.v1718",
+      "production_sha256": "0463e38877947a457c81eb737792a2c27400ade4f39be00921c104d15ad3fb5d",
+      "sha256": "06a10809dca90caf797e1e0f9a96e7789b39b418001f4cfe9d5e0f2752b9098d"
+    },
+    "gcc/loop.c": {
+      "parent_sha256": "915a72c61a35c86f0500c1c05dd6bde31b8bf06e008edf32ee02152cdd743ec6",
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/loop.c.v1718",
+      "production_sha256": "915a72c61a35c86f0500c1c05dd6bde31b8bf06e008edf32ee02152cdd743ec6",
+      "sha256": "915a72c61a35c86f0500c1c05dd6bde31b8bf06e008edf32ee02152cdd743ec6"
+    },
+    "gcc/reload1.c": {
+      "parent_sha256": "7e47baa38dd9ff300f2b89f44d8e6e3cf53e96df5d13fc5a05af0a4013afd332",
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/reload1.c.v1718",
+      "production_sha256": "3090ca1d0d80a0a837203f431c88d0dc318086880037872b92d786fedcb5ba26",
+      "sha256": "7e47baa38dd9ff300f2b89f44d8e6e3cf53e96df5d13fc5a05af0a4013afd332"
+    },
+    "gcc/rtl.h": {
+      "parent_sha256": "90c410d70e8d23eebbdf0620fbf217bcd077708a5021074e9ebf617e2c496bef",
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/rtl.h.v1718",
+      "production_sha256": "717101ac4681a7622d620faf1ae7aacc42c8743fa6aa4f1605596354bb872134",
+      "sha256": "90c410d70e8d23eebbdf0620fbf217bcd077708a5021074e9ebf617e2c496bef"
+    },
+    "gcc/toplev.c": {
+      "parent_sha256": "7cab9d43400651ef96e6009da929a3e01b21285e2df7a5f0c8fd48ce523cd32d",
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/toplev.c.v1718",
+      "production_sha256": "9773edc03b39dcf82575861ad2037ec462f7783f8966a2a5ae0a2a4df8b0929d",
+      "sha256": "7cab9d43400651ef96e6009da929a3e01b21285e2df7a5f0c8fd48ce523cd32d"
+    }
+  },
+  "status": "H/G and scoped modular/physical gates passed; private candidate, clean release pending",
+  "testkit_files": {
+    "tools/audit-g-legacy-v1724.py": "d869e53262beee80aa25bfaef3e041cd3efda2fa85a15fb2c1db1064c938275f",
+    "tools/audit-kcc-asm-v1729.py": "e42d58ca8bd65bb81f18868e03b3999dbd096fff9960d5de3ac57ba1ff1bc38e",
+    "tools/observe-sc-parameter-v1727.py": "1f98006e60373d19d2994b7144e40339990a1ec7de89eeca89656bacb86c7242",
+    "tools/replay-mul-low-v1723.py": "5a635877b579576cb802f1f93ae62985a9871862786653b610447fe719e55186",
+    "tools/replay-short16-programs-v1725.py": "546b01f4fb7661ca320b660343cecdbcf5d68485f9d5e53d367c94b70dd49ac7",
+    "tools/replay-short16-programs-v1726.py": "fe12488efb2a928066114c7a7188468a584fd4640a2490178790cbb80d87f40f"
+  }
+}

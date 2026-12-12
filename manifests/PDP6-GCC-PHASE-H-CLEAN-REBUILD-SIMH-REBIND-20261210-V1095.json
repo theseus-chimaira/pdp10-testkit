@@ -1,0 +1,833 @@
+{
+  "candidate_source_patch": {
+    "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/source-v1078.patch",
+    "sha256": "23210c05a6c0c8bdbabf736be0a3baf269996ccb48cb07e9627b8508576325cb"
+  },
+  "clean_build": {
+    "build_log": {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/production-v1091/build.log",
+      "sha256": "ed098330d6daaddf4b4a308fed6b68404a065721cf56704af5823bd96d651bb1"
+    },
+    "cc1": {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/production-v1091/prefix/lib/gcc-lib/pdp10-dec-none/3.2/cc1",
+      "sha256": "9b6981607d86bef4795246e02041255c451fd696bc0b772c074beadb0cd603b3"
+    },
+    "installed_file_differences": {
+      "bin/pdp10-dec-none-gcc": {
+        "new": "71bece524f9772520c9cd1193ba56234350199b11248d97dab6a6c5a0805825f",
+        "old": "fdd5bd63186db75aff544361f0984187d11db398b504cba77fe3edfe636ff39d"
+      },
+      "lib/gcc-lib/pdp10-dec-none/3.2/cc1": {
+        "new": "9b6981607d86bef4795246e02041255c451fd696bc0b772c074beadb0cd603b3",
+        "old": "6e1326a90b048b161df8957d527445a00c7d85bf39cf159add7a223473646664"
+      },
+      "lib/gcc-lib/pdp10-dec-none/3.2/collect2": {
+        "new": "75d38b45dc5cc0f4b743ca0d108642b604944e7986dc74ccad0bfbf9958cbf62",
+        "old": "6a25463a9c3648e63b636ae3a9f09d55bcfd780119bb28fbeea19e2fd2ae477b"
+      },
+      "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10math-v1.a": {
+        "new": "d1d5a239d8eba409f548dcaa3fb735d3f672106e874fa5e09b0e8a20238e37ba",
+        "old": "fb6ed679d077d5d730d9bbaaff4162511ffa7625e4a2d06c802082a0a86d34a7"
+      },
+      "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10stdio-v1.a": {
+        "new": "e6ad43039a28b638cd20a140605b7393c9bebd460ccd9faf43eb59349cddeff1",
+        "old": "40ec1706c6da0f8a3f2c5920d5fd3e7b3ec36a6260fc71f9128d344e2798df4d"
+      },
+      "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10stdio-v2.a": {
+        "new": "60851758b489e93595ac686f7f6e170821eead02dbb9c809ae7f892ed71c6345",
+        "old": "05dd601092b60aeba69e698259ed00adf70e7ae18031c793d36cd4172a7451f3"
+      },
+      "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10stdio-v3.a": {
+        "new": "d67e12d9ce192a91837c35396f86fe06aee9ff893b46dc4e69625fdfdf2b3f78",
+        "old": "317c15faa2f239a98e41626bd266d89d0c61fbff9b457eaa3c40c3d67f13f9db"
+      },
+      "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/p10stdio-format-v1.s": {
+        "new": "3229dcd7b516b349683d3eb9e546d5134571064c555e69994bb80e083e66535f",
+        "old": "69d326360dafaa33331a2e802547feda4902eaeae637851a6d01949d41958e09"
+      },
+      "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/p10stdio-format-v2.s": {
+        "new": "a07296b89450b4638671d547272d14487e4d528dfa192d68f79428dcf8c00cfd",
+        "old": "251ca98ecec18c62e96f6b106ab0df4373697ad1a0ef5a9daf58a139c305db33"
+      },
+      "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/p10stdio-format-v3.s": {
+        "new": "a17065fef15ae549bc4cecd8f13a623db4d2ae010217b42b657f9b10aa7d4b1a",
+        "old": "a696f8312aec155ad584cb3111b89ea4623195c9d639599beaaef99c63a0db15"
+      },
+      "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10math-v1.a": {
+        "new": "8540e716110585c304f65b86d8d62433390cf4c7769ddd4bbddb096188a9c51f",
+        "old": "0d2b51f483f629e3ec525530c7a3014fc38cc358676346c506fad5bedf62eb23"
+      },
+      "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10stdio-v1.a": {
+        "new": "282435e53ece02c3a4bc6bb6f6a4fe55710ca99882829a2f1f211e3e425c1a12",
+        "old": "e25d9cb8c570a6f04ffac1a2acca6ec3655091ac1f937a192676f612b5ca3467"
+      },
+      "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10stdio-v2.a": {
+        "new": "a6584e88d0f5cc75be866cf9435a860e0a2cb7ebfdb1726b406fea7a5e3237de",
+        "old": "1dc67c90d34b97796a0637fb4d4f70f6580538cc458463c6eba038854496ee54"
+      },
+      "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10stdio-v3.a": {
+        "new": "d30b847fc6f81eb5b76fda5b4b4168b204c2646122e187398a2e0284a33d4108",
+        "old": "5aa393da74781a218dc080a4eab6c51ce6426c47eb0a8addc5bb605bcb2f8781"
+      },
+      "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/p10stdio-format-v1.s": {
+        "new": "22df274975ff414afed357aeb464810f7a0eaaae4453ef23676b0a17689a6963",
+        "old": "fd9d5e984a45247f0289b3dea95e778905e0c15b1a1f9a267e1f2a78b37ae2a3"
+      },
+      "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/p10stdio-format-v2.s": {
+        "new": "08635746e690cba6ded2ec2bb622a09706e3832543bed8ff3090fd760f1a188a",
+        "old": "3765b9c0c14f40e5827b7e0318f06171455426793b72963707744e00ac12a413"
+      },
+      "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/p10stdio-format-v3.s": {
+        "new": "5094340efe406f323b497a45858bf4d9dbeaa8f1ac61a20717001aa009676424",
+        "old": "53b927041a8edf57e74ff286c56434d1332bd277edb7d6ebe7440d8028f46a3e"
+      },
+      "lib/gcc-lib/pdp10-dec-none/3.2/tradcpp0": {
+        "new": "1ac839f6212ab709f9ccbc69333ac167aa902cd202d5854d9b2ac426def0a371",
+        "old": "af24176cbe3a628a7145010eab7792906282899b51719367fbfb42f12e1b2f8e"
+      }
+    },
+    "libc_sha256": "cdaf55d0f37b58677cf7190b2bb0fbffb90ac1bd3fb66fbc1fbf3b04ea3d0b5d"
+  },
+  "date": "2026-12-10",
+  "extra_assembly_exact": 462,
+  "extra_audit": {
+    "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/extra-v1094/results.jsonl",
+    "sha256": "dbad5dc6c87fe533ea343932be62e72146bc60371f71e3b06d3a7e34a8162e4d"
+  },
+  "extra_guest_runs": 36,
+  "extra_replay": {
+    "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/qualification-v1090/extra-replay-v1085/report.json",
+    "sha256": "e8c2569438396e7c25bbf7c16fa21c9ecce7610ca466776041d50a9427d790d0"
+  },
+  "fold": {
+    "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/run.log",
+    "sha256": "90157bf233a264863e4e84b75e4f793f9200e07067d5fc6697fe118790cf87fa"
+  },
+  "fold_guest_runs": 156,
+  "fold_reports": [
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0000/71-O0/aap/guest.report.txt",
+      "sha256": "2ddaaa1fe6452a866f623ba16858aa4d18a44cf758b1b33351a56bc27e5d1928"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0000/71-O0/simh/guest.report.txt",
+      "sha256": "cc8b69d104a949fc1c844ab7e13d2378cd4f278ba8e197e10f519edb238cde95"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0000/71-O1/aap/guest.report.txt",
+      "sha256": "8a0482d30560f34bd1aada1035e9964a35a54306fb4909fdfe615320a9cb672e"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0000/71-O1/simh/guest.report.txt",
+      "sha256": "aa7db64cc198df5b665b7475d0378da7116c497aecfa5db36ab90b53129e5c5b"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0000/71-O2/aap/guest.report.txt",
+      "sha256": "d05acde9b242f41331baca13d5577ea5ad399eff04fe3fa8dcd930caf4a3e2b8"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0000/71-O2/simh/guest.report.txt",
+      "sha256": "8387c70343079774e295e9d89bb7c08e2579dd6af53b13a9da9c0ec0e3d9fba0"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0000/71-Os/aap/guest.report.txt",
+      "sha256": "9818e1a2cf944b85e1f3e15d22c1e09abefeff2802798376b5c507b648e56e8f"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0000/71-Os/simh/guest.report.txt",
+      "sha256": "e79f2ddfa795085c6d2286711a8ed572f493a0d177073113dc531fe6920e98dd"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0000/72-O0/aap/guest.report.txt",
+      "sha256": "ca8685e71eca3fb097f1a035d90d109cb8e9ad205bacece99490b286afb20044"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0000/72-O0/simh/guest.report.txt",
+      "sha256": "8c544def3827b8ad7a709d7b69020d32d892e14f36a1e2fcfcbcd1e1b8824a2f"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0000/72-O1/aap/guest.report.txt",
+      "sha256": "98a3e85c76ed4dd009298a8f1115b1066287cfb331ebfceff95c25ec12d15307"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0000/72-O1/simh/guest.report.txt",
+      "sha256": "ecb4932f157448d254a1e9d9c6199b18e27a7a82c6b9c01a8506125004c37813"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0000/72-O2/aap/guest.report.txt",
+      "sha256": "0411d22868150a421c3663daa0cc080e284e058d01e5774900226362411d0b93"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0000/72-O2/simh/guest.report.txt",
+      "sha256": "717b7bb2a331d3e22903620aa7fcb47cfc6d4cf3eee1054ac4f12d2faceca4a8"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0000/72-Os/aap/guest.report.txt",
+      "sha256": "d05756a80fa018f47c0db970ee22e0efaf40185d2aff89d68ce3529f4f34d0aa"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0000/72-Os/simh/guest.report.txt",
+      "sha256": "88e51ea1db0f2c3193bf2c7317d9a52d11700421ec47764cbbf65f90d59f79e4"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0256/71-O0/aap/guest.report.txt",
+      "sha256": "eb153eff1ecf3f6f9baf036e91e49516a9f023beeef76c6d4906145213fe3708"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0256/71-O0/simh/guest.report.txt",
+      "sha256": "934390e218257e4dea39144a5ea44acdb1433d4ac3e0b78fce93c855d0f378e0"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0256/71-O1/aap/guest.report.txt",
+      "sha256": "150ef781ab5c9d65be2f826d513867b5c4750d60fd132ac267c12825a12b6440"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0256/71-O1/simh/guest.report.txt",
+      "sha256": "5572a23b483cc0d19b83432e3f1db21921c9ae2b437bf3b428acd42c637a9e6f"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0256/71-O2/aap/guest.report.txt",
+      "sha256": "8418e49aa8f9c6928ccd144370fbed6fe0daedb3b18c604619457f2ba43bb66e"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0256/71-O2/simh/guest.report.txt",
+      "sha256": "8a34f1e0b192ae8a69e39632789a5b9fee3f70fe80f9f1b32fae8e188af4bfb6"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0256/71-Os/aap/guest.report.txt",
+      "sha256": "df16520e8b90919b09e9149171db6ac5bb2c34f8562fbf36a0de333031751f5d"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0256/71-Os/simh/guest.report.txt",
+      "sha256": "0ae687ae647cedde460b99d71478002bb249ba299b1f8f8bdbc0fa24066f9d75"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0256/72-O0/aap/guest.report.txt",
+      "sha256": "c95fa4947b99ea472cb0371c30127a9a0ba3ad6559c5b56f3143409456afae4a"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0256/72-O0/simh/guest.report.txt",
+      "sha256": "e646b1de17b4a28af5a507e1d70905c72b131fd8ea03e9fde5482c414ecadecf"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0256/72-O1/aap/guest.report.txt",
+      "sha256": "12d5f297fa4223ed121fb419689c24f2c7ea4e81d3645c939a17045003d19215"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0256/72-O1/simh/guest.report.txt",
+      "sha256": "5b94e15a7067ed761bf2004faae0d471bd82c3af646080099bf366111f18b6f6"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0256/72-O2/aap/guest.report.txt",
+      "sha256": "8d3a36275b50ece9aec87416e4241be97aa6586c020bf63019dd4c3a6e936768"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0256/72-O2/simh/guest.report.txt",
+      "sha256": "c9a9677db17aed975b71d2534ef18163d9d7504ec21545573678814916ac9954"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0256/72-Os/aap/guest.report.txt",
+      "sha256": "5d0821c7249c28f7ac4bffb7e4445e83353f6408a99461e0e0d12e0ae2a61784"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0256/72-Os/simh/guest.report.txt",
+      "sha256": "3ced7e352a33e9372336a1f443eb605f9c8f847993eed4cce480170ea7c16ac9"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0512/71-O0/aap/guest.report.txt",
+      "sha256": "4dbfa36eb4164baa1628d0e01a27f832d4c46af9614ac32d33e9506e7a2a6016"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0512/71-O0/simh/guest.report.txt",
+      "sha256": "611ed3b89c0777045f4cbcfdc1fbccc40e3cf816764fea7353cd1f5547037743"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0512/71-O1/aap/guest.report.txt",
+      "sha256": "7bfb318fe0a62a7b3a8e456092f9dd69130bb2786c25b1454a3f30cae3df0e3d"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0512/71-O1/simh/guest.report.txt",
+      "sha256": "b3205278b65f781c5f1a526c7b522f4870df22a08a85f2d9c12d8fd97a1e4d30"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0512/71-O2/aap/guest.report.txt",
+      "sha256": "b1ec8d21c4d56dc27f2314f8dbb03d98f0940085e543ec7f99ae456abb9dd5f5"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0512/71-O2/simh/guest.report.txt",
+      "sha256": "065e28357a728698f47eb626378c82bee6814d1a081e3fd9cf1e03eb83deea21"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0512/71-Os/aap/guest.report.txt",
+      "sha256": "3f490c443724f8053edb15748f417c54eb39bda8559c17754bba52ebbf9bbea9"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0512/71-Os/simh/guest.report.txt",
+      "sha256": "26d76c0319c17779858976e4dcbf5eddaf515fa6cdf5bd027e4cc67eee19ddba"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0512/72-O0/aap/guest.report.txt",
+      "sha256": "25a4f1ef55b3d27ace3234759e514683321d61da3b586b901bcd6594dbbc7cc2"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0512/72-O0/simh/guest.report.txt",
+      "sha256": "9c2f6445b414601fe69992b7709affa29f691c47246ee5be1ccc5edda6155cef"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0512/72-O1/aap/guest.report.txt",
+      "sha256": "6dff0f52a04fa9c7d3867f0105ca8c75cad8a05b8ec55659dad8a46c49e2ee89"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0512/72-O1/simh/guest.report.txt",
+      "sha256": "0c7d26b7cc68b0d3cf02bb43b17037eb599abbddbd45b71f7792271339a0512a"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0512/72-O2/aap/guest.report.txt",
+      "sha256": "d6a87b9e0ef7ed86e941e4ee5f415fc4956d598a32e9e10fff4924156902c449"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0512/72-O2/simh/guest.report.txt",
+      "sha256": "d8e399b4693e2da1eda4ea5d4634f0860bb4c52c14b504cca57155a06d431df4"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0512/72-Os/aap/guest.report.txt",
+      "sha256": "422d0d23cc853097b890a0b663678c183324f8c9acd845258898b5c09d3c855b"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0512/72-Os/simh/guest.report.txt",
+      "sha256": "eea646649ed9332ec37f441ac41705e3dc343bee941911cd3f5487e26013889a"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0768/71-O0/aap/guest.report.txt",
+      "sha256": "57701db9716b5ac4a512645d0afa292303aaf73e78c90baf42c1981d5546affc"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0768/71-O0/simh/guest.report.txt",
+      "sha256": "c3022d036c492b4fea6921b4aa4fbec2759c7fed78b7d369d07d83e7819b0221"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0768/71-O1/aap/guest.report.txt",
+      "sha256": "394f695d04ff97864245024b82c620712cf309b3e5d983719f1e053fad3cc6c2"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0768/71-O1/simh/guest.report.txt",
+      "sha256": "7c692d0777a5f9717519ebf83ab739474696ad6f4889fe53d8ae519131c3856a"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0768/71-O2/aap/guest.report.txt",
+      "sha256": "4dbe29dc5f32662cf4fabf1578ae8703d7e082987c2ae80501d1a9169080dfb6"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0768/71-O2/simh/guest.report.txt",
+      "sha256": "ba53c2cd666d883d9f33fca7dffee6667804cc721f47442cd14481b5e88d002e"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0768/71-Os/aap/guest.report.txt",
+      "sha256": "fa7584cf1d8ececc237d4ac4b74ce6b6debb36c16e1a7b7b1eaf1eaf81425288"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0768/71-Os/simh/guest.report.txt",
+      "sha256": "72d9cbc59a6828a6eb5606ce98fbbb379acda9d1b7ce3bffdb5248f78d48a03a"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0768/72-O0/aap/guest.report.txt",
+      "sha256": "734370a23249becb16443c62936fa80044bcea302600d242d4021024bdf1dc4c"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0768/72-O0/simh/guest.report.txt",
+      "sha256": "71214570f0038fc79a1d78acdf821cf8d57c68116ea1b1eaab2c7ffd7a9fcc9b"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0768/72-O1/aap/guest.report.txt",
+      "sha256": "da5127b2e09d554483ff5176a091c74707b73bb9bcb362a51555668b9af40c85"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0768/72-O1/simh/guest.report.txt",
+      "sha256": "908eeceac21ffa4acab2c3baa996f90696773922002b58bc056e2c784772d62d"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0768/72-O2/aap/guest.report.txt",
+      "sha256": "839b432475cb9b6c37cafd5811a02c73bc813514c7769db8a543c5bfe9e2168a"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0768/72-O2/simh/guest.report.txt",
+      "sha256": "635512c5e467df2c9c4351fed6459b6b37ee11748d30ec047cd1021cb06d88e7"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0768/72-Os/aap/guest.report.txt",
+      "sha256": "f121ccff80f70f5b1be4ef159c7a3ffb21b01e81e95b748b8163b3f0340cd90b"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-0768/72-Os/simh/guest.report.txt",
+      "sha256": "cbbbd763e5df9b14a1f0de966500a3f31d00e37f4a9e201173ca3a442da0be23"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-1024/71-O0/aap/guest.report.txt",
+      "sha256": "8a45c7b3107d513fd9f4b5aba4d32f2ae7bcd887b7a47c362b543f31d98b31d1"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-1024/71-O0/simh/guest.report.txt",
+      "sha256": "238da9503a282cbc0eddbbe6d0a23ed070b1f1736115c5966b97e4405b85ce3e"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-1024/71-O1/aap/guest.report.txt",
+      "sha256": "12399c153e452a506910c83c6d232e898a58d1a6b578a796db2b6dc3115e3b3b"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-1024/71-O1/simh/guest.report.txt",
+      "sha256": "d190d6bebcd7d7c5f2430064a6a8f73ecedcdda187470b0cdead4d58a19c7adc"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-1024/71-O2/aap/guest.report.txt",
+      "sha256": "8360b4712f654e2e103dd873f9e81bc289b2db2d10f476179f1ab9c34d9b0d9a"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-1024/71-O2/simh/guest.report.txt",
+      "sha256": "d683d8ffc536819ea6c865ad3cc6056670c3250a48cfcc996847cef587aecdf2"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-1024/71-Os/aap/guest.report.txt",
+      "sha256": "86ff845d8fd33955efff65de4639ed84b525dab708891a684c33422be2163573"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-1024/71-Os/simh/guest.report.txt",
+      "sha256": "e8a839f35b5b592db173b76559b2076c2e961c3404cbc4b59ee4ad193c2c1099"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-1024/72-O0/aap/guest.report.txt",
+      "sha256": "5344145729d63fc13104e6874585f93045996a5684f422f5fc7ea2bc8c8896f3"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-1024/72-O0/simh/guest.report.txt",
+      "sha256": "3a344fc2e86b1502b683e258571d5b73de69dc6301a86061c207b8a7156e01c4"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-1024/72-O1/aap/guest.report.txt",
+      "sha256": "64ff542813309f4e87e365a78a44da14044d6a236c94f7aa001c09a009fe41cd"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-1024/72-O1/simh/guest.report.txt",
+      "sha256": "113dd4407357a990c5e2b99fdc89a7d371901ec99941288bc56b44063d1ccbca"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-1024/72-O2/aap/guest.report.txt",
+      "sha256": "f957d1288165f159a8624a53a2cd3ad856553868df97e202a0bd45cd8ac2fc48"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-1024/72-O2/simh/guest.report.txt",
+      "sha256": "8dd45162be64e3a0f081d0384dfe34d3bf57bb77638a73cce3a3dab41e836e70"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-1024/72-Os/aap/guest.report.txt",
+      "sha256": "875bfee82eda1bb832d20171ab07d9d66341bb37f627f758572e656aec4ba600"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-1024/72-Os/simh/guest.report.txt",
+      "sha256": "879488a8f0f8704335e440ffc63b6a70841d0e10c889f29f886a10108778c148"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-1280/71-O0/aap/guest.report.txt",
+      "sha256": "cf683d4ac81e96b56be69846b55f1fce2b728198185314266cbad5f327fa39a8"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-1280/71-O0/simh/guest.report.txt",
+      "sha256": "82a27665cbe9cc0a28a76c01013621cfb0cd4d8b67cd712f9a94aceb303e1fab"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-1280/71-O1/aap/guest.report.txt",
+      "sha256": "7e8691bc75a6abb255fe63686c8aa07c26c922172ffe1a04120a149dd7672680"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-1280/71-O1/simh/guest.report.txt",
+      "sha256": "b6a73fb408c99de2d375b674cb4ddeb99b0583d9e56225eb61d364c0f19f8e6e"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-1280/71-O2/aap/guest.report.txt",
+      "sha256": "b1a97588de9f2caf96c6365c76b6ee9dfd11f36a38cdeb3d0914ed9241780716"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-1280/71-O2/simh/guest.report.txt",
+      "sha256": "11e855c983abb4567e60077c2f8874438a9aa139ec8d35eb99ec9239182e2f7f"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-1280/71-Os/aap/guest.report.txt",
+      "sha256": "088646b383a2d9ed2d65719b60f9092218309024dad63d6c05173dca7a54021d"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-1280/71-Os/simh/guest.report.txt",
+      "sha256": "e1891fa7227d820171c0e20aa424703c4a47c164ab7cec756bac4ee5be56094f"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-1280/72-O0/aap/guest.report.txt",
+      "sha256": "aaf6c5c1a68df5c9f01f7813ed480a8283a6fed10830c2868353fb3ea58c8dcb"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-1280/72-O0/simh/guest.report.txt",
+      "sha256": "fac0f163ba9b3ba9790fd4a17104c0d149d5c1e0b701ed9fd2b3a65167d36ea1"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-1280/72-O1/aap/guest.report.txt",
+      "sha256": "9008719de7cb485c8e9a82bbd0e52f939eb88be98b00755c78be5bb5544bfdc0"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-1280/72-O1/simh/guest.report.txt",
+      "sha256": "85cb9dcd8c8dc8b4ecf1999538e721053389da2cc45f7e3879649f2bdd9cfda2"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-1280/72-O2/aap/guest.report.txt",
+      "sha256": "ff9d77ab1af193433fcd71d81276553c923058d1a62667502aa66be29312bb58"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-1280/72-O2/simh/guest.report.txt",
+      "sha256": "e49eb4f68db5e0e3f479f065a79cea0bbfdf90f7e44f4ff7f7bd0e29f25297cf"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-1280/72-Os/aap/guest.report.txt",
+      "sha256": "d7e0d4d8f34518d5735686fa3c2058c43a492322dcbd38abd62c645ba04a7e7f"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/27-1280/72-Os/simh/guest.report.txt",
+      "sha256": "b7c86d25107b6d3d74c7675d8c0608829af692a83074e2567d17daa2d8feca91"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/62-0000/71-O2/aap/guest.report.txt",
+      "sha256": "77fd7f57365c60fc398a5b2ad1eddafb9068ca5f91f73ebe47990bae326d6f0b"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/62-0000/71-O2/simh/guest.report.txt",
+      "sha256": "ffe46ec7326b5e71d7dab828cf5c74443d08a9e16538bb5c9abd25e2a8c7ed79"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/62-0000/72-O2/aap/guest.report.txt",
+      "sha256": "b73ea2b94d6ec88bc29d4305671379035d17bdf3716782982781bee22c336d30"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/62-0000/72-O2/simh/guest.report.txt",
+      "sha256": "5750bc312f2c3cb44a3efcdb67c856f6afe522c2710111da41a55bea594da2b4"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/62-0048/71-O2/aap/guest.report.txt",
+      "sha256": "7e6c4c516ff638d143a095931d9d8b58cad47559d29cf04095cebf618cb67c8b"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/62-0048/71-O2/simh/guest.report.txt",
+      "sha256": "a7e5bd5544e2372dc5f006452b67ac849b855fe4e6f8aa355e63fb19d2af8315"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/62-0048/72-O2/aap/guest.report.txt",
+      "sha256": "4a24ca8f68d29a7c7144406da8cbb788a70daf487e7fe065899a3aa4dbf5505c"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/62-0048/72-O2/simh/guest.report.txt",
+      "sha256": "d74b200dbff7831885ae6247b56cc5cbe8dee58d6e38700281cfaf613cffeadb"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/62-0096/71-O2/aap/guest.report.txt",
+      "sha256": "fbbaaf7e3ab6c7aca65d4905f0fb6e895b540a6c2d3ae405b6544af8cdeed4c2"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/62-0096/71-O2/simh/guest.report.txt",
+      "sha256": "b2d9c04c97c57e35b7a37743a659f799766bb51c85bac5794b33134f698d671e"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/62-0096/72-O2/aap/guest.report.txt",
+      "sha256": "52d32908ffd36f8ac0adbb66a7c088a0fc6f9f00bdbe48fca33bbc3a28f38bca"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/62-0096/72-O2/simh/guest.report.txt",
+      "sha256": "c22aa2f1761a170c6131e7cdfacd2d377aa258ae7886ea838c58802264edcba1"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/62-0144/71-O2/aap/guest.report.txt",
+      "sha256": "792b9623efa5a53d1f6ff3db08e377c9613d053304d69ec0ee704b1a5a0785a9"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/62-0144/71-O2/simh/guest.report.txt",
+      "sha256": "159ea5c05d9ce4757e8d11cb7fb810e7cba5b8c8c44e43b69776acf297a093b3"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/62-0144/72-O2/aap/guest.report.txt",
+      "sha256": "21e8948955d7c510e54a180543d01e9d093f5b16224e049263e7b628243d22a9"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/62-0144/72-O2/simh/guest.report.txt",
+      "sha256": "4563377b2f8a1c988c23c38ba152259bf3a7c255ea7f4000fad790ba701e25ee"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/62-0192/71-O2/aap/guest.report.txt",
+      "sha256": "7983dc24bf7a4e9825d8c9da2e5eaefa07c47e3e9dad20be8c9af0356d3c3f3d"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/62-0192/71-O2/simh/guest.report.txt",
+      "sha256": "0a111d8e72fae8053a5dd7d07442c9d282d6b23a408d0468dd45d8b06625cac0"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/62-0192/72-O2/aap/guest.report.txt",
+      "sha256": "4eaa62d4df8dc71754d3a48da89a86b4efd087728e15618100d4d84a5eb794f8"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/62-0192/72-O2/simh/guest.report.txt",
+      "sha256": "cedd86c61ffae844b466c49f43fb0e61ad2f00e8b37d100bc8a307f3d2a1a29c"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/62-0240/71-O2/aap/guest.report.txt",
+      "sha256": "c0d2156c6897a1d4a35f7f690d439155c8b3d8fe150751d87641866f19f69787"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/62-0240/71-O2/simh/guest.report.txt",
+      "sha256": "4cbb26ac8a2ec94abd7bdb1e96448f4defe0bf89e48be996be4ae3110fbc5f2b"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/62-0240/72-O2/aap/guest.report.txt",
+      "sha256": "b81a40082433379e2d71e630e1388904bb7cece2b514cf033902beaf21da2b58"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/62-0240/72-O2/simh/guest.report.txt",
+      "sha256": "cc4ecf9b423e64ca78ffe19a03a0af599a10946cd04c4f430f4447f724c9fe82"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/62-0288/71-O2/aap/guest.report.txt",
+      "sha256": "42b6907fba699b3a6f01c0ad1d3c0814538a5ddf324059a768cf99f452cb1717"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/62-0288/71-O2/simh/guest.report.txt",
+      "sha256": "8add59bb0a5bdec33f61afe6010497a885e375052c35b003bae61aaec2af9371"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/62-0288/72-O2/aap/guest.report.txt",
+      "sha256": "e80dbf228caae0b505a3413fac8fea6a8cb68eee7ff28feb89648e481e0804b3"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/62-0288/72-O2/simh/guest.report.txt",
+      "sha256": "0b2918194fd6adad81f1ef28ceb599dd609a3c50dc2c4ecf6073b593a28a6024"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/identity/71-O0/aap/guest.report.txt",
+      "sha256": "d11d12a4c96b27de4929931ef48f6a9fe631c10340b22e0024bad5a44aab8204"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/identity/71-O0/simh/guest.report.txt",
+      "sha256": "dae93c4904ff80d08ac17ac69ac9e2e7ce2819aaa4e42d9d1ddf6cc92509d863"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/identity/71-O1/aap/guest.report.txt",
+      "sha256": "3989a970cf9e5346bdc71afc97536742fd1226ea84082de8dc314b1124a898a1"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/identity/71-O1/simh/guest.report.txt",
+      "sha256": "d140b05dcd685b6422749ab5abea522e9c6ffb39c05898508c8dea5786a13b31"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/identity/71-O2/aap/guest.report.txt",
+      "sha256": "5457afda3f00e7b18d4669dc347b679ae677e73f85b171f55e05a8b4adaff062"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/identity/71-O2/simh/guest.report.txt",
+      "sha256": "3958563af4c200e417c4c73900ce19fd2c2b615670fd2985b8263b5e8e73bd4e"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/identity/71-Os/aap/guest.report.txt",
+      "sha256": "267d099d6afdd0d5216a5632899201b09f9aae7ae8df17460e75a9ed3d39b061"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/identity/71-Os/simh/guest.report.txt",
+      "sha256": "245ef380b21214d8f02d033be540713984646f3b3b4afca6fb11f5c0dc4ff23b"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/identity/72-O0/aap/guest.report.txt",
+      "sha256": "ffef77a54a28498c65cb1d935a502919135f3930cc595b9bcad2c69f97c544a6"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/identity/72-O0/simh/guest.report.txt",
+      "sha256": "e8871d0367ccd6de66b13713e4ac83f672fb2613e1e06ba60b920a1eb72d0e1c"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/identity/72-O1/aap/guest.report.txt",
+      "sha256": "deed32992896c1f68bad5cf77e36aea1314bdcf2e0d0a7c0e166f3f19682be51"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/identity/72-O1/simh/guest.report.txt",
+      "sha256": "bc47eae71db60a7be469f35ac55d8671b6c155b6eae5a3ffe44687e71ff992fd"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/identity/72-O2/aap/guest.report.txt",
+      "sha256": "9a4e6b50f990a47f887224af6e904d2abd8e7b1f60cb5781e4507ee60695ac34"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/identity/72-O2/simh/guest.report.txt",
+      "sha256": "1d96e3da51e29682a8a488605e90a58196f0797fb97100a81d0b169458fa8a4c"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/identity/72-Os/aap/guest.report.txt",
+      "sha256": "16e673ed4ad965a043966bf591fa6b778aa2adc56510b0c213e1b39175a539d0"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/identity/72-Os/simh/guest.report.txt",
+      "sha256": "fc13ff55d550da975e82c525a1f680f4de9ee20660e20ce79fe8bb494d3a408d"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/pool/71-O0/aap/guest.report.txt",
+      "sha256": "8997bb48452a9f502d5b1aee6a0f5d699d319f8e66d892925ce0c5b352340464"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/pool/71-O0/simh/guest.report.txt",
+      "sha256": "365059523393e1a70a031a05bba817dd39f16d4348dd6425aa0ad53db364d8e6"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/pool/71-O1/aap/guest.report.txt",
+      "sha256": "0f9c8d20d7a228b619f759445a311910cff039a76bfd9dfb1635b2753cea7802"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/pool/71-O1/simh/guest.report.txt",
+      "sha256": "db08391d4e2e19c18afe05b071bce64cd56778670bacebac2673f58c2431b570"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/pool/71-O2/aap/guest.report.txt",
+      "sha256": "2b5a513014da5b91c5ec3aa73413d100a7dddb60fa05d67f7ae51cb2be7ec173"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/pool/71-O2/simh/guest.report.txt",
+      "sha256": "401e6442c8c775221247082f800249dada2509ff81ad314c3f34ba5a9cef4025"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/pool/71-Os/aap/guest.report.txt",
+      "sha256": "e705e3f5fcd2799f21f9627a41e34b202a7218596f1eb1f0db2b763083b65a6b"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/pool/71-Os/simh/guest.report.txt",
+      "sha256": "40dbc4f2a4a52db1cc6bbac0e5866c98264cd108ad8d2bc4c49f3ed3db0d3e89"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/pool/72-O0/aap/guest.report.txt",
+      "sha256": "fe3b759ad07bedfcbb78e11801d3386f188c850c3d98d13aa3060f36ecb536ec"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/pool/72-O0/simh/guest.report.txt",
+      "sha256": "527761b6f9e1b7ede8e43527187b71e1ffc56c8ce516cf0bfb56bd91fc444bff"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/pool/72-O1/aap/guest.report.txt",
+      "sha256": "3a8404bb50e722911431a665fc418dc2d5fa417d49a7d6063a3f8a42b86c8be6"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/pool/72-O1/simh/guest.report.txt",
+      "sha256": "3845f39ca9c7b974534381e408e4d79e75199b848205d7127f292ca51a233534"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/pool/72-O2/aap/guest.report.txt",
+      "sha256": "585d96029af59bbcd5faac03a0189f4f5ecfa3258511fd24fdcf35c5b3e01ce1"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/pool/72-O2/simh/guest.report.txt",
+      "sha256": "219b79b1975cfdd63ec824c495a66d29ae27162506119ea818a8b1d0faab2a6a"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/pool/72-Os/aap/guest.report.txt",
+      "sha256": "6eaf1b2afa2a28ba66e034d8d719e3bb8f8edc07fb5122807fd18a4793746544"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/fold-qualification-v1093/gcc-pdp6-fold-exec-v77._ed61jfr/pool/72-Os/simh/guest.report.txt",
+      "sha256": "334b5438f28abc31b645632b4c04d23130fa7a747959665f506617993d6b94da"
+    }
+  ],
+  "limitations": [
+    "Existing SIMH 7211d5a fix, not a new simulator source modification. Clean committed tree excludes unrelated dirty DCS source. Installed simulator stays unchanged.",
+    "Phase-H 824 objects identical to production retain prior result; 200 changed objects freshly executed with clean SIMH and original installed archives. All metrics and object hashes identical to V1078. Extra G462 same assemblies,18 changed objects freshly replayed against new SIMH.",
+    "V77 78 paired programs passed with clean private compiler and simulator. Rebuilt stage libgcc and libc unchanged,14 math/stdio archive/assembly files differ; they were not installed and not independently qualified here.",
+    "No legacy -F or remaining boundary/observer production smoke requalification in this pass. Production GCC and SIMH unchanged; no promotion or commit."
+  ],
+  "matrix": {
+    "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/matrix-v1092/report.json",
+    "sha256": "08cc6b914c2fcec0238d7679d00380705f395488163c07b21f0fd01f4d450555"
+  },
+  "matrix_candidate_exact": 1024,
+  "matrix_counts": {
+    "EXACT": 824,
+    "PASS": 200
+  },
+  "parent": {
+    "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-COMPOUND-BYTE-REAL-PADDING-20261210-V1087.json",
+    "sha256": "ec280bda070d0f8b15b03e861b4af1624b5c01bd2a463d77c44decb60b59fa76"
+  },
+  "production": {
+    "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-VOLATILE-HALFWORD-PRODUCTION-20261210-V1038.json",
+    "sha256": "32370a697ec9ef6a830846c93dafb8828b9bd4a64b3b7f7d83694bf2ee3820b6"
+  },
+  "production_unchanged": true,
+  "schema": "gcc-pdp6-phase-h-clean-rebuild-simh-rebind-v1095",
+  "simh": {
+    "build_log": {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/simh-v1089/build.log",
+      "sha256": "55788c5030c8681552090bfc6d992cb98a1ac078ea1deb8b525f3b6e15db24c3"
+    },
+    "clean": {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/simh-v1089/prefix/bin/pdp6",
+      "sha256": "092e8f0ee5b6acc580c51499234e11e4762fe9ec5fe2d6dacbac7a72543f3b66"
+    },
+    "clean_control": {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/simh-v1089/identity.log",
+      "sha256": "dbc76c051b1261adacc44528ddc1d8c88824683aad5fe9cb046d11603695b31f"
+    },
+    "installed": {
+      "path": "/home/theseus/cross/bin/pdp6",
+      "sha256": "17c73389d9d30ae64baa996fc8c86810f99e7b1cbe72710030e6d5a26a2ac5a3"
+    },
+    "oracle_cases_per_emulator": 8832,
+    "oracles": {
+      "fam": {
+        "cases": 6192,
+        "log": {
+          "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/qualification-v1090/fam.log",
+          "sha256": "3f24f2c5f8f679b5f1f4da4403d03cc74e9e916ab9f05fa3bb36e78883341d33"
+        },
+        "results": {
+          "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/qualification-v1090/pdp6-fam-v65.duniy4eg/results-v65.tsv",
+          "sha256": "fa9f7d9b19f464e7dcb8eb2ed785deb73495f9aebbb3a64d5a5c9f839b03911c"
+        }
+      },
+      "fdv": {
+        "cases": 1232,
+        "log": {
+          "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/qualification-v1090/fdv.log",
+          "sha256": "f70e8a69b8215e0498f090b82a9d5e08739efdca8107f179749ec52056ef0c86"
+        },
+        "results": {
+          "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/qualification-v1090/pdp6-fdv-v64.dsxanm6c/results-v64.tsv",
+          "sha256": "56ecea52be743fe1a139629f6bc82a6da51239752ebc796a22136b386d750f1f"
+        }
+      },
+      "fdv-ea": {
+        "cases": 640,
+        "log": {
+          "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/qualification-v1090/fdv-ea.log",
+          "sha256": "646f20d66229d24bbdb30208222d5f397e33c5a766f4b677c8a7c71880043a62"
+        },
+        "results": {
+          "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/qualification-v1090/pdp6-fdv-v64.07w2erde/results-v64.tsv",
+          "sha256": "6a7d613bdfa976424c13efd31d5948c34f20db29a0cf3f8730c86048f21f8c89"
+        }
+      },
+      "support": {
+        "cases": 768,
+        "log": {
+          "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/qualification-v1090/support.log",
+          "sha256": "c4301be2eb9f6c6acaf8d16d683e80881ce2f24bdb7f1fb5eeaf4a894e4cd2e0"
+        },
+        "results": {
+          "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/qualification-v1090/pdp6-fp-support-v65.fw8io423/results-v65.tsv",
+          "sha256": "a69e42253ddb5c91e86aec80e78b445ab2329c9b8d765bd0fe8601dd8e0858fd"
+        }
+      }
+    },
+    "previous_private": {
+      "path": "/home/theseus/tmp/pdp6-simh-fp-v67.XGDMKoEs/pdp6-v67",
+      "sha256": "5c40e9bc57c3cf50606dfd95f7bd619d5197749b93caa6d67875b56d537d43fe"
+    },
+    "private_control": {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/simh-private-v1088.log",
+      "sha256": "70183bea918216de16e32ecb01c6bddcf73fe97661c9362ab833c235160a1ea8"
+    },
+    "source_commit": "7211d5a29fbf26836aedfac98a03f50c0f9a7ee3"
+  },
+  "source_commit": "c22505ee794f2bd919755fc9df0aa6b3a03f2154"
+}

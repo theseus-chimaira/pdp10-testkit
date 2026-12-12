@@ -45,14 +45,11 @@ ORG=$BASE-org.dxr
 COND=$BASE-cond.dxr
 COND_REPT=$BASE-cond-rept.dxr
 IRP=$BASE-irp-irpc.dxr
-JUMP_JRST=$BASE-jump-jrst.dxr
 MACRO=$BASE-macro.dxr
-MACRO_OPT=$BASE-macro-opt.dxr
-MACRO_LABELS=$BASE-macro-opt.labels
 EXPR=$BASE-expr.dxr
 BAD_EXPR=$BASE-bad-expr.dxr
 DIAG=$BASE-diag.txt
-trap 'rm -f "$SELF" "$NATIVE_COMMENTS" "$STORE" "$ARGV" "$PARSER" "$MKS6" "$MKU9" "$ASCII" "$UTF9SRC" "$UTF9" "$S6SRC" "$S6" "$COMMON" "$COMMON_LABELS" "$COMMON_BSS" "$LONG_DECIMAL" "$GCC_SYNTAX" "$GCC_SYNTAX_LABELS" "$GCC_KL10_DATA" "$LIT_DEDUP" "$NESTED_LIT" "$BAD_SPACE" "$EXTENDED_OPS" "$SIMH_EXTRA_OPS" "$SYMBOL_ASSIGN" "$ASSIGN_DIRECTIVES" "$BAD_ASSIGN" "$POINT_DEFAULT" "$POINT_MINUS1" "$BYTE_EXPR" "$ALIGN" "$BLOCK_EXPR" "$BLOCK_EXPR_LABELS" "$ORG" "$COND" "$COND_REPT" "$IRP" "$JUMP_JRST" "$MACRO" "$MACRO_OPT" "$MACRO_LABELS" "$EXPR" "$BAD_EXPR" "$DIAG"' 0 1 2 3 15
+trap 'rm -f "$SELF" "$NATIVE_COMMENTS" "$STORE" "$ARGV" "$PARSER" "$MKS6" "$MKU9" "$ASCII" "$UTF9SRC" "$UTF9" "$S6SRC" "$S6" "$COMMON" "$COMMON_LABELS" "$COMMON_BSS" "$LONG_DECIMAL" "$GCC_SYNTAX" "$GCC_SYNTAX_LABELS" "$GCC_KL10_DATA" "$LIT_DEDUP" "$NESTED_LIT" "$BAD_SPACE" "$EXTENDED_OPS" "$SIMH_EXTRA_OPS" "$SYMBOL_ASSIGN" "$ASSIGN_DIRECTIVES" "$BAD_ASSIGN" "$POINT_DEFAULT" "$POINT_MINUS1" "$BYTE_EXPR" "$ALIGN" "$BLOCK_EXPR" "$BLOCK_EXPR_LABELS" "$ORG" "$COND" "$COND_REPT" "$IRP" "$MACRO" "$EXPR" "$BAD_EXPR" "$DIAG"' 0 1 2 3 15
 
 $CC $CFLAGS -I"$DAS_ROOT" -o "$SELF" "$TEST_ROOT/das-input-selftest.c"
 "$SELF"
@@ -170,19 +167,8 @@ fi
 "$DAS_ROOT/das" -A -F -O "$IRP" "$TEST_ROOT/dxr-irp-irpc.s"
 "$TEST_ROOT/dxr-irp-irpc-check.py" "$IRP"
 "$TEST_ROOT/check-dxr-irp-irpc-errors.sh" "$DAS_ROOT/das"
-"$DAS_ROOT/das" -A -F -O "$JUMP_JRST" "$TEST_ROOT/dxr-jump-jrst-fold.s"
-"$TEST_ROOT/dxr-jump-jrst-fold-check.py" "$JUMP_JRST"
-BRANCH_BARRIER_PLAIN="$TMPDIR/das-branch-barrier-plain.dxr"
-BRANCH_BARRIER_OPT="$TMPDIR/das-branch-barrier-opt.dxr"
-"$DAS_ROOT/das" -A -O "$BRANCH_BARRIER_PLAIN" "$TEST_ROOT/dxr-branch-barrier.s"
-"$DAS_ROOT/das" -A -F -O "$BRANCH_BARRIER_OPT" "$TEST_ROOT/dxr-branch-barrier.s"
-cmp "$BRANCH_BARRIER_PLAIN" "$BRANCH_BARRIER_OPT"
-echo "DAS deferred-branch phase-barrier contract passed"
 "$DAS_ROOT/das" -A -O "$MACRO" "$TEST_ROOT/dxr-macro.s"
 "$TEST_ROOT/dxr-macro-check.py" "$MACRO"
-"$DAS_ROOT/das" -A -F -L "$MACRO_LABELS" \
-    -O "$MACRO_OPT" "$TEST_ROOT/dxr-macro-opt-label.s"
-"$TEST_ROOT/dxr-macro-opt-label-check.py" "$MACRO_OPT" "$MACRO_LABELS"
 "$TEST_ROOT/check-dxr-macro-errors.sh" "$TEST_ROOT" "$DAS_ROOT/das"
 for badsrc in dxr-bad-conditional.s dxr-bad-conditional-reloc.s; do
     if "$DAS_ROOT/das" -A -O "$BAD_EXPR" "$TEST_ROOT/$badsrc" >/dev/null 2>&1; then

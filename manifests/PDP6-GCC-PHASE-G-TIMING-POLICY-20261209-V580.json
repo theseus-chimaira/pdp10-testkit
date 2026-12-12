@@ -1,0 +1,88 @@
+{
+  "artifacts": {
+    "probe.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "samples.txt": "31dade8eb2c88bb3a56145883abe580eda8f0ea10ab628b07299b67711e2f14d",
+    "vectors.txt": "63b7945823701e6ec3691df7ecef313999ff5e00ae44d626659451d292d4683a"
+  },
+  "carry_coverage": {
+    "0": 27,
+    "1": 27,
+    "2": 27,
+    "3": 27,
+    "4": 27,
+    "5": 27,
+    "6": 27,
+    "7": 27,
+    "8": 27,
+    "9": 27,
+    "10": 27,
+    "11": 27,
+    "12": 27,
+    "13": 27,
+    "14": 27,
+    "15": 27,
+    "16": 27,
+    "17": 27,
+    "18": 27,
+    "19": 27,
+    "20": 27,
+    "21": 27,
+    "22": 27,
+    "23": 27,
+    "24": 27,
+    "25": 27,
+    "26": 27,
+    "27": 27,
+    "28": 27,
+    "29": 27,
+    "30": 27,
+    "31": 27,
+    "32": 27,
+    "33": 27,
+    "34": 27,
+    "35": 27,
+    "36": 27
+  },
+  "cases": 999,
+  "compiler_sha256": "139993bd09cb7ebc3d8e75fe0160aa39c9792df3280894ae57e3d95e948df6a8",
+  "failures": [],
+  "full_phase_g_complete": false,
+  "parents": {
+    "PDP6-GCC-PHASE-G-ADJBP-SCHEDULE-20261209-V579.json": "98fd249551e82d6e187f9f5102c581632a79566001479774db3fb56eedd7c549",
+    "PDP6-GCC-PHASE-G-TIMING-TAIL-20261209-V578.json": "5b7f5a922a7ed32339c7c02a6909db3b995bd629ab8cd4301e999e2b75588afe"
+  },
+  "passed": 999,
+  "policies": {
+    "ADJBP": {
+      "forms": 4,
+      "formula": "T=sum(t_i+w_i); w_0=0; w_(i+1)=max(0,r_i-t_i-250), r_i=last core ready time relative to effective IT0",
+      "intervals": 177781,
+      "scope": "four raw minus-one/dynamic templates, private single bank, fast ACs, admitted code/literal/stack placements and valid local byte fields; initially idle memory",
+      "sequences": 1881,
+      "unknown_operands": "existing GCC expression heuristic, not exact timing; no O(count) simulation in compiler"
+    },
+    "DPB": {
+      "additional_intervals": 999,
+      "forms": 3,
+      "scope": "valid local byte fields, direct literal pointer, no inner indirection, actual 36-bit inner index, single private bank, fast ACs; admitted operand classes",
+      "unknown_index": "retain existing conservative GCC carry allowance",
+      "v578_intervals": 6042
+    },
+    "SKIP": {
+      "forms": 4,
+      "other_bank_ticks": 7685,
+      "same_bank_ticks": 9435,
+      "scope": "direct core SKIPL/SKIPGE nonzero destination AC, isolated IT0, two private Type 161C modules, fast ACs, ordinary or interleaved",
+      "unknown_bank": "retain existing GCC estimate; do not assume faster bank",
+      "v578_intervals": 1344
+    }
+  },
+  "probe_sha256": "aab49aa41fbfbe7645cd4cef977d8969d9f6d3e3d6e12c457fd25fdab41aa599",
+  "release_ready": false,
+  "schema": "gcc-pdp6-timing-policy-v580",
+  "script_sha256": "70162c9c5b0476e24b583913811fdd8dd472d5ebbee563028d6af576e795d034",
+  "source_commit": "db4f7b080241dfd96e2092cfef2bece3116a1eb9",
+  "source_complete": false,
+  "timing_tail_qualified": true,
+  "work": "/home/theseus/tmp/gcc-phase-g-timing-policy-v580.UVJY4M/run"
+}

@@ -1,0 +1,385 @@
+{
+  "batch_stage_summaries": [
+    {
+      "evidence": "v335-retained",
+      "finished": "2026-12-08T12:13:57.681212+00:00",
+      "log": "/home/theseus/tmp/gcc-phase-g-background-v335.jsBRTe1X/dynamic-rebind.log",
+      "log_sha256": "5ea3d0bacb5871250a64b7956498a228860ac826d99c36e5b30ca9ba178713ac",
+      "name": "dynamic-rebind",
+      "report": "/home/theseus/tmp/gcc-phase-g-background-v335.jsBRTe1X/dynamic-rebind.json",
+      "report_sha256": "d9f7fb36cb5ce4a7a390b47d86bfc52f782923a1ced322a40639ee3c946db8a7",
+      "returncode": 0,
+      "started": "2026-12-08T12:12:26.578717+00:00",
+      "state": "PASS",
+      "summary": {
+        "cases": 5104,
+        "profiles": 48,
+        "retained_model_runs": 136
+      }
+    },
+    {
+      "evidence": "v336-retry",
+      "finished": "2026-12-08T12:21:08.002554+00:00",
+      "log_sha256": "1c8f0b0d94ffe0dae3b3469d6c311c6a1877e3471425ed2409924a30295e2f8d",
+      "name": "addition-v313",
+      "report_sha256": "b921a28a4bb0697e198267c00143b846d1826bedce335755ddd1fad937254669",
+      "returncode": 0,
+      "source_variant_sha256": "1485a3bcf1eb2f8cd179574a5d724c6c3c51bf31d9b6a0b32d3ea9cd0666451d",
+      "started": "2026-12-08T12:20:35.510457+00:00",
+      "state": "PASS",
+      "summary": {
+        "guest_groups": 52,
+        "intentional_negative_runs": 8,
+        "model_runs": 104,
+        "printer_cases": 464
+      }
+    },
+    {
+      "evidence": "v335-retained",
+      "finished": "2026-12-08T12:14:27.526744+00:00",
+      "log": "/home/theseus/tmp/gcc-phase-g-background-v335.jsBRTe1X/halfword-stores-v314.log",
+      "log_sha256": "9b175b93222f67a96cbe045d938455d0d8233c5abefc85eb8e8cb4fc3c9cb3dc",
+      "name": "halfword-stores-v314",
+      "report": "/home/theseus/tmp/gcc-phase-g-background-v335.jsBRTe1X/halfword-stores-v314.json",
+      "report_sha256": "30cf95d8c26ebfc1819985e7442eb149a4c1488f4ec5ca3be3b8e2a9bcfe72e5",
+      "returncode": 0,
+      "started": "2026-12-08T12:13:59.115786+00:00",
+      "state": "PASS",
+      "summary": {
+        "guest_groups": 118,
+        "intentional_negative_runs": 12,
+        "model_runs": 236,
+        "printer_cases": 224
+      }
+    },
+    {
+      "evidence": "v336-retry",
+      "finished": "2026-12-08T12:23:08.041241+00:00",
+      "log_sha256": "8ed439b3481ada80a066e6f999d87895ce85a625dd1dac3bf3d58fe156ebc1d2",
+      "name": "bitfield-v316",
+      "report_sha256": "c792df9b81535fa53d589bc92464eff476831323653b641dfd9e7b149e424d22",
+      "returncode": 0,
+      "source_variant_sha256": "dacc23adde4fc4707f87b29d23a231156f76f7f06f7071e5ccc4e17b2226f443",
+      "started": "2026-12-08T12:21:08.142821+00:00",
+      "state": "PASS",
+      "summary": {
+        "guest_groups": 538,
+        "intentional_negative_runs": 44,
+        "model_runs": 1076,
+        "printer_cases": 1032
+      }
+    },
+    {
+      "evidence": "v336-retry",
+      "finished": "2026-12-08T12:23:27.777574+00:00",
+      "log_sha256": "94edc75c7ce912ece55bcaa3010ad52f579ef87b0ad857117faa223fe9e807c6",
+      "name": "wide-arith-v318",
+      "report_sha256": "f51785082dc2391a0aa183e34546a6ee9128ff268c79e277fd2e28772bc7c87c",
+      "returncode": 0,
+      "source_variant_sha256": "f681eedb05abf7720b7b0210a4bad2ce565de1f4d77aa34e2fdaa59365deebaf",
+      "started": "2026-12-08T12:23:08.190668+00:00",
+      "state": "PASS",
+      "summary": {
+        "guest_groups": 74,
+        "intentional_negative_runs": 18,
+        "model_runs": 148,
+        "printer_cases": 118
+      }
+    },
+    {
+      "evidence": "v336-retry",
+      "finished": "2026-12-08T12:24:19.034594+00:00",
+      "log_sha256": "063a1fc85b6b67eef0cf1fc3b0b94789f74c7252d5f0be7d5769024238bb0b35",
+      "name": "memory-roots-v319",
+      "report_sha256": "a30be735bb142b898aa828eb40bdb2a8b905cd0d35c7dfbc7c2b49ea24e48edb",
+      "returncode": 0,
+      "source_variant_sha256": "c8f07ba958dc886c1a2a5a8df398ffef6b65b8d6db15cd648b8cad49158e0d75",
+      "started": "2026-12-08T12:23:27.911136+00:00",
+      "state": "PASS",
+      "summary": {
+        "guest_groups": 188,
+        "intentional_negative_runs": 44,
+        "model_runs": 376,
+        "printer_cases": 332
+      }
+    },
+    {
+      "evidence": "v336-retry",
+      "finished": "2026-12-08T12:25:45.187395+00:00",
+      "log_sha256": "1be0655f86e310cbcdbb6646a024d1275b7c07c80864b73f4a32a1811bf9d225",
+      "name": "control-roots-v320",
+      "report_sha256": "8df3956481a3f987765d28577fc257a3563bd6e18d50a79ec4ede595df581b7a",
+      "returncode": 0,
+      "source_variant_sha256": "0e0ff9e5347304fdb169fc1ef6efecc1057d5f74302864e777a5883f3d597437",
+      "started": "2026-12-08T12:24:19.170586+00:00",
+      "state": "PASS",
+      "summary": {
+        "guest_groups": 424,
+        "intentional_negative_runs": 104,
+        "model_runs": 848,
+        "printer_cases": 744
+      }
+    },
+    {
+      "evidence": "v335-retained",
+      "finished": "2026-12-08T12:14:40.402103+00:00",
+      "log": "/home/theseus/tmp/gcc-phase-g-background-v335.jsBRTe1X/copy-eight-natural-v330.log",
+      "log_sha256": "928d37e6a74d65236965ae42077cf3c163398144c9b1957676901d497a5d5c3d",
+      "name": "copy-eight-natural-v330",
+      "report": "/home/theseus/tmp/gcc-phase-g-background-v335.jsBRTe1X/copy-eight-natural-v330.json",
+      "report_sha256": "da1dbe6327378be63434634a66ba5602afbce37ef5d7d284820b9de6886e1a4c",
+      "returncode": 0,
+      "started": "2026-12-08T12:14:32.768210+00:00",
+      "state": "PASS",
+      "summary": {
+        "configurations": 6,
+        "model_runs": 12
+      }
+    }
+  ],
+  "classification_changed": false,
+  "cost_rebind_complete": false,
+  "counts": {
+    "archive_members": 263,
+    "archive_reader_cases": 48,
+    "archive_writer_cases": 3,
+    "archives": 20,
+    "batch_fresh_model_runs": 2800,
+    "batch_negative_model_runs": 230,
+    "batch_positive_checks": 27216,
+    "console_links": 2,
+    "console_negatives": 2,
+    "dependency_links": 612,
+    "dependency_negatives": 4,
+    "dynamic_printer_cases": 5104,
+    "g3_candidate_fresh_model_runs": 144,
+    "g3_changed_gcc_objects": 24,
+    "g3_fixture_objects": 201,
+    "g3_gcc_cells": 72,
+    "g3_relocation_links": 378,
+    "g3_relocation_rejects": 72,
+    "identity_relinked_guest_groups": 2700,
+    "installed_smoke_model_runs": 12,
+    "old_archive_reader_failures": 26,
+    "old_archive_writer_failures": 2,
+    "repair_printer_cases": 2914,
+    "retained_model_runs": 5400
+  },
+  "full_g3_complete": false,
+  "full_phase_g_complete": false,
+  "install": {
+    "backup": "/home/theseus/tmp/gcc-phase-g-tool-install-v338.gkrjXxhC/install/backup",
+    "before_tool_sha256": {
+      "darc": "68179fc1593e6d220d027c1080169f89931dfc1377f72495743372c394cede2a",
+      "das": "3dad6b08cb539528d8b620d9eeb6b3c6e0360aa6e2eb5877f97164fa24730d87",
+      "dlink": "2caa083acf78091cdc20b44703ffa272503008a3996f9271c5126600feafb9c7",
+      "dxrconvert": "3052044bfc1155a647a2c205d4a8645ed286d72bb0739f59f336a9e65327be91",
+      "kcc": "f0e9f205a6718cb41b9765d9d7f73bc3130d3d2407156078fffd7f785539c459",
+      "p10run": "96d01a4f37231ad8ae33b11b1da4e24fe832fd8d742df0ff944070df3eb24ada",
+      "pdp10-dec-none-gcc": "fdd5bd63186db75aff544361f0984187d11db398b504cba77fe3edfe636ff39d",
+      "pdp6": "17c73389d9d30ae64baa996fc8c86810f99e7b1cbe72710030e6d5a26a2ac5a3",
+      "pdp6-aap-batch-v1": "9fdceeba26e5cf3bd563a3dba1773428e24e7a0c3940969c41a45c21229f9b09"
+    },
+    "candidate_darc_sha256": "912d0fc82846b9a8e3a5bc00ec737468e8f61f69fb67b4407fac885062cba3db",
+    "candidate_g3_sha256": "b33bd5e8548e7e65e959118be7e7aacbd2a80f5e251a859b3ab0a8bc67dad41b",
+    "driver_profiles": [
+      {
+        "arch": "base",
+        "bits": 71,
+        "linker": "/home/theseus/cross/bin/dlink",
+        "sha256": "cf8d6c3736b538ced3cf7a4199d0f53b33bf0c1b9986dba47c221455d91f28ea"
+      },
+      {
+        "arch": "base",
+        "bits": 72,
+        "linker": "/home/theseus/cross/bin/dlink",
+        "sha256": "cf8d6c3736b538ced3cf7a4199d0f53b33bf0c1b9986dba47c221455d91f28ea"
+      },
+      {
+        "arch": "pdp6",
+        "bits": 71,
+        "linker": "/home/theseus/cross/bin/dlink",
+        "sha256": "cf8d6c3736b538ced3cf7a4199d0f53b33bf0c1b9986dba47c221455d91f28ea"
+      },
+      {
+        "arch": "pdp6",
+        "bits": 72,
+        "linker": "/home/theseus/cross/bin/dlink",
+        "sha256": "cf8d6c3736b538ced3cf7a4199d0f53b33bf0c1b9986dba47c221455d91f28ea"
+      },
+      {
+        "arch": "166",
+        "bits": 71,
+        "linker": "/home/theseus/cross/bin/dlink",
+        "sha256": "cf8d6c3736b538ced3cf7a4199d0f53b33bf0c1b9986dba47c221455d91f28ea"
+      },
+      {
+        "arch": "166",
+        "bits": 72,
+        "linker": "/home/theseus/cross/bin/dlink",
+        "sha256": "cf8d6c3736b538ced3cf7a4199d0f53b33bf0c1b9986dba47c221455d91f28ea"
+      }
+    ],
+    "installed_sha256": {
+      "bin/pdp10-dec-none-gcc": "fdd5bd63186db75aff544361f0984187d11db398b504cba77fe3edfe636ff39d",
+      "lib/gcc-lib/pdp10-dec-none/3.2/cc1": "de3b1fa515fba2cb970c81f70f114146caff54d8be6756fab378f320f58d7403",
+      "lib/gcc-lib/pdp10-dec-none/3.2/collect2": "6a25463a9c3648e63b636ae3a9f09d55bcfd780119bb28fbeea19e2fd2ae477b",
+      "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/kcc-libc-memcmp-v2.s": "0e2d94d795b0e1204ef8eefc6b43182bfcd8252b788a0bcdf3c6d818cdfa197c",
+      "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/kcc-libc-memcpy-v1.s": "8cdde717372db10c331b9f84601231ab28031d8fa86448ea9e9dc0c6289d8e9c",
+      "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/kcc-libc-memmove-v1.s": "59e16d7be3b4fb4481e1370ea07efbf010d4b52c7fdd63859ac019efc010afd5",
+      "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/kcc-libc-memset-v1.s": "68182a56f59bfc8d52db50511985b90ee4f783ec44a7c5481183cadfb6099479",
+      "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10c-v2.a": "26f580699b5daefbe50860a5ab82fdf9873f2a1e02d901ecec5aff51b504e0fa",
+      "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10ctype-c-locale-v1.a": "790b064ecef6857d98c9a30b326c638af839b70931b19fc603fbe9b10aee99a3",
+      "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10fp36-pdp6-v1.a": "de4aa2f79db32c5c95747a658c2f4d6366e69efbb626b0f2ff3b21f847e2e7b2",
+      "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10fp36-signed-df-pdp6-v1.a": "fad2b3371567a2dde082bfbe2227220cd183ec9322eef6eaba763efd5f252b73",
+      "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10heap-arena-v1.a": "b2ec1d4b394e5017fa401157746d9ea6509949f2c8cb8cbd6d08e627a9627b45",
+      "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10math-v1.a": "fb6ed679d077d5d730d9bbaaff4162511ffa7625e4a2d06c802082a0a86d34a7",
+      "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10stdio-daimos-v1.a": "9e3b09507d05a3c7922faae96a4fabf298a667985be22af23f9bae2a16511ce3",
+      "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10stdio-v1.a": "dd01519ad09b844760e4d3dbedf9104bdeb7fb9e43f6a3b7fac20b1365d13515",
+      "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10stdio-v2.a": "79e90cc426c55c95f72f07e0acdb48511008ac3024c871f90492756fe39c5ea5",
+      "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10stdio-v3.a": "21e4b3228107283e11c5211df8f894faae62a2f302ff8e3e0f1374e0b16c11a4",
+      "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/p10bytes-v2.s": "df99d0548d190f84810cd6c8a76c0d57a6533248903edbfd56591cc683362593",
+      "lib/gcc-lib/pdp10-dec-none/3.2/include/float.h": "dd4e243cf4164aee8e22149e74da72ea132426f6b8f6fdde9cb3e17f3a814da4",
+      "lib/gcc-lib/pdp10-dec-none/3.2/libgcc.a": "f1b37aa44fbabb6b099275252f5f669cb601a66fa63a3e6a1dea4d48fc078527",
+      "lib/gcc-lib/pdp10-dec-none/3.2/pdp6/libgcc.a": "2b04b3b2dd19b46ce6565d5ab870744f664f85793f5e9007eca7258ab9ceda6a",
+      "lib/gcc-lib/pdp10-dec-none/3.2/pdp6/raw72/libgcc.a": "1a260ffdb9b3d60f3d452f7a76dd9b7fa8d1dfd4108e7ee1da6264e17d5ea28b",
+      "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10c-v2.a": "c17495e244ca670a7dd651c7b3a6cec4e2ee9629ea7787466f994357e49f8d5a",
+      "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10heap-arena-v1.a": "5916c7088ff030799ca14ab6ea1b587cf66da2f2c85bd6b229fc9bc441ffcfe0",
+      "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10math-v1.a": "0d2b51f483f629e3ec525530c7a3014fc38cc358676346c506fad5bedf62eb23",
+      "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10stdio-v1.a": "08548a6abe14f34b3500aefab2728c82b552d1b11d5d112d83c4f305b1752f40",
+      "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10stdio-v2.a": "5d6512702a6dafc29170103280257509d0de56433335ac6c810ee813a423e9d6",
+      "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10stdio-v3.a": "68ca74964de32f5899e5a99e0a20d3a9920490e6b90268d8c1d40d0e2503d28c",
+      "lib/gcc-lib/pdp10-dec-none/3.2/raw72/libgcc.a": "35a907ef88d82621f6c3f8c1df6eba5732bd41704b95babf4968f20429ae02ca",
+      "lib/gcc-lib/pdp10-dec-none/3.2/specs": "dcc34f53530e2584bf33b0ddacb6efa5590fdcb5b6220c1b324174e644570453",
+      "lib/gcc-lib/pdp10-dec-none/3.2/tradcpp0": "af24176cbe3a628a7145010eab7792906282899b51719367fbfb42f12e1b2f8e",
+      "lib/kcc/freestanding/kcc-libc-memcmp-v2.s": "0e2d94d795b0e1204ef8eefc6b43182bfcd8252b788a0bcdf3c6d818cdfa197c",
+      "lib/kcc/freestanding/kcc-libc-memcpy-v1.s": "8cdde717372db10c331b9f84601231ab28031d8fa86448ea9e9dc0c6289d8e9c",
+      "lib/kcc/freestanding/kcc-libc-memmove-v1.s": "59e16d7be3b4fb4481e1370ea07efbf010d4b52c7fdd63859ac019efc010afd5",
+      "lib/kcc/freestanding/kcc-libc-memset-v1.s": "68182a56f59bfc8d52db50511985b90ee4f783ec44a7c5481183cadfb6099479",
+      "lib/kcc/freestanding/libp10c-v2.a": "26f580699b5daefbe50860a5ab82fdf9873f2a1e02d901ecec5aff51b504e0fa",
+      "lib/kcc/freestanding/p10bytes-v2.s": "df99d0548d190f84810cd6c8a76c0d57a6533248903edbfd56591cc683362593",
+      "lib/libc.a": "cdaf55d0f37b58677cf7190b2bb0fbffb90ac1bd3fb66fbc1fbf3b04ea3d0b5d"
+    },
+    "memory_smoke_log_sha256": "50ad08f82519395a9b9afa78e34b93f6b463636ba925559a9d8359ca40864d9f",
+    "rollback": false,
+    "schema": "gcc-pdp6-host-link-install-v338",
+    "script_sha256": "e48d22247811a58d3a373ae6d78170862ad39b5f519686b046c1dc446b2d02bb",
+    "smokes": [
+      {
+        "expected_reject": true,
+        "log_sha256": "dc4c5360e771cee49adfc9481c4474e93bbcd1ee74d507f38942d018d1954ed4",
+        "test": "relative LH18"
+      },
+      {
+        "image_sha256": "e6e2ef107e9879763eb60a66a1204361faf9a77fca25acacc7d3bc508362dbd1",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test": "fixed LH18"
+      },
+      {
+        "expected_reject": true,
+        "log_sha256": "027f66a62d0f658a6b53bbb8731d254c5d21b1ad1c1fe77ec484ed71ca77c334",
+        "test": "wrong selected index"
+      },
+      {
+        "expected_reject": true,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test": "zero member count"
+      },
+      {
+        "expected_reject": true,
+        "log_sha256": "6dffa3755db1a3b12a63fd0e6e790609133fb2f30806d4a4f3ad2c7cf8e122f9",
+        "test": "archive length overflow"
+      }
+    ],
+    "source_sha256": {
+      "darc.c": "795926c4ef100a2bd662240e07ac407d4308fafc7594a6f4a7ef4b4200482eaa",
+      "dlink-strip-v1.inc": "6f6c5d62be76df9913f71852ed5edf0d7c606404431c94aa555df67845618701",
+      "dlink.c": "7e16dea7fe7f335edb20dce54f5963dec9f03f3dc1b71516b4f640c406e7a3da",
+      "dobj.c": "6447757e02f452a2b1169baed2b20699d1b7d3203a6e37267a3907d5efcba0a5",
+      "dobj.h": "fdbb81eb877ad9965fb3873d95cfa6cc0c79a3c05ed422559c427dea8e2be5c8"
+    },
+    "state": "INSTALLED",
+    "tool_sha256": {
+      "darc": "8049fddabdba144e5612469f5d043dfd651eab6c4987b0bec02892973bd4d5ad",
+      "das": "3dad6b08cb539528d8b620d9eeb6b3c6e0360aa6e2eb5877f97164fa24730d87",
+      "dlink": "cf8d6c3736b538ced3cf7a4199d0f53b33bf0c1b9986dba47c221455d91f28ea",
+      "dxrconvert": "3052044bfc1155a647a2c205d4a8645ed286d72bb0739f59f336a9e65327be91",
+      "kcc": "f0e9f205a6718cb41b9765d9d7f73bc3130d3d2407156078fffd7f785539c459",
+      "p10run": "96d01a4f37231ad8ae33b11b1da4e24fe832fd8d742df0ff944070df3eb24ada",
+      "pdp10-dec-none-gcc": "fdd5bd63186db75aff544361f0984187d11db398b504cba77fe3edfe636ff39d",
+      "pdp6": "17c73389d9d30ae64baa996fc8c86810f99e7b1cbe72710030e6d5a26a2ac5a3",
+      "pdp6-aap-batch-v1": "9fdceeba26e5cf3bd563a3dba1773428e24e7a0c3940969c41a45c21229f9b09"
+    }
+  },
+  "installed_sha256": {
+    "bin/pdp10-dec-none-gcc": "fdd5bd63186db75aff544361f0984187d11db398b504cba77fe3edfe636ff39d",
+    "lib/gcc-lib/pdp10-dec-none/3.2/cc1": "de3b1fa515fba2cb970c81f70f114146caff54d8be6756fab378f320f58d7403",
+    "lib/gcc-lib/pdp10-dec-none/3.2/collect2": "6a25463a9c3648e63b636ae3a9f09d55bcfd780119bb28fbeea19e2fd2ae477b",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/kcc-libc-memcmp-v2.s": "0e2d94d795b0e1204ef8eefc6b43182bfcd8252b788a0bcdf3c6d818cdfa197c",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/kcc-libc-memcpy-v1.s": "8cdde717372db10c331b9f84601231ab28031d8fa86448ea9e9dc0c6289d8e9c",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/kcc-libc-memmove-v1.s": "59e16d7be3b4fb4481e1370ea07efbf010d4b52c7fdd63859ac019efc010afd5",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/kcc-libc-memset-v1.s": "68182a56f59bfc8d52db50511985b90ee4f783ec44a7c5481183cadfb6099479",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10c-v2.a": "26f580699b5daefbe50860a5ab82fdf9873f2a1e02d901ecec5aff51b504e0fa",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10ctype-c-locale-v1.a": "790b064ecef6857d98c9a30b326c638af839b70931b19fc603fbe9b10aee99a3",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10fp36-pdp6-v1.a": "de4aa2f79db32c5c95747a658c2f4d6366e69efbb626b0f2ff3b21f847e2e7b2",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10fp36-signed-df-pdp6-v1.a": "fad2b3371567a2dde082bfbe2227220cd183ec9322eef6eaba763efd5f252b73",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10heap-arena-v1.a": "b2ec1d4b394e5017fa401157746d9ea6509949f2c8cb8cbd6d08e627a9627b45",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10math-v1.a": "fb6ed679d077d5d730d9bbaaff4162511ffa7625e4a2d06c802082a0a86d34a7",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10stdio-daimos-v1.a": "9e3b09507d05a3c7922faae96a4fabf298a667985be22af23f9bae2a16511ce3",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10stdio-v1.a": "dd01519ad09b844760e4d3dbedf9104bdeb7fb9e43f6a3b7fac20b1365d13515",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10stdio-v2.a": "79e90cc426c55c95f72f07e0acdb48511008ac3024c871f90492756fe39c5ea5",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10stdio-v3.a": "21e4b3228107283e11c5211df8f894faae62a2f302ff8e3e0f1374e0b16c11a4",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/p10bytes-v2.s": "df99d0548d190f84810cd6c8a76c0d57a6533248903edbfd56591cc683362593",
+    "lib/gcc-lib/pdp10-dec-none/3.2/include/float.h": "dd4e243cf4164aee8e22149e74da72ea132426f6b8f6fdde9cb3e17f3a814da4",
+    "lib/gcc-lib/pdp10-dec-none/3.2/libgcc.a": "f1b37aa44fbabb6b099275252f5f669cb601a66fa63a3e6a1dea4d48fc078527",
+    "lib/gcc-lib/pdp10-dec-none/3.2/pdp6/libgcc.a": "2b04b3b2dd19b46ce6565d5ab870744f664f85793f5e9007eca7258ab9ceda6a",
+    "lib/gcc-lib/pdp10-dec-none/3.2/pdp6/raw72/libgcc.a": "1a260ffdb9b3d60f3d452f7a76dd9b7fa8d1dfd4108e7ee1da6264e17d5ea28b",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10c-v2.a": "c17495e244ca670a7dd651c7b3a6cec4e2ee9629ea7787466f994357e49f8d5a",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10heap-arena-v1.a": "5916c7088ff030799ca14ab6ea1b587cf66da2f2c85bd6b229fc9bc441ffcfe0",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10math-v1.a": "0d2b51f483f629e3ec525530c7a3014fc38cc358676346c506fad5bedf62eb23",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10stdio-v1.a": "08548a6abe14f34b3500aefab2728c82b552d1b11d5d112d83c4f305b1752f40",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10stdio-v2.a": "5d6512702a6dafc29170103280257509d0de56433335ac6c810ee813a423e9d6",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10stdio-v3.a": "68ca74964de32f5899e5a99e0a20d3a9920490e6b90268d8c1d40d0e2503d28c",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/libgcc.a": "35a907ef88d82621f6c3f8c1df6eba5732bd41704b95babf4968f20429ae02ca",
+    "lib/gcc-lib/pdp10-dec-none/3.2/specs": "dcc34f53530e2584bf33b0ddacb6efa5590fdcb5b6220c1b324174e644570453",
+    "lib/gcc-lib/pdp10-dec-none/3.2/tradcpp0": "af24176cbe3a628a7145010eab7792906282899b51719367fbfb42f12e1b2f8e",
+    "lib/kcc/freestanding/kcc-libc-memcmp-v2.s": "0e2d94d795b0e1204ef8eefc6b43182bfcd8252b788a0bcdf3c6d818cdfa197c",
+    "lib/kcc/freestanding/kcc-libc-memcpy-v1.s": "8cdde717372db10c331b9f84601231ab28031d8fa86448ea9e9dc0c6289d8e9c",
+    "lib/kcc/freestanding/kcc-libc-memmove-v1.s": "59e16d7be3b4fb4481e1370ea07efbf010d4b52c7fdd63859ac019efc010afd5",
+    "lib/kcc/freestanding/kcc-libc-memset-v1.s": "68182a56f59bfc8d52db50511985b90ee4f783ec44a7c5481183cadfb6099479",
+    "lib/kcc/freestanding/libp10c-v2.a": "26f580699b5daefbe50860a5ab82fdf9873f2a1e02d901ecec5aff51b504e0fa",
+    "lib/kcc/freestanding/p10bytes-v2.s": "df99d0548d190f84810cd6c8a76c0d57a6533248903edbfd56591cc683362593",
+    "lib/libc.a": "cdaf55d0f37b58677cf7190b2bb0fbffb90ac1bd3fb66fbc1fbf3b04ea3d0b5d"
+  },
+  "ordered_requests_complete": false,
+  "parent_sha256": "49d7eaa72011fd8f1144a2745a8f5f06b8eeded7e60ebaf1231bc82b0cd020a5",
+  "reports": {
+    "/home/theseus/tmp/gcc-phase-g-background-v335.jsBRTe1X/status.json": "854cd024ecfcbf5b2d40592c6b690bb0f712bc223f32bf4f95ed157f0c568cfd",
+    "/home/theseus/tmp/gcc-phase-g-reloc-v337.hFO4akFN/darc-check-r3.json": "912d0fc82846b9a8e3a5bc00ec737468e8f61f69fb67b4407fac885062cba3db",
+    "/home/theseus/tmp/gcc-phase-g-reloc-v337.hFO4akFN/g3-candidate.json": "b33bd5e8548e7e65e959118be7e7aacbd2a80f5e251a859b3ab0a8bc67dad41b",
+    "/home/theseus/tmp/gcc-phase-g-retry-v336.QJlt1Vj6/status.json": "162102f2f59892bae96a6e82ea15ade7c651395f32a0c2821157e2a95c472362",
+    "/home/theseus/tmp/gcc-phase-g-tool-install-v338.gkrjXxhC/historical.json": "63bad272791046beee8997d4e1f702f9da24a970aa2c60292f8cc7352961f502",
+    "/home/theseus/tmp/gcc-phase-g-tool-install-v338.gkrjXxhC/install.json": "da782a33cd083b5924cf52c9b3b265ca799c506edcef079a52182c27024f6108",
+    "/home/theseus/tmp/gcc-phase-g-tool-install-v338.gkrjXxhC/rebind.json": "ba34e9848df0c8b099fc834d682139555965592a6768698a325c2c28f8cf68b7"
+  },
+  "schema": "gcc-pdp6-phase-g-host-link-v338",
+  "scripts": {
+    "tools/audit-gcc-pdp6-darc-live-v337.py": "dfc1bcea70c9085a26dff82642598ed98751f9465788c4424e021a500204f10d",
+    "tools/audit-gcc-pdp6-g3-live-v337.py": "b2699ef072f8f37a4377922f883075b9cc9706d8d2f70e89f343edd73cb8d04c",
+    "tools/audit-gcc-pdp6-historical-links-v338.py": "8a123e5e117f6cbab7727458d739f77c7dc006ad953d276e3c259c66085a9068",
+    "tools/audit-gcc-pdp6-host-link-rebind-v338.py": "8e90b0f74e84360f9267b3e004bdbd2490a07cc98809e96c73e8fb96574c8607",
+    "tools/install-gcc-pdp6-host-link-v338.py": "e48d22247811a58d3a373ae6d78170862ad39b5f519686b046c1dc446b2d02bb"
+  },
+  "tool_sha256": {
+    "darc": "8049fddabdba144e5612469f5d043dfd651eab6c4987b0bec02892973bd4d5ad",
+    "das": "3dad6b08cb539528d8b620d9eeb6b3c6e0360aa6e2eb5877f97164fa24730d87",
+    "dlink": "cf8d6c3736b538ced3cf7a4199d0f53b33bf0c1b9986dba47c221455d91f28ea",
+    "dxrconvert": "3052044bfc1155a647a2c205d4a8645ed286d72bb0739f59f336a9e65327be91",
+    "kcc": "f0e9f205a6718cb41b9765d9d7f73bc3130d3d2407156078fffd7f785539c459",
+    "p10run": "96d01a4f37231ad8ae33b11b1da4e24fe832fd8d742df0ff944070df3eb24ada",
+    "pdp10-dec-none-gcc": "fdd5bd63186db75aff544361f0984187d11db398b504cba77fe3edfe636ff39d",
+    "pdp6": "17c73389d9d30ae64baa996fc8c86810f99e7b1cbe72710030e6d5a26a2ac5a3",
+    "pdp6-aap-batch-v1": "9fdceeba26e5cf3bd563a3dba1773428e24e7a0c3940969c41a45c21229f9b09"
+  },
+  "work": "/home/theseus/tmp/gcc-phase-g-tool-install-v338.gkrjXxhC"
+}

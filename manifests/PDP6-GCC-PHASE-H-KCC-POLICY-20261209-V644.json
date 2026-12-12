@@ -1,0 +1,105 @@
+{
+  "comparison": {
+    "path": "/home/theseus/tmp/gcc-phase-h-kcc-v642.U8KRlv7P/run-v642/report.json",
+    "sha256": "b4416f7556dd2497d94904b3f84c7ed80981a8887dc9c20c8da5dc78dc6bfa93"
+  },
+  "counts": {
+    "AAP_GAP": 16,
+    "ABI_INCOMPATIBLE": 128,
+    "COMPILE_GAP": 44,
+    "PASS": 68
+  },
+  "gap_confirmation": {
+    "path": "/home/theseus/tmp/gcc-phase-h-kcc-v642.U8KRlv7P/gaps-v643/report.json",
+    "sha256": "35f81e76933a63163579070c16659a45cab67dbe5868cdb0de8552099f29ec14"
+  },
+  "gcc_o1_rank": {
+    "better": 68
+  },
+  "kcc_comparison_complete": false,
+  "limitations": [
+    "Passed self-checks do not independently prove equivalent layout or workload for all compiler-specific extensions; semantic equivalence review remains open.",
+    "128 raw72 cases not compared, 44 compile gaps, 16 matching guest failures."
+  ],
+  "phase_h_complete": false,
+  "policy": {
+    "KCC": "Normal KCC optimizations enabled, no -n; equal workload, ABI, runtime contract and observation interval required",
+    "KCC_compiler_bugs": "Repair confirmed compiler defects directly; distinguish unsupported extensions and incompatible layouts; do not alter workloads to manufacture comparability.",
+    "O1": "T(O1)<min(T(O0),T(KCCopt)) where comparable; always T(O1)<T(O0)",
+    "O2": "T(O2)<min(T(O0),T(O1),T(Os))",
+    "Os": "W(Os)<min(W(O0),W(O1),W(O2))",
+    "comparison_scope": "GCC O0/O1/O2/Os plus optimized KCC native71; explicit incompatible or failed comparison gaps",
+    "correctness": "Phase G correctness remains mandatory",
+    "size": "TEXT+DATA+BSS resident 36-bit words",
+    "stack_heap": "record separately",
+    "ties": "non-strict inequality for explicitly justified trivial cases only",
+    "timing": "AAP elapsed model ticks"
+  },
+  "production": {
+    "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-BYTEPOINTER-PRODUCTION-20261209-V638.json",
+    "sha256": "a01d6463248fb627156850f2b58aae14a61abc71d0bee9887093f94f5e2c8bea"
+  },
+  "schema": "gcc-pdp6-phase-h-kcc-policy-v644",
+  "scripts": {
+    "audit-gcc-pdp6-phase-h-kcc-gaps-v643.py": {
+      "path": "/home/theseus/git/pdp10-testkit/tools/audit-gcc-pdp6-phase-h-kcc-gaps-v643.py",
+      "sha256": "bf4a7be79bc460fa8290a181b73ca4e7037b7c47f65d2033210e7ee6199139ce"
+    },
+    "measure-gcc-pdp6-phase-h-kcc-v642.py": {
+      "path": "/home/theseus/git/pdp10-testkit/tools/measure-gcc-pdp6-phase-h-kcc-v642.py",
+      "sha256": "8a9a7c07baf3d2fc6d339edc2807403b478e164948ad001f215f1e8116cc32a4"
+    }
+  },
+  "supersedes": {
+    "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-POLICY-20261209-V592.json",
+    "sha256": "3a97e6d89dc9622c0eabce6765b051ea36ba8038a7fc274a9c810f6c0ed2e7ab"
+  },
+  "time_reduction_percent": {
+    "max": 76.68085051565401,
+    "median": 44.31098701808796,
+    "min": 1.19799501329102
+  },
+  "weak": [
+    {
+      "cell": "main-candidate-71-base-O1-gcc-bitfield-cast-promotion-v1",
+      "test": "main-candidate-gcc-bitfield-cast-promotion-v1",
+      "time_reduction_percent": 8.13888060257092
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-indirect-record-index-v1",
+      "test": "main-candidate-gcc-indirect-record-index-v1",
+      "time_reduction_percent": 4.041085193640781
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-packed-volatile-param-v188",
+      "test": "main-candidate-gcc-pdp6-packed-volatile-param-v188",
+      "time_reduction_percent": 13.546353224710039
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-wide-bitfield-static-v60b",
+      "test": "main-candidate-gcc-wide-bitfield-static-v60b",
+      "time_reduction_percent": 1.19799501329102
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-bitfield-cast-promotion-v1",
+      "test": "main-candidate-gcc-bitfield-cast-promotion-v1",
+      "time_reduction_percent": 8.13888060257092
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-indirect-record-index-v1",
+      "test": "main-candidate-gcc-indirect-record-index-v1",
+      "time_reduction_percent": 4.041085193640781
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-packed-volatile-param-v188",
+      "test": "main-candidate-gcc-pdp6-packed-volatile-param-v188",
+      "time_reduction_percent": 13.546353224710039
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-wide-bitfield-static-v60b",
+      "test": "main-candidate-gcc-wide-bitfield-static-v60b",
+      "time_reduction_percent": 1.19799501329102
+    }
+  ],
+  "weak_threshold": "15 percent diagnostic only; not an acceptance threshold"
+}

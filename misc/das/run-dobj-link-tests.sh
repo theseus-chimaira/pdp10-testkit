@@ -293,10 +293,8 @@ case "$line" in
         ;;
 esac
 
-# DOBJ optimization must preserve the exact image/relocation result of direct
-# optimized assembly.  This source exercises relocation removal by store
-# forwarding, JRST-to-next-label deletion, conditional JUMP/JRST folding, and
-# opcode-only rewriting of a relocated MOVE.
+# Direct and linked output must preserve instructions and relocations.
+# This source previously exercised the instruction optimizer.
 "$DAS" -F -O "$WORK/opt-direct.dxr" "$WORK/opt-reloc.s"
 "$DAS" -C -F -O "$WORK/opt.dobj" "$WORK/opt-reloc.s"
 "$DLINK" -o "$WORK/opt-linked.dxr" "$WORK/opt.dobj"
@@ -306,14 +304,12 @@ esac
 "$DXRCHECK" -d "$WORK/opt-linked.dxr" |
     awk '$1 == "IMAGE" || $1 == "RELOC" { print }' >"$WORK/opt-linked.dump"
 if ! cmp "$WORK/opt-direct.dump" "$WORK/opt-linked.dump" >/dev/null 2>&1; then
-    echo "DOBJ test: optimized object relocation differs from direct output" >&2
+    echo "DOBJ test: object relocation differs from direct output" >&2
     diff -u "$WORK/opt-direct.dump" "$WORK/opt-linked.dump" >&2 || :
     exit 1
 fi
 
-# Optimizer phase barriers must flush a deferred JRST/JUMP-JRST word before
-# resetting local optimizer state.  Otherwise pass 2 becomes one word shorter
-# than pass 1 for legal conditional/include/macro boundaries.
+# Branches at conditional/include/macro boundaries must retain their words.
 "$DAS" -F -O "$WORK/branch-barrier-direct.dxr" "$WORK/branch-barrier.s"
 "$DAS" -C -F -O "$WORK/branch-barrier.dobj" "$WORK/branch-barrier.s"
 "$DLINK" -o "$WORK/branch-barrier-linked.dxr" "$WORK/branch-barrier.dobj"
@@ -328,8 +324,7 @@ if ! cmp "$WORK/branch-barrier-direct.dump" "$WORK/branch-barrier-linked.dump" >
 fi
 
 # Two unresolved symbols have identical zeroed address fields in DOBJ.  The
-# optimizer must compare relocation identities, not just relocation presence,
-# or it could mis-forward the second load from the first store.
+# assembler must preserve both relocation identities.
 "$DAS" -C -O "$WORK/opt-symbols-plain.dobj" "$WORK/opt-symbols.s"
 "$DAS" -C -F -O "$WORK/opt-symbols-opt.dobj" "$WORK/opt-symbols.s"
 "$DAS" -C -O "$WORK/opt-symbols-def.dobj" "$WORK/opt-symbols-def.s"
@@ -342,7 +337,7 @@ fi
 "$DXRCHECK" -d "$WORK/opt-symbols-opt.dxr" |
     awk '$1 == "IMAGE" || $1 == "RELOC" { print }' >"$WORK/opt-symbols-opt.dump"
 if ! cmp "$WORK/opt-symbols-plain.dump" "$WORK/opt-symbols-opt.dump" >/dev/null 2>&1; then
-    echo "DOBJ test: optimizer confused distinct symbol relocations" >&2
+    echo "DOBJ test: distinct symbol relocations changed" >&2
     diff -u "$WORK/opt-symbols-plain.dump" "$WORK/opt-symbols-opt.dump" >&2 || :
     exit 1
 fi

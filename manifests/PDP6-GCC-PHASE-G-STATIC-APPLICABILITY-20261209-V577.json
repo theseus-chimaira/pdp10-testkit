@@ -1,0 +1,3982 @@
+{
+  "compiler_sha256": "139993bd09cb7ebc3d8e75fe0160aa39c9792df3280894ae57e3d95e948df6a8",
+  "counts": {
+    "bounded-contract-reviewed": 440,
+    "retired": 5,
+    "source-only": 5
+  },
+  "full_phase_g_complete": false,
+  "index_sha256": "d746473b38dc2c3d4abc2bfd4f31b69b80763f5c355aa54f11563cf66ef6e955",
+  "observations": {
+    "natural-only": 34,
+    "replay": 406
+  },
+  "policy_kinds": {
+    "exact-template-and-constraint-rebind": 357,
+    "exact-template-current-narrowed-constraint": 8,
+    "register-field-shared-policy": 62,
+    "static-tail-shared-policy": 13
+  },
+  "release_ready": false,
+  "rows": [
+    {
+      "current_id": "define_insn:*ADDB1/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ADDB1/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ADDB2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ADDB2/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ADDI_const_plus_reg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ADDI_const_plus_reg/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ADDI_reg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ADDI_reg/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ADJBP_0/alt0",
+      "disposition": "source_disposition",
+      "id": "define_insn:*ADJBP_0/alt0",
+      "status": "source-only"
+    },
+    {
+      "current_id": "define_insn:*ADJBP_0/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ADJBP_0/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ADJBP_0/alt2",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ADJBP_0/alt2",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ADJBP_noKL10up_dynamic/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ADJBP_noKL10up_dynamic/alt0",
+      "local_loop": true,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed",
+      "timing_scope": "ADJBP expression heuristic; not complete-loop timing"
+    },
+    {
+      "current_id": "define_insn:*ADJBP_noKL10up_dynamic/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ADJBP_noKL10up_dynamic/alt1",
+      "local_loop": true,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed",
+      "timing_scope": "ADJBP expression heuristic; not complete-loop timing"
+    },
+    {
+      "current_id": "define_insn:*ADJBP_noKL10up_minus_one/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ADJBP_noKL10up_minus_one/alt0",
+      "local_loop": true,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed",
+      "timing_scope": "ADJBP expression heuristic; not complete-loop timing"
+    },
+    {
+      "current_id": "define_insn:*ADJBP_noKL10up_minus_one/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ADJBP_noKL10up_minus_one/alt1",
+      "local_loop": true,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed",
+      "timing_scope": "ADJBP expression heuristic; not complete-loop timing"
+    },
+    {
+      "current_id": "define_insn:*ANCDB/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ANCDB/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ANCDB/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ANCDB/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ANDB1/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ANDB1/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ANDB2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ANDB2/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ANDCAB/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ANDCAB/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ANDCBB/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ANDCBB/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ANDCBB1/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ANDCBB1/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ANDCBB2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ANDCBB2/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ANDCBI_const_plus_reg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ANDCBI_const_plus_reg/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ANDCBI_reg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ANDCBI_reg/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ANDCMB/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ANDCMB/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ANDCMI_const_plus_reg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ANDCMI_const_plus_reg/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ANDCMI_reg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ANDCMI_reg/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ANDI_const_plus_reg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ANDI_const_plus_reg/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ANDI_reg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ANDI_reg/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ASHC/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ASHC/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ASHC_right_plus/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ASHC_right_plus/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ASH_left_plus/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ASH_left_plus/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ASH_right_plus/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ASH_right_plus/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*DIV/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*DIV/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*DIV/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*DIV/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*DIV/alt2",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*DIV/alt2",
+      "observation": "replay",
+      "policy_kind": "static-tail-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*DIVM/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*DIVM/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*EQV/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*EQV/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*EQV/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*EQV/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*EQVB1/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*EQVB1/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*EQVB2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*EQVB2/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*EQVI_const_plus_reg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*EQVI_const_plus_reg/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*EQVI_reg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*EQVI_reg/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*EXCH/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*EXCH/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*FADRB1/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*FADRB1/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*FADRB2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*FADRB2/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*FDVRB2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*FDVRB2/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*FMPRB1/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*FMPRB1/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*FMPRB2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*FMPRB2/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*FSBRB/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*FSBRB/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*HLL/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*HLL/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*HLL:2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*HLL:2/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*HLL:2/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*HLL:2/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*HLLO/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*HLLO/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*HLLO/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*HLLO/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*HLLZ/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*HLLZ/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*HLLZ/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*HLLZ/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*HLR/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*HLR/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*HLR:2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*HLR:2/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*HLR:2/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*HLR:2/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*HLRE_extract/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*HLRE_extract/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*HRL/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*HRL/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*HRL/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*HRL/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*HRLZ/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*HRLZ/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*HRLZ/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*HRLZ/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*HRRO/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*HRRO/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*HRRO/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*HRRO/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*IMULB1/alt0",
+      "disposition": "retired_guard",
+      "id": "define_insn:*IMULB1/alt0",
+      "status": "retired"
+    },
+    {
+      "current_id": "define_insn:*IMULB2/alt0",
+      "disposition": "retired_guard",
+      "id": "define_insn:*IMULB2/alt0",
+      "status": "retired"
+    },
+    {
+      "current_id": "define_insn:*IMULI_const_plus_reg/alt0",
+      "disposition": "retired_guard",
+      "id": "define_insn:*IMULI_const_plus_reg/alt0",
+      "status": "retired"
+    },
+    {
+      "current_id": "define_insn:*IMULI_reg/alt0",
+      "disposition": "retired_guard",
+      "id": "define_insn:*IMULI_reg/alt0",
+      "status": "retired"
+    },
+    {
+      "current_id": "define_insn:*IORB1/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*IORB1/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*IORB2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*IORB2/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*IORI_const_plus_reg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*IORI_const_plus_reg/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*IORI_reg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*IORI_reg/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*LSHC_left_plus/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*LSHC_left_plus/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*LSHC_left_plus_71bit/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*LSHC_left_plus_71bit/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*LSHC_right_plus/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*LSHC_right_plus/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*LSHC_right_plus_71/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*LSHC_right_plus_71/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*LSH_left_plus/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*LSH_left_plus/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*LSH_right_plus/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*LSH_right_plus/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*MOVEI_const_plus_reg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*MOVEI_const_plus_reg/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*MOVMS/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*MOVMS/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*MOVMSsf/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*MOVMSsf/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*MOVNI_const_plus_reg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*MOVNI_const_plus_reg/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-current-narrowed-constraint",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*MOVNI_reg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*MOVNI_reg/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-current-narrowed-constraint",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*MOVNS/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*MOVNS/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*MOVNS:2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*MOVNS:2/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*MOVS/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*MOVS/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*MOVS/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*MOVS/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ORCAB1/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ORCAB1/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ORCAB2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ORCAB2/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ORCB/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ORCB/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ORCB/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ORCB/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ORCBI_const_plus_reg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ORCBI_const_plus_reg/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ORCBI_reg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ORCBI_reg/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ORCMB1/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ORCMB1/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ORCMB1:2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ORCMB1:2/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ORCMB2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ORCMB2/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ORCMB2:2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ORCMB2:2/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ORCMI_const_plus_reg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ORCMI_const_plus_reg/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ORCMI_reg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ORCMI_reg/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ORCx/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ORCx/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ORCx/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ORCx/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ORCx/alt2",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ORCx/alt2",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ORCx/alt3",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ORCx/alt3",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ORCx/alt4",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ORCx/alt4",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ORCx/alt5",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ORCx/alt5",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*PUSHJ/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*PUSHJ/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ROTC_left_plus/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ROTC_left_plus/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ROTC_right/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ROTC_right/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ROTC_right/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ROTC_right/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ROTC_right_plus/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ROTC_right_plus/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ROT_left_plus/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ROT_left_plus/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ROT_right/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ROT_right/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ROT_right/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ROT_right/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ROT_right_plus/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ROT_right_plus/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*SETCAB/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*SETCAB/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*SETCMB/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*SETCMB/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*SETZB/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*SETZB/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*SUBB/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*SUBB/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*SUBI_const_plus_reg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*SUBI_const_plus_reg/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*SUBI_reg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*SUBI_reg/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*TLC_const_plus_reg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*TLC_const_plus_reg/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*TLC_reg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*TLC_reg/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-current-narrowed-constraint",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*TLO_const_plus_reg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*TLO_const_plus_reg/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*TLO_reg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*TLO_reg/alt0",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*TLZ_const_plus_reg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*TLZ_const_plus_reg/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*TLZ_reg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*TLZ_reg/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*XORB1/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*XORB1/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*XORB2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*XORB2/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*XORI_const_plus_reg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*XORI_const_plus_reg/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-current-narrowed-constraint",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*XORI_reg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*XORI_reg/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-current-narrowed-constraint",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*andsi3/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*andsi3/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*andsi3/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*andsi3/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*andsi3/alt2",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*andsi3/alt2",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*andsi3/alt3",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*andsi3/alt3",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*andsi3/alt4",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*andsi3/alt4",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*andsi3/alt5",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*andsi3/alt5",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ashldi3/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ashldi3/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ashldi3/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ashldi3/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*ashldi3/alt2",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*ashldi3/alt2",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*casesi_tablejump/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*casesi_tablejump/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-current-narrowed-constraint",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*combine_nop_shift_left_right/alt0",
+      "disposition": "source_disposition",
+      "id": "define_insn:*combine_nop_shift_left_right/alt0",
+      "status": "source-only"
+    },
+    {
+      "current_id": "define_insn:*combine_nop_shift_right_left/alt0",
+      "disposition": "source_disposition",
+      "id": "define_insn:*combine_nop_shift_right_left/alt0",
+      "status": "source-only"
+    },
+    {
+      "current_id": "define_insn:*extendqisi2_reg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*extendqisi2_reg/alt0",
+      "observation": "replay",
+      "policy_kind": "static-tail-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*extendqisi2_reg/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*extendqisi2_reg/alt1",
+      "observation": "replay",
+      "policy_kind": "static-tail-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*extendsfdf2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*extendsfdf2/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*extendsfdf2/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*extendsfdf2/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*indirect_jump/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*indirect_jump/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*indirect_jump/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*indirect_jump/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*indirect_jump/alt2",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*indirect_jump/alt2",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*indirect_jump/alt3",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*indirect_jump/alt3",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*movhi/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*movhi/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*movqi_reg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*movqi_reg/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*movqi_subreg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*movqi_subreg/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*mulsidi3/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*mulsidi3/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*mulsidi3/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*mulsidi3/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*mulsidi3/alt2",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*mulsidi3/alt2",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*negdi2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*negdi2/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*negdi2/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*negdi2/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*negdi2_71_no_dmovn/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*negdi2_71_no_dmovn/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*negdi2_71_no_dmovn/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*negdi2_71_no_dmovn/alt1",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*pushsi_combine/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*pushsi_combine/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*scalar_hi_extzv_memsi/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*scalar_hi_extzv_memsi/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*scalar_qi_extzv_memsi/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*scalar_qi_extzv_memsi/alt0",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*sccsf/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*sccsf/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*sccsf/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*sccsf/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*sccsi/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*sccsi/alt0",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*sccsi/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*sccsi/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*sgedf/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*sgedf/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*sgesf/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*sgesf/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*sgesi/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*sgesi/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*sltdf/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*sltdf/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*sltsf/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*sltsf/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*snedf/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*snedf/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*snesf/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*snesf/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*snesf/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*snesf/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*snesi/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*snesi/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*snesi/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*snesi/alt1",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*sstorehi/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*sstorehi/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*subsi3/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*subsi3/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*subsi3/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*subsi3/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*umaxsi3/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*umaxsi3/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*umaxsi3/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*umaxsi3/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*umaxsi3/alt2",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*umaxsi3/alt2",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*uminsi3/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*uminsi3/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*uminsi3/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*uminsi3/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*uminsi3/alt2",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*uminsi3/alt2",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:*zstorehi/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:*zstorehi/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:01fc8f2853e1a36c/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:01fc8f2853e1a36c/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:1269213572795d22/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:1269213572795d22/alt0",
+      "observation": "replay",
+      "policy_kind": "static-tail-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:18c976976f3674fe/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:18c976976f3674fe/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:20d7d5d27c1b96d5/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:20d7d5d27c1b96d5/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:286f3d904c30c77f/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:286f3d904c30c77f/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:2e53bea5ebb736ca/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:2e53bea5ebb736ca/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:46fe45bfb916ff36/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:46fe45bfb916ff36/alt0",
+      "observation": "replay",
+      "policy_kind": "static-tail-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:4f2b805719bc120c/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:4f2b805719bc120c/alt0",
+      "observation": "replay",
+      "policy_kind": "static-tail-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:4f2b805719bc120c/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:4f2b805719bc120c/alt1",
+      "observation": "replay",
+      "policy_kind": "static-tail-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:50953cd40c365110/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:50953cd40c365110/alt0",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:64af21d3ea11b322/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:64af21d3ea11b322/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:685d1fb790a1bcb7/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:685d1fb790a1bcb7/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:79f193608e4522fd/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:79f193608e4522fd/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:8128c35d85bad4dd/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:8128c35d85bad4dd/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:87877a3a45661aa9/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:87877a3a45661aa9/alt0",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:89e4cf56e7127f02/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:89e4cf56e7127f02/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:8c326e041ce1376b/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:8c326e041ce1376b/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:953f887be61a4a9a/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:953f887be61a4a9a/alt0",
+      "observation": "replay",
+      "policy_kind": "static-tail-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:9dc040d3854de33b/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:9dc040d3854de33b/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:ADDI/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:ADDI/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:ADDI/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:ADDI/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:ADDI/alt2",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:ADDI/alt2",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:ADDI/alt3",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:ADDI/alt3",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:ADJSP_noKL10up_reg/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:ADJSP_noKL10up_reg/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:ANDCx/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:ANDCx/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:ANDCx/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:ANDCx/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:ANDCx/alt2",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:ANDCx/alt2",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:ANDCx/alt3",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:ANDCx/alt3",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:ANDCx/alt4",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:ANDCx/alt4",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:ANDCx/alt5",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:ANDCx/alt5",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:ASHC/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:ASHC/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:ASHC_right/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:ASHC_right/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:ASHC_right/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:ASHC_right/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:ASH_left_hi/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:ASH_left_hi/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:ASH_left_hi/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:ASH_left_hi/alt1",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:ASH_left_hi/alt2",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:ASH_left_hi/alt2",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:ASH_right/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:ASH_right/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:ASH_right/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:ASH_right/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:ASH_right_hi/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:ASH_right_hi/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:ASH_right_hi/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:ASH_right_hi/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:BLT/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:BLT/alt0",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:FSC/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:FSC/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:FSC/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:FSC/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:HLRE/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:HLRE/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:HLRE/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:HLRE/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:HLRZ/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:HLRZ/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:HLRZ/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:HLRZ/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:HRLI/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:HRLI/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:HRLI/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:HRLI/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:HRR/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:HRR/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:HRR/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:HRR/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:HRRI/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:HRRI/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:HRRI/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:HRRI/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:IBP/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:IBP/alt0",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:LSHC_left/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:LSHC_left/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:LSHC_left/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:LSHC_left/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:LSHC_left/alt2",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:LSHC_left/alt2",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:LSHC_right/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:LSHC_right/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:LSHC_right/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:LSHC_right/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:LSH_right/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:LSH_right/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:LSH_right/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:LSH_right/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:LSH_right_hi/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:LSH_right_hi/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:LSH_right_hi/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:LSH_right_hi/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:MOVSI/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:MOVSI/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:MOVSI/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:MOVSI/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:MUL/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:MUL/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:MUL/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:MUL/alt1",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:MUL/alt2",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:MUL/alt2",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:POP/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:POP/alt0",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:POPJ/implicit",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:POPJ/implicit",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:PUSH/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:PUSH/alt0",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:TLNE_TLZA_TLO/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:TLNE_TLZA_TLO/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:TRNE_TLO/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:TRNE_TLO/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:TSC/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:TSC/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:a43ff335477e4b8d/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:a43ff335477e4b8d/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:a568397a99a91892/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:a568397a99a91892/alt0",
+      "observation": "replay",
+      "policy_kind": "static-tail-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:abssf2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:abssf2/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:abssf2/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:abssf2/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:abssf2/alt2",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:abssf2/alt2",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:abssi2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:abssi2/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:abssi2/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:abssi2/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:abssi2/alt2",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:abssi2/alt2",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:addsf3/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:addsf3/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:addsf3/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:addsf3/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:addsf3/alt2",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:addsf3/alt2",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:af3e4336bc44ec9a/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:af3e4336bc44ec9a/alt0",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:ashlsi3/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:ashlsi3/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:ashlsi3/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:ashlsi3/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:ashlsi3_pointer/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:ashlsi3_pointer/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:ashrdi3_36/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:ashrdi3_36/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:ashrsi3_pointer/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:ashrsi3_pointer/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:bf9ba79638f91c7c/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:bf9ba79638f91c7c/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:bfa4e5a805ecda67/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:bfa4e5a805ecda67/alt0",
+      "observation": "replay",
+      "policy_kind": "static-tail-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:bfa4e5a805ecda67/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:bfa4e5a805ecda67/alt1",
+      "observation": "replay",
+      "policy_kind": "static-tail-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:blockage/implicit",
+      "disposition": "source_disposition",
+      "id": "define_insn:blockage/implicit",
+      "status": "source-only"
+    },
+    {
+      "current_id": "define_insn:c1b684eb53e71f66/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:c1b684eb53e71f66/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:c30029696305df83/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:c30029696305df83/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:c41f54cc6b3da023/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:c41f54cc6b3da023/alt0",
+      "observation": "replay",
+      "policy_kind": "static-tail-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:c41f54cc6b3da023/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:c41f54cc6b3da023/alt1",
+      "observation": "replay",
+      "policy_kind": "static-tail-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:canonicalize_mulsi_low/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:canonicalize_mulsi_low/alt0",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:ce3f6d100be1d8dd/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:ce3f6d100be1d8dd/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:d066c32f1d226dbc/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:d066c32f1d226dbc/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:d79e72ae2974ef7f/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:d79e72ae2974ef7f/alt0",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:d95eef4fa039d41b/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:d95eef4fa039d41b/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:dacef3ac938341b1/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:dacef3ac938341b1/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:divdi3_pow2_bias/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:divdi3_pow2_bias/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:divsf3/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:divsf3/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:divsf3/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:divsf3/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:divsf3/alt2",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:divsf3/alt2",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:doloop_end/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:doloop_end/alt0",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:extendsidi2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:extendsidi2/alt0",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:f209581fbc6f9248/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:f209581fbc6f9248/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:fc84d3c0f5c34ab2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:fc84d3c0f5c34ab2/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:fcd29afc6b5da0b9/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:fcd29afc6b5da0b9/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:fec28a97f247a42f/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:fec28a97f247a42f/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:iorsi3/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:iorsi3/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:iorsi3/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:iorsi3/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:iorsi3/alt2",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:iorsi3/alt2",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:iorsi3/alt3",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:iorsi3/alt3",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:iorsi3/alt4",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:iorsi3/alt4",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:iorsi3/alt5",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:iorsi3/alt5",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:move_two_halves/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:move_two_halves/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:movsf/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:movsf/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:movsf/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:movsf/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:movsf/alt2",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:movsf/alt2",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:movsf/alt3",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:movsf/alt3",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:movsf/alt4",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:movsf/alt4",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:movsf/alt5",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:movsf/alt5",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:muldi3_71_no_dmul/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:muldi3_71_no_dmul/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:mulsf3/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:mulsf3/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:mulsf3/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:mulsf3/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:mulsf3/alt2",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:mulsf3/alt2",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:native9_load/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:native9_load/alt0",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:native9_store/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:native9_store/alt0",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:nativehi_load/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:nativehi_load/alt0",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:nativehi_store/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:nativehi_store/alt0",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:negsf2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:negsf2/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:negsf2/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:negsf2/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:negsf2/alt2",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:negsf2/alt2",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:negsi2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:negsi2/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:negsi2/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:negsi2/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:negsi2/alt2",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:negsi2/alt2",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:negsi2/alt3",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:negsi2/alt3",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:nop/implicit",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:nop/implicit",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:one_cmplsi2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:one_cmplsi2/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:one_cmplsi2/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:one_cmplsi2/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:one_cmplsi2/alt2",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:one_cmplsi2/alt2",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:one_cmplsi2/alt3",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:one_cmplsi2/alt3",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_aos_and_move/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_aos_and_move/alt0",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_bitfield_sign/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_bitfield_sign/alt0",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_local_hrri_v142/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_local_hrri_v142/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_read_di_hi_0_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_read_di_hi_0_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_read_di_hi_4_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_read_di_hi_4_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_read_di_qi_0_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_read_di_qi_0_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_read_di_qi_1_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_read_di_qi_1_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_read_di_qi_2_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_read_di_qi_2_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_read_di_qi_4_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_read_di_qi_4_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_read_di_qi_5_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_read_di_qi_5_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_read_di_qi_6_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_read_di_qi_6_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_read_hi_qi_0_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_read_hi_qi_0_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_read_qi_field_1/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_read_qi_field_1/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_read_qi_field_2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_read_qi_field_2/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_sign_di_hi_0_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_sign_di_hi_0_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_sign_di_hi_4_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_sign_di_hi_4_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_sign_di_qi_0_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_sign_di_qi_0_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_sign_di_qi_1_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_sign_di_qi_1_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_sign_di_qi_2_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_sign_di_qi_2_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_sign_di_qi_4_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_sign_di_qi_4_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_sign_di_qi_5_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_sign_di_qi_5_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_sign_di_qi_6_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_sign_di_qi_6_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_sign_extend_hi_field_0/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_sign_extend_hi_field_0/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_sign_extend_qi_field_1/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_sign_extend_qi_field_1/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_sign_extend_qi_field_2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_sign_extend_qi_field_2/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_sign_hi_qi_0_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_sign_hi_qi_0_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_sos_and_move/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_sos_and_move/alt0",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_strict_di_hi_0_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_strict_di_hi_0_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_strict_di_hi_4_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_strict_di_hi_4_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_strict_di_qi_0_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_strict_di_qi_0_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_strict_di_qi_1_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_strict_di_qi_1_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_strict_di_qi_2_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_strict_di_qi_2_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_strict_di_qi_4_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_strict_di_qi_4_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_strict_di_qi_5_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_strict_di_qi_5_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_strict_di_qi_6_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_strict_di_qi_6_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_strict_hi_field_0/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_strict_hi_field_0/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_strict_hi_qi_0_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_strict_hi_qi_0_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_strict_qi_field_0/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_strict_qi_field_0/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_strict_qi_field_1/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_strict_qi_field_1/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_strict_qi_field_2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_strict_qi_field_2/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_udivmodsi4_general/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_udivmodsi4_general/alt0",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": null,
+      "disposition": "retired_DIV_negative",
+      "id": "define_insn:pdp10_udivmodsi4_positive/alt0",
+      "status": "retired"
+    },
+    {
+      "current_id": "define_insn:pdp10_udivmodsi4_positive/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_udivmodsi4_positive/alt1",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-current-narrowed-constraint",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_udivmodsi4_positive/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_udivmodsi4_positive/alt2",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_write_di_hi_0_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_write_di_hi_0_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_write_di_hi_4_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_write_di_hi_4_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_write_di_qi_0_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_write_di_qi_0_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_write_di_qi_1_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_write_di_qi_1_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_write_di_qi_2_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_write_di_qi_2_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_write_di_qi_4_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_write_di_qi_4_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_write_di_qi_5_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_write_di_qi_5_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_write_di_qi_6_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_write_di_qi_6_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_write_hi_field_0/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_write_hi_field_0/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_write_hi_qi_0_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_write_hi_qi_0_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_write_qi_field_0/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_write_qi_field_0/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_write_qi_field_1/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_write_qi_field_1/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_write_qi_field_2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_write_qi_field_2/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_zero_di_hi_0_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_zero_di_hi_0_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_zero_di_hi_4_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_zero_di_hi_4_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_zero_di_qi_0_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_zero_di_qi_0_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_zero_di_qi_1_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_zero_di_qi_1_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_zero_di_qi_2_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_zero_di_qi_2_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_zero_di_qi_4_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_zero_di_qi_4_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_zero_di_qi_5_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_zero_di_qi_5_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_zero_di_qi_6_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_zero_di_qi_6_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_zero_extend_hi_field_0/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_zero_extend_hi_field_0/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_zero_extend_qi_field_0/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_zero_extend_qi_field_0/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_zero_extend_qi_field_1/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_zero_extend_qi_field_1/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_zero_extend_qi_field_2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_zero_extend_qi_field_2/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:pdp10_zero_hi_qi_0_field/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:pdp10_zero_hi_qi_0_field/alt0",
+      "observation": "replay",
+      "policy_kind": "register-field-shared-policy",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:real_ashldi3/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:real_ashldi3/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:real_ashldi3/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:real_ashldi3/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:real_ashldi3/alt2",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:real_ashldi3/alt2",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:real_ashlsi3/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:real_ashlsi3/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:real_ashlsi3/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:real_ashlsi3/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:real_ashlsi3/alt2",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:real_ashlsi3/alt2",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:rotldi3/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:rotldi3/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:rotldi3/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:rotldi3/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:rotldi3/alt2",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:rotldi3/alt2",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:rotlsi3/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:rotlsi3/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:rotlsi3/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:rotlsi3/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:rotlsi3/alt2",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:rotlsi3/alt2",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:smaxsi3/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:smaxsi3/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:smaxsi3/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:smaxsi3/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:smaxsi3/alt2",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:smaxsi3/alt2",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:smaxsi3/alt3",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:smaxsi3/alt3",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:smaxsi3/alt4",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:smaxsi3/alt4",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:smaxsi3/alt5",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:smaxsi3/alt5",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:smaxsi3/alt6",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:smaxsi3/alt6",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:smaxsi3/alt7",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:smaxsi3/alt7",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:sminsi3/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:sminsi3/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:sminsi3/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:sminsi3/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:sminsi3/alt2",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:sminsi3/alt2",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:sminsi3/alt3",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:sminsi3/alt3",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:sminsi3/alt4",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:sminsi3/alt4",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:sminsi3/alt5",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:sminsi3/alt5",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:sminsi3/alt6",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:sminsi3/alt6",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:sminsi3/alt7",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:sminsi3/alt7",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:subsf3/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:subsf3/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:subsf3/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:subsf3/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:subsf3/alt2",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:subsf3/alt2",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:truncsihi2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:truncsihi2/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:truncsiqi2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:truncsiqi2/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:umulsidi3/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:umulsidi3/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:xordisi3/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:xordisi3/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-current-narrowed-constraint",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:xorsi3/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:xorsi3/alt0",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:xorsi3/alt1",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:xorsi3/alt1",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:xorsi3/alt2",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:xorsi3/alt2",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:xorsi3/alt3",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:xorsi3/alt3",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:xorsi3/alt4",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:xorsi3/alt4",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:xorsi3/alt5",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:xorsi3/alt5",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn:zero_extendsidi2/alt0",
+      "disposition": "bounded_current_observation",
+      "id": "define_insn:zero_extendsidi2/alt0",
+      "local_loop": false,
+      "observation": "natural-only",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_insn_and_split:*extzv_di_mem_low9/alt0",
+      "disposition": "source_disposition",
+      "id": "define_insn_and_split:*extzv_di_mem_low9/alt0",
+      "status": "source-only"
+    },
+    {
+      "current_id": "define_peephole:32dc8f4abd7dcb2f/implicit",
+      "disposition": "bounded_current_observation",
+      "id": "define_peephole:32dc8f4abd7dcb2f/implicit",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    },
+    {
+      "current_id": "define_peephole:5c7eeed753c257db/implicit",
+      "disposition": "bounded_current_observation",
+      "id": "define_peephole:5c7eeed753c257db/implicit",
+      "local_loop": false,
+      "observation": "replay",
+      "policy_kind": "exact-template-and-constraint-rebind",
+      "status": "bounded-contract-reviewed"
+    }
+  ],
+  "schema": "gcc-pdp6-static-applicability-v577",
+  "scope": "Bounded retained static source/contract applicability only; not exhaustive static semantic or timing acceptance.",
+  "script_sha256": "7ae379b747b950f9f302b5f90c5fd1c1a2303c00a9b07488db96dddbddb1c2d6",
+  "source_commit": "db4f7b080241dfd96e2092cfef2bece3116a1eb9",
+  "source_complete": false,
+  "stats": {
+    "encoded_instances": 3996,
+    "opcode_references": 583
+  },
+  "tail_sha256": "bf6b8dc7eb1617a49eb2d634541749d2667c1eb2bb632f355d4a81169f018aa2"
+}

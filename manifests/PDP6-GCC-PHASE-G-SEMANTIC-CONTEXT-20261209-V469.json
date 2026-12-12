@@ -1,0 +1,115 @@
+{
+  "byte_fresh_model_outcomes_validated": 256,
+  "byte_observer_runs": 128,
+  "byte_request_contexts": 696,
+  "byte_request_intervals": 6528,
+  "byte_request_negative_controls": 288,
+  "byte_request_shapes": [
+    {
+      "events": [
+        [
+          12288,
+          1,
+          0
+        ]
+      ],
+      "intervals": 3456
+    },
+    {
+      "events": [
+        [
+          12288,
+          1,
+          1
+        ]
+      ],
+      "intervals": 1024
+    },
+    {
+      "events": [
+        [
+          12291,
+          1,
+          0
+        ],
+        [
+          12288,
+          1,
+          0
+        ]
+      ],
+      "intervals": 1536
+    },
+    {
+      "events": [
+        [
+          12291,
+          1,
+          0
+        ],
+        [
+          12288,
+          1,
+          1
+        ]
+      ],
+      "intervals": 512
+    }
+  ],
+  "byte_requests": 8576,
+  "compiler_sha256": "a29a058cd279d1f4922ec9b9fb6bfb11fcd248238c0552dcaebc0ed65bf6656f",
+  "current_div_report_sha256": "f31885d7a2ef4a6b40f9a377bcadfd1ab0bada9c52cb3ce471bf41b9c08b5a6f",
+  "full_context_complete": false,
+  "full_phase_g_complete": false,
+  "historical_div_guest_groups_excluded": 12,
+  "obligations": 508,
+  "parents": {
+    "PDP6-GCC-PHASE-G-CONTEXT-20261209-V464.json": "3cd5a60aebd7d71a271100bbd7c9651a490882ed87e726ccc14bdfc931d6e8c2",
+    "PDP6-GCC-PHASE-G-SYSTEM-COMPILER-20261209-V444.json": "b6052a50b3bd93cabbaa0b232597a3cce759659b5ace202771ed7110978f6042"
+  },
+  "release_ready": false,
+  "reports": {
+    "acceptance-v469": {
+      "path": "/home/theseus/tmp/gcc-phase-g-semantic-v465.YEJ0N1hz/acceptance-v469.json",
+      "sha256": "cfed8867bc2d615f5e9f6899f27cf5dae5d70d119d81e10b431e0b434b7c1a8c"
+    },
+    "byte-requests-v467": {
+      "path": "/home/theseus/tmp/gcc-phase-g-semantic-v465.YEJ0N1hz/byte-requests-v467.json",
+      "script": "test-gcc-pdp6-byte-requests-v467.py",
+      "script_sha256": "28208112f0e474906e54c37fbd02b89ed88ca2d9be4af1519151333b4106338c",
+      "sha256": "4b13e140d0510148136faa36fc52b0946171e39a6b3fda84857868ccff8995ca"
+    },
+    "byte-requests-v468": {
+      "path": "/home/theseus/tmp/gcc-phase-g-semantic-v465.YEJ0N1hz/byte-requests-v468.json",
+      "script": "audit-gcc-pdp6-byte-requests-v468.py",
+      "script_sha256": "1b28bdfbff7aab026df38d8594271b41778355cd6bc66a7e142db4e0017f2c77",
+      "sha256": "60dcbf925e63d2fee193b55e6ded837babb48e47b19ad70ec492e5d18dd6cd26"
+    },
+    "semantic-v466": {
+      "path": "/home/theseus/tmp/gcc-phase-g-semantic-v465.YEJ0N1hz/semantic-v466.json",
+      "script": "audit-gcc-pdp6-semantic-rebind-v466.py",
+      "script_sha256": "7d38e02f8ba78acd87e739ffb805be506dfa214a9c3f38fff42178fb485ef90c",
+      "sha256": "8ff4592896ee202b7c958fbf3374454bfce844f79960aed7fa69de04b75b1de2"
+    },
+    "static-guests-v465": {
+      "path": "/home/theseus/tmp/gcc-phase-g-semantic-v465.YEJ0N1hz/static-guests-v465.json",
+      "script": "audit-gcc-pdp6-static-guests-v465.py",
+      "script_sha256": "503056cd35b9ae3c3b5ba81f9551e274a2ed7da89df6c25889e2afc5da0d197e",
+      "sha256": "98b6a3bab64e857dd04551e4b753f693ff8c24b12363c1ee2465dee1b19390b4"
+    }
+  },
+  "schema": "gcc-pdp6-phase-g-semantic-context-v469",
+  "scope": "static and semantic guest image identity, exact watched byte request joins; no physical timing or full context acceptance",
+  "semantic_guests": 837,
+  "semantic_negative_model_runs": 336,
+  "semantic_positive_checks": 115496,
+  "semantic_printer_profiles": 28,
+  "semantic_retained_boolean_intervals": 7056,
+  "semantic_retained_model_runs": 1674,
+  "source_commit": "f268c7a277750d5d088bd3b58afc1484a530913b",
+  "static_guests": 586,
+  "static_negative_model_runs": 104,
+  "static_positive_checks": 70392,
+  "static_retained_model_runs": 1172,
+  "work": "/home/theseus/tmp/gcc-phase-g-semantic-v465.YEJ0N1hz"
+}

@@ -1,0 +1,109 @@
+{
+  "compiler_sha256": "85ca282cf72c0f0b3c4f6e7b41f220090bb3a046111a4216bcce172c0cf81dd5",
+  "dynamic_families": {
+    "blt": {
+      "PRINTER_OBSERVED": 108
+    },
+    "byte-memory-length-v277-v297": {
+      "PRINTER_OBSERVED": 696,
+      "REJECTED": 64,
+      "positive": 696,
+      "requests": 696
+    },
+    "extension": {
+      "ELISION_OBSERVED": 672
+    },
+    "extract": {
+      "PRINTER_OBSERVED": 568,
+      "REJECTED": 16
+    },
+    "extv": {
+      "PRINTER_OBSERVED": 600
+    },
+    "loadhi-length-v274-v297": {
+      "PRINTER_OBSERVED": 576,
+      "positive": 576,
+      "requests": 576
+    },
+    "loadhi-native-address-v274-v297": {
+      "PRINTER_OBSERVED": 96,
+      "positive": 96,
+      "requests": 96
+    },
+    "movdi": {
+      "PRINTER_OBSERVED": 816
+    },
+    "native-reg-length-v276-v297": {
+      "PRINTER_OBSERVED": 168,
+      "positive": 84
+    },
+    "signed-storehi-length-v275-v297": {
+      "PRINTER_OBSERVED": 720,
+      "positive": 600,
+      "requests": 600
+    },
+    "stack": {
+      "PRINTER_OBSERVED": 84,
+      "positive": 42
+    }
+  },
+  "dynamic_guest_contexts": 2094,
+  "final_annotations": 703420,
+  "full_context_complete": false,
+  "full_phase_g_complete": false,
+  "generator_roots": 104,
+  "ordered_request_contexts": 1968,
+  "parents": {
+    "PDP6-GCC-PHASE-G-CONTEXT-GAP-CLOSURE-20261209-V520.json": "15b33df55c31d03ed13bb5a78ef221a40db9dfd3e80545dc9081a727ba920b0f",
+    "PDP6-GCC-PHASE-G-CURRENT-CONTEXT-20261209-V510.json": "b143c075c1b94ff254ac1d1b9aedd95b5d5cf40372abd2d72920662108e6343d"
+  },
+  "pdp6_generator_roots": 103,
+  "producer_changed_profiles": 16,
+  "producer_derived_events": 13568,
+  "producer_late_events": 297224,
+  "producer_profiles": 924,
+  "producer_replayed_profiles": 908,
+  "producer_scalar_events": 1404,
+  "producer_scalar_profiles": 376,
+  "producer_sites": 23,
+  "producer_split_events": 0,
+  "release_ready": false,
+  "remaining_historical_intermediate_producer_profiles": 0,
+  "remaining_natural_word_gaps": 0,
+  "remaining_unsigned_stack_contexts": 0,
+  "reports": {
+    "acceptance-v523": {
+      "path": "/home/theseus/tmp/gcc-phase-g-producer-v521.d1BVgYZR/acceptance-v523.json",
+      "script": "audit-gcc-pdp6-producer-context-v523.py",
+      "script_sha256": "0f5e98a990a385e012e10c333878c8864a776a40c2724cfefeacabe369580ee8",
+      "sha256": "e3c87aa32a32baae11cf25b1439ea161983b4e87f7fcada516201b95b3816901"
+    },
+    "producer-v521": {
+      "path": "/home/theseus/tmp/gcc-phase-g-producer-v521.d1BVgYZR/producer-v521.json",
+      "script": "audit-gcc-pdp6-producer-replay-v521.py",
+      "script_sha256": "20dcd3e6d3cf04cdbe111bb0763ddcb238dfc2d0edb0a3b3f25df56f925b3f6b",
+      "sha256": "7c337a329e46f4c771b61f4a68d86f49e37611697093d727ac329631ebdac102"
+    },
+    "signed-store-v522": {
+      "path": "/home/theseus/tmp/gcc-phase-g-producer-v521.d1BVgYZR/signed-store-v522.json",
+      "script": "test-gcc-pdp6-signed-storehi-context-v522.py",
+      "script_sha256": "36b4cd5724cd40a8d61887adcb5522a46565fb07def4618aa3a97a0caf5b8a13",
+      "sha256": "d061f404800f4c44419a83f8f86160de0a48bb7b46c141f428587ed07e69c740"
+    }
+  },
+  "schema": "gcc-pdp6-phase-g-producer-context-v524",
+  "scope": "V54 bounded producer and signed/store context coverage; raw HI versus typed exact16 and remaining operand/EA/request/cost joins open",
+  "semantic_shared_family_references": 283,
+  "signed_store_contexts": 600,
+  "signed_store_guest_groups": 328,
+  "signed_store_intervals": 6016,
+  "signed_store_model_runs": 656,
+  "signed_store_negative_model_runs": 56,
+  "signed_store_positive_checks": 12032,
+  "signed_store_requests": 29344,
+  "signed_store_scratch_requests": 52608,
+  "signed_store_typed_context_gap": 120,
+  "source_commit": "5c706d2ccbffec9c92a7ae10364e445cc937263b",
+  "source_obligations": 508,
+  "work": "/home/theseus/tmp/gcc-phase-g-producer-v521.d1BVgYZR"
+}

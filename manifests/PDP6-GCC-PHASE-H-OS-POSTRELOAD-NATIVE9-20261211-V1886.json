@@ -1,0 +1,462 @@
+{
+  "candidate": {
+    "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/postreload-v1879/cc1",
+    "sha256": "7d0e81abd1ce7d61eca05cdd66004bbd9de26a03c041dbb46b749ef53e7b6113"
+  },
+  "g": {
+    "assembly_exact": 454,
+    "delta_audit": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/g-deltas-v1885/report-v1885.json",
+      "sha256": "6f1d564393b3194dd0ed299159e9ffcff3eb307268a8ee904a100a314646a1d6"
+    },
+    "object_exact_both_modes": 462,
+    "reference_report": {
+      "path": "/home/theseus/tmp/gcc-os-pre-cfg-v1854.VkzGRErR/extra-v1858/results.jsonl",
+      "sha256": "b1d7d7d976af9426f37b440b20bb62afe88b83e816babc660396089ed28ec941"
+    },
+    "report": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/extra-v1882/results.jsonl",
+      "sha256": "dbb7ab865ba5b542ac1d392ad574902d2482c273860386aacfe45885b3afd645"
+    }
+  },
+  "h": {
+    "legacy": {
+      "absolute_losses": 0,
+      "changed_cells": [
+        "main-candidate-71-base-Os-gcc-pdp6-packed-di-v199",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-element-address-v204",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-pair-access-v198",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-sf-v197",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-sf-volatile-v197",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-transactions-v202",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-wide-field-v203",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-wide-grid-v203",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-wide-transactions-v203",
+        "main-candidate-71-base-Os-gcc-pdp6-scalar-domain-v172",
+        "main-candidate-71-base-Os-gcc-pdp6-scalar-store-v138",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-di-v199",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-element-address-v204",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-pair-access-v198",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-sf-v197",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-sf-volatile-v197",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-transactions-v202",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-wide-field-v203",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-wide-grid-v203",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-wide-transactions-v203",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-scalar-domain-v172",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-scalar-store-v138",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-di-v199",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-element-address-v204",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-pair-access-v198",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-sf-v197",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-sf-volatile-v197",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-transactions-v202",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-wide-field-v203",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-wide-grid-v203",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-wide-transactions-v203",
+        "main-candidate-72-base-Os-gcc-pdp6-scalar-domain-v172",
+        "main-candidate-72-base-Os-gcc-pdp6-scalar-store-v138",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-di-v199",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-element-address-v204",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-pair-access-v198",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-sf-v197",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-sf-volatile-v197",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-transactions-v202",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-wide-field-v203",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-wide-grid-v203",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-wide-transactions-v203",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-scalar-domain-v172",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-scalar-store-v138",
+        "sc-dynamic-71-base-Os",
+        "sc-dynamic-71-pdp6-Os",
+        "sc-dynamic-72-base-Os",
+        "sc-dynamic-72-pdp6-Os",
+        "sc-root-fixed-71-base-Os",
+        "sc-root-fixed-71-pdp6-Os",
+        "sc-root-fixed-72-base-Os",
+        "sc-root-fixed-72-pdp6-Os",
+        "sc-root-fixed-parameter-71-base-Os",
+        "sc-root-fixed-parameter-71-pdp6-Os",
+        "sc-root-fixed-parameter-72-base-Os",
+        "sc-root-fixed-parameter-72-pdp6-Os",
+        "sc-root-parameter-71-base-Os",
+        "sc-root-parameter-71-pdp6-Os",
+        "sc-root-parameter-72-base-Os",
+        "sc-root-parameter-72-pdp6-Os"
+      ],
+      "counts": {
+        "EXACT": 672,
+        "REUSED": 352
+      },
+      "delta_words_ticks_stack": [
+        -268,
+        -69770208,
+        0
+      ],
+      "os_objects_exact_to_prior_v1870": 256,
+      "rank_gaps": {
+        "O1": 0,
+        "O2": 4556434978,
+        "Os": 117
+      },
+      "ranks": {
+        "O1_win": 256,
+        "O2_loss": 148,
+        "O2_tie": 12,
+        "O2_win": 96,
+        "Os_loss": 11,
+        "Os_tie": 29,
+        "Os_win": 216
+      },
+      "reference_report": {
+        "path": "/home/theseus/tmp/gcc-os-pre-cfg-v1854.VkzGRErR/matrix-v1857/report.json",
+        "sha256": "b531b94bd8937b7c8ee0916f4d4ce6724be5a154f9457a7069ccc9e92b03d6e7"
+      },
+      "remaining_os": [
+        {
+          "cell": "main-candidate-71-base-Os-gcc-packed-complex-words-v1",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-packed-record-byte-position-v48d",
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-di-roots-v199",
+          "words": 41
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-pair-embedded-v204",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-pair-parameter-v204",
+          "words": 5
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-wide-grid-v203",
+          "words": 5
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-packed-complex-words-v1",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-packed-record-byte-position-v48d",
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-di-roots-v199",
+          "words": 41
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-pair-embedded-v204",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-pair-parameter-v204",
+          "words": 5
+        }
+      ],
+      "report": {
+        "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/matrix-v1881/report.json",
+        "sha256": "09f3dc2b96635edf8c9e4f67060fc1d0f4d96cd70e145dcc65ab60c46645f57f"
+      }
+    },
+    "nofold": {
+      "absolute_losses": 0,
+      "changed_cells": [
+        "main-candidate-71-base-Os-gcc-pdp6-packed-di-v199",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-element-address-v204",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-pair-access-v198",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-sf-v197",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-sf-volatile-v197",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-transactions-v202",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-wide-field-v203",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-wide-grid-v203",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-wide-transactions-v203",
+        "main-candidate-71-base-Os-gcc-pdp6-scalar-domain-v172",
+        "main-candidate-71-base-Os-gcc-pdp6-scalar-store-v138",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-di-v199",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-element-address-v204",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-pair-access-v198",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-sf-v197",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-sf-volatile-v197",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-transactions-v202",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-wide-field-v203",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-wide-grid-v203",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-wide-transactions-v203",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-scalar-domain-v172",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-scalar-store-v138",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-di-v199",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-element-address-v204",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-pair-access-v198",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-sf-v197",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-sf-volatile-v197",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-transactions-v202",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-wide-field-v203",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-wide-grid-v203",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-wide-transactions-v203",
+        "main-candidate-72-base-Os-gcc-pdp6-scalar-domain-v172",
+        "main-candidate-72-base-Os-gcc-pdp6-scalar-store-v138",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-di-v199",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-element-address-v204",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-pair-access-v198",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-sf-v197",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-sf-volatile-v197",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-transactions-v202",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-wide-field-v203",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-wide-grid-v203",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-wide-transactions-v203",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-scalar-domain-v172",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-scalar-store-v138",
+        "sc-dynamic-71-base-Os",
+        "sc-dynamic-71-pdp6-Os",
+        "sc-dynamic-72-base-Os",
+        "sc-dynamic-72-pdp6-Os",
+        "sc-root-fixed-71-base-Os",
+        "sc-root-fixed-71-pdp6-Os",
+        "sc-root-fixed-72-base-Os",
+        "sc-root-fixed-72-pdp6-Os",
+        "sc-root-fixed-parameter-71-base-Os",
+        "sc-root-fixed-parameter-71-pdp6-Os",
+        "sc-root-fixed-parameter-72-base-Os",
+        "sc-root-fixed-parameter-72-pdp6-Os",
+        "sc-root-parameter-71-base-Os",
+        "sc-root-parameter-71-pdp6-Os",
+        "sc-root-parameter-72-base-Os",
+        "sc-root-parameter-72-pdp6-Os"
+      ],
+      "counts": {
+        "EXACT": 672,
+        "REUSED": 352
+      },
+      "delta_words_ticks_stack": [
+        -268,
+        -69740168,
+        0
+      ],
+      "os_objects_exact_to_prior_v1870": 256,
+      "rank_gaps": {
+        "O1": 0,
+        "O2": 4557697089,
+        "Os": 119
+      },
+      "ranks": {
+        "O1_win": 256,
+        "O2_loss": 148,
+        "O2_tie": 12,
+        "O2_win": 96,
+        "Os_loss": 11,
+        "Os_tie": 29,
+        "Os_win": 216
+      },
+      "reference_report": {
+        "path": "/home/theseus/tmp/gcc-os-pre-cfg-v1854.VkzGRErR/matrix-v1856/report.json",
+        "sha256": "23c010de40105d0d055771eb75b869fdd300d7dbf1436c1f9d551212ad4cc2c1"
+      },
+      "remaining_os": [
+        {
+          "cell": "main-candidate-71-base-Os-gcc-packed-complex-words-v1",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-packed-record-byte-position-v48d",
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-di-roots-v199",
+          "words": 41
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-pair-embedded-v204",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-pair-parameter-v204",
+          "words": 6
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-wide-grid-v203",
+          "words": 5
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-packed-complex-words-v1",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-packed-record-byte-position-v48d",
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-di-roots-v199",
+          "words": 41
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-pair-embedded-v204",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-pair-parameter-v204",
+          "words": 6
+        }
+      ],
+      "report": {
+        "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/matrix-v1880/report.json",
+        "sha256": "5ad341e41d65d085f56e893d0647cefc6b16f7bd6c4916ed856affc424176974"
+      }
+    }
+  },
+  "limits": [
+    "Physical observers cover the existing V202/V203 marked access intervals, not all H objects or selector accesses.",
+    "No independent KCC rerun; remaining relative ranks, consolidated clean release and production promotion open."
+  ],
+  "parent": {
+    "path": "manifests/PDP6-GCC-PHASE-H-OS-SUPPLEMENTAL-PRE-20261211-V1860.json",
+    "sha256": "f13b12aa07e2b10a439cfda8c6de77f0bcefd87e970918b6a60baaaf6147ce71"
+  },
+  "patch": {
+    "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/postreload-native9-v1879.patch",
+    "sha256": "024f69daab1e9f65e4d9c0f158eea3fe06027b96ec3f1759cf50ccf68fef6424"
+  },
+  "physical": {
+    "h_assembly_rebound": true,
+    "marked_intervals": 256,
+    "report": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/packed-observer-v1884/report.json",
+      "sha256": "aa56d05e1f316ee2c8bb05460b5b8a329608c968b14ba870190d4a65bce1b314"
+    },
+    "requests": 792,
+    "runs": 16
+  },
+  "policy": [
+    "Keep classic GCSE and supplemental PRE. Preserve the allocated registers and rewrite only an untied six-word native9 sequence at Os, after reload, using existing peephole liveness.",
+    "Nonzero distinct result/index AC, index not fixed, dead after instruction. Reuse existing destructive native9 pattern; actual length five words.",
+    "No weakening of absolute gates. No fresh KCC execution."
+  ],
+  "reports": {
+    "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/control-probe-v1876/report.json": "e90db07c0d41cdf7b6c758e229e3c8ccc4c6907364855d1440b38d13a6903129",
+    "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/control-probe-v1878/report.json": "6040198e18598577ac02466a3d5bbfec207838935f6d2e0bf29eaa436ea87923",
+    "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/g-deltas-v1885/report-v1885.json": "6f1d564393b3194dd0ed299159e9ffcff3eb307268a8ee904a100a314646a1d6",
+    "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/matrix-v1866/report.json": "ac7e7f32580fbd34bc44c382e1ac628a8356214117ff1e65d0a17797e8fa315e",
+    "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/matrix-v1871/report.json": "fbddccc8bc9d4e19abaf42c8aa18bad9ba92e3e48c8b88a008b1b29d3a4030cf",
+    "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/matrix-v1872/report.json": "cc9efbe46c3e6b23cdfc29eb1821b4a6ecab557a43be37cd44d8a60964767332",
+    "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/packed-observer-v1884/report.json": "aa56d05e1f316ee2c8bb05460b5b8a329608c968b14ba870190d4a65bce1b314",
+    "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/report-v1863.json": "e2c825ad5d1be3784ee8119a00ec4d07f959aee0d463c15ea3a77631c4c1bdef",
+    "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/report-v1865.json": "20f50784a7e986c441a819d7cd5261a2b5692602593fd80f70362d25650cf77b",
+    "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/report-v1868.json": "0497899d952856809af73e9cee3525889d9e9d2c298c4d73b8771987e8715f15",
+    "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/report-v1869.json": "dedcc5f32d2a5117e1a6a78558a62829d15c3cef19b8db343aefa0346d9ede06",
+    "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/report-v1870.json": "05583aca96d4f1a5a618cc2f7341bcdc7cfd2a653f5699f0d744625b63271498",
+    "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/symbolic-native9-v1867/report.json": "f316e7733f00b5d1259125460bd0b9225e3fe568486f5371729582690dec39c4",
+    "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/symbolic-native9-v1883/report.json": "20ad4e438c0fcf5702a992a214ce8214f681a760a414f0597cd5934317af48bf",
+    "/home/theseus/tmp/gcc-os-pre-single-v1861.I2PM5fzL/report-v1861.json": "2a51a25f729fb753748bd877b9ad3659393faf24ad73bd0a3c6fcd25fc44f7b0"
+  },
+  "schema": "gcc-phase-h-os-postreload-native9-v1886",
+  "source_files": {
+    "gcc/basic-block.h": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/source-v1862/gcc/basic-block.h",
+      "sha256": "2ecbefd261160ed76838cd5950ad59dd3873584d0d905ea6bd0e53cbe8414a21"
+    },
+    "gcc/bb-reorder.c": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/source-v1862/gcc/bb-reorder.c",
+      "sha256": "88e31f83d1199d9b92ad3f0c40a131bd063ab1be18774f2fbf6d8a1c0b03490e"
+    },
+    "gcc/config/pdp10/pdp10-protos.h": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/source-v1862/gcc/config/pdp10/pdp10-protos.h",
+      "sha256": "bb88584252c6ac8ef5a943d7d148f772634f18f6b106f208a18ed80fb4360be7"
+    },
+    "gcc/config/pdp10/pdp10.c": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/source-v1862/gcc/config/pdp10/pdp10.c",
+      "sha256": "024d65415c7b189d760b7ed7f8da688e06a007feba875527a8485aeedb484ddf"
+    },
+    "gcc/config/pdp10/pdp10.h": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/source-v1862/gcc/config/pdp10/pdp10.h",
+      "sha256": "8a2b6347976639bd617e7828726a27257d40d82296eccccd07fb5593c5ce5be7"
+    },
+    "gcc/config/pdp10/pdp10.md": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/source-v1862/gcc/config/pdp10/pdp10.md",
+      "sha256": "200a4ac6bd75834fad094aad0d7205b9177248c2db1ffea275c5a5e5dcde1fd8"
+    },
+    "gcc/cse.c": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/source-v1862/gcc/cse.c",
+      "sha256": "7eb7c223a890b4414817f755b2b8b57448e767662267d337f45cab0a8e6ba89d"
+    },
+    "gcc/expr.c": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/source-v1862/gcc/expr.c",
+      "sha256": "06a10809dca90caf797e1e0f9a96e7789b39b418001f4cfe9d5e0f2752b9098d"
+    },
+    "gcc/gcse.c": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/source-v1862/gcc/gcse.c",
+      "sha256": "bc792cf8023c602dd3052ac4baf8abef7e911e6315f5771b92292f9c0c19b16f"
+    },
+    "gcc/global.c": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/source-v1862/gcc/global.c",
+      "sha256": "9780105a7beec037704597c26648668aa662cdf430003551e0c37d8ce08d7f34"
+    },
+    "gcc/local-alloc.c": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/source-v1862/gcc/local-alloc.c",
+      "sha256": "7c36c8f7e6a8f3f491bdfd65840a676bac202d20ea4cedc8d26e48987b63f148"
+    },
+    "gcc/loop.c": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/source-v1862/gcc/loop.c",
+      "sha256": "5e7be2e40041f57597b7c3349b8bd8fd01747689ce66bf1104998e5f4686a2db"
+    },
+    "gcc/reload1.c": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/source-v1862/gcc/reload1.c",
+      "sha256": "26b87bf0f65f5236d8ecc27c3a4592aaa428b4215cd5487dc0b86c59dc10052f"
+    },
+    "gcc/rtl.h": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/source-v1862/gcc/rtl.h",
+      "sha256": "90c410d70e8d23eebbdf0620fbf217bcd077708a5021074e9ebf617e2c496bef"
+    },
+    "gcc/toplev.c": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/source-v1862/gcc/toplev.c",
+      "sha256": "7cab9d43400651ef96e6009da929a3e01b21285e2df7a5f0c8fd48ce523cd32d"
+    }
+  },
+  "source_reconciliation": {
+    "control_reproduced_o2_deltas": 10,
+    "old_snapshot_incomplete": [
+      "gcc/local-alloc.c",
+      "gcc/loop.c",
+      "gcc/reload1.c"
+    ],
+    "restored": {
+      "gcc/local-alloc.c": {
+        "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/local-alloc.c.v1811",
+        "sha256": "7c36c8f7e6a8f3f491bdfd65840a676bac202d20ea4cedc8d26e48987b63f148"
+      },
+      "gcc/loop.c": {
+        "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/loop.c.v1813",
+        "sha256": "5e7be2e40041f57597b7c3349b8bd8fd01747689ce66bf1104998e5f4686a2db"
+      },
+      "gcc/reload1.c": {
+        "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/reload1.c.v1828",
+        "sha256": "26b87bf0f65f5236d8ecc27c3a4592aaa428b4215cd5487dc0b86c59dc10052f"
+      }
+    },
+    "restored_o2_assembly_exact": 12
+  },
+  "status": "Private scoped candidate; H1024 both DAS modes, G462 object identity, symbolic and physical controls passed; no production promotion",
+  "supplemental_pre_patch": {
+    "path": "/home/theseus/tmp/gcc-os-pre-cfg-v1854.VkzGRErR/supplemental-pre-v1854.patch",
+    "sha256": "f8a11cd7f741bec2a2bf2934b60904826860d9dc8ddcfc99d13a0f54a74daa0b"
+  },
+  "symbolic": {
+    "candidate_os_reached_each": 4,
+    "guest_runs": 32,
+    "raw_pointer_cases_per_run": 132,
+    "report": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/symbolic-native9-v1883/report.json",
+      "sha256": "20ad4e438c0fcf5702a992a214ce8214f681a760a414f0597cd5934317af48bf"
+    }
+  },
+  "testkit_files": {
+    "tools/observe-packed-v1884.py": "f104080d95b95cf8b854049215704a19b2aef34bb0f48ba6d0e4b5be36507525",
+    "tools/replay-symbolic-native9-v1883.py": "305b8541333101f769257f1f3c1ea20310410b3400106c96f1221343fb95a576"
+  },
+  "v1835_source_manifest": {
+    "path": "manifests/PDP6-GCC-PHASE-H-O2-STACK-PRESSURE-20261211-V1835.json",
+    "sha256": "562e4ac827b6b0a09c382fcccec914c1a3f0af791cb6e530c5590e5b79644a8d"
+  }
+}

@@ -1,0 +1,373 @@
+{
+  "baseline": {
+    "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/baseline-v985/report.json",
+    "sha256": "a65d29ac7e37a449b7e84f948c2119ca80057f23af3195222450409fb8c6c763"
+  },
+  "boundary": {
+    "path": "/home/theseus/tmp/gcc-phase-h-no-fold-v992.tzld4N/boundary-v1020/report.json",
+    "sha256": "5955fe8060c82ab614be50e7ded0a0c7ca73d4c5f690573119c4e2f623be6c81"
+  },
+  "boundary_fixture": {
+    "path": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-volatile-halfword-v899.c",
+    "sha256": "0f68e3447b475b825c36a09369f5eefc1758cf64568b8a45b062ac21c8c8adc5"
+  },
+  "boundary_guest_runs": 32,
+  "date": "2026-12-10",
+  "installed_unchanged": true,
+  "kcc_reference": {
+    "path": "/home/theseus/tmp/gcc-phase-h-no-fold-v992.tzld4N/kcc-v994/report.json",
+    "sha256": "36ad7ff6536f249b18043cf88ee6bf3882786801f70a029fbda31d5ef2791ce6"
+  },
+  "kcc_v1019": {
+    "o1_faster": 80,
+    "o1_smaller": 79,
+    "os_smaller": 80,
+    "remaining": [
+      {
+        "cell": "main-candidate-71-base-O1-gcc-pdp6-packed-volatile-array-v188",
+        "gcc": 1182,
+        "kcc": 1164
+      }
+    ]
+  },
+  "limitations": [
+    "V1012 first audit used a missing DAS manifest key; V1013 binds the retained actual DAS hash. V1015 replay used incompatible crt0.s; V1016 restores the original residual startup. No workload changes.",
+    "V1014 full RTL merge, V1017 all native volatile halfword loads/stores and V1018 physical byte load trial have four absolute regressions each. V1018 focused run stopped.",
+    "V1019 all optimized volatile native halfword stores passes H1024 and V899 boundary/observer but four new Os rank deficits remain. No production build or install.",
+    "Additional G transition: 436 object-identical,26 fresh guest-qualified under private V1007 runtime. This is not full all-member/native DAS qualification. Installed DAS and GCC remain unchanged."
+  ],
+  "parent": {
+    "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-HALFWORD-FOLDS-PRIVATE-20261210-V1011.json",
+    "sha256": "d5f105807bad2aa538bbd4ff05f4119f08b5e34b9e11f796310fad92f4ac831d"
+  },
+  "request_count": 2520,
+  "request_intervals": 1792,
+  "requests": {
+    "path": "/home/theseus/tmp/gcc-phase-h-no-fold-v992.tzld4N/watch-v1020.json",
+    "sha256": "b1cbf45ae0ae0f9d7e0f4656b5d29e379200327cff1ccba99f5df87184325621"
+  },
+  "schema": "gcc-pdp6-phase-h-volatile-halfword-stores-v1021",
+  "scripts": {
+    "audit-gcc-pdp6-extra-no-fold-transition-v1013.py": {
+      "path": "/home/theseus/git/pdp10-testkit/tools/audit-gcc-pdp6-extra-no-fold-transition-v1013.py",
+      "sha256": "493c04340ab433d2d5b63bab8994c790674e93ea25c19d1d6aaf9d6e1677c517"
+    },
+    "audit-gcc-pdp6-volatile-halfword-v1020.py": {
+      "path": "/home/theseus/git/pdp10-testkit/tools/audit-gcc-pdp6-volatile-halfword-v1020.py",
+      "sha256": "9b0b0e455a16d4857b384f93129d2a6ee7c13f9116c80ae2f46c916cb30c5ee5"
+    },
+    "measure-gcc-pdp6-phase-h-short-ea-no-das-fold-v1014.py": {
+      "path": "/home/theseus/git/pdp10-testkit/tools/measure-gcc-pdp6-phase-h-short-ea-no-das-fold-v1014.py",
+      "sha256": "474a900c53a679d9e2d0f44c3dacb2eac77c790fc7e97e37564a34ffd37dc2df"
+    },
+    "measure-gcc-pdp6-phase-h-short-ea-no-das-fold-v1017.py": {
+      "path": "/home/theseus/git/pdp10-testkit/tools/measure-gcc-pdp6-phase-h-short-ea-no-das-fold-v1017.py",
+      "sha256": "d5681a42fcb25d6bb88c7f076a015b62a5720b8c702d6cacbe32bcb67dd27bfe"
+    },
+    "measure-gcc-pdp6-phase-h-short-ea-no-das-fold-v1018.py": {
+      "path": "/home/theseus/git/pdp10-testkit/tools/measure-gcc-pdp6-phase-h-short-ea-no-das-fold-v1018.py",
+      "sha256": "ac8ea1782d04973b77daa6e4ef7b045bf242f3810d6f998e4b197ea58aee7d68"
+    },
+    "measure-gcc-pdp6-phase-h-short-ea-no-das-fold-v1019.py": {
+      "path": "/home/theseus/git/pdp10-testkit/tools/measure-gcc-pdp6-phase-h-short-ea-no-das-fold-v1019.py",
+      "sha256": "76dbd32e59daceaa236c3db6f0cd35516a2329bc6f063aa224b673a4951243cf"
+    },
+    "requalify-gcc-pdp6-extra-no-fold-transition-v1016.py": {
+      "path": "/home/theseus/git/pdp10-testkit/tools/requalify-gcc-pdp6-extra-no-fold-transition-v1016.py",
+      "sha256": "921a1ea73729b367eed56c6c74d37f7372047fb8a4ad76ab2d68cb730bd3b36e"
+    }
+  },
+  "source_commit": "d959effe9b51967822b41dd5981340a3caa67d2c",
+  "transition_extra": {
+    "path": "/home/theseus/tmp/gcc-phase-h-no-fold-v992.tzld4N/extra-transition-v1013/report.json",
+    "sha256": "9839a2007a10311ccf4fa108c51e03291f7cda4814de91c88a72a9da19909faf"
+  },
+  "transition_guest_runs": 52,
+  "transition_objects_exact": 436,
+  "transition_objects_requalified": 26,
+  "transition_replay": {
+    "path": "/home/theseus/tmp/gcc-phase-h-no-fold-v992.tzld4N/extra-replay-v1016/report.json",
+    "sha256": "cbca43ddb99ddeb4306f7f0f78e6b53a55353c94e43f9ddaa5e6e6d2de488a9f"
+  },
+  "trials": {
+    "1014": {
+      "absolute_regressions": [
+        {
+          "cell": "main-candidate-71-base-O1-gcc-pdp6-packed-di-roots-v199",
+          "delta_stack": 0,
+          "delta_ticks": 444597,
+          "delta_words": 5
+        },
+        {
+          "cell": "main-candidate-71-base-O1-gcc-pdp6-packed-sf-param-v197",
+          "delta_stack": 0,
+          "delta_ticks": 2179275,
+          "delta_words": 5
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-pdp6-packed-di-roots-v199",
+          "delta_stack": 0,
+          "delta_ticks": 445867,
+          "delta_words": 5
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-pdp6-packed-sf-param-v197",
+          "delta_stack": 0,
+          "delta_ticks": 2179275,
+          "delta_words": 5
+        }
+      ],
+      "cells": 1024,
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/compiler-v1014/cc1",
+        "sha256": "b8c8a8f81c2f9f73932ac49584c8897529e23085975120fe61c16f3f9f869722"
+      },
+      "counts": {
+        "EXACT": 920,
+        "PASS": 28,
+        "REUSED": 76
+      },
+      "faster": 100,
+      "installed": false,
+      "lower_stack": 0,
+      "rank_better": [],
+      "rank_counts": {
+        "O1_time": {
+          "better": 256
+        },
+        "O2_time": {
+          "better": 98,
+          "equal": 12,
+          "worse": 146
+        },
+        "Os_words": {
+          "better": 208,
+          "equal": 30,
+          "worse": 18
+        }
+      },
+      "rank_worse": [],
+      "report": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/matrix-v1014/report.json",
+        "sha256": "079dac5f94a8f7c7796425839ebcf9da3a207096446d964e65e9b91de28eec65"
+      },
+      "smaller": 100,
+      "source_patch": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/source-v1014.patch",
+        "sha256": "716ef1b7c0e5c9acf198e982437ee9add244f6d93ed16fb2493d620976a871b8"
+      },
+      "sum_delta_words": -228
+    },
+    "1017": {
+      "absolute_regressions": [
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-di-roots-v199",
+          "delta_stack": 0,
+          "delta_ticks": -397109,
+          "delta_words": 1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-di-roots-v199",
+          "delta_stack": 0,
+          "delta_ticks": -397984,
+          "delta_words": 1
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-di-roots-v199",
+          "delta_stack": 0,
+          "delta_ticks": -401194,
+          "delta_words": 1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-di-roots-v199",
+          "delta_stack": 0,
+          "delta_ticks": -399534,
+          "delta_words": 1
+        }
+      ],
+      "cells": 1024,
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/compiler-v1017/cc1",
+        "sha256": "7d8ead6a70bada3ba44a6e7291e8a05d0fbbb7fb357088981810aae4eafa3989"
+      },
+      "counts": {
+        "EXACT": 900,
+        "PASS": 48,
+        "REUSED": 76
+      },
+      "faster": 124,
+      "installed": false,
+      "lower_stack": 4,
+      "rank_better": [],
+      "rank_counts": {
+        "O1_time": {
+          "better": 256
+        },
+        "O2_time": {
+          "better": 98,
+          "equal": 12,
+          "worse": 146
+        },
+        "Os_words": {
+          "better": 208,
+          "equal": 30,
+          "worse": 18
+        }
+      },
+      "rank_worse": [],
+      "report": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/matrix-v1017/report.json",
+        "sha256": "bf9b35daccb40662d90f21ca099515d55e1f5c92c48577ef245fa3516d96f742"
+      },
+      "smaller": 120,
+      "source_patch": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/source-v1017.patch",
+        "sha256": "dedc512a5658e485113bfdc3feb903c3832364aa5f88a463c90eac668c0029b0"
+      },
+      "sum_delta_words": -900
+    },
+    "1018": {
+      "aborted": true,
+      "absolute_regressions": [
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-di-roots-v199",
+          "delta_stack": 0,
+          "delta_ticks": -399953,
+          "delta_words": 1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-di-roots-v199",
+          "delta_stack": 0,
+          "delta_ticks": -400928,
+          "delta_words": 1
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-di-roots-v199",
+          "delta_stack": 0,
+          "delta_ticks": -404138,
+          "delta_words": 1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-di-roots-v199",
+          "delta_stack": 0,
+          "delta_ticks": -402478,
+          "delta_words": 1
+        }
+      ],
+      "cells": 194,
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/compiler-v1018/cc1",
+        "sha256": "bdfb72e9393065213a09409cd29f6f3e0638f35526c9b924326dea512ab62549"
+      },
+      "counts": {
+        "EXACT": 134,
+        "PASS": 45,
+        "REUSED": 15
+      },
+      "faster": 60,
+      "installed": false,
+      "lower_stack": 4,
+      "partial_report": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/focused-v1018/progress.jsonl",
+        "sha256": "c54e4a4ec92b5934b41837cee1f7a0f2803fe13174407a460d8cf46186f08486"
+      },
+      "rank_better": [],
+      "rank_counts": {
+        "O1_time": {
+          "better": 48
+        },
+        "O2_time": {
+          "better": 20,
+          "worse": 28
+        },
+        "Os_words": {
+          "better": 48
+        }
+      },
+      "rank_worse": [],
+      "reason": "Four absolute size regressions established; stopped superseded focused run.",
+      "smaller": 45,
+      "source_patch": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/source-v1018.patch",
+        "sha256": "c68a5e00ab56f1e4d56b6215470af4fca8ed9dfe6b1b34bc16653db767a05b20"
+      },
+      "sum_delta_words": -804
+    },
+    "1019": {
+      "absolute_regressions": [],
+      "cells": 1024,
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/compiler-v1019/cc1",
+        "sha256": "ddbaefe1f19987dbb81ecb9c227aeb067029915a8c4bf23207c06a25825f9fa9"
+      },
+      "counts": {
+        "EXACT": 904,
+        "PASS": 24,
+        "REUSED": 96
+      },
+      "faster": 120,
+      "installed": false,
+      "lower_stack": 4,
+      "rank_better": [],
+      "rank_counts": {
+        "O1_time": {
+          "better": 256
+        },
+        "O2_time": {
+          "better": 98,
+          "equal": 12,
+          "worse": 146
+        },
+        "Os_words": {
+          "better": 204,
+          "equal": 30,
+          "worse": 22
+        }
+      },
+      "rank_worse": [
+        {
+          "arch": "base",
+          "bits": 71,
+          "metric": "Os_words",
+          "new": 2,
+          "old": -53,
+          "test": "main-candidate-gcc-packed-mixed-align-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "metric": "Os_words",
+          "new": 2,
+          "old": -53,
+          "test": "main-candidate-gcc-packed-mixed-align-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "metric": "Os_words",
+          "new": 2,
+          "old": -53,
+          "test": "main-candidate-gcc-packed-mixed-align-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "metric": "Os_words",
+          "new": 2,
+          "old": -53,
+          "test": "main-candidate-gcc-packed-mixed-align-v1"
+        }
+      ],
+      "report": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/matrix-v1019/report.json",
+        "sha256": "ef2870516fd825e4a35810c67749368942829ad1c932ad564a03992fbe013151"
+      },
+      "smaller": 120,
+      "source_patch": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/source-v1019.patch",
+        "sha256": "7f07a70dc0a135c7046a4aae2c7adf7fb45d1eb2b84a3fa3d0f3e621df177e1c"
+      },
+      "sum_delta_words": -942
+    }
+  }
+}

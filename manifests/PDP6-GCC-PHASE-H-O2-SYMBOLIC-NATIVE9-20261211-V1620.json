@@ -1,0 +1,271 @@
+{
+  "candidate_cc1": {
+    "path": "/home/theseus/tmp/gcc-o2-pair-v1600.PjREDVbK/compiler-v1609/cc1",
+    "sha256": "f4ab12eb25413e294041d3ad5de7ebf51f7e7d62438a98ddb5950eac996bb4c2"
+  },
+  "experiments": {
+    "1601": {
+      "absolute_losses": 8,
+      "compiler_sha256": "b5fb8e5353a0d3e5f214bcd766bf4ded2e1f3365b6c24445fd343ae096d2589c",
+      "delta": [
+        -2584,
+        -650766308,
+        8
+      ],
+      "source_sha256": "8ba88f02901aa7a510e0b7be8a7721f7e6345ada06f9732e35aeaf7353a73a7f",
+      "stack_losses": 8
+    },
+    "1603": {
+      "absolute_losses": 8,
+      "compiler_sha256": "dcf1119033e64a94a15bdf095dbd1356c7155ae4e99f6c33566aa2ddcab11370",
+      "delta": [
+        -2628,
+        -778157064,
+        8
+      ],
+      "source_sha256": "a2c9bfc969d980c5651c4eaa57dec8f05d37f05d0374588fdc7096f8e4726161",
+      "stack_losses": 8
+    },
+    "1605": {
+      "absolute_losses": 24,
+      "compiler_sha256": "2dc4704b146bb5fce69224d159093574792ed39c98bba6fe5904a75fd1b05ebc",
+      "delta": [
+        -2914,
+        -925440092,
+        -78
+      ],
+      "source_sha256": "158f500fceaff71b6ad4fb2c190efbc3ffddc0307d101c2b08e5c2a259ca4f84",
+      "stack_losses": 24
+    },
+    "1607": {
+      "absolute_losses": 22,
+      "compiler_sha256": "74fbb037f48d470e1a2614a636d7dd5daf417e6878ab84087c0d04f3a1032745",
+      "delta": [
+        -7318,
+        -2822794331,
+        -82
+      ],
+      "source_sha256": "b844a0a3793ca29149d5130214a6e610a3aebb65977a4f0db05e53da37b6cd8e",
+      "stack_losses": 22
+    },
+    "1609": {
+      "absolute_losses": 0,
+      "compiler_sha256": "f4ab12eb25413e294041d3ad5de7ebf51f7e7d62438a98ddb5950eac996bb4c2",
+      "delta": [
+        -32,
+        -124404720,
+        0
+      ],
+      "source_sha256": "f355ff4a06b69dc85d8e95e4001e92917fe0a890732243da18a6ed9a6291feef",
+      "stack_losses": 0
+    }
+  },
+  "fixture": {
+    "path": "tests/semantic/regression/gcc-pdp6-symbolic-native9-v1615.c",
+    "sha256": "6c0e7d03d4222011ed2e2a54383a54b3b606d027c9d331b0199970d1cd13d014"
+  },
+  "g": {
+    "asm_exact": 462,
+    "objects_retained_both_modes": 462
+  },
+  "h": {
+    "absolute_losses": 0,
+    "changed_vs_parent": 32,
+    "cumulative_legacy_ticks": -207267592,
+    "cumulative_nofold_ticks": -207259392,
+    "cumulative_stack": -4,
+    "cumulative_vs_production_words": -1666,
+    "delta_stack": 0,
+    "delta_ticks": -124863926,
+    "delta_words": -52,
+    "legacy": {
+      "EXACT": 836,
+      "PASS": 32,
+      "REUSED": 156
+    },
+    "nofold": {
+      "EXACT": 836,
+      "PASS": 12,
+      "REUSED": 176
+    }
+  },
+  "limits": [
+    "Private candidate; clean build and promotion not performed.",
+    "No new ordered physical transaction measurement; V202 fixture assembly exact in base native71 O2, existing residual carry path unchanged.",
+    "V1601/V1603/V1605/V1607 rejected for individual stack losses, not redeemed by aggregate savings.",
+    "V1614 test assembler error .block 8 corrected to octal 010 in V1615.",
+    "G prior dual-DAS evidence rebound via exact assembly and assembler hashes."
+  ],
+  "oracle": {
+    "checks": 2112,
+    "runs": 32,
+    "scope": "native9 symbolic first slot, two word offsets, signed count extremes, both ABIs and architectures O2/Os; synthetic pointer bits only, no dereference"
+  },
+  "parent_manifest_sha256": "c4abbafb3a96d4eb3e3e947cb952d48a947809b73745f80557f61e159ec7f061",
+  "patches": {
+    "consolidated-v1609.patch": {
+      "path": "/home/theseus/tmp/gcc-o2-pair-v1600.PjREDVbK/consolidated-v1609.patch",
+      "sha256": "d5ab34c2ae37cf2f209be1fcdb1bfa7c1e5718087704e5a10dc9ef6c6648fd23"
+    },
+    "symbolic-native9-v1609.patch": {
+      "path": "/home/theseus/tmp/gcc-o2-pair-v1600.PjREDVbK/symbolic-native9-v1609.patch",
+      "sha256": "2e22d58d3f4b634a3d924a4768a4b95e882b30e96eeea7a34f5d86673a85b247"
+    }
+  },
+  "production_manifest_sha256": "ab2ae469bedfffb22c1576e8fa4b02005df228a7151377613a360bb2628eac92",
+  "rank": {
+    "gcc_shorter": 784,
+    "kcc_equal": 30,
+    "kcc_shorter": 0,
+    "kcc_total": 814,
+    "o1_strict": 0,
+    "o2_actual": 164,
+    "o2_gap_legacy": 4578486747,
+    "o2_gap_nofold": 4580742534,
+    "o2_strict": 176,
+    "os_actual": 0,
+    "os_strict": 28
+  },
+  "reports": {
+    "command-v1611.json": {
+      "path": "/home/theseus/tmp/gcc-o2-pair-v1600.PjREDVbK/command-v1611.json",
+      "sha256": "b83b491fa7daaab82548fffaf51b5c4e264de27728beba7b6262d06bc8feed9b"
+    },
+    "command-v1612.json": {
+      "path": "/home/theseus/tmp/gcc-o2-pair-v1600.PjREDVbK/command-v1612.json",
+      "sha256": "5da6508874607fab05b75e17477952d9d216ded0ccaf4da0d9854e3364fd9e82"
+    },
+    "extra-v1613/results.jsonl": {
+      "path": "/home/theseus/tmp/gcc-o2-pair-v1600.PjREDVbK/extra-v1613/results.jsonl",
+      "sha256": "414ae7948d9e2d1bde314b47d1f3099a16f055037205e1f9fef34b1c2f79d0bd"
+    },
+    "focused-v1602/report.json": {
+      "path": "/home/theseus/tmp/gcc-o2-pair-v1600.PjREDVbK/focused-v1602/report.json",
+      "sha256": "cf4cc19f0ec654a01580f9f9d1fb9d911bc62386039110dc1377d99e912f7cc7"
+    },
+    "focused-v1604/report.json": {
+      "path": "/home/theseus/tmp/gcc-o2-pair-v1600.PjREDVbK/focused-v1604/report.json",
+      "sha256": "baac9d6b23b64f45eb3e838c114391a54b9a6c42cdfa452e3bcb49d9f492a1cc"
+    },
+    "focused-v1606/report.json": {
+      "path": "/home/theseus/tmp/gcc-o2-pair-v1600.PjREDVbK/focused-v1606/report.json",
+      "sha256": "eb0ee518f9bf9f41caa258c9b7c1a1384f6b5e9713f77b79e1dbea2e40cbcc5c"
+    },
+    "focused-v1608/report.json": {
+      "path": "/home/theseus/tmp/gcc-o2-pair-v1600.PjREDVbK/focused-v1608/report.json",
+      "sha256": "c14d3ddefb57bc561c299df598ff2c4b7e1f53f51fdab8b5b145b789814dc54d"
+    },
+    "focused-v1610/report.json": {
+      "path": "/home/theseus/tmp/gcc-o2-pair-v1600.PjREDVbK/focused-v1610/report.json",
+      "sha256": "c8f172d01e2a7bf6ee0eb95f0024ec3f8e051eb9f7c6946ab75ad7d57623cea7"
+    },
+    "g-reuse-v1617.json": {
+      "path": "/home/theseus/tmp/gcc-o2-pair-v1600.PjREDVbK/g-reuse-v1617.json",
+      "sha256": "4a131f8d53a7e77543f37c2dee5baaeddec17f037f056a9e8a59da94dc363b60"
+    },
+    "inventory-v1618.json": {
+      "path": "/home/theseus/tmp/gcc-o2-pair-v1600.PjREDVbK/inventory-v1618.json",
+      "sha256": "5b7311cfa4a81922b66c5e04031720b91ab9f441fef975a4e0b530d29ffde0b7"
+    },
+    "legacy-v1612/report.json": {
+      "path": "/home/theseus/tmp/gcc-o2-pair-v1600.PjREDVbK/legacy-v1612/report.json",
+      "sha256": "68b31b2618296955b274d7edf9bbd408176db5d82d6033063e7506a6f232dcab"
+    },
+    "matrix-v1611/report.json": {
+      "path": "/home/theseus/tmp/gcc-o2-pair-v1600.PjREDVbK/matrix-v1611/report.json",
+      "sha256": "a5e953117da33978c69217504e69e5754c612b39dd9b602bb66ae0d5defeed44"
+    },
+    "observer-probe-v1619/1587.s": {
+      "path": "/home/theseus/tmp/gcc-o2-pair-v1600.PjREDVbK/observer-probe-v1619/1587.s",
+      "sha256": "7cdb9c689f6b3bbdb153372c2d8f821da6a889a599c610150b6235647c78d79a"
+    },
+    "observer-probe-v1619/1609.s": {
+      "path": "/home/theseus/tmp/gcc-o2-pair-v1600.PjREDVbK/observer-probe-v1619/1609.s",
+      "sha256": "7cdb9c689f6b3bbdb153372c2d8f821da6a889a599c610150b6235647c78d79a"
+    },
+    "ranks-v1616-legacy-v1612.json": {
+      "path": "/home/theseus/tmp/gcc-o2-pair-v1600.PjREDVbK/ranks-v1616-legacy-v1612.json",
+      "sha256": "53ff38b19cca0eb6cf4468063ce5a83b15d099f2f16892b351888bd025a63d45"
+    },
+    "ranks-v1616-matrix-v1611.json": {
+      "path": "/home/theseus/tmp/gcc-o2-pair-v1600.PjREDVbK/ranks-v1616-matrix-v1611.json",
+      "sha256": "89136572f118f2e3e90483ff0de5865b30d683cb9429db2d774408e4f569e337"
+    },
+    "symbolic-native9-v1614/report.json": {
+      "path": "/home/theseus/tmp/gcc-o2-pair-v1600.PjREDVbK/symbolic-native9-v1614/report.json",
+      "sha256": "5cd36fc894d54106224557f6cf49e4f187ac709050376f0a021c9645cae64711"
+    },
+    "symbolic-native9-v1615/report.json": {
+      "path": "/home/theseus/tmp/gcc-o2-pair-v1600.PjREDVbK/symbolic-native9-v1615/report.json",
+      "sha256": "41ede8301939bb23a6a67c12ac4600e6a1938f57689bbacd609bb5bd441025a4"
+    }
+  },
+  "schema": "gcc-pdp6-phase-h-o2-symbolic-native9-v1620",
+  "scripts": {
+    "tools/audit-kcc-asm-v1618.py": "24dddafb28da3b8fc6cb2f6a1a3821316486af4d5caf0b5b364cd154217f87ff",
+    "tools/measure-o2-pair-v1602.py": "78eec4d76ea7d3905785f11f8493f130dcab1f2ff42db9a6e69d546e29c66fc8",
+    "tools/replay-symbolic-native9-v1615.py": "d0044be27bc03c02a718c679c4064a5a6a2444d1047ef80bb4a215249d6fb764"
+  },
+  "source_files": {
+    "gcc/basic-block.h": {
+      "parent_sha256": "2ecbefd261160ed76838cd5950ad59dd3873584d0d905ea6bd0e53cbe8414a21",
+      "path": "/home/theseus/tmp/gcc-o2-pair-v1600.PjREDVbK/basic-block.h.v1609",
+      "production_sha256": "f7281f1c1f5ef6c800410a696b9702bebb6f082883949e35d16ec420dc15c514",
+      "sha256": "2ecbefd261160ed76838cd5950ad59dd3873584d0d905ea6bd0e53cbe8414a21"
+    },
+    "gcc/bb-reorder.c": {
+      "parent_sha256": "88e31f83d1199d9b92ad3f0c40a131bd063ab1be18774f2fbf6d8a1c0b03490e",
+      "path": "/home/theseus/tmp/gcc-o2-pair-v1600.PjREDVbK/bb-reorder.c.v1609",
+      "production_sha256": "33a71baf032e0564efa71822ebfdd62b1bbe231abbb97a0775dda7bf27fb6e6f",
+      "sha256": "88e31f83d1199d9b92ad3f0c40a131bd063ab1be18774f2fbf6d8a1c0b03490e"
+    },
+    "gcc/config/pdp10/pdp10-protos.h": {
+      "parent_sha256": "c19771d9a4a0151186ffda5962596adba5f7144dc24df40bd5ad0fda4d0c9ef9",
+      "path": "/home/theseus/tmp/gcc-o2-pair-v1600.PjREDVbK/pdp10-protos.h.v1609",
+      "production_sha256": "f08ec8ec1df55d807332f6dfad9655e9ff799bb82e52a154f81501f138549782",
+      "sha256": "c19771d9a4a0151186ffda5962596adba5f7144dc24df40bd5ad0fda4d0c9ef9"
+    },
+    "gcc/config/pdp10/pdp10.c": {
+      "parent_sha256": "451435164d476d4dcc01c3c5f60e2e0d5624709792ca03012c399d0a32b25a13",
+      "path": "/home/theseus/tmp/gcc-o2-pair-v1600.PjREDVbK/pdp10.c.v1609",
+      "production_sha256": "1a698f11d25701ff450cfd68b5d36aa6dfd3339238d4577ec9d867d5630b0e26",
+      "sha256": "f355ff4a06b69dc85d8e95e4001e92917fe0a890732243da18a6ed9a6291feef"
+    },
+    "gcc/config/pdp10/pdp10.h": {
+      "parent_sha256": "e545513000ea791f73bdeea1d0cb43e4b688be90e49af6a7f02989d307d62107",
+      "path": "/home/theseus/tmp/gcc-o2-pair-v1600.PjREDVbK/pdp10.h.v1609",
+      "production_sha256": "65d249580cff27171505ff7ab2dcad2bac483f7bda24932830d24bb2aacd16a3",
+      "sha256": "e545513000ea791f73bdeea1d0cb43e4b688be90e49af6a7f02989d307d62107"
+    },
+    "gcc/config/pdp10/pdp10.md": {
+      "parent_sha256": "ad29f56e9cc6bc5e953b1dfb7c7c96f0f3c9fefe0ed4765565e3a3b7caec3b8b",
+      "path": "/home/theseus/tmp/gcc-o2-pair-v1600.PjREDVbK/pdp10.md.v1609",
+      "production_sha256": "21a216dc6fbc93b1339d1ac8b5c10325a4bb6050f88173d9aea1232c4965e2fb",
+      "sha256": "ad29f56e9cc6bc5e953b1dfb7c7c96f0f3c9fefe0ed4765565e3a3b7caec3b8b"
+    },
+    "gcc/cse.c": {
+      "parent_sha256": "7eb7c223a890b4414817f755b2b8b57448e767662267d337f45cab0a8e6ba89d",
+      "path": "/home/theseus/tmp/gcc-o2-pair-v1600.PjREDVbK/cse.c.v1609",
+      "production_sha256": "8cbd0c1953e0534ca58b631620e3458da42af009d9b0ac5b44da89ab84cb3fb8",
+      "sha256": "7eb7c223a890b4414817f755b2b8b57448e767662267d337f45cab0a8e6ba89d"
+    },
+    "gcc/expr.c": {
+      "parent_sha256": "06a10809dca90caf797e1e0f9a96e7789b39b418001f4cfe9d5e0f2752b9098d",
+      "path": "/home/theseus/tmp/gcc-o2-pair-v1600.PjREDVbK/expr.c.v1609",
+      "production_sha256": "0463e38877947a457c81eb737792a2c27400ade4f39be00921c104d15ad3fb5d",
+      "sha256": "06a10809dca90caf797e1e0f9a96e7789b39b418001f4cfe9d5e0f2752b9098d"
+    },
+    "gcc/rtl.h": {
+      "parent_sha256": "90c410d70e8d23eebbdf0620fbf217bcd077708a5021074e9ebf617e2c496bef",
+      "path": "/home/theseus/tmp/gcc-o2-pair-v1600.PjREDVbK/rtl.h.v1609",
+      "production_sha256": "717101ac4681a7622d620faf1ae7aacc42c8743fa6aa4f1605596354bb872134",
+      "sha256": "90c410d70e8d23eebbdf0620fbf217bcd077708a5021074e9ebf617e2c496bef"
+    },
+    "gcc/toplev.c": {
+      "parent_sha256": "7cab9d43400651ef96e6009da929a3e01b21285e2df7a5f0c8fd48ce523cd32d",
+      "path": "/home/theseus/tmp/gcc-o2-pair-v1600.PjREDVbK/toplev.c.v1609",
+      "production_sha256": "9773edc03b39dcf82575861ad2037ec462f7783f8966a2a5ae0a2a4df8b0929d",
+      "sha256": "7cab9d43400651ef96e6009da929a3e01b21285e2df7a5f0c8fd48ce523cd32d"
+    }
+  }
+}

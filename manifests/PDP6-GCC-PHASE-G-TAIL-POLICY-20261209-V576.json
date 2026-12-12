@@ -1,0 +1,563 @@
+{
+  "compiler_sha256": "139993bd09cb7ebc3d8e75fe0160aa39c9792df3280894ae57e3d95e948df6a8",
+  "counts": {
+    "BOUNDED_POLICY_PASS": 16,
+    "SEMANTIC_PASS_CONDITIONAL_TIMING": 7
+  },
+  "dynamic_form_accounting": {
+    "V217_reference": 261,
+    "V573_new": 12,
+    "V574_new": 124,
+    "V575_new": 133,
+    "V576_conditional_timing": 7,
+    "V576_new_bounded": 16
+  },
+  "forms": [
+    {
+      "form": [
+        "134",
+        0,
+        0,
+        0,
+        "ac",
+        "none",
+        0
+      ],
+      "gaps": [],
+      "generated": 231,
+      "probe_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0,
+      "samples": 231,
+      "samples_sha256": "3a59bdf6aa07138d251aab7646262bfeed86ded24049aa6b9044bf167e28e09a",
+      "semantic_pass": true,
+      "status": "BOUNDED_POLICY_PASS",
+      "timing_mismatches": [],
+      "timing_unpriced": 0,
+      "vectors_sha256": "555dd23193e34e812533c3eb201751369127901f692d3f0b4ad4cede7b3ebdd6"
+    },
+    {
+      "form": [
+        "134",
+        1,
+        0,
+        0,
+        "ac",
+        "none",
+        0
+      ],
+      "gaps": [],
+      "generated": 483,
+      "probe_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0,
+      "samples": 483,
+      "samples_sha256": "61bcb93363ca79f4df016310f40b3275c8faee39c43ab0c9768289ccc8e347c1",
+      "semantic_pass": true,
+      "status": "BOUNDED_POLICY_PASS",
+      "timing_mismatches": [],
+      "timing_unpriced": 0,
+      "vectors_sha256": "9edcb4e9d1838f02fcde785af10c3a4abffa26e372f7a9bcffa2221cb4ebd6c4"
+    },
+    {
+      "form": [
+        "134",
+        1,
+        0,
+        15,
+        "effective-unknown",
+        "none",
+        0
+      ],
+      "gaps": [],
+      "generated": 693,
+      "probe_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0,
+      "samples": 693,
+      "samples_sha256": "cc88e42b534cb24be282c154684c1a6984e74a1f8231bbaf24b267289312fe88",
+      "semantic_pass": true,
+      "status": "BOUNDED_POLICY_PASS",
+      "timing_mismatches": [],
+      "timing_unpriced": 0,
+      "vectors_sha256": "5459d602b6245819cebb5befd29ea77e45792aaa94863b2d5a486f99c55e1001"
+    },
+    {
+      "form": [
+        "134",
+        4,
+        0,
+        0,
+        "ac",
+        "operand-ac",
+        0
+      ],
+      "gaps": [],
+      "generated": 161,
+      "probe_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0,
+      "samples": 161,
+      "samples_sha256": "b44b2e525f692272df11124520601c6770bbd736b7f21e6889bb3aa2fb2e920a",
+      "semantic_pass": true,
+      "status": "BOUNDED_POLICY_PASS",
+      "timing_mismatches": [],
+      "timing_unpriced": 0,
+      "vectors_sha256": "94b9acbe152421ae501e14e11f4db0ac8b90e360f7ab534cb5998628d9dec419"
+    },
+    {
+      "form": [
+        "134",
+        14,
+        0,
+        0,
+        "ac",
+        "operand-ac",
+        0
+      ],
+      "gaps": [],
+      "generated": 182,
+      "probe_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0,
+      "samples": 182,
+      "samples_sha256": "0a7dc95ea4b0794e35f268e358b9e744377adfcf82116f2cf1c1e3aa3e200b1e",
+      "semantic_pass": true,
+      "status": "BOUNDED_POLICY_PASS",
+      "timing_mismatches": [],
+      "timing_unpriced": 0,
+      "vectors_sha256": "7dd1014ad1816c49965a463c9f565029b0ea43bc196d09269b57780389d12777"
+    },
+    {
+      "concrete_pointer_pairs": 23,
+      "form": [
+        "135",
+        0,
+        0,
+        0,
+        "relocation-unknown",
+        "none",
+        1
+      ],
+      "gaps": [],
+      "generated": 185,
+      "probe_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0,
+      "runtime_pointer_addresses": 2,
+      "samples": 185,
+      "samples_sha256": "fdc26b9a9f4824f1208d02eec18cfdc81bcd2b5d651935b794e6ee7943230d0a",
+      "semantic_pass": true,
+      "status": "BOUNDED_POLICY_PASS",
+      "timing_mismatches": [],
+      "timing_unpriced": 0,
+      "vectors_sha256": "de502acec3e504b2e3a2dd469465fb870202e758adfc09b7061b224997e4d4ec"
+    },
+    {
+      "concrete_pointer_pairs": 16,
+      "form": [
+        "135",
+        14,
+        0,
+        0,
+        "relocation-unknown",
+        "none",
+        1
+      ],
+      "gaps": [],
+      "generated": 136,
+      "probe_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0,
+      "runtime_pointer_addresses": 2,
+      "samples": 136,
+      "samples_sha256": "d8a3e04ddf638c9547073c166c668daf7f6f6dac552796989b9ddd31eb6a6faf",
+      "semantic_pass": true,
+      "status": "BOUNDED_POLICY_PASS",
+      "timing_mismatches": [],
+      "timing_unpriced": 0,
+      "vectors_sha256": "641e582e011276b87ee9b44bafdbeb6dc035141d84163f96dd52ed41c37a29e9"
+    },
+    {
+      "form": [
+        "136",
+        0,
+        0,
+        0,
+        "ac",
+        "none",
+        0
+      ],
+      "gaps": [],
+      "generated": 231,
+      "probe_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0,
+      "samples": 231,
+      "samples_sha256": "38760737d0884ffcc2b3459ced41492c4ff32413b4a09b40fa7cf3a3d16cc667",
+      "semantic_pass": true,
+      "status": "BOUNDED_POLICY_PASS",
+      "timing_mismatches": [],
+      "timing_unpriced": 0,
+      "vectors_sha256": "aef160315d72b84100a6c3c3f5d8ff1f45bf9361d4311def033a07eede3b9be8"
+    },
+    {
+      "form": [
+        "136",
+        1,
+        0,
+        0,
+        "ac",
+        "none",
+        0
+      ],
+      "gaps": [],
+      "generated": 483,
+      "probe_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0,
+      "samples": 483,
+      "samples_sha256": "4329e9bc7c929cce6b3265d81b1b7fa6c6824d043f8f32be2171b8caba20d82d",
+      "semantic_pass": true,
+      "status": "BOUNDED_POLICY_PASS",
+      "timing_mismatches": [],
+      "timing_unpriced": 0,
+      "vectors_sha256": "f07687170d614a48d170553e54ed7d90b8a1f0656bf8c86de60d683f4ea2b505"
+    },
+    {
+      "form": [
+        "136",
+        14,
+        0,
+        0,
+        "ac",
+        "operand-ac",
+        0
+      ],
+      "gaps": [],
+      "generated": 182,
+      "probe_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0,
+      "samples": 182,
+      "samples_sha256": "07afdc005b3724734387b7b832f9c804241e4c4a3d137aed001e1ea788c16e62",
+      "semantic_pass": true,
+      "status": "BOUNDED_POLICY_PASS",
+      "timing_mismatches": [],
+      "timing_unpriced": 0,
+      "vectors_sha256": "bd0609aa2be043bb78376691181b7fefe0b70ecd3f13e0a4a1a7c4adaa2d44d2"
+    },
+    {
+      "concrete_pointer_pairs": 18,
+      "form": [
+        "137",
+        0,
+        0,
+        0,
+        "relocation-unknown",
+        "none",
+        1
+      ],
+      "gaps": [],
+      "generated": 138,
+      "probe_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0,
+      "runtime_pointer_addresses": 1,
+      "samples": 138,
+      "samples_sha256": "50001e02729133b7aa940698e05c4592d99d08ed59437f9730d587dcf583bd91",
+      "semantic_pass": true,
+      "status": "BOUNDED_POLICY_PASS",
+      "timing_mismatches": [],
+      "timing_unpriced": 0,
+      "vectors_sha256": "cbcd9fa163b391371349f7c4320fd42ec7b9b28f054609fe6ae5491bf3b01882"
+    },
+    {
+      "concrete_pointer_pairs": 33,
+      "form": [
+        "137",
+        1,
+        0,
+        0,
+        "relocation-unknown",
+        "none",
+        1
+      ],
+      "gaps": [],
+      "generated": 257,
+      "probe_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0,
+      "runtime_pointer_addresses": 1,
+      "samples": 257,
+      "samples_sha256": "7e6f45ff8c38a21c040d77b966fea55df17c1e8498376c4a839e332c7a94edf2",
+      "semantic_pass": true,
+      "status": "SEMANTIC_PASS_CONDITIONAL_TIMING",
+      "timing_mismatches": [],
+      "timing_unpriced": 14,
+      "vectors_sha256": "f7f9781cb4a1bc98fdf5555102f7a4fc1641ddebaf2001d30d30b8d3d4854789"
+    },
+    {
+      "concrete_pointer_pairs": 39,
+      "form": [
+        "137",
+        4,
+        0,
+        0,
+        "relocation-unknown",
+        "none",
+        1
+      ],
+      "gaps": [],
+      "generated": 287,
+      "probe_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0,
+      "runtime_pointer_addresses": 0,
+      "samples": 287,
+      "samples_sha256": "6f1e0131e28bcd29e8102087cfe360356716aa4db1a31ce9990620c01e7f3e8b",
+      "semantic_pass": true,
+      "status": "SEMANTIC_PASS_CONDITIONAL_TIMING",
+      "timing_mismatches": [],
+      "timing_unpriced": 14,
+      "vectors_sha256": "ac8b7db50b69d7fcacb1df76ab6c1cfe5971e78d6ca69ebb52e8dc1125e47fe4"
+    },
+    {
+      "concrete_pointer_pairs": 6,
+      "form": [
+        "137",
+        14,
+        0,
+        0,
+        "relocation-unknown",
+        "none",
+        1
+      ],
+      "gaps": [],
+      "generated": 68,
+      "probe_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0,
+      "runtime_pointer_addresses": 1,
+      "samples": 68,
+      "samples_sha256": "966e24fd89ff76e9795ef22bc4ae1100b2531bd0fdb2bb7f6aa03aa2700e9d6a",
+      "semantic_pass": true,
+      "status": "SEMANTIC_PASS_CONDITIONAL_TIMING",
+      "timing_mismatches": [],
+      "timing_unpriced": 14,
+      "vectors_sha256": "4cf4c6dcc43b70c7c4605fe3e15ee907220946a16d5224307d676badcc768d38"
+    },
+    {
+      "form": [
+        "224",
+        11,
+        0,
+        0,
+        "ac",
+        "none",
+        0
+      ],
+      "gaps": [],
+      "generated": 45,
+      "probe_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0,
+      "samples": 45,
+      "samples_sha256": "edfcf508047a4ba7fe9e7f0816f5ca1fbd3f6632a673e618c42ec1a7f39d6439",
+      "semantic_pass": true,
+      "status": "BOUNDED_POLICY_PASS",
+      "timing_mismatches": [],
+      "timing_unpriced": 0,
+      "vectors_sha256": "b442534e665d4641c35dc9207bfb56c52b22fa32858e44975c7cafe90326b0c6"
+    },
+    {
+      "form": [
+        "234",
+        1,
+        0,
+        0,
+        "relocation-unknown",
+        "none",
+        1
+      ],
+      "gaps": [
+        "success domain; exceptional division uses existing policy, no new exceptional timing claim"
+      ],
+      "generated": 27,
+      "probe_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0,
+      "samples": 27,
+      "samples_sha256": "cccddf5f4fa30e33e5d02099249da16dbc0f3c099f4c286c03865f0d6e7e58d7",
+      "semantic_pass": true,
+      "status": "BOUNDED_POLICY_PASS",
+      "timing_mismatches": [],
+      "timing_unpriced": 0,
+      "vectors_sha256": "8b57d2339690acdf13cca2362800614c605c5ad5cca980a64376642ce58f39fa"
+    },
+    {
+      "form": [
+        "260",
+        15,
+        1,
+        0,
+        "effective-unknown",
+        "none",
+        1
+      ],
+      "gaps": [],
+      "generated": 27,
+      "probe_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0,
+      "samples": 27,
+      "samples_sha256": "fe66a575a881582d6de4566ce853431a0428694a7143e5501640af063e1a62dd",
+      "semantic_pass": true,
+      "status": "BOUNDED_POLICY_PASS",
+      "timing_mismatches": [],
+      "timing_unpriced": 0,
+      "vectors_sha256": "e5e070e3072c4449c22dfce8a57bda1c0f35096522296bf10b9eb8762e2601c9"
+    },
+    {
+      "form": [
+        "260",
+        15,
+        1,
+        4,
+        "effective-unknown",
+        "none",
+        0
+      ],
+      "gaps": [],
+      "generated": 27,
+      "probe_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0,
+      "samples": 27,
+      "samples_sha256": "fe66a575a881582d6de4566ce853431a0428694a7143e5501640af063e1a62dd",
+      "semantic_pass": true,
+      "status": "BOUNDED_POLICY_PASS",
+      "timing_mismatches": [],
+      "timing_unpriced": 0,
+      "vectors_sha256": "e92f375a606d7da592a6345a5a16ff4020e59bc56584c79782b43fcd09501b48"
+    },
+    {
+      "form": [
+        "261",
+        15,
+        0,
+        15,
+        "effective-unknown",
+        "index-ac",
+        0
+      ],
+      "gaps": [],
+      "generated": 27,
+      "probe_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0,
+      "samples": 27,
+      "samples_sha256": "dff0ca5d4ef33b105ed26f96c5a657e58d6b31106af5fd7344669c726135077c",
+      "semantic_pass": true,
+      "status": "BOUNDED_POLICY_PASS",
+      "timing_mismatches": [],
+      "timing_unpriced": 0,
+      "vectors_sha256": "ddc989fe7ce38c8dc8f097ede204a892e715b126acf130d17dfb0571052b48ec"
+    },
+    {
+      "form": [
+        "331",
+        1,
+        0,
+        0,
+        "core",
+        "none",
+        0
+      ],
+      "gaps": [
+        "two separate 16K banks: semantic PASS may be claimed, no single-bank timing extrapolation"
+      ],
+      "generated": 7,
+      "probe_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0,
+      "samples": 7,
+      "samples_sha256": "237d408a65182a4c15e2c84402065573d5a80d6861eb201cd2d7da2e61631a6c",
+      "semantic_pass": true,
+      "status": "SEMANTIC_PASS_CONDITIONAL_TIMING",
+      "timing_mismatches": [],
+      "timing_unpriced": 7,
+      "vectors_sha256": "f0c75b5267867e8a6f7725ad50f8a482d8d08af76785c522cab88e3687667678"
+    },
+    {
+      "form": [
+        "331",
+        14,
+        0,
+        0,
+        "core",
+        "none",
+        0
+      ],
+      "gaps": [
+        "two separate 16K banks: semantic PASS may be claimed, no single-bank timing extrapolation"
+      ],
+      "generated": 7,
+      "probe_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0,
+      "samples": 7,
+      "samples_sha256": "237d408a65182a4c15e2c84402065573d5a80d6861eb201cd2d7da2e61631a6c",
+      "semantic_pass": true,
+      "status": "SEMANTIC_PASS_CONDITIONAL_TIMING",
+      "timing_mismatches": [],
+      "timing_unpriced": 7,
+      "vectors_sha256": "ba14a4505fadd24d47d25e1373e955b1607c3b8c79786860249fe26c364b76f3"
+    },
+    {
+      "form": [
+        "335",
+        1,
+        0,
+        0,
+        "core",
+        "none",
+        0
+      ],
+      "gaps": [
+        "two separate 16K banks: semantic PASS may be claimed, no single-bank timing extrapolation"
+      ],
+      "generated": 7,
+      "probe_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0,
+      "samples": 7,
+      "samples_sha256": "b13ddfa127257057e072327feed931371c3305ed175c1a92904593356c435768",
+      "semantic_pass": true,
+      "status": "SEMANTIC_PASS_CONDITIONAL_TIMING",
+      "timing_mismatches": [],
+      "timing_unpriced": 7,
+      "vectors_sha256": "ee85ecf052261d424ac14c47a8685c34762faaaab8a51921a5b9c1b3d30bb66a"
+    },
+    {
+      "form": [
+        "335",
+        14,
+        0,
+        0,
+        "core",
+        "none",
+        0
+      ],
+      "gaps": [
+        "two separate 16K banks: semantic PASS may be claimed, no single-bank timing extrapolation"
+      ],
+      "generated": 7,
+      "probe_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0,
+      "samples": 7,
+      "samples_sha256": "b13ddfa127257057e072327feed931371c3305ed175c1a92904593356c435768",
+      "semantic_pass": true,
+      "status": "SEMANTIC_PASS_CONDITIONAL_TIMING",
+      "timing_mismatches": [],
+      "timing_unpriced": 7,
+      "vectors_sha256": "098399f86d113b7ae513bb55da0a71ff1bd70dc4190aef46d2a02a4e8c46edbb"
+    }
+  ],
+  "full_phase_g_complete": false,
+  "parent_sha256": "b6d00cee62410374da1028f8aec4e1c1bb196595a03941415c498c57c6fd2a83",
+  "probe_sha256": {
+    "muldiv": "9c6e0d9c389fa8279487977a58372dd70f24b98e9fcb40aba246d032f04f0a1e",
+    "tail": "10d5fb8a4582f91db7bfc73467ecda4f892976692eeeb77d35178febdd1753a7"
+  },
+  "probe_source_sha256": "1b2a4b6c818b6dacc206646c02cf4ca8e1b842add90ea2f5a8d8b8853ccf2fb2",
+  "release_ready": false,
+  "samples": 3898,
+  "schema": "gcc-pdp6-tail-policy-v576",
+  "scope": "Exact encoded residual operands and synthetic linked literal values, selected aliases and independent result oracles; unresolved timing/model or semantic failures retained. Two-bank high address semantics only. No compiler or model repair.",
+  "script_sha256": "27685242ba9ef1947f51bb47d00e9e53c0eb31c6de09f2d469294a81c385d794",
+  "semantic_pass_forms": 23,
+  "source_commit": "db4f7b080241dfd96e2092cfef2bece3116a1eb9",
+  "source_complete": false,
+  "timing_compared_samples": 3828,
+  "timing_unpriced_samples": 70,
+  "work": "/home/theseus/tmp/gcc-phase-g-tail-v576.JQfNLV/run"
+}

@@ -1,0 +1,226 @@
+{
+  "classification_changed": false,
+  "counts": {
+    "additional_exact_words": 6,
+    "additional_form_instances": 280,
+    "additional_natural_forms": 5,
+    "changed_current_steps": 23254350,
+    "changed_images": 48,
+    "changed_old_steps": 23260878,
+    "fresh_model_runs": 96,
+    "fresh_ordered_requests": 37085,
+    "fresh_timing_samples": 8030,
+    "identical_images": 876,
+    "natural_cells": 924,
+    "natural_forms": 1679,
+    "natural_instruction_instances": 823297,
+    "remaining_bounded_natural_form_gaps": 0,
+    "retained_family_negative_controls": 16,
+    "retained_model_runs": 1752,
+    "runtime_forms": 43,
+    "runtime_instruction_instances": 3312
+  },
+  "form_joins": [
+    {
+      "form": [
+        "603",
+        0,
+        0,
+        0,
+        "immediate",
+        "none",
+        0
+      ],
+      "historical_range": [
+        45,
+        89
+      ],
+      "instances": 20,
+      "kind": "control",
+      "samples": 45,
+      "source_report_sha256": "8a1476cf33971723688ee0478f39f5312bf178a3bcecaf1fad98d0efb1ab0100",
+      "words": [
+        [
+          "603000007600",
+          20
+        ]
+      ]
+    },
+    {
+      "form": [
+        "607",
+        0,
+        0,
+        0,
+        "immediate",
+        "none",
+        0
+      ],
+      "historical_range": [
+        90,
+        133
+      ],
+      "instances": 20,
+      "kind": "control",
+      "samples": 44,
+      "source_report_sha256": "8a1476cf33971723688ee0478f39f5312bf178a3bcecaf1fad98d0efb1ab0100",
+      "words": [
+        [
+          "607000000100",
+          20
+        ]
+      ]
+    },
+    {
+      "form": [
+        "607",
+        7,
+        0,
+        0,
+        "immediate",
+        "none",
+        0
+      ],
+      "historical_range": [
+        134,
+        177
+      ],
+      "instances": 4,
+      "kind": "control",
+      "samples": 44,
+      "source_report_sha256": "8a1476cf33971723688ee0478f39f5312bf178a3bcecaf1fad98d0efb1ab0100",
+      "words": [
+        [
+          "607340000100",
+          4
+        ]
+      ]
+    },
+    {
+      "form": [
+        "200",
+        0,
+        0,
+        14,
+        "effective-unknown",
+        "none",
+        0
+      ],
+      "historical_range": [
+        0,
+        479
+      ],
+      "instances": 20,
+      "kind": "word",
+      "samples": 480,
+      "source_report_sha256": "8a1476cf33971723688ee0478f39f5312bf178a3bcecaf1fad98d0efb1ab0100",
+      "words": [
+        [
+          "200016000001",
+          16
+        ],
+        [
+          "200016777776",
+          4
+        ]
+      ]
+    },
+    {
+      "form": [
+        "134",
+        0,
+        0,
+        15,
+        "effective-unknown",
+        "none",
+        0
+      ],
+      "instances": 216,
+      "kind": "ildb",
+      "requests": 37085,
+      "samples": 7417,
+      "scope": [
+        "Exact ILDB AC0,index17,Y0, local direct byte pointers; widths 1..36 and initial P 0..36; one bank, fast ACs; no-carry rollover, selected aliases and upper index halves. No inner indexed/indirect or carry rollover proof.",
+        "Six new normalized forms have bounded price joins; ILDB direct inner pointer only, no address wrap, indexed/indirect inner pointer or whole-sequence timing proof."
+      ],
+      "words": [
+        [
+          "134017000000",
+          216
+        ]
+      ]
+    }
+  ],
+  "full_cost_complete": false,
+  "full_operand_context_complete": false,
+  "full_phase_g_complete": false,
+  "installed_sha256": {
+    "bin/pdp10-dec-none-gcc": "fdd5bd63186db75aff544361f0984187d11db398b504cba77fe3edfe636ff39d",
+    "lib/gcc-lib/pdp10-dec-none/3.2/cc1": "de3b1fa515fba2cb970c81f70f114146caff54d8be6756fab378f320f58d7403",
+    "lib/gcc-lib/pdp10-dec-none/3.2/collect2": "6a25463a9c3648e63b636ae3a9f09d55bcfd780119bb28fbeea19e2fd2ae477b",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/kcc-libc-memcmp-v2.s": "0e2d94d795b0e1204ef8eefc6b43182bfcd8252b788a0bcdf3c6d818cdfa197c",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/kcc-libc-memcpy-v1.s": "8cdde717372db10c331b9f84601231ab28031d8fa86448ea9e9dc0c6289d8e9c",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/kcc-libc-memmove-v1.s": "59e16d7be3b4fb4481e1370ea07efbf010d4b52c7fdd63859ac019efc010afd5",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/kcc-libc-memset-v1.s": "68182a56f59bfc8d52db50511985b90ee4f783ec44a7c5481183cadfb6099479",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10c-v2.a": "26f580699b5daefbe50860a5ab82fdf9873f2a1e02d901ecec5aff51b504e0fa",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10ctype-c-locale-v1.a": "790b064ecef6857d98c9a30b326c638af839b70931b19fc603fbe9b10aee99a3",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10fp36-pdp6-v1.a": "de4aa2f79db32c5c95747a658c2f4d6366e69efbb626b0f2ff3b21f847e2e7b2",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10fp36-signed-df-pdp6-v1.a": "fad2b3371567a2dde082bfbe2227220cd183ec9322eef6eaba763efd5f252b73",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10heap-arena-v1.a": "b2ec1d4b394e5017fa401157746d9ea6509949f2c8cb8cbd6d08e627a9627b45",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10math-v1.a": "fb6ed679d077d5d730d9bbaaff4162511ffa7625e4a2d06c802082a0a86d34a7",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10stdio-daimos-v1.a": "9e3b09507d05a3c7922faae96a4fabf298a667985be22af23f9bae2a16511ce3",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10stdio-v1.a": "dd01519ad09b844760e4d3dbedf9104bdeb7fb9e43f6a3b7fac20b1365d13515",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10stdio-v2.a": "79e90cc426c55c95f72f07e0acdb48511008ac3024c871f90492756fe39c5ea5",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10stdio-v3.a": "21e4b3228107283e11c5211df8f894faae62a2f302ff8e3e0f1374e0b16c11a4",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/p10bytes-v2.s": "df99d0548d190f84810cd6c8a76c0d57a6533248903edbfd56591cc683362593",
+    "lib/gcc-lib/pdp10-dec-none/3.2/include/float.h": "dd4e243cf4164aee8e22149e74da72ea132426f6b8f6fdde9cb3e17f3a814da4",
+    "lib/gcc-lib/pdp10-dec-none/3.2/libgcc.a": "f1b37aa44fbabb6b099275252f5f669cb601a66fa63a3e6a1dea4d48fc078527",
+    "lib/gcc-lib/pdp10-dec-none/3.2/pdp6/libgcc.a": "2b04b3b2dd19b46ce6565d5ab870744f664f85793f5e9007eca7258ab9ceda6a",
+    "lib/gcc-lib/pdp10-dec-none/3.2/pdp6/raw72/libgcc.a": "1a260ffdb9b3d60f3d452f7a76dd9b7fa8d1dfd4108e7ee1da6264e17d5ea28b",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10c-v2.a": "c17495e244ca670a7dd651c7b3a6cec4e2ee9629ea7787466f994357e49f8d5a",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10heap-arena-v1.a": "5916c7088ff030799ca14ab6ea1b587cf66da2f2c85bd6b229fc9bc441ffcfe0",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10math-v1.a": "0d2b51f483f629e3ec525530c7a3014fc38cc358676346c506fad5bedf62eb23",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10stdio-v1.a": "08548a6abe14f34b3500aefab2728c82b552d1b11d5d112d83c4f305b1752f40",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10stdio-v2.a": "5d6512702a6dafc29170103280257509d0de56433335ac6c810ee813a423e9d6",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10stdio-v3.a": "68ca74964de32f5899e5a99e0a20d3a9920490e6b90268d8c1d40d0e2503d28c",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/libgcc.a": "35a907ef88d82621f6c3f8c1df6eba5732bd41704b95babf4968f20429ae02ca",
+    "lib/gcc-lib/pdp10-dec-none/3.2/specs": "dcc34f53530e2584bf33b0ddacb6efa5590fdcb5b6220c1b324174e644570453",
+    "lib/gcc-lib/pdp10-dec-none/3.2/tradcpp0": "af24176cbe3a628a7145010eab7792906282899b51719367fbfb42f12e1b2f8e",
+    "lib/kcc/freestanding/kcc-libc-memcmp-v2.s": "0e2d94d795b0e1204ef8eefc6b43182bfcd8252b788a0bcdf3c6d818cdfa197c",
+    "lib/kcc/freestanding/kcc-libc-memcpy-v1.s": "8cdde717372db10c331b9f84601231ab28031d8fa86448ea9e9dc0c6289d8e9c",
+    "lib/kcc/freestanding/kcc-libc-memmove-v1.s": "59e16d7be3b4fb4481e1370ea07efbf010d4b52c7fdd63859ac019efc010afd5",
+    "lib/kcc/freestanding/kcc-libc-memset-v1.s": "68182a56f59bfc8d52db50511985b90ee4f783ec44a7c5481183cadfb6099479",
+    "lib/kcc/freestanding/libp10c-v2.a": "26f580699b5daefbe50860a5ab82fdf9873f2a1e02d901ecec5aff51b504e0fa",
+    "lib/kcc/freestanding/p10bytes-v2.s": "df99d0548d190f84810cd6c8a76c0d57a6533248903edbfd56591cc683362593",
+    "lib/libc.a": "cdaf55d0f37b58677cf7190b2bb0fbffb90ac1bd3fb66fbc1fbf3b04ea3d0b5d"
+  },
+  "parent_sha256": "68494d03e71e11af80cf9e895ba58e832853ad341394992a0c47cb634e68eb09",
+  "reports": {
+    "guests.json": "27b4630f0429207bbebf52a7463200424b6529685d396c1eaa8b53e96dcaa8ec",
+    "linked.json": "32714355aa4c0a0b17223d66ec278ae27a686d9556ddb5496a81b279f4e55a72",
+    "price.json": "70512089a69f820ec886711a7aab992676b862bc2f84d00e50c394734ebbe462"
+  },
+  "schema": "gcc-pdp6-phase-g-natural-linked-price-v348",
+  "scripts": {
+    "tools/audit-gcc-pdp6-natural-guest-v348.py": "46a3e2cbcd69a71ba437fe39ee80a2704b7b25dfb622dc65a9d9d6fae716e054",
+    "tools/audit-gcc-pdp6-natural-linked-v348.py": "f2a433dfa14cd5bdfcae0aacbd6f26cbf304a8db7e62f6844cb53fb7aab27dfd",
+    "tools/audit-gcc-pdp6-natural-price-v348.py": "1dc74c59aee91c61064cb9e9938b29efa539f2aee6928ba86be1bd158138c8bd"
+  },
+  "tool_sha256": {
+    "darc": "8049fddabdba144e5612469f5d043dfd651eab6c4987b0bec02892973bd4d5ad",
+    "das": "3dad6b08cb539528d8b620d9eeb6b3c6e0360aa6e2eb5877f97164fa24730d87",
+    "das2": "8adfcfdfe31dc0b8f8e87b4a3916031e0008c6663e40c1723cd1e3e1885ba2c1",
+    "dlink": "89bf9d4e4e5acea3921642707c69a092f3717268061e0c77e24571aba310c302",
+    "dxrcheck": "e596aebb23e14646d78fc14d1188347c421487c87e54498305949a3fd1886b43",
+    "dxrconvert": "3052044bfc1155a647a2c205d4a8645ed286d72bb0739f59f336a9e65327be91",
+    "kcc": "05451a81eba0cb4ad11130a63604956be4339d436ef8a9034f27babf67ba03a4",
+    "p10fold": "14ce0881f5b67ae560bc898100b6f12d81fff17bf5d4620cda4f2589856ed929",
+    "p10run": "96d01a4f37231ad8ae33b11b1da4e24fe832fd8d742df0ff944070df3eb24ada",
+    "p10super": "dd60fce0ce008a2847a71f076433564df15e0c798443f858b8548a2d3acf03c4",
+    "pdp10-dec-none-gcc": "fdd5bd63186db75aff544361f0984187d11db398b504cba77fe3edfe636ff39d",
+    "pdp10-objdump": "346a8f24e8928551894a14e915a5a84dd7b345b5e4f6180f66d0bd9c7b03f974",
+    "pdp6": "17c73389d9d30ae64baa996fc8c86810f99e7b1cbe72710030e6d5a26a2ac5a3",
+    "pdp6-aap-batch-v1": "9fdceeba26e5cf3bd563a3dba1773428e24e7a0c3940969c41a45c21229f9b09"
+  },
+  "work": "/home/theseus/tmp/gcc-phase-g-natural-forms-v348.fKJrPsn5"
+}

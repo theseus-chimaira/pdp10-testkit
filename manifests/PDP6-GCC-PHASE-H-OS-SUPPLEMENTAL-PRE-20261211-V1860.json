@@ -1,0 +1,216 @@
+{
+  "base_source": {
+    "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/source-v1800/gcc/gcse.c",
+    "sha256": "6847987ffd6ffe2bda3bb4fd93345dbeda61bc7b8c17d45f2e34be446ed6d892"
+  },
+  "candidate": {
+    "path": "/home/theseus/tmp/gcc-os-pre-cfg-v1854.VkzGRErR/cfg/cc1",
+    "sha256": "591778fa87757f3e8b672b76963a5e2ded1befb172725bc33d99d932bd4e5a0e"
+  },
+  "g": {
+    "assembly_exact": 462,
+    "reference_report": {
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/extra-v1831/results.jsonl",
+      "sha256": "889324511325b9aa465ee07a532f2cfb2fb14beb319e0a5dd3a10d3f8fcfe73b"
+    },
+    "report": {
+      "path": "/home/theseus/tmp/gcc-os-pre-cfg-v1854.VkzGRErR/extra-v1858/results.jsonl",
+      "sha256": "b1d7d7d976af9426f37b440b20bb62afe88b83e816babc660396089ed28ec941"
+    }
+  },
+  "h": {
+    "legacy": {
+      "absolute_losses": 0,
+      "changed_cells": [
+        "main-candidate-71-base-Os-gcc-packed-record-byte-position-v48d",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-di-roots-v199",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-mixed-pair-v195",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-mixed-pair-words-v195",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-param-pair-v196",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-sf-param-v197",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-sf-v197",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-sf-volatile-v197",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-volatile-pair-v196",
+        "main-candidate-71-pdp6-Os-gcc-packed-record-byte-position-v48d",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-di-roots-v199",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-mixed-pair-v195",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-mixed-pair-words-v195",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-param-pair-v196",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-sf-param-v197",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-sf-v197",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-sf-volatile-v197",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-volatile-pair-v196",
+        "main-candidate-72-base-Os-gcc-packed-record-byte-position-v48d",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-di-roots-v199",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-mixed-pair-v195",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-mixed-pair-words-v195",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-param-pair-v196",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-sf-param-v197",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-sf-v197",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-sf-volatile-v197",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-volatile-pair-v196",
+        "main-candidate-72-pdp6-Os-gcc-packed-record-byte-position-v48d",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-di-roots-v199",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-mixed-pair-v195",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-mixed-pair-words-v195",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-param-pair-v196",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-sf-param-v197",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-sf-v197",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-sf-volatile-v197",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-volatile-pair-v196"
+      ],
+      "counts": {
+        "EXACT": 672,
+        "PASS": 36,
+        "REUSED": 316
+      },
+      "delta_words_ticks_stack": [
+        -428,
+        -465404672,
+        0
+      ],
+      "rank_gaps": {
+        "O1": 0,
+        "O2": 4498874340,
+        "Os": 172
+      },
+      "ranks": {
+        "O1_win": 256,
+        "O2_loss": 147,
+        "O2_tie": 12,
+        "O2_win": 97,
+        "Os_loss": 15,
+        "Os_tie": 32,
+        "Os_win": 209
+      },
+      "reference_report": {
+        "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/legacy-v1830/report.json",
+        "sha256": "9f46be29f39754dda4fef7dcbe0d900cca310d4e3411b9a80a11709320e826f4"
+      },
+      "report": {
+        "path": "/home/theseus/tmp/gcc-os-pre-cfg-v1854.VkzGRErR/matrix-v1857/report.json",
+        "sha256": "b531b94bd8937b7c8ee0916f4d4ce6724be5a154f9457a7069ccc9e92b03d6e7"
+      }
+    },
+    "nofold": {
+      "absolute_losses": 0,
+      "changed_cells": [
+        "main-candidate-71-base-Os-gcc-packed-record-byte-position-v48d",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-di-roots-v199",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-mixed-pair-v195",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-mixed-pair-words-v195",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-param-pair-v196",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-sf-param-v197",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-sf-v197",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-sf-volatile-v197",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-volatile-pair-v196",
+        "main-candidate-71-pdp6-Os-gcc-packed-record-byte-position-v48d",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-di-roots-v199",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-mixed-pair-v195",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-mixed-pair-words-v195",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-param-pair-v196",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-sf-param-v197",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-sf-v197",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-sf-volatile-v197",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-volatile-pair-v196",
+        "main-candidate-72-base-Os-gcc-packed-record-byte-position-v48d",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-di-roots-v199",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-mixed-pair-v195",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-mixed-pair-words-v195",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-param-pair-v196",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-sf-param-v197",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-sf-v197",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-sf-volatile-v197",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-volatile-pair-v196",
+        "main-candidate-72-pdp6-Os-gcc-packed-record-byte-position-v48d",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-di-roots-v199",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-mixed-pair-v195",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-mixed-pair-words-v195",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-param-pair-v196",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-sf-param-v197",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-sf-v197",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-sf-volatile-v197",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-volatile-pair-v196"
+      ],
+      "counts": {
+        "EXACT": 672,
+        "REUSED": 352
+      },
+      "delta_words_ticks_stack": [
+        -428,
+        -465407598,
+        0
+      ],
+      "rank_gaps": {
+        "O1": 0,
+        "O2": 4500136451,
+        "Os": 164
+      },
+      "ranks": {
+        "O1_win": 256,
+        "O2_loss": 147,
+        "O2_tie": 12,
+        "O2_win": 97,
+        "Os_loss": 15,
+        "Os_tie": 32,
+        "Os_win": 209
+      },
+      "reference_report": {
+        "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/matrix-v1829/report.json",
+        "sha256": "6075b0886d831756dff7517228c1a5207aade10a338512c5638cacc6c38253cd"
+      },
+      "report": {
+        "path": "/home/theseus/tmp/gcc-os-pre-cfg-v1854.VkzGRErR/matrix-v1856/report.json",
+        "sha256": "23c010de40105d0d055771eb75b869fdd300d7dbf1436c1f9d551212ad4cc2c1"
+      }
+    }
+  },
+  "limits": [
+    "No universal allocation or profitability proof. Two-elimination threshold remains a conservative policy, not an exact size estimator.",
+    "No fresh physical observer or KCC execution in this increment; prior G evidence retained by assembly identity. KCC comparison not independently rerun.",
+    "Separate UNSPEC minimum size price experiment has no effect on 33 focused objects by word count; not included in candidate.",
+    "Clean release, source integration, focused physical rebind for changed H objects and remaining relative deficits open."
+  ],
+  "parent": {
+    "path": "manifests/PDP6-GCC-PHASE-H-O2-STACK-PRESSURE-20261211-V1835.json",
+    "sha256": "562e4ac827b6b0a09c382fcccec914c1a3f0af791cb6e530c5590e5b79644a8d"
+  },
+  "patch": {
+    "path": "/home/theseus/tmp/gcc-os-pre-cfg-v1854.VkzGRErR/supplemental-pre-v1854.patch",
+    "sha256": "f8a11cd7f741bec2a2bf2934b60904826860d9dc8ddcfc99d13a0f54a74daa0b"
+  },
+  "policy": [
+    "Retain original classic GCSE and hoisting; add one supplemental PRE pass only at local Type 166 size optimization.",
+    "Reject expressions requiring edge insertions. Require at least two redundant occurrences. Reject call-spanning reaching intervals by actual predecessor traversal; use existing PRE dataflow and legality checks.",
+    "One worklist, first and last call CUID arrays, two bitmaps. No separate liveness matrix.",
+    "Absolute words, model ticks and stack gates unchanged; relative Os rank work first."
+  ],
+  "reports": {
+    "call_only_v1853": {
+      "path": "/home/theseus/tmp/gcc-os-pre-select-v1851.kAX8PlE2/matrix-v1853/report.json",
+      "sha256": "f235315a76b1cf0c1c95b767dc24124d798dc0849a6b824b2ad23a49badbd83a"
+    },
+    "cfg_and_price_v1854": {
+      "path": "/home/theseus/tmp/gcc-os-pre-cfg-v1854.VkzGRErR/report-v1854.json",
+      "sha256": "0f7e634325cd69ce901e6d4c8c33193a0a396c677af61ff011d11940018f7049"
+    },
+    "cfg_os_v1855": {
+      "path": "/home/theseus/tmp/gcc-os-pre-cfg-v1854.VkzGRErR/matrix-v1855/report.json",
+      "sha256": "48ed33b3cf66f5782158bbd5f70aa224e6812b787c1169f2f4830281721b5b78"
+    },
+    "focused_v1851": {
+      "path": "/home/theseus/tmp/gcc-os-pre-select-v1851.kAX8PlE2/report-v1851.json",
+      "sha256": "90ab857b3fefc48e64732a77e78530a9076d981cfd3b0eba6fa5a47553805fed"
+    },
+    "linear_v1852": {
+      "path": "/home/theseus/tmp/gcc-os-pre-select-v1851.kAX8PlE2/matrix-v1852/report.json",
+      "sha256": "63d2aa96c8b909c62f9c89e3f0f81e029326c411534a19bd33efc9b5018e5648"
+    }
+  },
+  "schema": "gcc-phase-h-os-supplemental-pre-v1860",
+  "source": {
+    "path": "/home/theseus/tmp/gcc-os-pre-cfg-v1854.VkzGRErR/cfg/gcse.c",
+    "sha256": "bc792cf8023c602dd3052ac4baf8abef7e911e6315f5771b92292f9c0c19b16f"
+  },
+  "status": "Private scoped candidate; H1024 both DAS modes and G462 assembly identity passed; no production promotion"
+}

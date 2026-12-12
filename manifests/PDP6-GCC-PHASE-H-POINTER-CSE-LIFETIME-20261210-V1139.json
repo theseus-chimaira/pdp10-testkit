@@ -1,0 +1,2459 @@
+{
+  "baseline": {
+    "path": "/home/theseus/tmp/gcc-kcc-residual-20261210-v1117.wrKyog/matrix-v1120/report.json",
+    "sha256": "aafd4e0f34f11b74704f45d69a532df53de11941911f930f08ddf504bb246b93"
+  },
+  "baseline_manifest": {
+    "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-CARRIER-REUSE-20261210-V1122.json",
+    "sha256": "4d8ecb2363cfaa0e1897b45ada698b9efaca97384aacecfa52b911acac02e34e"
+  },
+  "extra": {
+    "path": "/home/theseus/tmp/gcc-kcc-regalloc-v1128.mLEU1q/extra-v1137/results.jsonl",
+    "sha256": "aa06f432bf01852dbb3365dd4a10952bd045ea48061841da466d6fb8d880d387"
+  },
+  "extra_delta": {
+    "path": "/home/theseus/tmp/gcc-kcc-regalloc-v1128.mLEU1q/extra-delta-v1138/report.json",
+    "sha256": "dab953a49e425d6ad5be1a8b925098d817166eb10212046b1ac77ff3a0d494b8"
+  },
+  "installed_unchanged": true,
+  "inventory": {
+    "path": "/home/theseus/tmp/gcc-kcc-regalloc-v1128.mLEU1q/inventory-v1139.json",
+    "sha256": "bd396503e524a178fc6e18f7c34a560964d82ae9c0c1859a8377ef6593179823"
+  },
+  "inventory_script": {
+    "path": "/home/theseus/tmp/gcc-kcc-regalloc-v1128.mLEU1q/audit-kcc-asm-v1139.py",
+    "sha256": "d9d983d2cea562d67098d095d19b5505dab3d8524da3e8ac5ccbd037327bbf8c"
+  },
+  "inventory_summary": {
+    "cells": 80,
+    "equal": 16,
+    "gcc_shorter": 746,
+    "kcc_shorter": 52,
+    "label_pairs": 814
+  },
+  "limitations": [
+    "V1134 H1024 no-fold 12 fresh AAP/SIMH guest objects, all others identical vs V1119. Extra G462 objects identical to V1112 (440 asm exact,22 text-only differences). V1136 existing selector wrap oracle 12160 PASS; not proof that all new equivalence notes are exercised at wrap.",
+    "V1132 fixes stack regression but retains absolute size/time regressions. V1134 combines conservative expiry with REG_EQUAL notes; separate trial without expiry not yet performed.",
+    "Clean build, legacy DAS, remaining boundary/observer/smoke and production qualification pending. No promotion."
+  ],
+  "parent": {
+    "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-PURE-POINTER-SPLIT-20261210-V1127.json",
+    "sha256": "7664b21a9ddeb852810ca0698d6baf22b69afffd31831cdaa43f95dbfaefcb7f"
+  },
+  "primary_rtl": {
+    "1119": {
+      "path": "/home/theseus/tmp/gcc-kcc-regalloc-v1128.mLEU1q/rtl-v1119/oracle.c.22.greg",
+      "sha256": "c95909ce459ee6392b344f3ebd96a7a8b4707c04a503305dbfe69411b8c0317f"
+    },
+    "1125": {
+      "path": "/home/theseus/tmp/gcc-kcc-regalloc-v1128.mLEU1q/rtl-v1125/oracle.c.22.greg",
+      "sha256": "ea154338ce124797dea1a277f3ec7e8968714d9573504dca40928bfabd764be1"
+    },
+    "1132": {
+      "path": "/home/theseus/tmp/gcc-kcc-regalloc-v1128.mLEU1q/rtl-v1132/oracle.c.22.greg",
+      "sha256": "271d99d86d96cfc21699ac68813353a69429cbeb3dff676b445611230238785c"
+    },
+    "1134": {
+      "path": "/home/theseus/tmp/gcc-kcc-regalloc-v1128.mLEU1q/rtl-v1134/oracle.c.22.greg",
+      "sha256": "5352bc815c9138b286233247afb8d52ebe1d7abff4ac3ac09ae69adb8067ad02"
+    }
+  },
+  "schema": "gcc-pdp6-phase-h-pointer-cse-lifetime-v1139",
+  "trials": {
+    "1128": {
+      "absolute_regressions_vs_v1119": 0,
+      "assembly_differences_vs_own_reference": 0,
+      "changed_vs_v1119": 0,
+      "changes": [],
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-kcc-regalloc-v1128.mLEU1q/compiler-v1128/cc1",
+        "sha256": "912fe335335b1253e4311cae8feaf411e3eaff476364d9b52fc853f01807ba42"
+      },
+      "counts": {
+        "EXACT": 616,
+        "REUSED": 408
+      },
+      "delta_vs_v1119": {
+        "stack": 0,
+        "ticks": 0,
+        "words": 0
+      },
+      "disposition": "no_effect",
+      "matrix": {
+        "path": "/home/theseus/tmp/gcc-kcc-regalloc-v1128.mLEU1q/matrix-v1130/report.json",
+        "sha256": "cd4fde429a658b01a4bf003b5cc36d2f89c384fd19c61b72808612fe755a0a26"
+      },
+      "object_differences_vs_own_reference": 0,
+      "own_reference": "V1119",
+      "patch_relative_to_v1119": {
+        "path": "/home/theseus/tmp/gcc-kcc-regalloc-v1128.mLEU1q/regalloc-v1128.patch",
+        "sha256": "7bc5253d4f6c5875daf2e60aba25f0c517a85f1deefe28c7659afa02a076e60e"
+      },
+      "regression_counts": {
+        "stack": 0,
+        "ticks": 0,
+        "words": 0
+      },
+      "regressions": []
+    },
+    "1129": {
+      "absolute_regressions_vs_v1119": 66,
+      "assembly_differences_vs_own_reference": 0,
+      "changed_vs_v1119": 120,
+      "changes": [
+        {
+          "cell": "main-71-base-O2-pdp10-packed-unaligned-complex-v1",
+          "stack": 0,
+          "ticks": 4795,
+          "words": 1
+        },
+        {
+          "cell": "main-71-base-Os-pdp10-packed-unaligned-complex-v1",
+          "stack": 0,
+          "ticks": 4775,
+          "words": 1
+        },
+        {
+          "cell": "main-71-pdp6-O2-pdp10-packed-unaligned-complex-v1",
+          "stack": 0,
+          "ticks": 4795,
+          "words": 1
+        },
+        {
+          "cell": "main-71-pdp6-Os-pdp10-packed-unaligned-complex-v1",
+          "stack": 0,
+          "ticks": 4775,
+          "words": 1
+        },
+        {
+          "cell": "main-72-base-O2-pdp10-packed-unaligned-complex-v1",
+          "stack": 0,
+          "ticks": 4795,
+          "words": 1
+        },
+        {
+          "cell": "main-72-base-Os-pdp10-packed-unaligned-complex-v1",
+          "stack": 0,
+          "ticks": 4775,
+          "words": 1
+        },
+        {
+          "cell": "main-72-pdp6-O2-pdp10-packed-unaligned-complex-v1",
+          "stack": 0,
+          "ticks": 4795,
+          "words": 1
+        },
+        {
+          "cell": "main-72-pdp6-Os-pdp10-packed-unaligned-complex-v1",
+          "stack": 0,
+          "ticks": 4775,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-base-O1-gcc-packed-complex-words-v1",
+          "stack": 0,
+          "ticks": 0,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-base-O1-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": 8043,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-base-O1-gcc-packed-qi-array-v1",
+          "stack": 0,
+          "ticks": 45740,
+          "words": 3
+        },
+        {
+          "cell": "main-candidate-71-base-O1-gcc-packed-record-byte-position-v48d",
+          "stack": 2,
+          "ticks": -223636,
+          "words": -14
+        },
+        {
+          "cell": "main-candidate-71-base-O1-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 337140,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-base-O1-gcc-pdp6-packed-sf-param-v197",
+          "stack": 0,
+          "ticks": 0,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-base-O1-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9667,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-complex-words-v1",
+          "stack": 0,
+          "ticks": 32731,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": -8284,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-qi-array-v1",
+          "stack": 0,
+          "ticks": -3958,
+          "words": -2
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-record-byte-position-v48d",
+          "stack": 1,
+          "ticks": -663190,
+          "words": -32
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 333090,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": 18800,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-pair-embedded-v204",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-sf-param-v197",
+          "stack": 0,
+          "ticks": 0,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-base-O2-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9547,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-packed-complex-words-v1",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": -21664,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-packed-qi-array-v1",
+          "stack": 0,
+          "ticks": -3638,
+          "words": -2
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-packed-record-byte-position-v48d",
+          "stack": 1,
+          "ticks": -603335,
+          "words": -29
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 256908,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": 18800,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-pair-embedded-v204",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-pair-parameter-v204",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-sf-param-v197",
+          "stack": 0,
+          "ticks": -101025,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-sf-v197",
+          "stack": 0,
+          "ticks": 0,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-base-Os-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9717,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-packed-complex-words-v1",
+          "stack": 0,
+          "ticks": 0,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": 8043,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-packed-qi-array-v1",
+          "stack": 0,
+          "ticks": 45740,
+          "words": 3
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-packed-record-byte-position-v48d",
+          "stack": 2,
+          "ticks": -223636,
+          "words": -14
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 346060,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-packed-sf-param-v197",
+          "stack": 0,
+          "ticks": 0,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9667,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-complex-words-v1",
+          "stack": 0,
+          "ticks": 32731,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": -8284,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-qi-array-v1",
+          "stack": 0,
+          "ticks": -3958,
+          "words": -2
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-record-byte-position-v48d",
+          "stack": 1,
+          "ticks": -663190,
+          "words": -32
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 328370,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-di-roots-v199",
+          "stack": -1,
+          "ticks": -79826,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-embedded-v204",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+          "stack": 0,
+          "ticks": -84045,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9547,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-packed-complex-words-v1",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": -21664,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-packed-qi-array-v1",
+          "stack": 0,
+          "ticks": -3638,
+          "words": -2
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-packed-record-byte-position-v48d",
+          "stack": 1,
+          "ticks": -603335,
+          "words": -29
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 256908,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": 18800,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-pair-embedded-v204",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-pair-parameter-v204",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-sf-param-v197",
+          "stack": 0,
+          "ticks": -101025,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-sf-v197",
+          "stack": 0,
+          "ticks": 0,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9717,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-packed-complex-words-v1",
+          "stack": 0,
+          "ticks": 0,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": 8043,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-packed-qi-array-v1",
+          "stack": 0,
+          "ticks": 45740,
+          "words": 3
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-packed-record-byte-position-v48d",
+          "stack": 2,
+          "ticks": -223636,
+          "words": -14
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 337140,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-pdp6-packed-sf-param-v197",
+          "stack": 0,
+          "ticks": 0,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-base-O1-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9667,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-complex-words-v1",
+          "stack": 0,
+          "ticks": 32731,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": -8284,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-qi-array-v1",
+          "stack": 0,
+          "ticks": -3958,
+          "words": -2
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-record-byte-position-v48d",
+          "stack": 1,
+          "ticks": -663190,
+          "words": -32
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 333090,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": 18800,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-pair-embedded-v204",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-sf-param-v197",
+          "stack": 0,
+          "ticks": 0,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-base-O2-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9547,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-packed-complex-words-v1",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": -21664,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-packed-qi-array-v1",
+          "stack": 0,
+          "ticks": -3638,
+          "words": -2
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-packed-record-byte-position-v48d",
+          "stack": 1,
+          "ticks": -603335,
+          "words": -29
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 256908,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": 18800,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-pair-embedded-v204",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-pair-parameter-v204",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-sf-param-v197",
+          "stack": 0,
+          "ticks": -101025,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-sf-v197",
+          "stack": 0,
+          "ticks": 0,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-base-Os-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9717,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-packed-complex-words-v1",
+          "stack": 0,
+          "ticks": 0,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": 8043,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-packed-qi-array-v1",
+          "stack": 0,
+          "ticks": 45740,
+          "words": 3
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-packed-record-byte-position-v48d",
+          "stack": 2,
+          "ticks": -223636,
+          "words": -14
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 346060,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-pdp6-packed-sf-param-v197",
+          "stack": 0,
+          "ticks": 0,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9667,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-complex-words-v1",
+          "stack": 0,
+          "ticks": 32731,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": -8284,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-qi-array-v1",
+          "stack": 0,
+          "ticks": -3958,
+          "words": -2
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-record-byte-position-v48d",
+          "stack": 1,
+          "ticks": -663190,
+          "words": -32
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 328370,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-di-roots-v199",
+          "stack": -1,
+          "ticks": -80056,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-embedded-v204",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+          "stack": 0,
+          "ticks": -84045,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9547,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-packed-complex-words-v1",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": -21664,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-packed-qi-array-v1",
+          "stack": 0,
+          "ticks": -3638,
+          "words": -2
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-packed-record-byte-position-v48d",
+          "stack": 1,
+          "ticks": -603335,
+          "words": -29
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 256908,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": 18800,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-pair-embedded-v204",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-pair-parameter-v204",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-sf-param-v197",
+          "stack": 0,
+          "ticks": -101025,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-sf-v197",
+          "stack": 0,
+          "ticks": 0,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9717,
+          "words": 1
+        }
+      ],
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-kcc-regalloc-v1128.mLEU1q/compiler-v1129/cc1",
+        "sha256": "df9902a84d7eb74f4462e244718b2310ae80aaeda71359fc77dfd994a5c1c9f8"
+      },
+      "counts": {
+        "EXACT": 580,
+        "REUSED": 444
+      },
+      "delta_vs_v1119": {
+        "stack": 14,
+        "ticks": -2601060,
+        "words": -252
+      },
+      "disposition": "no_effect_vs_v1125",
+      "matrix": {
+        "path": "/home/theseus/tmp/gcc-kcc-regalloc-v1128.mLEU1q/matrix-v1131/report.json",
+        "sha256": "755fa08bbbe325afb76f5c6fd402f95674841d0fbcb64b975ae277d50fc994e1"
+      },
+      "object_differences_vs_own_reference": 0,
+      "own_reference": "V1125",
+      "patch_relative_to_v1119": {
+        "path": "/home/theseus/tmp/gcc-kcc-regalloc-v1128.mLEU1q/regalloc-v1129.patch",
+        "sha256": "7086d12f5b29e9efa96c7702142555db44c47714a6c860107dfbf5d68d35ada1"
+      },
+      "regression_counts": {
+        "stack": 12,
+        "ticks": 50,
+        "words": 48
+      },
+      "regressions": [
+        {
+          "cell": "main-71-base-O2-pdp10-packed-unaligned-complex-v1",
+          "stack": 0,
+          "ticks": 4795,
+          "words": 1
+        },
+        {
+          "cell": "main-71-base-Os-pdp10-packed-unaligned-complex-v1",
+          "stack": 0,
+          "ticks": 4775,
+          "words": 1
+        },
+        {
+          "cell": "main-71-pdp6-O2-pdp10-packed-unaligned-complex-v1",
+          "stack": 0,
+          "ticks": 4795,
+          "words": 1
+        },
+        {
+          "cell": "main-71-pdp6-Os-pdp10-packed-unaligned-complex-v1",
+          "stack": 0,
+          "ticks": 4775,
+          "words": 1
+        },
+        {
+          "cell": "main-72-base-O2-pdp10-packed-unaligned-complex-v1",
+          "stack": 0,
+          "ticks": 4795,
+          "words": 1
+        },
+        {
+          "cell": "main-72-base-Os-pdp10-packed-unaligned-complex-v1",
+          "stack": 0,
+          "ticks": 4775,
+          "words": 1
+        },
+        {
+          "cell": "main-72-pdp6-O2-pdp10-packed-unaligned-complex-v1",
+          "stack": 0,
+          "ticks": 4795,
+          "words": 1
+        },
+        {
+          "cell": "main-72-pdp6-Os-pdp10-packed-unaligned-complex-v1",
+          "stack": 0,
+          "ticks": 4775,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-base-O1-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": 8043,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-base-O1-gcc-packed-qi-array-v1",
+          "stack": 0,
+          "ticks": 45740,
+          "words": 3
+        },
+        {
+          "cell": "main-candidate-71-base-O1-gcc-packed-record-byte-position-v48d",
+          "stack": 2,
+          "ticks": -223636,
+          "words": -14
+        },
+        {
+          "cell": "main-candidate-71-base-O1-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 337140,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-base-O1-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9667,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-complex-words-v1",
+          "stack": 0,
+          "ticks": 32731,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": -8284,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-record-byte-position-v48d",
+          "stack": 1,
+          "ticks": -663190,
+          "words": -32
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 333090,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": 18800,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-base-O2-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9547,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-packed-record-byte-position-v48d",
+          "stack": 1,
+          "ticks": -603335,
+          "words": -29
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 256908,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": 18800,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-base-Os-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9717,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": 8043,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-packed-qi-array-v1",
+          "stack": 0,
+          "ticks": 45740,
+          "words": 3
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-packed-record-byte-position-v48d",
+          "stack": 2,
+          "ticks": -223636,
+          "words": -14
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 346060,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9667,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-complex-words-v1",
+          "stack": 0,
+          "ticks": 32731,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": -8284,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-record-byte-position-v48d",
+          "stack": 1,
+          "ticks": -663190,
+          "words": -32
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 328370,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9547,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-packed-record-byte-position-v48d",
+          "stack": 1,
+          "ticks": -603335,
+          "words": -29
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 256908,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": 18800,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9717,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": 8043,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-packed-qi-array-v1",
+          "stack": 0,
+          "ticks": 45740,
+          "words": 3
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-packed-record-byte-position-v48d",
+          "stack": 2,
+          "ticks": -223636,
+          "words": -14
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 337140,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-base-O1-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9667,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-complex-words-v1",
+          "stack": 0,
+          "ticks": 32731,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": -8284,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-record-byte-position-v48d",
+          "stack": 1,
+          "ticks": -663190,
+          "words": -32
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 333090,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": 18800,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-base-O2-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9547,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-packed-record-byte-position-v48d",
+          "stack": 1,
+          "ticks": -603335,
+          "words": -29
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 256908,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": 18800,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-base-Os-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9717,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": 8043,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-packed-qi-array-v1",
+          "stack": 0,
+          "ticks": 45740,
+          "words": 3
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-packed-record-byte-position-v48d",
+          "stack": 2,
+          "ticks": -223636,
+          "words": -14
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 346060,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9667,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-complex-words-v1",
+          "stack": 0,
+          "ticks": 32731,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": -8284,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-record-byte-position-v48d",
+          "stack": 1,
+          "ticks": -663190,
+          "words": -32
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 328370,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9547,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-packed-record-byte-position-v48d",
+          "stack": 1,
+          "ticks": -603335,
+          "words": -29
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 256908,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": 18800,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9717,
+          "words": 1
+        }
+      ]
+    },
+    "1132": {
+      "absolute_regressions_vs_v1119": 54,
+      "assembly_differences_vs_own_reference": 120,
+      "changed_vs_v1119": 120,
+      "changes": [
+        {
+          "cell": "main-71-base-O2-pdp10-packed-unaligned-complex-v1",
+          "stack": 0,
+          "ticks": 4795,
+          "words": 1
+        },
+        {
+          "cell": "main-71-base-Os-pdp10-packed-unaligned-complex-v1",
+          "stack": 0,
+          "ticks": 4775,
+          "words": 1
+        },
+        {
+          "cell": "main-71-pdp6-O2-pdp10-packed-unaligned-complex-v1",
+          "stack": 0,
+          "ticks": 4795,
+          "words": 1
+        },
+        {
+          "cell": "main-71-pdp6-Os-pdp10-packed-unaligned-complex-v1",
+          "stack": 0,
+          "ticks": 4775,
+          "words": 1
+        },
+        {
+          "cell": "main-72-base-O2-pdp10-packed-unaligned-complex-v1",
+          "stack": 0,
+          "ticks": 4795,
+          "words": 1
+        },
+        {
+          "cell": "main-72-base-Os-pdp10-packed-unaligned-complex-v1",
+          "stack": 0,
+          "ticks": 4775,
+          "words": 1
+        },
+        {
+          "cell": "main-72-pdp6-O2-pdp10-packed-unaligned-complex-v1",
+          "stack": 0,
+          "ticks": 4795,
+          "words": 1
+        },
+        {
+          "cell": "main-72-pdp6-Os-pdp10-packed-unaligned-complex-v1",
+          "stack": 0,
+          "ticks": 4775,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-base-O1-gcc-packed-complex-words-v1",
+          "stack": 0,
+          "ticks": 0,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-base-O1-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": 8043,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-base-O1-gcc-packed-qi-array-v1",
+          "stack": 0,
+          "ticks": 45740,
+          "words": 3
+        },
+        {
+          "cell": "main-candidate-71-base-O1-gcc-packed-record-byte-position-v48d",
+          "stack": -1,
+          "ticks": -212276,
+          "words": -8
+        },
+        {
+          "cell": "main-candidate-71-base-O1-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 337140,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-base-O1-gcc-pdp6-packed-sf-param-v197",
+          "stack": 0,
+          "ticks": 0,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-base-O1-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9667,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-complex-words-v1",
+          "stack": 0,
+          "ticks": 32731,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": -8284,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-qi-array-v1",
+          "stack": 0,
+          "ticks": -3958,
+          "words": -2
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-record-byte-position-v48d",
+          "stack": -2,
+          "ticks": -435192,
+          "words": -17
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 333090,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": 18800,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-pair-embedded-v204",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-sf-param-v197",
+          "stack": 0,
+          "ticks": 0,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-base-O2-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9547,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-packed-complex-words-v1",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": -21664,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-packed-qi-array-v1",
+          "stack": 0,
+          "ticks": -3638,
+          "words": -2
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-packed-record-byte-position-v48d",
+          "stack": -2,
+          "ticks": -365882,
+          "words": -14
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 256908,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": 18800,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-pair-embedded-v204",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-pair-parameter-v204",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-sf-param-v197",
+          "stack": 0,
+          "ticks": -101025,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-sf-v197",
+          "stack": 0,
+          "ticks": 0,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-base-Os-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9717,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-packed-complex-words-v1",
+          "stack": 0,
+          "ticks": 0,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": 8043,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-packed-qi-array-v1",
+          "stack": 0,
+          "ticks": 45740,
+          "words": 3
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-packed-record-byte-position-v48d",
+          "stack": -1,
+          "ticks": -212276,
+          "words": -8
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 346060,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-packed-sf-param-v197",
+          "stack": 0,
+          "ticks": 0,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9667,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-complex-words-v1",
+          "stack": 0,
+          "ticks": 32731,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": -8284,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-qi-array-v1",
+          "stack": 0,
+          "ticks": -3958,
+          "words": -2
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-record-byte-position-v48d",
+          "stack": -2,
+          "ticks": -435192,
+          "words": -17
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 328370,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-di-roots-v199",
+          "stack": -1,
+          "ticks": -79826,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-embedded-v204",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+          "stack": 0,
+          "ticks": -84045,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9547,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-packed-complex-words-v1",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": -21664,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-packed-qi-array-v1",
+          "stack": 0,
+          "ticks": -3638,
+          "words": -2
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-packed-record-byte-position-v48d",
+          "stack": -2,
+          "ticks": -365882,
+          "words": -14
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 256908,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": 18800,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-pair-embedded-v204",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-pair-parameter-v204",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-sf-param-v197",
+          "stack": 0,
+          "ticks": -101025,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-sf-v197",
+          "stack": 0,
+          "ticks": 0,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9717,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-packed-complex-words-v1",
+          "stack": 0,
+          "ticks": 0,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": 8043,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-packed-qi-array-v1",
+          "stack": 0,
+          "ticks": 45740,
+          "words": 3
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-packed-record-byte-position-v48d",
+          "stack": -1,
+          "ticks": -212276,
+          "words": -8
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 337140,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-pdp6-packed-sf-param-v197",
+          "stack": 0,
+          "ticks": 0,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-base-O1-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9667,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-complex-words-v1",
+          "stack": 0,
+          "ticks": 32731,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": -8284,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-qi-array-v1",
+          "stack": 0,
+          "ticks": -3958,
+          "words": -2
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-record-byte-position-v48d",
+          "stack": -2,
+          "ticks": -435192,
+          "words": -17
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 333090,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": 18800,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-pair-embedded-v204",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-sf-param-v197",
+          "stack": 0,
+          "ticks": 0,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-base-O2-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9547,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-packed-complex-words-v1",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": -21664,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-packed-qi-array-v1",
+          "stack": 0,
+          "ticks": -3638,
+          "words": -2
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-packed-record-byte-position-v48d",
+          "stack": -2,
+          "ticks": -365882,
+          "words": -14
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 256908,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": 18800,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-pair-embedded-v204",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-pair-parameter-v204",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-sf-param-v197",
+          "stack": 0,
+          "ticks": -101025,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-sf-v197",
+          "stack": 0,
+          "ticks": 0,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-base-Os-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9717,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-packed-complex-words-v1",
+          "stack": 0,
+          "ticks": 0,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": 8043,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-packed-qi-array-v1",
+          "stack": 0,
+          "ticks": 45740,
+          "words": 3
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-packed-record-byte-position-v48d",
+          "stack": -1,
+          "ticks": -212276,
+          "words": -8
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 346060,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-pdp6-packed-sf-param-v197",
+          "stack": 0,
+          "ticks": 0,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9667,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-complex-words-v1",
+          "stack": 0,
+          "ticks": 32731,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": -8284,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-qi-array-v1",
+          "stack": 0,
+          "ticks": -3958,
+          "words": -2
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-record-byte-position-v48d",
+          "stack": -2,
+          "ticks": -435192,
+          "words": -17
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 328370,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-di-roots-v199",
+          "stack": -1,
+          "ticks": -80056,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-embedded-v204",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+          "stack": 0,
+          "ticks": -84045,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9547,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-packed-complex-words-v1",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": -21664,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-packed-qi-array-v1",
+          "stack": 0,
+          "ticks": -3638,
+          "words": -2
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-packed-record-byte-position-v48d",
+          "stack": -2,
+          "ticks": -365882,
+          "words": -14
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 256908,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": 18800,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-pair-embedded-v204",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-pair-parameter-v204",
+          "stack": 0,
+          "ticks": -4399,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-sf-param-v197",
+          "stack": 0,
+          "ticks": -101025,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-sf-v197",
+          "stack": 0,
+          "ticks": 0,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9717,
+          "words": 1
+        }
+      ],
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-kcc-regalloc-v1128.mLEU1q/compiler-v1132/cc1",
+        "sha256": "e72373a5c78e1658ed99e6f1869ff92d834ae7cae51e0d27394cc6f19754bdf3"
+      },
+      "counts": {
+        "EXACT": 580,
+        "PASS": 12,
+        "REUSED": 432
+      },
+      "delta_vs_v1119": {
+        "stack": -22,
+        "ticks": -693816,
+        "words": -108
+      },
+      "disposition": "rejected",
+      "matrix": {
+        "path": "/home/theseus/tmp/gcc-kcc-regalloc-v1128.mLEU1q/matrix-v1133/report.json",
+        "sha256": "88822ac39a2ea56a6656c5d68e951beec14ef30cfc180bba44f7c439cc8d605a"
+      },
+      "object_differences_vs_own_reference": 120,
+      "own_reference": "V1119",
+      "patch_relative_to_v1119": {
+        "path": "/home/theseus/tmp/gcc-kcc-regalloc-v1128.mLEU1q/regalloc-v1132.patch",
+        "sha256": "54328d0efadf650fca7e1ff844a1cb5de9f692e6671956f2cb6ee9d7551eb302"
+      },
+      "regression_counts": {
+        "stack": 0,
+        "ticks": 50,
+        "words": 48
+      },
+      "regressions": [
+        {
+          "cell": "main-71-base-O2-pdp10-packed-unaligned-complex-v1",
+          "stack": 0,
+          "ticks": 4795,
+          "words": 1
+        },
+        {
+          "cell": "main-71-base-Os-pdp10-packed-unaligned-complex-v1",
+          "stack": 0,
+          "ticks": 4775,
+          "words": 1
+        },
+        {
+          "cell": "main-71-pdp6-O2-pdp10-packed-unaligned-complex-v1",
+          "stack": 0,
+          "ticks": 4795,
+          "words": 1
+        },
+        {
+          "cell": "main-71-pdp6-Os-pdp10-packed-unaligned-complex-v1",
+          "stack": 0,
+          "ticks": 4775,
+          "words": 1
+        },
+        {
+          "cell": "main-72-base-O2-pdp10-packed-unaligned-complex-v1",
+          "stack": 0,
+          "ticks": 4795,
+          "words": 1
+        },
+        {
+          "cell": "main-72-base-Os-pdp10-packed-unaligned-complex-v1",
+          "stack": 0,
+          "ticks": 4775,
+          "words": 1
+        },
+        {
+          "cell": "main-72-pdp6-O2-pdp10-packed-unaligned-complex-v1",
+          "stack": 0,
+          "ticks": 4795,
+          "words": 1
+        },
+        {
+          "cell": "main-72-pdp6-Os-pdp10-packed-unaligned-complex-v1",
+          "stack": 0,
+          "ticks": 4775,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-base-O1-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": 8043,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-base-O1-gcc-packed-qi-array-v1",
+          "stack": 0,
+          "ticks": 45740,
+          "words": 3
+        },
+        {
+          "cell": "main-candidate-71-base-O1-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 337140,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-base-O1-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9667,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-complex-words-v1",
+          "stack": 0,
+          "ticks": 32731,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": -8284,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 333090,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": 18800,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-base-O2-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9547,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 256908,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": 18800,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-base-Os-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9717,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": 8043,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-packed-qi-array-v1",
+          "stack": 0,
+          "ticks": 45740,
+          "words": 3
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 346060,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9667,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-complex-words-v1",
+          "stack": 0,
+          "ticks": 32731,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": -8284,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 328370,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9547,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 256908,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": 18800,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9717,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": 8043,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-packed-qi-array-v1",
+          "stack": 0,
+          "ticks": 45740,
+          "words": 3
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 337140,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-base-O1-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9667,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-complex-words-v1",
+          "stack": 0,
+          "ticks": 32731,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": -8284,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 333090,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": 18800,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-base-O2-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9547,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 256908,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": 18800,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-base-Os-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9717,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": 8043,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-packed-qi-array-v1",
+          "stack": 0,
+          "ticks": 45740,
+          "words": 3
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 346060,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9667,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-complex-words-v1",
+          "stack": 0,
+          "ticks": 32731,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-mixed-align-v1",
+          "stack": 0,
+          "ticks": -8284,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 328370,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9547,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": 256908,
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": 18800,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-pdp10-packed-union-identifier-v1",
+          "stack": 0,
+          "ticks": 9717,
+          "words": 1
+        }
+      ]
+    },
+    "1134": {
+      "absolute_regressions_vs_v1119": 0,
+      "assembly_differences_vs_own_reference": 12,
+      "changed_vs_v1119": 12,
+      "changes": [
+        {
+          "cell": "main-candidate-71-base-O1-gcc-packed-record-byte-position-v48d",
+          "stack": 0,
+          "ticks": -133836,
+          "words": -6
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-record-byte-position-v48d",
+          "stack": -1,
+          "ticks": -397038,
+          "words": -17
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-packed-record-byte-position-v48d",
+          "stack": -1,
+          "ticks": -327728,
+          "words": -14
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-packed-record-byte-position-v48d",
+          "stack": 0,
+          "ticks": -133836,
+          "words": -6
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-record-byte-position-v48d",
+          "stack": -1,
+          "ticks": -397038,
+          "words": -17
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-packed-record-byte-position-v48d",
+          "stack": -1,
+          "ticks": -327728,
+          "words": -14
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-packed-record-byte-position-v48d",
+          "stack": 0,
+          "ticks": -133836,
+          "words": -6
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-record-byte-position-v48d",
+          "stack": -1,
+          "ticks": -397038,
+          "words": -17
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-packed-record-byte-position-v48d",
+          "stack": -1,
+          "ticks": -327728,
+          "words": -14
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-packed-record-byte-position-v48d",
+          "stack": 0,
+          "ticks": -133836,
+          "words": -6
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-record-byte-position-v48d",
+          "stack": -1,
+          "ticks": -397038,
+          "words": -17
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-packed-record-byte-position-v48d",
+          "stack": -1,
+          "ticks": -327728,
+          "words": -14
+        }
+      ],
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-kcc-regalloc-v1128.mLEU1q/compiler-v1134/cc1",
+        "sha256": "883a1b90ee9b5ec0776dcfb900e02affceb7200d2ff32c31d12b0dca449ef5c1"
+      },
+      "counts": {
+        "EXACT": 616,
+        "PASS": 12,
+        "REUSED": 396
+      },
+      "delta_vs_v1119": {
+        "stack": -8,
+        "ticks": -3434408,
+        "words": -148
+      },
+      "disposition": "private_candidate",
+      "matrix": {
+        "path": "/home/theseus/tmp/gcc-kcc-regalloc-v1128.mLEU1q/matrix-v1135/report.json",
+        "sha256": "eaee05417f722ffd6d64490ac23a0b3038cf01555271b016497e4d87a8156840"
+      },
+      "object_differences_vs_own_reference": 12,
+      "own_reference": "V1119",
+      "patch_relative_to_v1119": {
+        "path": "/home/theseus/tmp/gcc-kcc-regalloc-v1128.mLEU1q/regalloc-v1134.patch",
+        "sha256": "d29896331848dff86f5b6d801b1f2c280ff6d91a733a2e04b71aaaed9cc391df"
+      },
+      "regression_counts": {
+        "stack": 0,
+        "ticks": 0,
+        "words": 0
+      },
+      "regressions": []
+    }
+  },
+  "wrap": {
+    "path": "/home/theseus/tmp/gcc-kcc-regalloc-v1128.mLEU1q/wrap-v1136/report.json",
+    "sha256": "6c1a5a20ccdb9e06004a6c4e3133f20217c15c4dc6d614a1e7cfc7288331917e"
+  },
+  "wrap_fixture": {
+    "path": "/home/theseus/tmp/gcc-kcc-regalloc-v1128.mLEU1q/probe-v1111.c",
+    "sha256": "5afc78e408d93fdc69e35ae65afcee16cb7c1bd2c8a1eada8117f735671b2577"
+  },
+  "wrap_script": {
+    "path": "/home/theseus/git/pdp10-testkit/tools/test-native-selector-wrap-v1136.py",
+    "sha256": "22dd314f89d1ee1d70aacfc0a283708e1c2b2591301f5f2df3a7f9d07d08471f"
+  }
+}

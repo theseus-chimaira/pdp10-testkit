@@ -1,0 +1,251 @@
+{
+  "absolute_regressions": 8,
+  "baseline": {
+    "path": "/home/theseus/tmp/gcc-residual-carrier-v1248.2XXc09/matrix-v1250/report.json",
+    "sha256": "439dfa87b92ecaf6986f0aa92ab15a843d0f46fabc396f19cbc755132b811c08"
+  },
+  "changes": [
+    {
+      "cell": "main-candidate-71-base-O1-gcc-packed-record-byte-position-v48d",
+      "object_sha256": "f2e5b546107a7e58e4f3d521aedd317dda72712c0afbd476154e72c57b48f424",
+      "stack": 0,
+      "status": "PASS",
+      "ticks": -81692,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-71-base-O2-gcc-packed-record-byte-position-v48d",
+      "object_sha256": "70c0e173ab4ffac8f5baa9da6cf1ee5eb39f09b8d0f7d56d4e1203b706665dc9",
+      "stack": 2,
+      "status": "PASS",
+      "ticks": 142291,
+      "words": 4
+    },
+    {
+      "cell": "main-candidate-71-base-Os-gcc-packed-record-byte-position-v48d",
+      "object_sha256": "019168fc2a19937c8b6b7ef419209d6ab3b99e21a7e3a1b1e0716cd07c891b85",
+      "stack": 2,
+      "status": "PASS",
+      "ticks": 113766,
+      "words": 3
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-packed-record-byte-position-v48d",
+      "object_sha256": "f2e5b546107a7e58e4f3d521aedd317dda72712c0afbd476154e72c57b48f424",
+      "stack": 0,
+      "status": "PASS",
+      "ticks": -81692,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O2-gcc-packed-record-byte-position-v48d",
+      "object_sha256": "70c0e173ab4ffac8f5baa9da6cf1ee5eb39f09b8d0f7d56d4e1203b706665dc9",
+      "stack": 2,
+      "status": "PASS",
+      "ticks": 142291,
+      "words": 4
+    },
+    {
+      "cell": "main-candidate-71-pdp6-Os-gcc-packed-record-byte-position-v48d",
+      "object_sha256": "019168fc2a19937c8b6b7ef419209d6ab3b99e21a7e3a1b1e0716cd07c891b85",
+      "stack": 2,
+      "status": "PASS",
+      "ticks": 113766,
+      "words": 3
+    },
+    {
+      "cell": "main-candidate-72-base-O1-gcc-packed-record-byte-position-v48d",
+      "object_sha256": "f51d0f12da96840d0e19f140cec1fbf2e248dffb9b84d2ce6f78dc0caff4b1ea",
+      "stack": 0,
+      "status": "PASS",
+      "ticks": -81692,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-72-base-O2-gcc-packed-record-byte-position-v48d",
+      "object_sha256": "acfb5bb98c1833d1d581eb7b379eb6929adbca1b0406b7bba8e2ae58e6ee9479",
+      "stack": 2,
+      "status": "PASS",
+      "ticks": 142291,
+      "words": 4
+    },
+    {
+      "cell": "main-candidate-72-base-Os-gcc-packed-record-byte-position-v48d",
+      "object_sha256": "382c0accdfc24b68c10243c896cc8fe94c06faeb7b511c39aa765acb8c20f5e4",
+      "stack": 2,
+      "status": "PASS",
+      "ticks": 113766,
+      "words": 3
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O1-gcc-packed-record-byte-position-v48d",
+      "object_sha256": "f51d0f12da96840d0e19f140cec1fbf2e248dffb9b84d2ce6f78dc0caff4b1ea",
+      "stack": 0,
+      "status": "PASS",
+      "ticks": -81692,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O2-gcc-packed-record-byte-position-v48d",
+      "object_sha256": "acfb5bb98c1833d1d581eb7b379eb6929adbca1b0406b7bba8e2ae58e6ee9479",
+      "stack": 2,
+      "status": "PASS",
+      "ticks": 142291,
+      "words": 4
+    },
+    {
+      "cell": "main-candidate-72-pdp6-Os-gcc-packed-record-byte-position-v48d",
+      "object_sha256": "382c0accdfc24b68c10243c896cc8fe94c06faeb7b511c39aa765acb8c20f5e4",
+      "stack": 2,
+      "status": "PASS",
+      "ticks": 113766,
+      "words": 3
+    }
+  ],
+  "compiler": {
+    "path": "/home/theseus/tmp/gcc-cse-lifetime-v1254.WTE5dP/compiler-v1254/cc1",
+    "sha256": "436c7d0972549583cc4407ed4cc46bffa5334f7c800ad6015d5b2ac69e711218"
+  },
+  "counts": {
+    "EXACT": 548,
+    "PASS": 12,
+    "REUSED": 464
+  },
+  "delta": {
+    "stack": 16,
+    "ticks": 697460,
+    "words": 16
+  },
+  "installed_unchanged": true,
+  "limitations": [
+    "V1254 retains the three-step residual equivalence across block boundaries. CSE forwards the stored byte; O1 benefits but O2/Os retain additional values across branches and save two more ACs. Reject under existing absolute gates; no level-specific exception.",
+    "The O2 RTL has reg42 (full n+1), reg46 (truncated copy), and reg106 (zero-Y carrier) simultaneously live at block boundaries. A comparison between a full integer and its zero-extended lowpart is equivalent to an upper-bit-zero test, if the equivalence can be proved. This is a proposed next experiment, not implemented or qualified.",
+    "No G462 or boundary replay for rejected V1254. Retained V1249 qualification unchanged."
+  ],
+  "matrix": {
+    "path": "/home/theseus/tmp/gcc-cse-lifetime-v1254.WTE5dP/matrix-v1255/report.json",
+    "sha256": "e7e6712b5ffcbff6bbb84404abe632b2806e4b8dfae030812f9d32192bea1708"
+  },
+  "parent": {
+    "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-CARRIER-HRR-20261210-V1253.json",
+    "sha256": "e0adcd8d8d89d52c9a91d939284bc2c75d629538ac4bdc4bc11a57bc9da54750"
+  },
+  "patch_relative_to_v1249": {
+    "path": "/home/theseus/tmp/gcc-cse-lifetime-v1254.WTE5dP/cse-lifetime-v1254.patch",
+    "sha256": "c990f1fa956150f8a3ed1378056339daf0772ff1e36f663704dba001c6a49047"
+  },
+  "regressions": [
+    {
+      "cell": "main-candidate-71-base-O2-gcc-packed-record-byte-position-v48d",
+      "object_sha256": "70c0e173ab4ffac8f5baa9da6cf1ee5eb39f09b8d0f7d56d4e1203b706665dc9",
+      "stack": 2,
+      "status": "PASS",
+      "ticks": 142291,
+      "words": 4
+    },
+    {
+      "cell": "main-candidate-71-base-Os-gcc-packed-record-byte-position-v48d",
+      "object_sha256": "019168fc2a19937c8b6b7ef419209d6ab3b99e21a7e3a1b1e0716cd07c891b85",
+      "stack": 2,
+      "status": "PASS",
+      "ticks": 113766,
+      "words": 3
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O2-gcc-packed-record-byte-position-v48d",
+      "object_sha256": "70c0e173ab4ffac8f5baa9da6cf1ee5eb39f09b8d0f7d56d4e1203b706665dc9",
+      "stack": 2,
+      "status": "PASS",
+      "ticks": 142291,
+      "words": 4
+    },
+    {
+      "cell": "main-candidate-71-pdp6-Os-gcc-packed-record-byte-position-v48d",
+      "object_sha256": "019168fc2a19937c8b6b7ef419209d6ab3b99e21a7e3a1b1e0716cd07c891b85",
+      "stack": 2,
+      "status": "PASS",
+      "ticks": 113766,
+      "words": 3
+    },
+    {
+      "cell": "main-candidate-72-base-O2-gcc-packed-record-byte-position-v48d",
+      "object_sha256": "acfb5bb98c1833d1d581eb7b379eb6929adbca1b0406b7bba8e2ae58e6ee9479",
+      "stack": 2,
+      "status": "PASS",
+      "ticks": 142291,
+      "words": 4
+    },
+    {
+      "cell": "main-candidate-72-base-Os-gcc-packed-record-byte-position-v48d",
+      "object_sha256": "382c0accdfc24b68c10243c896cc8fe94c06faeb7b511c39aa765acb8c20f5e4",
+      "stack": 2,
+      "status": "PASS",
+      "ticks": 113766,
+      "words": 3
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O2-gcc-packed-record-byte-position-v48d",
+      "object_sha256": "acfb5bb98c1833d1d581eb7b379eb6929adbca1b0406b7bba8e2ae58e6ee9479",
+      "stack": 2,
+      "status": "PASS",
+      "ticks": 142291,
+      "words": 4
+    },
+    {
+      "cell": "main-candidate-72-pdp6-Os-gcc-packed-record-byte-position-v48d",
+      "object_sha256": "382c0accdfc24b68c10243c896cc8fe94c06faeb7b511c39aa765acb8c20f5e4",
+      "stack": 2,
+      "status": "PASS",
+      "ticks": 113766,
+      "words": 3
+    }
+  ],
+  "retained_candidate": 1249,
+  "rtl": {
+    "1249": {
+      "change.s": {
+        "path": "/home/theseus/tmp/gcc-cse-lifetime-v1254.WTE5dP/rtl-v1249-O2/change.s",
+        "sha256": "0a1f5b35d20975d82127bda19d7584172979bfab1e0364702086f02c817ce384"
+      },
+      "oracle.c.09.cse": {
+        "path": "/home/theseus/tmp/gcc-cse-lifetime-v1254.WTE5dP/rtl-v1249-O2/oracle.c.09.cse",
+        "sha256": "710e4da698bb39e6e2e93529dbc5796f60c4a5684401157882b547747c63862c"
+      },
+      "oracle.c.15.cse2": {
+        "path": "/home/theseus/tmp/gcc-cse-lifetime-v1254.WTE5dP/rtl-v1249-O2/oracle.c.15.cse2",
+        "sha256": "f51534914470aca5e79ce6d76b61b8d33a69a464c35a6fd18ca6b7c9b106ae8e"
+      },
+      "oracle.c.17.combine": {
+        "path": "/home/theseus/tmp/gcc-cse-lifetime-v1254.WTE5dP/rtl-v1249-O2/oracle.c.17.combine",
+        "sha256": "d3fa01b02e8fdfa6c44622591d5ccd344f108ffea2519c56159ff12b3d2892f2"
+      },
+      "oracle.c.22.greg": {
+        "path": "/home/theseus/tmp/gcc-cse-lifetime-v1254.WTE5dP/rtl-v1249-O2/oracle.c.22.greg",
+        "sha256": "f5189957b9a30d3281b7c991f8eb6ebdcb63782b41512cf3956d008a764f948e"
+      }
+    },
+    "1254": {
+      "change.s": {
+        "path": "/home/theseus/tmp/gcc-cse-lifetime-v1254.WTE5dP/rtl-v1254-O2/change.s",
+        "sha256": "e3e1d13bdf26d82a1e772fcd10c8f5bc0368ee1a52b4adccf9003b922cc985ab"
+      },
+      "oracle.c.09.cse": {
+        "path": "/home/theseus/tmp/gcc-cse-lifetime-v1254.WTE5dP/rtl-v1254-O2/oracle.c.09.cse",
+        "sha256": "6c93a6e9d514a6233a430010d200a960bc90b1e5142b61e569af6f3bdf9eff75"
+      },
+      "oracle.c.15.cse2": {
+        "path": "/home/theseus/tmp/gcc-cse-lifetime-v1254.WTE5dP/rtl-v1254-O2/oracle.c.15.cse2",
+        "sha256": "352d3fe0ea6d33ce1a612b89f5053b6a539e4f51b73a3f022e3ec8ca161090e5"
+      },
+      "oracle.c.17.combine": {
+        "path": "/home/theseus/tmp/gcc-cse-lifetime-v1254.WTE5dP/rtl-v1254-O2/oracle.c.17.combine",
+        "sha256": "2d0a4b273dd3c4c2f1f325b49a3c0575aff2ce3e2046152ae101834522de7b33"
+      },
+      "oracle.c.22.greg": {
+        "path": "/home/theseus/tmp/gcc-cse-lifetime-v1254.WTE5dP/rtl-v1254-O2/oracle.c.22.greg",
+        "sha256": "155dead61de48f1bd05271631a6f629bd895b1e822275acd9b0f68ee05cb9923"
+      }
+    }
+  },
+  "schema": "gcc-pdp6-phase-h-cse-lifetime-v1256"
+}

@@ -1,0 +1,1843 @@
+{
+  "compiler_sha256": "139993bd09cb7ebc3d8e75fe0160aa39c9792df3280894ae57e3d95e948df6a8",
+  "full_phase_g_complete": false,
+  "parents": {
+    "PDP6-GCC-PHASE-G-POLICY-CONSOLIDATION-UDIV-COST-20261209-V572.json": "e14c16ca7660a7f74e2dce038b1317cec7ff52f73849eaf5bd61d15586a096d4",
+    "PDP6-GCC-PHASE-G5-ACCEPTANCE-20261209-V584.json": "6c7a1ab0bfccfa957d6e6a66f7b4a40850142b5bf573fed94feba4dc6f362d29"
+  },
+  "passed": 16,
+  "physical_counts": {
+    "bss_words": 208,
+    "initialized_words": 464,
+    "pointer_words": 80
+  },
+  "profiles": 16,
+  "release_ready": false,
+  "requirements": [
+    "initialized char array",
+    "initialized short array",
+    "initialized mixed struct",
+    "initialized packed struct",
+    "zero-initialized global data",
+    "const data",
+    "string table",
+    "array of structs with char fields",
+    "array of packed structs"
+  ],
+  "rows": [
+    {
+      "aap_log_sha256": "ef97284b1cb21dbe66ac6972a35e7ada939ed443dabe6de606a86d2cb07fe75a",
+      "arch": "base",
+      "assembly_sha256": "064b7dab149e9a77fea07a399ea8e9591789c186751da0eab84edce62a01fb90",
+      "bits": 71,
+      "errors": [],
+      "guest_pass": true,
+      "image_sha256": "b236b85be7c0f0228b49f8e78db34c7c5f068c75f40c70d1dc73591d0f084579",
+      "layout": {
+        "counts": {
+          "bss_words": 13,
+          "initialized_words": 29,
+          "pointer_words": 5
+        },
+        "errors": [],
+        "extents": {
+          "fail_id": [
+            3,
+            0,
+            1
+          ],
+          "g6_chars_v585": [
+            2,
+            0,
+            3
+          ],
+          "g6_const_v585": [
+            1,
+            0,
+            3
+          ],
+          "g6_mixed_v585": [
+            2,
+            7,
+            3
+          ],
+          "g6_native_v585": [
+            2,
+            17,
+            4
+          ],
+          "g6_packed_array_v585": [
+            2,
+            21,
+            5
+          ],
+          "g6_packed_v585": [
+            2,
+            10,
+            2
+          ],
+          "g6_shorts_v585": [
+            2,
+            3,
+            4
+          ],
+          "g6_table_v585": [
+            2,
+            12,
+            5
+          ],
+          "g6_text_a_v585": [
+            1,
+            3,
+            2
+          ],
+          "g6_text_b_v585": [
+            1,
+            5,
+            3
+          ],
+          "g6_zero_chars_v585": [
+            3,
+            1,
+            3
+          ],
+          "g6_zero_mixed_v585": [
+            3,
+            7,
+            6
+          ],
+          "g6_zero_shorts_v585": [
+            3,
+            4,
+            3
+          ]
+        }
+      },
+      "map_sha256": "ba519cf2a84007bc8ba617990c1cf50b87b9ecae4733334268aebc65943734d5",
+      "object_sha256": "d356eda9ac499e46f42a2845d39cc2e358b0013d5f20e7be32c4f0cd5b4535b1",
+      "opt": "O0",
+      "profile": "base-71-O0",
+      "requirements": [
+        "initialized char array",
+        "initialized short array",
+        "initialized mixed struct",
+        "initialized packed struct",
+        "zero-initialized global data",
+        "const data",
+        "string table",
+        "array of structs with char fields",
+        "array of packed structs"
+      ],
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "8006e5d86edab9e42da06245f8435ab097fabb59e5054778cce94b6f69e2e89b",
+      "status": "PASS"
+    },
+    {
+      "aap_log_sha256": "bf5cdce9580b678e1eb3d9be9b849f1f6bf9c276dea8cefa65b91855051e2a6d",
+      "arch": "base",
+      "assembly_sha256": "db2af4be0257388f659574aa7950a00390357dd6f0492adcaf5b8ae74e4a6323",
+      "bits": 71,
+      "errors": [],
+      "guest_pass": true,
+      "image_sha256": "d3dd5fd2880e99aed3916991f028cfd8b4a74a259fdf361c049b3c637b6c9f8d",
+      "layout": {
+        "counts": {
+          "bss_words": 13,
+          "initialized_words": 29,
+          "pointer_words": 5
+        },
+        "errors": [],
+        "extents": {
+          "fail_id": [
+            3,
+            0,
+            1
+          ],
+          "g6_chars_v585": [
+            2,
+            0,
+            3
+          ],
+          "g6_const_v585": [
+            1,
+            0,
+            3
+          ],
+          "g6_mixed_v585": [
+            2,
+            7,
+            3
+          ],
+          "g6_native_v585": [
+            2,
+            17,
+            4
+          ],
+          "g6_packed_array_v585": [
+            2,
+            21,
+            5
+          ],
+          "g6_packed_v585": [
+            2,
+            10,
+            2
+          ],
+          "g6_shorts_v585": [
+            2,
+            3,
+            4
+          ],
+          "g6_table_v585": [
+            2,
+            12,
+            5
+          ],
+          "g6_text_a_v585": [
+            1,
+            3,
+            2
+          ],
+          "g6_text_b_v585": [
+            1,
+            5,
+            3
+          ],
+          "g6_zero_chars_v585": [
+            3,
+            1,
+            3
+          ],
+          "g6_zero_mixed_v585": [
+            3,
+            7,
+            6
+          ],
+          "g6_zero_shorts_v585": [
+            3,
+            4,
+            3
+          ]
+        }
+      },
+      "map_sha256": "9e336d5cd463fee4c6fa6e09338e9dc6ce1ba336ff1701505932eebe926573c1",
+      "object_sha256": "ef60d82cd215966dc033e695f53bf28384ed492f72bf5c832e282bf339611aef",
+      "opt": "O1",
+      "profile": "base-71-O1",
+      "requirements": [
+        "initialized char array",
+        "initialized short array",
+        "initialized mixed struct",
+        "initialized packed struct",
+        "zero-initialized global data",
+        "const data",
+        "string table",
+        "array of structs with char fields",
+        "array of packed structs"
+      ],
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "421aadeb12453cb5de9a27475750220c897f6cecba67be433e33c878a7d9e8bb",
+      "status": "PASS"
+    },
+    {
+      "aap_log_sha256": "d0f20673c1837badd449038dbd4215652923445bb5da3be7be0579aea2adce45",
+      "arch": "base",
+      "assembly_sha256": "8e4079a3fbd10a69634a9670cdb108a5fce1213f46c976805f9c1dd5bbe423a8",
+      "bits": 71,
+      "errors": [],
+      "guest_pass": true,
+      "image_sha256": "260230b8ea0bc8bd37332132c52d796cd2c3f79f3cbae15071526f98cb78d227",
+      "layout": {
+        "counts": {
+          "bss_words": 13,
+          "initialized_words": 29,
+          "pointer_words": 5
+        },
+        "errors": [],
+        "extents": {
+          "fail_id": [
+            3,
+            0,
+            1
+          ],
+          "g6_chars_v585": [
+            2,
+            0,
+            3
+          ],
+          "g6_const_v585": [
+            1,
+            0,
+            3
+          ],
+          "g6_mixed_v585": [
+            2,
+            7,
+            3
+          ],
+          "g6_native_v585": [
+            2,
+            17,
+            4
+          ],
+          "g6_packed_array_v585": [
+            2,
+            21,
+            5
+          ],
+          "g6_packed_v585": [
+            2,
+            10,
+            2
+          ],
+          "g6_shorts_v585": [
+            2,
+            3,
+            4
+          ],
+          "g6_table_v585": [
+            2,
+            12,
+            5
+          ],
+          "g6_text_a_v585": [
+            1,
+            3,
+            2
+          ],
+          "g6_text_b_v585": [
+            1,
+            5,
+            3
+          ],
+          "g6_zero_chars_v585": [
+            3,
+            1,
+            3
+          ],
+          "g6_zero_mixed_v585": [
+            3,
+            7,
+            6
+          ],
+          "g6_zero_shorts_v585": [
+            3,
+            4,
+            3
+          ]
+        }
+      },
+      "map_sha256": "8f643bc9a626a0e93ca7b547160a96036bfebdfdef0bf401692864017f1cfd7b",
+      "object_sha256": "6748390e2d152483d53e2e55462abda7254531e625e655278188d3900b71d4e3",
+      "opt": "O2",
+      "profile": "base-71-O2",
+      "requirements": [
+        "initialized char array",
+        "initialized short array",
+        "initialized mixed struct",
+        "initialized packed struct",
+        "zero-initialized global data",
+        "const data",
+        "string table",
+        "array of structs with char fields",
+        "array of packed structs"
+      ],
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "fc8a45e9c145bf0939c6834966244f3426e49dc4af2d34f24b9524e9335d84f0",
+      "status": "PASS"
+    },
+    {
+      "aap_log_sha256": "450f784234213190f773ea0d8f51d922bf5a13c0459ff70face99ac6aaa2b75c",
+      "arch": "base",
+      "assembly_sha256": "0cbcd223014924c37636ad7481ed8f75e7d115044b0fafbe95eb3975a4989752",
+      "bits": 71,
+      "errors": [],
+      "guest_pass": true,
+      "image_sha256": "d9ee822dbfacc217aebab5a2020bb19a02bd23a72e1bdad3e48feb6ddbc372b0",
+      "layout": {
+        "counts": {
+          "bss_words": 13,
+          "initialized_words": 29,
+          "pointer_words": 5
+        },
+        "errors": [],
+        "extents": {
+          "fail_id": [
+            3,
+            0,
+            1
+          ],
+          "g6_chars_v585": [
+            2,
+            0,
+            3
+          ],
+          "g6_const_v585": [
+            1,
+            0,
+            3
+          ],
+          "g6_mixed_v585": [
+            2,
+            7,
+            3
+          ],
+          "g6_native_v585": [
+            2,
+            17,
+            4
+          ],
+          "g6_packed_array_v585": [
+            2,
+            21,
+            5
+          ],
+          "g6_packed_v585": [
+            2,
+            10,
+            2
+          ],
+          "g6_shorts_v585": [
+            2,
+            3,
+            4
+          ],
+          "g6_table_v585": [
+            2,
+            12,
+            5
+          ],
+          "g6_text_a_v585": [
+            1,
+            3,
+            2
+          ],
+          "g6_text_b_v585": [
+            1,
+            5,
+            3
+          ],
+          "g6_zero_chars_v585": [
+            3,
+            1,
+            3
+          ],
+          "g6_zero_mixed_v585": [
+            3,
+            7,
+            6
+          ],
+          "g6_zero_shorts_v585": [
+            3,
+            4,
+            3
+          ]
+        }
+      },
+      "map_sha256": "578e63ff0112f4685159b5c6f8cd8f559922947570f2aa5c91e1d86d9e2aa06c",
+      "object_sha256": "259e66161fcc31c50fc7f7424778be609f32c19500c505d55db2003ae16e5f11",
+      "opt": "Os",
+      "profile": "base-71-Os",
+      "requirements": [
+        "initialized char array",
+        "initialized short array",
+        "initialized mixed struct",
+        "initialized packed struct",
+        "zero-initialized global data",
+        "const data",
+        "string table",
+        "array of structs with char fields",
+        "array of packed structs"
+      ],
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "fb9c2c9626b3eb7164f12a07511a3ae73896d297b4c42424f9fa74d8d6bd05fe",
+      "status": "PASS"
+    },
+    {
+      "aap_log_sha256": "ef97284b1cb21dbe66ac6972a35e7ada939ed443dabe6de606a86d2cb07fe75a",
+      "arch": "base",
+      "assembly_sha256": "5041c650ff035f8d7ffead34250c8c2f6ad6c71d3751a110a3162cb0d1dd2372",
+      "bits": 72,
+      "errors": [],
+      "guest_pass": true,
+      "image_sha256": "b236b85be7c0f0228b49f8e78db34c7c5f068c75f40c70d1dc73591d0f084579",
+      "layout": {
+        "counts": {
+          "bss_words": 13,
+          "initialized_words": 29,
+          "pointer_words": 5
+        },
+        "errors": [],
+        "extents": {
+          "fail_id": [
+            3,
+            0,
+            1
+          ],
+          "g6_chars_v585": [
+            2,
+            0,
+            3
+          ],
+          "g6_const_v585": [
+            1,
+            0,
+            3
+          ],
+          "g6_mixed_v585": [
+            2,
+            7,
+            3
+          ],
+          "g6_native_v585": [
+            2,
+            17,
+            4
+          ],
+          "g6_packed_array_v585": [
+            2,
+            21,
+            5
+          ],
+          "g6_packed_v585": [
+            2,
+            10,
+            2
+          ],
+          "g6_shorts_v585": [
+            2,
+            3,
+            4
+          ],
+          "g6_table_v585": [
+            2,
+            12,
+            5
+          ],
+          "g6_text_a_v585": [
+            1,
+            3,
+            2
+          ],
+          "g6_text_b_v585": [
+            1,
+            5,
+            3
+          ],
+          "g6_zero_chars_v585": [
+            3,
+            1,
+            3
+          ],
+          "g6_zero_mixed_v585": [
+            3,
+            7,
+            6
+          ],
+          "g6_zero_shorts_v585": [
+            3,
+            4,
+            3
+          ]
+        }
+      },
+      "map_sha256": "ba519cf2a84007bc8ba617990c1cf50b87b9ecae4733334268aebc65943734d5",
+      "object_sha256": "528383db8742617df676684c0bbccfc72d57b62f78bc2fc64e10b82affa476df",
+      "opt": "O0",
+      "profile": "base-72-O0",
+      "requirements": [
+        "initialized char array",
+        "initialized short array",
+        "initialized mixed struct",
+        "initialized packed struct",
+        "zero-initialized global data",
+        "const data",
+        "string table",
+        "array of structs with char fields",
+        "array of packed structs"
+      ],
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "8006e5d86edab9e42da06245f8435ab097fabb59e5054778cce94b6f69e2e89b",
+      "status": "PASS"
+    },
+    {
+      "aap_log_sha256": "bf5cdce9580b678e1eb3d9be9b849f1f6bf9c276dea8cefa65b91855051e2a6d",
+      "arch": "base",
+      "assembly_sha256": "a8856aae357eebdf13db7fff06852c4dd911548a56dc2c9cbbf9c04121bf8ddf",
+      "bits": 72,
+      "errors": [],
+      "guest_pass": true,
+      "image_sha256": "d3dd5fd2880e99aed3916991f028cfd8b4a74a259fdf361c049b3c637b6c9f8d",
+      "layout": {
+        "counts": {
+          "bss_words": 13,
+          "initialized_words": 29,
+          "pointer_words": 5
+        },
+        "errors": [],
+        "extents": {
+          "fail_id": [
+            3,
+            0,
+            1
+          ],
+          "g6_chars_v585": [
+            2,
+            0,
+            3
+          ],
+          "g6_const_v585": [
+            1,
+            0,
+            3
+          ],
+          "g6_mixed_v585": [
+            2,
+            7,
+            3
+          ],
+          "g6_native_v585": [
+            2,
+            17,
+            4
+          ],
+          "g6_packed_array_v585": [
+            2,
+            21,
+            5
+          ],
+          "g6_packed_v585": [
+            2,
+            10,
+            2
+          ],
+          "g6_shorts_v585": [
+            2,
+            3,
+            4
+          ],
+          "g6_table_v585": [
+            2,
+            12,
+            5
+          ],
+          "g6_text_a_v585": [
+            1,
+            3,
+            2
+          ],
+          "g6_text_b_v585": [
+            1,
+            5,
+            3
+          ],
+          "g6_zero_chars_v585": [
+            3,
+            1,
+            3
+          ],
+          "g6_zero_mixed_v585": [
+            3,
+            7,
+            6
+          ],
+          "g6_zero_shorts_v585": [
+            3,
+            4,
+            3
+          ]
+        }
+      },
+      "map_sha256": "9e336d5cd463fee4c6fa6e09338e9dc6ce1ba336ff1701505932eebe926573c1",
+      "object_sha256": "8d04f884dce68a198fb056dbc0666655012475fdff2b4cd38471bdce0883436c",
+      "opt": "O1",
+      "profile": "base-72-O1",
+      "requirements": [
+        "initialized char array",
+        "initialized short array",
+        "initialized mixed struct",
+        "initialized packed struct",
+        "zero-initialized global data",
+        "const data",
+        "string table",
+        "array of structs with char fields",
+        "array of packed structs"
+      ],
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "76435cd64bd6df8f3cb8befc6000c8428729e74d13b8d5eb06e64534337492c5",
+      "status": "PASS"
+    },
+    {
+      "aap_log_sha256": "d0f20673c1837badd449038dbd4215652923445bb5da3be7be0579aea2adce45",
+      "arch": "base",
+      "assembly_sha256": "47f344cdb1c96317bf9e91f4cc4552fbb9283b11a24021784edfe5dca92c446f",
+      "bits": 72,
+      "errors": [],
+      "guest_pass": true,
+      "image_sha256": "260230b8ea0bc8bd37332132c52d796cd2c3f79f3cbae15071526f98cb78d227",
+      "layout": {
+        "counts": {
+          "bss_words": 13,
+          "initialized_words": 29,
+          "pointer_words": 5
+        },
+        "errors": [],
+        "extents": {
+          "fail_id": [
+            3,
+            0,
+            1
+          ],
+          "g6_chars_v585": [
+            2,
+            0,
+            3
+          ],
+          "g6_const_v585": [
+            1,
+            0,
+            3
+          ],
+          "g6_mixed_v585": [
+            2,
+            7,
+            3
+          ],
+          "g6_native_v585": [
+            2,
+            17,
+            4
+          ],
+          "g6_packed_array_v585": [
+            2,
+            21,
+            5
+          ],
+          "g6_packed_v585": [
+            2,
+            10,
+            2
+          ],
+          "g6_shorts_v585": [
+            2,
+            3,
+            4
+          ],
+          "g6_table_v585": [
+            2,
+            12,
+            5
+          ],
+          "g6_text_a_v585": [
+            1,
+            3,
+            2
+          ],
+          "g6_text_b_v585": [
+            1,
+            5,
+            3
+          ],
+          "g6_zero_chars_v585": [
+            3,
+            1,
+            3
+          ],
+          "g6_zero_mixed_v585": [
+            3,
+            7,
+            6
+          ],
+          "g6_zero_shorts_v585": [
+            3,
+            4,
+            3
+          ]
+        }
+      },
+      "map_sha256": "8f643bc9a626a0e93ca7b547160a96036bfebdfdef0bf401692864017f1cfd7b",
+      "object_sha256": "5374afadae23fbedddf3b0230c0ed7fabed302deaacd34e1879bd1dd38624fe0",
+      "opt": "O2",
+      "profile": "base-72-O2",
+      "requirements": [
+        "initialized char array",
+        "initialized short array",
+        "initialized mixed struct",
+        "initialized packed struct",
+        "zero-initialized global data",
+        "const data",
+        "string table",
+        "array of structs with char fields",
+        "array of packed structs"
+      ],
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "fc8a45e9c145bf0939c6834966244f3426e49dc4af2d34f24b9524e9335d84f0",
+      "status": "PASS"
+    },
+    {
+      "aap_log_sha256": "450f784234213190f773ea0d8f51d922bf5a13c0459ff70face99ac6aaa2b75c",
+      "arch": "base",
+      "assembly_sha256": "7c7f8c883288ad3ed8fef00d1d3487c5aad51f1cca91a33329372da426685044",
+      "bits": 72,
+      "errors": [],
+      "guest_pass": true,
+      "image_sha256": "d9ee822dbfacc217aebab5a2020bb19a02bd23a72e1bdad3e48feb6ddbc372b0",
+      "layout": {
+        "counts": {
+          "bss_words": 13,
+          "initialized_words": 29,
+          "pointer_words": 5
+        },
+        "errors": [],
+        "extents": {
+          "fail_id": [
+            3,
+            0,
+            1
+          ],
+          "g6_chars_v585": [
+            2,
+            0,
+            3
+          ],
+          "g6_const_v585": [
+            1,
+            0,
+            3
+          ],
+          "g6_mixed_v585": [
+            2,
+            7,
+            3
+          ],
+          "g6_native_v585": [
+            2,
+            17,
+            4
+          ],
+          "g6_packed_array_v585": [
+            2,
+            21,
+            5
+          ],
+          "g6_packed_v585": [
+            2,
+            10,
+            2
+          ],
+          "g6_shorts_v585": [
+            2,
+            3,
+            4
+          ],
+          "g6_table_v585": [
+            2,
+            12,
+            5
+          ],
+          "g6_text_a_v585": [
+            1,
+            3,
+            2
+          ],
+          "g6_text_b_v585": [
+            1,
+            5,
+            3
+          ],
+          "g6_zero_chars_v585": [
+            3,
+            1,
+            3
+          ],
+          "g6_zero_mixed_v585": [
+            3,
+            7,
+            6
+          ],
+          "g6_zero_shorts_v585": [
+            3,
+            4,
+            3
+          ]
+        }
+      },
+      "map_sha256": "578e63ff0112f4685159b5c6f8cd8f559922947570f2aa5c91e1d86d9e2aa06c",
+      "object_sha256": "586d47da79b26beefc75e87624c4dca47525d0ae1edaadf6bf4c21be5d192af0",
+      "opt": "Os",
+      "profile": "base-72-Os",
+      "requirements": [
+        "initialized char array",
+        "initialized short array",
+        "initialized mixed struct",
+        "initialized packed struct",
+        "zero-initialized global data",
+        "const data",
+        "string table",
+        "array of structs with char fields",
+        "array of packed structs"
+      ],
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "fb9c2c9626b3eb7164f12a07511a3ae73896d297b4c42424f9fa74d8d6bd05fe",
+      "status": "PASS"
+    },
+    {
+      "aap_log_sha256": "ef97284b1cb21dbe66ac6972a35e7ada939ed443dabe6de606a86d2cb07fe75a",
+      "arch": "pdp6",
+      "assembly_sha256": "064b7dab149e9a77fea07a399ea8e9591789c186751da0eab84edce62a01fb90",
+      "bits": 71,
+      "errors": [],
+      "guest_pass": true,
+      "image_sha256": "b236b85be7c0f0228b49f8e78db34c7c5f068c75f40c70d1dc73591d0f084579",
+      "layout": {
+        "counts": {
+          "bss_words": 13,
+          "initialized_words": 29,
+          "pointer_words": 5
+        },
+        "errors": [],
+        "extents": {
+          "fail_id": [
+            3,
+            0,
+            1
+          ],
+          "g6_chars_v585": [
+            2,
+            0,
+            3
+          ],
+          "g6_const_v585": [
+            1,
+            0,
+            3
+          ],
+          "g6_mixed_v585": [
+            2,
+            7,
+            3
+          ],
+          "g6_native_v585": [
+            2,
+            17,
+            4
+          ],
+          "g6_packed_array_v585": [
+            2,
+            21,
+            5
+          ],
+          "g6_packed_v585": [
+            2,
+            10,
+            2
+          ],
+          "g6_shorts_v585": [
+            2,
+            3,
+            4
+          ],
+          "g6_table_v585": [
+            2,
+            12,
+            5
+          ],
+          "g6_text_a_v585": [
+            1,
+            3,
+            2
+          ],
+          "g6_text_b_v585": [
+            1,
+            5,
+            3
+          ],
+          "g6_zero_chars_v585": [
+            3,
+            1,
+            3
+          ],
+          "g6_zero_mixed_v585": [
+            3,
+            7,
+            6
+          ],
+          "g6_zero_shorts_v585": [
+            3,
+            4,
+            3
+          ]
+        }
+      },
+      "map_sha256": "ba519cf2a84007bc8ba617990c1cf50b87b9ecae4733334268aebc65943734d5",
+      "object_sha256": "d356eda9ac499e46f42a2845d39cc2e358b0013d5f20e7be32c4f0cd5b4535b1",
+      "opt": "O0",
+      "profile": "pdp6-71-O0",
+      "requirements": [
+        "initialized char array",
+        "initialized short array",
+        "initialized mixed struct",
+        "initialized packed struct",
+        "zero-initialized global data",
+        "const data",
+        "string table",
+        "array of structs with char fields",
+        "array of packed structs"
+      ],
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "8006e5d86edab9e42da06245f8435ab097fabb59e5054778cce94b6f69e2e89b",
+      "status": "PASS"
+    },
+    {
+      "aap_log_sha256": "bf5cdce9580b678e1eb3d9be9b849f1f6bf9c276dea8cefa65b91855051e2a6d",
+      "arch": "pdp6",
+      "assembly_sha256": "db2af4be0257388f659574aa7950a00390357dd6f0492adcaf5b8ae74e4a6323",
+      "bits": 71,
+      "errors": [],
+      "guest_pass": true,
+      "image_sha256": "d3dd5fd2880e99aed3916991f028cfd8b4a74a259fdf361c049b3c637b6c9f8d",
+      "layout": {
+        "counts": {
+          "bss_words": 13,
+          "initialized_words": 29,
+          "pointer_words": 5
+        },
+        "errors": [],
+        "extents": {
+          "fail_id": [
+            3,
+            0,
+            1
+          ],
+          "g6_chars_v585": [
+            2,
+            0,
+            3
+          ],
+          "g6_const_v585": [
+            1,
+            0,
+            3
+          ],
+          "g6_mixed_v585": [
+            2,
+            7,
+            3
+          ],
+          "g6_native_v585": [
+            2,
+            17,
+            4
+          ],
+          "g6_packed_array_v585": [
+            2,
+            21,
+            5
+          ],
+          "g6_packed_v585": [
+            2,
+            10,
+            2
+          ],
+          "g6_shorts_v585": [
+            2,
+            3,
+            4
+          ],
+          "g6_table_v585": [
+            2,
+            12,
+            5
+          ],
+          "g6_text_a_v585": [
+            1,
+            3,
+            2
+          ],
+          "g6_text_b_v585": [
+            1,
+            5,
+            3
+          ],
+          "g6_zero_chars_v585": [
+            3,
+            1,
+            3
+          ],
+          "g6_zero_mixed_v585": [
+            3,
+            7,
+            6
+          ],
+          "g6_zero_shorts_v585": [
+            3,
+            4,
+            3
+          ]
+        }
+      },
+      "map_sha256": "9e336d5cd463fee4c6fa6e09338e9dc6ce1ba336ff1701505932eebe926573c1",
+      "object_sha256": "ef60d82cd215966dc033e695f53bf28384ed492f72bf5c832e282bf339611aef",
+      "opt": "O1",
+      "profile": "pdp6-71-O1",
+      "requirements": [
+        "initialized char array",
+        "initialized short array",
+        "initialized mixed struct",
+        "initialized packed struct",
+        "zero-initialized global data",
+        "const data",
+        "string table",
+        "array of structs with char fields",
+        "array of packed structs"
+      ],
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "421aadeb12453cb5de9a27475750220c897f6cecba67be433e33c878a7d9e8bb",
+      "status": "PASS"
+    },
+    {
+      "aap_log_sha256": "d0f20673c1837badd449038dbd4215652923445bb5da3be7be0579aea2adce45",
+      "arch": "pdp6",
+      "assembly_sha256": "8e4079a3fbd10a69634a9670cdb108a5fce1213f46c976805f9c1dd5bbe423a8",
+      "bits": 71,
+      "errors": [],
+      "guest_pass": true,
+      "image_sha256": "260230b8ea0bc8bd37332132c52d796cd2c3f79f3cbae15071526f98cb78d227",
+      "layout": {
+        "counts": {
+          "bss_words": 13,
+          "initialized_words": 29,
+          "pointer_words": 5
+        },
+        "errors": [],
+        "extents": {
+          "fail_id": [
+            3,
+            0,
+            1
+          ],
+          "g6_chars_v585": [
+            2,
+            0,
+            3
+          ],
+          "g6_const_v585": [
+            1,
+            0,
+            3
+          ],
+          "g6_mixed_v585": [
+            2,
+            7,
+            3
+          ],
+          "g6_native_v585": [
+            2,
+            17,
+            4
+          ],
+          "g6_packed_array_v585": [
+            2,
+            21,
+            5
+          ],
+          "g6_packed_v585": [
+            2,
+            10,
+            2
+          ],
+          "g6_shorts_v585": [
+            2,
+            3,
+            4
+          ],
+          "g6_table_v585": [
+            2,
+            12,
+            5
+          ],
+          "g6_text_a_v585": [
+            1,
+            3,
+            2
+          ],
+          "g6_text_b_v585": [
+            1,
+            5,
+            3
+          ],
+          "g6_zero_chars_v585": [
+            3,
+            1,
+            3
+          ],
+          "g6_zero_mixed_v585": [
+            3,
+            7,
+            6
+          ],
+          "g6_zero_shorts_v585": [
+            3,
+            4,
+            3
+          ]
+        }
+      },
+      "map_sha256": "8f643bc9a626a0e93ca7b547160a96036bfebdfdef0bf401692864017f1cfd7b",
+      "object_sha256": "6748390e2d152483d53e2e55462abda7254531e625e655278188d3900b71d4e3",
+      "opt": "O2",
+      "profile": "pdp6-71-O2",
+      "requirements": [
+        "initialized char array",
+        "initialized short array",
+        "initialized mixed struct",
+        "initialized packed struct",
+        "zero-initialized global data",
+        "const data",
+        "string table",
+        "array of structs with char fields",
+        "array of packed structs"
+      ],
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "fc8a45e9c145bf0939c6834966244f3426e49dc4af2d34f24b9524e9335d84f0",
+      "status": "PASS"
+    },
+    {
+      "aap_log_sha256": "450f784234213190f773ea0d8f51d922bf5a13c0459ff70face99ac6aaa2b75c",
+      "arch": "pdp6",
+      "assembly_sha256": "0cbcd223014924c37636ad7481ed8f75e7d115044b0fafbe95eb3975a4989752",
+      "bits": 71,
+      "errors": [],
+      "guest_pass": true,
+      "image_sha256": "d9ee822dbfacc217aebab5a2020bb19a02bd23a72e1bdad3e48feb6ddbc372b0",
+      "layout": {
+        "counts": {
+          "bss_words": 13,
+          "initialized_words": 29,
+          "pointer_words": 5
+        },
+        "errors": [],
+        "extents": {
+          "fail_id": [
+            3,
+            0,
+            1
+          ],
+          "g6_chars_v585": [
+            2,
+            0,
+            3
+          ],
+          "g6_const_v585": [
+            1,
+            0,
+            3
+          ],
+          "g6_mixed_v585": [
+            2,
+            7,
+            3
+          ],
+          "g6_native_v585": [
+            2,
+            17,
+            4
+          ],
+          "g6_packed_array_v585": [
+            2,
+            21,
+            5
+          ],
+          "g6_packed_v585": [
+            2,
+            10,
+            2
+          ],
+          "g6_shorts_v585": [
+            2,
+            3,
+            4
+          ],
+          "g6_table_v585": [
+            2,
+            12,
+            5
+          ],
+          "g6_text_a_v585": [
+            1,
+            3,
+            2
+          ],
+          "g6_text_b_v585": [
+            1,
+            5,
+            3
+          ],
+          "g6_zero_chars_v585": [
+            3,
+            1,
+            3
+          ],
+          "g6_zero_mixed_v585": [
+            3,
+            7,
+            6
+          ],
+          "g6_zero_shorts_v585": [
+            3,
+            4,
+            3
+          ]
+        }
+      },
+      "map_sha256": "578e63ff0112f4685159b5c6f8cd8f559922947570f2aa5c91e1d86d9e2aa06c",
+      "object_sha256": "259e66161fcc31c50fc7f7424778be609f32c19500c505d55db2003ae16e5f11",
+      "opt": "Os",
+      "profile": "pdp6-71-Os",
+      "requirements": [
+        "initialized char array",
+        "initialized short array",
+        "initialized mixed struct",
+        "initialized packed struct",
+        "zero-initialized global data",
+        "const data",
+        "string table",
+        "array of structs with char fields",
+        "array of packed structs"
+      ],
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "fb9c2c9626b3eb7164f12a07511a3ae73896d297b4c42424f9fa74d8d6bd05fe",
+      "status": "PASS"
+    },
+    {
+      "aap_log_sha256": "ef97284b1cb21dbe66ac6972a35e7ada939ed443dabe6de606a86d2cb07fe75a",
+      "arch": "pdp6",
+      "assembly_sha256": "5041c650ff035f8d7ffead34250c8c2f6ad6c71d3751a110a3162cb0d1dd2372",
+      "bits": 72,
+      "errors": [],
+      "guest_pass": true,
+      "image_sha256": "b236b85be7c0f0228b49f8e78db34c7c5f068c75f40c70d1dc73591d0f084579",
+      "layout": {
+        "counts": {
+          "bss_words": 13,
+          "initialized_words": 29,
+          "pointer_words": 5
+        },
+        "errors": [],
+        "extents": {
+          "fail_id": [
+            3,
+            0,
+            1
+          ],
+          "g6_chars_v585": [
+            2,
+            0,
+            3
+          ],
+          "g6_const_v585": [
+            1,
+            0,
+            3
+          ],
+          "g6_mixed_v585": [
+            2,
+            7,
+            3
+          ],
+          "g6_native_v585": [
+            2,
+            17,
+            4
+          ],
+          "g6_packed_array_v585": [
+            2,
+            21,
+            5
+          ],
+          "g6_packed_v585": [
+            2,
+            10,
+            2
+          ],
+          "g6_shorts_v585": [
+            2,
+            3,
+            4
+          ],
+          "g6_table_v585": [
+            2,
+            12,
+            5
+          ],
+          "g6_text_a_v585": [
+            1,
+            3,
+            2
+          ],
+          "g6_text_b_v585": [
+            1,
+            5,
+            3
+          ],
+          "g6_zero_chars_v585": [
+            3,
+            1,
+            3
+          ],
+          "g6_zero_mixed_v585": [
+            3,
+            7,
+            6
+          ],
+          "g6_zero_shorts_v585": [
+            3,
+            4,
+            3
+          ]
+        }
+      },
+      "map_sha256": "ba519cf2a84007bc8ba617990c1cf50b87b9ecae4733334268aebc65943734d5",
+      "object_sha256": "528383db8742617df676684c0bbccfc72d57b62f78bc2fc64e10b82affa476df",
+      "opt": "O0",
+      "profile": "pdp6-72-O0",
+      "requirements": [
+        "initialized char array",
+        "initialized short array",
+        "initialized mixed struct",
+        "initialized packed struct",
+        "zero-initialized global data",
+        "const data",
+        "string table",
+        "array of structs with char fields",
+        "array of packed structs"
+      ],
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "8006e5d86edab9e42da06245f8435ab097fabb59e5054778cce94b6f69e2e89b",
+      "status": "PASS"
+    },
+    {
+      "aap_log_sha256": "bf5cdce9580b678e1eb3d9be9b849f1f6bf9c276dea8cefa65b91855051e2a6d",
+      "arch": "pdp6",
+      "assembly_sha256": "a8856aae357eebdf13db7fff06852c4dd911548a56dc2c9cbbf9c04121bf8ddf",
+      "bits": 72,
+      "errors": [],
+      "guest_pass": true,
+      "image_sha256": "d3dd5fd2880e99aed3916991f028cfd8b4a74a259fdf361c049b3c637b6c9f8d",
+      "layout": {
+        "counts": {
+          "bss_words": 13,
+          "initialized_words": 29,
+          "pointer_words": 5
+        },
+        "errors": [],
+        "extents": {
+          "fail_id": [
+            3,
+            0,
+            1
+          ],
+          "g6_chars_v585": [
+            2,
+            0,
+            3
+          ],
+          "g6_const_v585": [
+            1,
+            0,
+            3
+          ],
+          "g6_mixed_v585": [
+            2,
+            7,
+            3
+          ],
+          "g6_native_v585": [
+            2,
+            17,
+            4
+          ],
+          "g6_packed_array_v585": [
+            2,
+            21,
+            5
+          ],
+          "g6_packed_v585": [
+            2,
+            10,
+            2
+          ],
+          "g6_shorts_v585": [
+            2,
+            3,
+            4
+          ],
+          "g6_table_v585": [
+            2,
+            12,
+            5
+          ],
+          "g6_text_a_v585": [
+            1,
+            3,
+            2
+          ],
+          "g6_text_b_v585": [
+            1,
+            5,
+            3
+          ],
+          "g6_zero_chars_v585": [
+            3,
+            1,
+            3
+          ],
+          "g6_zero_mixed_v585": [
+            3,
+            7,
+            6
+          ],
+          "g6_zero_shorts_v585": [
+            3,
+            4,
+            3
+          ]
+        }
+      },
+      "map_sha256": "9e336d5cd463fee4c6fa6e09338e9dc6ce1ba336ff1701505932eebe926573c1",
+      "object_sha256": "8d04f884dce68a198fb056dbc0666655012475fdff2b4cd38471bdce0883436c",
+      "opt": "O1",
+      "profile": "pdp6-72-O1",
+      "requirements": [
+        "initialized char array",
+        "initialized short array",
+        "initialized mixed struct",
+        "initialized packed struct",
+        "zero-initialized global data",
+        "const data",
+        "string table",
+        "array of structs with char fields",
+        "array of packed structs"
+      ],
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "421aadeb12453cb5de9a27475750220c897f6cecba67be433e33c878a7d9e8bb",
+      "status": "PASS"
+    },
+    {
+      "aap_log_sha256": "d0f20673c1837badd449038dbd4215652923445bb5da3be7be0579aea2adce45",
+      "arch": "pdp6",
+      "assembly_sha256": "47f344cdb1c96317bf9e91f4cc4552fbb9283b11a24021784edfe5dca92c446f",
+      "bits": 72,
+      "errors": [],
+      "guest_pass": true,
+      "image_sha256": "260230b8ea0bc8bd37332132c52d796cd2c3f79f3cbae15071526f98cb78d227",
+      "layout": {
+        "counts": {
+          "bss_words": 13,
+          "initialized_words": 29,
+          "pointer_words": 5
+        },
+        "errors": [],
+        "extents": {
+          "fail_id": [
+            3,
+            0,
+            1
+          ],
+          "g6_chars_v585": [
+            2,
+            0,
+            3
+          ],
+          "g6_const_v585": [
+            1,
+            0,
+            3
+          ],
+          "g6_mixed_v585": [
+            2,
+            7,
+            3
+          ],
+          "g6_native_v585": [
+            2,
+            17,
+            4
+          ],
+          "g6_packed_array_v585": [
+            2,
+            21,
+            5
+          ],
+          "g6_packed_v585": [
+            2,
+            10,
+            2
+          ],
+          "g6_shorts_v585": [
+            2,
+            3,
+            4
+          ],
+          "g6_table_v585": [
+            2,
+            12,
+            5
+          ],
+          "g6_text_a_v585": [
+            1,
+            3,
+            2
+          ],
+          "g6_text_b_v585": [
+            1,
+            5,
+            3
+          ],
+          "g6_zero_chars_v585": [
+            3,
+            1,
+            3
+          ],
+          "g6_zero_mixed_v585": [
+            3,
+            7,
+            6
+          ],
+          "g6_zero_shorts_v585": [
+            3,
+            4,
+            3
+          ]
+        }
+      },
+      "map_sha256": "8f643bc9a626a0e93ca7b547160a96036bfebdfdef0bf401692864017f1cfd7b",
+      "object_sha256": "5374afadae23fbedddf3b0230c0ed7fabed302deaacd34e1879bd1dd38624fe0",
+      "opt": "O2",
+      "profile": "pdp6-72-O2",
+      "requirements": [
+        "initialized char array",
+        "initialized short array",
+        "initialized mixed struct",
+        "initialized packed struct",
+        "zero-initialized global data",
+        "const data",
+        "string table",
+        "array of structs with char fields",
+        "array of packed structs"
+      ],
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "fc8a45e9c145bf0939c6834966244f3426e49dc4af2d34f24b9524e9335d84f0",
+      "status": "PASS"
+    },
+    {
+      "aap_log_sha256": "450f784234213190f773ea0d8f51d922bf5a13c0459ff70face99ac6aaa2b75c",
+      "arch": "pdp6",
+      "assembly_sha256": "7c7f8c883288ad3ed8fef00d1d3487c5aad51f1cca91a33329372da426685044",
+      "bits": 72,
+      "errors": [],
+      "guest_pass": true,
+      "image_sha256": "d9ee822dbfacc217aebab5a2020bb19a02bd23a72e1bdad3e48feb6ddbc372b0",
+      "layout": {
+        "counts": {
+          "bss_words": 13,
+          "initialized_words": 29,
+          "pointer_words": 5
+        },
+        "errors": [],
+        "extents": {
+          "fail_id": [
+            3,
+            0,
+            1
+          ],
+          "g6_chars_v585": [
+            2,
+            0,
+            3
+          ],
+          "g6_const_v585": [
+            1,
+            0,
+            3
+          ],
+          "g6_mixed_v585": [
+            2,
+            7,
+            3
+          ],
+          "g6_native_v585": [
+            2,
+            17,
+            4
+          ],
+          "g6_packed_array_v585": [
+            2,
+            21,
+            5
+          ],
+          "g6_packed_v585": [
+            2,
+            10,
+            2
+          ],
+          "g6_shorts_v585": [
+            2,
+            3,
+            4
+          ],
+          "g6_table_v585": [
+            2,
+            12,
+            5
+          ],
+          "g6_text_a_v585": [
+            1,
+            3,
+            2
+          ],
+          "g6_text_b_v585": [
+            1,
+            5,
+            3
+          ],
+          "g6_zero_chars_v585": [
+            3,
+            1,
+            3
+          ],
+          "g6_zero_mixed_v585": [
+            3,
+            7,
+            6
+          ],
+          "g6_zero_shorts_v585": [
+            3,
+            4,
+            3
+          ]
+        }
+      },
+      "map_sha256": "578e63ff0112f4685159b5c6f8cd8f559922947570f2aa5c91e1d86d9e2aa06c",
+      "object_sha256": "586d47da79b26beefc75e87624c4dca47525d0ae1edaadf6bf4c21be5d192af0",
+      "opt": "Os",
+      "profile": "pdp6-72-Os",
+      "requirements": [
+        "initialized char array",
+        "initialized short array",
+        "initialized mixed struct",
+        "initialized packed struct",
+        "zero-initialized global data",
+        "const data",
+        "string table",
+        "array of structs with char fields",
+        "array of packed structs"
+      ],
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "fb9c2c9626b3eb7164f12a07511a3ae73896d297b4c42424f9fa74d8d6bd05fe",
+      "status": "PASS"
+    }
+  ],
+  "schema": "gcc-pdp6-g6-layout-v585",
+  "scope": "G6 fixed local 9-bit char/18-bit short/36-bit word ABI; native and packed record initializers, BSS extent, const data and RH18 local pointer relocations. Both CPU profiles, integer ABIs and four opt levels, AAP/SIMH. No general ABI or full G7 acceptance.",
+  "source_commit": "db4f7b080241dfd96e2092cfef2bece3116a1eb9",
+  "source_complete": false,
+  "source_sha256": {
+    "support/abort-v1.s": "bcb80573d72a67a8d9533bc6ae34f7c2f67978e88cf8a977242974967eb8b664",
+    "support/crt0-upstream-v1.s": "fceee2e5cf975594417e0b471e366b4ac3f1b079c46ee637028d971f79b61041",
+    "tests/semantic/regression/gcc-pdp6-g6-layout-v585.c": "02f99bb6213ffdf9b29c4085d85b0a26bc80a94dc08cf63806795e2abaf8a41d",
+    "tools/check-gcc-native-record-layout-v1.py": "b7c4d70d0e9c17359d5cf6a02b7fbd34a79cd4accaad4acb46d624923769a7ac",
+    "tools/test-gcc-pdp6-g5-control-v581.py": "765a3e5623f5c8b3621ba339384b1e93bc562afb99b825f2005d80d98071c72f",
+    "tools/test-gcc-pdp6-g6-layout-v585.py": "ced7af660c191102e17380c391172639e7a3df0cf78dda330ba12d74aaf0f6b0",
+    "tools/test-gcc-pdp6-packed-volatile-pair-v196a.py": "9cff6859de46812b88d506f627899f372e29af0c02c34deb951c0d5f53b0a03e",
+    "tools/test-gcc-pdp6-runtime-compat-v169.py": "ce5fd2c4c0d8b8ca659dda660df7e92a3f0928c81460c3ead3f40ae7c3e34a3d"
+  },
+  "tool_sha256": {
+    "das": "3dad6b08cb539528d8b620d9eeb6b3c6e0360aa6e2eb5877f97164fa24730d87",
+    "dlink": "89bf9d4e4e5acea3921642707c69a092f3717268061e0c77e24571aba310c302",
+    "dxrconvert": "3052044bfc1155a647a2c205d4a8645ed286d72bb0739f59f336a9e65327be91",
+    "pdp6": "17c73389d9d30ae64baa996fc8c86810f99e7b1cbe72710030e6d5a26a2ac5a3",
+    "pdp6-aap-batch-v1": "9fdceeba26e5cf3bd563a3dba1773428e24e7a0c3940969c41a45c21229f9b09"
+  },
+  "work": "/home/theseus/tmp/gcc-phase-g6-v585.2uPGxd/run"
+}

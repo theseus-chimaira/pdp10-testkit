@@ -1,0 +1,1552 @@
+{
+  "absolute_regressions": 0,
+  "baseline": {
+    "path": "/home/theseus/tmp/gcc-branch-cse-v1273.HYSWSW/matrix-v1279/report.json",
+    "sha256": "db1f588c36dbda26e43b5573e0c2273964122951fb8aafb8e01eba7666fd87d4"
+  },
+  "boundary": {
+    "path": "/home/theseus/tmp/gcc-packed-reconstruct-v1283.pwUNyV/wrap-v1289/report.json",
+    "sha256": "8d900421f45696fa0b7603d5456a470e69f5dbca7089c8e9106729a7ae058861"
+  },
+  "boundary_fixture": {
+    "path": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-trunc-compare-v1261.c",
+    "sha256": "92e04491ab764520fe224a5b528f3ac74fcb75c4deaf67f3e3a580db8839130c"
+  },
+  "boundary_runs": 48,
+  "boundary_script": {
+    "path": "/home/theseus/git/pdp10-testkit/tools/replay-trunc-compare-v1289.py",
+    "sha256": "1a830a06f3385bbe2fd0c3eecd60cc12d71ffebea2c95bdb8504650bd03456f9"
+  },
+  "boundary_values": 82,
+  "changes": [
+    {
+      "cell": "main-candidate-71-base-O1-gcc-packed-record-byte-position-v48d",
+      "object_sha256": "afee57b1a885b54e1902c85ef3c296b0ec5647112b90fe88bf2428442a5955b8",
+      "stack": 0,
+      "ticks": -56090,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-71-base-O2-gcc-packed-record-byte-position-v48d",
+      "object_sha256": "30adf7495e5334810921e4246cd9ad03af8ace3b075d3fe6ea6f4c43cd8881fb",
+      "stack": 0,
+      "ticks": -74960,
+      "words": -4
+    },
+    {
+      "cell": "main-candidate-71-base-Os-gcc-packed-record-byte-position-v48d",
+      "object_sha256": "ae84d1b462bbc60be7fda5d0f1f66b0f058dc40d5ca31ff02d796c7238c57268",
+      "stack": 0,
+      "ticks": -56645,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-packed-record-byte-position-v48d",
+      "object_sha256": "afee57b1a885b54e1902c85ef3c296b0ec5647112b90fe88bf2428442a5955b8",
+      "stack": 0,
+      "ticks": -56090,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O2-gcc-packed-record-byte-position-v48d",
+      "object_sha256": "30adf7495e5334810921e4246cd9ad03af8ace3b075d3fe6ea6f4c43cd8881fb",
+      "stack": 0,
+      "ticks": -74960,
+      "words": -4
+    },
+    {
+      "cell": "main-candidate-71-pdp6-Os-gcc-packed-record-byte-position-v48d",
+      "object_sha256": "ae84d1b462bbc60be7fda5d0f1f66b0f058dc40d5ca31ff02d796c7238c57268",
+      "stack": 0,
+      "ticks": -56645,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-72-base-O1-gcc-packed-record-byte-position-v48d",
+      "object_sha256": "e7bc85401a21ddf9aa3aa73dfbef76def442e3bcb3cf10cdc5e056bfa96821d4",
+      "stack": 0,
+      "ticks": -56090,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-72-base-O2-gcc-packed-record-byte-position-v48d",
+      "object_sha256": "5b4f41ab00bbfc06b236fee4cc1be10736130b676abcbb64fe56558bd88c8d78",
+      "stack": 0,
+      "ticks": -74960,
+      "words": -4
+    },
+    {
+      "cell": "main-candidate-72-base-Os-gcc-packed-record-byte-position-v48d",
+      "object_sha256": "5e2ef45c07eec6ab2f46b0fe13e35676ef658fd8651fab4c354cf43fb0488e2d",
+      "stack": 0,
+      "ticks": -56645,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O1-gcc-packed-record-byte-position-v48d",
+      "object_sha256": "e7bc85401a21ddf9aa3aa73dfbef76def442e3bcb3cf10cdc5e056bfa96821d4",
+      "stack": 0,
+      "ticks": -56090,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O2-gcc-packed-record-byte-position-v48d",
+      "object_sha256": "5b4f41ab00bbfc06b236fee4cc1be10736130b676abcbb64fe56558bd88c8d78",
+      "stack": 0,
+      "ticks": -74960,
+      "words": -4
+    },
+    {
+      "cell": "main-candidate-72-pdp6-Os-gcc-packed-record-byte-position-v48d",
+      "object_sha256": "5e2ef45c07eec6ab2f46b0fe13e35676ef658fd8651fab4c354cf43fb0488e2d",
+      "stack": 0,
+      "ticks": -56645,
+      "words": -3
+    }
+  ],
+  "comparison_calls_per_run": 902,
+  "compiler": {
+    "path": "/home/theseus/tmp/gcc-packed-reconstruct-v1283.pwUNyV/compiler-v1286/cc1",
+    "sha256": "a538103c9df260f0a6337508a056500f5c76cfa0928fcc15c7e29c69a6cb0dd7"
+  },
+  "counts": {
+    "EXACT": 548,
+    "PASS": 12,
+    "REUSED": 464
+  },
+  "delta": {
+    "stack": 0,
+    "ticks": -750780,
+    "words": -40
+  },
+  "exact_body_matches_h1024": 24,
+  "extra": {
+    "path": "/home/theseus/tmp/gcc-packed-reconstruct-v1283.pwUNyV/extra-v1288/results.jsonl",
+    "sha256": "968a2b65078a50ba5ccd3d4e9062f00e264e3630fc61cb89337f9e365ed3a5d6"
+  },
+  "extra_identical_assembly": 462,
+  "extra_reference": {
+    "path": "/home/theseus/tmp/gcc-branch-cse-v1273.HYSWSW/extra-v1280/results.jsonl",
+    "sha256": "82d14f9cb819a3cd828be43472aad5e1fe5060fa8ee265cb2f11644be2fa7ca1"
+  },
+  "installed_unchanged": true,
+  "inventory": {
+    "path": "/home/theseus/tmp/gcc-packed-reconstruct-v1283.pwUNyV/inventory-v1290.json",
+    "sha256": "9203bdd3171dde166bd6a4a814a9f3269d889502dcd4800d1b46cef4fc6aadfd"
+  },
+  "inventory_script": {
+    "path": "/home/theseus/tmp/gcc-packed-reconstruct-v1283.pwUNyV/audit-kcc-asm-v1290.py",
+    "sha256": "a73cd15aadfeac31973fb2f94dc53a1ed6d201e343d16a58f78e76f0b47afb51"
+  },
+  "inventory_summary": {
+    "cells": 80,
+    "equal": 20,
+    "gcc_shorter": 760,
+    "kcc_shorter": 34,
+    "label_pairs": 814
+  },
+  "limitations": [
+    "V1283 ordinary AND in conversion leaves all three masks; V1284 direct fullword load still comparison-normalized; V1285 AND in both normalizers removes one mask but moves/adds masks elsewhere. These assembly-only trials not retained or matrix-qualified.",
+    "V1286 shares exact u16 indirect nonvolatile byte-aligned packed load helper for widening and comparison operand expansion. Requires actual unsigned 16-bit field and recognized width/coordinate, local optimized Type166, no dynamic displacement; comparison wrapper permits direct field or one value-preserving integer widening. Retains comparison mode/sign logic and fallback. No widened memory access or extra operand evaluation.",
+    "V1289 reuses V1261 fixture and V142b runner; actual change bodies match H1024 in24 profiles. Selected input boundaries and controls, not exhaustive of all expression contexts, source types and layouts. General CSE integration and target guard review remain open; no production or policy change."
+  ],
+  "matrix": {
+    "path": "/home/theseus/tmp/gcc-packed-reconstruct-v1283.pwUNyV/matrix-v1287/report.json",
+    "sha256": "22c2f0ac475ccd5dda19cd0bab787de0f0ca5b3e785705364abc864def3a555c"
+  },
+  "parent": {
+    "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-PACKED-LOWPART-20261210-V1282.json",
+    "sha256": "41c8c352e4d709e5827101c8f6f39d5ba48db08d483222746209defd7a501d46"
+  },
+  "rank_census": {
+    "O2": {
+      "counts": {
+        "better": 92,
+        "equal": 12,
+        "worse": 152
+      },
+      "deficits": [
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 14987,
+          "test": "main-candidate-gcc-bitfield-word-displacement-v59x"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 14987,
+          "test": "main-candidate-gcc-bitfield-word-displacement-v59x"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 14987,
+          "test": "main-candidate-gcc-bitfield-word-displacement-v59x"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 14987,
+          "test": "main-candidate-gcc-bitfield-word-displacement-v59x"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 12739,
+          "test": "main-candidate-gcc-indirect-record-index-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 12739,
+          "test": "main-candidate-gcc-indirect-record-index-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 12739,
+          "test": "main-candidate-gcc-indirect-record-index-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 12739,
+          "test": "main-candidate-gcc-indirect-record-index-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 200045,
+          "test": "main-candidate-gcc-packed-complex-words-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 200045,
+          "test": "main-candidate-gcc-packed-complex-words-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 200045,
+          "test": "main-candidate-gcc-packed-complex-words-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 200045,
+          "test": "main-candidate-gcc-packed-complex-words-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 12878,
+          "test": "main-candidate-gcc-packed-double-words-v60d"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 12878,
+          "test": "main-candidate-gcc-packed-double-words-v60d"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 12878,
+          "test": "main-candidate-gcc-packed-double-words-v60d"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 12878,
+          "test": "main-candidate-gcc-packed-double-words-v60d"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 153796,
+          "test": "main-candidate-gcc-packed-mixed-align-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 153796,
+          "test": "main-candidate-gcc-packed-mixed-align-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 153796,
+          "test": "main-candidate-gcc-packed-mixed-align-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 153796,
+          "test": "main-candidate-gcc-packed-mixed-align-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 33280,
+          "test": "main-candidate-gcc-packed-pointer-words-v60c"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 33280,
+          "test": "main-candidate-gcc-packed-pointer-words-v60c"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 33280,
+          "test": "main-candidate-gcc-packed-pointer-words-v60c"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 33280,
+          "test": "main-candidate-gcc-packed-pointer-words-v60c"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 124078,
+          "test": "main-candidate-gcc-packed-qi-array-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 124078,
+          "test": "main-candidate-gcc-packed-qi-array-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 124078,
+          "test": "main-candidate-gcc-packed-qi-array-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 124078,
+          "test": "main-candidate-gcc-packed-qi-array-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 3627602,
+          "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 3627602,
+          "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 723795,
+          "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 723795,
+          "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 14120,
+          "test": "main-candidate-gcc-pdp6-halfword-member-array-v172a"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 14120,
+          "test": "main-candidate-gcc-pdp6-halfword-member-array-v172a"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 14120,
+          "test": "main-candidate-gcc-pdp6-halfword-member-array-v172a"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 14120,
+          "test": "main-candidate-gcc-pdp6-halfword-member-array-v172a"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 2206000,
+          "test": "main-candidate-gcc-pdp6-packed-di-roots-v199"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 2210020,
+          "test": "main-candidate-gcc-pdp6-packed-di-roots-v199"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 641962,
+          "test": "main-candidate-gcc-pdp6-packed-di-roots-v199"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 641592,
+          "test": "main-candidate-gcc-pdp6-packed-di-roots-v199"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 297138514,
+          "test": "main-candidate-gcc-pdp6-packed-di-v199"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 295683579,
+          "test": "main-candidate-gcc-pdp6-packed-di-v199"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 266057348,
+          "test": "main-candidate-gcc-pdp6-packed-di-v199"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 264602413,
+          "test": "main-candidate-gcc-pdp6-packed-di-v199"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 12089908,
+          "test": "main-candidate-gcc-pdp6-packed-mixed-pair-v195"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 12089908,
+          "test": "main-candidate-gcc-pdp6-packed-mixed-pair-v195"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 143324855,
+          "test": "main-candidate-gcc-pdp6-packed-mixed-pair-words-v195"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 143324855,
+          "test": "main-candidate-gcc-pdp6-packed-mixed-pair-words-v195"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 125949617,
+          "test": "main-candidate-gcc-pdp6-packed-mixed-pair-words-v195"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 125949617,
+          "test": "main-candidate-gcc-pdp6-packed-mixed-pair-words-v195"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 42283460,
+          "test": "main-candidate-gcc-pdp6-packed-mixed-stride-v193"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 42283460,
+          "test": "main-candidate-gcc-pdp6-packed-mixed-stride-v193"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 13693431,
+          "test": "main-candidate-gcc-pdp6-packed-mixed-stride-v193"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 13693431,
+          "test": "main-candidate-gcc-pdp6-packed-mixed-stride-v193"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 339570,
+          "test": "main-candidate-gcc-pdp6-packed-named-v187"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 339570,
+          "test": "main-candidate-gcc-pdp6-packed-named-v187"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 339570,
+          "test": "main-candidate-gcc-pdp6-packed-named-v187"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 339570,
+          "test": "main-candidate-gcc-pdp6-packed-named-v187"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 341896523,
+          "test": "main-candidate-gcc-pdp6-packed-pair-access-v198"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 341896523,
+          "test": "main-candidate-gcc-pdp6-packed-pair-access-v198"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 316494797,
+          "test": "main-candidate-gcc-pdp6-packed-pair-access-v198"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 316494797,
+          "test": "main-candidate-gcc-pdp6-packed-pair-access-v198"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 185736,
+          "test": "main-candidate-gcc-pdp6-packed-pair-embedded-v204"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 185736,
+          "test": "main-candidate-gcc-pdp6-packed-pair-embedded-v204"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 185736,
+          "test": "main-candidate-gcc-pdp6-packed-pair-embedded-v204"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 185736,
+          "test": "main-candidate-gcc-pdp6-packed-pair-embedded-v204"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 226150,
+          "test": "main-candidate-gcc-pdp6-packed-pair-parameter-v204"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 226150,
+          "test": "main-candidate-gcc-pdp6-packed-pair-parameter-v204"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 213070,
+          "test": "main-candidate-gcc-pdp6-packed-pair-parameter-v204"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 213070,
+          "test": "main-candidate-gcc-pdp6-packed-pair-parameter-v204"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 32361131,
+          "test": "main-candidate-gcc-pdp6-packed-param-array-v189"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 32361131,
+          "test": "main-candidate-gcc-pdp6-packed-param-array-v189"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 7600596,
+          "test": "main-candidate-gcc-pdp6-packed-param-array-v189"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 7600596,
+          "test": "main-candidate-gcc-pdp6-packed-param-array-v189"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 4333979,
+          "test": "main-candidate-gcc-pdp6-packed-param-pair-v196"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 4333979,
+          "test": "main-candidate-gcc-pdp6-packed-param-pair-v196"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 6479983,
+          "test": "main-candidate-gcc-pdp6-packed-param-pair-v196"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 6479983,
+          "test": "main-candidate-gcc-pdp6-packed-param-pair-v196"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 13251777,
+          "test": "main-candidate-gcc-pdp6-packed-sf-param-v197"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 13251777,
+          "test": "main-candidate-gcc-pdp6-packed-sf-param-v197"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 1923272,
+          "test": "main-candidate-gcc-pdp6-packed-sf-param-v197"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 1923272,
+          "test": "main-candidate-gcc-pdp6-packed-sf-param-v197"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 49041085,
+          "test": "main-candidate-gcc-pdp6-packed-sf-v197"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 49041085,
+          "test": "main-candidate-gcc-pdp6-packed-sf-v197"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 45334485,
+          "test": "main-candidate-gcc-pdp6-packed-sf-v197"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 45334485,
+          "test": "main-candidate-gcc-pdp6-packed-sf-v197"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 50454460,
+          "test": "main-candidate-gcc-pdp6-packed-sf-volatile-v197"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 50454460,
+          "test": "main-candidate-gcc-pdp6-packed-sf-volatile-v197"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 46986430,
+          "test": "main-candidate-gcc-pdp6-packed-sf-volatile-v197"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 46986430,
+          "test": "main-candidate-gcc-pdp6-packed-sf-volatile-v197"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 1391370,
+          "test": "main-candidate-gcc-pdp6-packed-union-root-v192"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 1391370,
+          "test": "main-candidate-gcc-pdp6-packed-union-root-v192"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 1661524,
+          "test": "main-candidate-gcc-pdp6-packed-union-root-v192"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 1661524,
+          "test": "main-candidate-gcc-pdp6-packed-union-root-v192"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 533510,
+          "test": "main-candidate-gcc-pdp6-packed-union-width-v192"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 533510,
+          "test": "main-candidate-gcc-pdp6-packed-union-width-v192"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 543877,
+          "test": "main-candidate-gcc-pdp6-packed-union-width-v192"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 543877,
+          "test": "main-candidate-gcc-pdp6-packed-union-width-v192"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 4838789,
+          "test": "main-candidate-gcc-pdp6-packed-volatile-array-v188"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 4838789,
+          "test": "main-candidate-gcc-pdp6-packed-volatile-array-v188"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 1962605,
+          "test": "main-candidate-gcc-pdp6-packed-volatile-array-v188"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 1962605,
+          "test": "main-candidate-gcc-pdp6-packed-volatile-array-v188"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 144341722,
+          "test": "main-candidate-gcc-pdp6-packed-volatile-pair-v196"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 144341722,
+          "test": "main-candidate-gcc-pdp6-packed-volatile-pair-v196"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 126930442,
+          "test": "main-candidate-gcc-pdp6-packed-volatile-pair-v196"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 126930442,
+          "test": "main-candidate-gcc-pdp6-packed-volatile-pair-v196"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 72650,
+          "test": "main-candidate-gcc-pdp6-packed-volatile-result-v187c"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 72650,
+          "test": "main-candidate-gcc-pdp6-packed-volatile-result-v187c"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 72650,
+          "test": "main-candidate-gcc-pdp6-packed-volatile-result-v187c"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 72650,
+          "test": "main-candidate-gcc-pdp6-packed-volatile-result-v187c"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 585122,
+          "test": "main-candidate-gcc-pdp6-packed-wide-field-v203"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 616736,
+          "test": "main-candidate-gcc-pdp6-packed-wide-field-v203"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 585122,
+          "test": "main-candidate-gcc-pdp6-packed-wide-field-v203"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 616736,
+          "test": "main-candidate-gcc-pdp6-packed-wide-field-v203"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 38739419,
+          "test": "main-candidate-gcc-pdp6-packed-wide-grid-v203"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 47880763,
+          "test": "main-candidate-gcc-pdp6-packed-wide-grid-v203"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 38739419,
+          "test": "main-candidate-gcc-pdp6-packed-wide-grid-v203"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 47880763,
+          "test": "main-candidate-gcc-pdp6-packed-wide-grid-v203"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 789852,
+          "test": "main-candidate-gcc-pdp6-packed-word-stride-v191"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 789852,
+          "test": "main-candidate-gcc-pdp6-packed-word-stride-v191"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 789852,
+          "test": "main-candidate-gcc-pdp6-packed-word-stride-v191"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 789852,
+          "test": "main-candidate-gcc-pdp6-packed-word-stride-v191"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 67862380,
+          "test": "main-candidate-gcc-pdp6-scalar-domain-v172"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 67862380,
+          "test": "main-candidate-gcc-pdp6-scalar-domain-v172"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 67862380,
+          "test": "main-candidate-gcc-pdp6-scalar-domain-v172"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 67862380,
+          "test": "main-candidate-gcc-pdp6-scalar-domain-v172"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 922920,
+          "test": "main-candidate-gcc-pdp6-scalar-store-v138"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 922920,
+          "test": "main-candidate-gcc-pdp6-scalar-store-v138"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 922920,
+          "test": "main-candidate-gcc-pdp6-scalar-store-v138"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 922920,
+          "test": "main-candidate-gcc-pdp6-scalar-store-v138"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 4655,
+          "test": "main-candidate-gcc-stack-narrow-reloc-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 4655,
+          "test": "main-candidate-gcc-stack-narrow-reloc-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 4655,
+          "test": "main-candidate-gcc-stack-narrow-reloc-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 4655,
+          "test": "main-candidate-gcc-stack-narrow-reloc-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 142103,
+          "test": "main-candidate-gcc-stack-pointer-insert-v60t"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 142103,
+          "test": "main-candidate-gcc-stack-pointer-insert-v60t"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 142103,
+          "test": "main-candidate-gcc-stack-pointer-insert-v60t"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 142103,
+          "test": "main-candidate-gcc-stack-pointer-insert-v60t"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 4700,
+          "test": "main-candidate-gcc-volatile-indexed-bitfields-v60a"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 4700,
+          "test": "main-candidate-gcc-volatile-indexed-bitfields-v60a"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 4700,
+          "test": "main-candidate-gcc-volatile-indexed-bitfields-v60a"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 4700,
+          "test": "main-candidate-gcc-volatile-indexed-bitfields-v60a"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 4700,
+          "test": "main-candidate-gcc-wide-bitfield-static-v60b"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 4700,
+          "test": "main-candidate-gcc-wide-bitfield-static-v60b"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 4700,
+          "test": "main-candidate-gcc-wide-bitfield-static-v60b"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 4700,
+          "test": "main-candidate-gcc-wide-bitfield-static-v60b"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 22595,
+          "test": "main-pdp10-packed-unaligned-complex-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 22595,
+          "test": "main-pdp10-packed-unaligned-complex-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 22595,
+          "test": "main-pdp10-packed-unaligned-complex-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 22595,
+          "test": "main-pdp10-packed-unaligned-complex-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 64562,
+          "test": "rh18"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 64562,
+          "test": "rh18"
+        }
+      ]
+    },
+    "Os": {
+      "counts": {
+        "better": 206,
+        "equal": 28,
+        "worse": 22
+      },
+      "deficits": [
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 5,
+          "test": "main-candidate-gcc-bitfield-cast-promotion-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 5,
+          "test": "main-candidate-gcc-bitfield-cast-promotion-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 5,
+          "test": "main-candidate-gcc-bitfield-cast-promotion-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 5,
+          "test": "main-candidate-gcc-bitfield-cast-promotion-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 1,
+          "test": "main-candidate-gcc-dynamic-scalar-member-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 1,
+          "test": "main-candidate-gcc-dynamic-scalar-member-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 1,
+          "test": "main-candidate-gcc-dynamic-scalar-member-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 1,
+          "test": "main-candidate-gcc-dynamic-scalar-member-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 20,
+          "test": "main-candidate-gcc-wide-bitfield-words-v60b"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 1,
+          "test": "main-candidate-gcc-wide-bitfield-words-v60b"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 20,
+          "test": "main-candidate-gcc-wide-bitfield-words-v60b"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 1,
+          "test": "main-candidate-gcc-wide-bitfield-words-v60b"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 5,
+          "test": "main-candidate-pdp10-packed-union-identifier-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 5,
+          "test": "main-candidate-pdp10-packed-union-identifier-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 5,
+          "test": "main-candidate-pdp10-packed-union-identifier-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 5,
+          "test": "main-candidate-pdp10-packed-union-identifier-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "delta": 2,
+          "test": "main-pdp10-packed-unaligned-complex-v1"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "delta": 2,
+          "test": "main-pdp10-packed-unaligned-complex-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 2,
+          "test": "main-pdp10-packed-unaligned-complex-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 2,
+          "test": "main-pdp10-packed-unaligned-complex-v1"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "delta": 3,
+          "test": "rh18"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "delta": 3,
+          "test": "rh18"
+        }
+      ]
+    }
+  },
+  "record_calls_per_run": 328,
+  "remaining_kcc_sequences": [
+    {
+      "cell": "main-candidate-71-base-O1-gcc-bitfield-word-displacement-v59x",
+      "delta": 5,
+      "label": "main",
+      "test": "main-candidate-gcc-bitfield-word-displacement-v59x"
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-bitfield-word-displacement-v59x",
+      "delta": 5,
+      "label": "main",
+      "test": "main-candidate-gcc-bitfield-word-displacement-v59x"
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-ac0-crossword-v186",
+      "delta": 5,
+      "label": "vwrite_1",
+      "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-ac0-crossword-v186",
+      "delta": 5,
+      "label": "vwrite_1",
+      "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-ac0-crossword-v186",
+      "delta": 5,
+      "label": "vwrite_2",
+      "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-ac0-crossword-v186",
+      "delta": 5,
+      "label": "vwrite_2",
+      "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-ac0-crossword-v186",
+      "delta": 5,
+      "label": "write_1",
+      "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-ac0-crossword-v186",
+      "delta": 5,
+      "label": "write_1",
+      "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-ac0-crossword-v186",
+      "delta": 5,
+      "label": "write_2",
+      "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-ac0-crossword-v186",
+      "delta": 5,
+      "label": "write_2",
+      "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-ac0-crossword-v186",
+      "delta": 4,
+      "label": "vwrite_3",
+      "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-ac0-crossword-v186",
+      "delta": 4,
+      "label": "vwrite_3",
+      "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-ac0-crossword-v186",
+      "delta": 4,
+      "label": "write_3",
+      "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-ac0-crossword-v186",
+      "delta": 4,
+      "label": "write_3",
+      "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-stack-narrow-array-v1",
+      "delta": 4,
+      "label": "at_uchar6",
+      "test": "main-candidate-gcc-stack-narrow-array-v1"
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-stack-narrow-array-v1",
+      "delta": 4,
+      "label": "at_uchar6",
+      "test": "main-candidate-gcc-stack-narrow-array-v1"
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-indirect-record-index-v1",
+      "delta": 3,
+      "label": "mixed_read",
+      "test": "main-candidate-gcc-indirect-record-index-v1"
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-indirect-record-index-v1",
+      "delta": 3,
+      "label": "mixed_read",
+      "test": "main-candidate-gcc-indirect-record-index-v1"
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-stack-narrow-array-v1",
+      "delta": 3,
+      "label": "at_char7",
+      "test": "main-candidate-gcc-stack-narrow-array-v1"
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-stack-narrow-array-v1",
+      "delta": 3,
+      "label": "at_char7",
+      "test": "main-candidate-gcc-stack-narrow-array-v1"
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-indirect-record-index-v1",
+      "delta": 2,
+      "label": "half_right",
+      "test": "main-candidate-gcc-indirect-record-index-v1"
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-indirect-record-index-v1",
+      "delta": 2,
+      "label": "half_right",
+      "test": "main-candidate-gcc-indirect-record-index-v1"
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-indirect-record-index-v1",
+      "delta": 2,
+      "label": "mixed_write",
+      "test": "main-candidate-gcc-indirect-record-index-v1"
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-indirect-record-index-v1",
+      "delta": 2,
+      "label": "mixed_write",
+      "test": "main-candidate-gcc-indirect-record-index-v1"
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-packed-mixed-align-v1",
+      "delta": 2,
+      "label": "main",
+      "test": "main-candidate-gcc-packed-mixed-align-v1"
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-packed-mixed-align-v1",
+      "delta": 2,
+      "label": "main",
+      "test": "main-candidate-gcc-packed-mixed-align-v1"
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-addressed-stack-parm-v60m",
+      "delta": 1,
+      "label": "poison_v60l",
+      "test": "main-candidate-gcc-addressed-stack-parm-v60m"
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-addressed-stack-parm-v60m",
+      "delta": 1,
+      "label": "poison_v60l",
+      "test": "main-candidate-gcc-addressed-stack-parm-v60m"
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-indirect-record-index-v1",
+      "delta": 1,
+      "label": "half_write",
+      "test": "main-candidate-gcc-indirect-record-index-v1"
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-indirect-record-index-v1",
+      "delta": 1,
+      "label": "half_write",
+      "test": "main-candidate-gcc-indirect-record-index-v1"
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-ac0-crossword-v186",
+      "delta": 1,
+      "label": "main",
+      "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-ac0-crossword-v186",
+      "delta": 1,
+      "label": "main",
+      "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-scalar-extract-v60l",
+      "delta": 1,
+      "label": "poison_v60l",
+      "test": "main-candidate-gcc-scalar-extract-v60l"
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-scalar-extract-v60l",
+      "delta": 1,
+      "label": "poison_v60l",
+      "test": "main-candidate-gcc-scalar-extract-v60l"
+    }
+  ],
+  "retained_candidate": 1286,
+  "schema": "gcc-pdp6-phase-h-packed-reconstruct-v1290",
+  "trials": {
+    "1283": {
+      "assembly": {
+        "O1": {
+          "path": "/home/theseus/tmp/gcc-packed-reconstruct-v1283.pwUNyV/change-v1283-O1.s",
+          "sha256": "deb115b1cc3b378fc6d36bd32d6f0131377ce87303ffe22321bef1243b0f13a3"
+        },
+        "O2": {
+          "path": "/home/theseus/tmp/gcc-packed-reconstruct-v1283.pwUNyV/change-v1283-O2.s",
+          "sha256": "0e73b2c86d69b1288344c8798cd2f787f096a791d82f43005d06538d665c941c"
+        },
+        "Os": {
+          "path": "/home/theseus/tmp/gcc-packed-reconstruct-v1283.pwUNyV/change-v1283-Os.s",
+          "sha256": "db57c69bf03e71a27f54ae2a91e5d4ab1a69375e5ff5c80b256920798a46f349"
+        }
+      },
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-packed-reconstruct-v1283.pwUNyV/compiler-v1283/cc1",
+        "sha256": "0359d040c6b088187234fbf380bb7b1f3033f9cbd454430c937d6d548c4f7a0a"
+      },
+      "disposition": "assembly_only_masks_remain",
+      "patch_relative_to_v1278": {
+        "path": "/home/theseus/tmp/gcc-packed-reconstruct-v1283.pwUNyV/packed-reconstruct-v1283.patch",
+        "sha256": "5c074883f9e529b37735de0a0727608d3bccc568caf2989dd07e50d6a0e5a380"
+      },
+      "source": {
+        "path": "/home/theseus/tmp/gcc-packed-reconstruct-v1283.pwUNyV/expr-v1283.c",
+        "sha256": "b2bc590b14dbe574fd41ec71d7afd324b92f9092f6e923cd95bfc559704946b3"
+      }
+    },
+    "1284": {
+      "assembly": {
+        "O1": {
+          "path": "/home/theseus/tmp/gcc-packed-reconstruct-v1283.pwUNyV/change-v1284-O1.s",
+          "sha256": "9b737e11b4feaf75d4e07299af166916923ee7b07c7b7c412c5949fe543adc17"
+        },
+        "O2": {
+          "path": "/home/theseus/tmp/gcc-packed-reconstruct-v1283.pwUNyV/change-v1284-O2.s",
+          "sha256": "6510180077bedb344c1344ed66ce842515e6a1e2c758819ee2a790e678c66320"
+        },
+        "Os": {
+          "path": "/home/theseus/tmp/gcc-packed-reconstruct-v1283.pwUNyV/change-v1284-Os.s",
+          "sha256": "1d67aff0e7c55b67bfb50f92a3f445d22b551888c40937f77c09b13c3100a5bf"
+        }
+      },
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-packed-reconstruct-v1283.pwUNyV/compiler-v1284/cc1",
+        "sha256": "f9b198ab63b44339d85a78e83355d6f9bb91780579a1a10d4fc73b82fef70296"
+      },
+      "disposition": "assembly_only_comparison_renormalizes",
+      "patch_relative_to_v1278": {
+        "path": "/home/theseus/tmp/gcc-packed-reconstruct-v1283.pwUNyV/packed-reconstruct-v1284.patch",
+        "sha256": "3d80151886ddd522f405df107c09d0e46152bd571fa4a1e94859769925fc27fd"
+      },
+      "source": {
+        "path": "/home/theseus/tmp/gcc-packed-reconstruct-v1283.pwUNyV/expr-v1284.c",
+        "sha256": "f10960191b23dab85d7a81c5e6362595e05cfae312dde07afdf67428f9f40247"
+      }
+    },
+    "1285": {
+      "assembly": {
+        "O1": {
+          "path": "/home/theseus/tmp/gcc-packed-reconstruct-v1283.pwUNyV/change-v1285-O1.s",
+          "sha256": "6be038f07f0c5ec8236ef56f415bf4bad4a52851b479f0c65992a912ff46e6ca"
+        },
+        "O2": {
+          "path": "/home/theseus/tmp/gcc-packed-reconstruct-v1283.pwUNyV/change-v1285-O2.s",
+          "sha256": "e69c46ff6e48a421bdf319f732643aaa99223bfd1e94c5e74af2aa15a41a37d9"
+        },
+        "Os": {
+          "path": "/home/theseus/tmp/gcc-packed-reconstruct-v1283.pwUNyV/change-v1285-Os.s",
+          "sha256": "d42f905974fe448a472392c0fa26786c2536eb0f5837905718a9fc562de2a6db"
+        }
+      },
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-packed-reconstruct-v1283.pwUNyV/compiler-v1285/cc1",
+        "sha256": "14c20bbaa1096598fe2147450cbaa370141e44ffa45d8686431bd28c58e0995d"
+      },
+      "disposition": "assembly_only_partial_mask_elimination_and_relocation",
+      "patch_relative_to_v1278": {
+        "path": "/home/theseus/tmp/gcc-packed-reconstruct-v1283.pwUNyV/packed-reconstruct-v1285.patch",
+        "sha256": "d4c85e91f5d1de2d6c43ea73ef1dd02aaee99ac49307ca0b7a48bcf6924a0ef8"
+      },
+      "source": {
+        "path": "/home/theseus/tmp/gcc-packed-reconstruct-v1283.pwUNyV/expr-v1285.c",
+        "sha256": "a9c6745f85f1cd3bb7e1d243c4b540f1525e42b15e1277499ea22ae14c508ba0"
+      }
+    },
+    "1286": {
+      "assembly": {
+        "O1": {
+          "path": "/home/theseus/tmp/gcc-packed-reconstruct-v1283.pwUNyV/change-v1286-O1.s",
+          "sha256": "eedad72e171c7090f176d7a44a431d7181cc42ba95945fa696e45620d85061a6"
+        },
+        "O2": {
+          "path": "/home/theseus/tmp/gcc-packed-reconstruct-v1283.pwUNyV/change-v1286-O2.s",
+          "sha256": "9d3d100195a3b9612b766455713f88bedf5f07c3cc92b0171525a837806fce67"
+        },
+        "Os": {
+          "path": "/home/theseus/tmp/gcc-packed-reconstruct-v1283.pwUNyV/change-v1286-Os.s",
+          "sha256": "622f8aeb4efa6fa330d5a5628e8fddadf974abfc08e1258794aa93c23b98af9d"
+        }
+      },
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-packed-reconstruct-v1283.pwUNyV/compiler-v1286/cc1",
+        "sha256": "a538103c9df260f0a6337508a056500f5c76cfa0928fcc15c7e29c69a6cb0dd7"
+      },
+      "disposition": "private_candidate",
+      "patch_relative_to_v1278": {
+        "path": "/home/theseus/tmp/gcc-packed-reconstruct-v1283.pwUNyV/packed-reconstruct-v1286.patch",
+        "sha256": "1c35837e3888fe34319b0b57a2d9d9364d8efbfc3ae2de77b4989e7de6617b6c"
+      },
+      "source": {
+        "path": "/home/theseus/tmp/gcc-packed-reconstruct-v1283.pwUNyV/expr-v1286.c",
+        "sha256": "0463e38877947a457c81eb737792a2c27400ade4f39be00921c104d15ad3fb5d"
+      }
+    }
+  }
+}

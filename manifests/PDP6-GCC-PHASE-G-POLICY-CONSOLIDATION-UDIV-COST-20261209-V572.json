@@ -1,0 +1,224 @@
+{
+  "backup": "/home/theseus/tmp/gcc-phase-g-udiv-cost-v570.22A8ET7s/promotion-v572/cc1-before-v572",
+  "baseline_cost_discrepancies": 64,
+  "clean_build": "/home/theseus/tmp/gcc-phase-g-udiv-cost-v570.22A8ET7s",
+  "clean_cost_discrepancies": 0,
+  "compiler_sha256": "139993bd09cb7ebc3d8e75fe0160aa39c9792df3280894ae57e3d95e948df6a8",
+  "corpus": {
+    "assembly_differences": [
+      "remaining/gcc-float-canonical-conversions-v45b-71-base-O2",
+      "remaining/gcc-float-canonical-conversions-v45b-71-base-Os",
+      "remaining/gcc-float-canonical-conversions-v45b-71-pdp6-O2",
+      "remaining/gcc-float-canonical-conversions-v45b-71-pdp6-Os",
+      "remaining/gcc-float-canonical-conversions-v45b-72-base-O2",
+      "remaining/gcc-float-canonical-conversions-v45b-72-base-Os",
+      "remaining/gcc-float-canonical-conversions-v45b-72-pdp6-O2",
+      "remaining/gcc-float-canonical-conversions-v45b-72-pdp6-Os",
+      "remaining/gcc-pdp6-wide-memory-v11-71-base-O2",
+      "remaining/gcc-pdp6-wide-memory-v11-71-base-Os",
+      "remaining/gcc-pdp6-wide-memory-v11-71-pdp6-O2",
+      "remaining/gcc-pdp6-wide-memory-v11-71-pdp6-Os"
+    ],
+    "exact_target_objects": 1386,
+    "path": "/home/theseus/tmp/gcc-phase-g-udiv-cost-v570.22A8ET7s/corpus-v571/results.jsonl",
+    "script": "audit-gcc-pdp6-udiv-cost-corpus-v571.py",
+    "script_sha256": "7af123fd29dec67e1e3b6da54f4c8175ce95bdc672dd348fb29f038d76523dc0",
+    "sha256": "1af763906b66465ebd26405474bfa53a92e0e654e96a051e0277b0005ca0842d"
+  },
+  "cost_model_helper_log": {
+    "path": "/home/theseus/tmp/gcc-phase-g-final-review-v567.ZZu2808u/cost-model-v7-v570.log",
+    "sha256": "65a080066a0fb49392f5ac053dca4b53a2aa9bbd797852459d59052dea2882bd"
+  },
+  "cost_regression_cases": 272,
+  "floating_checks": 10112,
+  "floating_model_runs": 32,
+  "full_phase_g_complete": false,
+  "generated_sha256": {
+    "insn-attr.h": "ff4165f4a5fab210af808e4568afdb3ade330710ef0a06735b6e3ea440b39fd3",
+    "insn-attrtab.c": "494013a8649ac65924362a6fc010cd6e435899fa6779a3f4934af8443dd8a849",
+    "insn-codes.h": "c69fc0c0e6f824779f4d7a16c50c75be977b2f09a3b071cfb1c51f7d4652e5e2",
+    "insn-constants.h": "728b98b8446ed90e09082d8fc85ee861937cea01e0e352f252dfcd523608d1b1",
+    "insn-emit.c": "5a0cbc0b2da2fd76b78ae007a237cb0622de1d0a31b87c5a3f7199b0ff286053",
+    "insn-extract.c": "82013700c0491e11612c9fb17ccc577c0ea38b14bf253f656bfcbf2344bbe166",
+    "insn-flags.h": "348db58ffdc5e18ea3191f9102f7091801500a0bbc94e73c7ef3948348867745",
+    "insn-opinit.c": "66db7f89660976ceaf095f8d7252accf672ef55f2ed5d43cad6152653cfb4da5",
+    "insn-output.c": "d5e6c3bb846ad6375800411a8487d2424bfedd40ede5bb9e3df0cae50a2a7047",
+    "insn-peep.c": "8290027044cd5a92dde48fa1368e5374cf38b2483874641dcd7531b24923b8b6",
+    "insn-recog.c": "00463ca36d64cb2b76d8455152517c5ef034b89020b0ac22a1e47854d1693b49"
+  },
+  "installed": true,
+  "installed_files": {
+    "bin/pdp10-dec-none-gcc": "fdd5bd63186db75aff544361f0984187d11db398b504cba77fe3edfe636ff39d",
+    "lib/gcc-lib/pdp10-dec-none/3.2/cc1": "139993bd09cb7ebc3d8e75fe0160aa39c9792df3280894ae57e3d95e948df6a8",
+    "lib/gcc-lib/pdp10-dec-none/3.2/collect2": "6a25463a9c3648e63b636ae3a9f09d55bcfd780119bb28fbeea19e2fd2ae477b",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/kcc-libc-memcmp-v2.s": "0e2d94d795b0e1204ef8eefc6b43182bfcd8252b788a0bcdf3c6d818cdfa197c",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/kcc-libc-memcpy-v1.s": "8cdde717372db10c331b9f84601231ab28031d8fa86448ea9e9dc0c6289d8e9c",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/kcc-libc-memmove-v1.s": "59e16d7be3b4fb4481e1370ea07efbf010d4b52c7fdd63859ac019efc010afd5",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/kcc-libc-memset-v1.s": "68182a56f59bfc8d52db50511985b90ee4f783ec44a7c5481183cadfb6099479",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10c-v2.a": "26f580699b5daefbe50860a5ab82fdf9873f2a1e02d901ecec5aff51b504e0fa",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10ctype-c-locale-v1.a": "790b064ecef6857d98c9a30b326c638af839b70931b19fc603fbe9b10aee99a3",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10fp36-pdp6-v1.a": "de4aa2f79db32c5c95747a658c2f4d6366e69efbb626b0f2ff3b21f847e2e7b2",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10fp36-signed-df-pdp6-v1.a": "fad2b3371567a2dde082bfbe2227220cd183ec9322eef6eaba763efd5f252b73",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10heap-arena-v1.a": "1d45e90f2aefe75028392832d6ee10442b84c4b6cbf50f801ff21af6311622c8",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10math-v1.a": "fb6ed679d077d5d730d9bbaaff4162511ffa7625e4a2d06c802082a0a86d34a7",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10stdio-daimos-v1.a": "9e3b09507d05a3c7922faae96a4fabf298a667985be22af23f9bae2a16511ce3",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10stdio-v1.a": "7723bd42ccfcc7712514514aba771c6decde0cc9b5ba122ee8d176efb56c4cdf",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10stdio-v2.a": "0b831f9f2fc73bd9d9209241e9dfe79b1cd6655ef6796dad06a674f812020689",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10stdio-v3.a": "b290ba235312b036f26260eb60600696a9474103d9d4a8a1e1a2942e1b0c0bc6",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/p10bytes-v2.s": "df99d0548d190f84810cd6c8a76c0d57a6533248903edbfd56591cc683362593",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/p10heap-arena-v1.s": "543067a48933505f272fc3cc4182d834cdc9175684cfe2d2a49ffab9bc7b2010",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/p10stdio-format-v1.s": "572cba1e62fa0f54e943cde264794256dc88fd695c67c52159edf7ebec3c1895",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/p10stdio-format-v2.s": "ec550982a76761ce34839d15dd5d81c5952b931cb39e02088f5e5a322f96fc9f",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/p10stdio-format-v3.s": "3847e510bbbd0f4a738b2a98d7809808fee8fb57fad6956b9fbe378226b27aed",
+    "lib/gcc-lib/pdp10-dec-none/3.2/include/float.h": "dd4e243cf4164aee8e22149e74da72ea132426f6b8f6fdde9cb3e17f3a814da4",
+    "lib/gcc-lib/pdp10-dec-none/3.2/libgcc.a": "f1b37aa44fbabb6b099275252f5f669cb601a66fa63a3e6a1dea4d48fc078527",
+    "lib/gcc-lib/pdp10-dec-none/3.2/pdp6/libgcc.a": "2b04b3b2dd19b46ce6565d5ab870744f664f85793f5e9007eca7258ab9ceda6a",
+    "lib/gcc-lib/pdp10-dec-none/3.2/pdp6/raw72/libgcc.a": "1a260ffdb9b3d60f3d452f7a76dd9b7fa8d1dfd4108e7ee1da6264e17d5ea28b",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10c-v2.a": "c17495e244ca670a7dd651c7b3a6cec4e2ee9629ea7787466f994357e49f8d5a",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10heap-arena-v1.a": "0156b7e604609f666ac2b90ec1dd88464e6fea0f055ddcd42061c09b63be6aa4",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10math-v1.a": "0d2b51f483f629e3ec525530c7a3014fc38cc358676346c506fad5bedf62eb23",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10stdio-v1.a": "ff071c7dca2da34c89e628b5ff64f271d20813e14cb2ec38d7c5ac0827c9b64c",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10stdio-v2.a": "d175e361dff47826ba1d3edc95894fb8c7903e8141e68bafb526ca5492f694b6",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10stdio-v3.a": "3847777263243c98bbd1aa135be1ef14581274edf2fcebdbbc351da8e1e6472f",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/p10heap-arena-v1.s": "7931db1955c906b265fe513c1711c86cc4631aa3653362d44c01df09e1e44264",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/p10stdio-format-v1.s": "d9ac0d7ffba62c7e61f7ca181113f314b0d96e37212764b13c1cf76cc35d740b",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/p10stdio-format-v2.s": "26f056807320e926cb093376a0e49c49d3c059e32eca9cbadf7a2ff8cb77e319",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/p10stdio-format-v3.s": "c637c0a79885be2b80683f90bd6b0c5904157e729a2a099f61eb7c776ab6c3f5",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/libgcc.a": "35a907ef88d82621f6c3f8c1df6eba5732bd41704b95babf4968f20429ae02ca",
+    "lib/gcc-lib/pdp10-dec-none/3.2/specs": "dcc34f53530e2584bf33b0ddacb6efa5590fdcb5b6220c1b324174e644570453",
+    "lib/gcc-lib/pdp10-dec-none/3.2/tradcpp0": "af24176cbe3a628a7145010eab7792906282899b51719367fbfb42f12e1b2f8e",
+    "lib/kcc/freestanding/kcc-libc-memcmp-v2.s": "0e2d94d795b0e1204ef8eefc6b43182bfcd8252b788a0bcdf3c6d818cdfa197c",
+    "lib/kcc/freestanding/kcc-libc-memcpy-v1.s": "8cdde717372db10c331b9f84601231ab28031d8fa86448ea9e9dc0c6289d8e9c",
+    "lib/kcc/freestanding/kcc-libc-memmove-v1.s": "59e16d7be3b4fb4481e1370ea07efbf010d4b52c7fdd63859ac019efc010afd5",
+    "lib/kcc/freestanding/kcc-libc-memset-v1.s": "68182a56f59bfc8d52db50511985b90ee4f783ec44a7c5481183cadfb6099479",
+    "lib/kcc/freestanding/libp10c-v2.a": "26f580699b5daefbe50860a5ab82fdf9873f2a1e02d901ecec5aff51b504e0fa",
+    "lib/kcc/freestanding/libp10heap-arena-v1.a": "1d45e90f2aefe75028392832d6ee10442b84c4b6cbf50f801ff21af6311622c8",
+    "lib/kcc/freestanding/p10bytes-v2.s": "df99d0548d190f84810cd6c8a76c0d57a6533248903edbfd56591cc683362593",
+    "lib/kcc/freestanding/p10heap-arena-v1.s": "543067a48933505f272fc3cc4182d834cdc9175684cfe2d2a49ffab9bc7b2010",
+    "lib/libc.a": "cdaf55d0f37b58677cf7190b2bb0fbffb90ac1bd3fb66fbc1fbf3b04ea3d0b5d"
+  },
+  "parent": {
+    "PDP6-GCC-PHASE-G-ABSOLUTE-BYTE-CONTEXT-20261209-V536.json": "0f5100d3d709e58312a183c1fedc3d90488efb2ad8eb02b161213c2ea9738493",
+    "PDP6-GCC-PHASE-G-STATIC-FIELD-POLICY-20261209-V561.json": "ff788ec534a0828c946b467117858161fc01c009afc18af756c2ffbf0f28fc44",
+    "PDP6-GCC-PHASE-G-SYSTEM-COMPILER-20261209-V444.json": "b6052a50b3bd93cabbaa0b232597a3cce759659b5ace202771ed7110978f6042"
+  },
+  "postinstall_cost_discrepancies": 0,
+  "previous_compiler_sha256": "5d87b5750f9d5bbb2a8d95ba7e2a3c6d22b506480d608615a8318c7239d8ca7f",
+  "push_log_sha256": "1125038f93e542b2a350467bfddc93b80bf8bbf1d7ed008f323da3cc046ac9be",
+  "pushed": true,
+  "release_ready": false,
+  "remote_branch": "master",
+  "reports": {
+    "float-v568": {
+      "compiler_sha256": "5d87b5750f9d5bbb2a8d95ba7e2a3c6d22b506480d608615a8318c7239d8ca7f",
+      "path": "/home/theseus/tmp/gcc-phase-g-final-review-v567.ZZu2808u/float-v568.json",
+      "script": "test-gcc-pdp6-narrow-float-v568.py",
+      "script_sha256": "8e16a203cd3be30a4a04779966333f8645cddaa0ed2e3cb9ff1abd6cb35ae8b1",
+      "sha256": "cb7d933233b89c4c209ade7f1f38b6aa2fd49da273d6d7015db589bedb435ca4"
+    },
+    "index-v564": {
+      "compiler_sha256": "5d87b5750f9d5bbb2a8d95ba7e2a3c6d22b506480d608615a8318c7239d8ca7f",
+      "path": "/home/theseus/tmp/gcc-phase-g-static-policy-v562.UNxeCFn5/index-v564.json",
+      "script": "audit-gcc-pdp6-static-policy-tail-v564.py",
+      "script_sha256": "822a815c05e0e6b5a890b74e22a84b9aac092a235d654a377d2cb9c8d6b0f400",
+      "sha256": "006218adf6c227c8186c8f4f78122527ed6c84887fb5d8590f58bdeeb9697226"
+    },
+    "index-v565": {
+      "compiler_sha256": "5d87b5750f9d5bbb2a8d95ba7e2a3c6d22b506480d608615a8318c7239d8ca7f",
+      "path": "/home/theseus/tmp/gcc-phase-g-static-policy-v562.UNxeCFn5/index-v565.json",
+      "script": "audit-gcc-pdp6-dynamic-encoded-policy-v565.py",
+      "script_sha256": "4345f105304e0b39f350720669fda0e2fc457d54fbd6d8d5c83ffd2ebe546fe6",
+      "sha256": "35238652bdd75158991e589a8b2744e7abca2fca9c8f3677da335d61b6db6f8c"
+    },
+    "index-v566": {
+      "compiler_sha256": "5d87b5750f9d5bbb2a8d95ba7e2a3c6d22b506480d608615a8318c7239d8ca7f",
+      "path": "/home/theseus/tmp/gcc-phase-g-static-policy-v562.UNxeCFn5/index-v566.json",
+      "script": "audit-gcc-pdp6-dynamic-ap-policy-v566.py",
+      "script_sha256": "173d5525b134b3fa51f17a44850bfc7cc3a45d0b2fcfc3c5ad4f319be0125249",
+      "sha256": "a894d7485abebe593e890b105b4bc9a89b976ad68e65f83e47636fe04e6a729a"
+    },
+    "index-v567": {
+      "compiler_sha256": "5d87b5750f9d5bbb2a8d95ba7e2a3c6d22b506480d608615a8318c7239d8ca7f",
+      "path": "/home/theseus/tmp/gcc-phase-g-final-review-v567.ZZu2808u/index-v567.json",
+      "script": "audit-gcc-pdp6-policy-consolidate-v567.py",
+      "script_sha256": "24c700867cd2226b89149e69bebd29662208ceeae7af235cd7d32e9e983dac0f",
+      "sha256": "d746473b38dc2c3d4abc2bfd4f31b69b80763f5c355aa54f11563cf66ef6e955"
+    },
+    "udiv-baseline-v569": {
+      "compiler_sha256": "5d87b5750f9d5bbb2a8d95ba7e2a3c6d22b506480d608615a8318c7239d8ca7f",
+      "path": "/home/theseus/tmp/gcc-phase-g-final-review-v567.ZZu2808u/udiv-baseline-v569.json",
+      "script": "test-gcc-pdp6-udiv-cost-v569.py",
+      "script_sha256": "a84001af9b95c86d48ba4e38f8046cbdcadef6c7c0558521943a19d24abd7480",
+      "sha256": "c2acec175b3c295ef0ea11a86810387d3b3c30daf989ef9fa7244d5e398a00e7"
+    },
+    "udiv-clean-v570": {
+      "compiler_sha256": "139993bd09cb7ebc3d8e75fe0160aa39c9792df3280894ae57e3d95e948df6a8",
+      "path": "/home/theseus/tmp/gcc-phase-g-final-review-v567.ZZu2808u/udiv-clean-v570.json",
+      "script": "test-gcc-pdp6-udiv-cost-v569.py",
+      "script_sha256": "a84001af9b95c86d48ba4e38f8046cbdcadef6c7c0558521943a19d24abd7480",
+      "sha256": "9764759d1d4b5a31c3382433ed42d257452dcb21b7306736be32ad8c8731efdb"
+    },
+    "udiv-installed-v572": {
+      "compiler_sha256": "139993bd09cb7ebc3d8e75fe0160aa39c9792df3280894ae57e3d95e948df6a8",
+      "path": "/home/theseus/tmp/gcc-phase-g-final-review-v567.ZZu2808u/udiv-installed-v572.json",
+      "script": "test-gcc-pdp6-udiv-cost-v569.py",
+      "script_sha256": "a84001af9b95c86d48ba4e38f8046cbdcadef6c7c0558521943a19d24abd7480",
+      "sha256": "9764759d1d4b5a31c3382433ed42d257452dcb21b7306736be32ad8c8731efdb"
+    }
+  },
+  "schema": "pdp6-gcc-phase-g-policy-consolidation-udiv-cost-v572",
+  "scope": "V531 bounded source inventory complete, V570 cost-only correction and unchanged target object corpus. No silent relabeling of prior context/producer/price source hashes. Finish finite G5 applicability and G6/G7 acceptance using source-impact and exact-output evidence, not a new whole guest sweep.",
+  "source_commit": "db4f7b080241dfd96e2092cfef2bece3116a1eb9",
+  "source_complete": false,
+  "source_patch": {
+    "path": "/home/theseus/tmp/gcc-phase-g-udiv-cost-v570.22A8ET7s/source-v570.patch",
+    "sha256": "83b0e9c084542722c43df66ee0dca93d1c163363cd42f15608ec4ce0bb87f8ad"
+  },
+  "source_sha256": {
+    "gcc/combine.c": "6864459057e17077132e7efe01ef9252d2bdbded7cdb49c0aaaedac3367e6a45",
+    "gcc/config/pdp10/pdp10.c": "79b9bb83889bd76de563afb55caa845b119d4289232a880d75035c7907d4df23",
+    "gcc/cse.c": "f85107e8f307518af141ddb59f10dd112e1043a5e9f9b509663556cdfe684080",
+    "gcc/emit-rtl.c": "acf186df5907aff8d34d15bc25f5e5306e38910d3e467c6aba3688b9f0ffe2f5",
+    "gcc/function.c": "14870ad04953cb0a128d27a7057826f764f259931a201d61d9c723115c806219",
+    "gcc/reload.c": "817cb99951a0c7b87767851f2430543b8971ad5165a58f6be7eef17637e17346",
+    "gcc/reload1.c": "3090ca1d0d80a0a837203f431c88d0dc318086880037872b92d786fedcb5ba26",
+    "gcc/rtl.h": "717101ac4681a7622d620faf1ae7aacc42c8743fa6aa4f1605596354bb872134",
+    "gcc/simplify-rtx.c": "d1420d3f8e2b81293a874ae346b48f8e1bf675980681e963e7bcae6d7c1eeccc"
+  },
+  "v531_index": {
+    "actual_ap_witnesses": 144,
+    "candidates": 533,
+    "compiler_sha256": "5d87b5750f9d5bbb2a8d95ba7e2a3c6d22b506480d608615a8318c7239d8ca7f",
+    "definition_references": 630,
+    "dynamic_contexts": 8910,
+    "dynamic_roots": 121,
+    "excluded": 91,
+    "lowering_roots": 104,
+    "metadata": 6,
+    "negative_controls": {
+      "duplicate-obligation": "missing or duplicate obligation",
+      "missing-dynamic-context": "missing dynamic context",
+      "missing-encoded-form": "duplicate or unknown dynamic context",
+      "missing-floating-family": "missing candidate definition",
+      "missing-obligation": "missing or duplicate obligation",
+      "missing-static-path": "missing or duplicate static path",
+      "missing-template-policy": "missing static template policy",
+      "stale-definition": "stale definition",
+      "unsupported-opcode": "unsupported encoded opcode 000"
+    },
+    "old_id_reconciliations": [
+      "dynamic:define_insn:b001e06cbff977f6",
+      "semantic:define_insn:d9f577314529c049/alt0",
+      "semantic:define_insn:da8bd3badb4483bb/alt0"
+    ],
+    "semantic_roots": 283,
+    "source_id_rebinds": [
+      "semantic-residual:define_insn:e9a90eb9fd8fa5bb/alt0",
+      "semantic-residual:define_insn:a0b5d4fbbaa59c52/alt0"
+    ],
+    "source_obligations": 508,
+    "static_executable_contracts": 440,
+    "static_paths": 450
+  },
+  "work": "/home/theseus/tmp/gcc-phase-g-final-review-v567.ZZu2808u"
+}

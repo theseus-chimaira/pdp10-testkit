@@ -1,0 +1,348 @@
+{
+  "candidate": {
+    "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/scalar-param-load-v2190/cc1",
+    "sha256": "7712e4ba6f45fcc16b8e48988210d39690bb7ade22fe6ca351982de0bf34667d"
+  },
+  "g": {
+    "assembly_exact": 462,
+    "reference_report": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/extra-v2187/results.jsonl",
+      "sha256": "049fb6cf67b9c90acd4c6f6aaf87db5bf1d84105f0b0ad249989fc28ba743698"
+    },
+    "report": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/extra-v2194/results.jsonl",
+      "sha256": "3e125f5ab2f556ccf54030b6e48b807faaf86bc0de67709e42c514952a8e64c1"
+    }
+  },
+  "h": {
+    "legacy": {
+      "absolute_losses": 0,
+      "changed_cells": [
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-sf-param-v197",
+          "delta_words_ticks_stack": [
+            0,
+            -4235160,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+          "delta_words_ticks_stack": [
+            0,
+            -4235160,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-sf-param-v197",
+          "delta_words_ticks_stack": [
+            0,
+            -4235160,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+          "delta_words_ticks_stack": [
+            0,
+            -4235160,
+            0
+          ]
+        }
+      ],
+      "counts": {
+        "EXACT": 548,
+        "PASS": 4,
+        "REUSED": 472
+      },
+      "delta_words_ticks_stack": [
+        0,
+        -16940640,
+        0
+      ],
+      "rank_gaps": {
+        "O1": 0,
+        "O2": 89560188,
+        "Os": 0
+      },
+      "ranks": {
+        "O1_win": 256,
+        "O2_loss": 80,
+        "O2_tie": 20,
+        "O2_win": 156,
+        "Os_tie": 50,
+        "Os_win": 206
+      },
+      "reference_report": {
+        "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/matrix-v2186/report.json",
+        "sha256": "75313d0250400f43a0c8b0776d40057f534106dd8156c28e9718288a1e322ce5"
+      },
+      "report": {
+        "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/matrix-v2193/report.json",
+        "sha256": "03f746f139699e6b9338a942376cf0e7d5c192fef62d2a3b32e74720d26e7f77"
+      }
+    },
+    "nofold": {
+      "absolute_losses": 0,
+      "changed_cells": [
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-sf-param-v197",
+          "delta_words_ticks_stack": [
+            0,
+            -4236960,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+          "delta_words_ticks_stack": [
+            0,
+            -4235160,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-sf-param-v197",
+          "delta_words_ticks_stack": [
+            0,
+            -4236960,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+          "delta_words_ticks_stack": [
+            0,
+            -4235160,
+            0
+          ]
+        }
+      ],
+      "counts": {
+        "EXACT": 548,
+        "REUSED": 476
+      },
+      "delta_words_ticks_stack": [
+        0,
+        -16944240,
+        0
+      ],
+      "rank_gaps": {
+        "O1": 0,
+        "O2": 87835598,
+        "Os": 0
+      },
+      "ranks": {
+        "O1_win": 256,
+        "O2_loss": 80,
+        "O2_tie": 20,
+        "O2_win": 156,
+        "Os_tie": 48,
+        "Os_win": 208
+      },
+      "reference_report": {
+        "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/matrix-v2185/report.json",
+        "sha256": "1dbb7ccc76adac1d4a03e5a003d7e21884cf39e1f7d753e54283e327ed64087a"
+      },
+      "report": {
+        "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/matrix-v2192/report.json",
+        "sha256": "1c07afe8c71ba2d54ea5d333ac172ecd9688584dbc3317981fa583e87a8e39a2"
+      }
+    }
+  },
+  "kcc": {
+    "report": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/kcc-asm-v2135.json",
+      "sha256": "7a641c931ca9c5774622e1189947746562ad9fe90cced9c00a0f0a488644e092"
+    },
+    "scope": "Existing V1826 textual mnemonic inventory rerun on candidate O1 and frozen KCC objects; not independent KCC compilation or timing equivalence",
+    "summary": {
+      "cells": 80,
+      "equal": 30,
+      "gcc_shorter": 784,
+      "kcc_shorter": 0,
+      "label_pairs": 814
+    }
+  },
+  "limits": [
+    "V2190 O2 store-only opens four size ranks (58 words); ordinary-only opens two ranks (28 words). Load-only qualifies and closes two O2 ranks. V2196 shared store without volatility restriction opens two size ranks (6 words); shared nonvolatile store passes512 focus profiles and full H absolute gates in both modes but legacy has two one-word Os deficits. Do not adopt shared store until both size rankings close. Initial combined manifest assertion correctly rejected the legacy rank deficits; no combined manifest was written.",
+    "No fresh scalar-specific physical observations or independent KCC compilation; previous transaction objects remain exact. Clean release remains open. Production unchanged."
+  ],
+  "parent": {
+    "path": "manifests/PDP6-GCC-PHASE-H-EVEN-RECORD-BYTE-STORE-20261212-V2189.json",
+    "sha256": "1ccda3607a6cb109565b4e6c85065dae9779183906ab4d83e7844d8720930ad4"
+  },
+  "patch": {
+    "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/scalar-param-load-coordinate-v2190.patch",
+    "sha256": "0e3e453711a3b84cf298f8d7f5c1f00e868476957b29303c8be2c5e6289bdfd9"
+  },
+  "physical": {
+    "previous_report": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/packed-observer-v2146/report.json",
+      "sha256": "dc52e62a5992b6393c98b6b4d8e0c352c7837da32fd31a80961dcd8244149c6a"
+    },
+    "scope": "V202/V203 exact object rebind in both H modes; no fresh scalar-specific ordered physical observation"
+  },
+  "policy": [
+    "For local Type166 O2, reuse the existing physical word-coordinate path for full scalar-word loads from word-addressed parameter memory homes with byte-aligned fields and proven even byte displacement. Keep all stores and Os loads unchanged."
+  ],
+  "production_rebase": {
+    "control_and_candidate_outcomes": 16,
+    "frozen_prefix": "/home/theseus/tmp/gcc-bitfield-rebase-v1991.zdS8tI1R/prefix-v1454",
+    "historical_baseline_objects_exact": 1024,
+    "installed_nofold": {
+      "path": "/home/theseus/tmp/gcc-bitfield-rebase-v1991.zdS8tI1R/matrix-v1994/report.json",
+      "sha256": "1107e3da5237429a0fbff0a63cedf13b1f6eaece3f1bba9004957a3497d5c40e"
+    },
+    "installed_v375": {
+      "path": "/home/theseus/tmp/gcc-bitfield-rebase-v1991.zdS8tI1R/installed-v375/cc1",
+      "sha256": "be26e59121359055c6cd719bdd101de4354ca4dcd8e2bf5dae63a65091c85053"
+    },
+    "previous": {
+      "path": "manifests/PDP6-GCC-PHASE-H-PRODUCTION-20261211-V1454.json",
+      "sha256": "ab2ae469bedfffb22c1576e8fa4b02005df228a7151377613a360bb2628eac92"
+    },
+    "project_state": "/home/theseus/git/DAIMOS/PROJECT-STATE.MD",
+    "regression": {
+      "path": "/home/theseus/tmp/gcc-bitfield-rebase-v1991.zdS8tI1R/cam/v373.log",
+      "sha256": "012bd669845687f08f58aac567d340c2ad49b0cc2aea5702f03267ee8aa07ac0"
+    },
+    "release_commit": "cfd635ef",
+    "source_commit": "28a55998638b5a1aa818a7041022bae162b2077e",
+    "verified_bound_files": 48
+  },
+  "reports": {
+    "load": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/scalar-param-load-v2190/matrix-v2190/report.json",
+      "sha256": "9bf7863ef825e44915def0f8a61d1591e98f09b2af53ff37df46c25289840da9"
+    },
+    "ordinary": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/scalar-param-ordinary-v2190/matrix-v2190/report.json",
+      "sha256": "2cf8db93bb02075e79325839c15805d7d2678b787afce76257fdda878dc7af13"
+    },
+    "shared": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/scalar-param-shared-v2196/matrix-v2196/report.json",
+      "sha256": "88d65163a984228b22146b7db66a1443bcd1c56ae9077012c3b3b72393dfc838"
+    },
+    "shared_ordinary": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/scalar-param-shared-ordinary-v2196/matrix-v2196/report.json",
+      "sha256": "955bcbdd793550483ecf1586a99facfee7a929b227f8ba23c211976a0205c36e"
+    },
+    "shared_ordinary_g": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/extra-v2200/results.jsonl",
+      "sha256": "8dcd05e342420d2810b21bdafe4e0ae1c5134073b2cdc4faaba04da6424bf295"
+    },
+    "shared_ordinary_legacy": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/matrix-v2199/report.json",
+      "sha256": "f6dc9644372431a28b5c052170415ffc90b2f2b3ed34c89bb5588ce9bc84f869"
+    },
+    "shared_ordinary_nofold": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/matrix-v2198/report.json",
+      "sha256": "9615c0bf9c403a6354a26c89c02e9093bbb25fd1baa9ff7b5b86d61db9423d64"
+    },
+    "shared_ordinary_v373": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/v373-v2201.log",
+      "sha256": "d2604cde8b88504026fed9e427c3820c7917eb34b920be1dc9dd4ac89bcd5895"
+    },
+    "store": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/scalar-param-store-v2190/matrix-v2190/report.json",
+      "sha256": "f3c19bcb4d3f3a7c289d68e4e46da1265b59b9324d59f66e67cbfddd766b94d5"
+    }
+  },
+  "schema": "gcc-phase-h-scalar-param-load-coordinate-v2202",
+  "selector": {
+    "defined_report": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/scalar-selector-v2121/report.json",
+      "sha256": "4424fa703ebefb6353d3ee4aeec1d72d88a7d808bbbe76cf285ac4407ccfe5bf"
+    },
+    "defined_runs": 64,
+    "scope": "existing V1593/V1594 oracles, both candidates, all levels, ABIs, arch and both emulators; no new verification scheme",
+    "wrap_checks": 30720,
+    "wrap_report": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/wrap-v2122/report.json",
+      "sha256": "e7fa3d28f55728dc09f0a7e7ffb621e643c6f7902e8ee9735ec47a88f293b94a"
+    },
+    "wrap_runs": 64
+  },
+  "source_files": {
+    "gcc/Makefile.in": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/Makefile.in",
+      "sha256": "3afa5e5c45d782b02d1564df580f3205e0d61148c34d38398fbe1d2fd22b8059"
+    },
+    "gcc/basic-block.h": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/basic-block.h",
+      "sha256": "2ecbefd261160ed76838cd5950ad59dd3873584d0d905ea6bd0e53cbe8414a21"
+    },
+    "gcc/bb-reorder.c": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/terminal-local-v2058/bb-reorder.c",
+      "sha256": "665e873aea52d347212a11d805d772fc1bbcdd16ae42538eaadcb412b8ab1f04"
+    },
+    "gcc/config/pdp10/pdp10-protos.h": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/config/pdp10/pdp10-protos.h",
+      "sha256": "bb88584252c6ac8ef5a943d7d148f772634f18f6b106f208a18ed80fb4360be7"
+    },
+    "gcc/config/pdp10/pdp10.c": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/shift-difference-v2141/pdp10.c",
+      "sha256": "880f395b1563637a9fc5cee43af463076e4c28cb8313f20ba29417268ae8090a"
+    },
+    "gcc/config/pdp10/pdp10.h": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/config/pdp10/pdp10.h",
+      "sha256": "8a2b6347976639bd617e7828726a27257d40d82296eccccd07fb5593c5ce5be7"
+    },
+    "gcc/config/pdp10/pdp10.md": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/even-store-qualified-v2183/source/gcc/config/pdp10/pdp10.md",
+      "sha256": "85ffb5e0f96215f65f903df7a0c77be6c115becadf6315da9d096e8525f9df3f"
+    },
+    "gcc/cse.c": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/cse.c",
+      "sha256": "7eb7c223a890b4414817f755b2b8b57448e767662267d337f45cab0a8e6ba89d"
+    },
+    "gcc/expmed.c": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/expmed.c",
+      "sha256": "3491a002ba29e054842496c483c66717c7dc01436fd08b8d73b058ff3c3bfec5"
+    },
+    "gcc/expr.c": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/scalar-param-load-v2190/expr.c",
+      "sha256": "20b9b4e3383cc51d8b44c66a19c32a50bb8f8edfb60da9101b826ede6d7aa01f"
+    },
+    "gcc/gcse.c": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/72/gcse.c",
+      "sha256": "4baff542828f2ada123471f759cfbe224590a1f254ff367e66964f1a2de217b4"
+    },
+    "gcc/global.c": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/global.c",
+      "sha256": "9780105a7beec037704597c26648668aa662cdf430003551e0c37d8ce08d7f34"
+    },
+    "gcc/local-alloc.c": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/local-alloc.c",
+      "sha256": "7c36c8f7e6a8f3f491bdfd65840a676bac202d20ea4cedc8d26e48987b63f148"
+    },
+    "gcc/loop.c": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/affine-short-generic-v2153/loop.c",
+      "sha256": "7088a9880eaa80ed63477414581143f406e244cb5a35c3e245d203ee48f34ef0"
+    },
+    "gcc/regmove.c": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/regmove-byte-leaf-v2130/regmove.c",
+      "sha256": "8c84a22bc6aa2cd06d70154e7929b3f6e3b3eee7f45534d4e38d5671e2a67aaf"
+    },
+    "gcc/reload1.c": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/reload1.c",
+      "sha256": "26b87bf0f65f5236d8ecc27c3a4592aaa428b4215cd5487dc0b86c59dc10052f"
+    },
+    "gcc/rtl.h": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/rtl.h",
+      "sha256": "90c410d70e8d23eebbdf0620fbf217bcd077708a5021074e9ebf617e2c496bef"
+    },
+    "gcc/toplev.c": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/toplev.c",
+      "sha256": "3e9b9be5cae39fe709107aad08c93247b4c071e23fcee4df63c155be20a71fbd"
+    }
+  },
+  "source_root": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/even-store-qualified-v2183/source",
+  "status": "Private scoped candidate; H1024 both modes; G462 exact; V373 PASS; O1 and Os rank closed; O2 rank80 open",
+  "v373": {
+    "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/v373-v2195.log",
+    "sha256": "3c15b1468f47753107431c1ed2a9f905616fa88beeb5849bed258df115e98d9d"
+  }
+}

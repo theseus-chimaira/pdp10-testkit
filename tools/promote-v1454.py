@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Promote the clean cc1 only, using the existing dual DAS smoke/rollback policy."""
+import collections,hashlib,json,os,shutil,subprocess,sys,uuid
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+w=Path(sys.argv[1]);root=Path.home()/'git';kit=root/'pdp10-testkit';repo=root/'pdp10-gcc';M=kit/'manifests';prefix=Path(os.environ['PDP10_PREFIX']).resolve();cc='lib/gcc-lib/pdp10-dec-none/3.2/cc1';stage=w/'prefix-v1443';sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();load=lambda p:json.loads(Path(p).read_text());parent=M/'PDP6-GCC-PHASE-H-VOLATILE-HALFWORD-PRODUCTION-20261210-V1038.json';assert sha(parent)=='32370a697ec9ef6a830846c93dafb8828b9bd4a64b3b7f7d83694bf2ee3820b6';old=load(parent)['installed_files'];live=dict(old);live[cc]=sha(stage/cc);assert live[cc]=='6530cc3b5f6917e13e2db333dc9b4e0e5689bd83f977aa3edfdf3eddbd1e679c';assert all(sha(prefix/n)==h for n,h in old.items());das=prefix/'bin/das';nf=Path.home()/'tmp/gcc-phase-h-no-fold-v992.tzld4N/das-v992';assert sha(das)=='3dad6b08cb539528d8b620d9eeb6b3c6e0360aa6e2eb5877f97164fa24730d87';assert sha(nf)=='a87d510c4f4336f07c84fcd340a6513171ba2e11532143e2df9edc7a753687c0'
+candidate=M/'PDP6-GCC-PHASE-H-MODULAR-MUL-LOW-20261211-V1440.json';assert sha(candidate)=='39f5f2af4887f479398a240b998ab09a61cf4f79736ee51cfefa83bc6fe5bfba';m=load(candidate);assert subprocess.check_output(['git','-C',str(repo),'rev-parse','HEAD'],text=True).strip()==m['source_base'];srcs=sorted(m['source_files']);source=w/'source-v1441';assert all(sha(source/n)==m['source_files'][n]['sha256'] for n in srcs);assert all((repo/n).read_bytes()==subprocess.check_output(['git','-C',str(repo),'show','HEAD:'+n]) for n in srcs);patch=w/'mul-low-v1434/release-source-v1434.patch';assert sha(patch)==m['evidence']['mul-low-v1434/release-source-v1434.patch']['sha256'];subprocess.run(['git','-C',str(repo),'apply','--check',str(patch)],check=True)
+h=load(w/'matrix-v1444/report.json');h0=load(w/'matrix-v1436/report.json');l=load(w/'legacy-v1442/report.json');assert h['compiler_sha256']==live[cc] and h['assembler_sha256']==sha(nf) and l['assembler_sha256']==sha(das) and l['assembler_optimization'] is True;hc={x['cell']:x for x in h['rows']};lc={x['cell']:x for x in l['rows']};h0c={x['cell']:x for x in h0['rows']};assert len(hc)==len(lc)==len(h0c)==1024;assert set(hc)==set(lc)==set(h0c)
+for k,a in hc.items():
+ q=lc[k];z=h0c[k];assert a['assembly_sha256']==q['assembly_sha256']==z['assembly_sha256'] and a['object_sha256']==z['object_sha256'];assert a['status'] in ('EXACT','PASS','REUSED') and q['status'] in ('EXACT','PASS','REUSED');assert all(max(x['delta_words'],x['delta_ticks'],x.get('delta_stack',0))<=0 for x in (a,q))
+g0={(x['domain'],x['cell']):x for x in map(json.loads,open(w/'extra-v1437/results.jsonl'))};g=list(map(json.loads,open(w/'extra-v1445/results.jsonl')));assert len(g)==462 and all(x['new_sha256']==g0[x['domain'],x['cell']]['new_sha256'] for x in g);gl=load(w/'extra-legacy-v1452/report.json');assert len(gl['rows'])==462 and all(x['legacy_changed']==x['nofold_changed'] for x in gl['rows']);assert all(x['candidate_cross_mode_exact'] and x['control_cross_mode_exact'] for x in gl['rows'] if not x['domain'].startswith('residual'));rr=load(w/'residual-legacy-v1453/report.json');assert rr['counts']=={'PASS':32} and all(max(x['delta_words'],x['delta_ticks'],x['delta_stack'])<=0 for x in rr['rows']);assert load(w/'record-domain-v1447/report.json')['counts']=={'PASS':64};assert len(load(w/'stdio-v1448.json')['rows'])==78 and all(x['status']=='PASS' for x in load(w/'stdio-v1448.json')['rows']);assert load(w/'boundary-v1450/report.json')['counts']=={'EXACT':16,'PASS':64};
+for n,i,c in [('clear-halfword-v930',192,320),('volatile-halfword-v899',1792,2520)]:
+ z=load(w/('watch-v1451-'+n+'.json'));assert len(z)==16 and sum(x['intervals'] for x in z)==i and sum(x['requests'] for x in z)==c
+# Production source and all original runtime files remain hash-bound.
+backup=w/'promotion-v1454';backup.mkdir();target=prefix/cc;assert target.is_file() and not target.is_symlink();saved=backup/'cc1-v1038';shutil.copy2(target,saved);assert sha(saved)==old[cc];saved_sources={n:backup/'source-v1038'/n for n in srcs}
+for n,z in saved_sources.items():z.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(repo/n,z)
+newfile=target.with_name(target.name+'.stage-v1454-'+uuid.uuid4().hex);shutil.copy2(stage/cc,newfile);env=dict(os.environ,PDP10_PREFIX=str(prefix),TMPDIR=os.environ.get('TMPDIR') or str(Path.home()/'tmp'))
+for k in ('GCC_EXEC_PREFIX','COMPILER_PATH','LIBRARY_PATH','CPATH','C_INCLUDE_PATH','DAS_SCRATCH'):env.pop(k,None)
+try:
+ assert sha(target)==old[cc];os.replace(newfile,target);assert all(sha(prefix/n)==v for n,v in live.items());driver=prefix/'bin/pdp10-dec-none-gcc';assert Path(subprocess.check_output([driver,'-print-prog-name=cc1'],env=env,text=True).strip()).resolve()==target.resolve();print('Installed cc1; dual DAS smoke begins',flush=True)
+ dep=load(M/'PDP6-GCC-PHASE-G-POLICY-CONSOLIDATION-UDIV-COST-20261209-V572.json');cp=Path(dep['corpus']['path']);assert sha(cp)==dep['corpus']['sha256'];srcmap={x['cell']:x for x in map(json.loads,cp.open()) if x['domain']=='natural'};mat=load(M/'PDP6-GCC-PHASE-H-MATRIX-20261209-V591.json');jobs=[]
+ for group in mat['rows']:
+  for v in group['variants'].values():
+   if hc[v['cell']]['status']=='EXACT' and lc[v['cell']]['status']=='EXACT':continue
+   s=srcmap.get(v['cell']) or next(srcmap[t['cell']] for t in group['variants'].values() if t['cell'] in srcmap);assert sha(s['source'])==v['source_sha256'];jobs.append((v,s))
+ def smoke(job):
+  v,s=job;z=backup/'smoke'/v['cell'];z.mkdir(parents=True);asm=z/'oracle.s';a=z/'legacy.dobj';b=z/'nofold.dobj';subprocess.run([driver,*v['args'],s['source'],'-o',asm],env=env,check=True,timeout=60);subprocess.run([das,'-B','-F','-C','-o',a,asm],env=env,check=True,timeout=60);subprocess.run([nf,'-B','-C','-o',b,asm],env=env,check=True,timeout=60);assert sha(a)==lc[v['cell']]['object_sha256'] and sha(b)==hc[v['cell']]['object_sha256'];return dict(cell=v['cell'],legacy_object=sha(a),nofold_object=sha(b))
+ smoke_rows=[]
+ with ThreadPoolExecutor(max_workers=4) as e:
+  for x in e.map(smoke,jobs):
+   smoke_rows.append(x)
+   if len(smoke_rows)%100==0:print('smoke',len(smoke_rows),flush=True)
+ assert len(smoke_rows)==len(jobs);subprocess.run(['python3',kit/'tools/audit-installed-freestanding-v1.py'],env=env,check=True);assert all(sha(prefix/n)==v for n,v in live.items());assert all(sha(repo/n)==sha(z) for n,z in saved_sources.items());subprocess.run(['git','-C',str(repo),'apply',str(patch)],check=True);assert all(sha(repo/n)==m['source_files'][n]['sha256'] for n in srcs)
+ check=subprocess.run(['git','-C',str(repo),'diff','--check','--',*srcs],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);lines=check.stdout.splitlines();assert check.returncode==0 or (len(lines)==1 and lines[0].startswith('gcc/config/pdp10/pdp10.md:') and lines[0].endswith('new blank line at EOF.')),check.stdout
+except BaseException:
+ t=target.with_name(target.name+'.rollback-v1454-'+uuid.uuid4().hex);shutil.copy2(saved,t);os.replace(t,target)
+ for n,z in saved_sources.items():shutil.copy2(z,repo/n)
+ assert all(sha(prefix/n)==v for n,v in old.items());print('ROLLED BACK',flush=True);raise
+finally:newfile.unlink(missing_ok=True)
+r=dict(schema='gcc-pdp6-phase-h-promotion-v1454',installed=True,source_applied=True,previous_files=old,installed_files=live,updated=[cc],backup=str(saved),source_backups={n:str(z) for n,z in saved_sources.items()},smoke=smoke_rows,source_sha256={n:sha(repo/n) for n in srcs},assembler_sha256=sha(das),no_fold_assembler_sha256=sha(nf),source_format_warning=check.stdout.strip(),scope='Existing base/pdp6 finite release scope; V1236 placement and raw synthetic pointer policy unchanged. No general freestanding address-space proof or all-CPU acceptance.',candidate_manifest_sha256=sha(candidate));(backup/'report.json').write_text(json.dumps(r,indent=2,sort_keys=True)+'\n');print('PROMOTED',live[cc],len(smoke_rows),'dual DAS exact smoke; backup',saved,flush=True)

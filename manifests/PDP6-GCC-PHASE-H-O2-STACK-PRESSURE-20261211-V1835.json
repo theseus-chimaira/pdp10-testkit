@@ -1,0 +1,506 @@
+{
+  "candidate_cc1": {
+    "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/compiler-v1828/cc1",
+    "sha256": "bfc9b59bf52fe7cb13a6e67387906169714179355285d345bafb7fa1f49b72ad"
+  },
+  "experiments": {
+    "1811": {
+      "compiler_sha256": "96d69b7f7c5123229d1ca1f1d9eba522ec88ca3279fce2203bbabb8190624380",
+      "counts": {
+        "EXACT": 120,
+        "REUSED": 136
+      },
+      "delta": [
+        -2586,
+        -822756917,
+        -16
+      ],
+      "local_alloc_sha256": "7c36c8f7e6a8f3f491bdfd65840a676bac202d20ea4cedc8d26e48987b63f148",
+      "loop_sha256": "216d9a2d4f46fda5970fc9deec09814e8352be0248405966b8085c80305a487a",
+      "losses": [
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-pair-v196",
+          "delta": [
+            -52,
+            -33551313,
+            1
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-pair-v196",
+          "delta": [
+            -52,
+            -33551313,
+            1
+          ]
+        }
+      ],
+      "reload_sha256": "f9d8da116b6d339ed43b11b2843b028409ab279137db7feee78825fb14162538",
+      "report_sha256": "f75174a82fda6dd5135715c94241913dff62e1b0f9f0b10081a3f5d34213572b"
+    },
+    "1813": {
+      "compiler_sha256": "dc400252c1dd153fb6b8cd08d09d53c6ba586f75bca2da0b10acaea3cd959904",
+      "counts": {
+        "EXACT": 120,
+        "PASS": 6,
+        "REUSED": 130
+      },
+      "delta": [
+        -2604,
+        -867133087,
+        -26
+      ],
+      "local_alloc_sha256": "7c36c8f7e6a8f3f491bdfd65840a676bac202d20ea4cedc8d26e48987b63f148",
+      "loop_sha256": "5e7be2e40041f57597b7c3349b8bd8fd01747689ce66bf1104998e5f4686a2db",
+      "losses": [],
+      "reload_sha256": "f9d8da116b6d339ed43b11b2843b028409ab279137db7feee78825fb14162538",
+      "report_sha256": "3c7c038971edd911fa5e6b6f69bcd6cf4f85ab04f65ef1433616ed8334e627e6"
+    }
+  },
+  "g": {
+    "asm_exact_to_v1813": 462,
+    "changed": [
+      "movement/gcc-packed-pointer-words-v60c-pdp6-O2"
+    ],
+    "each_delta": [
+      0,
+      0,
+      0
+    ],
+    "objects_exact_to_v1763_both_modes": 461
+  },
+  "h": {
+    "legacy-v1830": {
+      "changed": [
+        "main-71-pdp6-O2-pdp10-packed-unaligned-complex-v1",
+        "main-72-pdp6-O2-pdp10-packed-unaligned-complex-v1",
+        "main-candidate-71-pdp6-O2-gcc-packed-complex-words-v1",
+        "main-candidate-71-pdp6-O2-gcc-packed-pointer-words-v60c",
+        "main-candidate-71-pdp6-O2-gcc-packed-record-byte-position-v48d",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-di-roots-v199",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-di-v199",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-pair-v195",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-access-v198",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-embedded-v204",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-parameter-v204",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-param-pair-v196",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-v197",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-volatile-v197",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-transactions-v202",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-pair-v196",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-wide-field-v203",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-wide-grid-v203",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-wide-transactions-v203",
+        "main-candidate-72-pdp6-O2-gcc-packed-complex-words-v1",
+        "main-candidate-72-pdp6-O2-gcc-packed-pointer-words-v60c",
+        "main-candidate-72-pdp6-O2-gcc-packed-record-byte-position-v48d",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-di-roots-v199",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-di-v199",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-pair-v195",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-access-v198",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-embedded-v204",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-parameter-v204",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-param-pair-v196",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-v197",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-volatile-v197",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-transactions-v202",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-pair-v196",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-wide-field-v203",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-wide-grid-v203",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-wide-transactions-v203",
+        "sc-dynamic-71-pdp6-O2",
+        "sc-dynamic-72-pdp6-O2",
+        "sc-root-fixed-71-pdp6-O2",
+        "sc-root-fixed-72-pdp6-O2",
+        "sc-root-fixed-parameter-71-pdp6-O2",
+        "sc-root-fixed-parameter-72-pdp6-O2",
+        "sc-root-parameter-71-pdp6-O2",
+        "sc-root-parameter-72-pdp6-O2"
+      ],
+      "comparisons": [
+        {
+          "absolute_losses": 0,
+          "baseline_sha256": "5c3dc9d9d993ada9adbe8ea216220657af22ece2165591739b77fe904bcaf530",
+          "delta": [
+            -2604,
+            -868426952,
+            -26
+          ]
+        },
+        {
+          "absolute_losses": 0,
+          "baseline_sha256": "b8d100c73f9ff5118cf3efd8660b58008639bce34f6d22dfa55a2abf7461e890",
+          "delta": [
+            -17274,
+            -6123363893,
+            -478
+          ]
+        }
+      ],
+      "counts": {
+        "EXACT": 672,
+        "REUSED": 352
+      },
+      "object_exact_to_v1813": 1024
+    },
+    "matrix-v1829": {
+      "changed": [
+        "main-71-pdp6-O2-pdp10-packed-unaligned-complex-v1",
+        "main-72-pdp6-O2-pdp10-packed-unaligned-complex-v1",
+        "main-candidate-71-pdp6-O2-gcc-packed-complex-words-v1",
+        "main-candidate-71-pdp6-O2-gcc-packed-pointer-words-v60c",
+        "main-candidate-71-pdp6-O2-gcc-packed-record-byte-position-v48d",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-di-roots-v199",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-di-v199",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-pair-v195",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-access-v198",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-embedded-v204",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-parameter-v204",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-param-pair-v196",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-v197",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-volatile-v197",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-transactions-v202",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-pair-v196",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-wide-field-v203",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-wide-grid-v203",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-wide-transactions-v203",
+        "main-candidate-72-pdp6-O2-gcc-packed-complex-words-v1",
+        "main-candidate-72-pdp6-O2-gcc-packed-pointer-words-v60c",
+        "main-candidate-72-pdp6-O2-gcc-packed-record-byte-position-v48d",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-di-roots-v199",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-di-v199",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-pair-v195",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-access-v198",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-embedded-v204",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-parameter-v204",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-param-pair-v196",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-v197",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-volatile-v197",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-transactions-v202",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-pair-v196",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-wide-field-v203",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-wide-grid-v203",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-wide-transactions-v203",
+        "sc-dynamic-71-pdp6-O2",
+        "sc-dynamic-72-pdp6-O2",
+        "sc-root-fixed-71-pdp6-O2",
+        "sc-root-fixed-72-pdp6-O2",
+        "sc-root-fixed-parameter-71-pdp6-O2",
+        "sc-root-fixed-parameter-72-pdp6-O2",
+        "sc-root-parameter-71-pdp6-O2",
+        "sc-root-parameter-72-pdp6-O2"
+      ],
+      "comparisons": [
+        {
+          "absolute_losses": 0,
+          "baseline_sha256": "5898a36cb73ded1abd2b15bb4b62fbcde1ef6ed7976067a95c457df0dd6587f8",
+          "delta": [
+            -2604,
+            -867133087,
+            -26
+          ]
+        },
+        {
+          "absolute_losses": 0,
+          "baseline_sha256": "6e89e8ad83b89ac3b7268f1cdd1731702ef81ee82d82cba64d0f9e36dbb15837",
+          "delta": [
+            -17264,
+            -6117003837,
+            -478
+          ]
+        }
+      ],
+      "counts": {
+        "EXACT": 672,
+        "REUSED": 352
+      },
+      "object_exact_to_v1813": 1024
+    }
+  },
+  "kcc": {
+    "deficits": 0,
+    "ties": 30,
+    "total": 814
+  },
+  "limits": [
+    "V1813 allowed one/two-word initial spill homes; all 12 observed shares were one-word. V1828 narrows admission to one word and replaces repeated nested scans by one grouped-list scan per allocation. No two-word reuse is admitted.",
+    "Conflict audit replays exact H objects and checks the original allocator graph for every observed share. It is not a universal proof of all possible RTL interference graphs or alias/reload behavior. Physical observers cover existing watched packed and SC parameter targets, not all stack requests.",
+    "V1811 uses actual use-site loop depth and existing REG_EQUIV/negative live-length convention; V1813 prevents unnecessary pair-word copy motion across call-containing loops, not arbitrary loop hoisting.",
+    "V1828 exact-object rebind to V1813 for H and exact-assembly rebind for G, with direct pointer/frame and conflict replays. Initial V1828 source-generation assertion rejected a substring match; corrected before build.",
+    "23 relative Os deficits intentionally retained under user-approved V1809; 139 relative O2 deficits remain. No absolute gate relaxation.",
+    "No clean release or promotion; V1454 installed hashes verified."
+  ],
+  "oracle": {
+    "frame_runs": 32,
+    "one_word_shared_homes": 12,
+    "pairwise_conflict_checks": 12,
+    "physical_intervals": 192,
+    "physical_parent_candidate_runs": 12,
+    "physical_requests": 588,
+    "physical_reused_by_exact_H_objects": true,
+    "retained_pair_word_copies": 24,
+    "spill_audit_native_O2_profiles": 128,
+    "symbolic_runs": 32
+  },
+  "parent_manifest_sha256": "23af6d80606adc8dc16e60f4b2e81a93d80913acf2f98e7deaa10659a1dc654a",
+  "patches": {
+    "consolidated-v1828.patch": {
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/consolidated-v1828.patch",
+      "sha256": "3077067290daa19d1dd37073eefadd680e69f2a4c5ed4405f83664d37eb5cb97"
+    },
+    "native-o2-stack-v1828.patch": {
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/native-o2-stack-v1828.patch",
+      "sha256": "b7e56398273313e7d0a8eb4095b6368739b4738a0db3255fe1e5955d8817f793"
+    }
+  },
+  "policy_sha256": "a894f962232aba4f8e21b145da22b9873d6bab02f5aaeea4fd233a79b39ac4a5",
+  "production_manifest_sha256": "ab2ae469bedfffb22c1576e8fa4b02005df228a7151377613a360bb2628eac92",
+  "rank": {
+    "legacy-v1830": {
+      "o1_deficits": 0,
+      "o2_deficits": 139,
+      "o2_gap": 4076444876,
+      "o2_ties": 12,
+      "os_deficits": 23,
+      "os_ties": 34
+    },
+    "matrix-v1829": {
+      "o1_deficits": 0,
+      "o2_deficits": 139,
+      "o2_gap": 4077474689,
+      "o2_ties": 12,
+      "os_deficits": 23,
+      "os_ties": 34
+    }
+  },
+  "reports": {
+    "command-v1812.json": {
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/command-v1812.json",
+      "sha256": "f03a912af83b4a49670109bc284de262440a799e9de89fadc6e03ad37892f15d"
+    },
+    "command-v1814.json": {
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/command-v1814.json",
+      "sha256": "aa9863610cad131bd0733fe0877a03cc4f86c17c4da4d7a1b79d34dbe4bcdd22"
+    },
+    "command-v1815.json": {
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/command-v1815.json",
+      "sha256": "353332e0b3682fa1594c803bd967e35b3adef43e4ab7ddb302d7bc1187904cc9"
+    },
+    "command-v1816.json": {
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/command-v1816.json",
+      "sha256": "1a7f6979b489d1a7a34b06196b8391e98ff42a6729cfc341007e1e13276fe510"
+    },
+    "command-v1829.json": {
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/command-v1829.json",
+      "sha256": "aa7a79fca715210f65b9dc26ee5c2e166d14e753f7c940607c89bf2d088a6d38"
+    },
+    "command-v1830.json": {
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/command-v1830.json",
+      "sha256": "af410db715b2e932fdbb26cfa02c95daaa58f4040acf5a0ef9bcbe06fb7554fd"
+    },
+    "extra-legacy-v1818/report.json": {
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/extra-legacy-v1818/report.json",
+      "sha256": "e2c68d4551f77c8acc04e613dedb6906770bbb73ef5c601e6a2231595f222211"
+    },
+    "extra-v1817/results.jsonl": {
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/extra-v1817/results.jsonl",
+      "sha256": "fe2b0938f254716a94e1717e02df1e07a2a297f8499bb1063223f180b593a93d"
+    },
+    "extra-v1831/results.jsonl": {
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/extra-v1831/results.jsonl",
+      "sha256": "889324511325b9aa465ee07a532f2cfb2fb14beb319e0a5dd3a10d3f8fcfe73b"
+    },
+    "frame-native9-v1820/report.json": {
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/frame-native9-v1820/report.json",
+      "sha256": "d9be4e391f84094eabd9b14fd33646e89a50638114c199f545548e4b3d1e6b15"
+    },
+    "frame-native9-v1834/report.json": {
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/frame-native9-v1834/report.json",
+      "sha256": "d46e515ab919e18445526953b9c458538a55028737ffd09519ec78e32cfeff6b"
+    },
+    "inventory-v1826.json": {
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/inventory-v1826.json",
+      "sha256": "d4cdd93d8154038d2ae6481b942ed41afb05af6c672208a804c0b6610f56fbe0"
+    },
+    "legacy-v1816/report.json": {
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/legacy-v1816/report.json",
+      "sha256": "9acd9a21bec6f4aaecf486ab4361e3c47760012e5b9da91bb095a434c6b2ef43"
+    },
+    "legacy-v1830/report.json": {
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/legacy-v1830/report.json",
+      "sha256": "9f46be29f39754dda4fef7dcbe0d900cca310d4e3411b9a80a11709320e826f4"
+    },
+    "matrix-v1815/report.json": {
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/matrix-v1815/report.json",
+      "sha256": "e55390c45481a477051116eecac67c2d06da2d2389cbf86ba47636b3157c08f8"
+    },
+    "matrix-v1829/report.json": {
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/matrix-v1829/report.json",
+      "sha256": "6075b0886d831756dff7517228c1a5207aade10a338512c5638cacc6c38253cd"
+    },
+    "o2-v1812/report.json": {
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/o2-v1812/report.json",
+      "sha256": "f75174a82fda6dd5135715c94241913dff62e1b0f9f0b10081a3f5d34213572b"
+    },
+    "o2-v1814/report.json": {
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/o2-v1814/report.json",
+      "sha256": "3c7c038971edd911fa5e6b6f69bcd6cf4f85ab04f65ef1433616ed8334e627e6"
+    },
+    "packed-observer-v1821/report.json": {
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/packed-observer-v1821/report.json",
+      "sha256": "16d3262d9a97f577469d25d7aae81a5bea42bb03e5801caf7dffc52314d04f55"
+    },
+    "programs-v1823/report.json": {
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/programs-v1823/report.json",
+      "sha256": "ea3beebf7deececc23e45f6df9c764f5752dca643ccd3c72727e2fb414efb823"
+    },
+    "programs-v1824/report.json": {
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/programs-v1824/report.json",
+      "sha256": "a66724dcad244f45cbbb81c25ded9b45e79140ae9bf1e7ed09bae712e285099b"
+    },
+    "ranks-v1825-legacy-v1816.json": {
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/ranks-v1825-legacy-v1816.json",
+      "sha256": "cfcd41406a5bb28be116a29d98848b4c27a575e16697bfdcd87150056a6c49bb"
+    },
+    "ranks-v1825-matrix-v1815.json": {
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/ranks-v1825-matrix-v1815.json",
+      "sha256": "2a8f73adb2fead367b2f2c552696a7c436a23eb57dd26595e1c6e563096eaa7a"
+    },
+    "sc-parameter-observer-v1822/report.json": {
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/sc-parameter-observer-v1822/report.json",
+      "sha256": "28ae86004ae11ad36eb44c94cc1e2e6ad424094546d48bb00dae15b77f943ba3"
+    },
+    "spill-audit-v1827/report.json": {
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/spill-audit-v1827/report.json",
+      "sha256": "8b5ea256bacf1c7e1e29030f17e1ad8be8c77a18769d5883a657aa5dd2a6fbe8"
+    },
+    "spill-audit-v1832/report.json": {
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/spill-audit-v1832/report.json",
+      "sha256": "099da728aa887390e7371272ad131e15aa8292913d7a508dc9c4b05da489af82"
+    },
+    "stack-pressure-v1808.json": {
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/stack-pressure-v1808.json",
+      "sha256": "19cd4423e350d231b8e680b94292abfdba34139d4f63ec24331ea211c4dee180"
+    },
+    "symbolic-native9-v1819/report.json": {
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/symbolic-native9-v1819/report.json",
+      "sha256": "08bfe8155a54fe65e4c4a7f7f535eb61134567883c0c9d15fd0d13454a4ab32b"
+    },
+    "symbolic-native9-v1833/report.json": {
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/symbolic-native9-v1833/report.json",
+      "sha256": "e1dc12fb5b0c84089750646c9628e80ed8b3f883909bbb461e7f051734d19a1f"
+    }
+  },
+  "schema": "gcc-phase-h-o2-stack-pressure-v1835",
+  "source_files": {
+    "gcc/basic-block.h": {
+      "parent_sha256": "2ecbefd261160ed76838cd5950ad59dd3873584d0d905ea6bd0e53cbe8414a21",
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/source-v1800/gcc/basic-block.h",
+      "production_sha256": "f7281f1c1f5ef6c800410a696b9702bebb6f082883949e35d16ec420dc15c514",
+      "sha256": "2ecbefd261160ed76838cd5950ad59dd3873584d0d905ea6bd0e53cbe8414a21"
+    },
+    "gcc/bb-reorder.c": {
+      "parent_sha256": "88e31f83d1199d9b92ad3f0c40a131bd063ab1be18774f2fbf6d8a1c0b03490e",
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/source-v1800/gcc/bb-reorder.c",
+      "production_sha256": "33a71baf032e0564efa71822ebfdd62b1bbe231abbb97a0775dda7bf27fb6e6f",
+      "sha256": "88e31f83d1199d9b92ad3f0c40a131bd063ab1be18774f2fbf6d8a1c0b03490e"
+    },
+    "gcc/config/pdp10/pdp10-protos.h": {
+      "parent_sha256": "bb88584252c6ac8ef5a943d7d148f772634f18f6b106f208a18ed80fb4360be7",
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/source-v1800/gcc/config/pdp10/pdp10-protos.h",
+      "production_sha256": "f08ec8ec1df55d807332f6dfad9655e9ff799bb82e52a154f81501f138549782",
+      "sha256": "bb88584252c6ac8ef5a943d7d148f772634f18f6b106f208a18ed80fb4360be7"
+    },
+    "gcc/config/pdp10/pdp10.c": {
+      "parent_sha256": "ddb22ba4a090a7380d55019bdd0f317fc49dfabb75b7ebf309f6d45bde13779b",
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/source-v1800/gcc/config/pdp10/pdp10.c",
+      "production_sha256": "1a698f11d25701ff450cfd68b5d36aa6dfd3339238d4577ec9d867d5630b0e26",
+      "sha256": "024d65415c7b189d760b7ed7f8da688e06a007feba875527a8485aeedb484ddf"
+    },
+    "gcc/config/pdp10/pdp10.h": {
+      "parent_sha256": "83b29ada4fec1366253eeeb0b3993fd0636dbcba896d10e97507ef42e2168b48",
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/source-v1800/gcc/config/pdp10/pdp10.h",
+      "production_sha256": "65d249580cff27171505ff7ab2dcad2bac483f7bda24932830d24bb2aacd16a3",
+      "sha256": "8a2b6347976639bd617e7828726a27257d40d82296eccccd07fb5593c5ce5be7"
+    },
+    "gcc/config/pdp10/pdp10.md": {
+      "parent_sha256": "1cff1a62bdc126228bd6fc16c4858e5d4dc00ec5f362d385ccda219790b01aad",
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/source-v1800/gcc/config/pdp10/pdp10.md",
+      "production_sha256": "21a216dc6fbc93b1339d1ac8b5c10325a4bb6050f88173d9aea1232c4965e2fb",
+      "sha256": "1cff1a62bdc126228bd6fc16c4858e5d4dc00ec5f362d385ccda219790b01aad"
+    },
+    "gcc/cse.c": {
+      "parent_sha256": "7eb7c223a890b4414817f755b2b8b57448e767662267d337f45cab0a8e6ba89d",
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/source-v1800/gcc/cse.c",
+      "production_sha256": "8cbd0c1953e0534ca58b631620e3458da42af009d9b0ac5b44da89ab84cb3fb8",
+      "sha256": "7eb7c223a890b4414817f755b2b8b57448e767662267d337f45cab0a8e6ba89d"
+    },
+    "gcc/expr.c": {
+      "parent_sha256": "06a10809dca90caf797e1e0f9a96e7789b39b418001f4cfe9d5e0f2752b9098d",
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/source-v1800/gcc/expr.c",
+      "production_sha256": "0463e38877947a457c81eb737792a2c27400ade4f39be00921c104d15ad3fb5d",
+      "sha256": "06a10809dca90caf797e1e0f9a96e7789b39b418001f4cfe9d5e0f2752b9098d"
+    },
+    "gcc/global.c": {
+      "parent_sha256": "6f39ab65bef352a15967ee90b556ce574e8ae6603437454cdb7dec85d5d03bb6",
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/source-v1800/gcc/global.c",
+      "production_sha256": "6f39ab65bef352a15967ee90b556ce574e8ae6603437454cdb7dec85d5d03bb6",
+      "sha256": "9780105a7beec037704597c26648668aa662cdf430003551e0c37d8ce08d7f34"
+    },
+    "gcc/local-alloc.c": {
+      "parent_sha256": "2dd415d66bed32b6885e9a227290ab3556be8c052c9d651aaf274693718be80a",
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/local-alloc.c.v1811",
+      "production_sha256": "2dd415d66bed32b6885e9a227290ab3556be8c052c9d651aaf274693718be80a",
+      "sha256": "7c36c8f7e6a8f3f491bdfd65840a676bac202d20ea4cedc8d26e48987b63f148"
+    },
+    "gcc/loop.c": {
+      "parent_sha256": "216d9a2d4f46fda5970fc9deec09814e8352be0248405966b8085c80305a487a",
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/loop.c.v1813",
+      "production_sha256": "915a72c61a35c86f0500c1c05dd6bde31b8bf06e008edf32ee02152cdd743ec6",
+      "sha256": "5e7be2e40041f57597b7c3349b8bd8fd01747689ce66bf1104998e5f4686a2db"
+    },
+    "gcc/reload1.c": {
+      "parent_sha256": "7e47baa38dd9ff300f2b89f44d8e6e3cf53e96df5d13fc5a05af0a4013afd332",
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/reload1.c.v1828",
+      "production_sha256": "3090ca1d0d80a0a837203f431c88d0dc318086880037872b92d786fedcb5ba26",
+      "sha256": "26b87bf0f65f5236d8ecc27c3a4592aaa428b4215cd5487dc0b86c59dc10052f"
+    },
+    "gcc/rtl.h": {
+      "parent_sha256": "90c410d70e8d23eebbdf0620fbf217bcd077708a5021074e9ebf617e2c496bef",
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/source-v1800/gcc/rtl.h",
+      "production_sha256": "717101ac4681a7622d620faf1ae7aacc42c8743fa6aa4f1605596354bb872134",
+      "sha256": "90c410d70e8d23eebbdf0620fbf217bcd077708a5021074e9ebf617e2c496bef"
+    },
+    "gcc/toplev.c": {
+      "parent_sha256": "7cab9d43400651ef96e6009da929a3e01b21285e2df7a5f0c8fd48ce523cd32d",
+      "path": "/home/theseus/tmp/gcc-spill-homes-v1800.O1HCnKc7/source-v1800/gcc/toplev.c",
+      "production_sha256": "9773edc03b39dcf82575861ad2037ec462f7783f8966a2a5ae0a2a4df8b0929d",
+      "sha256": "7cab9d43400651ef96e6009da929a3e01b21285e2df7a5f0c8fd48ce523cd32d"
+    }
+  },
+  "status": "Full H/G and scoped pointer/physical/initial-home conflict gates passed; private candidate; clean release pending",
+  "testkit_files": {
+    "tests/semantic/regression/gcc-pdp6-frame-native9-v1820.c": "642947a4bf127ca6b6abe16a56fe75769a2d3c437ae8be3c1ba702fa278b8c68",
+    "tests/semantic/regression/gcc-pdp6-symbolic-native9-v1819.c": "b58d6d304133afa0c5652aeb3dade22d92d88f98e0b6abe8cb617c34730f0f50",
+    "tools/audit-g-legacy-v1818.py": "539fa3c45d05a643914f4f87aa5adf6d342bcac60b722fe57f2197bac73d81c0",
+    "tools/audit-kcc-asm-v1826.py": "0e968aa2c50e864a46d0a5f601dd142793dd5042269e527d3bc2e35603a44c63",
+    "tools/audit-spill-homes-v1827.py": "e3a177be5b63a438a0c8ae32fdb00227692f3dc0abee3c39aa37ad4d0319a320",
+    "tools/audit-spill-homes-v1832.py": "6c35bca17a1ba4b84e1118a83f5965a784dd74d2606aa7adea8686be609b62ed",
+    "tools/observe-packed-v1821.py": "a51018c2fc0c504b7fb8e4fee86165950245a923e2d9a3758cc5cf3c3650cefc",
+    "tools/observe-sc-parameter-v1822.py": "4309bf8ed7672b317dff51ef156fb6f81f7e1af8351bd92b97d7ce005bb0a50e",
+    "tools/replay-frame-native9-v1820.py": "05183a59a8790bb4e2e580bb48376f9bc6a6b92ae67724ccdd0d132ec23b0396",
+    "tools/replay-frame-native9-v1834.py": "a23f2df1cc8886d9e63d0fc2076d79b72e93ff66fd69e33b2cc4323d695ad541",
+    "tools/replay-pointer-words-v1823.py": "0c8cd28391499f6c060819fd343ed6f7b7512300c7223da6b84988cb86714d2a",
+    "tools/replay-pointer-words-v1824.py": "3f5d52bf2ef0c3f6ad871a1fa3dcade129e7597795f02e0a0f65fd6f0206e58a",
+    "tools/replay-symbolic-native9-v1819.py": "211b7e6b340cdb6e898f3bb662e19fcf15f45a3a93d3b5d88838659f030f30a4",
+    "tools/replay-symbolic-native9-v1833.py": "b5d58b4de24f1aa5cb85d980be8f780ed8d45af9a2c9b389b6ee1ffe78400007"
+  }
+}

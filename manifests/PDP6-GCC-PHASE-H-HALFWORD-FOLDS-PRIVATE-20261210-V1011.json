@@ -1,0 +1,135 @@
+{
+  "assembler": {
+    "path": "/home/theseus/tmp/gcc-phase-h-no-fold-v992.tzld4N/das-v992",
+    "sha256": "a87d510c4f4336f07c84fcd340a6513171ba2e11532143e2df9edc7a753687c0"
+  },
+  "boundary": {
+    "clear-halfword-v930": {
+      "fixture": {
+        "path": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-clear-halfword-v930.c",
+        "sha256": "f78f982edfc132c92bc0da05bcba4b3d0850bdd5f93e90194019372697d91d48"
+      },
+      "guest_runs": 32,
+      "report": {
+        "path": "/home/theseus/tmp/gcc-phase-h-halfword-folds-production-v1007.6Vl6lx/boundary-v1010-clear-halfword-v930/report.json",
+        "sha256": "74bb77d8f49897e05442b6065d8881655b6a81b7b1a9e267b451b6a7ee1737dd"
+      }
+    },
+    "doloop-spill-v919": {
+      "fixture": {
+        "path": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-doloop-spill-v919.c",
+        "sha256": "c833d5311cdf2aa3aa0ff8705a30f57415766e7746846c74606a84bb711809da"
+      },
+      "guest_runs": 32,
+      "report": {
+        "path": "/home/theseus/tmp/gcc-phase-h-halfword-folds-production-v1007.6Vl6lx/boundary-v1010-doloop-spill-v919/report.json",
+        "sha256": "f06045e64841b74314bebe03453925f75ecc53fbbbe3934ae75f6dee029c21f2"
+      }
+    },
+    "known-stack-slices-v959": {
+      "fixture": {
+        "path": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-known-stack-slices-v959.c",
+        "sha256": "72d42c9450a90f0ea3f5afce16ff29363acfeecad7047c1fe3099399bce502f9"
+      },
+      "guest_runs": 32,
+      "report": {
+        "path": "/home/theseus/tmp/gcc-phase-h-halfword-folds-production-v1007.6Vl6lx/boundary-v1010-known-stack-slices-v959/report.json",
+        "sha256": "2c3fff6ad828ddcef9086248cc2018526c11a25de8a417313a863a9cdef08588"
+      }
+    },
+    "native-load-folds-v972": {
+      "fixture": {
+        "path": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-native-load-folds-v972.c",
+        "sha256": "1f7b61c129e7ae05ac285f9b28a06dd196ac3ef5d2ac344756ec137582038ffd"
+      },
+      "guest_runs": 32,
+      "report": {
+        "path": "/home/theseus/tmp/gcc-phase-h-halfword-folds-production-v1007.6Vl6lx/boundary-v1010-native-load-folds-v972/report.json",
+        "sha256": "28a3cd3f2968899a32dce2ad7c5caf847fbdd5f152e63d4c24b9d450c125fc5f"
+      }
+    },
+    "volatile-halfword-v899": {
+      "fixture": {
+        "path": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-volatile-halfword-v899.c",
+        "sha256": "0f68e3447b475b825c36a09369f5eefc1758cf64568b8a45b062ac21c8c8adc5"
+      },
+      "guest_runs": 32,
+      "report": {
+        "path": "/home/theseus/tmp/gcc-phase-h-halfword-folds-production-v1007.6Vl6lx/boundary-v1010-volatile-halfword-v899/report.json",
+        "sha256": "378d1b51868e258d85be829695b4f6ce04cdd274a0b7cca74aea97086381b8ed"
+      }
+    }
+  },
+  "boundary_guest_runs": 160,
+  "candidate_compiler": {
+    "path": "/home/theseus/tmp/gcc-phase-h-halfword-folds-production-v1007.6Vl6lx/prefix-v1007/lib/gcc-lib/pdp10-dec-none/3.2/cc1",
+    "sha256": "761c25134a4df8a11201c31f9012cd606f8de77bfb026c17855cca7cb1cc7cc9"
+  },
+  "candidate_matrix": {
+    "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/matrix-v1003/report.json",
+    "sha256": "c9bc437ba8c5f50087d8968edf251d6ff9a90ca1ae5c80e640cc3a3851b50c2e"
+  },
+  "candidate_source": {
+    "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/source-v1003.patch",
+    "sha256": "4c4c30195635e0e9c14409cd1c1c941c9934fffbaa51f0fb3543a1f1452b4fbd"
+  },
+  "changed_stdio_archives": [
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10stdio-v1.a",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10stdio-v2.a",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10stdio-v3.a",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10stdio-v1.a",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10stdio-v2.a",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10stdio-v3.a"
+  ],
+  "clean_build": {
+    "path": "/home/theseus/tmp/gcc-phase-h-halfword-folds-production-v1007.6Vl6lx/build-v1007.log",
+    "sha256": "1aaf25be5892ff996fc6cb7ac68402ce4bfba770fd93b6cd1c58cfd47169d30e"
+  },
+  "date": "2026-12-10",
+  "extra": {
+    "path": "/home/theseus/tmp/gcc-phase-h-halfword-folds-production-v1007.6Vl6lx/extra-v1009/results.jsonl",
+    "sha256": "e84189fcdafd31117249bd0fffb5f6c452a8e088e587696b015dd50132044215"
+  },
+  "extra_assembly_exact": 332,
+  "extra_object_identical": 130,
+  "installed_unchanged": true,
+  "limitations": [
+    "Private clean build, no production installation or source commit. Installed DAS still old; user owns DAS transition.",
+    "V1009 compares old and candidate assembly under the same new DAS. It does not requalify every historical additional G image against the old optimized assembler.",
+    "V1008 exact candidate object identity; changed stdio archives passed existing 78 caller links and 156 guest runs. Full runtime/member and native DAS qualification remain outside scope."
+  ],
+  "matrix": {
+    "path": "/home/theseus/tmp/gcc-phase-h-halfword-folds-production-v1007.6Vl6lx/matrix-v1008/report.json",
+    "sha256": "dacb9afd7f974d261f92ea231a2ec0fe6ab2c9013780ba4f6430279cdd7c392d"
+  },
+  "parent": {
+    "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-NO-FOLD-TRANSITION-20261210-V1006.json",
+    "sha256": "98c94eceadffea903a7c1dd75f8824490f5b19f11e359c4ccc6f44f9556ba4b6"
+  },
+  "phase_h_objects_exact": 1024,
+  "runtime_identity": {
+    "path": "/home/theseus/tmp/gcc-phase-h-halfword-folds-production-v1007.6Vl6lx/identity-v1007.json",
+    "sha256": "2d885949d1111ebf1fc7ebe33d9d187a860b63cd8d5d4d5f54756e2c68fb2fc5"
+  },
+  "schema": "gcc-pdp6-phase-h-halfword-folds-private-v1011",
+  "scripts": {
+    "audit-gcc-pdp6-phase-h-extra-no-fold-v1009.py": {
+      "path": "/home/theseus/git/pdp10-testkit/tools/audit-gcc-pdp6-phase-h-extra-no-fold-v1009.py",
+      "sha256": "43df39f17f8e2980eede025a659876096c728ea8cd1fd099014f05e9b2d5823e"
+    },
+    "measure-gcc-pdp6-phase-h-halfword-folds-production-v1008.py": {
+      "path": "/home/theseus/git/pdp10-testkit/tools/measure-gcc-pdp6-phase-h-halfword-folds-production-v1008.py",
+      "sha256": "3fbb672a90c97a039a1db77f74a22c46399ff86e37dcb41ce3326b87580ce60b"
+    },
+    "test-gcc-pdp6-phase-h-stdio-halfword-folds-v1008.py": {
+      "path": "/home/theseus/git/pdp10-testkit/tools/test-gcc-pdp6-phase-h-stdio-halfword-folds-v1008.py",
+      "sha256": "9421b103aca3344f93c9a1cd42e255f989b4b36d6b67e6a669ca89fdb3a352aa"
+    }
+  },
+  "source_commit": "d959effe9b51967822b41dd5981340a3caa67d2c",
+  "stdio": {
+    "path": "/home/theseus/tmp/gcc-phase-h-halfword-folds-production-v1007.6Vl6lx/stdio-v1008.json",
+    "sha256": "e82341dd34734503a3bc840f254c242b71415a8277258ebe3daf68594905a341"
+  },
+  "stdio_guest_runs": 156
+}

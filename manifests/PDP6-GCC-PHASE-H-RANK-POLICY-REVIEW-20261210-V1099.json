@@ -1,0 +1,240 @@
+{
+  "absolute_regressions": [],
+  "additional_words_saved": 1872,
+  "candidate": {
+    "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/matrix-v1096/report.json",
+    "sha256": "e0b832d0c43e132c9736b5f3acc31fbfcb3294715b7ce959ebe974e951a3b1b9"
+  },
+  "candidate_baseline": {
+    "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/matrix-v1092/report.json",
+    "sha256": "08cc6b914c2fcec0238d7679d00380705f395488163c07b21f0fd01f4d450555"
+  },
+  "changed_metrics": [
+    {
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-packed-volatile-array-v188",
+      "stack": -1,
+      "ticks": -48528303,
+      "words": -159
+    },
+    {
+      "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-volatile-array-v188",
+      "stack": -3,
+      "ticks": -47595357,
+      "words": -162
+    },
+    {
+      "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-volatile-array-v188",
+      "stack": -1,
+      "ticks": -51768250,
+      "words": -149
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-packed-volatile-array-v188",
+      "stack": -3,
+      "ticks": -44320150,
+      "words": -148
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-array-v188",
+      "stack": -3,
+      "ticks": -49457407,
+      "words": -169
+    },
+    {
+      "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-volatile-array-v188",
+      "stack": -1,
+      "ticks": -51768250,
+      "words": -149
+    },
+    {
+      "cell": "main-candidate-72-base-O1-gcc-pdp6-packed-volatile-array-v188",
+      "stack": -1,
+      "ticks": -48528303,
+      "words": -159
+    },
+    {
+      "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-volatile-array-v188",
+      "stack": -3,
+      "ticks": -47595357,
+      "words": -162
+    },
+    {
+      "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-volatile-array-v188",
+      "stack": -1,
+      "ticks": -51768250,
+      "words": -149
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O1-gcc-pdp6-packed-volatile-array-v188",
+      "stack": -3,
+      "ticks": -44320150,
+      "words": -148
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-array-v188",
+      "stack": -3,
+      "ticks": -49457407,
+      "words": -169
+    },
+    {
+      "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-volatile-array-v188",
+      "stack": -1,
+      "ticks": -51768250,
+      "words": -149
+    }
+  ],
+  "compiler": {
+    "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/compiler-v1096/cc1",
+    "sha256": "9df97160b270f9c9b75163e77c03fef906d295dc6421852742d02f2ff438b47e"
+  },
+  "counts": {
+    "EXACT": 816,
+    "PASS": 12,
+    "REUSED": 196
+  },
+  "date": "2026-12-10",
+  "historical_review": [
+    {
+      "candidate": 782,
+      "disposition": "superseded by V793/V806 coordinate implementation",
+      "historical_manifest": {
+        "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-PACKED-AGGREGATE-ADDRESS-20261209-V791.json",
+        "sha256": "3b8c22ec40370a6aa2bf67e6e2720445caef8e46a62ae388b3d8cec2de4efe4c"
+      },
+      "historical_words_saved": 4812
+    },
+    {
+      "candidate": 809,
+      "disposition": "recheck overlap with V957/V965 frame slices",
+      "historical_manifest": {
+        "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-SELECTOR-MASK-20261209-V832.json",
+        "sha256": "f673ba297d5f0aaa0294dc48fb16dca7388a81fad68b9cbac98da487fc6dfa3b"
+      },
+      "historical_words_saved": 996
+    },
+    {
+      "candidate": 814,
+      "disposition": "recheck overlap with V957/V965 frame slices",
+      "historical_manifest": {
+        "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-SELECTOR-MASK-20261209-V832.json",
+        "sha256": "f673ba297d5f0aaa0294dc48fb16dca7388a81fad68b9cbac98da487fc6dfa3b"
+      },
+      "historical_words_saved": 1020
+    },
+    {
+      "candidate": 923,
+      "disposition": "superseded in V957/V965",
+      "historical_manifest": {
+        "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-DOLOOP-PRESSURE-20261210-V924.json",
+        "sha256": "ce5a7be706465727a47f2af1a12df50780be14295eeb361334c8674b88cb8876"
+      },
+      "historical_words_saved": 1548
+    },
+    {
+      "candidate": 927,
+      "disposition": "overlaps V923 and indexed EA; V945/V952 and V965",
+      "historical_manifest": {
+        "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-CLEAR-HALFWORD-20261210-V939.json",
+        "sha256": "c60a83ad440c3ddfe1f22efb826ddc6dc2079a27b15e80309a2db9c4136e13c8"
+      },
+      "historical_words_saved": 1608
+    },
+    {
+      "candidate": 928,
+      "disposition": "overlaps V927 and V933; V952/V965",
+      "historical_manifest": {
+        "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-CLEAR-HALFWORD-20261210-V939.json",
+        "sha256": "c60a83ad440c3ddfe1f22efb826ddc6dc2079a27b15e80309a2db9c4136e13c8"
+      },
+      "historical_words_saved": 1648
+    },
+    {
+      "candidate": 929,
+      "disposition": "halfword clear V939 and indexed EA V952",
+      "historical_manifest": {
+        "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-CLEAR-HALFWORD-20261210-V939.json",
+        "sha256": "c60a83ad440c3ddfe1f22efb826ddc6dc2079a27b15e80309a2db9c4136e13c8"
+      },
+      "historical_words_saved": 100
+    },
+    {
+      "candidate": 987,
+      "disposition": "focused 128; halfword fold V986 already installed; isolate remainder",
+      "historical_manifest": {
+        "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-NO-DAS-FOLD-20261210-V991.json",
+        "sha256": "dde181a5e9532402561db52d28a03c992d97864223c9ace63b46b7dc2f10771b"
+      },
+      "historical_words_saved": 1124
+    },
+    {
+      "candidate": 990,
+      "disposition": "focused 192; compare with V1002 before rebasing",
+      "historical_manifest": {
+        "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-NO-DAS-FOLD-20261210-V991.json",
+        "sha256": "dde181a5e9532402561db52d28a03c992d97864223c9ace63b46b7dc2f10771b"
+      },
+      "historical_words_saved": 2316
+    },
+    {
+      "candidate": 1002,
+      "disposition": "focused 192; canonical slot set proof and dynamic residual; rebase independently",
+      "historical_manifest": {
+        "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-NO-FOLD-TRANSITION-20261210-V1006.json",
+        "sha256": "98c94eceadffea903a7c1dd75f8824490f5b19f11e359c4ccc6f44f9556ba4b6"
+      },
+      "historical_words_saved": 2690
+    },
+    {
+      "candidate": 1019,
+      "disposition": "superseded by V1022/V1038, check exact residual",
+      "historical_manifest": {
+        "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-VOLATILE-HALFWORD-STORES-20261210-V1021.json",
+        "sha256": "85a19f5c0d8a84bdd22f5b0e7e0523ffc4f8affc94ac366580683e21661abe9c"
+      },
+      "historical_words_saved": 942
+    },
+    {
+      "candidate": 1023,
+      "disposition": "rebased V1096; H1024 no absolute regressions",
+      "historical_manifest": {
+        "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-EVEN-ARRAY-COORDINATES-20261210-V1029.json",
+        "sha256": "a5b141a9a6183f9d3068c257953d4221b5858ce48bf2248757050abd2b1654ed"
+      },
+      "historical_words_saved": 2890
+    }
+  ],
+  "installed_unchanged": true,
+  "inventory": {
+    "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/inventory-v1098.json",
+    "sha256": "c470d5df29b6fe9336c969973c3e5128c490b6c06eb055f78bfa9516ca39d1f5"
+  },
+  "limitations": [
+    "Historical dispositions based on retained project records, not a new replay or exhaustive source-diff audit. Savings overlap and have different baselines. V990/V1002 require current full qualification. V1096 additional G/physical access and clean build pending. V1097 not built. No promotion."
+  ],
+  "parent": {
+    "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-CLEAN-REBUILD-SIMH-REBIND-20261210-V1095.json",
+    "sha256": "ba2bf5d41f6973e9442e2844f0f8214bf064e8f038901fb3b82c051bcafd96bf"
+  },
+  "production": {
+    "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-VOLATILE-HALFWORD-PRODUCTION-20261210-V1038.json",
+    "sha256": "32370a697ec9ef6a830846c93dafb8828b9bd4a64b3b7f7d83694bf2ee3820b6"
+  },
+  "relative_deficits": 2,
+  "remaining_kcc_shorter": 52,
+  "schema": "gcc-pdp6-phase-h-rank-policy-review-v1099",
+  "scripts": [
+    {
+      "path": "/home/theseus/git/pdp10-testkit/tools/measure-gcc-pdp6-phase-h-even-array-v1096.py",
+      "sha256": "c672adf6d29ec9a38199dada7b41d7753afeeca5ca13b695ab45c1c34186bdbb"
+    },
+    {
+      "path": "/home/theseus/git/pdp10-testkit/tools/audit-gcc-pdp6-kcc-asm-v1098.py",
+      "sha256": "97dea5ac95a9da9871d225b3fa3142f2b877717ca2d50bad9ff490e4e5d1d899"
+    }
+  ],
+  "source_patch": {
+    "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/source-v1096.patch",
+    "sha256": "dfd87440818b429e03e04cd3a2199c7dc8a8858c19d9cee3f10d17f18cd5320b"
+  },
+  "total_words_saved": -4336
+}

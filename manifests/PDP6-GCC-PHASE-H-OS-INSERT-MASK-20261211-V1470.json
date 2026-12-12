@@ -1,0 +1,169 @@
+{
+  "candidate_cc1": {
+    "path": "/home/theseus/tmp/gcc-os-wide-field-v1456.N5lLArmY/compiler-v1463/cc1",
+    "sha256": "e11673c0d61360b907daacf1a7ce7ccb771d10a7472bb14ac364803520361d74"
+  },
+  "fixture": {
+    "path": "tests/semantic/regression/gcc-wide-bitfield-watch-v1467.c",
+    "sha256": "c7d4795b21605d7a4cbdfc804f7a48fc35f0917fe352fa01533ec6dba57be488"
+  },
+  "g": {
+    "absolute_losses": 0,
+    "assembly_exact": 452,
+    "both_assembler_modes": true,
+    "changed": 2,
+    "delta_stack": 0,
+    "delta_ticks": -451200,
+    "delta_words": -16,
+    "object_exact_text_changed": 8,
+    "paired_pass": 2
+  },
+  "h": {
+    "absolute_losses": 0,
+    "delta_stack": 0,
+    "delta_ticks": -5921940,
+    "delta_words": -136,
+    "legacy": {
+      "EXACT": 1016,
+      "PASS": 8
+    },
+    "no_fold": {
+      "EXACT": 1016,
+      "REUSED": 8
+    }
+  },
+  "installed": false,
+  "limits": [
+    "Private incremental candidate only; clean build and installation not performed.",
+    "Optimized local Type166 size mode only; not all CPUs.",
+    "KCC inventory is static O1 label-matched instruction counts; no new KCC execution comparison.",
+    "Legacy control measured with V1434, bound to installed clean V1443 by V1454 postinstall object hashes.",
+    "Initial V1462 legacy runner rejected different compiler hash; V1465 validates the original report and postinstall object identity.",
+    "No policy waiver. V1291 remains unimplemented."
+  ],
+  "physical": {
+    "exact_setter_bodies": 160,
+    "marked_stores": 1280,
+    "paired_profiles": 8,
+    "requests": 3456,
+    "scope": "V60B marked oracle; G volatile and V203 grid changed inserts preserve field width and destination, remove only pure register operations"
+  },
+  "production_cc1_sha256": "6530cc3b5f6917e13e2db333dc9b4e0e5689bd83f977aa3edfdf3eddbd1e679c",
+  "production_manifest_sha256": "ab2ae469bedfffb22c1576e8fa4b02005df228a7151377613a360bb2628eac92",
+  "rank": {
+    "groups": 256,
+    "kcc_shorter": 26,
+    "kcc_total": 814,
+    "o1_strict": 0,
+    "o2_actual": 156,
+    "o2_strict": 168,
+    "os_actual_after": 14,
+    "os_actual_before": 18,
+    "os_strict_after": 42,
+    "os_strict_before": 46
+  },
+  "reports": {
+    "build-v1458.log": {
+      "path": "/home/theseus/tmp/gcc-os-wide-field-v1456.N5lLArmY/build-v1458.log",
+      "sha256": "d4dccf188190495ffcebfe4f729ecd82a4f2343e092dd59f2295984568a0eb7b"
+    },
+    "build-v1463.log": {
+      "path": "/home/theseus/tmp/gcc-os-wide-field-v1456.N5lLArmY/build-v1463.log",
+      "sha256": "e9db79d428c26c6600a762b9c22cda7d72216b5a9b62114e0ed43005e0f9a3c3"
+    },
+    "command-v1464.json": {
+      "path": "/home/theseus/tmp/gcc-os-wide-field-v1456.N5lLArmY/command-v1464.json",
+      "sha256": "b9ac96cea0dcc7090c1b7e1b775b363563e69250d03624d3939ea3f5a1ebd475"
+    },
+    "command-v1465.json": {
+      "path": "/home/theseus/tmp/gcc-os-wide-field-v1456.N5lLArmY/command-v1465.json",
+      "sha256": "a4ddd696975449792f465da68b7c5ef08d17077357136faf08768e4bfc3be5ca"
+    },
+    "extra-legacy-v1469/report.json": {
+      "path": "/home/theseus/tmp/gcc-os-wide-field-v1456.N5lLArmY/extra-legacy-v1469/report.json",
+      "sha256": "a14da49067ac96d19ea81c70ac4e6227a4beff31a5766b9647a580465e0650b0"
+    },
+    "extra-v1460/results.jsonl": {
+      "path": "/home/theseus/tmp/gcc-os-wide-field-v1456.N5lLArmY/extra-v1460/results.jsonl",
+      "sha256": "37816fa9ee83050570e8c4808bd86f5df2fe72b78fa56bc6eb59d6a0f3ce5188"
+    },
+    "extra-v1466/results.jsonl": {
+      "path": "/home/theseus/tmp/gcc-os-wide-field-v1456.N5lLArmY/extra-v1466/results.jsonl",
+      "sha256": "5a90e5aa6b6afd2a75bbc1e017caea02ae2def1d5f3a1d99442082c6a1008a25"
+    },
+    "focused-v1457/report.json": {
+      "path": "/home/theseus/tmp/gcc-os-wide-field-v1456.N5lLArmY/focused-v1457/report.json",
+      "sha256": "da6f41c88b06ab5b3680452624301bc173861c835fb37f48c2344a4031708a36"
+    },
+    "inventory-v1455.json": {
+      "path": "/home/theseus/tmp/gcc-release-regressions-v1397.F7Q5Wnlu/inventory-v1455.json",
+      "sha256": "0f4ad3782aeab8255359308a316fb22e9c3a5e4782eb56e2204f8a5bfcd96d82"
+    },
+    "legacy-v1465/report.json": {
+      "path": "/home/theseus/tmp/gcc-os-wide-field-v1456.N5lLArmY/legacy-v1465/report.json",
+      "sha256": "0ed0ea2a50e255cbe2ea50d6f47a5063fe9cea052942f8ee4d817ac0c0f71667"
+    },
+    "matrix-v1459/report.json": {
+      "path": "/home/theseus/tmp/gcc-os-wide-field-v1456.N5lLArmY/matrix-v1459/report.json",
+      "sha256": "1f45925d8c0dc43e669084fc51164e8705bbb52098281fb275e17151eaffd7bc"
+    },
+    "matrix-v1464/report.json": {
+      "path": "/home/theseus/tmp/gcc-os-wide-field-v1456.N5lLArmY/matrix-v1464/report.json",
+      "sha256": "58e95884347f274384b167e6d4bf12d77a1d0018de60d9a2fb176b96b0982951"
+    },
+    "observe-v1467/report.json": {
+      "path": "/home/theseus/tmp/gcc-os-wide-field-v1456.N5lLArmY/observe-v1467/report.json",
+      "sha256": "712c48f90d775ea1901cb210dec2673809d3220fdacf1f8a58bbddbd6d3abf39"
+    },
+    "programs-v1461/report.json": {
+      "path": "/home/theseus/tmp/gcc-os-wide-field-v1456.N5lLArmY/programs-v1461/report.json",
+      "sha256": "802ee42c92dcc48efe801d7c13699b6a8102ba22404fb10fc36907211f9d90ae"
+    },
+    "ranks-v1455-legacy-v1442.json": {
+      "path": "/home/theseus/tmp/gcc-release-regressions-v1397.F7Q5Wnlu/ranks-v1455-legacy-v1442.json",
+      "sha256": "e868fbb4ae0d56acefde0dcad6a7738a783c67783ec88e32b5e359c666e0c8f0"
+    },
+    "ranks-v1455-matrix-v1444.json": {
+      "path": "/home/theseus/tmp/gcc-release-regressions-v1397.F7Q5Wnlu/ranks-v1455-matrix-v1444.json",
+      "sha256": "f6ed0f9c75d5afbfd6a646aa0b5319104305c719a25ecfbe74e92d6357e0cf9c"
+    },
+    "ranks-v1468-legacy-v1465.json": {
+      "path": "/home/theseus/tmp/gcc-os-wide-field-v1456.N5lLArmY/ranks-v1468-legacy-v1465.json",
+      "sha256": "ec9caa61180ff9736c19435bb36a7b76bba519d787e72227471d056c1e261647"
+    },
+    "ranks-v1468-matrix-v1464.json": {
+      "path": "/home/theseus/tmp/gcc-os-wide-field-v1456.N5lLArmY/ranks-v1468-matrix-v1464.json",
+      "sha256": "ad8743aeaf3200313723c70e453c0789d069ffcfd8583002a31c5028db55477c"
+    }
+  },
+  "schema": "gcc-pdp6-phase-h-os-insert-mask-v1470",
+  "scripts": {
+    "tools/audit-g-legacy-v1469.py": "96bf2eddab9dcf1245064e2c1f71b6637bd2ff978eab7fc45f33a63e0ddb1147",
+    "tools/audit-kcc-asm-v1455.py": "472b75e248822bf4617f880d990379700a1dbdaf4dff2dcd626fc3c45fd80267",
+    "tools/measure-legacy-v1465.py": "1099ec14a7a9bcfd27f06f2d054e36b4c998ef29e8395c87cbffbdd8c6493acf",
+    "tools/measure-os-insert-v1457.py": "0723308d5674c6d9f682075ed4cc3ff37697d5c17198e51a686d3dafc6e23cf1",
+    "tools/observe-wide-insert-v1467.py": "443aca6a310c0da84cfa8e2d26d2f787e0aef4431ccac106ecdcbb7d7ecde0db",
+    "tools/replay-insert-programs-v1461.py": "366071034bdc8c52921abbb66b4d5557ffca90650205d19f736d76c90b283fc4"
+  },
+  "source_delta": {
+    "path": "/home/theseus/tmp/gcc-os-wide-field-v1456.N5lLArmY/os-insert-v1463.patch",
+    "sha256": "4378e8ef4649e04d825aa79e083150365528bb0bb0d4441ed19da396bb37a1f3"
+  },
+  "source_files": {
+    "gcc/config/pdp10/pdp10-protos.h": {
+      "base_sha256": "f08ec8ec1df55d807332f6dfad9655e9ff799bb82e52a154f81501f138549782",
+      "path": "/home/theseus/tmp/gcc-os-wide-field-v1456.N5lLArmY/pdp10-protos-v1463.h",
+      "sha256": "c5a77507f33d7cc6cea3f24122cb5e8f2a0c7306192dbe7da0da9401ca63efff"
+    },
+    "gcc/config/pdp10/pdp10.c": {
+      "base_sha256": "1a698f11d25701ff450cfd68b5d36aa6dfd3339238d4577ec9d867d5630b0e26",
+      "path": "/home/theseus/tmp/gcc-os-wide-field-v1456.N5lLArmY/pdp10-v1463.c",
+      "sha256": "78d03a9cda4cad7299aa0a291dd5d016b4e190792a2c268c529229f5c004cc58"
+    },
+    "gcc/config/pdp10/pdp10.md": {
+      "base_sha256": "21a216dc6fbc93b1339d1ac8b5c10325a4bb6050f88173d9aea1232c4965e2fb",
+      "path": "/home/theseus/tmp/gcc-os-wide-field-v1456.N5lLArmY/pdp10-v1463.md",
+      "sha256": "c43fda56432c911eeeba9935bb70ab864f978a9bf171afc4ab8ea6e434765fcb"
+    }
+  }
+}

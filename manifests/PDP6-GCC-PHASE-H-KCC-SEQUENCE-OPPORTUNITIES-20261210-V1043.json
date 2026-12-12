@@ -1,0 +1,1040 @@
+{
+  "byte_stream_inventory": {
+    "path": "/home/theseus/tmp/gcc-phase-h-volatile-halfword-production-v1028.hk6Q66/byte-stream-inventory-v1041.json",
+    "sha256": "723950e61e8fab09bdb61dad3414b47d244f6654d6064cf0f5e3e53a09b0b75d"
+  },
+  "byte_stream_summary": {
+    "O0": {
+      "carrier_sequences": 1672,
+      "cells": 256,
+      "possible_load_fusions": 0,
+      "possible_store_fusions": 780,
+      "with_stream": 16
+    },
+    "O1": {
+      "carrier_sequences": 1500,
+      "cells": 256,
+      "possible_load_fusions": 0,
+      "possible_store_fusions": 240,
+      "with_stream": 8
+    },
+    "O2": {
+      "carrier_sequences": 1396,
+      "cells": 256,
+      "possible_load_fusions": 0,
+      "possible_store_fusions": 240,
+      "with_stream": 8
+    },
+    "Os": {
+      "carrier_sequences": 1452,
+      "cells": 256,
+      "possible_load_fusions": 0,
+      "possible_store_fusions": 0,
+      "with_stream": 0
+    }
+  },
+  "categories": {
+    "crossword_checks_and_control_flow": 4,
+    "crossword_layout_and_physical_transactions": 12,
+    "even_named_array_coordinates_v1023": 7,
+    "local_byte_origin_and_control_flow": 2,
+    "logical_s1_stream_idpb": 8,
+    "loop_and_compare_fold": 2,
+    "mixed_grid_halfword_origin": 2,
+    "mixed_layout_pointer_and_control_flow": 4,
+    "native_pointer_progression_and_reuse": 2,
+    "non_power_of_two_pointer_adjustment_helper_tradeoff": 6,
+    "repeated_dynamic_pointer_construction": 4,
+    "stack_address_loop_and_compare_fold": 4,
+    "word_origin_native_halfword_byte_layout": 8
+  },
+  "date": "2026-12-10",
+  "installed_unchanged": true,
+  "kcc_commit": "7ce790fa2d533131d7a2d0119a2fcdd6172567ca",
+  "kcc_shorter_all_optimized_levels": 40,
+  "kcc_shorter_any_level": 65,
+  "limitations": [
+    "Complete static scan of bounded 80 native71 matched workloads, all three production optimized levels and experimental V1023 O1. Also all1024 production H assembly cells for exact template and operand-text leads. Not an exhaustive proof of all possible C programs or semantic equivalence of individual instruction windows.",
+    "V1040 per-level grouping excluded 80 suffix-level cells, corrected in V1041. V1042 exact textual operand leads may still require liveness, skip, EA, carry, alias, volatile, flags, and range proofs.",
+    "No candidate optimization implemented or timed in V1043; all potential word savings are estimates. KCC helper cost, layout, and Type166 signed multiply/divide restrictions prevent direct copying. Existing Policy and boundary/oracle tests remain controlling.",
+    "O0 excluded from KCC level comparison because KCC reference optimized; other compatibility gaps remain outside qualified KCC sample."
+  ],
+  "positive_o1_distinct_functions": 33,
+  "positive_o1_instruction_delta": 617,
+  "positive_o1_spans": [
+    {
+      "arch": "base",
+      "category": "stack_address_loop_and_compare_fold",
+      "cell": "main-candidate-71-base-O1-gcc-addressed-stack-parm-v60m",
+      "deltas": {
+        "O1": 1,
+        "O2": -3,
+        "Os": -3,
+        "V1023-O1": 1
+      },
+      "label": "poison_v60l",
+      "test": "main-candidate-gcc-addressed-stack-parm-v60m"
+    },
+    {
+      "arch": "base",
+      "category": "loop_and_compare_fold",
+      "cell": "main-candidate-71-base-O1-gcc-bitfield-word-displacement-v59x",
+      "deltas": {
+        "O1": 5,
+        "O2": 3,
+        "Os": 1,
+        "V1023-O1": 5
+      },
+      "label": "main",
+      "test": "main-candidate-gcc-bitfield-word-displacement-v59x"
+    },
+    {
+      "arch": "base",
+      "category": "repeated_dynamic_pointer_construction",
+      "cell": "main-candidate-71-base-O1-gcc-dynamic-scalar-member-v1",
+      "deltas": {
+        "O1": 11,
+        "O2": 14,
+        "Os": 12,
+        "V1023-O1": 11
+      },
+      "label": "bupdate",
+      "test": "main-candidate-gcc-dynamic-scalar-member-v1"
+    },
+    {
+      "arch": "base",
+      "category": "repeated_dynamic_pointer_construction",
+      "cell": "main-candidate-71-base-O1-gcc-dynamic-scalar-member-v1",
+      "deltas": {
+        "O1": 1,
+        "O2": -2,
+        "Os": -2,
+        "V1023-O1": 1
+      },
+      "label": "bwrite",
+      "test": "main-candidate-gcc-dynamic-scalar-member-v1"
+    },
+    {
+      "arch": "base",
+      "category": "word_origin_native_halfword_byte_layout",
+      "cell": "main-candidate-71-base-O1-gcc-indirect-record-index-v1",
+      "deltas": {
+        "O1": 2,
+        "O2": 2,
+        "Os": 2,
+        "V1023-O1": 2
+      },
+      "label": "half_right",
+      "test": "main-candidate-gcc-indirect-record-index-v1"
+    },
+    {
+      "arch": "base",
+      "category": "word_origin_native_halfword_byte_layout",
+      "cell": "main-candidate-71-base-O1-gcc-indirect-record-index-v1",
+      "deltas": {
+        "O1": 2,
+        "O2": 1,
+        "Os": 1,
+        "V1023-O1": 2
+      },
+      "label": "half_write",
+      "test": "main-candidate-gcc-indirect-record-index-v1"
+    },
+    {
+      "arch": "base",
+      "category": "word_origin_native_halfword_byte_layout",
+      "cell": "main-candidate-71-base-O1-gcc-indirect-record-index-v1",
+      "deltas": {
+        "O1": 3,
+        "O2": 3,
+        "Os": 3,
+        "V1023-O1": 3
+      },
+      "label": "mixed_read",
+      "test": "main-candidate-gcc-indirect-record-index-v1"
+    },
+    {
+      "arch": "base",
+      "category": "word_origin_native_halfword_byte_layout",
+      "cell": "main-candidate-71-base-O1-gcc-indirect-record-index-v1",
+      "deltas": {
+        "O1": 2,
+        "O2": 2,
+        "Os": 2,
+        "V1023-O1": 2
+      },
+      "label": "mixed_write",
+      "test": "main-candidate-gcc-indirect-record-index-v1"
+    },
+    {
+      "arch": "base",
+      "category": "mixed_layout_pointer_and_control_flow",
+      "cell": "main-candidate-71-base-O1-gcc-packed-mixed-align-v1",
+      "deltas": {
+        "O1": 13,
+        "O2": 11,
+        "Os": 9,
+        "V1023-O1": 13
+      },
+      "label": "fill",
+      "test": "main-candidate-gcc-packed-mixed-align-v1"
+    },
+    {
+      "arch": "base",
+      "category": "mixed_layout_pointer_and_control_flow",
+      "cell": "main-candidate-71-base-O1-gcc-packed-mixed-align-v1",
+      "deltas": {
+        "O1": 2,
+        "O2": 1,
+        "Os": 1,
+        "V1023-O1": 2
+      },
+      "label": "main",
+      "test": "main-candidate-gcc-packed-mixed-align-v1"
+    },
+    {
+      "arch": "base",
+      "category": "native_pointer_progression_and_reuse",
+      "cell": "main-candidate-71-base-O1-gcc-packed-record-byte-position-v48d",
+      "deltas": {
+        "O1": 42,
+        "O2": 36,
+        "Os": 34,
+        "V1023-O1": 42
+      },
+      "label": "change",
+      "test": "main-candidate-gcc-packed-record-byte-position-v48d"
+    },
+    {
+      "arch": "base",
+      "category": "crossword_checks_and_control_flow",
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-ac0-crossword-v186",
+      "deltas": {
+        "O1": 12,
+        "O2": -4,
+        "Os": -23,
+        "V1023-O1": 12
+      },
+      "label": "check_3",
+      "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+    },
+    {
+      "arch": "base",
+      "category": "crossword_checks_and_control_flow",
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-ac0-crossword-v186",
+      "deltas": {
+        "O1": 1,
+        "O2": 0,
+        "Os": -2,
+        "V1023-O1": 1
+      },
+      "label": "main",
+      "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+    },
+    {
+      "arch": "base",
+      "category": "crossword_layout_and_physical_transactions",
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-ac0-crossword-v186",
+      "deltas": {
+        "O1": 13,
+        "O2": 13,
+        "Os": 13,
+        "V1023-O1": 13
+      },
+      "label": "vwrite_1",
+      "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+    },
+    {
+      "arch": "base",
+      "category": "crossword_layout_and_physical_transactions",
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-ac0-crossword-v186",
+      "deltas": {
+        "O1": 13,
+        "O2": 13,
+        "Os": 13,
+        "V1023-O1": 13
+      },
+      "label": "vwrite_2",
+      "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+    },
+    {
+      "arch": "base",
+      "category": "crossword_layout_and_physical_transactions",
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-ac0-crossword-v186",
+      "deltas": {
+        "O1": 13,
+        "O2": 13,
+        "Os": 13,
+        "V1023-O1": 13
+      },
+      "label": "vwrite_3",
+      "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+    },
+    {
+      "arch": "base",
+      "category": "crossword_layout_and_physical_transactions",
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-ac0-crossword-v186",
+      "deltas": {
+        "O1": 12,
+        "O2": 11,
+        "Os": 4,
+        "V1023-O1": 12
+      },
+      "label": "write_1",
+      "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+    },
+    {
+      "arch": "base",
+      "category": "crossword_layout_and_physical_transactions",
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-ac0-crossword-v186",
+      "deltas": {
+        "O1": 12,
+        "O2": 11,
+        "Os": 4,
+        "V1023-O1": 12
+      },
+      "label": "write_2",
+      "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+    },
+    {
+      "arch": "base",
+      "category": "crossword_layout_and_physical_transactions",
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-ac0-crossword-v186",
+      "deltas": {
+        "O1": 12,
+        "O2": 11,
+        "Os": 4,
+        "V1023-O1": 12
+      },
+      "label": "write_3",
+      "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+    },
+    {
+      "arch": "base",
+      "category": "logical_s1_stream_idpb",
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-frame-slots-v176a",
+      "deltas": {
+        "O1": 7,
+        "O2": 7,
+        "Os": -45,
+        "V1023-O1": 7
+      },
+      "label": "write_sh",
+      "test": "main-candidate-gcc-pdp6-frame-slots-v176a"
+    },
+    {
+      "arch": "base",
+      "category": "logical_s1_stream_idpb",
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-frame-slots-v176a",
+      "deltas": {
+        "O1": 7,
+        "O2": 7,
+        "Os": -45,
+        "V1023-O1": 7
+      },
+      "label": "write_uh",
+      "test": "main-candidate-gcc-pdp6-frame-slots-v176a"
+    },
+    {
+      "arch": "base",
+      "category": "mixed_grid_halfword_origin",
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-packed-mixed-grid-v194",
+      "deltas": {
+        "O1": 12,
+        "O2": -13,
+        "Os": -15,
+        "V1023-O1": 12
+      },
+      "label": "put_h",
+      "test": "main-candidate-gcc-pdp6-packed-mixed-grid-v194"
+    },
+    {
+      "arch": "base",
+      "category": "even_named_array_coordinates_v1023",
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-packed-volatile-array-v188",
+      "deltas": {
+        "O1": 6,
+        "O2": 4,
+        "Os": 0,
+        "V1023-O1": -8
+      },
+      "label": "get",
+      "test": "main-candidate-gcc-pdp6-packed-volatile-array-v188"
+    },
+    {
+      "arch": "base",
+      "category": "even_named_array_coordinates_v1023",
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-packed-volatile-array-v188",
+      "deltas": {
+        "O1": 42,
+        "O2": -47,
+        "Os": -69,
+        "V1023-O1": -52
+      },
+      "label": "main",
+      "test": "main-candidate-gcc-pdp6-packed-volatile-array-v188"
+    },
+    {
+      "arch": "base",
+      "category": "even_named_array_coordinates_v1023",
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-packed-volatile-array-v188",
+      "deltas": {
+        "O1": 27,
+        "O2": 25,
+        "Os": 21,
+        "V1023-O1": -10
+      },
+      "label": "post",
+      "test": "main-candidate-gcc-pdp6-packed-volatile-array-v188"
+    },
+    {
+      "arch": "base",
+      "category": "even_named_array_coordinates_v1023",
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-packed-volatile-array-v188",
+      "deltas": {
+        "O1": 24,
+        "O2": 22,
+        "Os": 18,
+        "V1023-O1": -10
+      },
+      "label": "put",
+      "test": "main-candidate-gcc-pdp6-packed-volatile-array-v188"
+    },
+    {
+      "arch": "base",
+      "category": "local_byte_origin_and_control_flow",
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-scalar-domain-v172",
+      "deltas": {
+        "O1": 1,
+        "O2": -4,
+        "Os": -9,
+        "V1023-O1": 1
+      },
+      "label": "local_uc",
+      "test": "main-candidate-gcc-pdp6-scalar-domain-v172"
+    },
+    {
+      "arch": "base",
+      "category": "logical_s1_stream_idpb",
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-scalar-domain-v172",
+      "deltas": {
+        "O1": 7,
+        "O2": 7,
+        "Os": -45,
+        "V1023-O1": 7
+      },
+      "label": "ptr_store_sh",
+      "test": "main-candidate-gcc-pdp6-scalar-domain-v172"
+    },
+    {
+      "arch": "base",
+      "category": "logical_s1_stream_idpb",
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-scalar-domain-v172",
+      "deltas": {
+        "O1": 7,
+        "O2": 7,
+        "Os": -45,
+        "V1023-O1": 7
+      },
+      "label": "ptr_store_uh",
+      "test": "main-candidate-gcc-pdp6-scalar-domain-v172"
+    },
+    {
+      "arch": "base",
+      "category": "stack_address_loop_and_compare_fold",
+      "cell": "main-candidate-71-base-O1-gcc-scalar-extract-v60l",
+      "deltas": {
+        "O1": 1,
+        "O2": -3,
+        "Os": -3,
+        "V1023-O1": 1
+      },
+      "label": "poison_v60l",
+      "test": "main-candidate-gcc-scalar-extract-v60l"
+    },
+    {
+      "arch": "base",
+      "category": "non_power_of_two_pointer_adjustment_helper_tradeoff",
+      "cell": "main-candidate-71-base-O1-gcc-stack-narrow-array-v1",
+      "deltas": {
+        "O1": 10,
+        "O2": 10,
+        "Os": 7,
+        "V1023-O1": 10
+      },
+      "label": "at_char7",
+      "test": "main-candidate-gcc-stack-narrow-array-v1"
+    },
+    {
+      "arch": "base",
+      "category": "non_power_of_two_pointer_adjustment_helper_tradeoff",
+      "cell": "main-candidate-71-base-O1-gcc-stack-narrow-array-v1",
+      "deltas": {
+        "O1": 2,
+        "O2": 1,
+        "Os": 2,
+        "V1023-O1": 2
+      },
+      "label": "at_char8",
+      "test": "main-candidate-gcc-stack-narrow-array-v1"
+    },
+    {
+      "arch": "base",
+      "category": "non_power_of_two_pointer_adjustment_helper_tradeoff",
+      "cell": "main-candidate-71-base-O1-gcc-stack-narrow-array-v1",
+      "deltas": {
+        "O1": 9,
+        "O2": 8,
+        "Os": 6,
+        "V1023-O1": 9
+      },
+      "label": "at_uchar6",
+      "test": "main-candidate-gcc-stack-narrow-array-v1"
+    },
+    {
+      "arch": "pdp6",
+      "category": "stack_address_loop_and_compare_fold",
+      "cell": "main-candidate-71-pdp6-O1-gcc-addressed-stack-parm-v60m",
+      "deltas": {
+        "O1": 1,
+        "O2": -3,
+        "Os": -3,
+        "V1023-O1": 1
+      },
+      "label": "poison_v60l",
+      "test": "main-candidate-gcc-addressed-stack-parm-v60m"
+    },
+    {
+      "arch": "pdp6",
+      "category": "loop_and_compare_fold",
+      "cell": "main-candidate-71-pdp6-O1-gcc-bitfield-word-displacement-v59x",
+      "deltas": {
+        "O1": 5,
+        "O2": 3,
+        "Os": 1,
+        "V1023-O1": 5
+      },
+      "label": "main",
+      "test": "main-candidate-gcc-bitfield-word-displacement-v59x"
+    },
+    {
+      "arch": "pdp6",
+      "category": "repeated_dynamic_pointer_construction",
+      "cell": "main-candidate-71-pdp6-O1-gcc-dynamic-scalar-member-v1",
+      "deltas": {
+        "O1": 11,
+        "O2": 14,
+        "Os": 12,
+        "V1023-O1": 11
+      },
+      "label": "bupdate",
+      "test": "main-candidate-gcc-dynamic-scalar-member-v1"
+    },
+    {
+      "arch": "pdp6",
+      "category": "repeated_dynamic_pointer_construction",
+      "cell": "main-candidate-71-pdp6-O1-gcc-dynamic-scalar-member-v1",
+      "deltas": {
+        "O1": 1,
+        "O2": -2,
+        "Os": -2,
+        "V1023-O1": 1
+      },
+      "label": "bwrite",
+      "test": "main-candidate-gcc-dynamic-scalar-member-v1"
+    },
+    {
+      "arch": "pdp6",
+      "category": "word_origin_native_halfword_byte_layout",
+      "cell": "main-candidate-71-pdp6-O1-gcc-indirect-record-index-v1",
+      "deltas": {
+        "O1": 2,
+        "O2": 2,
+        "Os": 2,
+        "V1023-O1": 2
+      },
+      "label": "half_right",
+      "test": "main-candidate-gcc-indirect-record-index-v1"
+    },
+    {
+      "arch": "pdp6",
+      "category": "word_origin_native_halfword_byte_layout",
+      "cell": "main-candidate-71-pdp6-O1-gcc-indirect-record-index-v1",
+      "deltas": {
+        "O1": 2,
+        "O2": 1,
+        "Os": 1,
+        "V1023-O1": 2
+      },
+      "label": "half_write",
+      "test": "main-candidate-gcc-indirect-record-index-v1"
+    },
+    {
+      "arch": "pdp6",
+      "category": "word_origin_native_halfword_byte_layout",
+      "cell": "main-candidate-71-pdp6-O1-gcc-indirect-record-index-v1",
+      "deltas": {
+        "O1": 3,
+        "O2": 3,
+        "Os": 3,
+        "V1023-O1": 3
+      },
+      "label": "mixed_read",
+      "test": "main-candidate-gcc-indirect-record-index-v1"
+    },
+    {
+      "arch": "pdp6",
+      "category": "word_origin_native_halfword_byte_layout",
+      "cell": "main-candidate-71-pdp6-O1-gcc-indirect-record-index-v1",
+      "deltas": {
+        "O1": 2,
+        "O2": 2,
+        "Os": 2,
+        "V1023-O1": 2
+      },
+      "label": "mixed_write",
+      "test": "main-candidate-gcc-indirect-record-index-v1"
+    },
+    {
+      "arch": "pdp6",
+      "category": "mixed_layout_pointer_and_control_flow",
+      "cell": "main-candidate-71-pdp6-O1-gcc-packed-mixed-align-v1",
+      "deltas": {
+        "O1": 13,
+        "O2": 11,
+        "Os": 9,
+        "V1023-O1": 13
+      },
+      "label": "fill",
+      "test": "main-candidate-gcc-packed-mixed-align-v1"
+    },
+    {
+      "arch": "pdp6",
+      "category": "mixed_layout_pointer_and_control_flow",
+      "cell": "main-candidate-71-pdp6-O1-gcc-packed-mixed-align-v1",
+      "deltas": {
+        "O1": 2,
+        "O2": 1,
+        "Os": 1,
+        "V1023-O1": 2
+      },
+      "label": "main",
+      "test": "main-candidate-gcc-packed-mixed-align-v1"
+    },
+    {
+      "arch": "pdp6",
+      "category": "native_pointer_progression_and_reuse",
+      "cell": "main-candidate-71-pdp6-O1-gcc-packed-record-byte-position-v48d",
+      "deltas": {
+        "O1": 42,
+        "O2": 36,
+        "Os": 34,
+        "V1023-O1": 42
+      },
+      "label": "change",
+      "test": "main-candidate-gcc-packed-record-byte-position-v48d"
+    },
+    {
+      "arch": "pdp6",
+      "category": "crossword_checks_and_control_flow",
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-ac0-crossword-v186",
+      "deltas": {
+        "O1": 12,
+        "O2": -4,
+        "Os": -23,
+        "V1023-O1": 12
+      },
+      "label": "check_3",
+      "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+    },
+    {
+      "arch": "pdp6",
+      "category": "crossword_checks_and_control_flow",
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-ac0-crossword-v186",
+      "deltas": {
+        "O1": 1,
+        "O2": 0,
+        "Os": -2,
+        "V1023-O1": 1
+      },
+      "label": "main",
+      "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+    },
+    {
+      "arch": "pdp6",
+      "category": "crossword_layout_and_physical_transactions",
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-ac0-crossword-v186",
+      "deltas": {
+        "O1": 13,
+        "O2": 13,
+        "Os": 13,
+        "V1023-O1": 13
+      },
+      "label": "vwrite_1",
+      "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+    },
+    {
+      "arch": "pdp6",
+      "category": "crossword_layout_and_physical_transactions",
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-ac0-crossword-v186",
+      "deltas": {
+        "O1": 13,
+        "O2": 13,
+        "Os": 13,
+        "V1023-O1": 13
+      },
+      "label": "vwrite_2",
+      "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+    },
+    {
+      "arch": "pdp6",
+      "category": "crossword_layout_and_physical_transactions",
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-ac0-crossword-v186",
+      "deltas": {
+        "O1": 13,
+        "O2": 13,
+        "Os": 13,
+        "V1023-O1": 13
+      },
+      "label": "vwrite_3",
+      "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+    },
+    {
+      "arch": "pdp6",
+      "category": "crossword_layout_and_physical_transactions",
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-ac0-crossword-v186",
+      "deltas": {
+        "O1": 12,
+        "O2": 11,
+        "Os": 4,
+        "V1023-O1": 12
+      },
+      "label": "write_1",
+      "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+    },
+    {
+      "arch": "pdp6",
+      "category": "crossword_layout_and_physical_transactions",
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-ac0-crossword-v186",
+      "deltas": {
+        "O1": 12,
+        "O2": 11,
+        "Os": 4,
+        "V1023-O1": 12
+      },
+      "label": "write_2",
+      "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+    },
+    {
+      "arch": "pdp6",
+      "category": "crossword_layout_and_physical_transactions",
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-ac0-crossword-v186",
+      "deltas": {
+        "O1": 12,
+        "O2": 11,
+        "Os": 4,
+        "V1023-O1": 12
+      },
+      "label": "write_3",
+      "test": "main-candidate-gcc-pdp6-ac0-crossword-v186"
+    },
+    {
+      "arch": "pdp6",
+      "category": "logical_s1_stream_idpb",
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-frame-slots-v176a",
+      "deltas": {
+        "O1": 7,
+        "O2": 7,
+        "Os": -45,
+        "V1023-O1": 7
+      },
+      "label": "write_sh",
+      "test": "main-candidate-gcc-pdp6-frame-slots-v176a"
+    },
+    {
+      "arch": "pdp6",
+      "category": "logical_s1_stream_idpb",
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-frame-slots-v176a",
+      "deltas": {
+        "O1": 7,
+        "O2": 7,
+        "Os": -45,
+        "V1023-O1": 7
+      },
+      "label": "write_uh",
+      "test": "main-candidate-gcc-pdp6-frame-slots-v176a"
+    },
+    {
+      "arch": "pdp6",
+      "category": "mixed_grid_halfword_origin",
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-packed-mixed-grid-v194",
+      "deltas": {
+        "O1": 9,
+        "O2": -15,
+        "Os": -15,
+        "V1023-O1": 9
+      },
+      "label": "put_h",
+      "test": "main-candidate-gcc-pdp6-packed-mixed-grid-v194"
+    },
+    {
+      "arch": "pdp6",
+      "category": "even_named_array_coordinates_v1023",
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-packed-volatile-array-v188",
+      "deltas": {
+        "O1": 4,
+        "O2": 3,
+        "Os": 0,
+        "V1023-O1": -9
+      },
+      "label": "get",
+      "test": "main-candidate-gcc-pdp6-packed-volatile-array-v188"
+    },
+    {
+      "arch": "pdp6",
+      "category": "even_named_array_coordinates_v1023",
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-packed-volatile-array-v188",
+      "deltas": {
+        "O1": 25,
+        "O2": 24,
+        "Os": 21,
+        "V1023-O1": -10
+      },
+      "label": "post",
+      "test": "main-candidate-gcc-pdp6-packed-volatile-array-v188"
+    },
+    {
+      "arch": "pdp6",
+      "category": "even_named_array_coordinates_v1023",
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-packed-volatile-array-v188",
+      "deltas": {
+        "O1": 22,
+        "O2": 21,
+        "Os": 18,
+        "V1023-O1": -11
+      },
+      "label": "put",
+      "test": "main-candidate-gcc-pdp6-packed-volatile-array-v188"
+    },
+    {
+      "arch": "pdp6",
+      "category": "local_byte_origin_and_control_flow",
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-scalar-domain-v172",
+      "deltas": {
+        "O1": 1,
+        "O2": -4,
+        "Os": -9,
+        "V1023-O1": 1
+      },
+      "label": "local_uc",
+      "test": "main-candidate-gcc-pdp6-scalar-domain-v172"
+    },
+    {
+      "arch": "pdp6",
+      "category": "logical_s1_stream_idpb",
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-scalar-domain-v172",
+      "deltas": {
+        "O1": 7,
+        "O2": 7,
+        "Os": -45,
+        "V1023-O1": 7
+      },
+      "label": "ptr_store_sh",
+      "test": "main-candidate-gcc-pdp6-scalar-domain-v172"
+    },
+    {
+      "arch": "pdp6",
+      "category": "logical_s1_stream_idpb",
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-scalar-domain-v172",
+      "deltas": {
+        "O1": 7,
+        "O2": 7,
+        "Os": -45,
+        "V1023-O1": 7
+      },
+      "label": "ptr_store_uh",
+      "test": "main-candidate-gcc-pdp6-scalar-domain-v172"
+    },
+    {
+      "arch": "pdp6",
+      "category": "stack_address_loop_and_compare_fold",
+      "cell": "main-candidate-71-pdp6-O1-gcc-scalar-extract-v60l",
+      "deltas": {
+        "O1": 1,
+        "O2": -3,
+        "Os": -3,
+        "V1023-O1": 1
+      },
+      "label": "poison_v60l",
+      "test": "main-candidate-gcc-scalar-extract-v60l"
+    },
+    {
+      "arch": "pdp6",
+      "category": "non_power_of_two_pointer_adjustment_helper_tradeoff",
+      "cell": "main-candidate-71-pdp6-O1-gcc-stack-narrow-array-v1",
+      "deltas": {
+        "O1": 10,
+        "O2": 10,
+        "Os": 7,
+        "V1023-O1": 10
+      },
+      "label": "at_char7",
+      "test": "main-candidate-gcc-stack-narrow-array-v1"
+    },
+    {
+      "arch": "pdp6",
+      "category": "non_power_of_two_pointer_adjustment_helper_tradeoff",
+      "cell": "main-candidate-71-pdp6-O1-gcc-stack-narrow-array-v1",
+      "deltas": {
+        "O1": 2,
+        "O2": 1,
+        "Os": 2,
+        "V1023-O1": 2
+      },
+      "label": "at_char8",
+      "test": "main-candidate-gcc-stack-narrow-array-v1"
+    },
+    {
+      "arch": "pdp6",
+      "category": "non_power_of_two_pointer_adjustment_helper_tradeoff",
+      "cell": "main-candidate-71-pdp6-O1-gcc-stack-narrow-array-v1",
+      "deltas": {
+        "O1": 9,
+        "O2": 8,
+        "Os": 6,
+        "V1023-O1": 9
+      },
+      "label": "at_uchar6",
+      "test": "main-candidate-gcc-stack-narrow-array-v1"
+    }
+  ],
+  "production": {
+    "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-VOLATILE-HALFWORD-PRODUCTION-20261210-V1038.json",
+    "sha256": "32370a697ec9ef6a830846c93dafb8828b9bd4a64b3b7f7d83694bf2ee3820b6"
+  },
+  "schema": "gcc-pdp6-kcc-optimization-opportunities-v1043",
+  "scripts": {
+    "audit-gcc-pdp6-byte-stream-v1041.py": {
+      "path": "/home/theseus/git/pdp10-testkit/tools/audit-gcc-pdp6-byte-stream-v1041.py",
+      "sha256": "780abb709f9f3a4073a92b53f73d110f78ca16fcdbe845a57a00fd5a8a5f4284"
+    },
+    "audit-gcc-pdp6-kcc-sequences-v1039.py": {
+      "path": "/home/theseus/git/pdp10-testkit/tools/audit-gcc-pdp6-kcc-sequences-v1039.py",
+      "sha256": "f34f011db56bd17779a51024d2bb2c111f1456614b887b93809fa605fd703fdf"
+    },
+    "audit-gcc-pdp6-small-sequences-v1042.py": {
+      "path": "/home/theseus/git/pdp10-testkit/tools/audit-gcc-pdp6-small-sequences-v1042.py",
+      "sha256": "0d9c7296b8ee3bd51cd02035afb09f3baaf2042ae14e081456c5742715748a75"
+    }
+  },
+  "sequence_inventory": {
+    "path": "/home/theseus/tmp/gcc-phase-h-volatile-halfword-production-v1028.hk6Q66/sequence-inventory-v1039.json",
+    "sha256": "55d162c4e2a070c66140370f79e66e2042b3b172c4d192d942ac95a027c5a5c1"
+  },
+  "small_sequence_inventory": {
+    "path": "/home/theseus/tmp/gcc-phase-h-volatile-halfword-production-v1028.hk6Q66/small-sequence-inventory-v1042.json",
+    "sha256": "e1932a7f0436c61200619ba52384a1da392b2495b11e53eecb0f10cebc2f898a"
+  },
+  "small_sequence_summary": {
+    "O0": {
+      "copy_before_immediate_compare": 1176,
+      "literal_register_compare": 24,
+      "memory_increment_decrement": 224,
+      "move_right_half_shift": 490
+    },
+    "O1": {
+      "copy_before_immediate_compare": 244,
+      "increment_decrement_branch": 1620,
+      "literal_register_compare": 28,
+      "memory_increment_decrement": 224,
+      "offset_before_compare": 1268
+    },
+    "O2": {
+      "copy_before_immediate_compare": 70,
+      "literal_register_compare": 28,
+      "memory_increment_decrement": 224,
+      "offset_before_compare": 962
+    },
+    "Os": {
+      "copy_before_immediate_compare": 72,
+      "literal_register_compare": 28,
+      "memory_increment_decrement": 224,
+      "offset_before_compare": 1128
+    }
+  },
+  "source_commit": "c22505ee794f2bd919755fc9df0aa6b3a03f2154",
+  "source_inventory": {
+    "cccode.c": {
+      "path": "/home/theseus/git/kcc/cccode.c",
+      "sha256": "79cec38eb8e4aa2929c1b2f8d5d456ae74d48891f8bbae13e2ae832223c78763"
+    },
+    "cccse.c": {
+      "path": "/home/theseus/git/kcc/cccse.c",
+      "sha256": "3db64d5fea0c2660acb37818835febc2077b63c00eb1919794fb8a40c208b3a1"
+    },
+    "ccjskp.c": {
+      "path": "/home/theseus/git/kcc/ccjskp.c",
+      "sha256": "14ceec1dce02f39bcee3b5290bb02d5153c3a4af606fba1f2f10d14f3835ac79"
+    },
+    "cckopt.c": {
+      "path": "/home/theseus/git/kcc/cckopt.c",
+      "sha256": "5adae744790a95d7973304d83d3ccd72f8648a5fbb9c50f3453a3005043def0b"
+    },
+    "ccopt.c": {
+      "path": "/home/theseus/git/kcc/ccopt.c",
+      "sha256": "d1842305068262f614305fcac40b4411b1d5a89ef4adf3786555faec3e53b8f8"
+    },
+    "ccout.c": {
+      "path": "/home/theseus/git/kcc/ccout.c",
+      "sha256": "3e1087dd07e7a0cf44e3d2f20611169bd99c56f182a15356313ec98aa42287bb"
+    },
+    "ccreg.c": {
+      "path": "/home/theseus/git/kcc/ccreg.c",
+      "sha256": "cc78eb928720c37a03d82bfd15da54419b8f755e11f2b2dc835510c1a9b70e17"
+    }
+  },
+  "stack_advantage": {
+    "O1": 19,
+    "O2": 17,
+    "Os": 12,
+    "V1023-O1": 19
+  },
+  "summary": {
+    "O1": {
+      "cells": 80,
+      "equal": 18,
+      "gcc_shorter": 731,
+      "gcc_windows": 260737,
+      "kcc_shorter": 65,
+      "kcc_windows": 687084,
+      "spans": 814
+    },
+    "O2": {
+      "cells": 80,
+      "equal": 10,
+      "gcc_shorter": 754,
+      "gcc_windows": 240839,
+      "kcc_shorter": 50,
+      "kcc_windows": 687084,
+      "spans": 814
+    },
+    "Os": {
+      "cells": 80,
+      "equal": 10,
+      "gcc_shorter": 764,
+      "gcc_windows": 233720,
+      "kcc_shorter": 40,
+      "kcc_windows": 687084,
+      "spans": 814
+    },
+    "V1023-O1": {
+      "cells": 80,
+      "equal": 18,
+      "gcc_shorter": 738,
+      "gcc_windows": 258925,
+      "kcc_shorter": 58,
+      "kcc_windows": 687084,
+      "spans": 814
+    }
+  }
+}

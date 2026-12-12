@@ -1,0 +1,55 @@
+{
+  "candidate": {
+    "path": "/home/theseus/tmp/gcc-phase-h-combine-v639.kELotyjn/build-v639/gcc/cc1",
+    "sha256": "a8bd41c847dc85c509c433ed47dedb343acd04e8bb6f9557c32d71e4c4f3afbc"
+  },
+  "committed": false,
+  "counts": {
+    "EXACT": 252,
+    "PASS": 4
+  },
+  "extra": {
+    "path": "/home/theseus/tmp/gcc-phase-h-combine-v639.kELotyjn/extra-v641/results.jsonl",
+    "sha256": "624891865c338476772b9f7ca56e9c43a78623415b06576c25e7f7322c2b988b"
+  },
+  "identity": {
+    "path": "/home/theseus/tmp/gcc-phase-h-combine-v639.kELotyjn/identity-v640/report.json",
+    "sha256": "903b0708ec0a18dee2b28a2d45fe47532792aab258fc7ea79afd63c2acbcbbe1"
+  },
+  "installed": false,
+  "measurement": {
+    "path": "/home/theseus/tmp/gcc-phase-h-combine-v639.kELotyjn/matrix-v639/report.json",
+    "sha256": "695089f964380b3f5fbba83adf1d3d75afa8e73dc11db8b74b7743db31ec9f37"
+  },
+  "parent": {
+    "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-BYTEPOINTER-PRODUCTION-20261209-V638.json",
+    "sha256": "a01d6463248fb627156850f2b58aae14a61abc71d0bee9887093f94f5e2c8bea"
+  },
+  "patch": {
+    "path": "/home/theseus/tmp/gcc-phase-h-combine-v639.kELotyjn/combine-v639.patch",
+    "sha256": "4d1bbce91718819bcc23e129c8557aad9fd0d45d7f280f4e2128f662b9dfb390"
+  },
+  "phase_h_complete": false,
+  "policy": {
+    "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-KCC-POLICY-20261209-V644.json",
+    "sha256": "cdb099014e88f189a9cd5659133c3abff707c9c79051b6261a18eb9115a4fb27"
+  },
+  "schema": "gcc-pdp6-phase-h-combine-v645",
+  "scripts": {
+    "audit-gcc-pdp6-phase-h-combine-identity-v640.py": {
+      "path": "/home/theseus/git/pdp10-testkit/tools/audit-gcc-pdp6-phase-h-combine-identity-v640.py",
+      "sha256": "0d7bf3a8b024f569affd33f64b74e1a08da0a0c11a89caa1bcff3a59d0882a64"
+    },
+    "measure-gcc-pdp6-phase-h-combine-v639.py": {
+      "path": "/home/theseus/git/pdp10-testkit/tools/measure-gcc-pdp6-phase-h-combine-v639.py",
+      "sha256": "ca2a018a32d8bdda83e1034157690a025de3e30f2529f5e1dda4183f8b00bd5f"
+    }
+  },
+  "source_applied": true,
+  "source_changes": {
+    "gcc/combine.c": {
+      "after": "ada7602414dff2752bcaf5602558149756900eab8150dfda048f1fc9ac903dc5",
+      "before": "6864459057e17077132e7efe01ef9252d2bdbded7cdb49c0aaaedac3367e6a45"
+    }
+  }
+}

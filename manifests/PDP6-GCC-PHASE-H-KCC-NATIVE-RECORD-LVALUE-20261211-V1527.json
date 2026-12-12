@@ -1,0 +1,294 @@
+{
+  "candidate_cc1": {
+    "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/compiler-v1516/cc1",
+    "sha256": "7d6ba2b90d41b54d3fcdba419bb9f6734256ccd6213b08ccb4bf929b3455172e"
+  },
+  "correctness": {
+    "baseline_fail_id": 6,
+    "lvalue_v1517_baseline_fail": 32,
+    "lvalue_v1517_candidate_pass": 32,
+    "lvalue_v1522_baseline_fail": 32,
+    "lvalue_v1522_candidate_pass": 32,
+    "record_domain_v1526_pass": 64,
+    "scope": "two incoming halfword origins, nonvolatile and volatile direct members, valid negative indices, one-past, side-effecting subscripts, assignment result and physical word values"
+  },
+  "fixture": {
+    "path": "tests/semantic/regression/gcc-pdp6-record-lvalue-v1522.c",
+    "sha256": "0e51249692ea38e3189671c8f33eb9f8fa93a378dadb54757a28ed96f3840241"
+  },
+  "g": {
+    "asm_exact": 462,
+    "changed": 0,
+    "objects_retained_both_modes": 462
+  },
+  "h": {
+    "absolute_losses": 0,
+    "changed_vs_parent": 12,
+    "cumulative_legacy_ticks": -43404758,
+    "cumulative_nofold_ticks": -43388358,
+    "cumulative_stack": -4,
+    "cumulative_vs_production_words": -560,
+    "legacy": {
+      "EXACT": 948,
+      "PASS": 12,
+      "REUSED": 64,
+      "delta_stack": 0,
+      "delta_ticks": -1055176,
+      "delta_words": -144
+    },
+    "nofold": {
+      "EXACT": 948,
+      "REUSED": 76,
+      "delta_stack": 0,
+      "delta_ticks": -1055176,
+      "delta_words": -144
+    }
+  },
+  "limits": [
+    "Private incremental candidate only; clean build and promotion not performed.",
+    "Local Type166 valid-object lvalue specialization; address-taking and general typed wrap repair unchanged. No universal arbitrary raw pointer or all-CPU claim.",
+    "Volatile direct members use established typed address construction; V1522 value/layout tests, not a new ordered physical transaction measurement.",
+    "KCC figures are static label-matched instruction lines, not whole linked size or elapsed time. KCC byte-deposit crossword sequence does not establish equivalent volatile transaction semantics.",
+    "G retained by exact assembly byte hashes and unchanged DAS identities. V1291 remains open; no new policy or waiver."
+  ],
+  "parent_manifest_sha256": "644a300a5a90479b829a901e8d8125b93baf8e56d976df710e76b7ffdf3256d0",
+  "patches": {
+    "consolidated-v1516.patch": {
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/consolidated-v1516.patch",
+      "sha256": "aa244ca8814360ba3739d4f43fbba14f44b8c883959b6b45f502cb4c90d77195"
+    },
+    "native-record-lvalue-v1516.patch": {
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/native-record-lvalue-v1516.patch",
+      "sha256": "dddb0a6b1123f6688c96c8f11def9a271564de8d7b71b02075befab73a31658a"
+    }
+  },
+  "production_manifest_sha256": "ab2ae469bedfffb22c1576e8fa4b02005df228a7151377613a360bb2628eac92",
+  "rank": {
+    "fixed_kcc": [
+      [
+        "base",
+        "main-candidate-gcc-indirect-record-index-v1",
+        "half_right"
+      ],
+      [
+        "base",
+        "main-candidate-gcc-indirect-record-index-v1",
+        "half_write"
+      ],
+      [
+        "base",
+        "main-candidate-gcc-indirect-record-index-v1",
+        "mixed_read"
+      ],
+      [
+        "base",
+        "main-candidate-gcc-indirect-record-index-v1",
+        "mixed_write"
+      ],
+      [
+        "pdp6",
+        "main-candidate-gcc-indirect-record-index-v1",
+        "half_right"
+      ],
+      [
+        "pdp6",
+        "main-candidate-gcc-indirect-record-index-v1",
+        "half_write"
+      ],
+      [
+        "pdp6",
+        "main-candidate-gcc-indirect-record-index-v1",
+        "mixed_read"
+      ],
+      [
+        "pdp6",
+        "main-candidate-gcc-indirect-record-index-v1",
+        "mixed_write"
+      ]
+    ],
+    "gcc_shorter": 776,
+    "kcc_equal": 20,
+    "kcc_shorter": 18,
+    "kcc_total": 814,
+    "o1_strict": 0,
+    "o2_actual": 160,
+    "o2_strict": 172,
+    "os_actual": 4,
+    "os_strict": 32
+  },
+  "rejected": {
+    "V1504/V1506": "nominal type alignment is insufficient for embedded record pointer; V1506 fails new oracle and is discarded despite H/G success",
+    "V1512": "preserves actual P/S but inherits direct member p[i].r bug; corrected by V1516"
+  },
+  "reports": {
+    "build-v1504.log": {
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/build-v1504.log",
+      "sha256": "da8cbced6d030a12813b2c96b17585695b2a89d5b47181938a2ba8f16c693d5a"
+    },
+    "build-v1506.log": {
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/build-v1506.log",
+      "sha256": "afa457076425b52fcfcc4c1eee26934e42a8fc2e79fda973d3009e86fb735ba8"
+    },
+    "build-v1512.log": {
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/build-v1512.log",
+      "sha256": "210669d446603a0b1e7348be241d0b9cbe5a33175d7da4d2cd441412cfa19f6a"
+    },
+    "build-v1516.log": {
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/build-v1516.log",
+      "sha256": "210669d446603a0b1e7348be241d0b9cbe5a33175d7da4d2cd441412cfa19f6a"
+    },
+    "command-v1519.json": {
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/command-v1519.json",
+      "sha256": "b089f216a3feb08c56f59413615ef842644bfd94a7739869d282fb65f1f4bb8c"
+    },
+    "command-v1520.json": {
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/command-v1520.json",
+      "sha256": "a7e6782761c0c905853ca42c1b33407a3fd566c2b534e20661f105186966f14a"
+    },
+    "extra-v1509/results.jsonl": {
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/extra-v1509/results.jsonl",
+      "sha256": "1a78978a513badf67db335e9b980df21ac5cc918cadd19d2f509ed4f0bbd4e9f"
+    },
+    "extra-v1521/results.jsonl": {
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/extra-v1521/results.jsonl",
+      "sha256": "9b04d48096a00e7b7668ff080996719b9f0f411f144ca02401204c0d7ff5f731"
+    },
+    "focused-v1505/report.json": {
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/focused-v1505/report.json",
+      "sha256": "4f7f7b436c12d295df97a00538ac01533aff7aab9fcf01dd7358aad6884537a1"
+    },
+    "focused-v1514/report.json": {
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/focused-v1514/report.json",
+      "sha256": "3a49291743524ef57d2db0d4e1ecb58a98fe50b4b393d9470b93949ae180688a"
+    },
+    "focused-v1518/report.json": {
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/focused-v1518/report.json",
+      "sha256": "d11c40d2d01c32cec1f7a0c3ca063e96fae3d4c796ed43cb522f7c260e9fd7e0"
+    },
+    "g-reuse-v1524.json": {
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/g-reuse-v1524.json",
+      "sha256": "65da46d193234d2a34d2ebd480114d579cbd55dafce22a00a145ff919458021f"
+    },
+    "inventory-v1525.json": {
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/inventory-v1525.json",
+      "sha256": "a9c244db3b7bc544b3716c70d87c4e8fec2a0183a09028569c6285c1acca2601"
+    },
+    "layout-v1503.c": {
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/layout-v1503.c",
+      "sha256": "aac955d22a1139188e2988eb36f7d76fa7ae824de5a8fd894de045c87df87a6f"
+    },
+    "layout-v1503.s": {
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/layout-v1503.s",
+      "sha256": "5b0ee7c6d0d798886fbd10690297f47ee125d8b959574d464f33ac02e6db0e4e"
+    },
+    "legacy-v1508/report.json": {
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/legacy-v1508/report.json",
+      "sha256": "9e845ab49d0f272b409895958e673fd6d3f973638701786c5e1ea78a576de984"
+    },
+    "legacy-v1520/report.json": {
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/legacy-v1520/report.json",
+      "sha256": "2f49d7c589ecba93c3b42b7e66320bdef8779e95d535220084a941bbea71e393"
+    },
+    "matrix-v1507/report.json": {
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/matrix-v1507/report.json",
+      "sha256": "a086340cbdc0efb7328a86f87031f474f8c31e9f29930290fa9e9b7564eb2a20"
+    },
+    "matrix-v1519/report.json": {
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/matrix-v1519/report.json",
+      "sha256": "48f6f69e1f270778ee783b93f0f74449fc69d6eea9a57b5f6f6b330f7554f4f9"
+    },
+    "packed-layout-v1511.c": {
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/packed-layout-v1511.c",
+      "sha256": "c5756acbda03b22ccd5342311babd5a71d3ec0348390d79700f983455db0a19f"
+    },
+    "packed-layout-v1511.s": {
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/packed-layout-v1511.s",
+      "sha256": "02b82b1c75c75ed5acab4f2be568c87ab9c8bb16f5ca656fdc782fe2c80edf89"
+    },
+    "ranks-v1523-legacy-v1520.json": {
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/ranks-v1523-legacy-v1520.json",
+      "sha256": "bbcd0c875869a92223ef6807b40179d7074ca8e7cba1d52c5623c52f7f93417c"
+    },
+    "ranks-v1523-matrix-v1519.json": {
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/ranks-v1523-matrix-v1519.json",
+      "sha256": "7cccf960ea5197d847e9ea37ed66481d656cb855438e96f2478b8e95aa705669"
+    },
+    "record-domain-v1510/report.json": {
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/record-domain-v1510/report.json",
+      "sha256": "5ed35a5d5610894779f5839173809e72a49bda226b782ed8a49020c85cc39f30"
+    },
+    "record-domain-v1526/report.json": {
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/record-domain-v1526/report.json",
+      "sha256": "ca5d99360ac4898ff703c24668876439f6c4d6f3342faf1659199fb7110d1bed"
+    },
+    "record-lvalue-v1513/report.json": {
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/record-lvalue-v1513/report.json",
+      "sha256": "d70a0028c3fec1beb911de0f5bc37a45b25acea7f8315da80463ce538cf44b48"
+    },
+    "record-lvalue-v1517/report.json": {
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/record-lvalue-v1517/report.json",
+      "sha256": "d5f69b0e261f8c865063355847e4c1e7721984b6221c3930b22ce23fd57aac22"
+    },
+    "record-lvalue-v1522/report.json": {
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/record-lvalue-v1522/report.json",
+      "sha256": "e8b8300b06720e315932b2baeaeb639a38e917ba8b07027e5ee39318941d4fe1"
+    }
+  },
+  "schema": "gcc-pdp6-phase-h-kcc-native-record-lvalue-v1527",
+  "scripts": {
+    "tools/audit-kcc-asm-v1525.py": "2ca4241fc736860eb2425b74c7d025d8552a2366878a56277347f0437d9ed3e7",
+    "tools/measure-indirect-halfword-v1505.py": "99ababed350c48caa99a262700d228252b19731285aeb95f160c4f2eaa994213",
+    "tools/replay-record-domain-v1526.py": "490c0795030745103943ed843464b26cf80bc33aa84a88d502883914835811a6",
+    "tools/replay-record-lvalue-v1522.py": "d96cbfcc095fed30a31b29108b75722cd1160219c52b7fa06369e3b02446a0da"
+  },
+  "source_files": {
+    "gcc/basic-block.h": {
+      "parent_sha256": "2ecbefd261160ed76838cd5950ad59dd3873584d0d905ea6bd0e53cbe8414a21",
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/basic-block.h.v1516",
+      "production_sha256": "f7281f1c1f5ef6c800410a696b9702bebb6f082883949e35d16ec420dc15c514",
+      "sha256": "2ecbefd261160ed76838cd5950ad59dd3873584d0d905ea6bd0e53cbe8414a21"
+    },
+    "gcc/bb-reorder.c": {
+      "parent_sha256": "88e31f83d1199d9b92ad3f0c40a131bd063ab1be18774f2fbf6d8a1c0b03490e",
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/bb-reorder.c.v1516",
+      "production_sha256": "33a71baf032e0564efa71822ebfdd62b1bbe231abbb97a0775dda7bf27fb6e6f",
+      "sha256": "88e31f83d1199d9b92ad3f0c40a131bd063ab1be18774f2fbf6d8a1c0b03490e"
+    },
+    "gcc/config/pdp10/pdp10-protos.h": {
+      "parent_sha256": "c5a77507f33d7cc6cea3f24122cb5e8f2a0c7306192dbe7da0da9401ca63efff",
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/pdp10-protos.h.v1516",
+      "production_sha256": "f08ec8ec1df55d807332f6dfad9655e9ff799bb82e52a154f81501f138549782",
+      "sha256": "80411a96e32209583bec35e4cf8f1ee7c193d8c57fd83b3cb0c293a35ff6a171"
+    },
+    "gcc/config/pdp10/pdp10.c": {
+      "parent_sha256": "78d03a9cda4cad7299aa0a291dd5d016b4e190792a2c268c529229f5c004cc58",
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/pdp10.c.v1516",
+      "production_sha256": "1a698f11d25701ff450cfd68b5d36aa6dfd3339238d4577ec9d867d5630b0e26",
+      "sha256": "fe49d616dcbc2ac5caff97b4c593cf4b431c611b7da766dadaf41586d9f9c37d"
+    },
+    "gcc/config/pdp10/pdp10.h": {
+      "parent_sha256": "9e617e56284565e5821671470f581f898c02b2c8b3ab7336abd7ac06172a9361",
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/pdp10.h.v1516",
+      "production_sha256": "65d249580cff27171505ff7ab2dcad2bac483f7bda24932830d24bb2aacd16a3",
+      "sha256": "9e617e56284565e5821671470f581f898c02b2c8b3ab7336abd7ac06172a9361"
+    },
+    "gcc/config/pdp10/pdp10.md": {
+      "parent_sha256": "ad29f56e9cc6bc5e953b1dfb7c7c96f0f3c9fefe0ed4765565e3a3b7caec3b8b",
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/pdp10.md.v1516",
+      "production_sha256": "21a216dc6fbc93b1339d1ac8b5c10325a4bb6050f88173d9aea1232c4965e2fb",
+      "sha256": "ad29f56e9cc6bc5e953b1dfb7c7c96f0f3c9fefe0ed4765565e3a3b7caec3b8b"
+    },
+    "gcc/expr.c": {
+      "parent_sha256": "aa1b0538431195b5b847880c8ae9957769cd57f54e5d46eaf7f2c28e4be55072",
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/expr.c.v1516",
+      "production_sha256": "0463e38877947a457c81eb737792a2c27400ade4f39be00921c104d15ad3fb5d",
+      "sha256": "3ef2426e803ffb2daba0471537b7cd6052fd5617e16d03a8c78f0fa82b089e13"
+    },
+    "gcc/toplev.c": {
+      "parent_sha256": "5490ccfae51b29d656ca683270616ba1503059455b4ba8e48dc929c83fb8d3ea",
+      "path": "/home/theseus/tmp/gcc-kcc-gaps-v1503.pbOLn7rI/toplev.c.v1516",
+      "production_sha256": "9773edc03b39dcf82575861ad2037ec462f7783f8966a2a5ae0a2a4df8b0929d",
+      "sha256": "5490ccfae51b29d656ca683270616ba1503059455b4ba8e48dc929c83fb8d3ea"
+    }
+  }
+}

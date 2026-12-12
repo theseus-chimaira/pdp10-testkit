@@ -1,0 +1,260 @@
+{
+  "absolute_regressions": [
+    {
+      "cell": "main-candidate-71-base-O2-gcc-bitfield-cast-promotion-v1",
+      "stack": 0,
+      "ticks": 18860,
+      "words": 3
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O2-gcc-bitfield-cast-promotion-v1",
+      "stack": 0,
+      "ticks": 18860,
+      "words": 3
+    },
+    {
+      "cell": "main-candidate-72-base-O2-gcc-bitfield-cast-promotion-v1",
+      "stack": 0,
+      "ticks": 18860,
+      "words": 3
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O2-gcc-bitfield-cast-promotion-v1",
+      "stack": 0,
+      "ticks": 18860,
+      "words": 3
+    }
+  ],
+  "baseline": {
+    "path": "/home/theseus/tmp/gcc-narrow-coordinate-v1304.a8k2QA/matrix-v1305/report.json",
+    "sha256": "904885608a030af435c10f7a88c17a555d5d4087e48d53e03dada6bcf72332d9"
+  },
+  "changes": [
+    {
+      "cell": "main-candidate-71-base-O0-gcc-bitfield-cast-promotion-v1",
+      "stack": 0,
+      "ticks": -56380,
+      "words": -4
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-bitfield-cast-promotion-v1",
+      "stack": 0,
+      "ticks": -23533,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-71-base-O2-gcc-bitfield-cast-promotion-v1",
+      "stack": 0,
+      "ticks": 18860,
+      "words": 3
+    },
+    {
+      "cell": "main-candidate-71-base-Os-gcc-bitfield-cast-promotion-v1",
+      "stack": 0,
+      "ticks": -18840,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O0-gcc-bitfield-cast-promotion-v1",
+      "stack": 0,
+      "ticks": -56380,
+      "words": -4
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-bitfield-cast-promotion-v1",
+      "stack": 0,
+      "ticks": -23533,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O2-gcc-bitfield-cast-promotion-v1",
+      "stack": 0,
+      "ticks": 18860,
+      "words": 3
+    },
+    {
+      "cell": "main-candidate-71-pdp6-Os-gcc-bitfield-cast-promotion-v1",
+      "stack": 0,
+      "ticks": -18840,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-72-base-O0-gcc-bitfield-cast-promotion-v1",
+      "stack": 0,
+      "ticks": -56380,
+      "words": -4
+    },
+    {
+      "cell": "main-candidate-72-base-O1-gcc-bitfield-cast-promotion-v1",
+      "stack": 0,
+      "ticks": -23533,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-72-base-O2-gcc-bitfield-cast-promotion-v1",
+      "stack": 0,
+      "ticks": 18860,
+      "words": 3
+    },
+    {
+      "cell": "main-candidate-72-base-Os-gcc-bitfield-cast-promotion-v1",
+      "stack": 0,
+      "ticks": -18840,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O0-gcc-bitfield-cast-promotion-v1",
+      "stack": 0,
+      "ticks": -56380,
+      "words": -4
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O1-gcc-bitfield-cast-promotion-v1",
+      "stack": 0,
+      "ticks": -23533,
+      "words": -3
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O2-gcc-bitfield-cast-promotion-v1",
+      "stack": 0,
+      "ticks": 18860,
+      "words": 3
+    },
+    {
+      "cell": "main-candidate-72-pdp6-Os-gcc-bitfield-cast-promotion-v1",
+      "stack": 0,
+      "ticks": -18840,
+      "words": -3
+    }
+  ],
+  "counts": {
+    "EXACT": 304,
+    "PASS": 16,
+    "REUSED": 704
+  },
+  "delta": {
+    "stack": 0,
+    "ticks": -319572,
+    "words": -28
+  },
+  "extra": {
+    "path": "/home/theseus/tmp/gcc-div-allocation-v1309.BCiBxB/extra-v1312/results.jsonl",
+    "sha256": "d99651587e79e63acb6c452c978827afefe22d39e9b525b0b8c0dffe50843d13"
+  },
+  "extra_changed": [
+    [
+      "lowering",
+      "remaining/gcc-pdp6-price-divide-v2-71-base-O2"
+    ],
+    [
+      "lowering",
+      "remaining/gcc-pdp6-price-divide-v2-71-base-Os"
+    ],
+    [
+      "lowering",
+      "remaining/gcc-pdp6-price-divide-v2-71-pdp6-O2"
+    ],
+    [
+      "lowering",
+      "remaining/gcc-pdp6-price-divide-v2-71-pdp6-Os"
+    ],
+    [
+      "lowering",
+      "remaining/gcc-pdp6-price-divide-v2-72-base-O2"
+    ],
+    [
+      "lowering",
+      "remaining/gcc-pdp6-price-divide-v2-72-base-Os"
+    ],
+    [
+      "lowering",
+      "remaining/gcc-pdp6-price-divide-v2-72-pdp6-O2"
+    ],
+    [
+      "lowering",
+      "remaining/gcc-pdp6-price-divide-v2-72-pdp6-Os"
+    ]
+  ],
+  "extra_program_replays": 0,
+  "extra_reference": {
+    "path": "/home/theseus/tmp/gcc-narrow-coordinate-v1304.a8k2QA/extra-v1306/results.jsonl",
+    "sha256": "22d4ffe2085ed47692cd2102f4a5f9f3411fcda443a9a38d211f9130408e4ead"
+  },
+  "limitations": [
+    "V1310 exposes original dividend before matching reload, sharing signed quotient and remainder through existing CSE. All16 changed H1024 cells pass; four O2 absolute losses of 3 words and18860 ticks each prevent promotion. Eight G462 changed assembly cells not guest-qualified.",
+    "V1314 alternative constraints only inspected in assembly; extra SETZB initialization remains, no matrix or semantic qualification. V1315 full-pair representation proposal blocked before execution; no source or binary created.",
+    "No change to production or policy. General DIV allocation remains open."
+  ],
+  "matrix": {
+    "path": "/home/theseus/tmp/gcc-div-allocation-v1309.BCiBxB/matrix-v1311/report.json",
+    "sha256": "13cc738292f85846aba6da23d7a3e151f636db44e0ef6834b84e28107e0e5eeb"
+  },
+  "pair": {
+    "path": "/home/theseus/tmp/gcc-div-allocation-v1309.BCiBxB/pair-v1313/report.json",
+    "sha256": "a72333316fc9cde0e3e19aa16ff556cdd9f4857855c9d39b904db591626f0ca7"
+  },
+  "pair_fixture": {
+    "path": "/home/theseus/tmp/gcc-div-allocation-v1309.BCiBxB/pair-v1313/signed-pair-v1313.c",
+    "sha256": "7dd282508b2406c0300805477d925c6220a6a56be8c38c06e8bb7f8ab0c80422"
+  },
+  "pair_script": {
+    "path": "/home/theseus/git/pdp10-testkit/tools/replay-signed-pair-v1313.py",
+    "sha256": "b5003c48914d1a7c3a3480a15d508208653261b3915b838e0ee81a6477c15152"
+  },
+  "parent": {
+    "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-NARROW-COORDINATE-20261211-V1308.json",
+    "sha256": "1d59546c4d612a132f2c0b9659e62b042455df50e8046879fe864c8570b361d9"
+  },
+  "probe": {
+    "path": "/home/theseus/tmp/gcc-div-allocation-v1309.BCiBxB/divide-v1309.c",
+    "sha256": "bd97c02fd765c0700b161b4b7762e7a6db9864bdcb6bcceb6d396765a4ec27ab"
+  },
+  "probe_assembly": [
+    {
+      "path": "/home/theseus/tmp/gcc-div-allocation-v1309.BCiBxB/O1/divide.s",
+      "sha256": "f87a9df3f4d3bcda38b22c2182c5244d7e4cca689ebff132c557cddc69df57e9"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-div-allocation-v1309.BCiBxB/O1-v1310/divide.s",
+      "sha256": "cc0aa96fe5213223a78288747cff3db4edf9957c29a4d53d792547e65d628335"
+    },
+    {
+      "path": "/home/theseus/tmp/gcc-div-allocation-v1309.BCiBxB/divide-v1314-O1.s",
+      "sha256": "a041cb089a9f9d91a0df9d998515127f6c9127277bd46528bcc3bdc8222ddcc7"
+    }
+  ],
+  "retained_candidate": 1304,
+  "schema": "gcc-signed-div-allocation-diagnostic-v1316",
+  "trials": {
+    "1310": {
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-div-allocation-v1309.BCiBxB/compiler-v1310/cc1",
+        "sha256": "c86b1ec39920c538cb89f43e55397ce9997326550cf6b8c67c9c4194f3545419"
+      },
+      "disposition": "rejected_absolute_regressions",
+      "patch": {
+        "path": "/home/theseus/tmp/gcc-div-allocation-v1309.BCiBxB/div-allocation-v1310.patch",
+        "sha256": "90cfb3a1b5d2a0cec0fe182e9edac5c965f2606eba43d267d2994a9acd5136d8"
+      },
+      "source": {
+        "path": "/home/theseus/tmp/gcc-div-allocation-v1309.BCiBxB/pdp10-v1310.md",
+        "sha256": "f05a0c9598a184feb64a17c9f9888e1d436a32e655285bcc8d8358e9bb6a541c"
+      }
+    },
+    "1314": {
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-div-allocation-v1309.BCiBxB/compiler-v1314/cc1",
+        "sha256": "f6365d06dfc234f22833ae32ebe3ff16b2bebe837cd7515cfa6b60c9afec69a4"
+      },
+      "disposition": "assembly_only_redundant_pair_initialization",
+      "patch": {
+        "path": "/home/theseus/tmp/gcc-div-allocation-v1309.BCiBxB/div-allocation-v1314.patch",
+        "sha256": "3dd163d3a5e9d1472ccc69527f70171e258efaaa4a46a546e68a3cb2d4d97c1c"
+      },
+      "source": {
+        "path": "/home/theseus/tmp/gcc-div-allocation-v1309.BCiBxB/pdp10-v1314.md",
+        "sha256": "70d95e47d5cd87ef1e57375b9d09a7e5e54a6d3bdaa6b9389e9953f333116760"
+      }
+    }
+  }
+}

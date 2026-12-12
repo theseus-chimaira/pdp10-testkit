@@ -1,0 +1,193 @@
+{
+  "aap_steps": 193085149,
+  "annotation_delta_cells": 16,
+  "changed_producer_profiles": 16,
+  "compiler_sha256": "85ca282cf72c0f0b3c4f6e7b41f220090bb3a046111a4216bcce172c0cf81dd5",
+  "corrected_div_profiles": 4,
+  "current_lowering_annotations": 39761,
+  "current_summary": {
+    "dynamic": {
+      "annotation": 49,
+      "both": 43,
+      "length": 50,
+      "obligations": 121,
+      "qualification_open": 121
+    },
+    "lowering": {
+      "annotation": 0,
+      "both": 0,
+      "length": 0,
+      "obligations": 104,
+      "qualification_open": 104
+    },
+    "semantic": {
+      "annotation": 2,
+      "both": 1,
+      "length": 10,
+      "obligations": 283,
+      "qualification_open": 283
+    }
+  },
+  "delta_steps": -28564,
+  "delta_words": -1124,
+  "div_accepted": 540,
+  "div_rejected": 24,
+  "dynamic_cases": 5104,
+  "dynamic_guest_contexts": 1468,
+  "dynamic_profiles": 48,
+  "dynamic_rejects": 80,
+  "exact_static_profiles": 82,
+  "final_annotation_alternatives": 182,
+  "final_annotations": 703420,
+  "final_length_mismatches": 0,
+  "final_printer_boundaries": 119955,
+  "final_printer_profiles": 56,
+  "full_context_complete": false,
+  "full_phase_g_complete": false,
+  "halfword_contexts": 624,
+  "halfword_intervals": 10944,
+  "halfword_model_runs": 456,
+  "halfword_negative_model_runs": 48,
+  "halfword_positive_checks": 21888,
+  "halfword_requests": 62208,
+  "halfword_stack_context_gap": 48,
+  "narrow_natural_model_runs": 32,
+  "narrow_width_cases": 856,
+  "narrow_width_profiles": 8,
+  "narrow_width_retained_model_runs": 648,
+  "natural_profiles": 924,
+  "natural_root_forms": 1673,
+  "natural_root_instructions": 802618,
+  "ordered_request_contexts": 1320,
+  "parents": {
+    "PDP6-GCC-PHASE-G-RELOAD-PROMOTION-20261209-V494.json": "fee75b4dff556ff86bd80fe86d1688920ca2d3f91e0262bcf7e87b999542c25f",
+    "PDP6-GCC-PHASE-G-SEMANTIC-CONTEXT-20261209-V469.json": "9eb85428e82835ce1fb77e9f2705a275073b09bc5639fc4ac853de4406875b1d"
+  },
+  "release_ready": false,
+  "reports": {
+    "acceptance-v509": {
+      "path": "/home/theseus/tmp/gcc-phase-g-narrow-v495.C4UmKaWJ/acceptance-v509.json",
+      "script": "audit-gcc-pdp6-current-context-v509.py",
+      "script_sha256": "c2483472e814f705476419a2a52b530db0d513d8ce2e518da79ca5cbcff3fd91",
+      "sha256": "d4cffe60484b62276ded07d51e02323feb3c7180d34818c8239fefe2c1f88d8f"
+    },
+    "annotation-v506": {
+      "path": "/home/theseus/tmp/gcc-phase-g-narrow-v495.C4UmKaWJ/annotation-v506.json",
+      "script": "audit-gcc-pdp6-current-annotations-v506.py",
+      "script_sha256": "3f3c38349eccf651481b9e266a90c1c3b49908ad413af2b795e196df371885f7",
+      "sha256": "967b2b9e2958dd4e07bae4de4044435436e03784c2f272e22aa9510eeb1aee3a"
+    },
+    "dynamic-v500": {
+      "path": "/home/theseus/tmp/gcc-phase-g-narrow-v495.C4UmKaWJ/dynamic-v500.json",
+      "script": "audit-gcc-pdp6-dynamic-replay-v500.py",
+      "script_sha256": "b9a6b0b79b0db7fe8902dc85d8eaf3e4d434ed68853cf0f9d2ef4028bf7f5370",
+      "sha256": "5df8afb69608ab557f6f5a66d8f247bbf0c0e962252bd689de2c399f6f885b15"
+    },
+    "final": {
+      "path": "/home/theseus/tmp/gcc-phase-g-narrow-v495.C4UmKaWJ/final.json",
+      "script": "run-gcc-pdp6-narrow-v495.py",
+      "script_sha256": "d7a2a8ec67862b1a4eac2aadaea362c0494ba99c4c927bc7946a3ef3b24fd277",
+      "sha256": "e2c940e1752ce6ebb567143cb3d893b7b09d1b7004ea63ff2f0afe49ff475cd6"
+    },
+    "forms-v508": {
+      "path": "/home/theseus/tmp/gcc-phase-g-narrow-v495.C4UmKaWJ/forms-v508.json",
+      "script": "audit-gcc-pdp6-natural-form-delta-v508.py",
+      "script_sha256": "ac1b7d94d4c13504df371293205c8626da3370e403733ea01f4c81e6a88d307e",
+      "sha256": "945be3aeb9590b6b7965365ebaa592e1a4b8d3d847e5b2806287a8a502b958bb"
+    },
+    "guests-v503": {
+      "path": "/home/theseus/tmp/gcc-phase-g-narrow-v495.C4UmKaWJ/guests-v503.json",
+      "script": "audit-gcc-pdp6-dynamic-guests-v503.py",
+      "script_sha256": "f737bbc4ba6a5a7e9d7a0a283f7bd5efa424ae437c666415d58909b4a93a7974",
+      "sha256": "02c4dbdb5479afdd371f69fbccec4959219d554281ab894ec5c3e654df315647"
+    },
+    "integer-v499": {
+      "path": "/home/theseus/tmp/gcc-phase-g-narrow-v495.C4UmKaWJ/integer-v499.json",
+      "script": "audit-gcc-pdp6-integer-rebind-v499.py",
+      "script_sha256": "e0af541ba53e8937c7314472c9ecc86edea8b038f67d2da298d52e3a91ddf01e",
+      "sha256": "3235a6f051f8b7c9ec34a83f55511d528de303e5da8076d784977bfed93f11c7"
+    },
+    "length-v501": {
+      "path": "/home/theseus/tmp/gcc-phase-g-narrow-v495.C4UmKaWJ/length-v501.json",
+      "script": "audit-gcc-pdp6-length-replay-v501.py",
+      "script_sha256": "f99d65530e07a65d76ac1eff39acf205f5f7bae0f3070498aaee059b2efd6246",
+      "sha256": "5e469512c695a838d34a12249fb4e4c936cd8022ab34d34bb13a957d22257eb3"
+    },
+    "loadhi-v504": {
+      "path": "/home/theseus/tmp/gcc-phase-g-narrow-v495.C4UmKaWJ/loadhi-v504.json",
+      "script": "test-gcc-pdp6-loadhi-context-v504.py",
+      "script_sha256": "78168f826502a8af400b2cdde4deec29699707400a0dbe8cc6bdff07199fc857",
+      "sha256": "2d8baa7ae0235755788f64ab4b53b626a841df465997e336d26ef81469da2c30"
+    },
+    "loadhi-v505": {
+      "path": "/home/theseus/tmp/gcc-phase-g-narrow-v495.C4UmKaWJ/loadhi-v505.json",
+      "script": "test-gcc-pdp6-loadhi-context-v505.py",
+      "script_sha256": "55b403a3f0c6eca452198cac98da645d074217cc40dda593be83128845836ccd",
+      "sha256": "439bceb844598730c9c6cfc797246b8c504258efd1383d8386c68bb20f36ba50"
+    },
+    "loadhi-v507": {
+      "path": "/home/theseus/tmp/gcc-phase-g-narrow-v495.C4UmKaWJ/loadhi-v507.json",
+      "script": "test-gcc-pdp6-loadhi-context-v507.py",
+      "script_sha256": "8e854b3dfe4de5d6ba77a92c06a646271d9d79cb86ca66effb24d2812f57bad0",
+      "sha256": "edfa9466ba7d5fc396da74480aaa738166f7c56e19aa4fa9abe4627a5da665b4"
+    },
+    "narrow_status": {
+      "path": "/home/theseus/tmp/gcc-phase-g-narrow-v495.C4UmKaWJ/status.json",
+      "sha256": "a107abc12b76249802c1df363f75ccb87a247137f3d8acc51266f4e95b058686",
+      "stages": {
+        "final": "e2c940e1752ce6ebb567143cb3d893b7b09d1b7004ea63ff2f0afe49ff475cd6",
+        "narrow": "96382693159fb2e84349e01516b64b34b815e4fff46599f3e399e380fb392899",
+        "natural": "24335f85a502157ba73edb22d8d2fbe8add8b3aa453e3c113531ec10b8fbb8f9",
+        "preflight": "360549fa88d4a983983c90ab51886dea4d8759dbf445d002d26f86d516b772c0",
+        "width": "1e2bbbd53af4247915f5e58df798238e7f62fe6d6bdc18918707d527f367b7f2"
+      }
+    },
+    "producer-v502": {
+      "path": "/home/theseus/tmp/gcc-phase-g-narrow-v495.C4UmKaWJ/producer-v502.json",
+      "script": "audit-gcc-pdp6-producer-delta-v502.py",
+      "script_sha256": "d0634421f42fe9d7ab6a549cc5b453007d98b4f47f004e2e75cd27235b9aa318",
+      "sha256": "87ba6ca2cda8b05588b9658f6a66e2c4b310ef6b949815cb807fe459a1fd744f"
+    },
+    "residual-printers-v496": {
+      "path": "/home/theseus/tmp/gcc-phase-g-narrow-v495.C4UmKaWJ/residual-printers-v496.json",
+      "script": "audit-gcc-pdp6-residual-printers-v496.py",
+      "script_sha256": "ad8cdc5536fd5a5096346da3737793cacbd93f1c8b88a67e9d2d9d70254c7944",
+      "sha256": "44798ed5b05831d05efdfd581b899beb885755c4009cba2f2964487a8e777334"
+    },
+    "residual-v497/result": {
+      "path": "/home/theseus/tmp/gcc-phase-g-narrow-v495.C4UmKaWJ/residual-v497/result.json",
+      "script": "audit-gcc-pdp6-semantic-residual-v497.py",
+      "script_sha256": "a81a366fc283bc941d853034df848b4db406236b3f80bf51144c4c4380456593",
+      "sha256": "0ff062795c8541930841f2efcbe52e6184ccaac2f79a91804bf4952c888873a2"
+    },
+    "static-v498": {
+      "path": "/home/theseus/tmp/gcc-phase-g-narrow-v495.C4UmKaWJ/static-v498.json",
+      "script": "audit-gcc-pdp6-static-replay-v498.py",
+      "script_sha256": "d058ec4f30dd8f7a36793c30c2382e740ddc5a2fa4de8477e90de0ceb702548e",
+      "sha256": "71b441f18037c37ca2321d5d17f8bc56c33c112d5ed178d7a3c63a502453babb"
+    }
+  },
+  "resident_words": 3446021,
+  "residual_paths": 9,
+  "residual_positive_checks": 5620,
+  "residual_retained_model_runs": 100,
+  "retained_dynamic_model_runs": 136,
+  "schema": "gcc-pdp6-phase-g-current-context-v510",
+  "scope": "V489 bounded source/printer/result/request and final annotation rebind; historical generator reach and unchanged-object intermediate producer evidence not promoted; 68 exact timing word gaps remain",
+  "source_commit": "5c706d2ccbffec9c92a7ae10364e445cc937263b",
+  "source_obligations": 508,
+  "static_path_dispositions": {
+    "bounded_current_observation": 440,
+    "retired_DIV_negative": 1,
+    "retired_guard": 4,
+    "source_disposition": 5
+  },
+  "static_profiles": 86,
+  "unjoined_by_opcode": {
+    "272": 9,
+    "502": 59
+  },
+  "unjoined_exact_words": 68,
+  "unjoined_word_instances": 158,
+  "work": "/home/theseus/tmp/gcc-phase-g-narrow-v495.C4UmKaWJ"
+}

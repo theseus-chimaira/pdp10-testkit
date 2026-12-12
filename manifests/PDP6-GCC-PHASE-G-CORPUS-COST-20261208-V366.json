@@ -1,0 +1,685 @@
+{
+  "acceptance_complete": false,
+  "by_opt": {
+    "O0": {
+      "cells": 236,
+      "fewer_steps": 140,
+      "larger": 0,
+      "more_steps": 0,
+      "new_steps": 73992352,
+      "new_words": 951429,
+      "old_steps": 74544596,
+      "old_words": 960691,
+      "smaller": 140,
+      "steps_delta": -552244,
+      "words_delta": -9262
+    },
+    "O1": {
+      "cells": 176,
+      "fewer_steps": 112,
+      "larger": 0,
+      "more_steps": 12,
+      "new_steps": 47649066,
+      "new_words": 792347,
+      "old_steps": 47853832,
+      "old_words": 795131,
+      "smaller": 124,
+      "steps_delta": -204766,
+      "words_delta": -2784
+    },
+    "O2": {
+      "cells": 256,
+      "fewer_steps": 160,
+      "larger": 0,
+      "more_steps": 0,
+      "new_steps": 35846817,
+      "new_words": 851338,
+      "old_steps": 36235866,
+      "old_words": 855558,
+      "smaller": 160,
+      "steps_delta": -389049,
+      "words_delta": -4220
+    },
+    "Os": {
+      "cells": 256,
+      "fewer_steps": 160,
+      "larger": 0,
+      "more_steps": 4,
+      "new_steps": 35625478,
+      "new_words": 852031,
+      "old_steps": 35872194,
+      "old_words": 855433,
+      "smaller": 164,
+      "steps_delta": -246716,
+      "words_delta": -3402
+    }
+  },
+  "candidate_cc1_sha256": "369d69ba7abc9622ad15ffd88d5166dad1f747905a10feea2c984f5af7c25437",
+  "classification_changed": false,
+  "full_cost_complete": false,
+  "installed_sha256": {
+    "bin/pdp10-dec-none-gcc": "fdd5bd63186db75aff544361f0984187d11db398b504cba77fe3edfe636ff39d",
+    "lib/gcc-lib/pdp10-dec-none/3.2/cc1": "de3b1fa515fba2cb970c81f70f114146caff54d8be6756fab378f320f58d7403",
+    "lib/gcc-lib/pdp10-dec-none/3.2/collect2": "6a25463a9c3648e63b636ae3a9f09d55bcfd780119bb28fbeea19e2fd2ae477b",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/kcc-libc-memcmp-v2.s": "0e2d94d795b0e1204ef8eefc6b43182bfcd8252b788a0bcdf3c6d818cdfa197c",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/kcc-libc-memcpy-v1.s": "8cdde717372db10c331b9f84601231ab28031d8fa86448ea9e9dc0c6289d8e9c",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/kcc-libc-memmove-v1.s": "59e16d7be3b4fb4481e1370ea07efbf010d4b52c7fdd63859ac019efc010afd5",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/kcc-libc-memset-v1.s": "68182a56f59bfc8d52db50511985b90ee4f783ec44a7c5481183cadfb6099479",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10c-v2.a": "26f580699b5daefbe50860a5ab82fdf9873f2a1e02d901ecec5aff51b504e0fa",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10ctype-c-locale-v1.a": "790b064ecef6857d98c9a30b326c638af839b70931b19fc603fbe9b10aee99a3",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10fp36-pdp6-v1.a": "de4aa2f79db32c5c95747a658c2f4d6366e69efbb626b0f2ff3b21f847e2e7b2",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10fp36-signed-df-pdp6-v1.a": "fad2b3371567a2dde082bfbe2227220cd183ec9322eef6eaba763efd5f252b73",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10heap-arena-v1.a": "b2ec1d4b394e5017fa401157746d9ea6509949f2c8cb8cbd6d08e627a9627b45",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10math-v1.a": "fb6ed679d077d5d730d9bbaaff4162511ffa7625e4a2d06c802082a0a86d34a7",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10stdio-daimos-v1.a": "9e3b09507d05a3c7922faae96a4fabf298a667985be22af23f9bae2a16511ce3",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10stdio-v1.a": "dd01519ad09b844760e4d3dbedf9104bdeb7fb9e43f6a3b7fac20b1365d13515",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10stdio-v2.a": "79e90cc426c55c95f72f07e0acdb48511008ac3024c871f90492756fe39c5ea5",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10stdio-v3.a": "21e4b3228107283e11c5211df8f894faae62a2f302ff8e3e0f1374e0b16c11a4",
+    "lib/gcc-lib/pdp10-dec-none/3.2/freestanding/p10bytes-v2.s": "df99d0548d190f84810cd6c8a76c0d57a6533248903edbfd56591cc683362593",
+    "lib/gcc-lib/pdp10-dec-none/3.2/include/float.h": "dd4e243cf4164aee8e22149e74da72ea132426f6b8f6fdde9cb3e17f3a814da4",
+    "lib/gcc-lib/pdp10-dec-none/3.2/libgcc.a": "f1b37aa44fbabb6b099275252f5f669cb601a66fa63a3e6a1dea4d48fc078527",
+    "lib/gcc-lib/pdp10-dec-none/3.2/pdp6/libgcc.a": "2b04b3b2dd19b46ce6565d5ab870744f664f85793f5e9007eca7258ab9ceda6a",
+    "lib/gcc-lib/pdp10-dec-none/3.2/pdp6/raw72/libgcc.a": "1a260ffdb9b3d60f3d452f7a76dd9b7fa8d1dfd4108e7ee1da6264e17d5ea28b",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10c-v2.a": "c17495e244ca670a7dd651c7b3a6cec4e2ee9629ea7787466f994357e49f8d5a",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10heap-arena-v1.a": "5916c7088ff030799ca14ab6ea1b587cf66da2f2c85bd6b229fc9bc441ffcfe0",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10math-v1.a": "0d2b51f483f629e3ec525530c7a3014fc38cc358676346c506fad5bedf62eb23",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10stdio-v1.a": "08548a6abe14f34b3500aefab2728c82b552d1b11d5d112d83c4f305b1752f40",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10stdio-v2.a": "5d6512702a6dafc29170103280257509d0de56433335ac6c810ee813a423e9d6",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10stdio-v3.a": "68ca74964de32f5899e5a99e0a20d3a9920490e6b90268d8c1d40d0e2503d28c",
+    "lib/gcc-lib/pdp10-dec-none/3.2/raw72/libgcc.a": "35a907ef88d82621f6c3f8c1df6eba5732bd41704b95babf4968f20429ae02ca",
+    "lib/gcc-lib/pdp10-dec-none/3.2/specs": "dcc34f53530e2584bf33b0ddacb6efa5590fdcb5b6220c1b324174e644570453",
+    "lib/gcc-lib/pdp10-dec-none/3.2/tradcpp0": "af24176cbe3a628a7145010eab7792906282899b51719367fbfb42f12e1b2f8e",
+    "lib/kcc/freestanding/kcc-libc-memcmp-v2.s": "0e2d94d795b0e1204ef8eefc6b43182bfcd8252b788a0bcdf3c6d818cdfa197c",
+    "lib/kcc/freestanding/kcc-libc-memcpy-v1.s": "8cdde717372db10c331b9f84601231ab28031d8fa86448ea9e9dc0c6289d8e9c",
+    "lib/kcc/freestanding/kcc-libc-memmove-v1.s": "59e16d7be3b4fb4481e1370ea07efbf010d4b52c7fdd63859ac019efc010afd5",
+    "lib/kcc/freestanding/kcc-libc-memset-v1.s": "68182a56f59bfc8d52db50511985b90ee4f783ec44a7c5481183cadfb6099479",
+    "lib/kcc/freestanding/libp10c-v2.a": "26f580699b5daefbe50860a5ab82fdf9873f2a1e02d901ecec5aff51b504e0fa",
+    "lib/kcc/freestanding/p10bytes-v2.s": "df99d0548d190f84810cd6c8a76c0d57a6533248903edbfd56591cc683362593",
+    "lib/libc.a": "cdaf55d0f37b58677cf7190b2bb0fbffb90ac1bd3fb66fbc1fbf3b04ea3d0b5d"
+  },
+  "installed_unchanged": true,
+  "optional_archive_delta_vs_installed": 482,
+  "optional_archive_delta_vs_v322": -196,
+  "optional_archives": [
+    {
+      "archive": "freestanding/libp10heap-arena-v1.a",
+      "candidate": [
+        295,
+        0,
+        2
+      ],
+      "candidate_sha256": "1d45e90f2aefe75028392832d6ee10442b84c4b6cbf50f801ff21af6311622c8",
+      "corrected_v322": [
+        301,
+        0,
+        2
+      ],
+      "delta_vs_v322": -6,
+      "installed": [
+        285,
+        0,
+        2
+      ],
+      "installed_sha256": "b2ec1d4b394e5017fa401157746d9ea6509949f2c8cb8cbd6d08e627a9627b45",
+      "words_delta": 10
+    },
+    {
+      "archive": "freestanding/libp10stdio-v1.a",
+      "candidate": [
+        944,
+        0,
+        0
+      ],
+      "candidate_sha256": "7723bd42ccfcc7712514514aba771c6decde0cc9b5ba122ee8d176efb56c4cdf",
+      "corrected_v322": [
+        962,
+        0,
+        0
+      ],
+      "delta_vs_v322": -18,
+      "installed": [
+        894,
+        0,
+        0
+      ],
+      "installed_sha256": "dd01519ad09b844760e4d3dbedf9104bdeb7fb9e43f6a3b7fac20b1365d13515",
+      "words_delta": 50
+    },
+    {
+      "archive": "freestanding/libp10stdio-v2.a",
+      "candidate": [
+        978,
+        0,
+        0
+      ],
+      "candidate_sha256": "0b831f9f2fc73bd9d9209241e9dfe79b1cd6655ef6796dad06a674f812020689",
+      "corrected_v322": [
+        996,
+        0,
+        0
+      ],
+      "delta_vs_v322": -18,
+      "installed": [
+        928,
+        0,
+        0
+      ],
+      "installed_sha256": "79e90cc426c55c95f72f07e0acdb48511008ac3024c871f90492756fe39c5ea5",
+      "words_delta": 50
+    },
+    {
+      "archive": "freestanding/libp10stdio-v3.a",
+      "candidate": [
+        1916,
+        0,
+        0
+      ],
+      "candidate_sha256": "b290ba235312b036f26260eb60600696a9474103d9d4a8a1e1a2942e1b0c0bc6",
+      "corrected_v322": [
+        1972,
+        0,
+        0
+      ],
+      "delta_vs_v322": -56,
+      "installed": [
+        1786,
+        0,
+        0
+      ],
+      "installed_sha256": "21e4b3228107283e11c5211df8f894faae62a2f302ff8e3e0f1374e0b16c11a4",
+      "words_delta": 130
+    },
+    {
+      "archive": "raw72/freestanding/libp10heap-arena-v1.a",
+      "candidate": [
+        295,
+        0,
+        2
+      ],
+      "candidate_sha256": "0156b7e604609f666ac2b90ec1dd88464e6fea0f055ddcd42061c09b63be6aa4",
+      "corrected_v322": [
+        301,
+        0,
+        2
+      ],
+      "delta_vs_v322": -6,
+      "installed": [
+        283,
+        0,
+        2
+      ],
+      "installed_sha256": "5916c7088ff030799ca14ab6ea1b587cf66da2f2c85bd6b229fc9bc441ffcfe0",
+      "words_delta": 12
+    },
+    {
+      "archive": "raw72/freestanding/libp10stdio-v1.a",
+      "candidate": [
+        944,
+        0,
+        0
+      ],
+      "candidate_sha256": "ff071c7dca2da34c89e628b5ff64f271d20813e14cb2ec38d7c5ac0827c9b64c",
+      "corrected_v322": [
+        962,
+        0,
+        0
+      ],
+      "delta_vs_v322": -18,
+      "installed": [
+        894,
+        0,
+        0
+      ],
+      "installed_sha256": "08548a6abe14f34b3500aefab2728c82b552d1b11d5d112d83c4f305b1752f40",
+      "words_delta": 50
+    },
+    {
+      "archive": "raw72/freestanding/libp10stdio-v2.a",
+      "candidate": [
+        978,
+        0,
+        0
+      ],
+      "candidate_sha256": "d175e361dff47826ba1d3edc95894fb8c7903e8141e68bafb526ca5492f694b6",
+      "corrected_v322": [
+        996,
+        0,
+        0
+      ],
+      "delta_vs_v322": -18,
+      "installed": [
+        928,
+        0,
+        0
+      ],
+      "installed_sha256": "5d6512702a6dafc29170103280257509d0de56433335ac6c810ee813a423e9d6",
+      "words_delta": 50
+    },
+    {
+      "archive": "raw72/freestanding/libp10stdio-v3.a",
+      "candidate": [
+        1916,
+        0,
+        0
+      ],
+      "candidate_sha256": "3847777263243c98bbd1aa135be1ef14581274edf2fcebdbbc351da8e1e6472f",
+      "corrected_v322": [
+        1972,
+        0,
+        0
+      ],
+      "delta_vs_v322": -56,
+      "installed": [
+        1786,
+        0,
+        0
+      ],
+      "installed_sha256": "68ca74964de32f5899e5a99e0a20d3a9920490e6b90268d8c1d40d0e2503d28c",
+      "words_delta": 130
+    }
+  ],
+  "parent_sha256": "32337c783672fbc4c05d3fdf545520fd2c59f9c73eaeb9de27b2f7e1d40d41e5",
+  "report_sha256": "fca5dbfcc4c1bb7963d9946f6e1c8cc5ed3200b188ede117887d9ed8565a7caf",
+  "schema": "gcc-pdp6-phase-g-corpus-cost-v366",
+  "script_sha256": "85c718e2ef53d26918c0e5c4ef6776d0f71b6638ce62dd914bc34d25cb1a93b2",
+  "step_regressions": [
+    {
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-packed-sf-v197",
+      "current_object_sha256": "31b218ead5678d3a8183a89fe01766638ffcbca8a9f09fa05b4263ad5b30be38",
+      "new_image_sha256": "1670840beb1c1e64daaef9306ddaea9c8b670eba903c0dc6f6452ae22f48a216",
+      "new_map_sha256": "dc7a237d9481854c52d86482e56c0199616592f5628856e86f8c4483b5ee6cb6",
+      "new_steps": 693044,
+      "new_words": [
+        758,
+        5,
+        532
+      ],
+      "old_image_sha256": "5e3dbeb2e2d8543a3dfefc97b30a7fbbf5b6887ce5b984532ae396df5b30ef99",
+      "old_map_sha256": "aed59da0d36d538c81cdc94bbc55c2bcb1e39d4aa2ee4cd6bbd07f37270b8aad",
+      "old_steps": 692404,
+      "old_words": [
+        768,
+        5,
+        532
+      ],
+      "opt": "O1",
+      "steps_delta": 640,
+      "words_delta": -10
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-packed-sf-volatile-v197",
+      "current_object_sha256": "efb9cf1c6ed7300079f2a7cc23a736caf510fc242fba3c9ed23b1ce7a8ffb547",
+      "new_image_sha256": "0ddc7156e25659ed2b5fc618bd0ea996a833fd90911284371c2f47a823c74590",
+      "new_map_sha256": "a427e1f92eca9ed40097e736897cc321acdce1a5f0fd69c95dab775242d44dbf",
+      "new_steps": 693134,
+      "new_words": [
+        761,
+        5,
+        532
+      ],
+      "old_image_sha256": "5060e770e73be30cb3cc350769e8cf0458e94dd61ebec2399aefc11202477cdb",
+      "old_map_sha256": "0c0aad1cf9f7621451b38cb7e00e416dbe58bb5a6cb142c6589809bd33292fc6",
+      "old_steps": 692494,
+      "old_words": [
+        771,
+        5,
+        532
+      ],
+      "opt": "O1",
+      "steps_delta": 640,
+      "words_delta": -10
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-packed-volatile-grid-v188",
+      "current_object_sha256": "f0134a302add511b6e1a9f8292a20d510d44ea93db22d53458dfc588261bdd76",
+      "new_image_sha256": "277b9bd3f36d009ebb417f45ac1cb9b54998545f0608544b0456b2fb49d9e7e0",
+      "new_map_sha256": "ca9083e6317f8478ff3b5000c7fed86306cf8ec67e739c42e20078e63ca48c04",
+      "new_steps": 160749,
+      "new_words": [
+        1078,
+        0,
+        529
+      ],
+      "old_image_sha256": "586cf85a523040ece0aa6c728814ede48ba4eef263f42a0fca1eb7652c5050aa",
+      "old_map_sha256": "0ad10cae73dff76a76df26829dacfd62752b6d4c2cdc501b9d84e1e2ec4cf09b",
+      "old_steps": 157913,
+      "old_words": [
+        1100,
+        0,
+        529
+      ],
+      "opt": "O1",
+      "steps_delta": 2836,
+      "words_delta": -22
+    },
+    {
+      "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-volatile-grid-v188",
+      "current_object_sha256": "d5abb2008d51d74e1264b1fd0bfd8d896601fd59051c02da1daaf0573d27a71b",
+      "new_image_sha256": "7295d688a82e9809cf9d34cf624adccfc5a62c5800c898ff630a5556a3320521",
+      "new_map_sha256": "b39f9ea5a44101af1295eec80ba7c4040e10e2a2f7649ab2129418308c9e0cf7",
+      "new_steps": 158432,
+      "new_words": [
+        1033,
+        0,
+        529
+      ],
+      "old_image_sha256": "d83d410e589535efadbc1d370027aecaaafc062b7f8629195b53fea9ce874765",
+      "old_map_sha256": "e7652a58ca5ca0341914c3b2d5c216fd57cc2eb454410cc1d6c178640d36d6c7",
+      "old_steps": 153734,
+      "old_words": [
+        1049,
+        0,
+        529
+      ],
+      "opt": "Os",
+      "steps_delta": 4698,
+      "words_delta": -16
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-packed-sf-v197",
+      "current_object_sha256": "a3d380933f5e21559f1be85885688bd94370263d8876570623a55a202a32e71e",
+      "new_image_sha256": "9a807c6a6e46b0ba213a39561444be1840cc8bdd871a5f159eb87c0c556613fc",
+      "new_map_sha256": "3a69554d4410833d7eb3cee1ce1d1fb2ce0003e1ab1e0d9a420ff2bc47abea52",
+      "new_steps": 688464,
+      "new_words": [
+        720,
+        5,
+        532
+      ],
+      "old_image_sha256": "c90ed9747084bfb384dda205951b221af1378983dbd287ed6313994cb2e8801a",
+      "old_map_sha256": "d16508914e0753eb998e9650a07adf5f13e4b6b972b944c9822458f700aec144",
+      "old_steps": 687653,
+      "old_words": [
+        727,
+        5,
+        532
+      ],
+      "opt": "O1",
+      "steps_delta": 811,
+      "words_delta": -7
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-packed-sf-volatile-v197",
+      "current_object_sha256": "8529c4b9e541097e34f84040164e51330dff44043ee1c8ae92e473609bb711bb",
+      "new_image_sha256": "0610b0fadacf77ed28ed416bce1f386fb6d1b25cda02f36f7bba7b1e52a70f7f",
+      "new_map_sha256": "92a6954b3e33c9728807df5a899bab51d4e3c17a3336269c55c1f8007149615a",
+      "new_steps": 688544,
+      "new_words": [
+        722,
+        5,
+        532
+      ],
+      "old_image_sha256": "4a00c06d8e3db5e7a6ae873d60f3713ab29cc63276f670aeb28c750bc6638d9e",
+      "old_map_sha256": "62c30036fe6abecc819a71b863b973f57e82bf1f1e299f7055e877c25953739e",
+      "old_steps": 687733,
+      "old_words": [
+        729,
+        5,
+        532
+      ],
+      "opt": "O1",
+      "steps_delta": 811,
+      "words_delta": -7
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-packed-volatile-grid-v188",
+      "current_object_sha256": "f0134a302add511b6e1a9f8292a20d510d44ea93db22d53458dfc588261bdd76",
+      "new_image_sha256": "277b9bd3f36d009ebb417f45ac1cb9b54998545f0608544b0456b2fb49d9e7e0",
+      "new_map_sha256": "ca9083e6317f8478ff3b5000c7fed86306cf8ec67e739c42e20078e63ca48c04",
+      "new_steps": 160749,
+      "new_words": [
+        1078,
+        0,
+        529
+      ],
+      "old_image_sha256": "586cf85a523040ece0aa6c728814ede48ba4eef263f42a0fca1eb7652c5050aa",
+      "old_map_sha256": "0ad10cae73dff76a76df26829dacfd62752b6d4c2cdc501b9d84e1e2ec4cf09b",
+      "old_steps": 157913,
+      "old_words": [
+        1100,
+        0,
+        529
+      ],
+      "opt": "O1",
+      "steps_delta": 2836,
+      "words_delta": -22
+    },
+    {
+      "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-volatile-grid-v188",
+      "current_object_sha256": "d5abb2008d51d74e1264b1fd0bfd8d896601fd59051c02da1daaf0573d27a71b",
+      "new_image_sha256": "7295d688a82e9809cf9d34cf624adccfc5a62c5800c898ff630a5556a3320521",
+      "new_map_sha256": "b39f9ea5a44101af1295eec80ba7c4040e10e2a2f7649ab2129418308c9e0cf7",
+      "new_steps": 158432,
+      "new_words": [
+        1033,
+        0,
+        529
+      ],
+      "old_image_sha256": "d83d410e589535efadbc1d370027aecaaafc062b7f8629195b53fea9ce874765",
+      "old_map_sha256": "e7652a58ca5ca0341914c3b2d5c216fd57cc2eb454410cc1d6c178640d36d6c7",
+      "old_steps": 153734,
+      "old_words": [
+        1049,
+        0,
+        529
+      ],
+      "opt": "Os",
+      "steps_delta": 4698,
+      "words_delta": -16
+    },
+    {
+      "cell": "main-candidate-72-base-O1-gcc-pdp6-packed-sf-v197",
+      "current_object_sha256": "fb3f980fb0863a1c26394b7163eb169438f70376a39f2eec345b290151a0ebfe",
+      "new_image_sha256": "1670840beb1c1e64daaef9306ddaea9c8b670eba903c0dc6f6452ae22f48a216",
+      "new_map_sha256": "dc7a237d9481854c52d86482e56c0199616592f5628856e86f8c4483b5ee6cb6",
+      "new_steps": 693044,
+      "new_words": [
+        758,
+        5,
+        532
+      ],
+      "old_image_sha256": "5e3dbeb2e2d8543a3dfefc97b30a7fbbf5b6887ce5b984532ae396df5b30ef99",
+      "old_map_sha256": "aed59da0d36d538c81cdc94bbc55c2bcb1e39d4aa2ee4cd6bbd07f37270b8aad",
+      "old_steps": 692404,
+      "old_words": [
+        768,
+        5,
+        532
+      ],
+      "opt": "O1",
+      "steps_delta": 640,
+      "words_delta": -10
+    },
+    {
+      "cell": "main-candidate-72-base-O1-gcc-pdp6-packed-sf-volatile-v197",
+      "current_object_sha256": "d6a5dc576a340b366f52c0fb96b0dad27c983bb0d02dbbdc98fbbb5815905c50",
+      "new_image_sha256": "0ddc7156e25659ed2b5fc618bd0ea996a833fd90911284371c2f47a823c74590",
+      "new_map_sha256": "a427e1f92eca9ed40097e736897cc321acdce1a5f0fd69c95dab775242d44dbf",
+      "new_steps": 693134,
+      "new_words": [
+        761,
+        5,
+        532
+      ],
+      "old_image_sha256": "5060e770e73be30cb3cc350769e8cf0458e94dd61ebec2399aefc11202477cdb",
+      "old_map_sha256": "0c0aad1cf9f7621451b38cb7e00e416dbe58bb5a6cb142c6589809bd33292fc6",
+      "old_steps": 692494,
+      "old_words": [
+        771,
+        5,
+        532
+      ],
+      "opt": "O1",
+      "steps_delta": 640,
+      "words_delta": -10
+    },
+    {
+      "cell": "main-candidate-72-base-O1-gcc-pdp6-packed-volatile-grid-v188",
+      "current_object_sha256": "034c948afe5a8b8471194cbd8793d4944760ad2660fdfac95dc7bc9a3489029a",
+      "new_image_sha256": "277b9bd3f36d009ebb417f45ac1cb9b54998545f0608544b0456b2fb49d9e7e0",
+      "new_map_sha256": "ca9083e6317f8478ff3b5000c7fed86306cf8ec67e739c42e20078e63ca48c04",
+      "new_steps": 160749,
+      "new_words": [
+        1078,
+        0,
+        529
+      ],
+      "old_image_sha256": "586cf85a523040ece0aa6c728814ede48ba4eef263f42a0fca1eb7652c5050aa",
+      "old_map_sha256": "0ad10cae73dff76a76df26829dacfd62752b6d4c2cdc501b9d84e1e2ec4cf09b",
+      "old_steps": 157913,
+      "old_words": [
+        1100,
+        0,
+        529
+      ],
+      "opt": "O1",
+      "steps_delta": 2836,
+      "words_delta": -22
+    },
+    {
+      "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-volatile-grid-v188",
+      "current_object_sha256": "4d069f3668daec919c6d2f28b95543a96830aa452e6b3e65b15febf755e5e3e1",
+      "new_image_sha256": "7295d688a82e9809cf9d34cf624adccfc5a62c5800c898ff630a5556a3320521",
+      "new_map_sha256": "b39f9ea5a44101af1295eec80ba7c4040e10e2a2f7649ab2129418308c9e0cf7",
+      "new_steps": 158432,
+      "new_words": [
+        1033,
+        0,
+        529
+      ],
+      "old_image_sha256": "d83d410e589535efadbc1d370027aecaaafc062b7f8629195b53fea9ce874765",
+      "old_map_sha256": "e7652a58ca5ca0341914c3b2d5c216fd57cc2eb454410cc1d6c178640d36d6c7",
+      "old_steps": 153734,
+      "old_words": [
+        1049,
+        0,
+        529
+      ],
+      "opt": "Os",
+      "steps_delta": 4698,
+      "words_delta": -16
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O1-gcc-pdp6-packed-sf-v197",
+      "current_object_sha256": "d7cde97d857f442b576ee7320e7df19c9ce56bfd19f1242181e345fcdfd7507b",
+      "new_image_sha256": "9a807c6a6e46b0ba213a39561444be1840cc8bdd871a5f159eb87c0c556613fc",
+      "new_map_sha256": "3a69554d4410833d7eb3cee1ce1d1fb2ce0003e1ab1e0d9a420ff2bc47abea52",
+      "new_steps": 688464,
+      "new_words": [
+        720,
+        5,
+        532
+      ],
+      "old_image_sha256": "c90ed9747084bfb384dda205951b221af1378983dbd287ed6313994cb2e8801a",
+      "old_map_sha256": "d16508914e0753eb998e9650a07adf5f13e4b6b972b944c9822458f700aec144",
+      "old_steps": 687653,
+      "old_words": [
+        727,
+        5,
+        532
+      ],
+      "opt": "O1",
+      "steps_delta": 811,
+      "words_delta": -7
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O1-gcc-pdp6-packed-sf-volatile-v197",
+      "current_object_sha256": "a60656442924b44127ba05e6f0997f0e2703b348960230548ef97fe3615f0f83",
+      "new_image_sha256": "0610b0fadacf77ed28ed416bce1f386fb6d1b25cda02f36f7bba7b1e52a70f7f",
+      "new_map_sha256": "92a6954b3e33c9728807df5a899bab51d4e3c17a3336269c55c1f8007149615a",
+      "new_steps": 688544,
+      "new_words": [
+        722,
+        5,
+        532
+      ],
+      "old_image_sha256": "4a00c06d8e3db5e7a6ae873d60f3713ab29cc63276f670aeb28c750bc6638d9e",
+      "old_map_sha256": "62c30036fe6abecc819a71b863b973f57e82bf1f1e299f7055e877c25953739e",
+      "old_steps": 687733,
+      "old_words": [
+        729,
+        5,
+        532
+      ],
+      "opt": "O1",
+      "steps_delta": 811,
+      "words_delta": -7
+    },
+    {
+      "cell": "main-candidate-72-pdp6-O1-gcc-pdp6-packed-volatile-grid-v188",
+      "current_object_sha256": "034c948afe5a8b8471194cbd8793d4944760ad2660fdfac95dc7bc9a3489029a",
+      "new_image_sha256": "277b9bd3f36d009ebb417f45ac1cb9b54998545f0608544b0456b2fb49d9e7e0",
+      "new_map_sha256": "ca9083e6317f8478ff3b5000c7fed86306cf8ec67e739c42e20078e63ca48c04",
+      "new_steps": 160749,
+      "new_words": [
+        1078,
+        0,
+        529
+      ],
+      "old_image_sha256": "586cf85a523040ece0aa6c728814ede48ba4eef263f42a0fca1eb7652c5050aa",
+      "old_map_sha256": "0ad10cae73dff76a76df26829dacfd62752b6d4c2cdc501b9d84e1e2ec4cf09b",
+      "old_steps": 157913,
+      "old_words": [
+        1100,
+        0,
+        529
+      ],
+      "opt": "O1",
+      "steps_delta": 2836,
+      "words_delta": -22
+    },
+    {
+      "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-volatile-grid-v188",
+      "current_object_sha256": "4d069f3668daec919c6d2f28b95543a96830aa452e6b3e65b15febf755e5e3e1",
+      "new_image_sha256": "7295d688a82e9809cf9d34cf624adccfc5a62c5800c898ff630a5556a3320521",
+      "new_map_sha256": "b39f9ea5a44101af1295eec80ba7c4040e10e2a2f7649ab2129418308c9e0cf7",
+      "new_steps": 158432,
+      "new_words": [
+        1033,
+        0,
+        529
+      ],
+      "old_image_sha256": "d83d410e589535efadbc1d370027aecaaafc062b7f8629195b53fea9ce874765",
+      "old_map_sha256": "e7652a58ca5ca0341914c3b2d5c216fd57cc2eb454410cc1d6c178640d36d6c7",
+      "old_steps": 153734,
+      "old_words": [
+        1049,
+        0,
+        529
+      ],
+      "opt": "Os",
+      "steps_delta": 4698,
+      "words_delta": -16
+    }
+  ],
+  "summary": {
+    "cells": 924,
+    "fewer_steps": 572,
+    "larger": 0,
+    "more_steps": 16,
+    "new_steps": 193113713,
+    "new_words": 3447145,
+    "old_steps": 194506488,
+    "old_words": 3466813,
+    "smaller": 588,
+    "steps_delta": -1392775,
+    "words_delta": -19668
+  },
+  "tool_sha256": {
+    "darc": "8049fddabdba144e5612469f5d043dfd651eab6c4987b0bec02892973bd4d5ad",
+    "das": "3dad6b08cb539528d8b620d9eeb6b3c6e0360aa6e2eb5877f97164fa24730d87",
+    "das2": "8adfcfdfe31dc0b8f8e87b4a3916031e0008c6663e40c1723cd1e3e1885ba2c1",
+    "dlink": "89bf9d4e4e5acea3921642707c69a092f3717268061e0c77e24571aba310c302",
+    "dxrcheck": "e596aebb23e14646d78fc14d1188347c421487c87e54498305949a3fd1886b43",
+    "dxrconvert": "3052044bfc1155a647a2c205d4a8645ed286d72bb0739f59f336a9e65327be91",
+    "kcc": "05451a81eba0cb4ad11130a63604956be4339d436ef8a9034f27babf67ba03a4",
+    "p10fold": "14ce0881f5b67ae560bc898100b6f12d81fff17bf5d4620cda4f2589856ed929",
+    "p10run": "96d01a4f37231ad8ae33b11b1da4e24fe832fd8d742df0ff944070df3eb24ada",
+    "p10super": "dd60fce0ce008a2847a71f076433564df15e0c798443f858b8548a2d3acf03c4",
+    "pdp10-dec-none-gcc": "fdd5bd63186db75aff544361f0984187d11db398b504cba77fe3edfe636ff39d",
+    "pdp10-objdump": "346a8f24e8928551894a14e915a5a84dd7b345b5e4f6180f66d0bd9c7b03f974",
+    "pdp6": "17c73389d9d30ae64baa996fc8c86810f99e7b1cbe72710030e6d5a26a2ac5a3",
+    "pdp6-aap-batch-v1": "9fdceeba26e5cf3bd563a3dba1773428e24e7a0c3940969c41a45c21229f9b09"
+  },
+  "work": "/home/theseus/tmp/gcc-phase-g-clean-v361.qpFFtRxa"
+}

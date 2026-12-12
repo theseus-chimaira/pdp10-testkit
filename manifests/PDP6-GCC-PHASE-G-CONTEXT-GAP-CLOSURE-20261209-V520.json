@@ -1,0 +1,99 @@
+{
+  "compiler_sha256": "85ca282cf72c0f0b3c4f6e7b41f220090bb3a046111a4216bcce172c0cf81dd5",
+  "directed_guest_runs": 16,
+  "divmod_model_runs": 64,
+  "dynamic_guest_contexts": 1516,
+  "exact_cost_instances": 158,
+  "exact_cost_words": 68,
+  "expected_negative_model_runs": 34,
+  "fresh_model_runs": 634,
+  "full_context_complete": false,
+  "full_phase_g_complete": false,
+  "generator_corpus_event_delta_cells": 16,
+  "generator_corpus_events": 963173,
+  "generator_corpus_tus": 1386,
+  "generator_roots": 104,
+  "natural_generator_roots": 88,
+  "ordered_request_contexts": 1368,
+  "parents": {
+    "PDP6-GCC-PHASE-G-CURRENT-CONTEXT-20261209-V510.json": "b143c075c1b94ff254ac1d1b9aedd95b5d5cf40372abd2d72920662108e6343d",
+    "PDP6-GCC-PHASE-G-RELOAD-PROMOTION-20261209-V494.json": "fee75b4dff556ff86bd80fe86d1688920ca2d3f91e0262bcf7e87b999542c25f"
+  },
+  "pdp6_generator_roots": 103,
+  "price_model_runs": 138,
+  "price_positive_checks": 6528,
+  "release_ready": false,
+  "remaining_historical_intermediate_producer_profiles": 908,
+  "remaining_natural_word_gaps": 0,
+  "reports": {
+    "abi-v517": {
+      "path": "/home/theseus/tmp/gcc-phase-g-cost-v511.Cv8YeAHZ/abi-v517.json",
+      "script": "test-gcc-pdp6-untyped-v395.py",
+      "script_sha256": "1a46fd68dd9a3f1f67bf313d1733410d0aca2ed01cdec88324069389b2dd98a8",
+      "sha256": "3e1800cd201e54e9a0fc8c258ff3c6b44dc91965c2ac1c42028d29531ed190b8"
+    },
+    "acceptance-v519": {
+      "path": "/home/theseus/tmp/gcc-phase-g-cost-v511.Cv8YeAHZ/acceptance-v519.json",
+      "script": "audit-gcc-pdp6-context-closure-v519.py",
+      "script_sha256": "1ce818539f7402af027785488d02d303453b879343a26a671ee1e86bba17c38b",
+      "sha256": "cbf5c972766d074891ac1f51c7449df0ed41df82b9c61debe4416c4ab844df16"
+    },
+    "divmod-v518": {
+      "path": "/home/theseus/tmp/gcc-phase-g-cost-v511.Cv8YeAHZ/divmod-v518.json",
+      "script": "test-gcc-pdp6-udivmod-optab-v518.py",
+      "script_sha256": "5ec127f6c9f5773adbce209012817ae9ef5293abeb1b9b34e477936587f8b79e",
+      "sha256": "3f4fd88029feedeb6e05e0c5cc974a3dee0129cd26f55242f60f7c3128f5b389"
+    },
+    "generators-v514": {
+      "path": "/home/theseus/tmp/gcc-phase-g-cost-v511.Cv8YeAHZ/generators-v514.json",
+      "script": "audit-gcc-pdp6-current-generators-v514.py",
+      "script_sha256": "647ef7e51aa30a091e3519c0f31d0c2f3abc2678adb74661dddfe5b32ef9c1bc",
+      "sha256": "e144512edc6401d7fa0b7a6b710a60e83b310acec84633891cfaca8145095f61"
+    },
+    "guest-v515": {
+      "path": "/home/theseus/tmp/gcc-phase-g-cost-v511.Cv8YeAHZ/guest-v515.json",
+      "script": "test-gcc-pdp6-residual-guest-v515.py",
+      "script_sha256": "19bfe7085caf99044c53b4e2ecd320c8d91bae0b23da11aeb2f5220e02342a01",
+      "sha256": "4b82ff69502bc3570df20e9ec1ce8081feb585035a6d3b6e455ef2fc6180e704"
+    },
+    "price-v511": {
+      "path": "/home/theseus/tmp/gcc-phase-g-cost-v511.Cv8YeAHZ/price-v511.json",
+      "script": "audit-gcc-pdp6-natural-word-gap-v511.py",
+      "script_sha256": "842e964c38c366207fc541e2810b1695abe5afb3a39867a0824fea9631f80604",
+      "sha256": "b431e3712bc72453a0d040a4676bf9675f8a2f4897a3a41d9ebf0fd9772eb9b8"
+    },
+    "probe-v515": {
+      "path": "/home/theseus/tmp/gcc-phase-g-cost-v511.Cv8YeAHZ/probe-v515.json",
+      "script": "audit-gcc-pdp6-residual-host-v436.py",
+      "script_sha256": "a24f3665b3f32cb6b4404d9a24413ab87d920291d9e69b493d1238089f33b5a1",
+      "sha256": "d63c4e55e54b8c542033e758c110bdbcec40a6b84cc060cf4740c0dc28cdfe78"
+    },
+    "stack-v512": {
+      "path": "/home/theseus/tmp/gcc-phase-g-cost-v511.Cv8YeAHZ/stack-v512.json",
+      "script": "test-gcc-pdp6-loadhi-stack-v512.py",
+      "script_sha256": "cc6491850cf79d9b6e3ed9fd2205741bcf82095b81821ccc0b8a0105f65c7c6f",
+      "sha256": "e82efb64bd0c0bf3bfad4e170a1c986c78adfdb392f59485ca157b6d0644f35d"
+    },
+    "stack-v513": {
+      "path": "/home/theseus/tmp/gcc-phase-g-cost-v511.Cv8YeAHZ/stack-v513.json",
+      "script": "test-gcc-pdp6-loadhi-stack-v513.py",
+      "script_sha256": "e462a96ee87d37bbef0c3b364d0caff6f12c14387f6a1ea7ef0717154183e78b",
+      "sha256": "f24c0588fef09f98b2dc968dc9017f9130a2786c3c86dc43c90b3047ffca044f"
+    }
+  },
+  "schema": "gcc-pdp6-phase-g-context-gap-closure-v520",
+  "scope": "bounded exact-word cost, controlled AP elimination and current emitter reach; per-context acceptance and unchanged-object intermediate producer evidence open",
+  "source_commit": "5c706d2ccbffec9c92a7ae10364e445cc937263b",
+  "source_obligations": 508,
+  "stack_context_gap": 0,
+  "stack_contexts": 48,
+  "stack_elimination_cases": 144,
+  "stack_guest_groups": 160,
+  "stack_intervals": 4032,
+  "stack_model_runs": 320,
+  "stack_positive_checks": 8064,
+  "stack_scratch_requests": 37440,
+  "timing_samples": 9792,
+  "untyped_model_runs": 96,
+  "work": "/home/theseus/tmp/gcc-phase-g-cost-v511.Cv8YeAHZ"
+}

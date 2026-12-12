@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+"""Requalify changed Phase-G objects with the existing V169 replay/oracles."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import hashlib,json,os,runpy,sys
+from pathlib import Path
+p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,required=True);p.add_argument('--report',type=Path,required=True);p.add_argument('--work',type=Path,required=True);p.add_argument('--report-sha256',required=True);a=p.parse_args();root=a.root.resolve();w=a.work.resolve();w.mkdir();sys.path.insert(0,str(root/'tools'))
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+assert sha(a.report)==a.report_sha256
+C=runpy.run_path(str(root/'tools/test-gcc-pdp6-runtime-compat-v169.py'));O,L=C['O'],C['L'];prefix=Path(os.environ['PDP10_PREFIX']);b=prefix/'bin';lib=prefix/'lib/gcc-lib/pdp10-dec-none/3.2';m=root/'manifests/PDP6-GCC-PHASE-H-HI-DISPATCH-20261209-V688.json';assert sha(m)=='d64074318115259dd48d656644b5b3233749925768a0e4b1e334379b5dc9ea67';base=json.loads(m.read_text());assert all(sha(prefix/n)==h for n,h in base['installed_files'].items() if n.endswith('.a'))
+rows=[r for r in map(json.loads,a.report.read_text().splitlines()) if r['status']=='OBJECT_CHANGED'];assert len(rows)==4
+crt=root/'support/crt0.s';abort=root/'support/abort-v1.s';env=dict(os.environ,TMPDIR=os.environ.get('TMPDIR') or str(Path.home()/'tmp'))
+for k in ('GCC_EXEC_PREFIX','COMPILER_PATH','LIBRARY_PATH','SIMH_PDP6','DAS_SCRATCH','CPATH','C_INCLUDE_PATH','P10_AAP_INTERLEAVE_V1','P10PERF_AAP_V1','P10PERF_AAP_V2','P10PERF_AAP_V3'):env.pop(k,None)
+for src,name in ((crt,'crt'),(abort,'abort')):L['run']([b/'das','-B','-F','-C','-o',w/(name+'.dobj'),src],w/(name+'.log'),env)
+arcs={}
+for bits in (71,72):
+ for arch in ('base','pdp6'):
+  raw='raw72/' if bits==72 else '';names=(raw+'freestanding/libp10c-v2.a',('pdp6/' if arch=='pdp6' else '')+raw+'libgcc.a');arcs[bits,arch]={n:O['archive'](lib/n) for n in names}
+def task(r):
+ d=w/r['domain']/r['cell'];d.mkdir(parents=True);asm=Path(r['assembly']);assert sha(asm)==r['new_sha256'];assert sha(Path(r['source']))==r['source_sha256'];bits=int(next(x for x in r['args'] if x.startswith('-mlong-long-'))[12:-3]);arch=next(x for x in r['args'] if x.startswith('-march='))[7:];obj=d/'oracle.dobj';cmd=[b/'das','-B','-F','-C'] if r['domain']=='residual373' else [b/'pdp10-dec-none-as','-c'];L['run']([*cmd,'-o',obj,asm],d/'assemble.log',env);assert sha(obj)==sha(asm.parent/'new.dobj');roots=[w/'crt.dobj',obj,w/'abort.dobj'];L['run']([b/'dlink','--integer-abi=%d'%bits,'-b','1000','-o',d/'guest.dxr','-M',d/'guest.map',*roots,*[lib/n for n in arcs[bits,arch]]],d/'link.log',env);addr,link=C['replay'](roots,arcs[bits,arch],d,(),False);logs=C['execute'](b,d,d/'guest.dxr',addr,env,False);print(r['domain'],r['cell'],'PASS',flush=True);return dict(domain=r['domain'],cell=r['cell'],status='PASS',object_sha256=sha(obj),**link,logs=logs)
+with ThreadPoolExecutor(max_workers=4) as e:done=list(e.map(task,rows))
+(w/'report.json').write_text(json.dumps(dict(schema='gcc-pdp6-phase-h-extra-requalification-v703',parent_sha256=sha(a.report),rows=done,guest_runs=2*len(done),support_sha256={str(x):sha(x) for x in (crt,abort)}),indent=2,sort_keys=True)+'\n');print('PASS',len(done),flush=True)

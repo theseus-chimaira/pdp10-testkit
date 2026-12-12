@@ -1,0 +1,10 @@
+import json,sys,hashlib,subprocess,os,collections,concurrent.futures
+from pathlib import Path
+q,x=map(Path,sys.argv[1:]);kit=Path.home()/'git/pdp10-testkit';prefix=Path(os.environ['PDP10_PREFIX']);sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();m=json.loads((kit/'manifests/PDP6-GCC-PHASE-H-SHORT-FOLDS-20261210-V979.json').read_text());old=Path(m['reports']['extra_production']['path']);assert sha(old)==m['reports']['extra_production']['sha256'];control={(r['domain'],r['cell']):r for r in map(json.loads,old.read_text().splitlines())};new=x/'extra-v1009/results.jsonl';rows=list(map(json.loads,new.read_text().splitlines()));assert len(rows)==len(control)==462;out=q/'extra-transition-v1013';out.mkdir();das=q/'das-v992';assert sha(prefix/'bin/das')=='3dad6b08cb539528d8b620d9eeb6b3c6e0360aa6e2eb5877f97164fa24730d87';assert sha(das)=='a87d510c4f4336f07c84fcd340a6513171ba2e11532143e2df9edc7a753687c0'
+def task(r):
+ c=control[r['domain'],r['cell']];a=Path(c['assembly']);b=Path(r['assembly']);assert sha(a)==c['new_sha256']==r['old_sha256'] and sha(b)==r['new_sha256'];d=out/r['domain']/r['cell'];d.mkdir(parents=True);files=[]
+ for name,tool,flags,src in [('old',prefix/'bin/das', ['-B','-F','-C'] if r['domain'].startswith('residual') else ['-c'],a),('new',das,['-B','-C'] if r['domain'].startswith('residual') else ['-c'],b)]:
+  obj=d/(name+'.dobj');p=subprocess.run([tool,*flags,'-o',obj,src],capture_output=True,check=True,timeout=60);files.append(sha(obj))
+ return dict(r,status='EXACT' if files[0]==files[1] else 'OBJECT_CHANGED',old_object=files[0],new_object=files[1],object_dir=str(d))
+with concurrent.futures.ThreadPoolExecutor(max_workers=4) as e:result=list(e.map(task,rows))
+report=dict(schema='gcc-pdp6-extra-no-fold-transition-v1012',rows=result,counts=dict(collections.Counter(r['status'] for r in result)),old_assembler=sha(prefix/'bin/das'),new_assembler=sha(das));(out/'report.json').write_text(json.dumps(report,indent=2,sort_keys=True)+'\n');print(report['counts']);print([(r['domain'],r['cell']) for r in result if r['status']!='EXACT'])

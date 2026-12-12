@@ -1,0 +1,385 @@
+{
+  "candidates": {
+    "922": {
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-phase-h-doloop-pressure-v919.rSiEa8/compiler-v922/cc1",
+        "sha256": "fd37ce722be29d481e521ee65370e1d2a24ff7772b67a4b273578e7f8ea49770"
+      },
+      "counts": {
+        "EXACT": 912,
+        "PASS": 100,
+        "REUSED": 12
+      },
+      "faster": 112,
+      "focused": {
+        "path": "/home/theseus/tmp/gcc-phase-h-doloop-pressure-v919.rSiEa8/focused-v922/report.json",
+        "sha256": "b089fe99e1c029d4ddeff400492018c584451d00d9ad3da299fd8e9ed337a32f"
+      },
+      "installed": false,
+      "kcc_o1_faster": 80,
+      "kcc_o1_smaller": 77,
+      "kcc_os_smaller": 80,
+      "measurement_script": {
+        "path": "/home/theseus/git/pdp10-testkit/tools/measure-gcc-pdp6-phase-h-doloop-pressure-v922.py",
+        "sha256": "58ab1a0d341e5575537d31fed62f42d65ec89a93fa0f4247b114b250fc5a6be2"
+      },
+      "new_rank_deficits": [
+        {
+          "arch": "base",
+          "bits": 71,
+          "metric": "O2_time",
+          "new": 0,
+          "old": -221,
+          "test": "main-candidate-gcc-addressed-stack-parm-v60m"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "metric": "Os_words",
+          "new": 0,
+          "old": -51,
+          "test": "main-candidate-gcc-addressed-stack-parm-v60m"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "metric": "O2_time",
+          "new": 0,
+          "old": -221,
+          "test": "main-candidate-gcc-addressed-stack-parm-v60m"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "metric": "Os_words",
+          "new": 0,
+          "old": -51,
+          "test": "main-candidate-gcc-addressed-stack-parm-v60m"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "metric": "O2_time",
+          "new": 0,
+          "old": -221,
+          "test": "main-candidate-gcc-addressed-stack-parm-v60m"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "metric": "Os_words",
+          "new": 0,
+          "old": -51,
+          "test": "main-candidate-gcc-addressed-stack-parm-v60m"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "metric": "O2_time",
+          "new": 0,
+          "old": -221,
+          "test": "main-candidate-gcc-addressed-stack-parm-v60m"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "metric": "Os_words",
+          "new": 0,
+          "old": -51,
+          "test": "main-candidate-gcc-addressed-stack-parm-v60m"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "metric": "Os_words",
+          "new": 0,
+          "old": -8,
+          "test": "main-candidate-gcc-pdp6-packed-volatile-grid-v188"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "metric": "Os_words",
+          "new": 5,
+          "old": -3,
+          "test": "main-candidate-gcc-pdp6-packed-volatile-grid-v188"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "metric": "Os_words",
+          "new": 0,
+          "old": -8,
+          "test": "main-candidate-gcc-pdp6-packed-volatile-grid-v188"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "metric": "Os_words",
+          "new": 5,
+          "old": -3,
+          "test": "main-candidate-gcc-pdp6-packed-volatile-grid-v188"
+        }
+      ],
+      "rank_counts": {
+        "O1_time": {
+          "better": 256
+        },
+        "O2_time": {
+          "better": 92,
+          "equal": 16,
+          "worse": 148
+        },
+        "Os_words": {
+          "better": 194,
+          "equal": 40,
+          "worse": 22
+        }
+      },
+      "reason": "Strict O2/Os rank regressions remain; no absolute size, timing or stack regression on the H matrix; no extra G or clean production qualification.",
+      "report": {
+        "path": "/home/theseus/tmp/gcc-phase-h-doloop-pressure-v919.rSiEa8/matrix-v922/report.json",
+        "sha256": "4caa2122752b78424e8c55691682ee528da3ebd3c92e1a9d81c953d4cae44a2c"
+      },
+      "smaller": 112,
+      "source_patch": {
+        "path": "/home/theseus/tmp/gcc-phase-h-doloop-pressure-v919.rSiEa8/source-v922.patch",
+        "sha256": "d7cb45ec6cc216630d3c02f0106055c4c91a3ed38fe50084d332138efc6961a0"
+      },
+      "stack_regressions": 0,
+      "sum_delta_words": -1536
+    },
+    "923": {
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-phase-h-doloop-pressure-v919.rSiEa8/compiler-v923/cc1",
+        "sha256": "a4c29e7472ebe73e83ec7fca1e5ee7013bc58d6665a8dbd8722a13cb2ab5494a"
+      },
+      "counts": {
+        "EXACT": 912,
+        "REUSED": 112
+      },
+      "faster": 112,
+      "focused": {
+        "path": "/home/theseus/tmp/gcc-phase-h-doloop-pressure-v919.rSiEa8/focused-v923/report.json",
+        "sha256": "92f8098a54cc9de7656826995e9e53229ba310e9663ccd5e9ae0b48cbe02285d"
+      },
+      "installed": false,
+      "kcc_o1_faster": 80,
+      "kcc_o1_smaller": 77,
+      "kcc_os_smaller": 80,
+      "measurement_script": {
+        "path": "/home/theseus/git/pdp10-testkit/tools/measure-gcc-pdp6-phase-h-doloop-pressure-v923.py",
+        "sha256": "49babced9b3fa39c504e52a484068490cb736e89421e369c27dbbff79ad36995"
+      },
+      "new_rank_deficits": [
+        {
+          "arch": "base",
+          "bits": 71,
+          "metric": "O2_time",
+          "new": 0,
+          "old": -221,
+          "test": "main-candidate-gcc-addressed-stack-parm-v60m"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "metric": "Os_words",
+          "new": 0,
+          "old": -51,
+          "test": "main-candidate-gcc-addressed-stack-parm-v60m"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "metric": "O2_time",
+          "new": 0,
+          "old": -221,
+          "test": "main-candidate-gcc-addressed-stack-parm-v60m"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "metric": "Os_words",
+          "new": 0,
+          "old": -51,
+          "test": "main-candidate-gcc-addressed-stack-parm-v60m"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "metric": "O2_time",
+          "new": 0,
+          "old": -221,
+          "test": "main-candidate-gcc-addressed-stack-parm-v60m"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "metric": "Os_words",
+          "new": 0,
+          "old": -51,
+          "test": "main-candidate-gcc-addressed-stack-parm-v60m"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "metric": "O2_time",
+          "new": 0,
+          "old": -221,
+          "test": "main-candidate-gcc-addressed-stack-parm-v60m"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "metric": "Os_words",
+          "new": 0,
+          "old": -51,
+          "test": "main-candidate-gcc-addressed-stack-parm-v60m"
+        },
+        {
+          "arch": "base",
+          "bits": 71,
+          "metric": "Os_words",
+          "new": 0,
+          "old": -8,
+          "test": "main-candidate-gcc-pdp6-packed-volatile-grid-v188"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 71,
+          "metric": "Os_words",
+          "new": 5,
+          "old": -3,
+          "test": "main-candidate-gcc-pdp6-packed-volatile-grid-v188"
+        },
+        {
+          "arch": "base",
+          "bits": 72,
+          "metric": "Os_words",
+          "new": 0,
+          "old": -8,
+          "test": "main-candidate-gcc-pdp6-packed-volatile-grid-v188"
+        },
+        {
+          "arch": "pdp6",
+          "bits": 72,
+          "metric": "Os_words",
+          "new": 5,
+          "old": -3,
+          "test": "main-candidate-gcc-pdp6-packed-volatile-grid-v188"
+        }
+      ],
+      "rank_counts": {
+        "O1_time": {
+          "better": 256
+        },
+        "O2_time": {
+          "better": 92,
+          "equal": 16,
+          "worse": 148
+        },
+        "Os_words": {
+          "better": 194,
+          "equal": 40,
+          "worse": 22
+        }
+      },
+      "reason": "Strict O2/Os rank regressions remain; no absolute size, timing or stack regression on the H matrix; no extra G or clean production qualification.",
+      "report": {
+        "path": "/home/theseus/tmp/gcc-phase-h-doloop-pressure-v919.rSiEa8/matrix-v923/report.json",
+        "sha256": "522ca350dc12a16c3f46806a7ed0309f3b7db28b34ee4632fdaccff09468335e"
+      },
+      "smaller": 112,
+      "source_patch": {
+        "path": "/home/theseus/tmp/gcc-phase-h-doloop-pressure-v919.rSiEa8/source-v923.patch",
+        "sha256": "58acb4dc011a08422f749360e217143fbf0c076cfd6ba0514fb50f57d292f30c"
+      },
+      "stack_regressions": 0,
+      "sum_delta_words": -1548
+    }
+  },
+  "forced_spill": {
+    "fixture": {
+      "path": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-doloop-spill-v919.c",
+      "sha256": "c833d5311cdf2aa3aa0ff8705a30f57415766e7746846c74606a84bb711809da"
+    },
+    "guest_report": {
+      "path": "/home/theseus/tmp/gcc-phase-h-doloop-pressure-v919.rSiEa8/boundary-v919/report.json",
+      "sha256": "3c7b4a11c2f74609676947cce0b9102ae01af04bfd71a1730637b6295f46aceb"
+    },
+    "guest_runs": 32,
+    "installed_spill_profiles": 4,
+    "negative_controls": [
+      {
+        "arch": "base",
+        "bits": 71,
+        "installed_assembly": {
+          "path": "/home/theseus/tmp/gcc-phase-h-doloop-pressure-v919.rSiEa8/boundary-v919/base-71-O2/test.s",
+          "sha256": "7304fc15fbd91760e72b644a5291d86fbe67bc1a56c6feba76ea18888c86f6ef"
+        },
+        "old_compile": {
+          "path": "/home/theseus/tmp/gcc-phase-h-doloop-pressure-v919.rSiEa8/control-v910-base-71.log",
+          "sha256": "d9fdba37c33ff10437bfee4e98ff8be24f2d9849ba1f05cbc8dc2562ffd482e1"
+        }
+      },
+      {
+        "arch": "base",
+        "bits": 72,
+        "installed_assembly": {
+          "path": "/home/theseus/tmp/gcc-phase-h-doloop-pressure-v919.rSiEa8/boundary-v919/base-72-O2/test.s",
+          "sha256": "c95724c90f4c93f362e23dc81c290b321df3c922ffc096e54fbc1900a085b240"
+        },
+        "old_compile": {
+          "path": "/home/theseus/tmp/gcc-phase-h-doloop-pressure-v919.rSiEa8/control-v910-base-72.log",
+          "sha256": "d9fdba37c33ff10437bfee4e98ff8be24f2d9849ba1f05cbc8dc2562ffd482e1"
+        }
+      },
+      {
+        "arch": "pdp6",
+        "bits": 71,
+        "installed_assembly": {
+          "path": "/home/theseus/tmp/gcc-phase-h-doloop-pressure-v919.rSiEa8/boundary-v919/pdp6-71-O2/test.s",
+          "sha256": "47f7b246eef9e4e30d46c0413825e1330f3945eb32c207ab10834cadcfb2f001"
+        },
+        "old_compile": {
+          "path": "/home/theseus/tmp/gcc-phase-h-doloop-pressure-v919.rSiEa8/control-v910-pdp6-71.log",
+          "sha256": "e7b8ebd7882992fe27f0561a4ab050cac6e65d79dcc206d42f0c8885fc84882f"
+        }
+      },
+      {
+        "arch": "pdp6",
+        "bits": 72,
+        "installed_assembly": {
+          "path": "/home/theseus/tmp/gcc-phase-h-doloop-pressure-v919.rSiEa8/boundary-v919/pdp6-72-O2/test.s",
+          "sha256": "f42306e63f6733256f2ffbd472dc3a1b020490234e55c64d1d16aedb0b8be211"
+        },
+        "old_compile": {
+          "path": "/home/theseus/tmp/gcc-phase-h-doloop-pressure-v919.rSiEa8/control-v910-pdp6-72.log",
+          "sha256": "e7b8ebd7882992fe27f0561a4ab050cac6e65d79dcc206d42f0c8885fc84882f"
+        }
+      }
+    ],
+    "old_compiler": {
+      "path": "/home/theseus/tmp/gcc-phase-h-doloop-pressure-v919.rSiEa8/compiler-v910/cc1",
+      "sha256": "9ebace00855f5e3efd5f0780a2367a7cb1032e8cb8288b996ddd7149a9ae902c"
+    },
+    "registered_pass": 8,
+    "registered_report": {
+      "path": "/home/theseus/tmp/gcc-phase-h-doloop-pressure-v919.rSiEa8/registered-v920/summary.txt",
+      "sha256": "5b4f184e463fa7f5fea16049c15eaabcca049876cee3474658f4b9d5be594a54"
+    }
+  },
+  "installed_compiler_sha256": "a0e77a02ea5d2daf16e1ad2c7b6772c7b30deb8d28c99a855042d1e3b44a06ae",
+  "installed_source_commit": "b5f6f77947d5df4eff5e74a2a8af6ee484c16b95",
+  "installed_unchanged": true,
+  "limitations": [
+    "The installed spill fix is independently qualified for base/PDP6 71/72, all four optimization levels.",
+    "V922/V923 candidates are not installed; rank policy is unchanged. No new CPU, clean production build, or extra-G qualification for candidates.",
+    "The V921 host compile failed due to a missing parameter in its K&R definition; corrected in V922."
+  ],
+  "parent": {
+    "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-DOLOOP-SPILL-20261210-V918.json",
+    "sha256": "62aa2f6ccc820a6604a46afa09cb74026a9a6cfa446403b43d48b9ca8cf08e13"
+  },
+  "schema": "gcc-pdp6-phase-h-doloop-pressure-v924"
+}

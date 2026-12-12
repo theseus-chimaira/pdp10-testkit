@@ -1,0 +1,92 @@
+{
+  "audit_sha256": "f4d8263cc652c39a3eceddddfd4246838130a48db475797671eda1e8fe6c5860",
+  "candidate_cc1_sha256": "493a3f0bdc3204467e1d594b302378c05093097e729749a7f9d3e57e5c95e468",
+  "candidate_source_sha256": {
+    "combine.c": "ed81bc5d47a883ee468889b36bb8feccc96bf75308f4b17311378fc159990442",
+    "expmed.c": "a4508dbc44dde4bce5e5d91dcb2fc7be15cdce6463179c1990fc58021a203a81",
+    "simplify-rtx.c": "0d5a2849ed3589010af841e8c92edaadb1edde78154b96e207f203960d8349ac"
+  },
+  "classification_changed": false,
+  "exact_previously_passing_images": 42,
+  "final_checks": 66144,
+  "final_counts": {
+    "PASS": 48
+  },
+  "final_model_runs": 96,
+  "full_qualification_complete": false,
+  "installed_unchanged": true,
+  "parent_sha256": "676b0d918fee9edfedb9ef4eb8243101574b251d8a0903b7a165674f13b429b9",
+  "patches": {
+    "combine": {
+      "path": "/home/theseus/tmp/gcc-phase-g-wide-coeff-v382.gA0kk4oU/combine-v382-private.patch",
+      "sha256": "4b83c22692076e46211c5e9004dbf8fec58a172e3a5d979f0c7ac8006bd66515"
+    },
+    "expmed": {
+      "path": "/home/theseus/tmp/gcc-phase-g-wide-coeff-v382.gA0kk4oU/expmed-v382-private.patch",
+      "sha256": "993d600542803ab4a71016c71efba2e30d14ddf1e39841c1141022a8e5608984"
+    },
+    "simplify-rtx": {
+      "path": "/home/theseus/tmp/gcc-phase-g-wide-coeff-v382.gA0kk4oU/simplify-rtx-v382-private.patch",
+      "sha256": "31746dd25cac9fd122f7eeded462951a0dfb30dc80fb1375d94802fed7f7e5c7"
+    }
+  },
+  "reports": {
+    "v374": {
+      "counts": {
+        "FAIL": 8,
+        "PASS": 24
+      },
+      "path": "/home/theseus/tmp/gcc-phase-g-div-precision-v373.00wytJDe/results-v374.json",
+      "sha256": "d3f9ddde912baff959f4295f53485025b5c09689802ab0f18c2a2f846c3ee396"
+    },
+    "v376": {
+      "counts": {
+        "FAIL": 7,
+        "PASS": 25
+      },
+      "path": "/home/theseus/tmp/gcc-phase-g-div-constant-v375.ciiRvABK/results-v376.json",
+      "sha256": "bfa1ea54823957ef3c10dd8eaae4614650e4a5c720ee892460e593023a50b33d"
+    },
+    "v378": {
+      "counts": {
+        "FAIL": 6,
+        "PASS": 26
+      },
+      "path": "/home/theseus/tmp/gcc-phase-g-wide-constant-v377-r2.v4Nm4vCI/results-v378.json",
+      "sha256": "043acfcbce9e728b6c600bb88e0b64f7c76426de0f4762c281b501359fc9a439"
+    },
+    "v380": {
+      "counts": {
+        "PASS": 32
+      },
+      "path": "/home/theseus/tmp/gcc-phase-g-wide-simplify-v380.C7kycSyz/results-v380.json",
+      "sha256": "83a12952abe230cbef6faeefba7150540a55c0c69f676912aa0149d57ece3c05"
+    },
+    "v381": {
+      "counts": {
+        "FAIL": 6,
+        "PASS": 10
+      },
+      "path": "/home/theseus/tmp/gcc-phase-g-wide-simplify-v380.C7kycSyz/results-v381.json",
+      "sha256": "19ba656f368990291e3a5a6a735e5b11db661c366369d073289f9a7e7bc6f53a"
+    },
+    "v382": {
+      "counts": {
+        "PASS": 16
+      },
+      "path": "/home/theseus/tmp/gcc-phase-g-wide-coeff-v382.gA0kk4oU/results-v382.json",
+      "sha256": "6a5b26a71c95bc2418ff92b5da12aa201f5f60babf0ba9503b188c1dc38e116d"
+    },
+    "v383": {
+      "counts": {
+        "PASS": 32
+      },
+      "path": "/home/theseus/tmp/gcc-phase-g-wide-coeff-v382.gA0kk4oU/results-v383.json",
+      "sha256": "fb24c5122544aa56a2ecbbf012abed079f392086bfcefc83698d19adb963c075"
+    }
+  },
+  "schema": "pdp6-gcc-phase-g-wide-arith-constant-v384",
+  "script_sha256": "63aefff6be15e8462f86bd864d0d7a5df5461d0bf8017536c36052902cbfa6b6",
+  "source_merged": false,
+  "work": "/home/theseus/tmp/gcc-phase-g-wide-coeff-v382.gA0kk4oU"
+}

@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""Rebind changed G462 programs to the existing V169 execution/link oracle."""
+import collections, concurrent.futures, json, os, re, runpy, sys
+from pathlib import Path
+w=Path(sys.argv[1]);root=Path.home()/'git/pdp10-testkit';p=Path.home()/'tmp';sys.path.insert(0,str(root/'tools'));V=runpy.run_path(str(root/'tools/measure-gcc-pdp6-phase-h-v588.py'));C=runpy.run_path(str(root/'tools/test-gcc-pdp6-runtime-compat-v169.py'));sha=V['sha'];L=C['L'];O=C['O'];prefix=Path(os.environ['PDP10_PREFIX']);b=prefix/'bin';lib=prefix/'lib/gcc-lib/pdp10-dec-none/3.2';das=p/'gcc-phase-h-no-fold-v992.tzld4N/das-v992';control=p/'gcc-phase-h-v589.yIKLP0/run';env=dict(os.environ,TMPDIR=os.environ.get('TMPDIR') or str(p))
+for k in ('GCC_EXEC_PREFIX','COMPILER_PATH','LIBRARY_PATH','SIMH_PDP6','DAS_SCRATCH','P10_AAP_INTERLEAVE_V1','P10PERF_AAP_V1','P10PERF_AAP_V2','P10PERF_AAP_V3'):env.pop(k,None)
+base=p/'gcc-packed-reconstruct-v1283.pwUNyV/extra-v1288/results.jsonl';trial=w/'extra-v1294/results.jsonl';a,brows=[{(x['domain'],x['cell']):x for x in map(json.loads,f.open())} for f in (base,trial)];assert len(a)==len(brows)==462 and set(a)==set(brows)
+work=w/'programs-v1299';work.mkdir();groups=collections.defaultdict(list);arcs={}
+for k in sorted(brows):groups[(k[0],k[1].rsplit('/',1)[0] if k[0]=='floating' else k[1])].append(k)
+jobs=[]
+for g,ks in groups.items():
+ if not any(a[k]['new_sha256']!=brows[k]['new_sha256'] for k in ks):continue
+ args=brows[ks[0]]['args'];bits=int(next(v[12:-3] for v in args if v.startswith('-mlong-long-')));arch=next(v[7:] for v in args if v.startswith('-march='));raw='raw72/' if bits==72 else '';names=(raw+'freestanding/libp10c-v2.a',('pdp6/' if arch=='pdp6' else '')+raw+'libgcc.a')
+ for name in names:
+  if name not in arcs:arcs[name]=O['archive'](lib/name)
+ jobs.append((g,ks,bits,arch,names))
+assert len(jobs)==174
+
+def task(j):
+ g,ks,bits,arch,names=j;d=work/g[0]/g[1];d.mkdir(parents=True);out=dict(domain=g[0],cell=g[1],status='FAIL',variants={})
+ try:
+  for tag,table in [('1286',a),('1292',brows)]:
+   z=d/tag;z.mkdir();roots=[control/'crt.dobj'];inputs=[]
+   for i,k in enumerate(ks):
+    s=Path(table[k]['assembly']);assert sha(s)==table[k]['new_sha256'];obj=z/('%d.dobj'%i);L['run']([das,*(['-B','-C'] if g[0].startswith('residual') else ['-c']),'-o',obj,s],z/('assemble-%d.log'%i),env);roots.append(obj);inputs.append(dict(assembly_sha256=sha(s),object_sha256=sha(obj)))
+   roots.append(control/'abort.dobj');image=z/'guest.dxr';mp=z/'guest.map';L['run']([b/'dlink','--integer-abi=%d'%bits,'-b','1000','-o',image,'-M',mp,*roots,*[lib/name for name in names]],z/'link.log',env);addr,link=C['replay'](roots,{name:arcs[name] for name in names},z,(),False);logs=C['execute'](b,z,image,addr,env,False);plog=z/'aap-profile.log';L['run']([b/'pdp6-aap-batch-v1',z/'batch-v169.txt'],plog,dict(env,P10PERF_AAP_V3='1'));txt=plog.read_text();stop=re.findall(r'^P10RUN_STOP_V1 HALT 000000 (\d+)$',txt,re.M);assert len(stop)==1;perf=V['parse_profile'](txt,int(stop[0]),[addr[t] for t in ('__test_exit','fail_id')]);assert all(t in txt.splitlines() for t in (z/'aap.log').read_text().splitlines());words=list(O['words'](image));out['variants'][tag]=dict(**perf,**link,logs=logs,inputs=inputs,profile_sha256=sha(plog),resident_words=(words[1]>>18)+(words[1]&0o777777))
+  old,new=[out['variants'][tag] for tag in ('1286','1292')];out.update(status='PASS',delta_words=new['resident_words']-old['resident_words'],delta_ticks=new['ticks']-old['ticks'],delta_stack=new['stack_peak']-old['stack_peak'])
+ except Exception as e:out['error']=repr(e)
+ print(g,out['status'],[out.get(k) for k in ('delta_words','delta_ticks','delta_stack')],out.get('error',''),flush=True);return out
+with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool, (work/'progress.jsonl').open('w') as f:
+ futures=[pool.submit(task,j) for j in jobs];done=[]
+ for t in concurrent.futures.as_completed(futures):r=t.result();done.append(r);f.write(json.dumps(r)+'\n');f.flush()
+report=dict(schema='gcc-range-programs-v1299',baseline=sha(base),candidate=sha(trial),rows=sorted(done,key=lambda x:(x['domain'],x['cell'])),counts=dict(collections.Counter(r['status'] for r in done)));(work/'report.json').write_text(json.dumps(report,indent=2,sort_keys=True)+'\n');print('RESULT',report['counts']);raise SystemExit(any(r['status']!='PASS' for r in done))

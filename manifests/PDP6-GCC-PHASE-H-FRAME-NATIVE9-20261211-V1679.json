@@ -1,0 +1,581 @@
+{
+  "candidate_cc1": {
+    "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/compiler-v1670/cc1",
+    "sha256": "93eace0c526729479d38bcb1327a76365950548da68a25d62f1ec85f9fa0401c"
+  },
+  "experiments": {
+    "1666": {
+      "compiler_sha256": "69e992fcc75668c37b51197c39a16559756ed8272e45e2a0328e3c46a742d38b",
+      "counts": {
+        "EXACT": 36,
+        "PASS": 24,
+        "REUSED": 56
+      },
+      "delta": [
+        -7990,
+        -2760962125,
+        -108
+      ],
+      "losses": [
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-pair-v195",
+          "delta": [
+            -74,
+            -53545473,
+            1
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+          "delta": [
+            -72,
+            -52491528,
+            1
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+          "delta": [
+            -241,
+            -41562709,
+            2
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-pair-v196",
+          "delta": [
+            -68,
+            -51492758,
+            2
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-pair-v195",
+          "delta": [
+            -74,
+            -53545473,
+            1
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+          "delta": [
+            -72,
+            -52491528,
+            1
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+          "delta": [
+            -241,
+            -41562709,
+            2
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-pair-v196",
+          "delta": [
+            -68,
+            -51492758,
+            2
+          ]
+        }
+      ],
+      "source_sha256": {
+        "gcc/basic-block.h": "2ecbefd261160ed76838cd5950ad59dd3873584d0d905ea6bd0e53cbe8414a21",
+        "gcc/bb-reorder.c": "88e31f83d1199d9b92ad3f0c40a131bd063ab1be18774f2fbf6d8a1c0b03490e",
+        "gcc/config/pdp10/pdp10-protos.h": "01e3fb6b55f62f0f9821b8eb2b1f0e198ce1c54ef9576d6c6747f43017199392",
+        "gcc/config/pdp10/pdp10.c": "f28731bb2a0a94ccecbe09b555daad4bf7f0fe49dc18545cd481fd763017d283",
+        "gcc/config/pdp10/pdp10.h": "4891cd30a387600504a81b23c117892eb57764e9c792f6eacae062bdbb1abb28",
+        "gcc/config/pdp10/pdp10.md": "b0c8435560788a362debb244e264bffa2593f1962790b65ddebe28b0b72cc71b",
+        "gcc/cse.c": "27451eb21620a6d90cb00c1e7337c3d00680d01988ecd887c96fd7aedcedd9cb",
+        "gcc/expr.c": "06a10809dca90caf797e1e0f9a96e7789b39b418001f4cfe9d5e0f2752b9098d",
+        "gcc/loop.c": "f79270d9abcd21f3d3a4f9aee4007dd17cf76a2e2c3920bd37a8e61ba8498bac",
+        "gcc/reload1.c": "7e47baa38dd9ff300f2b89f44d8e6e3cf53e96df5d13fc5a05af0a4013afd332",
+        "gcc/rtl.h": "90c410d70e8d23eebbdf0620fbf217bcd077708a5021074e9ebf617e2c496bef",
+        "gcc/toplev.c": "7cab9d43400651ef96e6009da929a3e01b21285e2df7a5f0c8fd48ce523cd32d"
+      }
+    },
+    "1668": {
+      "compiler_sha256": "c4065e9514d36b58351713f7ef7d8e70fe452b3cf4edc83a5a68f41d3f59cbe1",
+      "counts": {
+        "EXACT": 180,
+        "PASS": 48,
+        "REUSED": 28
+      },
+      "delta": [
+        -2816,
+        -811474684,
+        -14
+      ],
+      "losses": [],
+      "source_sha256": {
+        "gcc/basic-block.h": "2ecbefd261160ed76838cd5950ad59dd3873584d0d905ea6bd0e53cbe8414a21",
+        "gcc/bb-reorder.c": "88e31f83d1199d9b92ad3f0c40a131bd063ab1be18774f2fbf6d8a1c0b03490e",
+        "gcc/config/pdp10/pdp10-protos.h": "c19771d9a4a0151186ffda5962596adba5f7144dc24df40bd5ad0fda4d0c9ef9",
+        "gcc/config/pdp10/pdp10.c": "a92a54c57b789fd168b7da9004f14e182be490f0b294170a6c45dc1549f884b5",
+        "gcc/config/pdp10/pdp10.h": "e545513000ea791f73bdeea1d0cb43e4b688be90e49af6a7f02989d307d62107",
+        "gcc/config/pdp10/pdp10.md": "4930c74215c53938d45bd0eea10925412fa39f069bc17dd0b91026cc2fa37ce5",
+        "gcc/cse.c": "7eb7c223a890b4414817f755b2b8b57448e767662267d337f45cab0a8e6ba89d",
+        "gcc/expr.c": "06a10809dca90caf797e1e0f9a96e7789b39b418001f4cfe9d5e0f2752b9098d",
+        "gcc/loop.c": "915a72c61a35c86f0500c1c05dd6bde31b8bf06e008edf32ee02152cdd743ec6",
+        "gcc/reload1.c": "3090ca1d0d80a0a837203f431c88d0dc318086880037872b92d786fedcb5ba26",
+        "gcc/rtl.h": "90c410d70e8d23eebbdf0620fbf217bcd077708a5021074e9ebf617e2c496bef",
+        "gcc/toplev.c": "7cab9d43400651ef96e6009da929a3e01b21285e2df7a5f0c8fd48ce523cd32d"
+      }
+    },
+    "1670": {
+      "compiler_sha256": "93eace0c526729479d38bcb1327a76365950548da68a25d62f1ec85f9fa0401c",
+      "counts": {
+        "EXACT": 136,
+        "PASS": 56,
+        "REUSED": 64
+      },
+      "delta": [
+        -1690,
+        -699147382,
+        -14
+      ],
+      "losses": [],
+      "source_sha256": {
+        "gcc/basic-block.h": "2ecbefd261160ed76838cd5950ad59dd3873584d0d905ea6bd0e53cbe8414a21",
+        "gcc/bb-reorder.c": "88e31f83d1199d9b92ad3f0c40a131bd063ab1be18774f2fbf6d8a1c0b03490e",
+        "gcc/config/pdp10/pdp10-protos.h": "c19771d9a4a0151186ffda5962596adba5f7144dc24df40bd5ad0fda4d0c9ef9",
+        "gcc/config/pdp10/pdp10.c": "334d2fd4d6e30d70c5cc9a4a4d1b780995d0f39c6b7f82b122022d8db2e11308",
+        "gcc/config/pdp10/pdp10.h": "e545513000ea791f73bdeea1d0cb43e4b688be90e49af6a7f02989d307d62107",
+        "gcc/config/pdp10/pdp10.md": "0a88d930c2eb691e599d02112edf594abed5aea562478ce48d2c497e34b0c1a4",
+        "gcc/cse.c": "7eb7c223a890b4414817f755b2b8b57448e767662267d337f45cab0a8e6ba89d",
+        "gcc/expr.c": "06a10809dca90caf797e1e0f9a96e7789b39b418001f4cfe9d5e0f2752b9098d",
+        "gcc/loop.c": "915a72c61a35c86f0500c1c05dd6bde31b8bf06e008edf32ee02152cdd743ec6",
+        "gcc/reload1.c": "3090ca1d0d80a0a837203f431c88d0dc318086880037872b92d786fedcb5ba26",
+        "gcc/rtl.h": "90c410d70e8d23eebbdf0620fbf217bcd077708a5021074e9ebf617e2c496bef",
+        "gcc/toplev.c": "7cab9d43400651ef96e6009da929a3e01b21285e2df7a5f0c8fd48ce523cd32d"
+      }
+    }
+  },
+  "fixture": {
+    "path": "tests/semantic/regression/gcc-pdp6-frame-native9-v1675.c",
+    "sha256": "edf202e9917092c112d6df5ed0af20026f235e0691dfe49d436ea5a230f0f671"
+  },
+  "g": {
+    "asm_exact": 332,
+    "comment_only": 130,
+    "objects_exact_both_modes": 462
+  },
+  "h": {
+    "legacy-v1673": {
+      "absolute_losses": 0,
+      "changed": [
+        "main-candidate-71-base-O2-gcc-pdp6-frame-slots-v176a",
+        "main-candidate-71-base-O2-gcc-pdp6-packed-di-roots-v199",
+        "main-candidate-71-base-O2-gcc-pdp6-packed-element-address-v204",
+        "main-candidate-71-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+        "main-candidate-71-base-O2-gcc-pdp6-packed-param-pair-v196",
+        "main-candidate-71-base-O2-gcc-pdp6-packed-sf-param-v197",
+        "main-candidate-71-base-O2-gcc-pdp6-packed-wide-grid-v203",
+        "main-candidate-71-base-O2-gcc-pdp6-scalar-domain-v172",
+        "main-candidate-71-base-Os-gcc-pdp6-frame-slots-v176a",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-di-roots-v199",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-element-address-v204",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-pair-parameter-v204",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-param-pair-v196",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-sf-param-v197",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-wide-grid-v203",
+        "main-candidate-71-base-Os-gcc-pdp6-scalar-domain-v172",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-frame-slots-v176a",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-di-roots-v199",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-element-address-v204",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-parameter-v204",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-param-pair-v196",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-wide-grid-v203",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-scalar-domain-v172",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-frame-slots-v176a",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-di-roots-v199",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-element-address-v204",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-pair-parameter-v204",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-param-pair-v196",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-sf-param-v197",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-wide-grid-v203",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-scalar-domain-v172",
+        "main-candidate-72-base-O2-gcc-pdp6-frame-slots-v176a",
+        "main-candidate-72-base-O2-gcc-pdp6-packed-di-roots-v199",
+        "main-candidate-72-base-O2-gcc-pdp6-packed-element-address-v204",
+        "main-candidate-72-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+        "main-candidate-72-base-O2-gcc-pdp6-packed-param-pair-v196",
+        "main-candidate-72-base-O2-gcc-pdp6-packed-sf-param-v197",
+        "main-candidate-72-base-O2-gcc-pdp6-packed-wide-grid-v203",
+        "main-candidate-72-base-O2-gcc-pdp6-scalar-domain-v172",
+        "main-candidate-72-base-Os-gcc-pdp6-frame-slots-v176a",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-di-roots-v199",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-element-address-v204",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-pair-parameter-v204",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-param-pair-v196",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-sf-param-v197",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-wide-grid-v203",
+        "main-candidate-72-base-Os-gcc-pdp6-scalar-domain-v172",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-frame-slots-v176a",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-di-roots-v199",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-element-address-v204",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-parameter-v204",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-param-pair-v196",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-wide-grid-v203",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-scalar-domain-v172",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-frame-slots-v176a",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-di-roots-v199",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-element-address-v204",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-pair-parameter-v204",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-param-pair-v196",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-sf-param-v197",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-wide-grid-v203",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-scalar-domain-v172",
+        "sc-root-parameter-71-base-O2",
+        "sc-root-parameter-71-base-Os",
+        "sc-root-parameter-71-pdp6-O2",
+        "sc-root-parameter-71-pdp6-Os",
+        "sc-root-parameter-72-base-O2",
+        "sc-root-parameter-72-base-Os",
+        "sc-root-parameter-72-pdp6-O2",
+        "sc-root-parameter-72-pdp6-Os"
+      ],
+      "counts": {
+        "EXACT": 788,
+        "PASS": 72,
+        "REUSED": 164
+      },
+      "cumulative": [
+        -6712,
+        -2006888168,
+        -32
+      ],
+      "delta": [
+        -4506,
+        -1514385216,
+        -28
+      ]
+    },
+    "matrix-v1672": {
+      "absolute_losses": 0,
+      "changed": [
+        "main-candidate-71-base-O2-gcc-pdp6-frame-slots-v176a",
+        "main-candidate-71-base-O2-gcc-pdp6-packed-di-roots-v199",
+        "main-candidate-71-base-O2-gcc-pdp6-packed-element-address-v204",
+        "main-candidate-71-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+        "main-candidate-71-base-O2-gcc-pdp6-packed-param-pair-v196",
+        "main-candidate-71-base-O2-gcc-pdp6-packed-sf-param-v197",
+        "main-candidate-71-base-O2-gcc-pdp6-packed-wide-grid-v203",
+        "main-candidate-71-base-O2-gcc-pdp6-scalar-domain-v172",
+        "main-candidate-71-base-Os-gcc-pdp6-frame-slots-v176a",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-di-roots-v199",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-element-address-v204",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-pair-parameter-v204",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-param-pair-v196",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-sf-param-v197",
+        "main-candidate-71-base-Os-gcc-pdp6-packed-wide-grid-v203",
+        "main-candidate-71-base-Os-gcc-pdp6-scalar-domain-v172",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-frame-slots-v176a",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-di-roots-v199",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-element-address-v204",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-parameter-v204",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-param-pair-v196",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-packed-wide-grid-v203",
+        "main-candidate-71-pdp6-O2-gcc-pdp6-scalar-domain-v172",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-frame-slots-v176a",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-di-roots-v199",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-element-address-v204",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-pair-parameter-v204",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-param-pair-v196",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-sf-param-v197",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-wide-grid-v203",
+        "main-candidate-71-pdp6-Os-gcc-pdp6-scalar-domain-v172",
+        "main-candidate-72-base-O2-gcc-pdp6-frame-slots-v176a",
+        "main-candidate-72-base-O2-gcc-pdp6-packed-di-roots-v199",
+        "main-candidate-72-base-O2-gcc-pdp6-packed-element-address-v204",
+        "main-candidate-72-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+        "main-candidate-72-base-O2-gcc-pdp6-packed-param-pair-v196",
+        "main-candidate-72-base-O2-gcc-pdp6-packed-sf-param-v197",
+        "main-candidate-72-base-O2-gcc-pdp6-packed-wide-grid-v203",
+        "main-candidate-72-base-O2-gcc-pdp6-scalar-domain-v172",
+        "main-candidate-72-base-Os-gcc-pdp6-frame-slots-v176a",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-di-roots-v199",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-element-address-v204",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-pair-parameter-v204",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-param-pair-v196",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-sf-param-v197",
+        "main-candidate-72-base-Os-gcc-pdp6-packed-wide-grid-v203",
+        "main-candidate-72-base-Os-gcc-pdp6-scalar-domain-v172",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-frame-slots-v176a",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-di-roots-v199",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-element-address-v204",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-parameter-v204",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-param-pair-v196",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-packed-wide-grid-v203",
+        "main-candidate-72-pdp6-O2-gcc-pdp6-scalar-domain-v172",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-frame-slots-v176a",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-di-roots-v199",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-element-address-v204",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-pair-parameter-v204",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-param-pair-v196",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-sf-param-v197",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-wide-grid-v203",
+        "main-candidate-72-pdp6-Os-gcc-pdp6-scalar-domain-v172",
+        "sc-root-parameter-71-base-O2",
+        "sc-root-parameter-71-base-Os",
+        "sc-root-parameter-71-pdp6-O2",
+        "sc-root-parameter-71-pdp6-Os",
+        "sc-root-parameter-72-base-O2",
+        "sc-root-parameter-72-base-Os",
+        "sc-root-parameter-72-pdp6-O2",
+        "sc-root-parameter-72-pdp6-Os"
+      ],
+      "counts": {
+        "EXACT": 788,
+        "REUSED": 236
+      },
+      "cumulative": [
+        -6712,
+        -2003116818,
+        -32
+      ],
+      "delta": [
+        -4506,
+        -1510622066,
+        -28
+      ]
+    }
+  },
+  "limits": [
+    "No promotion or clean release.",
+    "V1666 broad branch rejected for eight individual stack increases.",
+    "Four relative Os rank losses: native PDP6 DI roots +13 words, element address +8 words in each ABI. Os itself improves absolutely.",
+    "No new ordered physical transaction measurement; additional immutable selector table reads.",
+    "Frame fixture does not test one-past formation or synthetic extreme indices.",
+    "No general GIV, CSE scratch replacement, or reload rematerialization included in V1670.",
+    "Initial evidence-script name filter failed on eight SC root cells; corrected using V591 variant map."
+  ],
+  "oracle": {
+    "runs": 32,
+    "scope": "Defined local and by-value parameter object indices -4..19, all four native9 slots, raw pointer and guarded byte access across calls, source object unchanged; 9 frame sequences in every candidate assembly, no one-past probe"
+  },
+  "parent_manifest_sha256": "f5a6fd71410ff34d0821571c973a1ae6608309808576dc84b8527329fee0c771",
+  "patches": {
+    "consolidated-v1670.patch": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/consolidated-v1670.patch",
+      "sha256": "dad3f5239854acebad872dc4cccb04ef273056591ae792cca5e093a44ba0a47c"
+    },
+    "frame-native9-v1670.patch": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/frame-native9-v1670.patch",
+      "sha256": "97e4d9a2fa3af3e81e634b593553d66556cea11fbd5b0418b3c20e550c94d810"
+    }
+  },
+  "production_manifest_sha256": "ab2ae469bedfffb22c1576e8fa4b02005df228a7151377613a360bb2628eac92",
+  "rank": {
+    "kcc_equal": 30,
+    "kcc_shorter": 0,
+    "kcc_total": 814,
+    "o1_strict": 0,
+    "o2_actual": 154,
+    "o2_gap_legacy": 4343577815,
+    "o2_gap_nofold": 4342397282,
+    "o2_strict": 166,
+    "os_actual": 4,
+    "os_losses": [
+      [
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-di-roots-v199",
+        13,
+        {
+          "O0": 2538,
+          "O1": 1807,
+          "O2": 1660,
+          "Os": 1673
+        }
+      ],
+      [
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-di-roots-v199",
+        13,
+        {
+          "O0": 2535,
+          "O1": 1796,
+          "O2": 1648,
+          "Os": 1661
+        }
+      ],
+      [
+        "main-candidate-71-pdp6-Os-gcc-pdp6-packed-element-address-v204",
+        8,
+        {
+          "O0": 2226,
+          "O1": 1580,
+          "O2": 1473,
+          "Os": 1481
+        }
+      ],
+      [
+        "main-candidate-72-pdp6-Os-gcc-pdp6-packed-element-address-v204",
+        8,
+        {
+          "O0": 2226,
+          "O1": 1580,
+          "O2": 1473,
+          "Os": 1481
+        }
+      ]
+    ],
+    "os_strict": 32
+  },
+  "reports": {
+    "command-v1667.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/command-v1667.json",
+      "sha256": "ec3d8629436faa1581a16f77380ec4223953978ed3dd89e95c08664fdc102533"
+    },
+    "command-v1669.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/command-v1669.json",
+      "sha256": "0dd0de1788259668cb60a44efff9b52a1a73ac37aeb6ce0e0c4135a5940f1bba"
+    },
+    "command-v1671.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/command-v1671.json",
+      "sha256": "3a1a71350b9298b15dc779cdaaa9758e501b44a737705e76c235290034e87d5d"
+    },
+    "command-v1672.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/command-v1672.json",
+      "sha256": "c10794ed952f9cd957c0abe2bc3b41679c3c29b051436df622be2a27e8416a93"
+    },
+    "command-v1673.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/command-v1673.json",
+      "sha256": "2b9a72d97c6964c5898e61bbd358aae660a25c4c8d2e3d77f973490494ff6b1d"
+    },
+    "extra-legacy-v1676/report.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/extra-legacy-v1676/report.json",
+      "sha256": "6c2c603ba43b3ffcc2ede1dadb28a2d0d94a5accad8a9a5ae2932d6a1e8fe072"
+    },
+    "extra-v1674/results.jsonl": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/extra-v1674/results.jsonl",
+      "sha256": "1a22d6e3b082e7983cba2c4093bee643f8deef9a6cb86104d1ba1c1d9c26a632"
+    },
+    "focused-v1667/report.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/focused-v1667/report.json",
+      "sha256": "03097c68fbe42427a6e50fd159fecc54b0d44b5eb51f809e06ea082a32031821"
+    },
+    "frame-native9-v1675/report.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/frame-native9-v1675/report.json",
+      "sha256": "b60a30ddb1a7bd1d589494fb5ea35d68e2242d62632132a4dc56370b3d6ded40"
+    },
+    "frame-rematerialization-v1664.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/frame-rematerialization-v1664.json",
+      "sha256": "7a9aeaef529f1a3e001004fe14ae0693d358a7f7f9dea69854c93398289c6c1f"
+    },
+    "inventory-v1678.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/inventory-v1678.json",
+      "sha256": "23e1c55283a68f64fb423074011ee6416261c66477f8c0cf92cdcee329f87f6c"
+    },
+    "legacy-v1673/report.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/legacy-v1673/report.json",
+      "sha256": "f484866baccb4fd6fa6f3356c816a8c9a3c17a224e47b96279cf4f5092edb67a"
+    },
+    "matrix-v1672/report.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/matrix-v1672/report.json",
+      "sha256": "79b093569bd1f1e57f577900081ef31963b8e4eba1dc56d31528a0991bdd95b4"
+    },
+    "o2-v1669/report.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/o2-v1669/report.json",
+      "sha256": "07229934404de28acb368c086eb2523a8be79dfcb71e49085d883e7d05565513"
+    },
+    "os-v1671/report.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/os-v1671/report.json",
+      "sha256": "d3f38c90494ba5f3b205cd6b738120f25da8a763ebe5e3a690e4e9302f2dae35"
+    },
+    "ranks-v1677-legacy-v1673.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/ranks-v1677-legacy-v1673.json",
+      "sha256": "3882a8b113373b13142ab4b8b4fcfd4ba5447a913868ab2acc574b5dc55c6324"
+    },
+    "ranks-v1677-matrix-v1672.json": {
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/ranks-v1677-matrix-v1672.json",
+      "sha256": "ebd4a94acaaab83dce8b7165d0ff8a9259c0b7c304a669e6fdb2cb3fe9c69d7e"
+    }
+  },
+  "schema": "gcc-phase-h-frame-native9-v1679",
+  "scripts": {
+    "tools/audit-g-legacy-v1676.py": "942dafa0d94d88af2a11d31120558d1b04874dc302f0644015db89ba763b9ed6",
+    "tools/audit-kcc-asm-v1678.py": "0d84b8ce47eb485c2a2a0f48af2424b82eb3244ddef3782bb172a23e1cfebc75",
+    "tools/replay-frame-native9-v1675.py": "5b144958de907c32ad09a1518c634a9e90d5818b28c55ead23ac10eb18169e43"
+  },
+  "source_files": {
+    "gcc/basic-block.h": {
+      "parent_sha256": "2ecbefd261160ed76838cd5950ad59dd3873584d0d905ea6bd0e53cbe8414a21",
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/basic-block.h.v1670",
+      "production_sha256": "f7281f1c1f5ef6c800410a696b9702bebb6f082883949e35d16ec420dc15c514",
+      "sha256": "2ecbefd261160ed76838cd5950ad59dd3873584d0d905ea6bd0e53cbe8414a21"
+    },
+    "gcc/bb-reorder.c": {
+      "parent_sha256": "88e31f83d1199d9b92ad3f0c40a131bd063ab1be18774f2fbf6d8a1c0b03490e",
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/bb-reorder.c.v1670",
+      "production_sha256": "33a71baf032e0564efa71822ebfdd62b1bbe231abbb97a0775dda7bf27fb6e6f",
+      "sha256": "88e31f83d1199d9b92ad3f0c40a131bd063ab1be18774f2fbf6d8a1c0b03490e"
+    },
+    "gcc/config/pdp10/pdp10-protos.h": {
+      "parent_sha256": "c19771d9a4a0151186ffda5962596adba5f7144dc24df40bd5ad0fda4d0c9ef9",
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/pdp10-protos.h.v1670",
+      "production_sha256": "f08ec8ec1df55d807332f6dfad9655e9ff799bb82e52a154f81501f138549782",
+      "sha256": "c19771d9a4a0151186ffda5962596adba5f7144dc24df40bd5ad0fda4d0c9ef9"
+    },
+    "gcc/config/pdp10/pdp10.c": {
+      "parent_sha256": "82d02764f9eb8fd34ea256f2d59532978ee9a1cf5bc279331a5f2fd74cf8c33c",
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/pdp10.c.v1670",
+      "production_sha256": "1a698f11d25701ff450cfd68b5d36aa6dfd3339238d4577ec9d867d5630b0e26",
+      "sha256": "334d2fd4d6e30d70c5cc9a4a4d1b780995d0f39c6b7f82b122022d8db2e11308"
+    },
+    "gcc/config/pdp10/pdp10.h": {
+      "parent_sha256": "e545513000ea791f73bdeea1d0cb43e4b688be90e49af6a7f02989d307d62107",
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/pdp10.h.v1670",
+      "production_sha256": "65d249580cff27171505ff7ab2dcad2bac483f7bda24932830d24bb2aacd16a3",
+      "sha256": "e545513000ea791f73bdeea1d0cb43e4b688be90e49af6a7f02989d307d62107"
+    },
+    "gcc/config/pdp10/pdp10.md": {
+      "parent_sha256": "66f3a9b2a46581b3d8c30a6e183c9d1354c407a9ce3ad07685488fa72245fb7c",
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/pdp10.md.v1670",
+      "production_sha256": "21a216dc6fbc93b1339d1ac8b5c10325a4bb6050f88173d9aea1232c4965e2fb",
+      "sha256": "0a88d930c2eb691e599d02112edf594abed5aea562478ce48d2c497e34b0c1a4"
+    },
+    "gcc/cse.c": {
+      "parent_sha256": "7eb7c223a890b4414817f755b2b8b57448e767662267d337f45cab0a8e6ba89d",
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/cse.c.v1670",
+      "production_sha256": "8cbd0c1953e0534ca58b631620e3458da42af009d9b0ac5b44da89ab84cb3fb8",
+      "sha256": "7eb7c223a890b4414817f755b2b8b57448e767662267d337f45cab0a8e6ba89d"
+    },
+    "gcc/expr.c": {
+      "parent_sha256": "06a10809dca90caf797e1e0f9a96e7789b39b418001f4cfe9d5e0f2752b9098d",
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/expr.c.v1670",
+      "production_sha256": "0463e38877947a457c81eb737792a2c27400ade4f39be00921c104d15ad3fb5d",
+      "sha256": "06a10809dca90caf797e1e0f9a96e7789b39b418001f4cfe9d5e0f2752b9098d"
+    },
+    "gcc/loop.c": {
+      "parent_sha256": "915a72c61a35c86f0500c1c05dd6bde31b8bf06e008edf32ee02152cdd743ec6",
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/loop.c.v1670",
+      "production_sha256": "915a72c61a35c86f0500c1c05dd6bde31b8bf06e008edf32ee02152cdd743ec6",
+      "sha256": "915a72c61a35c86f0500c1c05dd6bde31b8bf06e008edf32ee02152cdd743ec6"
+    },
+    "gcc/reload1.c": {
+      "parent_sha256": "3090ca1d0d80a0a837203f431c88d0dc318086880037872b92d786fedcb5ba26",
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/reload1.c.v1670",
+      "production_sha256": "3090ca1d0d80a0a837203f431c88d0dc318086880037872b92d786fedcb5ba26",
+      "sha256": "3090ca1d0d80a0a837203f431c88d0dc318086880037872b92d786fedcb5ba26"
+    },
+    "gcc/rtl.h": {
+      "parent_sha256": "90c410d70e8d23eebbdf0620fbf217bcd077708a5021074e9ebf617e2c496bef",
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/rtl.h.v1670",
+      "production_sha256": "717101ac4681a7622d620faf1ae7aacc42c8743fa6aa4f1605596354bb872134",
+      "sha256": "90c410d70e8d23eebbdf0620fbf217bcd077708a5021074e9ebf617e2c496bef"
+    },
+    "gcc/toplev.c": {
+      "parent_sha256": "7cab9d43400651ef96e6009da929a3e01b21285e2df7a5f0c8fd48ce523cd32d",
+      "path": "/home/theseus/tmp/gcc-o2-selector-v1621.ShJPiSoY/toplev.c.v1670",
+      "production_sha256": "9773edc03b39dcf82575861ad2037ec462f7783f8966a2a5ae0a2a4df8b0929d",
+      "sha256": "7cab9d43400651ef96e6009da929a3e01b21285e2df7a5f0c8fd48ce523cd32d"
+    }
+  },
+  "status": "H/G absolute gates passed; private candidate; relative Os rank and ordered access verification pending"
+}

@@ -1,0 +1,639 @@
+{
+  "assembler": {
+    "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/das-v985",
+    "sha256": "3dad6b08cb539528d8b620d9eeb6b3c6e0360aa6e2eb5877f97164fa24730d87"
+  },
+  "assembler_optimization": false,
+  "baseline": {
+    "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/baseline-v985/report.json",
+    "sha256": "a65d29ac7e37a449b7e84f948c2119ca80057f23af3195222450409fb8c6c763"
+  },
+  "baseline_extra_words": 1690,
+  "baseline_larger": 364,
+  "baseline_level_stats": {
+    "O0": {
+      "changed": 224,
+      "extra_ticks": 79034333,
+      "extra_words": 1239,
+      "larger": 190,
+      "slower": 223
+    },
+    "O1": {
+      "changed": 134,
+      "extra_ticks": 68622577,
+      "extra_words": 229,
+      "larger": 72,
+      "slower": 134
+    },
+    "O2": {
+      "changed": 114,
+      "extra_ticks": 38502790,
+      "extra_words": 117,
+      "larger": 50,
+      "slower": 114
+    },
+    "Os": {
+      "changed": 112,
+      "extra_ticks": 29679037,
+      "extra_words": 105,
+      "larger": 52,
+      "slower": 112
+    }
+  },
+  "baseline_ranks": {
+    "better": [],
+    "counts": {
+      "O1_time": {
+        "better": 256
+      },
+      "O2_time": {
+        "better": 98,
+        "equal": 12,
+        "worse": 146
+      },
+      "Os_words": {
+        "better": 208,
+        "equal": 30,
+        "worse": 18
+      }
+    },
+    "worse": []
+  },
+  "baseline_slower": 583,
+  "baseline_stack_changed": 0,
+  "date": "2026-12-10",
+  "focused_control_v988": {
+    "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/control-v988.json",
+    "sha256": "f5a1e400da2159808686801caf20bc6db1f334c2cec4ab0ec2b020ec1a308e20"
+  },
+  "installed_compiler_sha256": "28d140aa2dc31ca4be15a69cc1a7c4abe1c4915752b0996639436687ed2803f4",
+  "installed_source_commit": "d959effe9b51967822b41dd5981340a3caa67d2c",
+  "installed_unchanged": true,
+  "limitations": [
+    "V985 uses the existing host DAS without -F; fixed installed runtime/startup objects remain unchanged. No modification to DAS source or installed executable. Actual optimizer-free DAS rebuild and runtime/KCC requalification are still open.",
+    "V981/V982 optimized-DAS full matrices deliberately stopped after 439/372 cells; each contains two stack regressions.",
+    "V989 failed 16 focused cells in operand cost with generic conditional RTL. V990 models the native test/toggle as one target UNSPEC, with two-instruction cost and length.",
+    "V990 192 focused cells have no absolute regression but six O2 rank losses versus faster Os. No full candidate matrix, additional G qualification, production build or install. Existing rank policy unchanged."
+  ],
+  "parent": {
+    "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-SHORT-FOLDS-20261210-V979.json",
+    "sha256": "81cbc2d5a2eeb0586cd75ad4c1e221c283a7b2b99f22b8523c48494be5bd1beb"
+  },
+  "schema": "gcc-pdp6-phase-h-no-das-fold-transition-v991",
+  "scripts": {
+    "measure-gcc-pdp6-phase-h-no-das-fold-baseline-v985.py": {
+      "path": "/home/theseus/git/pdp10-testkit/tools/measure-gcc-pdp6-phase-h-no-das-fold-baseline-v985.py",
+      "sha256": "4faaf7ec53b498813777756ac4821814f6134947d4a8aecd8f6dfe942df18972"
+    },
+    "measure-gcc-pdp6-phase-h-short-ea-no-das-fold-focused-v988.py": {
+      "path": "/home/theseus/git/pdp10-testkit/tools/measure-gcc-pdp6-phase-h-short-ea-no-das-fold-focused-v988.py",
+      "sha256": "0622713d92ea9ddf45245cb88690c50e5d60a0a923067b94f5531607767ca6c1"
+    },
+    "measure-gcc-pdp6-phase-h-short-ea-no-das-fold-v987.py": {
+      "path": "/home/theseus/git/pdp10-testkit/tools/measure-gcc-pdp6-phase-h-short-ea-no-das-fold-v987.py",
+      "sha256": "74ebef996c5998c5e7e4090667e82a71f332ca1483e749fbeca2fc8cfdc0c433"
+    },
+    "measure-gcc-pdp6-phase-h-short-ea-no-das-fold-v989.py": {
+      "path": "/home/theseus/git/pdp10-testkit/tools/measure-gcc-pdp6-phase-h-short-ea-no-das-fold-v989.py",
+      "sha256": "a30cedc9ad90d488a28667a540f411445d4c3584bd7ce4468c2c42193cd89810"
+    },
+    "measure-gcc-pdp6-phase-h-short-ea-no-das-fold-v990.py": {
+      "path": "/home/theseus/git/pdp10-testkit/tools/measure-gcc-pdp6-phase-h-short-ea-no-das-fold-v990.py",
+      "sha256": "c852930eea7539fbad068977ba0f23caed2bb930bc7578e6083f8558a606e700"
+    }
+  },
+  "trials": {
+    "980": {
+      "assembler_optimization": true,
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/compiler-v980/cc1",
+        "sha256": "804a09af752690c1c6e7c60692dd55fdf1c3d3c27394269e584f659062d223af"
+      },
+      "focused": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/focused-v980/report.json",
+        "sha256": "2b364f619e80ee8df9d3ea3d62cf67ea979a3bf7a9c013383bedb025ad3c5d18"
+      },
+      "focused_stats": {
+        "absolute_regressions": [],
+        "cells": 192,
+        "counts": {
+          "EXACT": 192
+        },
+        "failed_cells": [],
+        "faster": 0,
+        "lower_stack": 0,
+        "smaller": 0,
+        "sum_delta_words": 0
+      },
+      "installed": false,
+      "source_patch": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/source-v980.patch",
+        "sha256": "009d105376857bc88b81382ca86bc2f0c515e2c36381d096764b37e2a4e31e75"
+      }
+    },
+    "981": {
+      "aborted_matrix": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/matrix-v981/progress.jsonl",
+        "sha256": "867f57e6789b2e75b8db2ef9d8340dc13b3c482d5499ee460355e9418c3cab05"
+      },
+      "aborted_reason": "Superseded by no-F baseline after user requested DAS optimizer removal.",
+      "aborted_stats": {
+        "absolute_regressions": [
+          {
+            "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-packed-di-roots-v199",
+            "delta_stack": 1,
+            "delta_ticks": -2154385,
+            "delta_words": -62
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O1-gcc-pdp6-packed-di-roots-v199",
+            "delta_stack": 1,
+            "delta_ticks": -2153540,
+            "delta_words": -62
+          }
+        ],
+        "cells": 439,
+        "counts": {
+          "EXACT": 365,
+          "PASS": 58,
+          "REUSED": 16
+        },
+        "failed_cells": [],
+        "faster": 74,
+        "lower_stack": 7,
+        "smaller": 74,
+        "sum_delta_words": -2414
+      },
+      "assembler_optimization": true,
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/compiler-v981/cc1",
+        "sha256": "286550eaafde64d2e7f5603dfc2cab4d52d2eb1a7d9fc636e27016a2983f9656"
+      },
+      "focused": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/focused-v981/report.json",
+        "sha256": "e19e10aaa6a3c31c5f4713fd77a5b3250f0b5350b727a8ea3fcc7a1b57317691"
+      },
+      "focused_stats": {
+        "absolute_regressions": [],
+        "cells": 192,
+        "counts": {
+          "EXACT": 152,
+          "PASS": 40
+        },
+        "failed_cells": [],
+        "faster": 40,
+        "lower_stack": 4,
+        "smaller": 40,
+        "sum_delta_words": -1672
+      },
+      "installed": false,
+      "source_patch": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/source-v981.patch",
+        "sha256": "51aefc3fe91642b5f15c0204dbadfa8251f4e5530e4d664be47f43eedfae1e70"
+      }
+    },
+    "982": {
+      "aborted_matrix": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/matrix-v982/progress.jsonl",
+        "sha256": "1ab2772b57642735af23cabb774ece0016e6fdee0e1e7a6400d49ff5c23c4fe9"
+      },
+      "aborted_reason": "Superseded by no-F baseline after user requested DAS optimizer removal.",
+      "aborted_stats": {
+        "absolute_regressions": [
+          {
+            "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-packed-mixed-pair-v195",
+            "delta_stack": 1,
+            "delta_ticks": -15267408,
+            "delta_words": -29
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O1-gcc-pdp6-packed-mixed-pair-v195",
+            "delta_stack": 1,
+            "delta_ticks": -15267408,
+            "delta_words": -29
+          }
+        ],
+        "cells": 372,
+        "counts": {
+          "EXACT": 278,
+          "PASS": 70,
+          "REUSED": 24
+        },
+        "failed_cells": [],
+        "faster": 94,
+        "lower_stack": 20,
+        "smaller": 90,
+        "sum_delta_words": -2741
+      },
+      "assembler_optimization": true,
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/compiler-v982/cc1",
+        "sha256": "0e0b6b406b785d92c602195d447f60af6bd0dee4a38c9f5690dd701f7f025dac"
+      },
+      "focused": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/focused-v982/report.json",
+        "sha256": "eeb72815e57e7718f732dd76e0192d7e12014d3e58bbe351140990ac008340d8"
+      },
+      "focused_stats": {
+        "absolute_regressions": [],
+        "cells": 192,
+        "counts": {
+          "EXACT": 132,
+          "PASS": 60
+        },
+        "failed_cells": [],
+        "faster": 60,
+        "lower_stack": 14,
+        "smaller": 52,
+        "sum_delta_words": -1872
+      },
+      "installed": false,
+      "source_patch": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/source-v982.patch",
+        "sha256": "21a7e67672a4143c2175eb9afa491a5266fa96edbe0c3e2b8b585fa51acd7b38"
+      }
+    },
+    "983": {
+      "assembler_optimization": true,
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/compiler-v983/cc1",
+        "sha256": "26980a4cfebf6e5a0dee2a55c4558326f5b16a83cee45b3b3d50ea20cc576b7f"
+      },
+      "focused": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/focused-v983/report.json",
+        "sha256": "169f70a5bde8de7f5f8ada8e8deb54554cb8bbd37f982c649fc964d3c15b4fc6"
+      },
+      "focused_stats": {
+        "absolute_regressions": [],
+        "cells": 192,
+        "counts": {
+          "EXACT": 132,
+          "PASS": 60
+        },
+        "failed_cells": [],
+        "faster": 60,
+        "lower_stack": 14,
+        "smaller": 52,
+        "sum_delta_words": -1872
+      },
+      "installed": false,
+      "source_patch": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/source-v983.patch",
+        "sha256": "45532f6b7c67f93494466706b66984ccc3b7b62e67405716c0f6a32fe96fd9b8"
+      }
+    },
+    "984": {
+      "assembler_optimization": true,
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/compiler-v984/cc1",
+        "sha256": "2b54e80af8fbf9544549cc0d4c1f69c42425775efa05c6a2075a090af57743dd"
+      },
+      "focused": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/focused-v984/report.json",
+        "sha256": "8c56ae3b475800b0660e85872b0e80dfa0722d52397771f108d60ff3b2cb882a"
+      },
+      "focused_stats": {
+        "absolute_regressions": [
+          {
+            "cell": "main-candidate-71-base-O2-gcc-packed-record-byte-position-v48d",
+            "delta_stack": 1,
+            "delta_ticks": -654838,
+            "delta_words": -22
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-packed-record-byte-position-v48d",
+            "delta_stack": 1,
+            "delta_ticks": -654838,
+            "delta_words": -22
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-packed-record-byte-position-v48d",
+            "delta_stack": 1,
+            "delta_ticks": -654838,
+            "delta_words": -22
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-packed-record-byte-position-v48d",
+            "delta_stack": 1,
+            "delta_ticks": -654838,
+            "delta_words": -22
+          }
+        ],
+        "cells": 192,
+        "counts": {
+          "EXACT": 132,
+          "PASS": 60
+        },
+        "failed_cells": [],
+        "faster": 60,
+        "lower_stack": 10,
+        "smaller": 52,
+        "sum_delta_words": -2042
+      },
+      "installed": false,
+      "source_patch": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/source-v984.patch",
+        "sha256": "faaf54453d897f1ca4c2712b74b10b3bb3e3ca5874e811af45e3a5f63e3febc6"
+      }
+    },
+    "986": {
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/compiler-v986/cc1",
+        "sha256": "5cafdf544526b74a0f61debdafd60cb8ab69fe6f6358dc6903f6ae685a2d49cc"
+      },
+      "installed": false,
+      "source_patch": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/source-v986.patch",
+        "sha256": "4c4c30195635e0e9c14409cd1c1c941c9934fffbaa51f0fb3543a1f1452b4fbd"
+      }
+    },
+    "987": {
+      "assembler_optimization": false,
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/compiler-v987/cc1",
+        "sha256": "1335a2336d32fc927067e1ec186aef92668482c5b7d30970fe88b92dd6a445d9"
+      },
+      "focused": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/focused-v988/report.json",
+        "sha256": "8e6bb250f024393ba0c5a137ebe58255ef04bda86d644d7106e7b8abf3b7d570"
+      },
+      "focused_stats": {
+        "absolute_regressions": [],
+        "cells": 128,
+        "counts": {
+          "EXACT": 80,
+          "PASS": 48
+        },
+        "failed_cells": [],
+        "faster": 48,
+        "lower_stack": 14,
+        "smaller": 48,
+        "sum_delta_words": -1124
+      },
+      "installed": false,
+      "ranks": {
+        "better": [
+          {
+            "arch": "base",
+            "bits": 71,
+            "metric": "O2_time",
+            "new": -161751,
+            "old": 665896,
+            "test": "main-candidate-gcc-pdp6-packed-volatile-array-v188"
+          },
+          {
+            "arch": "base",
+            "bits": 72,
+            "metric": "O2_time",
+            "new": -161751,
+            "old": 665896,
+            "test": "main-candidate-gcc-pdp6-packed-volatile-array-v188"
+          }
+        ],
+        "counts": {
+          "O1_time": {
+            "better": 32
+          },
+          "O2_time": {
+            "better": 16,
+            "worse": 16
+          },
+          "Os_words": {
+            "better": 24,
+            "equal": 2,
+            "worse": 6
+          }
+        },
+        "worse": [
+          {
+            "arch": "base",
+            "bits": 71,
+            "metric": "Os_words",
+            "new": 5,
+            "old": -16,
+            "test": "main-candidate-gcc-packed-record-byte-position-v48d"
+          },
+          {
+            "arch": "pdp6",
+            "bits": 71,
+            "metric": "Os_words",
+            "new": 5,
+            "old": -16,
+            "test": "main-candidate-gcc-packed-record-byte-position-v48d"
+          },
+          {
+            "arch": "base",
+            "bits": 72,
+            "metric": "Os_words",
+            "new": 5,
+            "old": -16,
+            "test": "main-candidate-gcc-packed-record-byte-position-v48d"
+          },
+          {
+            "arch": "pdp6",
+            "bits": 72,
+            "metric": "Os_words",
+            "new": 5,
+            "old": -16,
+            "test": "main-candidate-gcc-packed-record-byte-position-v48d"
+          },
+          {
+            "arch": "base",
+            "bits": 71,
+            "metric": "Os_words",
+            "new": 0,
+            "old": -33,
+            "test": "main-candidate-gcc-pdp6-packed-volatile-array-v188"
+          },
+          {
+            "arch": "pdp6",
+            "bits": 71,
+            "metric": "Os_words",
+            "new": 2,
+            "old": -30,
+            "test": "main-candidate-gcc-pdp6-packed-volatile-array-v188"
+          },
+          {
+            "arch": "base",
+            "bits": 72,
+            "metric": "Os_words",
+            "new": 0,
+            "old": -33,
+            "test": "main-candidate-gcc-pdp6-packed-volatile-array-v188"
+          },
+          {
+            "arch": "pdp6",
+            "bits": 72,
+            "metric": "Os_words",
+            "new": 2,
+            "old": -30,
+            "test": "main-candidate-gcc-pdp6-packed-volatile-array-v188"
+          }
+        ]
+      },
+      "source_patch": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/source-v987.patch",
+        "sha256": "b6453c0b94c034817d475daaa80b41a4e34c6fdc528962160ec3cfae18d8927f"
+      }
+    },
+    "989": {
+      "assembler_optimization": false,
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/compiler-v989/cc1",
+        "sha256": "e27bc0db259853b2f5b5f237d36351fc2fc7c1b1712121203d3c9aa0c0b05809"
+      },
+      "focused": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/focused-v989/report.json",
+        "sha256": "0e8b34bd5fd37da3491aae2d9bd68b503b9ba6a9c7d552f07881416ad56abc00"
+      },
+      "focused_stats": {
+        "absolute_regressions": [],
+        "cells": 192,
+        "counts": {
+          "EXACT": 108,
+          "FAIL": 16,
+          "PASS": 68
+        },
+        "failed_cells": [
+          "main-candidate-71-base-Os-gcc-packed-record-byte-position-v48d",
+          "main-candidate-71-base-Os-gcc-pdp6-frame-slots-v176a",
+          "main-candidate-71-base-Os-gcc-pdp6-packed-volatile-array-v188",
+          "main-candidate-71-base-Os-gcc-pdp6-scalar-domain-v172",
+          "main-candidate-71-pdp6-Os-gcc-packed-record-byte-position-v48d",
+          "main-candidate-71-pdp6-Os-gcc-pdp6-frame-slots-v176a",
+          "main-candidate-71-pdp6-Os-gcc-pdp6-packed-volatile-array-v188",
+          "main-candidate-71-pdp6-Os-gcc-pdp6-scalar-domain-v172",
+          "main-candidate-72-base-Os-gcc-packed-record-byte-position-v48d",
+          "main-candidate-72-base-Os-gcc-pdp6-frame-slots-v176a",
+          "main-candidate-72-base-Os-gcc-pdp6-packed-volatile-array-v188",
+          "main-candidate-72-base-Os-gcc-pdp6-scalar-domain-v172",
+          "main-candidate-72-pdp6-Os-gcc-packed-record-byte-position-v48d",
+          "main-candidate-72-pdp6-Os-gcc-pdp6-frame-slots-v176a",
+          "main-candidate-72-pdp6-Os-gcc-pdp6-packed-volatile-array-v188",
+          "main-candidate-72-pdp6-Os-gcc-pdp6-scalar-domain-v172"
+        ],
+        "faster": 68,
+        "lower_stack": 14,
+        "smaller": 64,
+        "sum_delta_words": -1944
+      },
+      "installed": false,
+      "ranks": {
+        "better": [],
+        "counts": {
+          "O1_time": {
+            "better": 32
+          },
+          "O2_time": {
+            "better": 12,
+            "worse": 20
+          },
+          "Os_words": {
+            "better": 28,
+            "worse": 4
+          }
+        },
+        "worse": []
+      },
+      "source_patch": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/source-v989.patch",
+        "sha256": "b9cd06f6f039c4bc4f4e0248e4d1f0ef0fddedc1defa2b4bb5dbd4d1c2c5153b"
+      }
+    },
+    "990": {
+      "assembler_optimization": false,
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/compiler-v990/cc1",
+        "sha256": "e96ebd5945be1a082bbe41a1a5c366f73700c898bb2aef1ac3a08d80d4d087ad"
+      },
+      "focused": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/focused-v990/report.json",
+        "sha256": "319c856cab6391dc7e975673617a0ed69e312821a4aa0798a0b248a02d08df3e"
+      },
+      "focused_stats": {
+        "absolute_regressions": [],
+        "cells": 192,
+        "counts": {
+          "EXACT": 108,
+          "PASS": 84
+        },
+        "failed_cells": [],
+        "faster": 84,
+        "lower_stack": 22,
+        "smaller": 80,
+        "sum_delta_words": -2316
+      },
+      "installed": false,
+      "ranks": {
+        "better": [],
+        "counts": {
+          "O1_time": {
+            "better": 48
+          },
+          "O2_time": {
+            "better": 16,
+            "worse": 32
+          },
+          "Os_words": {
+            "better": 44,
+            "worse": 4
+          }
+        },
+        "worse": [
+          {
+            "arch": "base",
+            "bits": 71,
+            "metric": "O2_time",
+            "new": 529651,
+            "old": -34021,
+            "test": "main-candidate-gcc-packed-record-byte-position-v48d"
+          },
+          {
+            "arch": "pdp6",
+            "bits": 71,
+            "metric": "O2_time",
+            "new": 529651,
+            "old": -34021,
+            "test": "main-candidate-gcc-packed-record-byte-position-v48d"
+          },
+          {
+            "arch": "base",
+            "bits": 72,
+            "metric": "O2_time",
+            "new": 529651,
+            "old": -34021,
+            "test": "main-candidate-gcc-packed-record-byte-position-v48d"
+          },
+          {
+            "arch": "pdp6",
+            "bits": 72,
+            "metric": "O2_time",
+            "new": 529651,
+            "old": -34021,
+            "test": "main-candidate-gcc-packed-record-byte-position-v48d"
+          },
+          {
+            "arch": "pdp6",
+            "bits": 71,
+            "metric": "O2_time",
+            "new": 10517773,
+            "old": -348238,
+            "test": "main-candidate-gcc-pdp6-packed-volatile-array-v188"
+          },
+          {
+            "arch": "pdp6",
+            "bits": 72,
+            "metric": "O2_time",
+            "new": 10517773,
+            "old": -348238,
+            "test": "main-candidate-gcc-pdp6-packed-volatile-array-v188"
+          }
+        ]
+      },
+      "source_patch": {
+        "path": "/home/theseus/tmp/gcc-phase-h-short-ea-v980.kfxEOp/source-v990.patch",
+        "sha256": "48ddcdf8d91c0b2eb82caab245f2208ce5ef2eac643dda7ff76ee500f881f135"
+      }
+    }
+  }
+}

@@ -1,0 +1,922 @@
+{
+  "baseline": {
+    "path": "/home/theseus/tmp/gcc-div-pair-v1205.lR44Du/matrix-v1212/report.json",
+    "sha256": "b8eda133e4ae2f8c8f165214178efcc58181e33dc2ee7da047adb8895c50586a"
+  },
+  "installed_unchanged": true,
+  "limitations": [
+    "V1216 changed a different address walker and did not affect target emitted body. V1217 combines bounded native residual and word offset before LH restoration, uses V142 helper otherwise. V1221 operand ordering reduces O1 return copy. V1225 defers new constant selector to HRLI after word sum.",
+    "V1211 synthetic V142b machine-level control differs from modulo-Y/preserved-LH oracle in4512/8640 cases. All three corrections pass8640 checks each, emitted mixed_address bodies match H1024. No valid in-object C failure has been shown. Existing source explicitly assumes valid array element cannot wrap Y. Policy scope for synthetic record member addresses unresolved. Other native layouts not exhaustively replayed.",
+    "V1227 harness attempted to read assembly during matrix generation and failed before guest execution; V1228 independently compiles fixture and verifies exact bodies. No guest failure.",
+    "All three corrected candidates pass H1024 and G462 but have absolute performance/size regressions, so V1211 remains retained. No policy waiver or installation."
+  ],
+  "parent": {
+    "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-NARROW-FLOOR-DIVMOD-20261210-V1215.json",
+    "sha256": "33e2da90e91e2c10a8458a35935e3f27c69d24b1b82dddbf102e0ac390328fa6"
+  },
+  "retained_candidate": 1211,
+  "schema": "gcc-pdp6-phase-h-record-word-selector-v1230",
+  "trials": {
+    "1216": {
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-record-word-v1216.Oz0aIk/compiler-v1216/cc1",
+        "sha256": "d4bf56d77f4ae39630b9efa43b4215ac9954144190b44e2bce67e17c41e53cba"
+      },
+      "disposition": "assembly_only_wrong_path",
+      "patch_relative_to_v1211": {
+        "path": "/home/theseus/tmp/gcc-record-word-v1216.Oz0aIk/record-word-v1216.patch",
+        "sha256": "333aa0638bb3e7228ab17404cfc79fa847a9d0ead89a92121259d15f0b4c3d74"
+      }
+    },
+    "1217": {
+      "absolute_regressions": 16,
+      "boundary": {
+        "path": "/home/theseus/tmp/gcc-record-word-v1216.Oz0aIk/wrap-v1219/report.json",
+        "sha256": "c70cba7bd03e455fdb32403633a24d76211816961432ca5d8a00c8b9055e3474"
+      },
+      "boundary_script": {
+        "path": "/home/theseus/git/pdp10-testkit/tools/replay-record-word-v1219.py",
+        "sha256": "f74a3336c31c31f690b4e7e6f9645e546fb2d83864cf5277c1fb5a2c7e1c05a3"
+      },
+      "boundary_stats": {
+        "1211": {
+          "checks": 8640,
+          "expected_mismatches": 4512
+        },
+        "1217": {
+          "checks": 8640,
+          "expected_mismatches": 0
+        }
+      },
+      "changes": [
+        {
+          "cell": "main-candidate-71-base-O0-gcc-indirect-record-index-v1",
+          "object_sha256": "db5b21b7f9df9fb3a6a0f1a40a84b98eeab26681da94df050afafc3e6c554d68",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 62914,
+          "words": 7
+        },
+        {
+          "cell": "main-candidate-71-base-O1-gcc-indirect-record-index-v1",
+          "object_sha256": "3a633df75365e85eaaa7c83ab4e287633ee3af199f9f06c38d2a02c2acafa1a1",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 43217,
+          "words": 5
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-indirect-record-index-v1",
+          "object_sha256": "a0894f732cb77d27ee6f05edd3c07f701c057d5ccbb4dff640e0f3463fa2dd04",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 38133,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-indirect-record-index-v1",
+          "object_sha256": "981314569b9e873a553a92aadd6732ed70e8121c2308c765dcf172afbda9b449",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 37673,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O0-gcc-indirect-record-index-v1",
+          "object_sha256": "db5b21b7f9df9fb3a6a0f1a40a84b98eeab26681da94df050afafc3e6c554d68",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 62914,
+          "words": 7
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-indirect-record-index-v1",
+          "object_sha256": "8d4b49d7da5152d117c8277dff14274a56396e945143594d766042059eb0bd5c",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 43217,
+          "words": 5
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-indirect-record-index-v1",
+          "object_sha256": "c176a04b04811c4d42fcc9d619ce49ac224a8546beaaa4313fa9a65a6f9e5781",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 38133,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-indirect-record-index-v1",
+          "object_sha256": "981314569b9e873a553a92aadd6732ed70e8121c2308c765dcf172afbda9b449",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 37673,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-base-O0-gcc-indirect-record-index-v1",
+          "object_sha256": "cf5264d27574edc3abd6f426ba8e4103f4a618ea0d9fdfab12d5a824862ca5dd",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 62914,
+          "words": 7
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-indirect-record-index-v1",
+          "object_sha256": "4e2f54d21f099894ca02247e70de193c39efa1363a0f5d86ba546cfb37e59758",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 43217,
+          "words": 5
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-indirect-record-index-v1",
+          "object_sha256": "97aea64dac7a1367c82e5179d8a72849c188b279276de92278b616a6c5fa0126",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 38133,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-indirect-record-index-v1",
+          "object_sha256": "4bfbcb97c5f788dc45c0a4871058f1f1f47e85b610b9eb2e3ef8b94282136209",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 37673,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O0-gcc-indirect-record-index-v1",
+          "object_sha256": "cf5264d27574edc3abd6f426ba8e4103f4a618ea0d9fdfab12d5a824862ca5dd",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 62914,
+          "words": 7
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-indirect-record-index-v1",
+          "object_sha256": "8219689b19d9a8f7aa081b8593ca69d1203a95c392778525f962283f43b64cc7",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 43217,
+          "words": 5
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-indirect-record-index-v1",
+          "object_sha256": "f02ad750b9982efa9298881e602821a191e13d8a306eb30cb1ddacfe3469aa01",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 38133,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-indirect-record-index-v1",
+          "object_sha256": "4bfbcb97c5f788dc45c0a4871058f1f1f47e85b610b9eb2e3ef8b94282136209",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 37673,
+          "words": 4
+        }
+      ],
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-record-word-v1216.Oz0aIk/compiler-v1217/cc1",
+        "sha256": "6e5c065178c2c1651a2b2299cd714f8d80f2f8534097eeeab1946087a623cd9d"
+      },
+      "counts": {
+        "EXACT": 548,
+        "PASS": 16,
+        "REUSED": 460
+      },
+      "delta": {
+        "stack": 0,
+        "ticks": 727748,
+        "words": 80
+      },
+      "disposition": "not_retained_absolute_regressions",
+      "exact_body_matches": 32,
+      "extra": {
+        "path": "/home/theseus/tmp/gcc-record-word-v1216.Oz0aIk/extra-v1220/results.jsonl",
+        "sha256": "cf02071b82742442ad7548314d93e6b7203b52ad84945ddee44698642127c92e"
+      },
+      "extra_assembly_exact": 462,
+      "matrix": {
+        "path": "/home/theseus/tmp/gcc-record-word-v1216.Oz0aIk/matrix-v1218/report.json",
+        "sha256": "4e5fb3c4bd6329146c56045c31499d4d45425393b0c97f4822ccbbc2e16c914b"
+      },
+      "patch_relative_to_v1211": {
+        "path": "/home/theseus/tmp/gcc-record-word-v1216.Oz0aIk/record-word-v1217.patch",
+        "sha256": "bc7a2e27f8a30a41926ec15f046ed320a290d28bfe3f65e7f9e4446c7573e926"
+      },
+      "regressions": [
+        {
+          "cell": "main-candidate-71-base-O0-gcc-indirect-record-index-v1",
+          "object_sha256": "db5b21b7f9df9fb3a6a0f1a40a84b98eeab26681da94df050afafc3e6c554d68",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 62914,
+          "words": 7
+        },
+        {
+          "cell": "main-candidate-71-base-O1-gcc-indirect-record-index-v1",
+          "object_sha256": "3a633df75365e85eaaa7c83ab4e287633ee3af199f9f06c38d2a02c2acafa1a1",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 43217,
+          "words": 5
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-indirect-record-index-v1",
+          "object_sha256": "a0894f732cb77d27ee6f05edd3c07f701c057d5ccbb4dff640e0f3463fa2dd04",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 38133,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-indirect-record-index-v1",
+          "object_sha256": "981314569b9e873a553a92aadd6732ed70e8121c2308c765dcf172afbda9b449",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 37673,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O0-gcc-indirect-record-index-v1",
+          "object_sha256": "db5b21b7f9df9fb3a6a0f1a40a84b98eeab26681da94df050afafc3e6c554d68",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 62914,
+          "words": 7
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-indirect-record-index-v1",
+          "object_sha256": "8d4b49d7da5152d117c8277dff14274a56396e945143594d766042059eb0bd5c",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 43217,
+          "words": 5
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-indirect-record-index-v1",
+          "object_sha256": "c176a04b04811c4d42fcc9d619ce49ac224a8546beaaa4313fa9a65a6f9e5781",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 38133,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-indirect-record-index-v1",
+          "object_sha256": "981314569b9e873a553a92aadd6732ed70e8121c2308c765dcf172afbda9b449",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 37673,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-base-O0-gcc-indirect-record-index-v1",
+          "object_sha256": "cf5264d27574edc3abd6f426ba8e4103f4a618ea0d9fdfab12d5a824862ca5dd",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 62914,
+          "words": 7
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-indirect-record-index-v1",
+          "object_sha256": "4e2f54d21f099894ca02247e70de193c39efa1363a0f5d86ba546cfb37e59758",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 43217,
+          "words": 5
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-indirect-record-index-v1",
+          "object_sha256": "97aea64dac7a1367c82e5179d8a72849c188b279276de92278b616a6c5fa0126",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 38133,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-indirect-record-index-v1",
+          "object_sha256": "4bfbcb97c5f788dc45c0a4871058f1f1f47e85b610b9eb2e3ef8b94282136209",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 37673,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O0-gcc-indirect-record-index-v1",
+          "object_sha256": "cf5264d27574edc3abd6f426ba8e4103f4a618ea0d9fdfab12d5a824862ca5dd",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 62914,
+          "words": 7
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-indirect-record-index-v1",
+          "object_sha256": "8219689b19d9a8f7aa081b8593ca69d1203a95c392778525f962283f43b64cc7",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 43217,
+          "words": 5
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-indirect-record-index-v1",
+          "object_sha256": "f02ad750b9982efa9298881e602821a191e13d8a306eb30cb1ddacfe3469aa01",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 38133,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-indirect-record-index-v1",
+          "object_sha256": "4bfbcb97c5f788dc45c0a4871058f1f1f47e85b610b9eb2e3ef8b94282136209",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 37673,
+          "words": 4
+        }
+      ]
+    },
+    "1221": {
+      "absolute_regressions": 16,
+      "boundary": {
+        "path": "/home/theseus/tmp/gcc-record-word-v1216.Oz0aIk/wrap-v1223/report.json",
+        "sha256": "2911618a40eaf4d04a5e672a5d7f6a7710c6e1aa6b537be7973ca3bfa6b6814a"
+      },
+      "boundary_script": {
+        "path": "/home/theseus/git/pdp10-testkit/tools/replay-record-word-v1223.py",
+        "sha256": "ec54efa9d06d50b0811deeb3e8f8d98580bdb865d4e5cf71bcac69c9cb23762c"
+      },
+      "boundary_stats": {
+        "1221": {
+          "checks": 8640,
+          "expected_mismatches": 0
+        }
+      },
+      "changes": [
+        {
+          "cell": "main-candidate-71-base-O0-gcc-indirect-record-index-v1",
+          "object_sha256": "db5b21b7f9df9fb3a6a0f1a40a84b98eeab26681da94df050afafc3e6c554d68",
+          "stack": 0,
+          "status": "REUSED",
+          "ticks": 62914,
+          "words": 7
+        },
+        {
+          "cell": "main-candidate-71-base-O1-gcc-indirect-record-index-v1",
+          "object_sha256": "cde7deb7deb967622f8316cce904f62bf3e62cee3dbd8aae48ca26c6095da33c",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 39477,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-indirect-record-index-v1",
+          "object_sha256": "a0894f732cb77d27ee6f05edd3c07f701c057d5ccbb4dff640e0f3463fa2dd04",
+          "stack": 0,
+          "status": "REUSED",
+          "ticks": 38133,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-indirect-record-index-v1",
+          "object_sha256": "981314569b9e873a553a92aadd6732ed70e8121c2308c765dcf172afbda9b449",
+          "stack": 0,
+          "status": "REUSED",
+          "ticks": 37673,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O0-gcc-indirect-record-index-v1",
+          "object_sha256": "db5b21b7f9df9fb3a6a0f1a40a84b98eeab26681da94df050afafc3e6c554d68",
+          "stack": 0,
+          "status": "REUSED",
+          "ticks": 62914,
+          "words": 7
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-indirect-record-index-v1",
+          "object_sha256": "811d36f2d27ea7b8c134b2c85e350c587be34a2a033ccd3298133fb214542618",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 39477,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-indirect-record-index-v1",
+          "object_sha256": "c176a04b04811c4d42fcc9d619ce49ac224a8546beaaa4313fa9a65a6f9e5781",
+          "stack": 0,
+          "status": "REUSED",
+          "ticks": 38133,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-indirect-record-index-v1",
+          "object_sha256": "981314569b9e873a553a92aadd6732ed70e8121c2308c765dcf172afbda9b449",
+          "stack": 0,
+          "status": "REUSED",
+          "ticks": 37673,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-base-O0-gcc-indirect-record-index-v1",
+          "object_sha256": "cf5264d27574edc3abd6f426ba8e4103f4a618ea0d9fdfab12d5a824862ca5dd",
+          "stack": 0,
+          "status": "REUSED",
+          "ticks": 62914,
+          "words": 7
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-indirect-record-index-v1",
+          "object_sha256": "742aff0d438a67ab0cdcdfb0400d752f64e869f6ba4e03f36c832b59ac410729",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 39477,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-indirect-record-index-v1",
+          "object_sha256": "97aea64dac7a1367c82e5179d8a72849c188b279276de92278b616a6c5fa0126",
+          "stack": 0,
+          "status": "REUSED",
+          "ticks": 38133,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-indirect-record-index-v1",
+          "object_sha256": "4bfbcb97c5f788dc45c0a4871058f1f1f47e85b610b9eb2e3ef8b94282136209",
+          "stack": 0,
+          "status": "REUSED",
+          "ticks": 37673,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O0-gcc-indirect-record-index-v1",
+          "object_sha256": "cf5264d27574edc3abd6f426ba8e4103f4a618ea0d9fdfab12d5a824862ca5dd",
+          "stack": 0,
+          "status": "REUSED",
+          "ticks": 62914,
+          "words": 7
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-indirect-record-index-v1",
+          "object_sha256": "b0215f09bb127ed968be719990a5aa2ce3eeace27a3b74c186e8c97bf72f562a",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 39477,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-indirect-record-index-v1",
+          "object_sha256": "f02ad750b9982efa9298881e602821a191e13d8a306eb30cb1ddacfe3469aa01",
+          "stack": 0,
+          "status": "REUSED",
+          "ticks": 38133,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-indirect-record-index-v1",
+          "object_sha256": "4bfbcb97c5f788dc45c0a4871058f1f1f47e85b610b9eb2e3ef8b94282136209",
+          "stack": 0,
+          "status": "REUSED",
+          "ticks": 37673,
+          "words": 4
+        }
+      ],
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-record-word-v1216.Oz0aIk/compiler-v1221/cc1",
+        "sha256": "f0d963c376ef2f82d644a7528b5906c9c5c9ee0222f0f2ce7135d42a66261915"
+      },
+      "counts": {
+        "EXACT": 548,
+        "PASS": 4,
+        "REUSED": 472
+      },
+      "delta": {
+        "stack": 0,
+        "ticks": 712788,
+        "words": 76
+      },
+      "disposition": "not_retained_absolute_regressions",
+      "exact_body_matches": 16,
+      "extra": {
+        "path": "/home/theseus/tmp/gcc-record-word-v1216.Oz0aIk/extra-v1224/results.jsonl",
+        "sha256": "fd863b5b8706767fb886c24caa39fbbda221c669fdbf38fbcc139d70080790b8"
+      },
+      "extra_assembly_exact": 462,
+      "matrix": {
+        "path": "/home/theseus/tmp/gcc-record-word-v1216.Oz0aIk/matrix-v1222/report.json",
+        "sha256": "979bcefd2170585259091282c2df8250eb59aa517a4412f0fbd81b08ccc975dc"
+      },
+      "patch_relative_to_v1211": {
+        "path": "/home/theseus/tmp/gcc-record-word-v1216.Oz0aIk/record-word-v1221.patch",
+        "sha256": "39c7455ed52404fe8aa0f4fc27bf72a69f7e1675d406f44e0567af2a144756ce"
+      },
+      "regressions": [
+        {
+          "cell": "main-candidate-71-base-O0-gcc-indirect-record-index-v1",
+          "object_sha256": "db5b21b7f9df9fb3a6a0f1a40a84b98eeab26681da94df050afafc3e6c554d68",
+          "stack": 0,
+          "status": "REUSED",
+          "ticks": 62914,
+          "words": 7
+        },
+        {
+          "cell": "main-candidate-71-base-O1-gcc-indirect-record-index-v1",
+          "object_sha256": "cde7deb7deb967622f8316cce904f62bf3e62cee3dbd8aae48ca26c6095da33c",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 39477,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-indirect-record-index-v1",
+          "object_sha256": "a0894f732cb77d27ee6f05edd3c07f701c057d5ccbb4dff640e0f3463fa2dd04",
+          "stack": 0,
+          "status": "REUSED",
+          "ticks": 38133,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-indirect-record-index-v1",
+          "object_sha256": "981314569b9e873a553a92aadd6732ed70e8121c2308c765dcf172afbda9b449",
+          "stack": 0,
+          "status": "REUSED",
+          "ticks": 37673,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O0-gcc-indirect-record-index-v1",
+          "object_sha256": "db5b21b7f9df9fb3a6a0f1a40a84b98eeab26681da94df050afafc3e6c554d68",
+          "stack": 0,
+          "status": "REUSED",
+          "ticks": 62914,
+          "words": 7
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-indirect-record-index-v1",
+          "object_sha256": "811d36f2d27ea7b8c134b2c85e350c587be34a2a033ccd3298133fb214542618",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 39477,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-indirect-record-index-v1",
+          "object_sha256": "c176a04b04811c4d42fcc9d619ce49ac224a8546beaaa4313fa9a65a6f9e5781",
+          "stack": 0,
+          "status": "REUSED",
+          "ticks": 38133,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-indirect-record-index-v1",
+          "object_sha256": "981314569b9e873a553a92aadd6732ed70e8121c2308c765dcf172afbda9b449",
+          "stack": 0,
+          "status": "REUSED",
+          "ticks": 37673,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-base-O0-gcc-indirect-record-index-v1",
+          "object_sha256": "cf5264d27574edc3abd6f426ba8e4103f4a618ea0d9fdfab12d5a824862ca5dd",
+          "stack": 0,
+          "status": "REUSED",
+          "ticks": 62914,
+          "words": 7
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-indirect-record-index-v1",
+          "object_sha256": "742aff0d438a67ab0cdcdfb0400d752f64e869f6ba4e03f36c832b59ac410729",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 39477,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-indirect-record-index-v1",
+          "object_sha256": "97aea64dac7a1367c82e5179d8a72849c188b279276de92278b616a6c5fa0126",
+          "stack": 0,
+          "status": "REUSED",
+          "ticks": 38133,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-indirect-record-index-v1",
+          "object_sha256": "4bfbcb97c5f788dc45c0a4871058f1f1f47e85b610b9eb2e3ef8b94282136209",
+          "stack": 0,
+          "status": "REUSED",
+          "ticks": 37673,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O0-gcc-indirect-record-index-v1",
+          "object_sha256": "cf5264d27574edc3abd6f426ba8e4103f4a618ea0d9fdfab12d5a824862ca5dd",
+          "stack": 0,
+          "status": "REUSED",
+          "ticks": 62914,
+          "words": 7
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-indirect-record-index-v1",
+          "object_sha256": "b0215f09bb127ed968be719990a5aa2ce3eeace27a3b74c186e8c97bf72f562a",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 39477,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-indirect-record-index-v1",
+          "object_sha256": "f02ad750b9982efa9298881e602821a191e13d8a306eb30cb1ddacfe3469aa01",
+          "stack": 0,
+          "status": "REUSED",
+          "ticks": 38133,
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-indirect-record-index-v1",
+          "object_sha256": "4bfbcb97c5f788dc45c0a4871058f1f1f47e85b610b9eb2e3ef8b94282136209",
+          "stack": 0,
+          "status": "REUSED",
+          "ticks": 37673,
+          "words": 4
+        }
+      ]
+    },
+    "1225": {
+      "absolute_regressions": 12,
+      "boundary": {
+        "path": "/home/theseus/tmp/gcc-record-word-v1216.Oz0aIk/wrap-v1228/report.json",
+        "sha256": "d3f94c45208007784d5bb54d929080d79a96698d1d50dfbeb924eeaa2398ebb4"
+      },
+      "boundary_script": {
+        "path": "/home/theseus/git/pdp10-testkit/tools/replay-record-word-v1228.py",
+        "sha256": "ed53bfee8567e2daea02c22645f8b780c489c0f95899a5b5db638242822a61c7"
+      },
+      "boundary_stats": {
+        "1225": {
+          "checks": 8640,
+          "expected_mismatches": 0
+        }
+      },
+      "changes": [
+        {
+          "cell": "main-candidate-71-base-O0-gcc-indirect-record-index-v1",
+          "object_sha256": "db5b21b7f9df9fb3a6a0f1a40a84b98eeab26681da94df050afafc3e6c554d68",
+          "stack": 0,
+          "status": "REUSED",
+          "ticks": 62914,
+          "words": 7
+        },
+        {
+          "cell": "main-candidate-71-base-O1-gcc-indirect-record-index-v1",
+          "object_sha256": "b5032dedcdd30ae8da3c911909b806fd50f25b0f492dbea2dc39d2346bb68f69",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": -347,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-indirect-record-index-v1",
+          "object_sha256": "20b7df90f5bf863986a7c907c6100f16263711d08f4253bea509178d55287f31",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 4323,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-indirect-record-index-v1",
+          "object_sha256": "24ff23dfabd3233d3504100953736dac4a573648282e909600961b7d42cb7e09",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 4163,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O0-gcc-indirect-record-index-v1",
+          "object_sha256": "db5b21b7f9df9fb3a6a0f1a40a84b98eeab26681da94df050afafc3e6c554d68",
+          "stack": 0,
+          "status": "REUSED",
+          "ticks": 62914,
+          "words": 7
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-indirect-record-index-v1",
+          "object_sha256": "88b8816b342529b340dc0b931710ba0d19a51c079ea6ade4a6a2e3380929de4d",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": -347,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-indirect-record-index-v1",
+          "object_sha256": "fde260f5c9747936dd146c20c38226344b4b384715252be9ebbec9c7a4b4cde7",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 4323,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-indirect-record-index-v1",
+          "object_sha256": "24ff23dfabd3233d3504100953736dac4a573648282e909600961b7d42cb7e09",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 4163,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-base-O0-gcc-indirect-record-index-v1",
+          "object_sha256": "cf5264d27574edc3abd6f426ba8e4103f4a618ea0d9fdfab12d5a824862ca5dd",
+          "stack": 0,
+          "status": "REUSED",
+          "ticks": 62914,
+          "words": 7
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-indirect-record-index-v1",
+          "object_sha256": "9526f90f8f2116dc83094d754c765e20e5e399c3cb91b97d0aaaabeab5173805",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": -347,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-indirect-record-index-v1",
+          "object_sha256": "9310bea4e50b9676ad26eae22b871de865185848c0de51e658383f3848d52a9e",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 4323,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-indirect-record-index-v1",
+          "object_sha256": "4a1a2dd93ffc1840899dc6e0ebbcbf1f9ba8e82252062667352fad5dd3ef56a6",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 4163,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O0-gcc-indirect-record-index-v1",
+          "object_sha256": "cf5264d27574edc3abd6f426ba8e4103f4a618ea0d9fdfab12d5a824862ca5dd",
+          "stack": 0,
+          "status": "REUSED",
+          "ticks": 62914,
+          "words": 7
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-indirect-record-index-v1",
+          "object_sha256": "33c9282eb752f7648058033377fb172b33b2b3a05dd40e4cd29e91b98a79d5a5",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": -347,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-indirect-record-index-v1",
+          "object_sha256": "4aba6f156fd7ccf0bb7c8104a2e79765f105bd1c0cba4354d7596ec093dfba1c",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 4323,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-indirect-record-index-v1",
+          "object_sha256": "4a1a2dd93ffc1840899dc6e0ebbcbf1f9ba8e82252062667352fad5dd3ef56a6",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 4163,
+          "words": 1
+        }
+      ],
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-record-word-v1216.Oz0aIk/compiler-v1225/cc1",
+        "sha256": "8813b6b73dadf8d14cd88265d68fe324b95fca93317f6d3e7e90ee6e31c84d9d"
+      },
+      "counts": {
+        "EXACT": 548,
+        "PASS": 12,
+        "REUSED": 464
+      },
+      "delta": {
+        "stack": 0,
+        "ticks": 284212,
+        "words": 36
+      },
+      "disposition": "not_retained_absolute_regressions",
+      "exact_body_matches": 16,
+      "extra": {
+        "path": "/home/theseus/tmp/gcc-record-word-v1216.Oz0aIk/extra-v1229/results.jsonl",
+        "sha256": "f83fe86cd835c5b0ec883b37f311c83e8e45964a92f3957effade6a527fa838a"
+      },
+      "extra_assembly_exact": 462,
+      "matrix": {
+        "path": "/home/theseus/tmp/gcc-record-word-v1216.Oz0aIk/matrix-v1226/report.json",
+        "sha256": "40579eed2b9f895aabe535027a452643c3be8287d6c0a03a3468d10e3c2657f9"
+      },
+      "patch_relative_to_v1211": {
+        "path": "/home/theseus/tmp/gcc-record-word-v1216.Oz0aIk/record-word-v1225.patch",
+        "sha256": "247cf5dc6e0a6e83a5a73300cb16361686a82725c9c2331aa64d563cf2fdb05a"
+      },
+      "regressions": [
+        {
+          "cell": "main-candidate-71-base-O0-gcc-indirect-record-index-v1",
+          "object_sha256": "db5b21b7f9df9fb3a6a0f1a40a84b98eeab26681da94df050afafc3e6c554d68",
+          "stack": 0,
+          "status": "REUSED",
+          "ticks": 62914,
+          "words": 7
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-indirect-record-index-v1",
+          "object_sha256": "20b7df90f5bf863986a7c907c6100f16263711d08f4253bea509178d55287f31",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 4323,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-indirect-record-index-v1",
+          "object_sha256": "24ff23dfabd3233d3504100953736dac4a573648282e909600961b7d42cb7e09",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 4163,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O0-gcc-indirect-record-index-v1",
+          "object_sha256": "db5b21b7f9df9fb3a6a0f1a40a84b98eeab26681da94df050afafc3e6c554d68",
+          "stack": 0,
+          "status": "REUSED",
+          "ticks": 62914,
+          "words": 7
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-indirect-record-index-v1",
+          "object_sha256": "fde260f5c9747936dd146c20c38226344b4b384715252be9ebbec9c7a4b4cde7",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 4323,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-indirect-record-index-v1",
+          "object_sha256": "24ff23dfabd3233d3504100953736dac4a573648282e909600961b7d42cb7e09",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 4163,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-base-O0-gcc-indirect-record-index-v1",
+          "object_sha256": "cf5264d27574edc3abd6f426ba8e4103f4a618ea0d9fdfab12d5a824862ca5dd",
+          "stack": 0,
+          "status": "REUSED",
+          "ticks": 62914,
+          "words": 7
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-indirect-record-index-v1",
+          "object_sha256": "9310bea4e50b9676ad26eae22b871de865185848c0de51e658383f3848d52a9e",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 4323,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-indirect-record-index-v1",
+          "object_sha256": "4a1a2dd93ffc1840899dc6e0ebbcbf1f9ba8e82252062667352fad5dd3ef56a6",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 4163,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O0-gcc-indirect-record-index-v1",
+          "object_sha256": "cf5264d27574edc3abd6f426ba8e4103f4a618ea0d9fdfab12d5a824862ca5dd",
+          "stack": 0,
+          "status": "REUSED",
+          "ticks": 62914,
+          "words": 7
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-indirect-record-index-v1",
+          "object_sha256": "4aba6f156fd7ccf0bb7c8104a2e79765f105bd1c0cba4354d7596ec093dfba1c",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 4323,
+          "words": 1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-indirect-record-index-v1",
+          "object_sha256": "4a1a2dd93ffc1840899dc6e0ebbcbf1f9ba8e82252062667352fad5dd3ef56a6",
+          "stack": 0,
+          "status": "PASS",
+          "ticks": 4163,
+          "words": 1
+        }
+      ]
+    }
+  }
+}

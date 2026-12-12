@@ -1,0 +1,3701 @@
+{
+  "candidate": {
+    "path": "/home/theseus/tmp/gcc-bitfield-rebase-v1991.zdS8tI1R/cam/cc1",
+    "sha256": "cc039d046f1dbaee3b8deb2043edf5dd71724f3be65ef01eea89b4b123b0ee92"
+  },
+  "g": {
+    "absolute_losses": 0,
+    "assembly_exact_vs_parent": 436,
+    "changed_cells": [
+      [
+        "floating",
+        "fold/27-0000/71-O2/operator-v77.c"
+      ],
+      [
+        "floating",
+        "fold/27-0000/72-O2/operator-v77.c"
+      ],
+      [
+        "floating",
+        "fold/27-0256/71-O2/operator-v77.c"
+      ],
+      [
+        "floating",
+        "fold/27-0256/72-O2/operator-v77.c"
+      ],
+      [
+        "floating",
+        "fold/27-0512/71-O2/operator-v77.c"
+      ],
+      [
+        "floating",
+        "fold/27-0512/72-O2/operator-v77.c"
+      ],
+      [
+        "floating",
+        "fold/27-0768/71-O2/operator-v77.c"
+      ],
+      [
+        "floating",
+        "fold/27-0768/72-O2/operator-v77.c"
+      ],
+      [
+        "floating",
+        "fold/27-1024/71-O2/operator-v77.c"
+      ],
+      [
+        "floating",
+        "fold/27-1024/72-O2/operator-v77.c"
+      ],
+      [
+        "floating",
+        "fold/27-1280/71-O2/operator-v77.c"
+      ],
+      [
+        "floating",
+        "fold/27-1280/72-O2/operator-v77.c"
+      ],
+      [
+        "floating",
+        "fold/identity/71-O2/operator-v77.c"
+      ],
+      [
+        "floating",
+        "fold/identity/72-O2/operator-v77.c"
+      ],
+      [
+        "floating",
+        "fold/pool/71-O2/operator-v77.c"
+      ],
+      [
+        "floating",
+        "fold/pool/72-O2/operator-v77.c"
+      ],
+      [
+        "lowering",
+        "remaining/gcc-pdp6-blt-crossover-v59-71-base-O2"
+      ],
+      [
+        "lowering",
+        "remaining/gcc-pdp6-blt-crossover-v59-71-pdp6-O2"
+      ],
+      [
+        "lowering",
+        "remaining/gcc-pdp6-blt-crossover-v59-72-base-O2"
+      ],
+      [
+        "lowering",
+        "remaining/gcc-pdp6-blt-crossover-v59-72-pdp6-O2"
+      ],
+      [
+        "lowering",
+        "remaining/gcc-wide-carry-v60v-71-base-O2"
+      ],
+      [
+        "lowering",
+        "remaining/gcc-wide-carry-v60v-71-pdp6-O2"
+      ],
+      [
+        "lowering",
+        "remaining/gcc-wide-shift-rotate-v1-71-base-O2"
+      ],
+      [
+        "lowering",
+        "remaining/gcc-wide-shift-rotate-v1-71-pdp6-O2"
+      ],
+      [
+        "lowering",
+        "remaining/shift72-v24-72-base-O2"
+      ],
+      [
+        "lowering",
+        "remaining/shift72-v24-72-pdp6-O2"
+      ]
+    ],
+    "delta_words_ticks_stack_by_mode": {
+      "legacy": [
+        0,
+        -35644800,
+        0
+      ],
+      "nofold": [
+        0,
+        -35644800,
+        0
+      ]
+    },
+    "profiles": 104,
+    "rebase_assembly_exact": 462,
+    "rebase_report": {
+      "path": "/home/theseus/tmp/gcc-bitfield-rebase-v1991.zdS8tI1R/extra-v1999/results.jsonl",
+      "sha256": "fae55b07133129556933aa25f5a34b9807a9be30eb0b59a5c7fe6c65fb79ed40"
+    },
+    "reference_report": {
+      "path": "/home/theseus/tmp/gcc-o2-skip-chain-v1969.15ZzZB3l/extra-v1974/results.jsonl",
+      "sha256": "f2173c7f34472c26d1663697939469c2316bcf73ec4e5ac7c8de2a78e88bf38f"
+    },
+    "replay": {
+      "path": "/home/theseus/tmp/gcc-o2-return-edge-v1981.vQ2bCTuV/g-replay-v1989/report.json",
+      "sha256": "c948e77e3ad6efca982a386ce697788d8179aa65c49ef9d2f5ac27a1a9a0a1aa"
+    },
+    "return_report": {
+      "path": "/home/theseus/tmp/gcc-o2-return-edge-v1981.vQ2bCTuV/extra-v1984/results.jsonl",
+      "sha256": "77be8de073c387832a4919f6918c5da11b57bd6041046c19a8168da6f51c4ad6"
+    },
+    "simh": {
+      "path": "/home/theseus/tmp/gcc-phase-h-kcc-stream-v1044.5zK1t4/simh-v1089/prefix/bin/pdp6",
+      "sha256": "092e8f0ee5b6acc580c51499234e11e4762fe9ec5fe2d6dacbac7a72543f3b66"
+    }
+  },
+  "h": {
+    "legacy": {
+      "absolute_losses": 0,
+      "changed_cells": [
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-wide-grid-v203",
+          "delta_words_ticks_stack": [
+            -12,
+            -20401962,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-wide-grid-v203",
+          "delta_words_ticks_stack": [
+            -12,
+            -20416094,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-wide-grid-v203",
+          "delta_words_ticks_stack": [
+            -12,
+            -20561467,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-wide-grid-v203",
+          "delta_words_ticks_stack": [
+            -12,
+            -20130901,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-fixed-parameter-71-base-O2",
+          "delta_words_ticks_stack": [
+            -1,
+            -278695,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-fixed-parameter-71-pdp6-O2",
+          "delta_words_ticks_stack": [
+            -1,
+            -284821,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-fixed-parameter-72-base-O2",
+          "delta_words_ticks_stack": [
+            -1,
+            -278695,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-fixed-parameter-72-pdp6-O2",
+          "delta_words_ticks_stack": [
+            -1,
+            -284821,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-parameter-71-base-O2",
+          "delta_words_ticks_stack": [
+            -1,
+            -285040,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-parameter-71-pdp6-O2",
+          "delta_words_ticks_stack": [
+            -1,
+            -268680,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-parameter-72-base-O2",
+          "delta_words_ticks_stack": [
+            -1,
+            -285040,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-parameter-72-pdp6-O2",
+          "delta_words_ticks_stack": [
+            -1,
+            -268680,
+            0
+          ]
+        }
+      ],
+      "counts": {
+        "EXACT": 624,
+        "PASS": 12,
+        "REUSED": 388
+      },
+      "delta_words_ticks_stack": [
+        -56,
+        -83744896,
+        0
+      ],
+      "rank_gaps": {
+        "O1": 0,
+        "O2": 4513890997,
+        "Os": 0
+      },
+      "ranks": {
+        "O1_loss": 0,
+        "O1_tie": 0,
+        "O1_win": 256,
+        "O2_loss": 137,
+        "O2_tie": 16,
+        "O2_win": 103,
+        "Os_loss": 0,
+        "Os_tie": 35,
+        "Os_win": 221
+      },
+      "reference_report": {
+        "path": "/home/theseus/tmp/gcc-o2-return-edge-v1981.vQ2bCTuV/matrix-v1983/report.json",
+        "sha256": "c9995ca5acd4b636d98e7d884aee127828a59e3d0caf17d90f1a425b7c110bc1"
+      },
+      "report": {
+        "path": "/home/theseus/tmp/gcc-bitfield-rebase-v1991.zdS8tI1R/matrix-v1997/report.json",
+        "sha256": "0fb0a44c14d963b51cab30fec714740c134fd0640b736aa4cf243f070b9b2f7f"
+      }
+    },
+    "nofold": {
+      "absolute_losses": 0,
+      "changed_cells": [
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-wide-grid-v203",
+          "delta_words_ticks_stack": [
+            -12,
+            -20401962,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-wide-grid-v203",
+          "delta_words_ticks_stack": [
+            -12,
+            -20416094,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-wide-grid-v203",
+          "delta_words_ticks_stack": [
+            -12,
+            -20024607,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-wide-grid-v203",
+          "delta_words_ticks_stack": [
+            -12,
+            -20218970,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-fixed-parameter-71-base-O2",
+          "delta_words_ticks_stack": [
+            -1,
+            -278695,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-fixed-parameter-71-pdp6-O2",
+          "delta_words_ticks_stack": [
+            -1,
+            -284821,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-fixed-parameter-72-base-O2",
+          "delta_words_ticks_stack": [
+            -1,
+            -278695,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-fixed-parameter-72-pdp6-O2",
+          "delta_words_ticks_stack": [
+            -1,
+            -284821,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-parameter-71-base-O2",
+          "delta_words_ticks_stack": [
+            -1,
+            -285040,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-parameter-71-pdp6-O2",
+          "delta_words_ticks_stack": [
+            -1,
+            -268680,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-parameter-72-base-O2",
+          "delta_words_ticks_stack": [
+            -1,
+            -285040,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-parameter-72-pdp6-O2",
+          "delta_words_ticks_stack": [
+            -1,
+            -268680,
+            0
+          ]
+        }
+      ],
+      "counts": {
+        "EXACT": 624,
+        "PASS": 12,
+        "REUSED": 388
+      },
+      "delta_words_ticks_stack": [
+        -56,
+        -83296105,
+        0
+      ],
+      "rank_gaps": {
+        "O1": 0,
+        "O2": 4514032994,
+        "Os": 0
+      },
+      "ranks": {
+        "O1_loss": 0,
+        "O1_tie": 0,
+        "O1_win": 256,
+        "O2_loss": 137,
+        "O2_tie": 16,
+        "O2_win": 103,
+        "Os_loss": 0,
+        "Os_tie": 35,
+        "Os_win": 221
+      },
+      "reference_report": {
+        "path": "/home/theseus/tmp/gcc-o2-return-edge-v1981.vQ2bCTuV/matrix-v1982/report.json",
+        "sha256": "5d401996ba4e64d968a7474df2f346eb9b47f291d5337447c43d737580c7a398"
+      },
+      "report": {
+        "path": "/home/theseus/tmp/gcc-bitfield-rebase-v1991.zdS8tI1R/matrix-v1996/report.json",
+        "sha256": "0fb754a8c25375c38ab05f4951941ea92c412757d334f5a1efb9778bdf340c15"
+      }
+    }
+  },
+  "h_cumulative_vs_parent": {
+    "legacy": {
+      "absolute_losses": 0,
+      "changed_cells": [
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-complex-words-v1",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-record-byte-position-v48d",
+          "delta_words_ticks_stack": [
+            0,
+            -18800,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-halfword-member-array-v172a",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-element-address-v204",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-indirect-root-v191",
+          "delta_words_ticks_stack": [
+            0,
+            -42300,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-mixed-grid-v194",
+          "delta_words_ticks_stack": [
+            0,
+            -526400,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-pair-embedded-v204",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-sf-param-v197",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-sf-v197",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-transactions-v202",
+          "delta_words_ticks_stack": [
+            0,
+            -9400,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-union-width-v192",
+          "delta_words_ticks_stack": [
+            0,
+            -141000,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-volatile-array-v188",
+          "delta_words_ticks_stack": [
+            0,
+            -42300,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-volatile-param-v188",
+          "delta_words_ticks_stack": [
+            0,
+            -42300,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-wide-grid-v203",
+          "delta_words_ticks_stack": [
+            -12,
+            -20401962,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-stack-narrow-array-v1",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-stack-narrow-reloc-v1",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-wide-bitfield-static-v60b",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-complex-words-v1",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-record-byte-position-v48d",
+          "delta_words_ticks_stack": [
+            0,
+            -18800,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-halfword-member-array-v172a",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-element-address-v204",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-indirect-root-v191",
+          "delta_words_ticks_stack": [
+            0,
+            -42300,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-grid-v194",
+          "delta_words_ticks_stack": [
+            0,
+            -526400,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-stride-v193",
+          "delta_words_ticks_stack": [
+            0,
+            -169200,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-embedded-v204",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-v197",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-transactions-v202",
+          "delta_words_ticks_stack": [
+            0,
+            -9400,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-union-width-v192",
+          "delta_words_ticks_stack": [
+            0,
+            -141000,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-array-v188",
+          "delta_words_ticks_stack": [
+            0,
+            -42300,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-param-v188",
+          "delta_words_ticks_stack": [
+            0,
+            -42300,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-wide-grid-v203",
+          "delta_words_ticks_stack": [
+            -12,
+            -20416094,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-stack-narrow-array-v1",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-stack-narrow-reloc-v1",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-wide-bitfield-static-v60b",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-complex-words-v1",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-record-byte-position-v48d",
+          "delta_words_ticks_stack": [
+            0,
+            -18800,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-halfword-member-array-v172a",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-element-address-v204",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-indirect-root-v191",
+          "delta_words_ticks_stack": [
+            0,
+            -42300,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-mixed-grid-v194",
+          "delta_words_ticks_stack": [
+            0,
+            -526400,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-pair-embedded-v204",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-sf-param-v197",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-sf-v197",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-transactions-v202",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-union-width-v192",
+          "delta_words_ticks_stack": [
+            0,
+            -141000,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-volatile-array-v188",
+          "delta_words_ticks_stack": [
+            0,
+            -42300,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-volatile-param-v188",
+          "delta_words_ticks_stack": [
+            0,
+            -42300,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-wide-grid-v203",
+          "delta_words_ticks_stack": [
+            -12,
+            -20561467,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-stack-narrow-array-v1",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-stack-narrow-reloc-v1",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-wide-bitfield-static-v60b",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-complex-words-v1",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-record-byte-position-v48d",
+          "delta_words_ticks_stack": [
+            0,
+            -18800,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-halfword-member-array-v172a",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-element-address-v204",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-indirect-root-v191",
+          "delta_words_ticks_stack": [
+            0,
+            -42300,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-grid-v194",
+          "delta_words_ticks_stack": [
+            0,
+            -526400,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-stride-v193",
+          "delta_words_ticks_stack": [
+            0,
+            -169200,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-embedded-v204",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-v197",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-transactions-v202",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-union-width-v192",
+          "delta_words_ticks_stack": [
+            0,
+            -141000,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-array-v188",
+          "delta_words_ticks_stack": [
+            0,
+            -42300,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-param-v188",
+          "delta_words_ticks_stack": [
+            0,
+            -42300,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-wide-grid-v203",
+          "delta_words_ticks_stack": [
+            -12,
+            -20130901,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-stack-narrow-array-v1",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-stack-narrow-reloc-v1",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-wide-bitfield-static-v60b",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "rh18-71-base-O2",
+          "delta_words_ticks_stack": [
+            0,
+            -27798,
+            0
+          ]
+        },
+        {
+          "cell": "rh18-71-pdp6-O2",
+          "delta_words_ticks_stack": [
+            0,
+            -27798,
+            0
+          ]
+        },
+        {
+          "cell": "rh18-72-base-O2",
+          "delta_words_ticks_stack": [
+            0,
+            -27798,
+            0
+          ]
+        },
+        {
+          "cell": "rh18-72-pdp6-O2",
+          "delta_words_ticks_stack": [
+            0,
+            -27798,
+            0
+          ]
+        },
+        {
+          "cell": "sc-dynamic-71-base-O2",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "sc-dynamic-71-pdp6-O2",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "sc-dynamic-72-base-O2",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "sc-dynamic-72-pdp6-O2",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-fixed-71-base-O2",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-fixed-71-pdp6-O2",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-fixed-72-base-O2",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-fixed-72-pdp6-O2",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-fixed-parameter-71-base-O2",
+          "delta_words_ticks_stack": [
+            -1,
+            -283395,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-fixed-parameter-71-pdp6-O2",
+          "delta_words_ticks_stack": [
+            -1,
+            -289521,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-fixed-parameter-72-base-O2",
+          "delta_words_ticks_stack": [
+            -1,
+            -283395,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-fixed-parameter-72-pdp6-O2",
+          "delta_words_ticks_stack": [
+            -1,
+            -289521,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-parameter-71-base-O2",
+          "delta_words_ticks_stack": [
+            -1,
+            -289740,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-parameter-71-pdp6-O2",
+          "delta_words_ticks_stack": [
+            -1,
+            -273380,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-parameter-72-base-O2",
+          "delta_words_ticks_stack": [
+            -1,
+            -289740,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-parameter-72-pdp6-O2",
+          "delta_words_ticks_stack": [
+            -1,
+            -273380,
+            0
+          ]
+        }
+      ],
+      "counts": {
+        "EXACT": 624,
+        "PASS": 12,
+        "REUSED": 388
+      },
+      "delta_words_ticks_stack": [
+        -56,
+        -87719488,
+        0
+      ],
+      "rank_gaps": {
+        "O1": 0,
+        "O2": 4513890997,
+        "Os": 0
+      },
+      "ranks": {
+        "O1_loss": 0,
+        "O1_tie": 0,
+        "O1_win": 256,
+        "O2_loss": 137,
+        "O2_tie": 16,
+        "O2_win": 103,
+        "Os_loss": 0,
+        "Os_tie": 35,
+        "Os_win": 221
+      },
+      "reference_report": {
+        "path": "/home/theseus/tmp/gcc-o2-skip-chain-v1969.15ZzZB3l/matrix-v1973/report.json",
+        "sha256": "ac48259a222780bdff7364bc4bb8b61e738d2929ea54acf5fdb2f8953ebf3d50"
+      },
+      "report": {
+        "path": "/home/theseus/tmp/gcc-bitfield-rebase-v1991.zdS8tI1R/matrix-v1997/report.json",
+        "sha256": "0fb0a44c14d963b51cab30fec714740c134fd0640b736aa4cf243f070b9b2f7f"
+      }
+    },
+    "nofold": {
+      "absolute_losses": 0,
+      "changed_cells": [
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-complex-words-v1",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-packed-record-byte-position-v48d",
+          "delta_words_ticks_stack": [
+            0,
+            -18800,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-halfword-member-array-v172a",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-element-address-v204",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-indirect-root-v191",
+          "delta_words_ticks_stack": [
+            0,
+            -42300,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-mixed-grid-v194",
+          "delta_words_ticks_stack": [
+            0,
+            -526400,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-pair-embedded-v204",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-sf-param-v197",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-sf-v197",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-transactions-v202",
+          "delta_words_ticks_stack": [
+            0,
+            -9400,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-union-width-v192",
+          "delta_words_ticks_stack": [
+            0,
+            -141000,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-volatile-array-v188",
+          "delta_words_ticks_stack": [
+            0,
+            -42300,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-volatile-param-v188",
+          "delta_words_ticks_stack": [
+            0,
+            -42300,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-wide-grid-v203",
+          "delta_words_ticks_stack": [
+            -12,
+            -20401962,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-stack-narrow-array-v1",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-stack-narrow-reloc-v1",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-wide-bitfield-static-v60b",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-complex-words-v1",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-packed-record-byte-position-v48d",
+          "delta_words_ticks_stack": [
+            0,
+            -18800,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-halfword-member-array-v172a",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-element-address-v204",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-indirect-root-v191",
+          "delta_words_ticks_stack": [
+            0,
+            -42300,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-grid-v194",
+          "delta_words_ticks_stack": [
+            0,
+            -526400,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-stride-v193",
+          "delta_words_ticks_stack": [
+            0,
+            -169200,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-embedded-v204",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-v197",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-transactions-v202",
+          "delta_words_ticks_stack": [
+            0,
+            -9400,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-union-width-v192",
+          "delta_words_ticks_stack": [
+            0,
+            -141000,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-array-v188",
+          "delta_words_ticks_stack": [
+            0,
+            -42300,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-param-v188",
+          "delta_words_ticks_stack": [
+            0,
+            -42300,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-wide-grid-v203",
+          "delta_words_ticks_stack": [
+            -12,
+            -20416094,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-stack-narrow-array-v1",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-stack-narrow-reloc-v1",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-wide-bitfield-static-v60b",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-complex-words-v1",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-packed-record-byte-position-v48d",
+          "delta_words_ticks_stack": [
+            0,
+            -18800,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-halfword-member-array-v172a",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-element-address-v204",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-indirect-root-v191",
+          "delta_words_ticks_stack": [
+            0,
+            -42300,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-mixed-grid-v194",
+          "delta_words_ticks_stack": [
+            0,
+            -526400,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-pair-embedded-v204",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-sf-param-v197",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-sf-v197",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-transactions-v202",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-union-width-v192",
+          "delta_words_ticks_stack": [
+            0,
+            -141000,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-volatile-array-v188",
+          "delta_words_ticks_stack": [
+            0,
+            -42300,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-volatile-param-v188",
+          "delta_words_ticks_stack": [
+            0,
+            -42300,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-wide-grid-v203",
+          "delta_words_ticks_stack": [
+            -12,
+            -20024607,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-stack-narrow-array-v1",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-stack-narrow-reloc-v1",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-wide-bitfield-static-v60b",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-complex-words-v1",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-packed-record-byte-position-v48d",
+          "delta_words_ticks_stack": [
+            0,
+            -18800,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-halfword-member-array-v172a",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-element-address-v204",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-indirect-root-v191",
+          "delta_words_ticks_stack": [
+            0,
+            -42300,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-grid-v194",
+          "delta_words_ticks_stack": [
+            0,
+            -526400,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-stride-v193",
+          "delta_words_ticks_stack": [
+            0,
+            -169200,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-embedded-v204",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-parameter-v204",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-v197",
+          "delta_words_ticks_stack": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-transactions-v202",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-union-width-v192",
+          "delta_words_ticks_stack": [
+            0,
+            -141000,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-array-v188",
+          "delta_words_ticks_stack": [
+            0,
+            -42300,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-param-v188",
+          "delta_words_ticks_stack": [
+            0,
+            -42300,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-wide-grid-v203",
+          "delta_words_ticks_stack": [
+            -12,
+            -20218970,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-stack-narrow-array-v1",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-stack-narrow-reloc-v1",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-wide-bitfield-static-v60b",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "rh18-71-base-O2",
+          "delta_words_ticks_stack": [
+            0,
+            -27798,
+            0
+          ]
+        },
+        {
+          "cell": "rh18-71-pdp6-O2",
+          "delta_words_ticks_stack": [
+            0,
+            -27798,
+            0
+          ]
+        },
+        {
+          "cell": "rh18-72-base-O2",
+          "delta_words_ticks_stack": [
+            0,
+            -27798,
+            0
+          ]
+        },
+        {
+          "cell": "rh18-72-pdp6-O2",
+          "delta_words_ticks_stack": [
+            0,
+            -27798,
+            0
+          ]
+        },
+        {
+          "cell": "sc-dynamic-71-base-O2",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "sc-dynamic-71-pdp6-O2",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "sc-dynamic-72-base-O2",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "sc-dynamic-72-pdp6-O2",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-fixed-71-base-O2",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-fixed-71-pdp6-O2",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-fixed-72-base-O2",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-fixed-72-pdp6-O2",
+          "delta_words_ticks_stack": [
+            0,
+            -4700,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-fixed-parameter-71-base-O2",
+          "delta_words_ticks_stack": [
+            -1,
+            -283395,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-fixed-parameter-71-pdp6-O2",
+          "delta_words_ticks_stack": [
+            -1,
+            -289521,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-fixed-parameter-72-base-O2",
+          "delta_words_ticks_stack": [
+            -1,
+            -283395,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-fixed-parameter-72-pdp6-O2",
+          "delta_words_ticks_stack": [
+            -1,
+            -289521,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-parameter-71-base-O2",
+          "delta_words_ticks_stack": [
+            -1,
+            -289740,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-parameter-71-pdp6-O2",
+          "delta_words_ticks_stack": [
+            -1,
+            -273380,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-parameter-72-base-O2",
+          "delta_words_ticks_stack": [
+            -1,
+            -289740,
+            0
+          ]
+        },
+        {
+          "cell": "sc-root-parameter-72-pdp6-O2",
+          "delta_words_ticks_stack": [
+            -1,
+            -273380,
+            0
+          ]
+        }
+      ],
+      "counts": {
+        "EXACT": 624,
+        "PASS": 12,
+        "REUSED": 388
+      },
+      "delta_words_ticks_stack": [
+        -56,
+        -87270697,
+        0
+      ],
+      "rank_gaps": {
+        "O1": 0,
+        "O2": 4514032994,
+        "Os": 0
+      },
+      "ranks": {
+        "O1_loss": 0,
+        "O1_tie": 0,
+        "O1_win": 256,
+        "O2_loss": 137,
+        "O2_tie": 16,
+        "O2_win": 103,
+        "Os_loss": 0,
+        "Os_tie": 35,
+        "Os_win": 221
+      },
+      "reference_report": {
+        "path": "/home/theseus/tmp/gcc-o2-skip-chain-v1969.15ZzZB3l/matrix-v1972/report.json",
+        "sha256": "f4306958206eafcc04379bad0938dd3609711ac4d7bdc66cb83f383c4a181f94"
+      },
+      "report": {
+        "path": "/home/theseus/tmp/gcc-bitfield-rebase-v1991.zdS8tI1R/matrix-v1996/report.json",
+        "sha256": "0fb754a8c25375c38ab05f4951941ea92c412757d334f5a1efb9778bdf340c15"
+      }
+    }
+  },
+  "limits": [
+    "V1978 equal diamond 60 absolute losses, V1979 no-force-mem14 losses, V1980 narrow probes unprofitable or ineffective. V1986 reversing compare operands caused2 time losses.",
+    "V1987/V1988 replay startup corrected using existing exit symbol selection; installed SIMH reproduced known floating failures on both control and candidate. V1989 uses V1095 clean simulator, all PASS.",
+    "Concurrent approved production V375 installed during work; frozen exact V1454 prefix for historical harness, new installed V375 H1024 objects exact to V1454. No changes to live installation by this task.",
+    "Hybrid return rebase V1998 had8 unexpected G differences consistent with mixed generated objects, rejected. Complete V2000 source rebuild restores all462 assemblies. Candidate CAM archive and generated objects built together; consolidated clean release still open.",
+    "Independent KCC comparison and broader physical observation open; O2 137 deficits. No general optimality claim."
+  ],
+  "parent": {
+    "path": "manifests/PDP6-GCC-PHASE-H-O2-SKIP-LAYOUT-20261211-V1977.json",
+    "sha256": "d5c1af3420fd78152acd78feb36b54b66ab87f4a0f75d9697c0f94d3e194e409"
+  },
+  "patch": {
+    "path": "/home/theseus/tmp/gcc-bitfield-rebase-v1991.zdS8tI1R/return-cam-bitfield-v2002.patch",
+    "sha256": "531fcd3f4c497b3ee8f49df08a4b05948b398c0e9c7fdb8dbf38455666b7ce7c"
+  },
+  "physical": {
+    "marked_intervals": 256,
+    "profiles": 16,
+    "report": {
+      "path": "/home/theseus/tmp/gcc-o2-return-edge-v1981.vQ2bCTuV/packed-observer-v1985/report.json",
+      "sha256": "64b5023a8d8752f028fb0367f5c0563c10562c04173583b466726d9f9628a2ef"
+    },
+    "requests": 792,
+    "scope": "V202/V203 marked intervals; rebound by exact H object identity after CAM and V375"
+  },
+  "policy": [
+    "V1981 emit direct one-word POPJ for a bare recognized return also reachable by fallthrough; retain original label and return.",
+    "V1990 only fold dead ordinary word loads in existing CAM right operand order, adjacent or across a unit address update using original EA -1(AC). No volatile/special loads or fixed/global clobber. Reuse peep2 liveness and existing recognizer.",
+    "V375 bitfield fallback physical-to-storage-unit correction retained. All absolute gates unchanged."
+  ],
+  "production_rebase": {
+    "control_and_candidate_outcomes": 16,
+    "frozen_prefix": "/home/theseus/tmp/gcc-bitfield-rebase-v1991.zdS8tI1R/prefix-v1454",
+    "historical_baseline_objects_exact": 1024,
+    "installed_nofold": {
+      "path": "/home/theseus/tmp/gcc-bitfield-rebase-v1991.zdS8tI1R/matrix-v1994/report.json",
+      "sha256": "1107e3da5237429a0fbff0a63cedf13b1f6eaece3f1bba9004957a3497d5c40e"
+    },
+    "installed_v375": {
+      "path": "/home/theseus/tmp/gcc-bitfield-rebase-v1991.zdS8tI1R/installed-v375/cc1",
+      "sha256": "be26e59121359055c6cd719bdd101de4354ca4dcd8e2bf5dae63a65091c85053"
+    },
+    "previous": {
+      "path": "manifests/PDP6-GCC-PHASE-H-PRODUCTION-20261211-V1454.json",
+      "sha256": "ab2ae469bedfffb22c1576e8fa4b02005df228a7151377613a360bb2628eac92"
+    },
+    "project_state": "/home/theseus/git/DAIMOS/PROJECT-STATE.MD",
+    "regression": {
+      "path": "/home/theseus/tmp/gcc-bitfield-rebase-v1991.zdS8tI1R/cam/v373.log",
+      "sha256": "012bd669845687f08f58aac567d340c2ad49b0cc2aea5702f03267ee8aa07ac0"
+    },
+    "release_commit": "cfd635ef",
+    "source_commit": "28a55998638b5a1aa818a7041022bae162b2077e",
+    "verified_bound_files": 48
+  },
+  "reports": {
+    "alu": {
+      "path": "/home/theseus/tmp/gcc-o2-mem-policy-v1980.tYPU0vGn/alu/matrix-v1980/report.json",
+      "sha256": "11c31b8a6ec8b5ec98ced2bbf848cfb5bdaf9f9b1eef4f7b242b58808c6580ee"
+    },
+    "both": {
+      "path": "/home/theseus/tmp/gcc-o2-mem-policy-v1980.tYPU0vGn/both/matrix-v1980/report.json",
+      "sha256": "465195d6ea3c0993f35d3a606af4497abbfccddc5620a7965c6d95a570296470"
+    },
+    "cam_broad": {
+      "path": "/home/theseus/tmp/gcc-o2-cam-fold-v1986.CCUpjniW/matrix-v1986/report.json",
+      "sha256": "35404de7646f3d2f2d7760fb3d0f4f05170ac3046c6d0f2b5bb02da3a55d90fb"
+    },
+    "cam_ordered": {
+      "path": "/home/theseus/tmp/gcc-bitfield-rebase-v1991.zdS8tI1R/matrix-v1993/report.json",
+      "sha256": "00441b33baedde6b8641dc1ac1345ca64a02254fbab8f2b2adf7b931acb250d2"
+    },
+    "clean_return_g": {
+      "path": "/home/theseus/tmp/gcc-bitfield-rebase-v1991.zdS8tI1R/extra-v2001/results.jsonl",
+      "sha256": "80ffcd144630746331a378dad4b716ad0394b4c87970b122f64814b68227696a"
+    },
+    "compare": {
+      "path": "/home/theseus/tmp/gcc-o2-mem-policy-v1980.tYPU0vGn/compare/matrix-v1980/report.json",
+      "sha256": "ed8b460788af11973e4fce5925e4885a464f22e421a32423da4ebb7047706f3c"
+    },
+    "diamond": {
+      "path": "/home/theseus/tmp/gcc-o2-diamond-v1978.3c6GOxzO/matrix-v1978/report.json",
+      "sha256": "51b9c522e949453b147ca2066d39e5e24c9132ef170f89cec0e82a41a2867480"
+    },
+    "hybrid_g_rejected": {
+      "path": "/home/theseus/tmp/gcc-bitfield-rebase-v1991.zdS8tI1R/extra-v1998/results.jsonl",
+      "sha256": "0b6f1bdb7a0c3f2f5a4f2e56082b7e7d46fc3455bbecc4b915eeee55e1fe2353"
+    },
+    "no_force_mem": {
+      "path": "/home/theseus/tmp/gcc-o2-diamond-v1978.3c6GOxzO/matrix-v1979/report.json",
+      "sha256": "a748037c8326205581cf1c016c7515f75c9e7c39950231f6572cf89cbe8825be"
+    }
+  },
+  "return_stage": {
+    "compiler": {
+      "path": "/home/theseus/tmp/gcc-o2-return-edge-v1981.vQ2bCTuV/return/cc1",
+      "sha256": "7ef8443190595f9fd95545bbc391920daa41f682bf7ed2988aaa987dced056a2"
+    },
+    "h": {
+      "legacy": {
+        "absolute_losses": 0,
+        "changed_cells": [
+          {
+            "cell": "main-candidate-71-base-O2-gcc-packed-complex-words-v1",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-base-O2-gcc-packed-record-byte-position-v48d",
+            "delta_words_ticks_stack": [
+              0,
+              -18800,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-base-O2-gcc-pdp6-halfword-member-array-v172a",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-element-address-v204",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-indirect-root-v191",
+            "delta_words_ticks_stack": [
+              0,
+              -42300,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-mixed-grid-v194",
+            "delta_words_ticks_stack": [
+              0,
+              -526400,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-pair-embedded-v204",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-sf-param-v197",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-sf-v197",
+            "delta_words_ticks_stack": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-transactions-v202",
+            "delta_words_ticks_stack": [
+              0,
+              -9400,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-union-width-v192",
+            "delta_words_ticks_stack": [
+              0,
+              -141000,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-volatile-array-v188",
+            "delta_words_ticks_stack": [
+              0,
+              -42300,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-volatile-param-v188",
+            "delta_words_ticks_stack": [
+              0,
+              -42300,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-base-O2-gcc-stack-narrow-array-v1",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-base-O2-gcc-stack-narrow-reloc-v1",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-base-O2-gcc-wide-bitfield-static-v60b",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-packed-complex-words-v1",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-packed-record-byte-position-v48d",
+            "delta_words_ticks_stack": [
+              0,
+              -18800,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-halfword-member-array-v172a",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-element-address-v204",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-indirect-root-v191",
+            "delta_words_ticks_stack": [
+              0,
+              -42300,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-grid-v194",
+            "delta_words_ticks_stack": [
+              0,
+              -526400,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-stride-v193",
+            "delta_words_ticks_stack": [
+              0,
+              -169200,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-embedded-v204",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-parameter-v204",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-v197",
+            "delta_words_ticks_stack": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-transactions-v202",
+            "delta_words_ticks_stack": [
+              0,
+              -9400,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-union-width-v192",
+            "delta_words_ticks_stack": [
+              0,
+              -141000,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-array-v188",
+            "delta_words_ticks_stack": [
+              0,
+              -42300,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-param-v188",
+            "delta_words_ticks_stack": [
+              0,
+              -42300,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-stack-narrow-array-v1",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-stack-narrow-reloc-v1",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-wide-bitfield-static-v60b",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-packed-complex-words-v1",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-packed-record-byte-position-v48d",
+            "delta_words_ticks_stack": [
+              0,
+              -18800,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-pdp6-halfword-member-array-v172a",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-element-address-v204",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-indirect-root-v191",
+            "delta_words_ticks_stack": [
+              0,
+              -42300,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-mixed-grid-v194",
+            "delta_words_ticks_stack": [
+              0,
+              -526400,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-pair-embedded-v204",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-sf-param-v197",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-sf-v197",
+            "delta_words_ticks_stack": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-transactions-v202",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-union-width-v192",
+            "delta_words_ticks_stack": [
+              0,
+              -141000,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-volatile-array-v188",
+            "delta_words_ticks_stack": [
+              0,
+              -42300,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-volatile-param-v188",
+            "delta_words_ticks_stack": [
+              0,
+              -42300,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-stack-narrow-array-v1",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-stack-narrow-reloc-v1",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-wide-bitfield-static-v60b",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-packed-complex-words-v1",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-packed-record-byte-position-v48d",
+            "delta_words_ticks_stack": [
+              0,
+              -18800,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-halfword-member-array-v172a",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-element-address-v204",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-indirect-root-v191",
+            "delta_words_ticks_stack": [
+              0,
+              -42300,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-grid-v194",
+            "delta_words_ticks_stack": [
+              0,
+              -526400,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-stride-v193",
+            "delta_words_ticks_stack": [
+              0,
+              -169200,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-embedded-v204",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-parameter-v204",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-v197",
+            "delta_words_ticks_stack": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-transactions-v202",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-union-width-v192",
+            "delta_words_ticks_stack": [
+              0,
+              -141000,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-array-v188",
+            "delta_words_ticks_stack": [
+              0,
+              -42300,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-param-v188",
+            "delta_words_ticks_stack": [
+              0,
+              -42300,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-stack-narrow-array-v1",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-stack-narrow-reloc-v1",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-wide-bitfield-static-v60b",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "rh18-71-base-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -27798,
+              0
+            ]
+          },
+          {
+            "cell": "rh18-71-pdp6-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -27798,
+              0
+            ]
+          },
+          {
+            "cell": "rh18-72-base-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -27798,
+              0
+            ]
+          },
+          {
+            "cell": "rh18-72-pdp6-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -27798,
+              0
+            ]
+          },
+          {
+            "cell": "sc-dynamic-71-base-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "sc-dynamic-71-pdp6-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "sc-dynamic-72-base-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "sc-dynamic-72-pdp6-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "sc-root-fixed-71-base-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "sc-root-fixed-71-pdp6-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "sc-root-fixed-72-base-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "sc-root-fixed-72-pdp6-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "sc-root-fixed-parameter-71-base-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "sc-root-fixed-parameter-71-pdp6-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "sc-root-fixed-parameter-72-base-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "sc-root-fixed-parameter-72-pdp6-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "sc-root-parameter-71-base-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "sc-root-parameter-71-pdp6-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "sc-root-parameter-72-base-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "sc-root-parameter-72-pdp6-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          }
+        ],
+        "counts": {
+          "EXACT": 624,
+          "PASS": 90,
+          "REUSED": 310
+        },
+        "delta_words_ticks_stack": [
+          0,
+          -3974592,
+          0
+        ],
+        "rank_gaps": {
+          "O1": 0,
+          "O2": 4577184686,
+          "Os": 0
+        },
+        "ranks": {
+          "O1_loss": 0,
+          "O1_tie": 0,
+          "O1_win": 256,
+          "O2_loss": 140,
+          "O2_tie": 16,
+          "O2_win": 100,
+          "Os_loss": 0,
+          "Os_tie": 35,
+          "Os_win": 221
+        },
+        "reference_report": {
+          "path": "/home/theseus/tmp/gcc-o2-skip-chain-v1969.15ZzZB3l/matrix-v1973/report.json",
+          "sha256": "ac48259a222780bdff7364bc4bb8b61e738d2929ea54acf5fdb2f8953ebf3d50"
+        },
+        "report": {
+          "path": "/home/theseus/tmp/gcc-o2-return-edge-v1981.vQ2bCTuV/matrix-v1983/report.json",
+          "sha256": "c9995ca5acd4b636d98e7d884aee127828a59e3d0caf17d90f1a425b7c110bc1"
+        }
+      },
+      "nofold": {
+        "absolute_losses": 0,
+        "changed_cells": [
+          {
+            "cell": "main-candidate-71-base-O2-gcc-packed-complex-words-v1",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-base-O2-gcc-packed-record-byte-position-v48d",
+            "delta_words_ticks_stack": [
+              0,
+              -18800,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-base-O2-gcc-pdp6-halfword-member-array-v172a",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-element-address-v204",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-indirect-root-v191",
+            "delta_words_ticks_stack": [
+              0,
+              -42300,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-mixed-grid-v194",
+            "delta_words_ticks_stack": [
+              0,
+              -526400,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-pair-embedded-v204",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-sf-param-v197",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-sf-v197",
+            "delta_words_ticks_stack": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-transactions-v202",
+            "delta_words_ticks_stack": [
+              0,
+              -9400,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-union-width-v192",
+            "delta_words_ticks_stack": [
+              0,
+              -141000,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-volatile-array-v188",
+            "delta_words_ticks_stack": [
+              0,
+              -42300,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-volatile-param-v188",
+            "delta_words_ticks_stack": [
+              0,
+              -42300,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-base-O2-gcc-stack-narrow-array-v1",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-base-O2-gcc-stack-narrow-reloc-v1",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-base-O2-gcc-wide-bitfield-static-v60b",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-packed-complex-words-v1",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-packed-record-byte-position-v48d",
+            "delta_words_ticks_stack": [
+              0,
+              -18800,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-halfword-member-array-v172a",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-element-address-v204",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-indirect-root-v191",
+            "delta_words_ticks_stack": [
+              0,
+              -42300,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-grid-v194",
+            "delta_words_ticks_stack": [
+              0,
+              -526400,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-stride-v193",
+            "delta_words_ticks_stack": [
+              0,
+              -169200,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-embedded-v204",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-parameter-v204",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-v197",
+            "delta_words_ticks_stack": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-transactions-v202",
+            "delta_words_ticks_stack": [
+              0,
+              -9400,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-union-width-v192",
+            "delta_words_ticks_stack": [
+              0,
+              -141000,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-array-v188",
+            "delta_words_ticks_stack": [
+              0,
+              -42300,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-param-v188",
+            "delta_words_ticks_stack": [
+              0,
+              -42300,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-stack-narrow-array-v1",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-stack-narrow-reloc-v1",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-71-pdp6-O2-gcc-wide-bitfield-static-v60b",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-packed-complex-words-v1",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-packed-record-byte-position-v48d",
+            "delta_words_ticks_stack": [
+              0,
+              -18800,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-pdp6-halfword-member-array-v172a",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-element-address-v204",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-indirect-root-v191",
+            "delta_words_ticks_stack": [
+              0,
+              -42300,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-mixed-grid-v194",
+            "delta_words_ticks_stack": [
+              0,
+              -526400,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-pair-embedded-v204",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-pair-parameter-v204",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-sf-param-v197",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-sf-v197",
+            "delta_words_ticks_stack": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-transactions-v202",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-union-width-v192",
+            "delta_words_ticks_stack": [
+              0,
+              -141000,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-volatile-array-v188",
+            "delta_words_ticks_stack": [
+              0,
+              -42300,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-volatile-param-v188",
+            "delta_words_ticks_stack": [
+              0,
+              -42300,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-stack-narrow-array-v1",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-stack-narrow-reloc-v1",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-base-O2-gcc-wide-bitfield-static-v60b",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-packed-complex-words-v1",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-packed-record-byte-position-v48d",
+            "delta_words_ticks_stack": [
+              0,
+              -18800,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-halfword-member-array-v172a",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-element-address-v204",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-indirect-root-v191",
+            "delta_words_ticks_stack": [
+              0,
+              -42300,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-grid-v194",
+            "delta_words_ticks_stack": [
+              0,
+              -526400,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-stride-v193",
+            "delta_words_ticks_stack": [
+              0,
+              -169200,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-embedded-v204",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-parameter-v204",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-param-v197",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-v197",
+            "delta_words_ticks_stack": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-transactions-v202",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-union-width-v192",
+            "delta_words_ticks_stack": [
+              0,
+              -141000,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-array-v188",
+            "delta_words_ticks_stack": [
+              0,
+              -42300,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-param-v188",
+            "delta_words_ticks_stack": [
+              0,
+              -42300,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-stack-narrow-array-v1",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-stack-narrow-reloc-v1",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "main-candidate-72-pdp6-O2-gcc-wide-bitfield-static-v60b",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "rh18-71-base-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -27798,
+              0
+            ]
+          },
+          {
+            "cell": "rh18-71-pdp6-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -27798,
+              0
+            ]
+          },
+          {
+            "cell": "rh18-72-base-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -27798,
+              0
+            ]
+          },
+          {
+            "cell": "rh18-72-pdp6-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -27798,
+              0
+            ]
+          },
+          {
+            "cell": "sc-dynamic-71-base-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "sc-dynamic-71-pdp6-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "sc-dynamic-72-base-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "sc-dynamic-72-pdp6-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "sc-root-fixed-71-base-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "sc-root-fixed-71-pdp6-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "sc-root-fixed-72-base-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "sc-root-fixed-72-pdp6-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "sc-root-fixed-parameter-71-base-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "sc-root-fixed-parameter-71-pdp6-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "sc-root-fixed-parameter-72-base-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "sc-root-fixed-parameter-72-pdp6-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "sc-root-parameter-71-base-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "sc-root-parameter-71-pdp6-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "sc-root-parameter-72-base-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          },
+          {
+            "cell": "sc-root-parameter-72-pdp6-O2",
+            "delta_words_ticks_stack": [
+              0,
+              -4700,
+              0
+            ]
+          }
+        ],
+        "counts": {
+          "EXACT": 624,
+          "REUSED": 400
+        },
+        "delta_words_ticks_stack": [
+          0,
+          -3974592,
+          0
+        ],
+        "rank_gaps": {
+          "O1": 0,
+          "O2": 4578404537,
+          "Os": 0
+        },
+        "ranks": {
+          "O1_loss": 0,
+          "O1_tie": 0,
+          "O1_win": 256,
+          "O2_loss": 140,
+          "O2_tie": 16,
+          "O2_win": 100,
+          "Os_loss": 0,
+          "Os_tie": 35,
+          "Os_win": 221
+        },
+        "reference_report": {
+          "path": "/home/theseus/tmp/gcc-o2-skip-chain-v1969.15ZzZB3l/matrix-v1972/report.json",
+          "sha256": "f4306958206eafcc04379bad0938dd3609711ac4d7bdc66cb83f383c4a181f94"
+        },
+        "report": {
+          "path": "/home/theseus/tmp/gcc-o2-return-edge-v1981.vQ2bCTuV/matrix-v1982/report.json",
+          "sha256": "5d401996ba4e64d968a7474df2f346eb9b47f291d5337447c43d737580c7a398"
+        }
+      }
+    }
+  },
+  "schema": "gcc-phase-h-o2-return-cam-bitfield-rebase-v2002",
+  "source_files": {
+    "gcc/Makefile.in": {
+      "path": "/home/theseus/tmp/gcc-o2-cam-fold-v1986.CCUpjniW/source-v1986/gcc/Makefile.in",
+      "sha256": "3afa5e5c45d782b02d1564df580f3205e0d61148c34d38398fbe1d2fd22b8059"
+    },
+    "gcc/basic-block.h": {
+      "path": "/home/theseus/tmp/gcc-o2-cam-fold-v1986.CCUpjniW/source-v1986/gcc/basic-block.h",
+      "sha256": "2ecbefd261160ed76838cd5950ad59dd3873584d0d905ea6bd0e53cbe8414a21"
+    },
+    "gcc/bb-reorder.c": {
+      "path": "/home/theseus/tmp/gcc-o2-cam-fold-v1986.CCUpjniW/source-v1986/gcc/bb-reorder.c",
+      "sha256": "6dc1102ad04b8cf1b152227822732c0c70e261b4a16783566ff7b9f64ebceaec"
+    },
+    "gcc/config/pdp10/pdp10-protos.h": {
+      "path": "/home/theseus/tmp/gcc-o2-cam-fold-v1986.CCUpjniW/source-v1986/gcc/config/pdp10/pdp10-protos.h",
+      "sha256": "bb88584252c6ac8ef5a943d7d148f772634f18f6b106f208a18ed80fb4360be7"
+    },
+    "gcc/config/pdp10/pdp10.c": {
+      "path": "/home/theseus/tmp/gcc-o2-cam-fold-v1986.CCUpjniW/source-v1986/gcc/config/pdp10/pdp10.c",
+      "sha256": "f38180f361298e89b085f0766aca9f00567c85a7540c3462afdb05be6b39ee9f"
+    },
+    "gcc/config/pdp10/pdp10.h": {
+      "path": "/home/theseus/tmp/gcc-o2-cam-fold-v1986.CCUpjniW/source-v1986/gcc/config/pdp10/pdp10.h",
+      "sha256": "8a2b6347976639bd617e7828726a27257d40d82296eccccd07fb5593c5ce5be7"
+    },
+    "gcc/config/pdp10/pdp10.md": {
+      "path": "/home/theseus/tmp/gcc-o2-cam-fold-v1986.CCUpjniW/source-v1986/gcc/config/pdp10/pdp10.md",
+      "sha256": "dccd40267b5688ff372b4713ea2bcb108c1c4136db553a185457cda372c2a1f6"
+    },
+    "gcc/cse.c": {
+      "path": "/home/theseus/tmp/gcc-o2-cam-fold-v1986.CCUpjniW/source-v1986/gcc/cse.c",
+      "sha256": "7eb7c223a890b4414817f755b2b8b57448e767662267d337f45cab0a8e6ba89d"
+    },
+    "gcc/expmed.c": {
+      "path": "/home/theseus/tmp/gcc-bitfield-rebase-v1991.zdS8tI1R/expmed-v375.c",
+      "sha256": "3491a002ba29e054842496c483c66717c7dc01436fd08b8d73b058ff3c3bfec5"
+    },
+    "gcc/expr.c": {
+      "path": "/home/theseus/tmp/gcc-o2-cam-fold-v1986.CCUpjniW/source-v1986/gcc/expr.c",
+      "sha256": "c9c179cd8e5c8f77fa6dd4ade418017c71de6dae0e2f82b0ca3f613f7cd8ec04"
+    },
+    "gcc/gcse.c": {
+      "path": "/home/theseus/tmp/gcc-o2-cam-fold-v1986.CCUpjniW/source-v1986/gcc/gcse.c",
+      "sha256": "462a8d6a7f31b1084284c5a877699ecfda9130e72cd88e2679bacf86bd4cffcd"
+    },
+    "gcc/global.c": {
+      "path": "/home/theseus/tmp/gcc-o2-cam-fold-v1986.CCUpjniW/source-v1986/gcc/global.c",
+      "sha256": "9780105a7beec037704597c26648668aa662cdf430003551e0c37d8ce08d7f34"
+    },
+    "gcc/local-alloc.c": {
+      "path": "/home/theseus/tmp/gcc-o2-cam-fold-v1986.CCUpjniW/source-v1986/gcc/local-alloc.c",
+      "sha256": "7c36c8f7e6a8f3f491bdfd65840a676bac202d20ea4cedc8d26e48987b63f148"
+    },
+    "gcc/loop.c": {
+      "path": "/home/theseus/tmp/gcc-o2-cam-fold-v1986.CCUpjniW/source-v1986/gcc/loop.c",
+      "sha256": "5e7be2e40041f57597b7c3349b8bd8fd01747689ce66bf1104998e5f4686a2db"
+    },
+    "gcc/reload1.c": {
+      "path": "/home/theseus/tmp/gcc-o2-cam-fold-v1986.CCUpjniW/source-v1986/gcc/reload1.c",
+      "sha256": "26b87bf0f65f5236d8ecc27c3a4592aaa428b4215cd5487dc0b86c59dc10052f"
+    },
+    "gcc/rtl.h": {
+      "path": "/home/theseus/tmp/gcc-o2-cam-fold-v1986.CCUpjniW/source-v1986/gcc/rtl.h",
+      "sha256": "90c410d70e8d23eebbdf0620fbf217bcd077708a5021074e9ebf617e2c496bef"
+    },
+    "gcc/toplev.c": {
+      "path": "/home/theseus/tmp/gcc-o2-cam-fold-v1986.CCUpjniW/source-v1986/gcc/toplev.c",
+      "sha256": "3e9b9be5cae39fe709107aad08c93247b4c071e23fcee4df63c155be20a71fbd"
+    }
+  },
+  "source_root": "/home/theseus/tmp/gcc-o2-cam-fold-v1986.CCUpjniW/source-v1986",
+  "status": "Private scoped candidate; H1024 both modes; G436 assembly exact and26 changed replayed against V1971, then all462 assembly exact after rebase; V373 PASS; Os and O1 closed; O2 rank137 open",
+  "testkit_files": {
+    "tools/observe-packed-v1985.py": "330b65a5f69cfa9f3fd2407e0d9ef9cac88da47c8f173db91dbd55d0ec036039",
+    "tools/replay-g-delta-v1989.py": "7ad43fea8c77723a022d3061dc5c325c763ba9d3c40a3ac7d1d1394343d5e8e3"
+  }
+}

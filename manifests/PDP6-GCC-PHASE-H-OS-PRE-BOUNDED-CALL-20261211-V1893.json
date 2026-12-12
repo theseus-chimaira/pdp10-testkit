@@ -1,0 +1,341 @@
+{
+  "candidate": {
+    "path": "/home/theseus/tmp/gcc-os-pre-calls-v1887.CjzdSyVh/one/cc1",
+    "sha256": "1bb33fde11d213fa0ad15ea3f7430a5c1bbb73533f3b78a0127e8f1b4b2bbacc"
+  },
+  "g": {
+    "assembly_exact": 462,
+    "reference_report": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/extra-v1882/results.jsonl",
+      "sha256": "dbb7ab865ba5b542ac1d392ad574902d2482c273860386aacfe45885b3afd645"
+    },
+    "report": {
+      "path": "/home/theseus/tmp/gcc-os-pre-calls-v1887.CjzdSyVh/extra-v1891/results.jsonl",
+      "sha256": "88738bf72758c25b3b3f743d7162fd74b650d1e451af774a8625e001dd2eee1c"
+    }
+  },
+  "h": {
+    "legacy": {
+      "absolute_losses": 0,
+      "changed_cells": [
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-di-roots-v199",
+          "delta_words_ticks_stack": [
+            -24,
+            -590799,
+            -1
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-di-roots-v199",
+          "delta_words_ticks_stack": [
+            -24,
+            -589465,
+            -1
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-di-roots-v199",
+          "delta_words_ticks_stack": [
+            -24,
+            -585693,
+            -1
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-di-roots-v199",
+          "delta_words_ticks_stack": [
+            -24,
+            -585693,
+            -1
+          ]
+        }
+      ],
+      "counts": {
+        "EXACT": 672,
+        "PASS": 4,
+        "REUSED": 348
+      },
+      "delta_words_ticks_stack": [
+        -96,
+        -2351650,
+        -4
+      ],
+      "rank_gaps": {
+        "O1": 0,
+        "O2": 4558139212,
+        "Os": 69
+      },
+      "ranks": {
+        "O1_win": 256,
+        "O2_loss": 150,
+        "O2_tie": 12,
+        "O2_win": 94,
+        "Os_loss": 11,
+        "Os_tie": 29,
+        "Os_win": 216
+      },
+      "reference_report": {
+        "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/matrix-v1881/report.json",
+        "sha256": "09f3dc2b96635edf8c9e4f67060fc1d0f4d96cd70e145dcc65ab60c46645f57f"
+      },
+      "remaining_os": [
+        {
+          "cell": "main-candidate-71-base-Os-gcc-packed-complex-words-v1",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-packed-record-byte-position-v48d",
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-di-roots-v199",
+          "words": 17
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-pair-embedded-v204",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-pair-parameter-v204",
+          "words": 5
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-wide-grid-v203",
+          "words": 5
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-packed-complex-words-v1",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-packed-record-byte-position-v48d",
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-di-roots-v199",
+          "words": 17
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-pair-embedded-v204",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-pair-parameter-v204",
+          "words": 5
+        }
+      ],
+      "report": {
+        "path": "/home/theseus/tmp/gcc-os-pre-calls-v1887.CjzdSyVh/matrix-v1890/report.json",
+        "sha256": "3d0ca37671aa78c507b05fb06f7f13910bb7cf9528ed6695571ca99567ee8149"
+      }
+    },
+    "nofold": {
+      "absolute_losses": 0,
+      "changed_cells": [
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-di-roots-v199",
+          "delta_words_ticks_stack": [
+            -24,
+            -587856,
+            -1
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-di-roots-v199",
+          "delta_words_ticks_stack": [
+            -24,
+            -587479,
+            -1
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-di-roots-v199",
+          "delta_words_ticks_stack": [
+            -24,
+            -589699,
+            -1
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-di-roots-v199",
+          "delta_words_ticks_stack": [
+            -24,
+            -589699,
+            -1
+          ]
+        }
+      ],
+      "counts": {
+        "EXACT": 672,
+        "REUSED": 352
+      },
+      "delta_words_ticks_stack": [
+        -96,
+        -2354733,
+        -4
+      ],
+      "rank_gaps": {
+        "O1": 0,
+        "O2": 4559403396,
+        "Os": 71
+      },
+      "ranks": {
+        "O1_win": 256,
+        "O2_loss": 150,
+        "O2_tie": 12,
+        "O2_win": 94,
+        "Os_loss": 11,
+        "Os_tie": 29,
+        "Os_win": 216
+      },
+      "reference_report": {
+        "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/matrix-v1880/report.json",
+        "sha256": "5ad341e41d65d085f56e893d0647cefc6b16f7bd6c4916ed856affc424176974"
+      },
+      "remaining_os": [
+        {
+          "cell": "main-candidate-71-base-Os-gcc-packed-complex-words-v1",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-packed-record-byte-position-v48d",
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-di-roots-v199",
+          "words": 17
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-pair-embedded-v204",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-pair-parameter-v204",
+          "words": 6
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-wide-grid-v203",
+          "words": 5
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-packed-complex-words-v1",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-packed-record-byte-position-v48d",
+          "words": 2
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-di-roots-v199",
+          "words": 17
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-pair-embedded-v204",
+          "words": 4
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-pair-parameter-v204",
+          "words": 6
+        }
+      ],
+      "report": {
+        "path": "/home/theseus/tmp/gcc-os-pre-calls-v1887.CjzdSyVh/matrix-v1889/report.json",
+        "sha256": "11358812b4c4a3104d9b03d4898f49194c8f9e10d6be9ff52d41516838c2c3f2"
+      }
+    }
+  },
+  "limits": [
+    "New physical observer and independent KCC execution not performed in this increment; previous scoped physical controls were on different, unchanged H objects.",
+    "No universal allocation/profitability proof. Relative rank work, consolidated clean release and production promotion open.",
+    "Rebuild from the complete V1886 manifest plus the exact gcse.c path in this manifest; do not treat the older source directory as the complete candidate."
+  ],
+  "parent": {
+    "path": "manifests/PDP6-GCC-PHASE-H-OS-POSTRELOAD-NATIVE9-20261211-V1886.json",
+    "sha256": "bc30fa0752345a375994779ca1b0730d95d43e5c39f31c85a884b01ed84de80f"
+  },
+  "patch": {
+    "path": "/home/theseus/tmp/gcc-os-pre-calls-v1887.CjzdSyVh/pre-bounded-call-v1887.patch",
+    "sha256": "e66b88a88fdfe138a4d962774af0639bbd885cf6a963fb3c9fb975268e19692c"
+  },
+  "policy": [
+    "Preserve all existing PRE legality, no-edge-insert and at-least-two-deletion restrictions.",
+    "Bound call exposure in the existing predecessor traversal by one call instruction, counting relevant endpoint intervals and transparent transit blocks. This is a conservative static exposure estimate, not a dynamic call-frequency bound; repeated counting can reject candidates.",
+    "One-, two- and three-call limits gave identical focused sizes. Retain the smallest tested bound. No new verification scheme or extra liveness matrix.",
+    "Absolute words/ticks/stack gates unchanged."
+  ],
+  "reports": {
+    "focused_v1887": {
+      "path": "/home/theseus/tmp/gcc-os-pre-calls-v1887.CjzdSyVh/report-v1887.json",
+      "sha256": "395b70d1a7136f75d3f019f7eadf7142c542f4bd04b9b01c4475fbd7f167c272"
+    },
+    "os_v1888": {
+      "path": "/home/theseus/tmp/gcc-os-pre-calls-v1887.CjzdSyVh/matrix-v1888/report.json",
+      "sha256": "cba752950a3e6268a5882050fd85c119a8c0c97e790ce71be4813f46cb4a45d7"
+    }
+  },
+  "schema": "gcc-phase-h-os-pre-bounded-call-v1893",
+  "source_files": {
+    "gcc/basic-block.h": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/source-v1862/gcc/basic-block.h",
+      "sha256": "2ecbefd261160ed76838cd5950ad59dd3873584d0d905ea6bd0e53cbe8414a21"
+    },
+    "gcc/bb-reorder.c": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/source-v1862/gcc/bb-reorder.c",
+      "sha256": "88e31f83d1199d9b92ad3f0c40a131bd063ab1be18774f2fbf6d8a1c0b03490e"
+    },
+    "gcc/config/pdp10/pdp10-protos.h": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/source-v1862/gcc/config/pdp10/pdp10-protos.h",
+      "sha256": "bb88584252c6ac8ef5a943d7d148f772634f18f6b106f208a18ed80fb4360be7"
+    },
+    "gcc/config/pdp10/pdp10.c": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/source-v1862/gcc/config/pdp10/pdp10.c",
+      "sha256": "024d65415c7b189d760b7ed7f8da688e06a007feba875527a8485aeedb484ddf"
+    },
+    "gcc/config/pdp10/pdp10.h": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/source-v1862/gcc/config/pdp10/pdp10.h",
+      "sha256": "8a2b6347976639bd617e7828726a27257d40d82296eccccd07fb5593c5ce5be7"
+    },
+    "gcc/config/pdp10/pdp10.md": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/source-v1862/gcc/config/pdp10/pdp10.md",
+      "sha256": "200a4ac6bd75834fad094aad0d7205b9177248c2db1ffea275c5a5e5dcde1fd8"
+    },
+    "gcc/cse.c": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/source-v1862/gcc/cse.c",
+      "sha256": "7eb7c223a890b4414817f755b2b8b57448e767662267d337f45cab0a8e6ba89d"
+    },
+    "gcc/expr.c": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/source-v1862/gcc/expr.c",
+      "sha256": "06a10809dca90caf797e1e0f9a96e7789b39b418001f4cfe9d5e0f2752b9098d"
+    },
+    "gcc/gcse.c": {
+      "path": "/home/theseus/tmp/gcc-os-pre-calls-v1887.CjzdSyVh/one/gcse.c",
+      "sha256": "ce4e8f4464f4879a7a7ddd193516a3c032d3af4825e495aa4f0152708574da78"
+    },
+    "gcc/global.c": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/source-v1862/gcc/global.c",
+      "sha256": "9780105a7beec037704597c26648668aa662cdf430003551e0c37d8ce08d7f34"
+    },
+    "gcc/local-alloc.c": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/source-v1862/gcc/local-alloc.c",
+      "sha256": "7c36c8f7e6a8f3f491bdfd65840a676bac202d20ea4cedc8d26e48987b63f148"
+    },
+    "gcc/loop.c": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/source-v1862/gcc/loop.c",
+      "sha256": "5e7be2e40041f57597b7c3349b8bd8fd01747689ce66bf1104998e5f4686a2db"
+    },
+    "gcc/reload1.c": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/source-v1862/gcc/reload1.c",
+      "sha256": "26b87bf0f65f5236d8ecc27c3a4592aaa428b4215cd5487dc0b86c59dc10052f"
+    },
+    "gcc/rtl.h": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/source-v1862/gcc/rtl.h",
+      "sha256": "90c410d70e8d23eebbdf0620fbf217bcd077708a5021074e9ebf617e2c496bef"
+    },
+    "gcc/toplev.c": {
+      "path": "/home/theseus/tmp/gcc-os-native9-v1862.HuA1qy8V/source-v1862/gcc/toplev.c",
+      "sha256": "7cab9d43400651ef96e6009da929a3e01b21285e2df7a5f0c8fd48ce523cd32d"
+    }
+  },
+  "status": "Private scoped candidate; H1024 both DAS modes and G462 assembly identity passed; no production promotion"
+}

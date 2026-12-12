@@ -1,0 +1,209 @@
+{
+  "candidate_cc1": {
+    "path": "/home/theseus/tmp/gcc-kcc-displacement-v1559.8A6BV9zN/compiler-v1560/cc1",
+    "sha256": "c5c9737e235407e84a2f20e8eee827a235c4701e6cb1481386b3d31fab721b42"
+  },
+  "fixture": {
+    "path": "tests/semantic/regression/gcc-pdp6-modular-call-compare-v1562.c",
+    "sha256": "a2ca2bb4c580c26afc3e54cb0a45273e1fe98274283d85d3a966c847171b5a77"
+  },
+  "g": {
+    "asm_exact": 462,
+    "changed": 0,
+    "objects_retained_both_modes": 462
+  },
+  "h": {
+    "absolute_losses": 0,
+    "changed_vs_parent": 12,
+    "cumulative_legacy_ticks": -74589286,
+    "cumulative_nofold_ticks": -74581086,
+    "cumulative_stack": -4,
+    "cumulative_vs_production_words": -1522,
+    "legacy": {
+      "EXACT": 884,
+      "PASS": 12,
+      "REUSED": 128,
+      "delta_stack": 0,
+      "delta_ticks": -354244,
+      "delta_words": -24
+    },
+    "nofold": {
+      "EXACT": 884,
+      "REUSED": 140,
+      "delta_stack": 0,
+      "delta_ticks": -354244,
+      "delta_words": -24
+    }
+  },
+  "limits": [
+    "Private incremental candidate only; clean build and promotion not performed.",
+    "Optimized nonextended Type166 branch EQ/NE, full unsigned word, disposable call result, nonaddressable nonvolatile automatic variable/parameter and positive 18-bit constant. No signed or relational rewrite.",
+    "No new ordered physical transaction measurement; existing volatile calls preserved, call-count oracle passes.",
+    "KCC figures are static label-matched instruction lines, not whole linked size or elapsed time.",
+    "G dual-DAS evidence reused by exact assembly and assembler identity."
+  ],
+  "oracle": {
+    "baseline_pass": 32,
+    "candidate_pass": 32,
+    "paired_profiles": 16,
+    "runs": 64,
+    "scope": "unsigned 36-bit add/sub equality and inequality, 14 Y values times 3 adjacent comparison values, high/sign bits and wrap, order and call-count controls, both models and all profiles"
+  },
+  "parent_manifest_sha256": "4ca7179e220da0a3d0536e366e636e5b93cab55192f1e05a239092293a215b99",
+  "patches": {
+    "consolidated-v1560.patch": {
+      "path": "/home/theseus/tmp/gcc-kcc-displacement-v1559.8A6BV9zN/consolidated-v1560.patch",
+      "sha256": "f66b138456da3a80e85328dcfe61de3c7e09bbaf8efb992951a3cd3e8cec13a7"
+    },
+    "modular-call-compare-v1560.patch": {
+      "path": "/home/theseus/tmp/gcc-kcc-displacement-v1559.8A6BV9zN/modular-call-compare-v1560.patch",
+      "sha256": "892318fa19008642382f45f21c1be0121f977472d32bacff69e12e8a8ad675e3"
+    }
+  },
+  "production_manifest_sha256": "ab2ae469bedfffb22c1576e8fa4b02005df228a7151377613a360bb2628eac92",
+  "rank": {
+    "fixed_kcc": [
+      [
+        "base",
+        "main-candidate-gcc-bitfield-word-displacement-v59x",
+        "main"
+      ],
+      [
+        "pdp6",
+        "main-candidate-gcc-bitfield-word-displacement-v59x",
+        "main"
+      ]
+    ],
+    "gcc_shorter": 782,
+    "kcc_equal": 30,
+    "kcc_shorter": 2,
+    "kcc_total": 814,
+    "o1_strict": 0,
+    "o2_actual": 160,
+    "o2_strict": 172,
+    "os_actual": 4,
+    "os_strict": 32
+  },
+  "reports": {
+    "build-v1560.log": {
+      "path": "/home/theseus/tmp/gcc-kcc-displacement-v1559.8A6BV9zN/build-v1560.log",
+      "sha256": "afa457076425b52fcfcc4c1eee26934e42a8fc2e79fda973d3009e86fb735ba8"
+    },
+    "command-v1561.json": {
+      "path": "/home/theseus/tmp/gcc-kcc-displacement-v1559.8A6BV9zN/command-v1561.json",
+      "sha256": "5938ce64cdcf0d29728f004ef48e198d4def2bb0fbf349badf916d4fa463677f"
+    },
+    "command-v1563.json": {
+      "path": "/home/theseus/tmp/gcc-kcc-displacement-v1559.8A6BV9zN/command-v1563.json",
+      "sha256": "ab56d27bc6b5f268debdf7f2c4bc315861173bf984e0907b44ad9e911f648a4c"
+    },
+    "command-v1564.json": {
+      "path": "/home/theseus/tmp/gcc-kcc-displacement-v1559.8A6BV9zN/command-v1564.json",
+      "sha256": "9ae69cfe9aec58e2bb30f21a4868cbacbafef8e41a87c6edc23bc84ee4016efe"
+    },
+    "extra-v1565/results.jsonl": {
+      "path": "/home/theseus/tmp/gcc-kcc-displacement-v1559.8A6BV9zN/extra-v1565/results.jsonl",
+      "sha256": "bb11051c86bd182e701fee82a0110267dc8cb848f02f1aa8aecce936f38fad0b"
+    },
+    "focused-v1561/report.json": {
+      "path": "/home/theseus/tmp/gcc-kcc-displacement-v1559.8A6BV9zN/focused-v1561/report.json",
+      "sha256": "2ce3547ce38dd5c70b1fd5a0a181ec941bc00d66c0eeed43607c3c77e8565326"
+    },
+    "g-reuse-v1569.json": {
+      "path": "/home/theseus/tmp/gcc-kcc-displacement-v1559.8A6BV9zN/g-reuse-v1569.json",
+      "sha256": "ed977c3fa6c3b6f5c8c7c92025c8971f6c11e1f56e5b000ea189dd6b7f798d4b"
+    },
+    "inventory-v1567.json": {
+      "path": "/home/theseus/tmp/gcc-kcc-displacement-v1559.8A6BV9zN/inventory-v1567.json",
+      "sha256": "e7ec1d48a6fa02c1e2ffc65837a59d25352dbc874d05615b0929cf4a726225de"
+    },
+    "legacy-v1564/report.json": {
+      "path": "/home/theseus/tmp/gcc-kcc-displacement-v1559.8A6BV9zN/legacy-v1564/report.json",
+      "sha256": "22ec4c3c88603391e8d2c742c2c9ccba304d9ea707274df0049493399f150bd9"
+    },
+    "matrix-v1563/report.json": {
+      "path": "/home/theseus/tmp/gcc-kcc-displacement-v1559.8A6BV9zN/matrix-v1563/report.json",
+      "sha256": "81ecc07de6255d3bbceb65ebd59be790ffd80abbb07850983f59f7552e15bf52"
+    },
+    "modular-call-compare-v1562/report.json": {
+      "path": "/home/theseus/tmp/gcc-kcc-displacement-v1559.8A6BV9zN/modular-call-compare-v1562/report.json",
+      "sha256": "e458861d7ed36f6a40f2f1edddcff5b4ff91b2b6cc8f0d30ed14363a661fc680"
+    },
+    "ranks-v1568-legacy-v1564.json": {
+      "path": "/home/theseus/tmp/gcc-kcc-displacement-v1559.8A6BV9zN/ranks-v1568-legacy-v1564.json",
+      "sha256": "11ac03d5a988ccf5a010e11ece61761d8d02ab883ca5c873408b251640f2b204"
+    },
+    "ranks-v1568-matrix-v1563.json": {
+      "path": "/home/theseus/tmp/gcc-kcc-displacement-v1559.8A6BV9zN/ranks-v1568-matrix-v1563.json",
+      "sha256": "6225aa0f645f7affe79f2dc7e496ec29c376b0399c3781a194d0ba056ce516c2"
+    }
+  },
+  "schema": "gcc-pdp6-phase-h-kcc-modular-call-compare-v1570",
+  "scripts": {
+    "tools/audit-kcc-asm-v1567.py": "feb27d862d075e4a40277471f871a59d5492fafd92a12d9e5c1dda44d3338f44",
+    "tools/measure-displacement-v1561.py": "dce5726098ed79b94c9e93c02753af36e2cbd9a0a89a1f070a5b3e359e69bb88",
+    "tools/replay-modular-call-compare-v1562.py": "02af0172ee91711a15205e327e85962a1d957f281c96303803e31f5b8ef1cc05"
+  },
+  "source_files": {
+    "gcc/basic-block.h": {
+      "parent_sha256": "2ecbefd261160ed76838cd5950ad59dd3873584d0d905ea6bd0e53cbe8414a21",
+      "path": "/home/theseus/tmp/gcc-kcc-displacement-v1559.8A6BV9zN/basic-block.h.v1560",
+      "production_sha256": "f7281f1c1f5ef6c800410a696b9702bebb6f082883949e35d16ec420dc15c514",
+      "sha256": "2ecbefd261160ed76838cd5950ad59dd3873584d0d905ea6bd0e53cbe8414a21"
+    },
+    "gcc/bb-reorder.c": {
+      "parent_sha256": "88e31f83d1199d9b92ad3f0c40a131bd063ab1be18774f2fbf6d8a1c0b03490e",
+      "path": "/home/theseus/tmp/gcc-kcc-displacement-v1559.8A6BV9zN/bb-reorder.c.v1560",
+      "production_sha256": "33a71baf032e0564efa71822ebfdd62b1bbe231abbb97a0775dda7bf27fb6e6f",
+      "sha256": "88e31f83d1199d9b92ad3f0c40a131bd063ab1be18774f2fbf6d8a1c0b03490e"
+    },
+    "gcc/config/pdp10/pdp10-protos.h": {
+      "parent_sha256": "c19771d9a4a0151186ffda5962596adba5f7144dc24df40bd5ad0fda4d0c9ef9",
+      "path": "/home/theseus/tmp/gcc-kcc-displacement-v1559.8A6BV9zN/pdp10-protos.h.v1560",
+      "production_sha256": "f08ec8ec1df55d807332f6dfad9655e9ff799bb82e52a154f81501f138549782",
+      "sha256": "c19771d9a4a0151186ffda5962596adba5f7144dc24df40bd5ad0fda4d0c9ef9"
+    },
+    "gcc/config/pdp10/pdp10.c": {
+      "parent_sha256": "4c75fc10bc99900e81c40d7d755aaa8fefa360ec6fa42cb080f3311dc79189c9",
+      "path": "/home/theseus/tmp/gcc-kcc-displacement-v1559.8A6BV9zN/pdp10.c.v1560",
+      "production_sha256": "1a698f11d25701ff450cfd68b5d36aa6dfd3339238d4577ec9d867d5630b0e26",
+      "sha256": "4c75fc10bc99900e81c40d7d755aaa8fefa360ec6fa42cb080f3311dc79189c9"
+    },
+    "gcc/config/pdp10/pdp10.h": {
+      "parent_sha256": "e545513000ea791f73bdeea1d0cb43e4b688be90e49af6a7f02989d307d62107",
+      "path": "/home/theseus/tmp/gcc-kcc-displacement-v1559.8A6BV9zN/pdp10.h.v1560",
+      "production_sha256": "65d249580cff27171505ff7ab2dcad2bac483f7bda24932830d24bb2aacd16a3",
+      "sha256": "e545513000ea791f73bdeea1d0cb43e4b688be90e49af6a7f02989d307d62107"
+    },
+    "gcc/config/pdp10/pdp10.md": {
+      "parent_sha256": "ad29f56e9cc6bc5e953b1dfb7c7c96f0f3c9fefe0ed4765565e3a3b7caec3b8b",
+      "path": "/home/theseus/tmp/gcc-kcc-displacement-v1559.8A6BV9zN/pdp10.md.v1560",
+      "production_sha256": "21a216dc6fbc93b1339d1ac8b5c10325a4bb6050f88173d9aea1232c4965e2fb",
+      "sha256": "ad29f56e9cc6bc5e953b1dfb7c7c96f0f3c9fefe0ed4765565e3a3b7caec3b8b"
+    },
+    "gcc/cse.c": {
+      "parent_sha256": "7eb7c223a890b4414817f755b2b8b57448e767662267d337f45cab0a8e6ba89d",
+      "path": "/home/theseus/tmp/gcc-kcc-displacement-v1559.8A6BV9zN/cse.c.v1560",
+      "production_sha256": "8cbd0c1953e0534ca58b631620e3458da42af009d9b0ac5b44da89ab84cb3fb8",
+      "sha256": "7eb7c223a890b4414817f755b2b8b57448e767662267d337f45cab0a8e6ba89d"
+    },
+    "gcc/expr.c": {
+      "parent_sha256": "86e5aa43af5ab966b1ba863a5bc6811d35e66ee3cde4adb2abd45ef28d2bc74a",
+      "path": "/home/theseus/tmp/gcc-kcc-displacement-v1559.8A6BV9zN/expr.c.v1560",
+      "production_sha256": "0463e38877947a457c81eb737792a2c27400ade4f39be00921c104d15ad3fb5d",
+      "sha256": "06a10809dca90caf797e1e0f9a96e7789b39b418001f4cfe9d5e0f2752b9098d"
+    },
+    "gcc/rtl.h": {
+      "parent_sha256": "90c410d70e8d23eebbdf0620fbf217bcd077708a5021074e9ebf617e2c496bef",
+      "path": "/home/theseus/tmp/gcc-kcc-displacement-v1559.8A6BV9zN/rtl.h.v1560",
+      "production_sha256": "717101ac4681a7622d620faf1ae7aacc42c8743fa6aa4f1605596354bb872134",
+      "sha256": "90c410d70e8d23eebbdf0620fbf217bcd077708a5021074e9ebf617e2c496bef"
+    },
+    "gcc/toplev.c": {
+      "parent_sha256": "7cab9d43400651ef96e6009da929a3e01b21285e2df7a5f0c8fd48ce523cd32d",
+      "path": "/home/theseus/tmp/gcc-kcc-displacement-v1559.8A6BV9zN/toplev.c.v1560",
+      "production_sha256": "9773edc03b39dcf82575861ad2037ec462f7783f8966a2a5ae0a2a4df8b0929d",
+      "sha256": "7cab9d43400651ef96e6009da929a3e01b21285e2df7a5f0c8fd48ce523cd32d"
+    }
+  }
+}

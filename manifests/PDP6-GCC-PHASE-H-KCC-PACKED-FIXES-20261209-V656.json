@@ -1,0 +1,150 @@
+{
+  "backup": "/home/theseus/tmp/kcc-packed-stride-v650.hdVgQpzB/promotion-v655/kcc-v642",
+  "counts": {
+    "AAP_GAP": 4,
+    "ABI_INCOMPATIBLE": 128,
+    "COMPILE_GAP": 44,
+    "PASS": 80
+  },
+  "fixed_cells": 12,
+  "gcc_o1_rank": {
+    "better": 80
+  },
+  "gcc_resident_rank": {
+    "better": 62,
+    "worse": 18
+  },
+  "installed": true,
+  "kcc_comparison_complete": false,
+  "kcc_sha256": "93ce538e6f3130eb06d872cc2bd8e70cc3e2797c1eaa642959d80540ae2026cd",
+  "limitations": [
+    "Four remaining guest gaps fail GCC-specific member packed/aligned layout sizeof checks; layout support versus compiler defect unresolved.",
+    "44 compile gaps include unsupported GNU constructs and two unexplained status-1 exits for stack-narrow-array-v1 with assembly output; no compiler feature expansion undertaken.",
+    "128 raw72 groups not equivalent to KCC native71.",
+    "Comparisons require semantic equivalence, not only passing self-checks; review remains open.",
+    "Direct S=1 row stride uses bit units; no dedicated new S=1 row fixture, existing packed bit-pointer suite passes.",
+    "Host KCC installed; native DAIMOS phase binaries and non-PDP6 CPU profiles not requalified here.",
+    "Three regenerated assembly files differ in TLZ immediate spelling, all eight freestanding archives byte-identical; installed runtime files retained.",
+    "GCC combine V645 source candidate not installed."
+  ],
+  "noopt_pass": 12,
+  "packed_regression_pass": 208,
+  "phase_h_complete": false,
+  "policy": {
+    "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-KCC-POLICY-20261209-V644.json",
+    "sha256": "cdb099014e88f189a9cd5659133c3abff707c9c79051b6261a18eb9115a4fb27"
+  },
+  "postinstall_pass": 24,
+  "previous_kcc_sha256": "c73516096e7514a2d7facdd9ad84e5154d5aeccfc5fb580c499013c83bf64545",
+  "previous_passing_objects_exact": 68,
+  "pushed": false,
+  "rebuilt_archives_exact": 8,
+  "registered_pass": 24,
+  "registered_sources": [
+    "tests/semantic/regression/gcc-pdp6-packed-indirect-root-v191.c",
+    "tests/semantic/regression/gcc-pdp6-packed-nested-root-v190.c",
+    "tests/semantic/regression/gcc-pdp6-packed-union-root-v192.c",
+    "tests/semantic/regression/gcc-pdp6-packed-union-width-v192.c",
+    "tests/semantic/regression/gcc-pdp6-packed-word-stride-v191.c",
+    "tests/semantic/regression/gcc-pdp6-packed-volatile-grid-v188.c"
+  ],
+  "reports": {
+    "noopt-v651/report.json": {
+      "path": "/home/theseus/tmp/kcc-packed-stride-v650.hdVgQpzB/noopt-v651/report.json",
+      "sha256": "6cede9c8609817b1ab530324c68e3e44f216848cc490bf525713dc83648ba8d0"
+    },
+    "promotion-v655/postinstall-v655/summary.txt": {
+      "path": "/home/theseus/tmp/kcc-packed-stride-v650.hdVgQpzB/promotion-v655/postinstall-v655/summary.txt",
+      "sha256": "1592720a5f73bcf9fc1cb993b4fcc557cde9ec56b0e872e9edf4f72b294544ae"
+    },
+    "promotion-v655/report.json": {
+      "path": "/home/theseus/tmp/kcc-packed-stride-v650.hdVgQpzB/promotion-v655/report.json",
+      "sha256": "a9896060ff2d559e62ec8f797a0b0434d0e9160ffe686fd353ff56fa9cedd363"
+    },
+    "registered-v654/summary.txt": {
+      "path": "/home/theseus/tmp/kcc-packed-stride-v650.hdVgQpzB/registered-v654/summary.txt",
+      "sha256": "cba23859a957021137dfb824dd9e910c4f647c772171056407b5d11477a737e7"
+    },
+    "regression-v652/summary.txt": {
+      "path": "/home/theseus/tmp/kcc-packed-stride-v650.hdVgQpzB/regression-v652/summary.txt",
+      "sha256": "4ec6c2d8182e39b3894791a7c84e34cafb19edb8e0555c8465c0c4a06294c7eb"
+    },
+    "run-v650/report.json": {
+      "path": "/home/theseus/tmp/kcc-packed-stride-v650.hdVgQpzB/run-v650/report.json",
+      "sha256": "29adfd41c4bd67c940cf7a129a1ff9e23d2f32f3c83662705e62f49aa5d4caf1"
+    },
+    "runtime-v653.json": {
+      "path": "/home/theseus/tmp/kcc-packed-stride-v650.hdVgQpzB/runtime-v653.json",
+      "sha256": "fec5888ca2bd7845c8ef7102fff2911a8bf01151c2ebc894ba7e103e546d2be3"
+    }
+  },
+  "schema": "gcc-pdp6-phase-h-kcc-packed-fixes-v656",
+  "scripts": {
+    "audit-kcc-pdp6-packed-noopt-v651.py": {
+      "path": "/home/theseus/git/pdp10-testkit/tools/audit-kcc-pdp6-packed-noopt-v651.py",
+      "sha256": "282b365b51329309ae7ab7449bfb506f7a6d66da47beb73acde72c3106168d1c"
+    },
+    "measure-gcc-pdp6-phase-h-kcc-v650.py": {
+      "path": "/home/theseus/git/pdp10-testkit/tools/measure-gcc-pdp6-phase-h-kcc-v650.py",
+      "sha256": "63f84d8f4955f47243b4eb82395fa5e16d54948630ea32b9705a91027f017b41"
+    }
+  },
+  "source_changes": {
+    "ccgen2.c": {
+      "after": "97e22a3318269042176a5aa2e1153410e117d2e7a7cd40d6c3c2b10fe8a21c3d",
+      "before": "cae531a7a62084a0e68062ccc86b6815a1663d6913f6756d5aec3e6fff69f62f"
+    },
+    "ccsym.c": {
+      "after": "8053ab73430b41122c649fbed1f98b7294f8a0a60a9bff6bda644867eb7ed841",
+      "before": "a550e11accbbfaebb2443ce2af8031fec4d1615cd79471ec07db511b765ce901"
+    }
+  },
+  "source_commit": "4d3a4a0cf72f0b2c4abf1013fbfb6a3a7321b0be",
+  "time_reduction_percent": {
+    "max": 77.55852814827607,
+    "median": 45.72801583668556,
+    "min": 1.19799501329102
+  },
+  "weak": [
+    {
+      "cell": "main-candidate-71-base-O1-gcc-bitfield-cast-promotion-v1",
+      "test": "main-candidate-gcc-bitfield-cast-promotion-v1",
+      "time_reduction_percent": 8.13888060257092
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-indirect-record-index-v1",
+      "test": "main-candidate-gcc-indirect-record-index-v1",
+      "time_reduction_percent": 4.041085193640781
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-pdp6-packed-volatile-param-v188",
+      "test": "main-candidate-gcc-pdp6-packed-volatile-param-v188",
+      "time_reduction_percent": 13.546353224710039
+    },
+    {
+      "cell": "main-candidate-71-base-O1-gcc-wide-bitfield-static-v60b",
+      "test": "main-candidate-gcc-wide-bitfield-static-v60b",
+      "time_reduction_percent": 1.19799501329102
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-bitfield-cast-promotion-v1",
+      "test": "main-candidate-gcc-bitfield-cast-promotion-v1",
+      "time_reduction_percent": 8.13888060257092
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-indirect-record-index-v1",
+      "test": "main-candidate-gcc-indirect-record-index-v1",
+      "time_reduction_percent": 4.041085193640781
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-packed-volatile-param-v188",
+      "test": "main-candidate-gcc-pdp6-packed-volatile-param-v188",
+      "time_reduction_percent": 13.546353224710039
+    },
+    {
+      "cell": "main-candidate-71-pdp6-O1-gcc-wide-bitfield-static-v60b",
+      "test": "main-candidate-gcc-wide-bitfield-static-v60b",
+      "time_reduction_percent": 1.19799501329102
+    }
+  ]
+}

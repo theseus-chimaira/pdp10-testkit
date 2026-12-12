@@ -1,0 +1,295 @@
+{
+  "candidate_cc1": {
+    "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/compiler-v1535/cc1",
+    "sha256": "316da8ce8422b4a7fe493326cc9ce5845492099db8983c638c1063a9a5fa4f3f"
+  },
+  "experiments": {
+    "V1529": "direct IBP for bounded constant field lvalue, 144 focused pass, -316 words, crossword gaps 2 per body",
+    "V1531": "negative residual and destructive final data alone gave same metrics",
+    "V1533": "raw pair LSHC caused extra saves and stack/time/size losses; rejected",
+    "V1535": "shared final physical store eliminates branch and redundant data copy; retains original access order"
+  },
+  "fixture": {
+    "path": "tests/semantic/regression/gcc-pdp6-crossword-observer-v1540.c",
+    "sha256": "a143a6781b01d79a7b269a7fdc2ce0e008528e2734e1cfcebf895fb8bb6277d3"
+  },
+  "g": {
+    "asm_exact": 332,
+    "changed": 0,
+    "object_exact_text_changed": 130,
+    "objects_retained_both_modes": 462
+  },
+  "h": {
+    "absolute_losses": 0,
+    "changed_vs_parent": 36,
+    "cumulative_legacy_ticks": -72097618,
+    "cumulative_nofold_ticks": -72089418,
+    "cumulative_stack": -4,
+    "cumulative_vs_production_words": -1056,
+    "legacy": {
+      "EXACT": 920,
+      "PASS": 36,
+      "REUSED": 68,
+      "delta_stack": 0,
+      "delta_ticks": -28692860,
+      "delta_words": -496
+    },
+    "nofold": {
+      "EXACT": 920,
+      "PASS": 12,
+      "REUSED": 92,
+      "delta_stack": 0,
+      "delta_ticks": -28701060,
+      "delta_words": -496
+    }
+  },
+  "limits": [
+    "Private incremental candidate only; clean build and promotion not performed.",
+    "Local Type166 valid-object constant field store on native9 continuous record, offsets 9/18/27; existing V1236 bounds policy. No changes to raw/typed pointer arithmetic or address-taking.",
+    "Physical observer is AAP model evidence, not hardware measurement.",
+    "KCC figures are static label-matched instruction lines, not whole linked size or elapsed time. The old V1291 coordinate experiment was not adopted; its crossword count goal is met by V1535.",
+    "G dual-DAS replay exact objects; no new execution needed for unchanged objects."
+  ],
+  "observer": {
+    "aligned_volatile": "one write, no preserving read",
+    "crossing_volatile": "read first, write first, read second, write second",
+    "exact_accessor_bodies": 144,
+    "marked_intervals": 5184,
+    "model_runs": 24,
+    "paired_profiles": 12,
+    "requests": 17496,
+    "scope": "three offsets, four incoming native byte origins, nine values, volatile/nonvolatile; both ABIs and arch profiles O1/O2/Os; AAP V202 model, independent raw words and SIMH/AAP functional replay"
+  },
+  "parent_manifest_sha256": "91fd8b3b184c7a0e116aba1e0e78377353e576ef4f0717983ebdbe3d47f08c6a",
+  "patches": {
+    "consolidated-v1535.patch": {
+      "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/consolidated-v1535.patch",
+      "sha256": "4fbd8185471e34fa8e7e73a577924198491f496b149a27bebea6f1c7655928ec"
+    },
+    "crossword-common-store-v1535.patch": {
+      "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/crossword-common-store-v1535.patch",
+      "sha256": "feeada80b120f5871d003491eb12a3949e2bd95223bf432a4bd1186dd0744bf6"
+    }
+  },
+  "production_manifest_sha256": "ab2ae469bedfffb22c1576e8fa4b02005df228a7151377613a360bb2628eac92",
+  "rank": {
+    "fixed_kcc": [
+      [
+        "base",
+        "main-candidate-gcc-pdp6-ac0-crossword-v186",
+        "vwrite_1"
+      ],
+      [
+        "base",
+        "main-candidate-gcc-pdp6-ac0-crossword-v186",
+        "vwrite_2"
+      ],
+      [
+        "base",
+        "main-candidate-gcc-pdp6-ac0-crossword-v186",
+        "vwrite_3"
+      ],
+      [
+        "base",
+        "main-candidate-gcc-pdp6-ac0-crossword-v186",
+        "write_1"
+      ],
+      [
+        "base",
+        "main-candidate-gcc-pdp6-ac0-crossword-v186",
+        "write_2"
+      ],
+      [
+        "base",
+        "main-candidate-gcc-pdp6-ac0-crossword-v186",
+        "write_3"
+      ],
+      [
+        "pdp6",
+        "main-candidate-gcc-pdp6-ac0-crossword-v186",
+        "vwrite_1"
+      ],
+      [
+        "pdp6",
+        "main-candidate-gcc-pdp6-ac0-crossword-v186",
+        "vwrite_2"
+      ],
+      [
+        "pdp6",
+        "main-candidate-gcc-pdp6-ac0-crossword-v186",
+        "vwrite_3"
+      ],
+      [
+        "pdp6",
+        "main-candidate-gcc-pdp6-ac0-crossword-v186",
+        "write_1"
+      ],
+      [
+        "pdp6",
+        "main-candidate-gcc-pdp6-ac0-crossword-v186",
+        "write_2"
+      ],
+      [
+        "pdp6",
+        "main-candidate-gcc-pdp6-ac0-crossword-v186",
+        "write_3"
+      ]
+    ],
+    "gcc_shorter": 778,
+    "kcc_equal": 30,
+    "kcc_shorter": 6,
+    "kcc_total": 814,
+    "o1_strict": 0,
+    "o2_actual": 160,
+    "o2_strict": 172,
+    "os_actual": 4,
+    "os_strict": 32
+  },
+  "reports": {
+    "build-v1529.log": {
+      "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/build-v1529.log",
+      "sha256": "afa457076425b52fcfcc4c1eee26934e42a8fc2e79fda973d3009e86fb735ba8"
+    },
+    "build-v1531.log": {
+      "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/build-v1531.log",
+      "sha256": "afa457076425b52fcfcc4c1eee26934e42a8fc2e79fda973d3009e86fb735ba8"
+    },
+    "build-v1533.log": {
+      "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/build-v1533.log",
+      "sha256": "2747925574d571c3bc052668d02dd4f1184c14aafd1730a7ed5b30a31615d99b"
+    },
+    "build-v1535.log": {
+      "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/build-v1535.log",
+      "sha256": "afa457076425b52fcfcc4c1eee26934e42a8fc2e79fda973d3009e86fb735ba8"
+    },
+    "command-v1530.json": {
+      "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/command-v1530.json",
+      "sha256": "203d81b48e998d897f75220b5faa28010352101f49815a5cbd652f298d6572ae"
+    },
+    "command-v1532.json": {
+      "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/command-v1532.json",
+      "sha256": "2652061cb6664c9f375d1690e0933424a02317c286d39763cea26d27e580b728"
+    },
+    "command-v1534.json": {
+      "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/command-v1534.json",
+      "sha256": "1aa476fadafe9004c69cea1c8df6798acc5cfc6c04984add14ad798fe4dbecd4"
+    },
+    "command-v1536.json": {
+      "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/command-v1536.json",
+      "sha256": "99409fa01a65ea6e93e815e8c2107eb704fcab00025fc4d8e4d9733fbc288297"
+    },
+    "command-v1537.json": {
+      "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/command-v1537.json",
+      "sha256": "4c3a337e848192290c9dfff9bb150cdd5d6ba40e4b5ac2d746fef7542b030c13"
+    },
+    "command-v1538.json": {
+      "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/command-v1538.json",
+      "sha256": "5169da1842b5790a3b57f600af7e7dfe6091c85e8a5b204fe35fc09e7854fd56"
+    },
+    "crossword-observer-v1540/report.json": {
+      "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/crossword-observer-v1540/report.json",
+      "sha256": "ca5d8babcc816b69b1123b04dd821585119988258275776315f9ab3d73783264"
+    },
+    "extra-legacy-v1541/report.json": {
+      "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/extra-legacy-v1541/report.json",
+      "sha256": "08405bdbcbbd44d49d3e191993d4c4d27a5d747f5df3236a05e163c07cb3b072"
+    },
+    "extra-v1539/results.jsonl": {
+      "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/extra-v1539/results.jsonl",
+      "sha256": "14e4cda02827f8199f724a542d637a54ecd6166a58ec2c790811824adbc64970"
+    },
+    "focused-v1530/report.json": {
+      "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/focused-v1530/report.json",
+      "sha256": "fd0dcaf685e855e764f257769cae2119413d69539942fb92afdeca64330d37a5"
+    },
+    "focused-v1532/report.json": {
+      "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/focused-v1532/report.json",
+      "sha256": "ca3db21aa935ff84f8bc79797767166c49fb22e6b9f25de28db0f3e8ed6d12f7"
+    },
+    "focused-v1534/report.json": {
+      "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/focused-v1534/report.json",
+      "sha256": "b0a3a57bd3980640773ef892e438c1857b143d4c965c081924c49cf939154ae6"
+    },
+    "focused-v1536/report.json": {
+      "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/focused-v1536/report.json",
+      "sha256": "ee4f0e8737f3232ec7fd8e422119756518f2ef0cb122fcf0202d95ee51287178"
+    },
+    "inventory-v1542.json": {
+      "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/inventory-v1542.json",
+      "sha256": "1bc26b9bb7baa73455549fb88d07c45eb84318684374e10524852704e1d89153"
+    },
+    "legacy-v1538/report.json": {
+      "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/legacy-v1538/report.json",
+      "sha256": "a628aa31208506dd8fafc35f6a187f6caaeafc518e84d1dd45631fc9cf3e9817"
+    },
+    "matrix-v1537/report.json": {
+      "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/matrix-v1537/report.json",
+      "sha256": "4ab2c826c736328f5be5b8c0439cb5a356a1becd5f7575ce53a6de878ccdf157"
+    },
+    "ranks-v1543-legacy-v1538.json": {
+      "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/ranks-v1543-legacy-v1538.json",
+      "sha256": "d7b32384a8e1f9b95ca6bcb23a480b3b73db0828e1f0764e63c273cdf63f0921"
+    },
+    "ranks-v1543-matrix-v1537.json": {
+      "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/ranks-v1543-matrix-v1537.json",
+      "sha256": "df1afede8487231ac0b8b507de9612f09e0e899aa097917261fa803f09e02c07"
+    }
+  },
+  "schema": "gcc-pdp6-phase-h-kcc-crossword-common-store-v1544",
+  "scripts": {
+    "tools/audit-g-legacy-v1541.py": "317bf795c75de7266c364a33ccdd64f2dda217a0534b647b03bfbdf044cfc52e",
+    "tools/audit-kcc-asm-v1542.py": "bd9d580e34a8e735a9c6accf20a55b1a70a90598e26ee76099cf84448033a56a",
+    "tools/measure-crossword-v1530.py": "9d0373585e6615a2474b17de861369d72f20c4b552c049b81de0bfdd38c8e34e",
+    "tools/observe-crossword-v1540.py": "d8aaa4ddb5a4d15f3713a8cea6317b1752f97ae4327422d202e0e9adf9388e72"
+  },
+  "source_files": {
+    "gcc/basic-block.h": {
+      "parent_sha256": "2ecbefd261160ed76838cd5950ad59dd3873584d0d905ea6bd0e53cbe8414a21",
+      "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/basic-block.h.v1535",
+      "production_sha256": "f7281f1c1f5ef6c800410a696b9702bebb6f082883949e35d16ec420dc15c514",
+      "sha256": "2ecbefd261160ed76838cd5950ad59dd3873584d0d905ea6bd0e53cbe8414a21"
+    },
+    "gcc/bb-reorder.c": {
+      "parent_sha256": "88e31f83d1199d9b92ad3f0c40a131bd063ab1be18774f2fbf6d8a1c0b03490e",
+      "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/bb-reorder.c.v1535",
+      "production_sha256": "33a71baf032e0564efa71822ebfdd62b1bbe231abbb97a0775dda7bf27fb6e6f",
+      "sha256": "88e31f83d1199d9b92ad3f0c40a131bd063ab1be18774f2fbf6d8a1c0b03490e"
+    },
+    "gcc/config/pdp10/pdp10-protos.h": {
+      "parent_sha256": "80411a96e32209583bec35e4cf8f1ee7c193d8c57fd83b3cb0c293a35ff6a171",
+      "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/pdp10-protos.h.v1535",
+      "production_sha256": "f08ec8ec1df55d807332f6dfad9655e9ff799bb82e52a154f81501f138549782",
+      "sha256": "80411a96e32209583bec35e4cf8f1ee7c193d8c57fd83b3cb0c293a35ff6a171"
+    },
+    "gcc/config/pdp10/pdp10.c": {
+      "parent_sha256": "fe49d616dcbc2ac5caff97b4c593cf4b431c611b7da766dadaf41586d9f9c37d",
+      "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/pdp10.c.v1535",
+      "production_sha256": "1a698f11d25701ff450cfd68b5d36aa6dfd3339238d4577ec9d867d5630b0e26",
+      "sha256": "fe49d616dcbc2ac5caff97b4c593cf4b431c611b7da766dadaf41586d9f9c37d"
+    },
+    "gcc/config/pdp10/pdp10.h": {
+      "parent_sha256": "9e617e56284565e5821671470f581f898c02b2c8b3ab7336abd7ac06172a9361",
+      "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/pdp10.h.v1535",
+      "production_sha256": "65d249580cff27171505ff7ab2dcad2bac483f7bda24932830d24bb2aacd16a3",
+      "sha256": "9e617e56284565e5821671470f581f898c02b2c8b3ab7336abd7ac06172a9361"
+    },
+    "gcc/config/pdp10/pdp10.md": {
+      "parent_sha256": "ad29f56e9cc6bc5e953b1dfb7c7c96f0f3c9fefe0ed4765565e3a3b7caec3b8b",
+      "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/pdp10.md.v1535",
+      "production_sha256": "21a216dc6fbc93b1339d1ac8b5c10325a4bb6050f88173d9aea1232c4965e2fb",
+      "sha256": "ad29f56e9cc6bc5e953b1dfb7c7c96f0f3c9fefe0ed4765565e3a3b7caec3b8b"
+    },
+    "gcc/expr.c": {
+      "parent_sha256": "3ef2426e803ffb2daba0471537b7cd6052fd5617e16d03a8c78f0fa82b089e13",
+      "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/expr.c.v1535",
+      "production_sha256": "0463e38877947a457c81eb737792a2c27400ade4f39be00921c104d15ad3fb5d",
+      "sha256": "86e5aa43af5ab966b1ba863a5bc6811d35e66ee3cde4adb2abd45ef28d2bc74a"
+    },
+    "gcc/toplev.c": {
+      "parent_sha256": "5490ccfae51b29d656ca683270616ba1503059455b4ba8e48dc929c83fb8d3ea",
+      "path": "/home/theseus/tmp/gcc-crossword-kcc-v1528.Sknz3p27/toplev.c.v1535",
+      "production_sha256": "9773edc03b39dcf82575861ad2037ec462f7783f8966a2a5ae0a2a4df8b0929d",
+      "sha256": "5490ccfae51b29d656ca683270616ba1503059455b4ba8e48dc929c83fb8d3ea"
+    }
+  }
+}

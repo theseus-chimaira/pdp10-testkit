@@ -1,0 +1,925 @@
+{
+  "baseline": {
+    "path": "/home/theseus/tmp/gcc-crossword-shift-v1159.G4Sv3i/matrix-v1164/report.json",
+    "sha256": "103f63c1b535ed866518d44dc67fe4d22d85b6d245cdf4c2f49b00ae6d2a765c"
+  },
+  "disposition": "V1163 remains private candidate",
+  "installed_unchanged": true,
+  "limitations": [
+    "V1168/V1171/V1175 H1024 semantic PASS, but absolute regressions remain; no promotion. V1173/V1174 only built and assembly inspected. V1168 and V1175 G462 assembly identical to V1163.",
+    "V1175 two base O2 stack increases coincide with extra saved AC10 and different preexisting multiply-by-six lowering; exact allocation cause is not yet isolated. Do not waive base profile or alter pointer ABI.",
+    "Existing physical access observer qualification remains to be rerun on any retained new partial-store candidate. Clean/legacy/production gates and V1143 layout policy open."
+  ],
+  "parent": {
+    "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-CROSSWORD-SHIFT-REUSE-20261210-V1167.json",
+    "sha256": "4eecd0887ef276f3e3dbeccb579e635dd5589081bbdb0be7b3ecd8b2a20a3d61"
+  },
+  "put_h_instruction_counts": {
+    "1163": {
+      "O1": 81,
+      "O2": 58,
+      "Os": 58
+    },
+    "1168": {
+      "O1": 79,
+      "O2": 57,
+      "Os": 57
+    },
+    "1171": {
+      "O1": 80,
+      "O2": 57,
+      "Os": 56
+    },
+    "1175": {
+      "O1": 76,
+      "O2": 52,
+      "Os": 52
+    }
+  },
+  "schema": "gcc-pdp6-phase-h-mixed-selector-shifts-v1178",
+  "trials": {
+    "1168": {
+      "absolute_regressions": 8,
+      "changes": [
+        {
+          "cell": "main-candidate-71-base-O1-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -285343,
+          "words": -3
+        },
+        {
+          "cell": "main-candidate-71-base-O1-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -106157,
+          "words": -7
+        },
+        {
+          "cell": "main-candidate-71-base-O1-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 0,
+          "ticks": -822980,
+          "words": -2
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -282098,
+          "words": -4
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -81132,
+          "words": -6
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 1,
+          "ticks": 1102640,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -287598,
+          "words": -4
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -87972,
+          "words": -6
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 1,
+          "ticks": 1108240,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -268823,
+          "words": -3
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -117032,
+          "words": -7
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 0,
+          "ticks": -287035,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -278638,
+          "words": -4
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -100082,
+          "words": -7
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 1,
+          "ticks": 1103760,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -287598,
+          "words": -4
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -88432,
+          "words": -6
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 1,
+          "ticks": 1108240,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -285343,
+          "words": -3
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -106927,
+          "words": -7
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 0,
+          "ticks": -822980,
+          "words": -2
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -282098,
+          "words": -4
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -91192,
+          "words": -6
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 1,
+          "ticks": 1102640,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -287598,
+          "words": -4
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -80872,
+          "words": -6
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 1,
+          "ticks": 1108240,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -268823,
+          "words": -3
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -104672,
+          "words": -7
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 0,
+          "ticks": -287035,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -278638,
+          "words": -4
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -75522,
+          "words": -6
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 1,
+          "ticks": 1103760,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -287598,
+          "words": -4
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -80872,
+          "words": -6
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 1,
+          "ticks": 1108240,
+          "words": 0
+        }
+      ],
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-mixed-shift-v1168.dBB6Mv/compiler-v1168/cc1",
+        "sha256": "fe4392c703422d0e3d92aaafeb9656f52b3aa9288c82052743d584c60c705ad0"
+      },
+      "counts": {
+        "EXACT": 592,
+        "PASS": 36,
+        "REUSED": 396
+      },
+      "delta": {
+        "stack": 8,
+        "ticks": 2124670,
+        "words": -127
+      },
+      "disposition": "rejected",
+      "extra": {
+        "path": "/home/theseus/tmp/gcc-mixed-shift-v1168.dBB6Mv/extra-v1170/results.jsonl",
+        "sha256": "063ccb3a5ae5e673a9257e4fcc8f93645f2e82c4d8c953e6a8264ab3748bca68"
+      },
+      "extra_identical_assembly": 462,
+      "matrix": {
+        "path": "/home/theseus/tmp/gcc-mixed-shift-v1168.dBB6Mv/matrix-v1169/report.json",
+        "sha256": "baa086816d4de5e538da5bd579f508b562f43d92c72f71e822f54f8faf923471"
+      },
+      "patch_relative_to_v1163": {
+        "path": "/home/theseus/tmp/gcc-mixed-shift-v1168.dBB6Mv/mixed-shift-v1168.patch",
+        "sha256": "718a021bd4e400e767d580bb4f6f1591cb20358f449614d6bb97151601780306"
+      },
+      "regression_counts": {
+        "stack": 8,
+        "ticks": 8,
+        "words": 0
+      },
+      "regressions": [
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 1,
+          "ticks": 1102640,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 1,
+          "ticks": 1108240,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 1,
+          "ticks": 1103760,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 1,
+          "ticks": 1108240,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 1,
+          "ticks": 1102640,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 1,
+          "ticks": 1108240,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 1,
+          "ticks": 1103760,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 1,
+          "ticks": 1108240,
+          "words": 0
+        }
+      ]
+    },
+    "1171": {
+      "absolute_regressions": 6,
+      "changes": [
+        {
+          "cell": "main-candidate-71-base-O1-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -152070,
+          "words": -4
+        },
+        {
+          "cell": "main-candidate-71-base-O1-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -71106,
+          "words": -8
+        },
+        {
+          "cell": "main-candidate-71-base-O1-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 0,
+          "ticks": -182364,
+          "words": -2
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -162205,
+          "words": -3
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -70376,
+          "words": -6
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 1,
+          "ticks": 1743256,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -160230,
+          "words": -4
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -85846,
+          "words": -8
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 0,
+          "ticks": -213784,
+          "words": -2
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -155970,
+          "words": -4
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -80106,
+          "words": -8
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 0,
+          "ticks": 353581,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -161635,
+          "words": -3
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -73136,
+          "words": -6
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 0,
+          "ticks": 101366,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -160230,
+          "words": -4
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -85706,
+          "words": -8
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 0,
+          "ticks": -213784,
+          "words": -2
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -152070,
+          "words": -4
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -68666,
+          "words": -8
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 0,
+          "ticks": -182364,
+          "words": -2
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -162205,
+          "words": -3
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -58976,
+          "words": -5
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 1,
+          "ticks": 1743256,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -160230,
+          "words": -4
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -61651,
+          "words": -7
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 0,
+          "ticks": -213784,
+          "words": -2
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -155970,
+          "words": -4
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -71246,
+          "words": -8
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 0,
+          "ticks": 353581,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -161635,
+          "words": -3
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -47666,
+          "words": -5
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 0,
+          "ticks": 101366,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -160230,
+          "words": -4
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -61651,
+          "words": -7
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 0,
+          "ticks": -213784,
+          "words": -2
+        }
+      ],
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-mixed-shift-v1168.dBB6Mv/compiler-v1171/cc1",
+        "sha256": "36eedcc03d8f947911c826cdaf4104369e289e34cf5d2c034ae1f54eca7c5043"
+      },
+      "counts": {
+        "EXACT": 592,
+        "PASS": 36,
+        "REUSED": 396
+      },
+      "delta": {
+        "stack": 2,
+        "ticks": 435730,
+        "words": -144
+      },
+      "disposition": "rejected",
+      "matrix": {
+        "path": "/home/theseus/tmp/gcc-mixed-shift-v1168.dBB6Mv/matrix-v1172/report.json",
+        "sha256": "9efbf89515cbddc644c2e8e98472d4939319dce3e133dc8e8cac7364a40e0ccc"
+      },
+      "patch_relative_to_v1163": {
+        "path": "/home/theseus/tmp/gcc-mixed-shift-v1168.dBB6Mv/mixed-shift-v1171.patch",
+        "sha256": "2d49ab21011dc771dba2426f141fccf7a14c475ea3ec022175ca6056e9ed6ed1"
+      },
+      "regression_counts": {
+        "stack": 2,
+        "ticks": 6,
+        "words": 0
+      },
+      "regressions": [
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 1,
+          "ticks": 1743256,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 0,
+          "ticks": 353581,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 0,
+          "ticks": 101366,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 1,
+          "ticks": 1743256,
+          "words": 0
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 0,
+          "ticks": 353581,
+          "words": -1
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 0,
+          "ticks": 101366,
+          "words": -1
+        }
+      ]
+    },
+    "1173": {
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-mixed-shift-v1168.dBB6Mv/compiler-v1173/cc1",
+        "sha256": "1c0892fca1c0b3cded806bb61d9998aac678ec50ae55c368d8a45a534e5142e9"
+      },
+      "disposition": "not_fully_qualified",
+      "limitation": "Built and inspected put_h at O1/O2/Os. Extra saved AC10 at pdp6 O2; no complete matrix or acceptance claim.",
+      "patch_relative_to_v1163": {
+        "path": "/home/theseus/tmp/gcc-mixed-shift-v1168.dBB6Mv/mixed-shift-v1173.patch",
+        "sha256": "da1b83a7affb794ec03e6f58b62e2d6f7c7fb912298058de8fc00a8cff5d4881"
+      }
+    },
+    "1174": {
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-mixed-shift-v1168.dBB6Mv/compiler-v1174/cc1",
+        "sha256": "d6af04a287d0ccb8d934006e3878c484e725dfd19abfd2536e82156b2c5399ef"
+      },
+      "disposition": "not_fully_qualified",
+      "limitation": "Built and inspected put_h at O1/O2/Os. Extra saved AC10 at pdp6 O2; no complete matrix or acceptance claim.",
+      "patch_relative_to_v1163": {
+        "path": "/home/theseus/tmp/gcc-mixed-shift-v1168.dBB6Mv/mixed-shift-v1174.patch",
+        "sha256": "ba0dfc0bab2818eeb84cd49a5cebddae5add23aebf1f54e82178b158256b106d"
+      }
+    },
+    "1175": {
+      "absolute_regressions": 2,
+      "changes": [
+        {
+          "cell": "main-candidate-71-base-O1-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -512896,
+          "words": -8
+        },
+        {
+          "cell": "main-candidate-71-base-O1-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -239852,
+          "words": -16
+        },
+        {
+          "cell": "main-candidate-71-base-O1-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 0,
+          "ticks": -2701164,
+          "words": -6
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -528976,
+          "words": -8
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -146456,
+          "words": -12
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 1,
+          "ticks": -556288,
+          "words": -4
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -435071,
+          "words": -7
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -143572,
+          "words": -10
+        },
+        {
+          "cell": "main-candidate-71-base-Os-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 0,
+          "ticks": -2859430,
+          "words": -6
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -515736,
+          "words": -8
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -250272,
+          "words": -16
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O1-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 0,
+          "ticks": -2184599,
+          "words": -5
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -527796,
+          "words": -8
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -167876,
+          "words": -13
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 0,
+          "ticks": -2541830,
+          "words": -6
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -435071,
+          "words": -7
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -144122,
+          "words": -10
+        },
+        {
+          "cell": "main-candidate-71-pdp6-Os-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 0,
+          "ticks": -2859430,
+          "words": -6
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -512896,
+          "words": -8
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -233232,
+          "words": -16
+        },
+        {
+          "cell": "main-candidate-72-base-O1-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 0,
+          "ticks": -2701164,
+          "words": -6
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -528976,
+          "words": -8
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -168786,
+          "words": -13
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 1,
+          "ticks": -556288,
+          "words": -4
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -435071,
+          "words": -7
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -156947,
+          "words": -11
+        },
+        {
+          "cell": "main-candidate-72-base-Os-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 0,
+          "ticks": -2859430,
+          "words": -6
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -515736,
+          "words": -8
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -249832,
+          "words": -16
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O1-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 0,
+          "ticks": -2184599,
+          "words": -5
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -527796,
+          "words": -8
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -166056,
+          "words": -13
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 0,
+          "ticks": -2541830,
+          "words": -6
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-ac0-crossword-v186",
+          "stack": 0,
+          "ticks": -435071,
+          "words": -7
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-di-roots-v199",
+          "stack": 0,
+          "ticks": -156947,
+          "words": -11
+        },
+        {
+          "cell": "main-candidate-72-pdp6-Os-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 0,
+          "ticks": -2859430,
+          "words": -6
+        }
+      ],
+      "compiler": {
+        "path": "/home/theseus/tmp/gcc-mixed-shift-v1168.dBB6Mv/compiler-v1175/cc1",
+        "sha256": "19663e3b12cec7f1e4ac1fd032e6e02636eb46be5e307b21b3e411373ae506b3"
+      },
+      "counts": {
+        "EXACT": 592,
+        "PASS": 36,
+        "REUSED": 396
+      },
+      "delta": {
+        "stack": 2,
+        "ticks": -35540524,
+        "words": -315
+      },
+      "disposition": "rejected",
+      "extra": {
+        "path": "/home/theseus/tmp/gcc-mixed-shift-v1168.dBB6Mv/extra-v1177/results.jsonl",
+        "sha256": "89a06bf6fa64e953a7c1684f6046d64d7de765cd5b70ebdf0825767cf4be3f36"
+      },
+      "extra_identical_assembly": 462,
+      "matrix": {
+        "path": "/home/theseus/tmp/gcc-mixed-shift-v1168.dBB6Mv/matrix-v1176/report.json",
+        "sha256": "36f6f23e23ede5ee6aa036c5d9b7d00ef9bdce4444eed1969f56716ebeecaa43"
+      },
+      "patch_relative_to_v1163": {
+        "path": "/home/theseus/tmp/gcc-mixed-shift-v1168.dBB6Mv/mixed-shift-v1175.patch",
+        "sha256": "9caa093e3bff830f2c512b10fadceb4bbe6c89e58dfdd3fc64d263ccc4fcac37"
+      },
+      "regression_counts": {
+        "stack": 2,
+        "ticks": 0,
+        "words": 0
+      },
+      "regressions": [
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 1,
+          "ticks": -556288,
+          "words": -4
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-mixed-grid-v194",
+          "stack": 1,
+          "ticks": -556288,
+          "words": -4
+        }
+      ]
+    }
+  }
+}

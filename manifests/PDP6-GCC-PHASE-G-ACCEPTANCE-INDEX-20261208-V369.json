@@ -1,0 +1,53 @@
+{
+  "acceptance_complete": false,
+  "candidate_cc1_sha256": "369d69ba7abc9622ad15ffd88d5166dad1f747905a10feea2c984f5af7c25437",
+  "classification_changed": false,
+  "counts": {
+    "dynamic": {
+      "full_acceptance_open": 121,
+      "total": 121,
+      "with_both": 42,
+      "with_final_annotation": 49,
+      "with_length_sample": 49,
+      "with_static_path": 2
+    },
+    "lowering": {
+      "full_acceptance_open": 104,
+      "total": 104,
+      "with_both": 0,
+      "with_final_annotation": 0,
+      "with_length_sample": 0,
+      "with_static_path": 1
+    },
+    "semantic": {
+      "full_acceptance_open": 283,
+      "total": 283,
+      "with_both": 1,
+      "with_final_annotation": 2,
+      "with_length_sample": 10,
+      "with_static_path": 283
+    }
+  },
+  "limitations": [
+    "Final output observations do not prove all operands or intermediate lowering reachability.",
+    "Domain-level dynamic/lowering evidence is not an exact per-root oracle join.",
+    "No automatic disposition for unobserved paths.",
+    "Ordered requests and per-context timing require separate joins."
+  ],
+  "parent_sha256": {
+    "PDP6-GCC-PHASE-G-CLEAN-CONTEXT-20261208-V364.json": "32337c783672fbc4c05d3fdf545520fd2c59f9c73eaeb9de27b2f7e1d40d41e5",
+    "PDP6-GCC-PHASE-G-CORPUS-COST-20261208-V366.json": "eef4b8ba1532b3774b495be7cf8e3ea0584d70e7451855a2324a3099163a71a4",
+    "PDP6-GCC-PHASE-G-DEPLOYMENT-20261208-V333.json": "334b2edfee1483eac858ab8a68c75eed9af8fc0001b4be2eaed1c4eb5f9b5f03",
+    "PDP6-GCC-PHASE-G-DYNAMIC-20261208-V336.json": "bcdaf30974cfd56788de84208e13decfea05c388de5de5d5f5625608fda33627",
+    "PDP6-GCC-PHASE-G-NARROW-20261208-V341.json": "cd04e2d190f152d16f73d4084e9c1fee919971f683f2a17f4cef22bd83a5a2fe",
+    "PDP6-GCC-PHASE-G-PRODUCER-LENGTH-20261208-V368.json": "7891d0b51fba5018e3dba92f9b45669dd27634f2bff86d8d93d859628d3b73e0",
+    "PDP6-GCC-PHASE-G-RESIDUAL-20261208-V343.json": "44b94dc96b2002282117d8022ab6677fdd3b8b8dfc323a6533c70508490b0548",
+    "PDP6-GCC-PHASE-G-STATIC-20261208-V334.json": "49d7eaa72011fd8f1144a2745a8f5f06b8eeded7e60ebaf1231bc82b0cd020a5",
+    "PDP6-GCC-REBIND-FINAL-20261207-V261.json": "a128524325bcd4b095853590a9c7b711cf634efb98832c52a3d557de60651986"
+  },
+  "release_ready": false,
+  "report_sha256": "2222567b7a52ab6154b2f077300cb1ad9ff02f95331df67eea783814658ff1f3",
+  "schema": "gcc-pdp6-phase-g-acceptance-index-v369",
+  "script_sha256": "112375c47361ad43bb1e3c0f7948ade636949cb62c06b2ca05c52e75c8096c27",
+  "work": "/home/theseus/tmp/gcc-phase-g-clean-v361.qpFFtRxa"
+}

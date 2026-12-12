@@ -1,0 +1,91 @@
+{
+  "baseline": {
+    "path": "/home/theseus/tmp/gcc-kcc-regalloc-v1128.mLEU1q/matrix-v1135/report.json",
+    "sha256": "eaee05417f722ffd6d64490ac23a0b3038cf01555271b016497e4d87a8156840"
+  },
+  "disposition": "V1143 local sequence qualified, no promotion under current absolute whole-program policy; V1134 remains private candidate",
+  "failed_observer": {
+    "path": "/home/theseus/tmp/gcc-bitstream-exec-v1147.jzvwWX/observer-v1151/report.json",
+    "sha256": "56e17577c5528c745057848dbad31e084c15d746f5ad7e77763e279d457cc8a5"
+  },
+  "failed_observer_script": {
+    "path": "/home/theseus/tmp/gcc-bitstream-exec-v1147.jzvwWX/observe-bitstream-v1151.py",
+    "sha256": "3263b98b155d85d9adf85b55159256a3ceaf009e76f25feccd7564fbfd75c504"
+  },
+  "installed_unchanged": true,
+  "limitations": [
+    "V1142/V1143 unchanged H1024 absolute elapsed-time regressions remain, despite exact restoration of elapsed time and stack when old code placement is restored in a diagnostic image. Padding is not a compiler solution.",
+    "Strict printer and focused execution cover selected contexts only; observer checks watched target and pointer slot, not all private stack accesses, faults or interrupt restart.",
+    "Timing is AAP model time including common loop control, not physical wall time. No clean, legacy DAS or production gates run for these rejected candidates."
+  ],
+  "observer_failure_reason": "Marker reused DATA+2, initialized and later read by V681 harness. V1152 moves marker to DATA+4 outside four-word oracle memory; unchanged V202 observer and V263 parser.",
+  "parent": {
+    "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-NOTE-ISOLATION-BITSTREAM-20261210-V1146.json",
+    "sha256": "c12c83dca73d76d6f6b7b1c47b9dae95a544decde7ae80eca2183a388e34b9ae"
+  },
+  "printers": {
+    "1134": {
+      "path": "/home/theseus/tmp/gcc-bitstream-exec-v1147.jzvwWX/printer-v1134.json",
+      "sha256": "ef2a6f79ea775d3353edae9909468728c539c37b6ede89b87252809d052a8dbe"
+    },
+    "1142": {
+      "path": "/home/theseus/tmp/gcc-bitstream-exec-v1147.jzvwWX/printer-v1142.json",
+      "sha256": "8c92e0f1167156294893ba855b0d1f90270151d0a748ca5bfe017c2179284c72"
+    },
+    "1143": {
+      "path": "/home/theseus/tmp/gcc-bitstream-exec-v1147.jzvwWX/printer-v1143.json",
+      "sha256": "13e9d2f7ac6e5c0f920bf6f15bea8361a8ef981bfcec33b4a0fd6e8df3115b2a"
+    }
+  },
+  "reports": {
+    "layout-v1150": {
+      "path": "/home/theseus/tmp/gcc-bitstream-exec-v1147.jzvwWX/layout-v1150/report.json",
+      "sha256": "79aaa91cde3c42893a2d7392572cfd1525b8a77358f402365ce428a75f4f922c"
+    },
+    "observer-v1152": {
+      "path": "/home/theseus/tmp/gcc-bitstream-exec-v1147.jzvwWX/observer-v1152/report.json",
+      "sha256": "7bcf1883e00646748a08d58656cab30c811570765ed52c75dde6d0f354f1dad5"
+    },
+    "replay-v1148": {
+      "path": "/home/theseus/tmp/gcc-bitstream-exec-v1147.jzvwWX/replay-v1148/report.json",
+      "sha256": "d1e6ea77a7e69ccef28ca0a1939d947bd1a08c186c3aa85a89b95f210f67916d"
+    },
+    "timing-v1149": {
+      "path": "/home/theseus/tmp/gcc-bitstream-exec-v1147.jzvwWX/timing-v1149/report.json",
+      "sha256": "7c0711eb1527682a91168471c7d0aa75551179e74e0a0aba70f505b59c863bb7"
+    }
+  },
+  "schema": "gcc-pdp6-phase-h-bitstream-exec-layout-v1153",
+  "scripts": {
+    "diagnose-layout-v1150.py": {
+      "path": "/home/theseus/git/pdp10-testkit/tools/diagnose-layout-v1150.py",
+      "sha256": "0d968d64a7bb9ef4a8db57b91eb85bb59d77c49d19dfa741b98d65ddaf5dbe73"
+    },
+    "extract-bitstream-v1147.py": {
+      "path": "/home/theseus/git/pdp10-testkit/tools/extract-bitstream-v1147.py",
+      "sha256": "8c0ecb2f812e17dfad7feb11ba66ceecdd9a70b8e524d78df7555cb8846088e9"
+    },
+    "measure-bitstream-v1149.py": {
+      "path": "/home/theseus/git/pdp10-testkit/tools/measure-bitstream-v1149.py",
+      "sha256": "ad238b4653727a7496e1f97de7c14a865d11d63b115d9539dfc804b03adb2ba7"
+    },
+    "observe-bitstream-v1152.py": {
+      "path": "/home/theseus/git/pdp10-testkit/tools/observe-bitstream-v1152.py",
+      "sha256": "3dab1fe9e576b13bea6479a9a9dd59b84cf995a4139c8c5c33901a05bae9ff99"
+    },
+    "replay-bitstream-v1148.py": {
+      "path": "/home/theseus/git/pdp10-testkit/tools/replay-bitstream-v1148.py",
+      "sha256": "63f52771025e70354e189ff591a61bd41f9b8e0aca46bc2d760be4083db16cb7"
+    }
+  },
+  "speedup_percent": {
+    "1142": {
+      "max": 11.115800568198786,
+      "min": 10.69110010094696
+    },
+    "1143": {
+      "max": 32.721601741516274,
+      "min": 31.448916495292455
+    }
+  }
+}

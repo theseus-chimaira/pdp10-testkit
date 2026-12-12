@@ -1,0 +1,247 @@
+{
+  "compiler_changed": false,
+  "compiler_sha256": {
+    "new": "41c553ff56721501c63c4abdbe794a79780fdf4c05730b2948d644e11f0b610e",
+    "old": "89f70b6eaf6f7a97ac21f9dcfdbd9fe0d8df2cc984d4514941ef69037e7033ac"
+  },
+  "guest_runs": 720,
+  "limitations": [
+    "Per-store slopes include common outer repeat control. Full guest profile includes setup and result checks; the slope excludes constant overhead.",
+    "Constant pointer operand symbol resolved to fixed oracle DATA address.",
+    "Selected register and memory-slot forms, both ABIs; no claim for arbitrary pointer/index/alias contexts.",
+    "Repeated writes to the same address are not a full application workload. Model time is not calibrated wall time.",
+    "Two slope intervals differ by 0.625 ticks per store for each variant; paired deltas agree exactly. Do not treat fractions as physical timing precision.",
+    "Native/logical register mix break-even about 19 percent logical stores, only under the measured additive workload assumptions.",
+    "No new production code change; only the timing evidence gap is closed."
+  ],
+  "measurement": {
+    "path": "/home/theseus/tmp/gcc-phase-h-hi-timing-v689.lVeo7Ons/timing-v689/report.json",
+    "sha256": "e89f367111f23e030ca700a82e238aff64c20299ba794566952595f133226de0"
+  },
+  "model": "33c65aac396d2b00949e34906201e53764a90eca5f1edbf8d2542101bd367593",
+  "paired_contexts": 60,
+  "parent": {
+    "path": "/home/theseus/git/pdp10-testkit/manifests/PDP6-GCC-PHASE-H-HI-DISPATCH-20261209-V688.json",
+    "sha256": "d64074318115259dd48d656644b5b3233749925768a0e4b1e334379b5dc9ea67"
+  },
+  "phase_h_complete": false,
+  "printer_length_checks": 1440,
+  "printer_reports": {
+    "new": {
+      "path": "/home/theseus/tmp/gcc-phase-h-hi-timing-v689.lVeo7Ons/new-printer.json",
+      "sha256": "47ce98b7f362230d8268634e844760f45c194c4c3034f4e7d939eea8dad2cac4"
+    },
+    "old": {
+      "path": "/home/theseus/tmp/gcc-phase-h-hi-timing-v689.lVeo7Ons/old-printer.json",
+      "sha256": "0d17a4fa88ceb77ad2bfecbe4d1515db026986842c853b7c4bab0c8b1e64ae4c"
+    }
+  },
+  "profile_runs": 360,
+  "schema": "gcc-pdp6-hi-store-timing-v690",
+  "script": {
+    "path": "/home/theseus/git/pdp10-testkit/tools/measure-gcc-pdp6-hi-store-timing-v689.py",
+    "sha256": "8396388f1bdc7240de21710e4d6ee7c01a63531e52d580b8897208d6c0333289"
+  },
+  "summary": {
+    "constant_logical": {
+      "delta_ticks_range": [
+        245645.0,
+        245775.0
+      ],
+      "inline_words": [
+        [
+          67,
+          15
+        ]
+      ],
+      "intervals_per_store_plus_control": [
+        [
+          69.0,
+          105.0
+        ]
+      ],
+      "new_ticks_range": [
+        875349.5,
+        899349.5
+      ],
+      "old_ticks_range": [
+        629704.5,
+        653704.5
+      ],
+      "pairs": 6,
+      "percent_change_range": [
+        37.57737632217615,
+        39.00956718587845
+      ],
+      "resident_delta": [
+        -51
+      ],
+      "stack_peaks": [
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    "reg_logical": {
+      "delta_ticks_range": [
+        234125.0,
+        234225.0
+      ],
+      "inline_words": [
+        [
+          75,
+          20
+        ]
+      ],
+      "intervals_per_store_plus_control": [
+        [
+          73.0,
+          107.0
+        ]
+      ],
+      "new_ticks_range": [
+        880049.5,
+        904049.5
+      ],
+      "old_ticks_range": [
+        645924.5,
+        669924.5
+      ],
+      "pairs": 20,
+      "percent_change_range": [
+        34.9479680172915,
+        36.24649630103828
+      ],
+      "resident_delta": [
+        -54
+      ],
+      "stack_peaks": [
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    "reg_native": {
+      "delta_ticks_range": [
+        -54805.0,
+        -54745.0
+      ],
+      "inline_words": [
+        [
+          75,
+          20
+        ]
+      ],
+      "intervals_per_store_plus_control": [
+        [
+          12.0,
+          5.0
+        ]
+      ],
+      "new_ticks_range": [
+        36650.5,
+        38150.5
+      ],
+      "old_ticks_range": [
+        91455.5,
+        92895.5
+      ],
+      "pairs": 16,
+      "percent_change_range": [
+        -59.9253188709263,
+        -58.93181047521139
+      ],
+      "resident_delta": [
+        -54
+      ],
+      "stack_peaks": [
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    "slot_logical": {
+      "delta_ticks_range": [
+        245650.0,
+        245650.0
+      ],
+      "inline_words": [
+        [
+          75,
+          23
+        ]
+      ],
+      "intervals_per_store_plus_control": [
+        [
+          73.0,
+          109.0
+        ]
+      ],
+      "new_ticks_range": [
+        900719.5,
+        924719.5
+      ],
+      "old_ticks_range": [
+        655069.5,
+        679069.5
+      ],
+      "pairs": 10,
+      "percent_change_range": [
+        36.17450054817659,
+        37.49983780346971
+      ],
+      "resident_delta": [
+        -51
+      ],
+      "stack_peaks": [
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    "slot_native": {
+      "delta_ticks_range": [
+        0.0,
+        0.0
+      ],
+      "inline_words": [
+        [
+          75,
+          23
+        ]
+      ],
+      "intervals_per_store_plus_control": [
+        [
+          12.0,
+          12.0
+        ]
+      ],
+      "new_ticks_range": [
+        104720.5,
+        106160.5
+      ],
+      "old_ticks_range": [
+        104720.5,
+        106160.5
+      ],
+      "pairs": 8,
+      "percent_change_range": [
+        0.0,
+        0.0
+      ],
+      "resident_delta": [
+        -51
+      ],
+      "stack_peaks": [
+        [
+          3,
+          3
+        ]
+      ]
+    }
+  }
+}

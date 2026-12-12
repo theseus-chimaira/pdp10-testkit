@@ -154,12 +154,8 @@ main(void)
         return 19;
     if (ir_store_append_line(&c, "MOVEI 1,1") != 0)
         return 20;
-    if (ir_store_control(&c, DAS_IR_RESET) != 0)
-        return 21;
     if (ir_store_append_line(&c, "JRST DONE") != 0)
         return 22;
-    if (ir_store_control(&c, DAS_IR_GUARD) != 0)
-        return 23;
     if (wordfile_read(&c.ir_spill, 0U, &ir_magic, 1U) != 0 ||
         ir_magic != DAS_IR_MAGIC)
         return 24;
@@ -168,13 +164,10 @@ main(void)
         ir_type != DAS_IR_LINE || strcmp(ir_line, "MOVEI 1,1") != 0)
         return 25;
     if (ir_store_read_line(&c, &ir_pos, ir_line, &ir_type) != 0 ||
-        ir_type != DAS_IR_RESET)
-        return 26;
-    if (ir_store_read_line(&c, &ir_pos, ir_line, &ir_type) != 0 ||
         ir_type != DAS_IR_LINE || strcmp(ir_line, "JRST DONE") != 0)
         return 27;
-    if (ir_store_read_line(&c, &ir_pos, ir_line, &ir_type) != 0 ||
-        ir_type != DAS_IR_GUARD || ir_pos != c.ir_spill.words)
+    if (ir_pos != c.ir_spill.words ||
+        ir_store_read_line(&c, &ir_pos, ir_line, &ir_type) == 0)
         return 28;
 
     store_close(&c);

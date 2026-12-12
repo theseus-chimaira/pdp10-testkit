@@ -1,0 +1,72 @@
+{
+  "candidate_cc1_sha256": "00d61b914a70b8c5f2b60ae14ff1ef47aa971bbbe61f28875b77138958d018dc",
+  "dfsc_ki10_only": true,
+  "fixtures": {
+    "support/gcc/phase-g-residual-expand-v399.inc": "1b6742729fd80e20dcd3b1f65b1c2463d6fb6338f42375127849267bfe7b433d",
+    "support/gcc/phase-g-residual-probe-v400.inc": "2f476661bb09f38f4146d79530dcfd52d1e741a8c28b68f59286c6b23fb599ae",
+    "tests/semantic/regression/gcc-pdp6-dfsc-guard-v399.c": "6980af25cd7f7d89110806e44bfb0fb2cb4646aacb9d1ef03bd696739c68dd9b",
+    "tests/semantic/regression/gcc-pdp6-residual-host-v397.c": "3316fb500a2e18fa196b041af0163490bcca46a440e0758f05c5a77444c5d53c",
+    "tests/semantic/regression/gcc-pdp6-untyped-dynamic-v395.c": "bd9f3ac18beb892fdc7069171b2ca088f55c54e023ea3872e852751fd8027aee",
+    "tests/semantic/regression/gcc-pdp6-untyped-register-v392.c": "0db90a81e4c599c05aa436941f9091576ca3da6e528871044334658414b34afc",
+    "tests/semantic/regression/gcc-pdp6-untyped-stack-v392.c": "f2e556be68fdf5c598e43d491c8531ab2f4d891b2c0be0876bae44fcb6cd6e43"
+  },
+  "full_qualification_complete": false,
+  "installed_unchanged": true,
+  "observer_sha256": "8710adffac7613c5f82244b44d3c149f7c627eccbb2bc2d38c0e276bdf5d48bd",
+  "parent_sha256": "c7b5a35ead43f5a9e255a17d3c973d70643fbd3e1584f973ecededbb0c9df716",
+  "patch_sha256": "ca984645dd4aa51fb29d7ccd8dbf0c7b6ded242ff476e2ba4782c09b3ad46d01",
+  "pdp6_applicable_reached": [
+    496,
+    497,
+    503,
+    534,
+    597,
+    598,
+    599,
+    601,
+    602,
+    604,
+    612,
+    617,
+    619,
+    620,
+    623
+  ],
+  "prior_87_need_v400_rebind": true,
+  "probe_report_sha256": "609abe0a32ad8fae1613cfb9898ab57de1e369badbb896ca8c6ce59b296e44cd",
+  "residual_reached": [
+    496,
+    497,
+    503,
+    534,
+    560,
+    597,
+    598,
+    599,
+    601,
+    602,
+    604,
+    612,
+    617,
+    619,
+    620,
+    623
+  ],
+  "schema": "gcc-pdp6-phase-g-repair-v400",
+  "scripts": {
+    "tools/audit-gcc-pdp6-residual-host-v400.py": "da2c9743b1c997419ff14b3081ca5e95d276bf3a3cb876248b77675bcf5f68c0",
+    "tools/test-gcc-pdp6-untyped-v395.py": "1a46fd68dd9a3f1f67bf313d1733410d0aca2ed01cdec88324069389b2dd98a8"
+  },
+  "source_base_commit": "550d35f51cec0c9ff89e09794f8cf0064893a6db",
+  "source_sha256": {
+    "gcc/builtins.c": "74ace2ca01ce9155bfb8a5c8f95c62cda4577e720af3c2c2721c943989a143e6",
+    "gcc/config/pdp10/pdp10.md": "b3410baaa4268d27624ec2893d4ddb51ebaef07b9f78102d9cf90a6d20128339",
+    "gcc/explow.c": "90a51b95dfc5537fab6883c9a3048e5ee6f2bdb9a42d70027cb4afb54c9088cc",
+    "gcc/rtl.h": "0d6a6120e766016dc56c83cb44184c619c26653dc3268c77e3f53b85c7e46e31",
+    "gcc/stmt.c": "abd61eea9c0165c9e4f2dc1717a5ad2eb5baaaffd0070fad1062a3ebec9f388d"
+  },
+  "untyped_cells": 48,
+  "untyped_model_runs": 96,
+  "untyped_report_sha256": "380f132bd987d040f65f9f3a2fb1b37ac4f03ce61caab52a3bf695f1915d1049",
+  "work": "/home/theseus/tmp/gcc-phase-g-repair-v400.X0lexErC"
+}

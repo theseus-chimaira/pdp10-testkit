@@ -1,0 +1,843 @@
+{
+  "candidate": {
+    "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/shift-difference-v2141/cc1",
+    "sha256": "4b0f6fbb7cecbd012d57b0dabbbf4093f3ea24162d0f3a1a1cd2d3a1b24f6597"
+  },
+  "g": {
+    "assembly_exact": 462,
+    "reference_report": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/extra-v2133/results.jsonl",
+      "sha256": "e502126fc5d013d2b95f284912f0af8a9407841c92fda185a724e78b125979bd"
+    },
+    "report": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/extra-v2144/results.jsonl",
+      "sha256": "cdd5eb3d1a8b970000b5b6379ae65c49757e0fa8978427414f91908a07cf0cee"
+    }
+  },
+  "h": {
+    "legacy": {
+      "absolute_losses": 0,
+      "changed_cells": [
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-di-v199",
+          "delta_words_ticks_stack": [
+            -1,
+            -357289864,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+          "delta_words_ticks_stack": [
+            -1,
+            -132079725,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-pair-access-v198",
+          "delta_words_ticks_stack": [
+            -1,
+            -306728700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-sf-v197",
+          "delta_words_ticks_stack": [
+            -1,
+            -79715175,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-sf-volatile-v197",
+          "delta_words_ticks_stack": [
+            -1,
+            -79677695,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-volatile-pair-v196",
+          "delta_words_ticks_stack": [
+            -1,
+            -132058880,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-wide-field-v203",
+          "delta_words_ticks_stack": [
+            -1,
+            -831365,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-wide-grid-v203",
+          "delta_words_ticks_stack": [
+            -1,
+            -97164915,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-wide-transactions-v203",
+          "delta_words_ticks_stack": [
+            -1,
+            -2121248,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-di-v199",
+          "delta_words_ticks_stack": [
+            -1,
+            -356668767,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+          "delta_words_ticks_stack": [
+            -1,
+            -132772220,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-access-v198",
+          "delta_words_ticks_stack": [
+            -1,
+            -305237525,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-v197",
+          "delta_words_ticks_stack": [
+            -1,
+            -79658650,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-volatile-v197",
+          "delta_words_ticks_stack": [
+            -1,
+            -79911030,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-pair-v196",
+          "delta_words_ticks_stack": [
+            -1,
+            -132667080,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-wide-field-v203",
+          "delta_words_ticks_stack": [
+            -1,
+            -831365,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-wide-grid-v203",
+          "delta_words_ticks_stack": [
+            -1,
+            -97164915,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-wide-transactions-v203",
+          "delta_words_ticks_stack": [
+            -1,
+            -2121248,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-di-v199",
+          "delta_words_ticks_stack": [
+            -1,
+            -357289864,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+          "delta_words_ticks_stack": [
+            -1,
+            -132079725,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-pair-access-v198",
+          "delta_words_ticks_stack": [
+            -1,
+            -306728700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-sf-v197",
+          "delta_words_ticks_stack": [
+            -1,
+            -79715175,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-sf-volatile-v197",
+          "delta_words_ticks_stack": [
+            -1,
+            -79677695,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-volatile-pair-v196",
+          "delta_words_ticks_stack": [
+            -1,
+            -132058880,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-wide-field-v203",
+          "delta_words_ticks_stack": [
+            -1,
+            -827055,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-wide-grid-v203",
+          "delta_words_ticks_stack": [
+            -1,
+            -97655824,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-wide-transactions-v203",
+          "delta_words_ticks_stack": [
+            -1,
+            -2120488,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-di-v199",
+          "delta_words_ticks_stack": [
+            -1,
+            -356668767,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+          "delta_words_ticks_stack": [
+            -1,
+            -132772220,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-access-v198",
+          "delta_words_ticks_stack": [
+            -1,
+            -305237525,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-v197",
+          "delta_words_ticks_stack": [
+            -1,
+            -79658650,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-volatile-v197",
+          "delta_words_ticks_stack": [
+            -1,
+            -79911030,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-pair-v196",
+          "delta_words_ticks_stack": [
+            -1,
+            -132667080,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-wide-field-v203",
+          "delta_words_ticks_stack": [
+            -1,
+            -827055,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-wide-grid-v203",
+          "delta_words_ticks_stack": [
+            -1,
+            -97655824,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-wide-transactions-v203",
+          "delta_words_ticks_stack": [
+            -1,
+            -2120488,
+            0
+          ]
+        }
+      ],
+      "counts": {
+        "EXACT": 552,
+        "PASS": 36,
+        "REUSED": 436
+      },
+      "delta_words_ticks_stack": [
+        -36,
+        -4750372412,
+        0
+      ],
+      "rank_gaps": {
+        "O1": 0,
+        "O2": 260176492,
+        "Os": 0
+      },
+      "ranks": {
+        "O1_win": 256,
+        "O2_loss": 84,
+        "O2_tie": 20,
+        "O2_win": 152,
+        "Os_tie": 48,
+        "Os_win": 208
+      },
+      "reference_report": {
+        "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/matrix-v2132/report.json",
+        "sha256": "1e5b7fd1de1b1e90bab4996541d5f91053b43d29c6156fee290b21865d836882"
+      },
+      "report": {
+        "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/matrix-v2143/report.json",
+        "sha256": "218123845075703fb789a7717d93e1870e2cd089ca65b1280157fd43a41b19e3"
+      }
+    },
+    "nofold": {
+      "absolute_losses": 0,
+      "changed_cells": [
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-di-v199",
+          "delta_words_ticks_stack": [
+            -1,
+            -357289864,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+          "delta_words_ticks_stack": [
+            -1,
+            -132079725,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-pair-access-v198",
+          "delta_words_ticks_stack": [
+            -1,
+            -306728700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-sf-v197",
+          "delta_words_ticks_stack": [
+            -1,
+            -79715175,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-sf-volatile-v197",
+          "delta_words_ticks_stack": [
+            -1,
+            -79677695,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-volatile-pair-v196",
+          "delta_words_ticks_stack": [
+            -1,
+            -132058880,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-wide-field-v203",
+          "delta_words_ticks_stack": [
+            -1,
+            -831365,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-wide-grid-v203",
+          "delta_words_ticks_stack": [
+            -1,
+            -97164915,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-base-O2-gcc-pdp6-packed-wide-transactions-v203",
+          "delta_words_ticks_stack": [
+            -1,
+            -2121248,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-di-v199",
+          "delta_words_ticks_stack": [
+            -1,
+            -356668767,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+          "delta_words_ticks_stack": [
+            -1,
+            -132772220,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-pair-access-v198",
+          "delta_words_ticks_stack": [
+            -1,
+            -305237525,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-v197",
+          "delta_words_ticks_stack": [
+            -1,
+            -79658650,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-sf-volatile-v197",
+          "delta_words_ticks_stack": [
+            -1,
+            -79911030,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-volatile-pair-v196",
+          "delta_words_ticks_stack": [
+            -1,
+            -132667080,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-wide-field-v203",
+          "delta_words_ticks_stack": [
+            -1,
+            -831365,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-wide-grid-v203",
+          "delta_words_ticks_stack": [
+            -1,
+            -97164915,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-71-pdp6-O2-gcc-pdp6-packed-wide-transactions-v203",
+          "delta_words_ticks_stack": [
+            -1,
+            -2121248,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-di-v199",
+          "delta_words_ticks_stack": [
+            -1,
+            -357289864,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+          "delta_words_ticks_stack": [
+            -1,
+            -132079725,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-pair-access-v198",
+          "delta_words_ticks_stack": [
+            -1,
+            -306728700,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-sf-v197",
+          "delta_words_ticks_stack": [
+            -1,
+            -79715175,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-sf-volatile-v197",
+          "delta_words_ticks_stack": [
+            -1,
+            -79677695,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-volatile-pair-v196",
+          "delta_words_ticks_stack": [
+            -1,
+            -132058880,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-wide-field-v203",
+          "delta_words_ticks_stack": [
+            -1,
+            -827055,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-wide-grid-v203",
+          "delta_words_ticks_stack": [
+            -1,
+            -97501026,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-base-O2-gcc-pdp6-packed-wide-transactions-v203",
+          "delta_words_ticks_stack": [
+            -1,
+            -2120488,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-di-v199",
+          "delta_words_ticks_stack": [
+            -1,
+            -356668767,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-mixed-pair-words-v195",
+          "delta_words_ticks_stack": [
+            -1,
+            -132772220,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-pair-access-v198",
+          "delta_words_ticks_stack": [
+            -1,
+            -305237525,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-v197",
+          "delta_words_ticks_stack": [
+            -1,
+            -79658650,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-sf-volatile-v197",
+          "delta_words_ticks_stack": [
+            -1,
+            -79911030,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-volatile-pair-v196",
+          "delta_words_ticks_stack": [
+            -1,
+            -132667080,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-wide-field-v203",
+          "delta_words_ticks_stack": [
+            -1,
+            -827055,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-wide-grid-v203",
+          "delta_words_ticks_stack": [
+            -1,
+            -97501026,
+            0
+          ]
+        },
+        {
+          "cell": "main-candidate-72-pdp6-O2-gcc-pdp6-packed-wide-transactions-v203",
+          "delta_words_ticks_stack": [
+            -1,
+            -2120488,
+            0
+          ]
+        }
+      ],
+      "counts": {
+        "EXACT": 552,
+        "REUSED": 472
+      },
+      "delta_words_ticks_stack": [
+        -36,
+        -4750062816,
+        0
+      ],
+      "rank_gaps": {
+        "O1": 0,
+        "O2": 258664692,
+        "Os": 0
+      },
+      "ranks": {
+        "O1_win": 256,
+        "O2_loss": 84,
+        "O2_tie": 20,
+        "O2_win": 152,
+        "Os_tie": 46,
+        "Os_win": 210
+      },
+      "reference_report": {
+        "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/matrix-v2131/report.json",
+        "sha256": "63c53542102ad33a605990658d30502696cc9b169485cfa9a9214402fc9ec5b8"
+      },
+      "report": {
+        "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/matrix-v2142/report.json",
+        "sha256": "79780d9625986a429080a316da9022496566e2b9c82e192e45395ac444fc29b4"
+      }
+    }
+  },
+  "kcc": {
+    "report": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/kcc-asm-v2135.json",
+      "sha256": "7a641c931ca9c5774622e1189947746562ad9fe90cced9c00a0f0a488644e092"
+    },
+    "scope": "Existing V1826 textual mnemonic inventory rerun on candidate O1 and frozen KCC objects; not independent KCC compilation or timing equivalence",
+    "summary": {
+      "cells": 80,
+      "equal": 30,
+      "gcc_shorter": 784,
+      "kcc_shorter": 0,
+      "label_pairs": 814
+    }
+  },
+  "limits": [
+    "V2138/V2140 complementary bit-update diamond eliminates shared address duplication and two long branches, but12 absolute timing losses and4 Os deficits; reject. The two branches have differing data-dependent costs; no test-family special cases. Much of the prior aggregate gap originates in common test oracle bit-update helpers; do not infer identical accessor-level gains.",
+    "Remaining nofold gaps Mixed Stride108592890 and Parameter Array82240390 ticks account for73.8 percent. Fresh independent KCC run, scalar-specific physical observations and clean release remain open. No live install change."
+  ],
+  "parent": {
+    "path": "manifests/PDP6-GCC-PHASE-H-REGMOVE-BYTE-LEAF-20261212-V2136.json",
+    "sha256": "f9e5ff222e957d212812e5c6b60b4e38519cf71671948e3f543a36b459085b7d"
+  },
+  "patch": {
+    "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/shift-difference-v2141.patch",
+    "sha256": "6d42c42037ec175e08fd32a0717276a7d747285dc43c98e40532f951e82bda52"
+  },
+  "physical": {
+    "candidate_whole_object_exact": 16,
+    "marked_intervals": 512,
+    "profiles": 32,
+    "report": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/packed-observer-v2146/report.json",
+      "sha256": "dc52e62a5992b6393c98b6b4d8e0c352c7837da32fd31a80961dcd8244149c6a"
+    },
+    "requests": 1584,
+    "scope": "Existing V202/V203 ordered access observer; accessor bodies and all16 candidate whole objects match nofold H"
+  },
+  "policy": [
+    "For local Type166 O2, a dead C-R shift-count register in a matched straight-line postreload sequence can contain -R instead; reuse existing V1171 indexed logical shift with displacement C, preserving effective-address shift count without new pseudos. Require bounded constant, tied shift operand, original count dead, ordinary SETs, no intervening block boundary."
+  ],
+  "production_rebase": {
+    "control_and_candidate_outcomes": 16,
+    "frozen_prefix": "/home/theseus/tmp/gcc-bitfield-rebase-v1991.zdS8tI1R/prefix-v1454",
+    "historical_baseline_objects_exact": 1024,
+    "installed_nofold": {
+      "path": "/home/theseus/tmp/gcc-bitfield-rebase-v1991.zdS8tI1R/matrix-v1994/report.json",
+      "sha256": "1107e3da5237429a0fbff0a63cedf13b1f6eaece3f1bba9004957a3497d5c40e"
+    },
+    "installed_v375": {
+      "path": "/home/theseus/tmp/gcc-bitfield-rebase-v1991.zdS8tI1R/installed-v375/cc1",
+      "sha256": "be26e59121359055c6cd719bdd101de4354ca4dcd8e2bf5dae63a65091c85053"
+    },
+    "previous": {
+      "path": "manifests/PDP6-GCC-PHASE-H-PRODUCTION-20261211-V1454.json",
+      "sha256": "ab2ae469bedfffb22c1576e8fa4b02005df228a7151377613a360bb2628eac92"
+    },
+    "project_state": "/home/theseus/git/DAIMOS/PROJECT-STATE.MD",
+    "regression": {
+      "path": "/home/theseus/tmp/gcc-bitfield-rebase-v1991.zdS8tI1R/cam/v373.log",
+      "sha256": "012bd669845687f08f58aac567d340c2ad49b0cc2aea5702f03267ee8aa07ac0"
+    },
+    "release_commit": "cfd635ef",
+    "source_commit": "28a55998638b5a1aa818a7041022bae162b2077e",
+    "verified_bound_files": 48
+  },
+  "reports": {
+    "diamond_initial": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/bit-update-diamond-v2138/matrix-v2138/report.json",
+      "sha256": "e358dbceec9c4b2d531e773ae0f0c378dc5b1fa7b4f646f077188ec0ea361cf3"
+    },
+    "diamond_refined": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/bit-update-diamond-v2140/matrix-v2140/report.json",
+      "sha256": "130e0ed6878cbe96206e933ce6cd65b29632afc44462326780b74ee3e10b30b3"
+    },
+    "shift_difference": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/shift-difference-v2141/matrix-v2141/report.json",
+      "sha256": "27ca892ec8bcdedaf1873fca0a5a3c7695dd17d26c3cf36bb95f3c383d38f67f"
+    }
+  },
+  "schema": "gcc-phase-h-indexed-shift-difference-v2147",
+  "selector": {
+    "defined_report": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/scalar-selector-v2121/report.json",
+      "sha256": "4424fa703ebefb6353d3ee4aeec1d72d88a7d808bbbe76cf285ac4407ccfe5bf"
+    },
+    "defined_runs": 64,
+    "scope": "existing V1593/V1594 oracles, both candidates, all levels, ABIs, arch and both emulators; no new verification scheme",
+    "wrap_checks": 30720,
+    "wrap_report": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/wrap-v2122/report.json",
+      "sha256": "e7fa3d28f55728dc09f0a7e7ffb621e643c6f7902e8ee9735ec47a88f293b94a"
+    },
+    "wrap_runs": 64
+  },
+  "source_files": {
+    "gcc/Makefile.in": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/Makefile.in",
+      "sha256": "3afa5e5c45d782b02d1564df580f3205e0d61148c34d38398fbe1d2fd22b8059"
+    },
+    "gcc/basic-block.h": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/basic-block.h",
+      "sha256": "2ecbefd261160ed76838cd5950ad59dd3873584d0d905ea6bd0e53cbe8414a21"
+    },
+    "gcc/bb-reorder.c": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/terminal-local-v2058/bb-reorder.c",
+      "sha256": "665e873aea52d347212a11d805d772fc1bbcdd16ae42538eaadcb412b8ab1f04"
+    },
+    "gcc/config/pdp10/pdp10-protos.h": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/config/pdp10/pdp10-protos.h",
+      "sha256": "bb88584252c6ac8ef5a943d7d148f772634f18f6b106f208a18ed80fb4360be7"
+    },
+    "gcc/config/pdp10/pdp10.c": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/shift-difference-v2141/pdp10.c",
+      "sha256": "880f395b1563637a9fc5cee43af463076e4c28cb8313f20ba29417268ae8090a"
+    },
+    "gcc/config/pdp10/pdp10.h": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/config/pdp10/pdp10.h",
+      "sha256": "8a2b6347976639bd617e7828726a27257d40d82296eccccd07fb5593c5ce5be7"
+    },
+    "gcc/config/pdp10/pdp10.md": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/config/pdp10/pdp10.md",
+      "sha256": "e4573603bb0f9ed6490839e621d3624fe164e2ebdb5ab139a9a65ec7fe19a3bc"
+    },
+    "gcc/cse.c": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/cse.c",
+      "sha256": "7eb7c223a890b4414817f755b2b8b57448e767662267d337f45cab0a8e6ba89d"
+    },
+    "gcc/expmed.c": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/expmed.c",
+      "sha256": "3491a002ba29e054842496c483c66717c7dc01436fd08b8d73b058ff3c3bfec5"
+    },
+    "gcc/expr.c": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/scalar-mask-store-v2107/expr.c",
+      "sha256": "9259ed3efaf2c31f9ddcd73290ef5693cbfa680a25f2dce6bddc9f0c9ca73f0f"
+    },
+    "gcc/gcse.c": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/72/gcse.c",
+      "sha256": "4baff542828f2ada123471f759cfbe224590a1f254ff367e66964f1a2de217b4"
+    },
+    "gcc/global.c": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/global.c",
+      "sha256": "9780105a7beec037704597c26648668aa662cdf430003551e0c37d8ce08d7f34"
+    },
+    "gcc/local-alloc.c": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/local-alloc.c",
+      "sha256": "7c36c8f7e6a8f3f491bdfd65840a676bac202d20ea4cedc8d26e48987b63f148"
+    },
+    "gcc/loop.c": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/loop-shift-v2039/loop.c",
+      "sha256": "61104a31bb60860b4f8a38f25e28da2a9749696595ac3b8a18aa194f3be15b05"
+    },
+    "gcc/regmove.c": {
+      "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/regmove-byte-leaf-v2130/regmove.c",
+      "sha256": "8c84a22bc6aa2cd06d70154e7929b3f6e3b3eee7f45534d4e38d5671e2a67aaf"
+    },
+    "gcc/reload1.c": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/reload1.c",
+      "sha256": "26b87bf0f65f5236d8ecc27c3a4592aaa428b4215cd5487dc0b86c59dc10052f"
+    },
+    "gcc/rtl.h": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/rtl.h",
+      "sha256": "90c410d70e8d23eebbdf0620fbf217bcd077708a5021074e9ebf617e2c496bef"
+    },
+    "gcc/toplev.c": {
+      "path": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012/gcc/toplev.c",
+      "sha256": "3e9b9be5cae39fe709107aad08c93247b4c071e23fcee4df63c155be20a71fbd"
+    }
+  },
+  "source_root": "/home/theseus/tmp/gcc-o2-native9-dead-v2012.jDGzyrqA/source-v2012",
+  "status": "Private scoped candidate; H1024 both modes; G462 exact; V373 and existing physical oracle PASS; O1 and Os rank closed; O2 rank84 open",
+  "testkit_files": {
+    "tools/observe-packed-v2146.py": "0c64349b5c2660685ecd1167a68527f98f6231c6137b30e8edc335a5fba58ae9"
+  },
+  "v373": {
+    "path": "/home/theseus/tmp/gcc-os-di-reclosure-v2023.QVesT0Tw/v373-v2145.log",
+    "sha256": "ce61f6e779fb08efe33d4b2a59cbe87e188f82de789917da15448672097ccff2"
+  }
+}

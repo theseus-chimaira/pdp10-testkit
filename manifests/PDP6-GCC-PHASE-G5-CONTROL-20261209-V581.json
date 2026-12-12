@@ -1,0 +1,521 @@
+{
+  "compiler_sha256": "139993bd09cb7ebc3d8e75fe0160aa39c9792df3280894ae57e3d95e948df6a8",
+  "full_phase_g_complete": false,
+  "parent_sha256": "e14c16ca7660a7f74e2dce038b1317cec7ff52f73849eaf5bd61d15586a096d4",
+  "passed": 16,
+  "profiles": 16,
+  "release_ready": false,
+  "requirements": [
+    "char compare",
+    "short compare",
+    "int switch",
+    "char switch",
+    "short switch",
+    "nested switch",
+    "packed-field side effect",
+    "char pointer loop",
+    "short pointer loop"
+  ],
+  "rows": [
+    {
+      "aap_log_sha256": "9d9d651db0b1d379cfbee6012c6104d593f7e391078145ab32803f1136a4b73e",
+      "arch": "base",
+      "assembly_sha256": "d56341cb561fa83fdf123f6cee56ca2a02374021e60a2c32103a855a137e8e64",
+      "bits": 71,
+      "image_sha256": "2911a4b968b500848f898f934236a7df4349f0b271131471392c61d8ad1a2729",
+      "map_sha256": "06393e6f5748516cf861e2e9db97089a5b7743ba261112df6811c40023db77d8",
+      "object_sha256": "69956c36c4a095f64b6ff2049967ba33666be3a87b53b7b9f9e10afb1e1b481d",
+      "opt": "O0",
+      "profile": "base-71-O0",
+      "requirements": [
+        "char compare",
+        "short compare",
+        "int switch",
+        "char switch",
+        "short switch",
+        "nested switch",
+        "packed-field side effect",
+        "char pointer loop",
+        "short pointer loop"
+      ],
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "386aaf7f608f378cd636b54e04d7df7a53023677604df33db440014d8e79a3b5",
+      "status": "PASS"
+    },
+    {
+      "aap_log_sha256": "7eb77344b06fc778e6c2a3210236a034d5cc551df690c026d72583a143cb3490",
+      "arch": "base",
+      "assembly_sha256": "b68b0e9a18c169f63db63ae7fe839986a3729753593ccfd15c9e8b7c2fbc15cd",
+      "bits": 71,
+      "image_sha256": "418c2bd1a58e38ff8c043149645364fad2f916c6b3c12209d57970b9808f3bba",
+      "map_sha256": "2be3e0955457cbcbfcf1ee0b89d3e3ffaa1ebd6c37a6fed1ebd1af762698dc6e",
+      "object_sha256": "3cf1a5abf60c8c7a4c8b6ba0268d9377ec2fb2c7372e6b35d9e458cb7b478453",
+      "opt": "O1",
+      "profile": "base-71-O1",
+      "requirements": [
+        "char compare",
+        "short compare",
+        "int switch",
+        "char switch",
+        "short switch",
+        "nested switch",
+        "packed-field side effect",
+        "char pointer loop",
+        "short pointer loop"
+      ],
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "95ad6a5d6de3c2e676bb2249e6c3d9b4064b3a5255ff4c80d351d5e0e22712fa",
+      "status": "PASS"
+    },
+    {
+      "aap_log_sha256": "7df9ffa31779bce2415ad525b9ba8e56a9781035d397cde90c98d2c47fdd086b",
+      "arch": "base",
+      "assembly_sha256": "747d8ce20da6d60400d67faaddcad516d425fa7aa52bbf0bbff383b0bb427964",
+      "bits": 71,
+      "image_sha256": "b026d9ab71e2de69f6ce7503c308c3f098b40098499f5991af2ba7e8275860c6",
+      "map_sha256": "ef4c2fc50329f7c89661b6c79a08767f156da35054dfe36db2c82155468626af",
+      "object_sha256": "ba88b388806563b4481baa75c3cd67222d2d28af72816dcb13805ab5b9604cb6",
+      "opt": "O2",
+      "profile": "base-71-O2",
+      "requirements": [
+        "char compare",
+        "short compare",
+        "int switch",
+        "char switch",
+        "short switch",
+        "nested switch",
+        "packed-field side effect",
+        "char pointer loop",
+        "short pointer loop"
+      ],
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "b7f8b707e7887318d030f37be73b936df74a11b694f5106688d1c4db36aa3b42",
+      "status": "PASS"
+    },
+    {
+      "aap_log_sha256": "c844d364a038fafc30f0c8b07f047be8505eb570883b7c296ec7f793692811b5",
+      "arch": "base",
+      "assembly_sha256": "9f6cfcd10363fb57fc6095be9eab0d5b112d56d984ea13d96bb2751a3f39f528",
+      "bits": 71,
+      "image_sha256": "df570eef3daaa9a4ed110c26c419db5e0a6251580e7e253b3e8797f792b0237b",
+      "map_sha256": "cd40ba4f4a200e24221326bf8bd3772e16ec364306cade2ea03c82ef8f52e74b",
+      "object_sha256": "a062a9b34ca1f6dded476af88fbaa64742858cc1362d02e4c1b3071df57ed34f",
+      "opt": "Os",
+      "profile": "base-71-Os",
+      "requirements": [
+        "char compare",
+        "short compare",
+        "int switch",
+        "char switch",
+        "short switch",
+        "nested switch",
+        "packed-field side effect",
+        "char pointer loop",
+        "short pointer loop"
+      ],
+      "selected": [
+        [
+          "libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "6b55e59d087fb064be6220c60dd198464ceaca6756ae04681b5a2f7cd14b0a63",
+      "status": "PASS"
+    },
+    {
+      "aap_log_sha256": "9d9d651db0b1d379cfbee6012c6104d593f7e391078145ab32803f1136a4b73e",
+      "arch": "base",
+      "assembly_sha256": "872a6881c16541b90d0f6cf7232c169717b6419af8976c5a4bb82f48ff8dde19",
+      "bits": 72,
+      "image_sha256": "2911a4b968b500848f898f934236a7df4349f0b271131471392c61d8ad1a2729",
+      "map_sha256": "06393e6f5748516cf861e2e9db97089a5b7743ba261112df6811c40023db77d8",
+      "object_sha256": "5e685725133af389d27793a0a44629f027c464863cad20b3531bef8465822f40",
+      "opt": "O0",
+      "profile": "base-72-O0",
+      "requirements": [
+        "char compare",
+        "short compare",
+        "int switch",
+        "char switch",
+        "short switch",
+        "nested switch",
+        "packed-field side effect",
+        "char pointer loop",
+        "short pointer loop"
+      ],
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "386aaf7f608f378cd636b54e04d7df7a53023677604df33db440014d8e79a3b5",
+      "status": "PASS"
+    },
+    {
+      "aap_log_sha256": "7eb77344b06fc778e6c2a3210236a034d5cc551df690c026d72583a143cb3490",
+      "arch": "base",
+      "assembly_sha256": "ab56c33ad98969831ff5a6e61ce3a66765802b2886262eeeccda50e339572200",
+      "bits": 72,
+      "image_sha256": "418c2bd1a58e38ff8c043149645364fad2f916c6b3c12209d57970b9808f3bba",
+      "map_sha256": "2be3e0955457cbcbfcf1ee0b89d3e3ffaa1ebd6c37a6fed1ebd1af762698dc6e",
+      "object_sha256": "c9c4c1d7aee38e22b3fe252dfa6fc80f163508c2cdfd2da83ba232c3c492a3ad",
+      "opt": "O1",
+      "profile": "base-72-O1",
+      "requirements": [
+        "char compare",
+        "short compare",
+        "int switch",
+        "char switch",
+        "short switch",
+        "nested switch",
+        "packed-field side effect",
+        "char pointer loop",
+        "short pointer loop"
+      ],
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "95ad6a5d6de3c2e676bb2249e6c3d9b4064b3a5255ff4c80d351d5e0e22712fa",
+      "status": "PASS"
+    },
+    {
+      "aap_log_sha256": "7df9ffa31779bce2415ad525b9ba8e56a9781035d397cde90c98d2c47fdd086b",
+      "arch": "base",
+      "assembly_sha256": "a2230cc2db1eecdc19d900e95e6e9004a185c404ab864be34cb3e60bbd10da88",
+      "bits": 72,
+      "image_sha256": "b026d9ab71e2de69f6ce7503c308c3f098b40098499f5991af2ba7e8275860c6",
+      "map_sha256": "ef4c2fc50329f7c89661b6c79a08767f156da35054dfe36db2c82155468626af",
+      "object_sha256": "b71dc5b364a168caa91c5a53ff63a5b764fd1032f1f259afdfc4fe1b7e23d0b4",
+      "opt": "O2",
+      "profile": "base-72-O2",
+      "requirements": [
+        "char compare",
+        "short compare",
+        "int switch",
+        "char switch",
+        "short switch",
+        "nested switch",
+        "packed-field side effect",
+        "char pointer loop",
+        "short pointer loop"
+      ],
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "b7f8b707e7887318d030f37be73b936df74a11b694f5106688d1c4db36aa3b42",
+      "status": "PASS"
+    },
+    {
+      "aap_log_sha256": "c844d364a038fafc30f0c8b07f047be8505eb570883b7c296ec7f793692811b5",
+      "arch": "base",
+      "assembly_sha256": "2b547acf54251386074492f6cc6b794ee974d0c8c3943eec50733ab7a8f5a796",
+      "bits": 72,
+      "image_sha256": "df570eef3daaa9a4ed110c26c419db5e0a6251580e7e253b3e8797f792b0237b",
+      "map_sha256": "cd40ba4f4a200e24221326bf8bd3772e16ec364306cade2ea03c82ef8f52e74b",
+      "object_sha256": "10682da1fc9947b7b4b68f40062c6ffb2abc45af57b132d6932edffc17e0b14e",
+      "opt": "Os",
+      "profile": "base-72-Os",
+      "requirements": [
+        "char compare",
+        "short compare",
+        "int switch",
+        "char switch",
+        "short switch",
+        "nested switch",
+        "packed-field side effect",
+        "char pointer loop",
+        "short pointer loop"
+      ],
+      "selected": [
+        [
+          "raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "6b55e59d087fb064be6220c60dd198464ceaca6756ae04681b5a2f7cd14b0a63",
+      "status": "PASS"
+    },
+    {
+      "aap_log_sha256": "9d9d651db0b1d379cfbee6012c6104d593f7e391078145ab32803f1136a4b73e",
+      "arch": "pdp6",
+      "assembly_sha256": "d56341cb561fa83fdf123f6cee56ca2a02374021e60a2c32103a855a137e8e64",
+      "bits": 71,
+      "image_sha256": "2911a4b968b500848f898f934236a7df4349f0b271131471392c61d8ad1a2729",
+      "map_sha256": "06393e6f5748516cf861e2e9db97089a5b7743ba261112df6811c40023db77d8",
+      "object_sha256": "69956c36c4a095f64b6ff2049967ba33666be3a87b53b7b9f9e10afb1e1b481d",
+      "opt": "O0",
+      "profile": "pdp6-71-O0",
+      "requirements": [
+        "char compare",
+        "short compare",
+        "int switch",
+        "char switch",
+        "short switch",
+        "nested switch",
+        "packed-field side effect",
+        "char pointer loop",
+        "short pointer loop"
+      ],
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "7adce4d83040f1a3b09c5146135aa29a3c1e3c32dab39a725acea2bccc5ec79c",
+      "status": "PASS"
+    },
+    {
+      "aap_log_sha256": "7eb77344b06fc778e6c2a3210236a034d5cc551df690c026d72583a143cb3490",
+      "arch": "pdp6",
+      "assembly_sha256": "b68b0e9a18c169f63db63ae7fe839986a3729753593ccfd15c9e8b7c2fbc15cd",
+      "bits": 71,
+      "image_sha256": "418c2bd1a58e38ff8c043149645364fad2f916c6b3c12209d57970b9808f3bba",
+      "map_sha256": "2be3e0955457cbcbfcf1ee0b89d3e3ffaa1ebd6c37a6fed1ebd1af762698dc6e",
+      "object_sha256": "3cf1a5abf60c8c7a4c8b6ba0268d9377ec2fb2c7372e6b35d9e458cb7b478453",
+      "opt": "O1",
+      "profile": "pdp6-71-O1",
+      "requirements": [
+        "char compare",
+        "short compare",
+        "int switch",
+        "char switch",
+        "short switch",
+        "nested switch",
+        "packed-field side effect",
+        "char pointer loop",
+        "short pointer loop"
+      ],
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "95ad6a5d6de3c2e676bb2249e6c3d9b4064b3a5255ff4c80d351d5e0e22712fa",
+      "status": "PASS"
+    },
+    {
+      "aap_log_sha256": "7df9ffa31779bce2415ad525b9ba8e56a9781035d397cde90c98d2c47fdd086b",
+      "arch": "pdp6",
+      "assembly_sha256": "747d8ce20da6d60400d67faaddcad516d425fa7aa52bbf0bbff383b0bb427964",
+      "bits": 71,
+      "image_sha256": "b026d9ab71e2de69f6ce7503c308c3f098b40098499f5991af2ba7e8275860c6",
+      "map_sha256": "ef4c2fc50329f7c89661b6c79a08767f156da35054dfe36db2c82155468626af",
+      "object_sha256": "ba88b388806563b4481baa75c3cd67222d2d28af72816dcb13805ab5b9604cb6",
+      "opt": "O2",
+      "profile": "pdp6-71-O2",
+      "requirements": [
+        "char compare",
+        "short compare",
+        "int switch",
+        "char switch",
+        "short switch",
+        "nested switch",
+        "packed-field side effect",
+        "char pointer loop",
+        "short pointer loop"
+      ],
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "b7f8b707e7887318d030f37be73b936df74a11b694f5106688d1c4db36aa3b42",
+      "status": "PASS"
+    },
+    {
+      "aap_log_sha256": "c844d364a038fafc30f0c8b07f047be8505eb570883b7c296ec7f793692811b5",
+      "arch": "pdp6",
+      "assembly_sha256": "9f6cfcd10363fb57fc6095be9eab0d5b112d56d984ea13d96bb2751a3f39f528",
+      "bits": 71,
+      "image_sha256": "df570eef3daaa9a4ed110c26c419db5e0a6251580e7e253b3e8797f792b0237b",
+      "map_sha256": "cd40ba4f4a200e24221326bf8bd3772e16ec364306cade2ea03c82ef8f52e74b",
+      "object_sha256": "a062a9b34ca1f6dded476af88fbaa64742858cc1362d02e4c1b3071df57ed34f",
+      "opt": "Os",
+      "profile": "pdp6-71-Os",
+      "requirements": [
+        "char compare",
+        "short compare",
+        "int switch",
+        "char switch",
+        "short switch",
+        "nested switch",
+        "packed-field side effect",
+        "char pointer loop",
+        "short pointer loop"
+      ],
+      "selected": [
+        [
+          "pdp6/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "6b55e59d087fb064be6220c60dd198464ceaca6756ae04681b5a2f7cd14b0a63",
+      "status": "PASS"
+    },
+    {
+      "aap_log_sha256": "9d9d651db0b1d379cfbee6012c6104d593f7e391078145ab32803f1136a4b73e",
+      "arch": "pdp6",
+      "assembly_sha256": "872a6881c16541b90d0f6cf7232c169717b6419af8976c5a4bb82f48ff8dde19",
+      "bits": 72,
+      "image_sha256": "2911a4b968b500848f898f934236a7df4349f0b271131471392c61d8ad1a2729",
+      "map_sha256": "06393e6f5748516cf861e2e9db97089a5b7743ba261112df6811c40023db77d8",
+      "object_sha256": "5e685725133af389d27793a0a44629f027c464863cad20b3531bef8465822f40",
+      "opt": "O0",
+      "profile": "pdp6-72-O0",
+      "requirements": [
+        "char compare",
+        "short compare",
+        "int switch",
+        "char switch",
+        "short switch",
+        "nested switch",
+        "packed-field side effect",
+        "char pointer loop",
+        "short pointer loop"
+      ],
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "386aaf7f608f378cd636b54e04d7df7a53023677604df33db440014d8e79a3b5",
+      "status": "PASS"
+    },
+    {
+      "aap_log_sha256": "7eb77344b06fc778e6c2a3210236a034d5cc551df690c026d72583a143cb3490",
+      "arch": "pdp6",
+      "assembly_sha256": "ab56c33ad98969831ff5a6e61ce3a66765802b2886262eeeccda50e339572200",
+      "bits": 72,
+      "image_sha256": "418c2bd1a58e38ff8c043149645364fad2f916c6b3c12209d57970b9808f3bba",
+      "map_sha256": "2be3e0955457cbcbfcf1ee0b89d3e3ffaa1ebd6c37a6fed1ebd1af762698dc6e",
+      "object_sha256": "c9c4c1d7aee38e22b3fe252dfa6fc80f163508c2cdfd2da83ba232c3c492a3ad",
+      "opt": "O1",
+      "profile": "pdp6-72-O1",
+      "requirements": [
+        "char compare",
+        "short compare",
+        "int switch",
+        "char switch",
+        "short switch",
+        "nested switch",
+        "packed-field side effect",
+        "char pointer loop",
+        "short pointer loop"
+      ],
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "95ad6a5d6de3c2e676bb2249e6c3d9b4064b3a5255ff4c80d351d5e0e22712fa",
+      "status": "PASS"
+    },
+    {
+      "aap_log_sha256": "7df9ffa31779bce2415ad525b9ba8e56a9781035d397cde90c98d2c47fdd086b",
+      "arch": "pdp6",
+      "assembly_sha256": "a2230cc2db1eecdc19d900e95e6e9004a185c404ab864be34cb3e60bbd10da88",
+      "bits": 72,
+      "image_sha256": "b026d9ab71e2de69f6ce7503c308c3f098b40098499f5991af2ba7e8275860c6",
+      "map_sha256": "ef4c2fc50329f7c89661b6c79a08767f156da35054dfe36db2c82155468626af",
+      "object_sha256": "b71dc5b364a168caa91c5a53ff63a5b764fd1032f1f259afdfc4fe1b7e23d0b4",
+      "opt": "O2",
+      "profile": "pdp6-72-O2",
+      "requirements": [
+        "char compare",
+        "short compare",
+        "int switch",
+        "char switch",
+        "short switch",
+        "nested switch",
+        "packed-field side effect",
+        "char pointer loop",
+        "short pointer loop"
+      ],
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "b7f8b707e7887318d030f37be73b936df74a11b694f5106688d1c4db36aa3b42",
+      "status": "PASS"
+    },
+    {
+      "aap_log_sha256": "c844d364a038fafc30f0c8b07f047be8505eb570883b7c296ec7f793692811b5",
+      "arch": "pdp6",
+      "assembly_sha256": "2b547acf54251386074492f6cc6b794ee974d0c8c3943eec50733ab7a8f5a796",
+      "bits": 72,
+      "image_sha256": "df570eef3daaa9a4ed110c26c419db5e0a6251580e7e253b3e8797f792b0237b",
+      "map_sha256": "cd40ba4f4a200e24221326bf8bd3772e16ec364306cade2ea03c82ef8f52e74b",
+      "object_sha256": "10682da1fc9947b7b4b68f40062c6ffb2abc45af57b132d6932edffc17e0b14e",
+      "opt": "Os",
+      "profile": "pdp6-72-Os",
+      "requirements": [
+        "char compare",
+        "short compare",
+        "int switch",
+        "char switch",
+        "short switch",
+        "nested switch",
+        "packed-field side effect",
+        "char pointer loop",
+        "short pointer loop"
+      ],
+      "selected": [
+        [
+          "pdp6/raw72/libgcc.a",
+          246
+        ]
+      ],
+      "simh_log_sha256": "6b55e59d087fb064be6220c60dd198464ceaca6756ae04681b5a2f7cd14b0a63",
+      "status": "PASS"
+    }
+  ],
+  "schema": "gcc-pdp6-g5-control-v581",
+  "scope": "G5 integer control-flow regression, base/pdp6, 71/72, O0/O1/O2/Os, AAP/SIMH. Current -march selects floating mode; no floating operation in fixture.",
+  "source_commit": "db4f7b080241dfd96e2092cfef2bece3116a1eb9",
+  "source_complete": false,
+  "source_sha256": {
+    "support/abort-v1.s": "bcb80573d72a67a8d9533bc6ae34f7c2f67978e88cf8a977242974967eb8b664",
+    "support/crt0-upstream-v1.s": "fceee2e5cf975594417e0b471e366b4ac3f1b079c46ee637028d971f79b61041",
+    "tests/semantic/regression/gcc-pdp6-g5-control-v581.c": "bebda76f7188b333e068897bc001d3994c3e219e5422a0e0cc0fd4c7efcff70d",
+    "tools/test-gcc-pdp6-g5-control-v581.py": "765a3e5623f5c8b3621ba339384b1e93bc562afb99b825f2005d80d98071c72f",
+    "tools/test-gcc-pdp6-packed-volatile-pair-v196a.py": "9cff6859de46812b88d506f627899f372e29af0c02c34deb951c0d5f53b0a03e",
+    "tools/test-gcc-pdp6-runtime-compat-v169.py": "ce5fd2c4c0d8b8ca659dda660df7e92a3f0928c81460c3ead3f40ae7c3e34a3d"
+  },
+  "tool_sha256": {
+    "das": "3dad6b08cb539528d8b620d9eeb6b3c6e0360aa6e2eb5877f97164fa24730d87",
+    "dlink": "89bf9d4e4e5acea3921642707c69a092f3717268061e0c77e24571aba310c302",
+    "dxrconvert": "3052044bfc1155a647a2c205d4a8645ed286d72bb0739f59f336a9e65327be91",
+    "pdp6": "17c73389d9d30ae64baa996fc8c86810f99e7b1cbe72710030e6d5a26a2ac5a3",
+    "pdp6-aap-batch-v1": "9fdceeba26e5cf3bd563a3dba1773428e24e7a0c3940969c41a45c21229f9b09"
+  },
+  "work": "/home/theseus/tmp/gcc-phase-g5-v581.4YOjXV/run"
+}

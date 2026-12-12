@@ -1,0 +1,37 @@
+{
+  "cells": 1024,
+  "compiler_sha256": "139993bd09cb7ebc3d8e75fe0160aa39c9792df3280894ae57e3d95e948df6a8",
+  "gcc_matrix_complete": true,
+  "groups": 256,
+  "parent_sha256": "ba7131e8d1d379fba4055af13f87ef119bd4c276c4b62e279d1a96dadd0313f9",
+  "phase_h_complete": false,
+  "policy": {
+    "O1": "T(O1)<T(O0)",
+    "O2": "T(O2)<min(T(O0),T(O1),T(Os))",
+    "Os": "W(Os)<min(W(O0),W(O1),W(O2))",
+    "comparison_scope": "GCC O0/O1/O2/Os only",
+    "correctness": "Phase G correctness remains mandatory",
+    "size": "TEXT+DATA+BSS resident 36-bit words",
+    "stack_heap": "record separately",
+    "ties": "non-strict inequality for explicitly justified trivial cases only",
+    "timing": "AAP elapsed model ticks"
+  },
+  "schema": "gcc-pdp6-phase-h-policy-v592",
+  "summaries": {
+    "O1_ticks": {
+      "better": 256
+    },
+    "O2_ticks": {
+      "better": 140,
+      "equal": 12,
+      "worse": 104
+    },
+    "Os_resident_words": {
+      "better": 119,
+      "equal": 41,
+      "worse": 96
+    }
+  },
+  "supersedes": "V587 and V591 KCC performance comparison requirement only; historical artifacts retained",
+  "trivial_case_review_complete": false
+}

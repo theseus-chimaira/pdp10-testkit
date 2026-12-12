@@ -1,0 +1,93 @@
+{
+  "evidence": {
+    "build-v1401.log": {
+      "path": "/home/theseus/tmp/gcc-release-regressions-v1397.F7Q5Wnlu/build-v1401.log",
+      "sha256": "3ed0118fba203be1b2044166cd50c2ef8229a8823bd352fee49f412e323c5597"
+    },
+    "compiler-v1401/cc1": {
+      "path": "/home/theseus/tmp/gcc-release-regressions-v1397.F7Q5Wnlu/compiler-v1401/cc1",
+      "sha256": "ae62006a347353f62afbfa895c894da220c3b2a6d0157ccd520476159573f1ce"
+    },
+    "cse-feature-guard-v1401.patch": {
+      "path": "/home/theseus/tmp/gcc-release-regressions-v1397.F7Q5Wnlu/cse-feature-guard-v1401.patch",
+      "sha256": "afe322aa718baa1bf054d24db0c6202509838f216a7a88c8660099332d016ef7"
+    },
+    "extra-v1398/results.jsonl": {
+      "path": "/home/theseus/tmp/gcc-release-regressions-v1397.F7Q5Wnlu/extra-v1398/results.jsonl",
+      "sha256": "5352ea858fd3b2fd8939e1ffa3ad68700b9542b0d1561767ab7b82b14db31a94"
+    },
+    "extra-v1403/results.jsonl": {
+      "path": "/home/theseus/tmp/gcc-release-regressions-v1397.F7Q5Wnlu/extra-v1403/results.jsonl",
+      "sha256": "336c3b52dedc6bf7cb4063f04e7b01867f4edfff5969b569740a52f9d25e6965"
+    },
+    "matrix-v1395/report.json": {
+      "path": "/home/theseus/tmp/gcc-release-regressions-v1397.F7Q5Wnlu/matrix-v1395/report.json",
+      "sha256": "0df711d30d0790c974fc5b687db98fe4e516c16d78552045ae23c627934f4276"
+    },
+    "matrix-v1396/report.json": {
+      "path": "/home/theseus/tmp/gcc-release-regressions-v1397.F7Q5Wnlu/matrix-v1396/report.json",
+      "sha256": "f5502c0f34c0a0d5d5efa6615c6cde3fe720164d778e6e6016c50ac3c780037f"
+    },
+    "matrix-v1402/report.json": {
+      "path": "/home/theseus/tmp/gcc-release-regressions-v1397.F7Q5Wnlu/matrix-v1402/report.json",
+      "sha256": "01145f6df4e3969a3341ab07c611f843dacd51f924e87c322989a65a68a3b61d"
+    },
+    "package-v1401.log": {
+      "path": "/home/theseus/tmp/gcc-release-regressions-v1397.F7Q5Wnlu/package-v1401.log",
+      "sha256": "964f15e18d599956695f1fb92d63801320a6fe1703915d6643f0b7a488fdafe7"
+    },
+    "programs-v1399/report.json": {
+      "path": "/home/theseus/tmp/gcc-release-regressions-v1397.F7Q5Wnlu/programs-v1399/report.json",
+      "sha256": "0feb5e37586d85cb789c6758f7bbad8efb1ec7a9e300b56f5f4399e402b8a89d"
+    },
+    "release-source-v1401.patch": {
+      "path": "/home/theseus/tmp/gcc-release-regressions-v1397.F7Q5Wnlu/release-source-v1401.patch",
+      "sha256": "9a82146175dcbae0c675ee766d9f6df848d085166df866d2f04c2dbaed5cf4ec"
+    },
+    "replay-liveness-programs-v1399.py": {
+      "path": "/home/theseus/tmp/gcc-release-regressions-v1397.F7Q5Wnlu/replay-liveness-programs-v1399.py",
+      "sha256": "f698db9a900739d1e95f66de84594337b008860ee364b870e163865f8199d39b"
+    }
+  },
+  "open": [
+    "signed DIV reload pair and general liveness",
+    "multiplication cost requalification",
+    "V1291 crossword",
+    "valid-domain proof",
+    "legacy DAS and remaining production gates"
+  ],
+  "parent": "PDP6-GCC-PHASE-H-CONSTANT-DIV-PAIR-20261211-V1393.json",
+  "priority": "correctness and absolute regressions, production, then KCC and Os; comparative ranks not release gates",
+  "schema": "gcc-pdp6-phase-h-regression-release-v1405",
+  "source_base": "c22505ee794f2bd919755fc9df0aa6b3a03f2154",
+  "source_files": {
+    "gcc/c-typeck.c": "2259b8aeb37029089ecc476f730396894e4e43030d5d5c9d0c6e65a445948e1c",
+    "gcc/config/pdp10/pdp10-protos.h": "c9d25e71d7bc99598a9cdf2b77880f72ced163ab2138bad2ce66fbb6cc269658",
+    "gcc/config/pdp10/pdp10.c": "afb0dab98a37647b6068ce79f0ccc90fa64d77e9041c08475f0a97597837fb88",
+    "gcc/config/pdp10/pdp10.h": "65d249580cff27171505ff7ab2dcad2bac483f7bda24932830d24bb2aacd16a3",
+    "gcc/config/pdp10/pdp10.md": "ee7c517c17cd5844942812935a98b4752a2bdb72893f8ac8d8dd9d04bbf89624",
+    "gcc/cse.c": "8cbd0c1953e0534ca58b631620e3458da42af009d9b0ac5b44da89ab84cb3fb8",
+    "gcc/expr.c": "0463e38877947a457c81eb737792a2c27400ade4f39be00921c104d15ad3fb5d",
+    "gcc/flow.c": "5cbc5886ac3c816de9aa12e4e0f916be9a2b600268b6b7b724eed174f3be3a8e",
+    "gcc/real.c": "1b9d4a582e9d866fdadf8b69ea324f64766c8d234824f8c01ef0b418d42719b5"
+  },
+  "v1395": {
+    "G_absolute_losses": 4,
+    "G_paired_pass": 12,
+    "H_absolute_losses": 0,
+    "H_pass": 1024,
+    "accepted": false
+  },
+  "v1396": {
+    "H_absolute_losses": 6,
+    "H_pass": 1024,
+    "accepted": false
+  },
+  "v1401": {
+    "G_assembly_identity_to_v1388": 462,
+    "H_absolute_losses_vs_v1038": 0,
+    "H_object_identity_to_v1388": 1024,
+    "private_install": true,
+    "production_install": false
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "candidate_cc1": {
+    "path": "/home/theseus/tmp/gcc-os-complex-v1494.fIShX3sW/compiler-v1495/cc1",
+    "sha256": "ca650d7c93d8ad2b9f34c2c28572252a54f92272816d9b1d2acf901e296e623f"
+  },
+  "g": {
+    "asm_exact": 462,
+    "changed": 0,
+    "objects_retained_both_modes": 462
+  },
+  "h": {
+    "absolute_losses": 0,
+    "changed_vs_parent": 28,
+    "cumulative_legacy_ticks": -42349582,
+    "cumulative_nofold_ticks": -42333182,
+    "cumulative_stack": -4,
+    "cumulative_vs_production_words": -416,
+    "legacy": {
+      "EXACT": 956,
+      "PASS": 28,
+      "REUSED": 40,
+      "delta_stack": -4,
+      "delta_ticks": -34208168,
+      "delta_words": -124
+    },
+    "nofold": {
+      "EXACT": 956,
+      "PASS": 20,
+      "REUSED": 48,
+      "delta_stack": -4,
+      "delta_ticks": -34187768,
+      "delta_words": -124
+    }
+  },
+  "limits": [
+    "Private incremental candidate only; clean build and promotion not performed.",
+    "Local Type166 size mode, nonvolatile native byte-aligned full-word indirect loads. Existing pointer adjustment and physical word reads preserved. No all-CPU claim.",
+    "Existing independent C oracles cover packed complex, SF, crossword and pair access. No new physical transaction measurement.",
+    "G retained by exact assembly byte hashes and unchanged DAS identities, not new legacy execution.",
+    "V1291 crossword store optimization remains unimplemented; no policy waiver."
+  ],
+  "parent_manifest_sha256": "fbcf73e00dd08579952e99b335efea2420a235189ae25fcc928e8d8d3c2464d2",
+  "patches": {
+    "os-consolidated-v1495.patch": {
+      "path": "/home/theseus/tmp/gcc-os-complex-v1494.fIShX3sW/os-consolidated-v1495.patch",
+      "sha256": "1f2a51151ff301a984c3058a9cd7733402592548562b5fc97fab53c3b779de59"
+    },
+    "os-selector-load-v1495.patch": {
+      "path": "/home/theseus/tmp/gcc-os-complex-v1494.fIShX3sW/os-selector-load-v1495.patch",
+      "sha256": "0224b825a1656de66db94b1902369ffc83942f9638670fef5ad7497896b23263"
+    }
+  },
+  "production_manifest_sha256": "ab2ae469bedfffb22c1576e8fa4b02005df228a7151377613a360bb2628eac92",
+  "rank": {
+    "fixed_os": [
+      "main-71-base-Os-pdp10-packed-unaligned-complex-v1",
+      "main-71-pdp6-Os-pdp10-packed-unaligned-complex-v1",
+      "main-72-base-Os-pdp10-packed-unaligned-complex-v1",
+      "main-72-pdp6-Os-pdp10-packed-unaligned-complex-v1"
+    ],
+    "kcc_shorter": 26,
+    "kcc_total": 814,
+    "o1_strict": 0,
+    "o2_actual": 160,
+    "o2_strict": 172,
+    "os_actual": 4,
+    "os_strict": 32
+  },
+  "reports": {
+    "build-v1495.log": {
+      "path": "/home/theseus/tmp/gcc-os-complex-v1494.fIShX3sW/build-v1495.log",
+      "sha256": "85c3d848694f59c564c8d9b0b2592a9f1e8ad0db86c13589df3077ad29cc389d"
+    },
+    "command-v1496.json": {
+      "path": "/home/theseus/tmp/gcc-os-complex-v1494.fIShX3sW/command-v1496.json",
+      "sha256": "fcad39024728187775abd36807c4b4e5757fdca1f72941a6242fb2f0188996b1"
+    },
+    "command-v1497.json": {
+      "path": "/home/theseus/tmp/gcc-os-complex-v1494.fIShX3sW/command-v1497.json",
+      "sha256": "f51dd9e5a501f89ae7c1cb8124b9f51716327f1dddf853da4775b8480f8e2ce6"
+    },
+    "command-v1498.json": {
+      "path": "/home/theseus/tmp/gcc-os-complex-v1494.fIShX3sW/command-v1498.json",
+      "sha256": "f56296af68c882849cdc93ca42e782a1747cff6e31e925f390a718db992d017c"
+    },
+    "extra-v1499/results.jsonl": {
+      "path": "/home/theseus/tmp/gcc-os-complex-v1494.fIShX3sW/extra-v1499/results.jsonl",
+      "sha256": "be43868c5a9323b036e65c05bfed8e417f629802e065c506d3767ef465335667"
+    },
+    "focused-v1496/report.json": {
+      "path": "/home/theseus/tmp/gcc-os-complex-v1494.fIShX3sW/focused-v1496/report.json",
+      "sha256": "e43ee861c4206ca408e7b609a03a048c5bceb51ea510acad934d48b8e78ddfbf"
+    },
+    "g-reuse-v1501.json": {
+      "path": "/home/theseus/tmp/gcc-os-complex-v1494.fIShX3sW/g-reuse-v1501.json",
+      "sha256": "1627d251e1cd660d9acf25e4ca81e76a7ee84c7fc2a5cae2929be58a2264007d"
+    },
+    "legacy-v1498/report.json": {
+      "path": "/home/theseus/tmp/gcc-os-complex-v1494.fIShX3sW/legacy-v1498/report.json",
+      "sha256": "ef6c3b93cc7da944b2c4128fcee442fe912d33c601de492003f385a830514085"
+    },
+    "matrix-v1497/report.json": {
+      "path": "/home/theseus/tmp/gcc-os-complex-v1494.fIShX3sW/matrix-v1497/report.json",
+      "sha256": "bf20c71c638b2da21d68bc32ea7593d5aed7a041c6886ae1c2bd8855716518e9"
+    },
+    "ranks-v1500-legacy-v1498.json": {
+      "path": "/home/theseus/tmp/gcc-os-complex-v1494.fIShX3sW/ranks-v1500-legacy-v1498.json",
+      "sha256": "ab0556a58f776117835b7cd37a5645b121cebecab9a8b4e29f0c5c2ad8a33332"
+    },
+    "ranks-v1500-matrix-v1497.json": {
+      "path": "/home/theseus/tmp/gcc-os-complex-v1494.fIShX3sW/ranks-v1500-matrix-v1497.json",
+      "sha256": "92f80d97d5df47a04ba60df1c78796e8806c600842f3c71117b7c76829867cc1"
+    }
+  },
+  "schema": "gcc-pdp6-phase-h-os-selector-load-v1502",
+  "scripts": {
+    "tools/measure-complex-v1496.py": "862092fc2d8501a3666be7973809f09a133f4a37c4e2d630f6fd910ae98a6c65"
+  },
+  "source_files": {
+    "gcc/basic-block.h": {
+      "parent_sha256": "2ecbefd261160ed76838cd5950ad59dd3873584d0d905ea6bd0e53cbe8414a21",
+      "path": "/home/theseus/tmp/gcc-os-complex-v1494.fIShX3sW/basic-block.h.v1495",
+      "production_sha256": "f7281f1c1f5ef6c800410a696b9702bebb6f082883949e35d16ec420dc15c514",
+      "sha256": "2ecbefd261160ed76838cd5950ad59dd3873584d0d905ea6bd0e53cbe8414a21"
+    },
+    "gcc/bb-reorder.c": {
+      "parent_sha256": "88e31f83d1199d9b92ad3f0c40a131bd063ab1be18774f2fbf6d8a1c0b03490e",
+      "path": "/home/theseus/tmp/gcc-os-complex-v1494.fIShX3sW/bb-reorder.c.v1495",
+      "production_sha256": "33a71baf032e0564efa71822ebfdd62b1bbe231abbb97a0775dda7bf27fb6e6f",
+      "sha256": "88e31f83d1199d9b92ad3f0c40a131bd063ab1be18774f2fbf6d8a1c0b03490e"
+    },
+    "gcc/config/pdp10/pdp10-protos.h": {
+      "parent_sha256": "c5a77507f33d7cc6cea3f24122cb5e8f2a0c7306192dbe7da0da9401ca63efff",
+      "path": "/home/theseus/tmp/gcc-os-complex-v1494.fIShX3sW/pdp10-protos.h.v1495",
+      "production_sha256": "f08ec8ec1df55d807332f6dfad9655e9ff799bb82e52a154f81501f138549782",
+      "sha256": "c5a77507f33d7cc6cea3f24122cb5e8f2a0c7306192dbe7da0da9401ca63efff"
+    },
+    "gcc/config/pdp10/pdp10.c": {
+      "parent_sha256": "78d03a9cda4cad7299aa0a291dd5d016b4e190792a2c268c529229f5c004cc58",
+      "path": "/home/theseus/tmp/gcc-os-complex-v1494.fIShX3sW/pdp10.c.v1495",
+      "production_sha256": "1a698f11d25701ff450cfd68b5d36aa6dfd3339238d4577ec9d867d5630b0e26",
+      "sha256": "78d03a9cda4cad7299aa0a291dd5d016b4e190792a2c268c529229f5c004cc58"
+    },
+    "gcc/config/pdp10/pdp10.h": {
+      "parent_sha256": "9e617e56284565e5821671470f581f898c02b2c8b3ab7336abd7ac06172a9361",
+      "path": "/home/theseus/tmp/gcc-os-complex-v1494.fIShX3sW/pdp10.h.v1495",
+      "production_sha256": "65d249580cff27171505ff7ab2dcad2bac483f7bda24932830d24bb2aacd16a3",
+      "sha256": "9e617e56284565e5821671470f581f898c02b2c8b3ab7336abd7ac06172a9361"
+    },
+    "gcc/config/pdp10/pdp10.md": {
+      "parent_sha256": "ad29f56e9cc6bc5e953b1dfb7c7c96f0f3c9fefe0ed4765565e3a3b7caec3b8b",
+      "path": "/home/theseus/tmp/gcc-os-complex-v1494.fIShX3sW/pdp10.md.v1495",
+      "production_sha256": "21a216dc6fbc93b1339d1ac8b5c10325a4bb6050f88173d9aea1232c4965e2fb",
+      "sha256": "ad29f56e9cc6bc5e953b1dfb7c7c96f0f3c9fefe0ed4765565e3a3b7caec3b8b"
+    },
+    "gcc/expr.c": {
+      "parent_sha256": "2ac72c021e67d374699024b7d6a31b0cd683fd3546f1ae9c32d6f9e5d1f29937",
+      "path": "/home/theseus/tmp/gcc-os-complex-v1494.fIShX3sW/expr.c.v1495",
+      "production_sha256": "0463e38877947a457c81eb737792a2c27400ade4f39be00921c104d15ad3fb5d",
+      "sha256": "aa1b0538431195b5b847880c8ae9957769cd57f54e5d46eaf7f2c28e4be55072"
+    },
+    "gcc/toplev.c": {
+      "parent_sha256": "5490ccfae51b29d656ca683270616ba1503059455b4ba8e48dc929c83fb8d3ea",
+      "path": "/home/theseus/tmp/gcc-os-complex-v1494.fIShX3sW/toplev.c.v1495",
+      "production_sha256": "9773edc03b39dcf82575861ad2037ec462f7783f8966a2a5ae0a2a4df8b0929d",
+      "sha256": "5490ccfae51b29d656ca683270616ba1503059455b4ba8e48dc929c83fb8d3ea"
+    }
+  }
+}
