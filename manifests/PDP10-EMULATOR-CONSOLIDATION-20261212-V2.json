@@ -1,0 +1,566 @@
+{
+  "adapter_source_commit": "6689ef799f416073e53d4ad2d31560d2d43b7163",
+  "backend_checks": [
+    "ts10-console: PASS",
+    "pcjs-cty: PASS",
+    "simh-float-words: PASS",
+    "pcjs-float-words: PASS",
+    "long-blt-simh: PASS",
+    "long-blt-aap: PASS",
+    "cancellation-simh: PASS",
+    "cancellation-js: PASS",
+    "ka10-carry-simh: PASS",
+    "pcjs-carry: PASS",
+    "ki10-carry-simh: PASS",
+    "pdp10-js-carry: PASS",
+    "ki10-ashc-simh-0: PASS",
+    "ki10-ashc-simh-1: PASS",
+    "ki10-ashc-simh-2: PASS",
+    "ki10-ashc-simh-3: PASS",
+    "ki10-ashc-pdp10-js-0: PASS",
+    "ki10-ashc-pdp10-js-1: PASS",
+    "ki10-ashc-pdp10-js-2: PASS",
+    "ki10-ashc-pdp10-js-3: PASS",
+    "ka10-ashc-simh-0: PASS",
+    "ka10-ashc-simh-1: PASS",
+    "ka10-ashc-simh-2: PASS",
+    "ka10-ashc-simh-3: PASS",
+    "ka10-ashc-pcjs-0: PASS",
+    "ka10-ashc-pcjs-1: PASS",
+    "ka10-ashc-pcjs-2: PASS",
+    "ka10-ashc-pcjs-3: PASS",
+    "ka10-shift-boundary-simh: PASS",
+    "ki10-shift-boundary-simh: PASS",
+    "kl10-shift-boundary-simh: PASS",
+    "ks10-shift-boundary-simh: PASS",
+    "ka10-shift-boundary-pcjs: PASS",
+    "ki10-shift-boundary-pdp10-js: PASS",
+    "simh-dfmp-carry: PASS",
+    "pdp10-js-dfmp-carry: PASS",
+    "ks10-carry-simh: PASS",
+    "ts10-carry: PASS",
+    "pdp6-carry-simh: PASS",
+    "aap-carry: PASS",
+    "simh-pdp6-div-min: PASS",
+    "aap-pdp6-div-min: PASS",
+    "simh-adjbp-phase: PASS",
+    "ts10-adjbp-phase: PASS",
+    "klh10-counted-before-halt: PASS",
+    "klh10-counted-exact-halt: PASS",
+    "klh10-counted-exact-low: PASS",
+    "klh10-counted-million: PASS",
+    "klh10-its-counted-before-halt: PASS",
+    "klh10-its-counted-exact-halt: PASS",
+    "klh10-its-counted-exact-low: PASS",
+    "klh10-its-counted-million: PASS",
+    "pdp6-aap-simh: PASS",
+    "pdp6-aap: PASS",
+    "aap-wrong-word: PASS",
+    "aap-limit: PASS",
+    "aap-low: PASS",
+    "ka10-pcjs-simh: PASS",
+    "ka10-pcjs: PASS",
+    "pcjs-wrong-word: PASS",
+    "pcjs-limit: PASS",
+    "pcjs-low: PASS",
+    "ki10-pdp10-js-simh: PASS",
+    "ki10-pdp10-js: PASS",
+    "pdp10-js-wrong-word: PASS",
+    "pdp10-js-limit: PASS",
+    "pdp10-js-low: PASS",
+    "ks10-klh10-simh: PASS",
+    "ks10-klh10: PASS",
+    "klh10-wrong-word: PASS",
+    "klh10-limit: PASS",
+    "klh10-low: PASS",
+    "ks10-klh10-its-simh: PASS",
+    "ks10-klh10-its: PASS",
+    "klh10-its-wrong-word: PASS",
+    "klh10-its-limit: PASS",
+    "klh10-its-low: PASS",
+    "ks10-ts10-simh: PASS",
+    "ks10-ts10: PASS",
+    "ts10-wrong-word: PASS",
+    "ts10-limit: PASS",
+    "ts10-low: PASS",
+    "pcjs-undefined: PASS",
+    "ki10-wall-limit: PASS",
+    "protocol-missing: PASS",
+    "protocol-wrong-address: PASS",
+    "protocol-extra: PASS",
+    "unsupported CPU/backend: PASS"
+  ],
+  "installed": {
+    "binaries": {
+      "as6": {
+        "disposition": "retained_exact",
+        "installed_sha256": "9ef8c7e8fc36eb997b55abfdcc38075b339633728e19e09f77b7f3c095149418",
+        "previous_sha256": "9ef8c7e8fc36eb997b55abfdcc38075b339633728e19e09f77b7f3c095149418"
+      },
+      "dpchaos": {
+        "disposition": "installed",
+        "installed_sha256": "d452acaf2038582116bc4c3c4ad868ca4515f056a7f11bae2458e2aca64f2ba5",
+        "previous_sha256": "0afdb96c3c22c180d179a7951fef66bcfa884035a455126fa5da1daf51ca75e7"
+      },
+      "dpimp": {
+        "disposition": "installed",
+        "installed_sha256": "cd8d526776f2346cc173fbace312dafa4a1cf81b4f348dc09a5ff721b9b188dd",
+        "previous_sha256": "0eca26dcf4c9bc9bfcf060f9a856ff353c93dd72d73f4d1a6294a6b12a6a2491"
+      },
+      "dpni20": {
+        "disposition": "installed",
+        "installed_sha256": "0ee4ac61f4ed2ab4a1055a1f13e9440ff1cebad1504aec6050cd2dfed42dc9d6",
+        "previous_sha256": "8c22a885eb02b609a66e44350a00efccce1fd72a002d174104c8d32c67e385ca"
+      },
+      "dprpxx": {
+        "disposition": "installed",
+        "installed_sha256": "07382c3dfc283724b28f6a416d59443218155aa5f198ac95aae77b2d75ae22dd",
+        "previous_sha256": "f13249e1914d553dcf2fbfeed70dc8bdc29aa760ef7fc1460c0d263c31655ba3"
+      },
+      "dptm03": {
+        "disposition": "installed",
+        "installed_sha256": "bf701e3a2322f5cb96d10d2d80ed0e3ef94a75d90e1f0c933df6b34b2791375a",
+        "previous_sha256": "543f49f3b80d411bb90ba297fa80a3b6fcb95986464f3df24592bdd67138269f"
+      },
+      "dtr2dta": {
+        "disposition": "retained_exact",
+        "installed_sha256": "a3d008ec3c6e3b06943430ff361c4ff00872da2689bdeb39672ab3ed5d5dd39f",
+        "previous_sha256": "a3d008ec3c6e3b06943430ff361c4ff00872da2689bdeb39672ab3ed5d5dd39f"
+      },
+      "dump10": {
+        "disposition": "installed",
+        "installed_sha256": "88d64d1c5cbb05c6792d474a138bc2948914043edb361aa8f45d8615904e648b",
+        "previous_sha256": "d1c0a75108cec3686d45057efe9def0cba82104f794d81a1951eaa6aa40967f4"
+      },
+      "enaddr": {
+        "disposition": "installed",
+        "installed_sha256": "7a64e9c45a72e6585e683512462d12db6ae8719850f3fce5d1467afa9a7c1d7d",
+        "previous_sha256": "a839c4d97c1bba41d184b6e6be9061c2dcdb76714ee008d19e3f6b275f515fe2"
+      },
+      "kn10-kl": {
+        "disposition": "installed",
+        "installed_sha256": "62a75d6ff01845086cc46ee0cb84530219b2b88cf775dd6d3f39c9b3494c4480",
+        "previous_sha256": "6e966984aeb8c1d0d2de6e2a808dd6520d242056b3ee65defabe62000184de1a"
+      },
+      "kn10-kl-perf-v1": {
+        "disposition": "installed",
+        "installed_sha256": "09626670d0410e06e4146aef2e38749416d0f75e6f29d7df0aa5d741588646c9",
+        "previous_sha256": "c771d3a1454f86438f22a68fdeaa661f87c19c0509bb09070d2f3faa9d030684"
+      },
+      "kn10-ks": {
+        "disposition": "installed",
+        "installed_sha256": "a0d3543a1b6ae625e3730777d89dc928166060066cfaaf8dc9807bbc8dfaf759",
+        "previous_sha256": "9df246d88262b0a73ae472c23d443f249b8e01037b05ee2bd603644385cda471"
+      },
+      "kn10-ks-batch-v1": {
+        "disposition": "installed",
+        "installed_sha256": "805ef4531db104415ea4ae857733ba62ecf9624c868ee0599427ab216a1d607c",
+        "previous_sha256": "621403f2cb7e421a5edcd3162065e8df31d4d3586fbd319e8511a41fc50088e7"
+      },
+      "kn10-ks-its": {
+        "disposition": "installed",
+        "installed_sha256": "e623604c4d7ed475edab53f25676a638f3673050518a0d6f9a0ceb5ba343b559",
+        "previous_sha256": "38927137ed7e53a7f91550c3663c8d72d49646bc86446e01af525a2c108427f4"
+      },
+      "kn10-ks-its-batch-v1": {
+        "disposition": "installed",
+        "installed_sha256": "4809ac985791057fd49f1450279342a107b993d7541715fbe85617fdf1b41e0e",
+        "previous_sha256": "d35afe495f54e686fdef479b42a4421d5fc8a67bb236946e08d893b15680ae56"
+      },
+      "kn10-ks-perf-v1": {
+        "disposition": "installed",
+        "installed_sha256": "7985d7b1d74d5861a05a99cfca76ff4a90cbd67b86833b92d4ea203251868b01",
+        "previous_sha256": "5d4dcbe6b7ca59ad648c822d56107211d95142864832c29e5667d80bd094ac90"
+      },
+      "kx10": {
+        "disposition": "installed",
+        "installed_sha256": "c1f62775541fe3bbd249772519ea5605d1f20c0dec2399938b3428db580bdedc",
+        "previous_sha256": "db6075e43c593684df8cdac338d1747933ee17354f594843020a6c61d4436c40"
+      },
+      "ld6": {
+        "disposition": "retained_exact",
+        "installed_sha256": "4ebb762c277484171fd9b4f672e35d3cd090c52296a4339e3339bfe3a25cfb64",
+        "previous_sha256": "4ebb762c277484171fd9b4f672e35d3cd090c52296a4339e3339bfe3a25cfb64"
+      },
+      "pcjs-ka10": {
+        "disposition": "retained_exact",
+        "installed_sha256": "236c6fb1c97ec5cb82e83e0da1f5597aa3a69ee5ea6f71f549883acf25ddcebf",
+        "previous_sha256": "236c6fb1c97ec5cb82e83e0da1f5597aa3a69ee5ea6f71f549883acf25ddcebf"
+      },
+      "pdp10-js": {
+        "disposition": "retained_exact",
+        "installed_sha256": "5a258ec889d8ecdd28c0885ebcf187c203dcd3afd1152043f6ef029b7e457ca3",
+        "previous_sha256": "5a258ec889d8ecdd28c0885ebcf187c203dcd3afd1152043f6ef029b7e457ca3"
+      },
+      "pdp10-ka": {
+        "disposition": "retained_exact",
+        "installed_sha256": "19c91a5677c5adb2e0b074b0ca2bece9a0860d526dddde5c23584cb823022699",
+        "previous_sha256": "19c91a5677c5adb2e0b074b0ca2bece9a0860d526dddde5c23584cb823022699"
+      },
+      "pdp10-ki": {
+        "disposition": "retained_exact",
+        "installed_sha256": "11e98fd6f5d8bd3a2f5017108184cd3708eb410cb2a652f5ba6d7a150f15ce74",
+        "previous_sha256": "11e98fd6f5d8bd3a2f5017108184cd3708eb410cb2a652f5ba6d7a150f15ce74"
+      },
+      "pdp10-kl": {
+        "disposition": "retained_exact",
+        "installed_sha256": "995becf358a9660ea6a9dc8991c64fe44a48c12cc0467084a1b749b9c6d68816",
+        "previous_sha256": "995becf358a9660ea6a9dc8991c64fe44a48c12cc0467084a1b749b9c6d68816"
+      },
+      "pdp10-ks": {
+        "disposition": "retained_exact",
+        "installed_sha256": "b4264e831b9fbcba379b1ea98d1971ea56d15547113e2ace591fd480cfca9f4f",
+        "previous_sha256": "b4264e831b9fbcba379b1ea98d1971ea56d15547113e2ace591fd480cfca9f4f"
+      },
+      "pdp6": {
+        "disposition": "retained_exact",
+        "installed_sha256": "a2e2600bc208f517fd760875650cacfab0207a37238a90e309d3b2edf00c32ec",
+        "previous_sha256": "a2e2600bc208f517fd760875650cacfab0207a37238a90e309d3b2edf00c32ec"
+      },
+      "pdp6-aap": {
+        "disposition": "retained_exact",
+        "installed_sha256": "a257b8c387f53cd9fcd979eb3a8df85cf2e81c030d134c5a92823868c26001a9",
+        "previous_sha256": "a257b8c387f53cd9fcd979eb3a8df85cf2e81c030d134c5a92823868c26001a9"
+      },
+      "pdp6-aap-batch-v1": {
+        "disposition": "retained_exact",
+        "installed_sha256": "842fd51234c2d5ef7bd606ef90f2b7acb74fa149e7be489e1c5562d3160a1e9c",
+        "previous_sha256": "842fd51234c2d5ef7bd606ef90f2b7acb74fa149e7be489e1c5562d3160a1e9c"
+      },
+      "pdp6_headless_v1": {
+        "disposition": "retained_exact",
+        "installed_sha256": "a257b8c387f53cd9fcd979eb3a8df85cf2e81c030d134c5a92823868c26001a9",
+        "previous_sha256": "a257b8c387f53cd9fcd979eb3a8df85cf2e81c030d134c5a92823868c26001a9"
+      },
+      "pdp6_n": {
+        "disposition": "retained_exact",
+        "installed_sha256": "3ae70a41b5b326850cb636ac973a68e7a6cb23ca92e73559a6ba8243264f3e45",
+        "previous_sha256": "3ae70a41b5b326850cb636ac973a68e7a6cb23ca92e73559a6ba8243264f3e45"
+      },
+      "pdp6_s": {
+        "disposition": "retained_exact",
+        "installed_sha256": "949d6a406ba1028a7a56c162d1241bf1c7b35620741ce7986e18ef6738f99153",
+        "previous_sha256": "949d6a406ba1028a7a56c162d1241bf1c7b35620741ce7986e18ef6738f99153"
+      },
+      "ptdump": {
+        "disposition": "retained_exact",
+        "installed_sha256": "3a8b238c2b7921d71d6fba57afaaf73ed8e868148f4e67df80dcd62b7d97dc36",
+        "previous_sha256": "3a8b238c2b7921d71d6fba57afaaf73ed8e868148f4e67df80dcd62b7d97dc36"
+      },
+      "tapedd": {
+        "disposition": "installed",
+        "installed_sha256": "5cca1e464819871800177de7d51ce190f25d949d90c1382ad3f339c9a631d057",
+        "previous_sha256": "6eaf792cca1693b3e86b4d34021bf0e220db5f8be3ee47309ef55856a17bdce5"
+      },
+      "ts10": {
+        "disposition": "installed",
+        "installed_sha256": "f2dc61438bb2a7a53b9630bcb1edba9da15384cfb6d1cd6d67baad4d0e6c9ca9",
+        "previous_sha256": "051ca88d75a2b65f84336ccb0370408558d0bc0fd373465b0b167527cba03677"
+      },
+      "ts10-ks-batch-v1": {
+        "disposition": "installed",
+        "installed_sha256": "e61aac4e14b8462d8e50865fe4aeafbd55941672b5db3927e58d523ba847c946",
+        "previous_sha256": "0417d25fba6afc67de5ac1ed567f386083fb9dcb0d8c5573b90805a160f79df8"
+      },
+      "udlconv": {
+        "disposition": "installed",
+        "installed_sha256": "6dd2c2dff5f6e9a34483afea4e41a52776da8193330a09a3605b8ffd2a37dfca",
+        "previous_sha256": "32c1b18a7e1eb2798357360165a31de5642084b6648f9e329d9dd5518ed8257c"
+      },
+      "uexbconv": {
+        "disposition": "installed",
+        "installed_sha256": "6af9ef86d756a7eb9118d0ef63c004284494a381931f6077f0cd3840e9caf5d8",
+        "previous_sha256": "8f9bdb8d888831bdf336945da13de8c39cf3912a0df6bd9e55cade04693d055b"
+      },
+      "vdkfmt": {
+        "disposition": "installed",
+        "installed_sha256": "5ad880ff72e82a3676eedfb87616351c62d8c34d68a510f33b835d164b752e0a",
+        "previous_sha256": "25cb5cab304d85eb6ec07d1fbe798eb680c089d26edb7736639348fc28f3bc38"
+      },
+      "wfconv": {
+        "disposition": "installed",
+        "installed_sha256": "58f69a51c4a27ce835ed239720123aceac8c22517376266ac059b58fb2e5f981",
+        "previous_sha256": "d20b3e8ac19c17c4c048f288a7bf0bd7ace56cb42895cb96f604ae656fb09626"
+      },
+      "wxtest": {
+        "disposition": "installed",
+        "installed_sha256": "e429f8a0dae07e2c930b42dcb0d0b52ce727e154012033ca0d392333cb5e9ece",
+        "previous_sha256": "076ecc9cd1e9baffdb1abb06edd55f53c2922b4d387e22a5a6e7db278740762a"
+      }
+    },
+    "retained_dta2dtr": "d0f566f11d2e4b7ca156c7b4f5c43b028498bc9f0c7ca88166f86c6783966299",
+    "snapshots": {
+      "pcjs": {
+        "file_sha256": {
+          "LICENSE.txt": "515a42b2797c14eb4daf655f47e6dafe7d3b4d8250310a2c12065b9e70bc13f6",
+          "README.md": "e5d7dcd2ed96c23dc4daead9423dbe714edd653a596f2a79ea23fe2e4f1915b7",
+          "UPSTREAM-COMMIT-v1.txt": "5e72551235637dc6e1e3ff24a5d2b76e24450ec9ccce2ce8e6246dac4e46bd84",
+          "machines/dec/pdp10/modules/v2/bus.js": "776b59dcf6d644d10fe70064cda627c47773c5ba3f0184691d83a94932f4bf94",
+          "machines/dec/pdp10/modules/v2/computer.js": "cefdf739e5ac7c86fc08b2e209c8168215ec34790fe4d986a821ff047c8c03b1",
+          "machines/dec/pdp10/modules/v2/cpu.js": "e32ee373d84193c1c2c4653e163b5380c14a31f23d1c7e29fd790f561785cde8",
+          "machines/dec/pdp10/modules/v2/cpuops.js": "aa301b02251953d07ef4b8f72832e5d2de6f0b8f04bf1ac0d819eea1d9862624",
+          "machines/dec/pdp10/modules/v2/cpustate.js": "753ac4b212e497a3842f976a1531eedfae06929f0f2a8a94ad2cd67d86ae07c0",
+          "machines/dec/pdp10/modules/v2/debugger.js": "f4d62b09e9f084a2fc83061eb86d1e5521e819c0b1404801de46f7f5de930c47",
+          "machines/dec/pdp10/modules/v2/defines.js": "ad8db10a14f022ae0bf5ee43f6c71a8a47ee9bf2dca5e2e565e86a38ff02488f",
+          "machines/dec/pdp10/modules/v2/device.js": "15fde1f977d109cb8b6e17b75148e4345d7aa5f5993176c31a98fbb2be623b61",
+          "machines/dec/pdp10/modules/v2/macro10.js": "36f31eeb149e25be2496cd55d8021f8389f0da4d73c3a01e0ed83bb8378ac638",
+          "machines/dec/pdp10/modules/v2/memory.js": "b4fff992fc03c4b8a33b41e02e81a9939ad440b9255c54a84e9cf2504c82f158",
+          "machines/dec/pdp10/modules/v2/message.js": "da7da58a16f1d6084ff53ad999bd5fb0e1aed85b4044222b797fccdd059a88c1",
+          "machines/dec/pdp10/modules/v2/nodebugger.js": "1aad5c60d435d2caecc9a0851b8e49028313ac4c99eee3e6ac8057713d22ac54",
+          "machines/dec/pdp10/modules/v2/panel.js": "e63cc3ae6c911b53c8ca6bca8347cfe238f6293f9dc83a1a4a8da5f25fc00ea7",
+          "machines/dec/pdp10/modules/v2/ram.js": "d8b69f5c19089dba9871dba22213170313f2499f846719abdce00536d0d714fd",
+          "machines/dec/pdp10/modules/v2/rom.js": "ccbd9f400d8e89e46023eb7ee0df1b8a70e1f619fbae48e47875b15bc7e8ce70",
+          "machines/dec/pdp10/modules/v2/serial.js": "73017b69b9771a81ae8cc578ef642050cd9b7d66b4537c14f288922bba89a8d7",
+          "machines/modules/v2/component.js": "ff28bbac36e89e980dd6170fd2caed0d7095e3c355138d467f8000afa9507bb4",
+          "machines/modules/v2/databuffer.js": "4764b6ff679e0ea517ad67d712aeb634cdd4a1f63e44272310890a32cc1e0886",
+          "machines/modules/v2/dbglib.js": "d84fdb1211a968d3cd2fc811f03a8e221e8a861057308a5eb243c47b28a4e92d",
+          "machines/modules/v2/defines.js": "a7624168491807dc00351272cac19036ad55700ca37cd4ca87fffafcbd9c5c5d",
+          "machines/modules/v2/diskapi.js": "2b9decd65b0312aad5ba8df66c1d3ba729fa8c5d4eb411233b0a500e8fe9c80d",
+          "machines/modules/v2/dumpapi.js": "e56549c59e9562fc84bf26038ac7c7afba8763e8e8c253e7e51cc977594649ab",
+          "machines/modules/v2/embed.js": "797fe5459d30594a6f121442f396192906d9d4cdf428d493a80ba0700fa229ec",
+          "machines/modules/v2/externs.js": "61aff832304bfd381a00e6b231f0edd9a4c8614e44a2a576c97ebce4dd9e4868",
+          "machines/modules/v2/format.js": "3e8804d147f751bd6971d83bdcb4e875cee15523f1c8264728ad2cbf09c83050",
+          "machines/modules/v2/int36.js": "3a64896734bf116cedf2a4e133bd266adde243e6c0b738de6e46776ce44f2eb5",
+          "machines/modules/v2/jsonlib.js": "8ebfa5d544afa72ef380ac40c84729e9f2e369305fe6859dee5bbc355320e33f",
+          "machines/modules/v2/keys.js": "78e5eccb13b29f4c5cba02b7e8964ff24de8d96d6443bbd2490e9e59b05396e7",
+          "machines/modules/v2/message.js": "b98b6b70db50c09e01460a5eb53fe6fad396810d53b179b9895398d40e555cd1",
+          "machines/modules/v2/pcfs.js": "90ac75558a13d4583a1fde4cc76b3eff5a31795593069bc708fa48d211e62e26",
+          "machines/modules/v2/printf.js": "fda73e85330fe9cf9700e178a8fda0832555ee4435b76ab8322435bcf0991706",
+          "machines/modules/v2/reportapi.js": "49757aaf99b65f153b3124d6d6a3c3995b0636a0e90a3d7ffaf6728233dcb02c",
+          "machines/modules/v2/save.js": "2bda1652c39e3a7b7e9e9f5b2619cca97a81a46f328053a44052019590134158",
+          "machines/modules/v2/state.js": "140f40202467e4ef4dd71ad289fa31ac2aa5cf3c4b19d27b1d974d3c15ebff43",
+          "machines/modules/v2/sticky.js": "7d2210bfb171aa3d54631f9cfb771c58584d171a8fdd50430c4f6cd5d6cb4ac8",
+          "machines/modules/v2/strlib.js": "0cb0bab3e4a07778c745f6f03d9a5de5ef490a02d90d68282c76f60e3271faf0",
+          "machines/modules/v2/userapi.js": "623ba84fa9feeb2ce12814e9c1b2af2469a0fd5feec1cd73221c4d9df4e9cf6d",
+          "machines/modules/v2/usrlib.js": "3165db610a9c9ce8dacd985aa32f27c5689798083d2244f3cae44542c44de306",
+          "machines/modules/v2/weblib.js": "269af52b1baed8d602b3385f868482b06c0a1c80a1c4a6d809daf8a3baf33e28",
+          "package.json": "a19644655d4aa05554af6212583b433b64f510d657e176ebbf99d8290bf066bc"
+        },
+        "installed_link": "pcjs-consolidation-20261212-v2",
+        "previous_link": "pcjs-v50-20261204",
+        "source_commit": "8a410a68d8eb1567d963b651acb26d52a1294aca"
+      },
+      "pdp10-js": {
+        "file_sha256": {
+          "README.md": "068e38605c99e899ded86632481c7808cb3adc4c468e8ddde1ac1a6ab57b77da",
+          "TODO.md": "e6edf05fb199b1f78045b2ec26fc7b11f60e083278f7623633175242fd79036e",
+          "UPSTREAM-COMMIT-v1.txt": "438cd7cb64aff6cd6fe9e29f353037c78add265ec6268375d0826ea6801a8027",
+          "assets/pdp10-large.png": "a5c22f74e59eafb3171f5e090f2722d2f554376438b6093c88d7cf06af369b81",
+          "boot.js": "5ea7c49cb4b22f36188a451e5dafe55dc1cf70d3282df6ded61de786aec34518",
+          "boot.mac": "81d02c7c0d81359c1056e5919942aa02cc0897544731c01622a3f6e9e070a475",
+          "diags/DBKAH.js": "1f35b23dce779e304b4867aa9387cf48a9adba38b7c66b6988582d06b56109a0",
+          "diags/DBKAI.js": "0daf4102f10b4e215b6cd4f38ea78d485f78223eb63b4a27c143f1d8e82c5c41",
+          "diags/DBKAJ.js": "603d38fe8dd621237d284303504a48d48425ce5905382a7026375235241bfd5c",
+          "diags/DBKAK.js": "a2b1f8cf02c095bd74fdbd21e1218405e397d6e6a62ba57d1745b731e48b674d",
+          "diags/DBKAL.js": "a78823a1c13007ac12b1b08602e6d049db9cd262798b0c1b3b94881149b0a7de",
+          "diags/DBKAM.js": "1c3523892f9677b2abc8d909270a4ae57c185741055e0285c57f0ec7b9ce21d2",
+          "diags/DBKBA.js": "ab1354c0a1781a1077902d4a1839b56bc23021758d892fb19d110faad04f9a6b",
+          "diags/DBKBB.js": "ca1e860e3f207cda1afd4027b5a6542f5b9c97770d59f33eb9b9c8b4749e53c2",
+          "diags/DBKBC.js": "574ce42340083785bb53d279cc23685cf130137bf252749c42e569ce607f51d4",
+          "diags/DBKBD.js": "45ad5a93e7f5431515b4a9b62484e69cb1d180f3102ba7b9ff3fa21651b17110",
+          "diags/DBKCA.js": "8f35fe033fd486ad598023afe1c9a46a5d0c17c6b5b95327f8dc125466e72f4b",
+          "diags/DBKCC.js": "fc30a5d0d442281988dc5d138c6c9044a94a526696db25cffe2092ab613648a4",
+          "diags/DBKCD.js": "6734b1ca4e659c8f1a2dc12c54e7bfc43888d6051328c0f2ce3afaf11d8affaa",
+          "diags/DBKCE.js": "79bb4d2e4dc5daa9f1846b9f52dd1de19f02824c33fe163cc4584a2074c4400f",
+          "diags/DBKDA.js": "9d82daff0ee4e0d77174328bbd6ef1b27340fe61679b7719b58cb3ff3df60cb3",
+          "diags/DBKDB.js": "df3b8c050fd8444c817253ea9cce03f4ba48c95bd6e1985efdcba97daa92b8eb",
+          "diags/DBKEA.js": "72598f23113ac8f5c1f150562064da7dba6d9d1039b12db503b4fa0f4b785840",
+          "diags/DBKEB.js": "462e76d94c4bb17bdcf21189945c49ee4205178f5dae2567b92fd3754f011bcb",
+          "diags/DBKEC.js": "80b86e9219fa658d835a947774ab183dd376eae9e996a461569149ee40d5d9c3",
+          "diags/DBKFA.js": "f22694ff366857ea703e34ecbe3241c236dae5efd846e87e0f4f59b147ace81e",
+          "diags/DIAMON.js": "b0c8c7ca6217e67da86a6c86412e29366c5aaca68e93ff369e38e49eb70385ae",
+          "diags/README.md": "bec812c9b7881eeeae689f484012db9df0e05a82a4700404d565bac204434492",
+          "diags/SUBRTN.js": "3da2fd05a7525be5c5fc27c6c169e1f6395d78b82f3a000e75de96bee8f6f1f9",
+          "fpp10.js": "5e4abfe52aa13bc773d48203ccba289538862eadf6f10702b935f1742531b0aa",
+          "io.js": "6af82e01a49a3e323492d71e3b6f2c64a87bc7103c97bd5825d5580c2dd75036",
+          "latrobe_ki10.jpg": "5b4866215137a06b6e8aa19ede6828a17747aa0d7deb05f674c253c006076206",
+          "node.js": "9a585fd25838fbb56230912692a1deef425baa4f664a99c6e89eef02eb014b81",
+          "pdp10.html": "9c705ccd1ca24ad606aad7d98589085b9bec135e6370d3e10e39f14db76f3359",
+          "pdp10.js": "341801f06e298d73f8c0ea9ac9522c7f9c687524740629fba141f04e3924345c",
+          "pdp10.svg": "54fcc914407307824cbfb1bd24c8b4f31fbf803ddc1707ada457b0c7a5b066b4",
+          "vt52.js": "325bb022823e1ef5ed7d67d50f526fd6fac427442767acb9bd586a2d0bca68b6"
+        },
+        "installed_link": "pdp10-js-consolidation-20261212-v2",
+        "previous_link": "pdp10-js-v1.h_mk7kky",
+        "source_commit": "779305f3e7b3478309772a6d4e4889ade839e8e4"
+      }
+    }
+  },
+  "limits": [
+    "SIMH five rebuilt/staged artifacts reused the exact earlier same-day qualified binaries. AAP native rebuilds equal installed binaries; batch rebuild has identical text and normalized rodata, retain original hash-bound binary.",
+    "No full OS boot or physical timing qualification. FPGA reference excluded. DAIMOS-owned dta2dtr preserved. No DAIMOS or compiler source change."
+  ],
+  "qualification": {
+    "backend_checks": 88,
+    "cty_and_dcs_negative_controls": "PASS",
+    "ki10_xct_cases": 92163,
+    "klh10_global_isa_assertions": 92,
+    "klh10_kl_ks_performance": "PASS",
+    "kx10_scope": "build and usage smoke only",
+    "simh_launch_register_exit": 5,
+    "ts10_standalone": "quit command PASS"
+  },
+  "reports": {
+    "aap-adapter.log": {
+      "path": "/home/theseus/tmp/emulator-consolidation-20261212-v2.5WM8G3MZ/aap-adapter.log",
+      "sha256": "4a62b83fb24f2acab39f2e341595b4ca57eb50d0960e5dfd7557caa24ec51e53"
+    },
+    "aap-smoke.log": {
+      "path": "/home/theseus/tmp/emulator-consolidation-20261212-v2.5WM8G3MZ/aap-smoke.log",
+      "sha256": "ccaa7d0b221c33e2fbb87c23ff1fe012e458227567c597a7fc597b344a88227c"
+    },
+    "backend-test.log": {
+      "path": "/home/theseus/tmp/emulator-consolidation-20261212-v2.5WM8G3MZ/backend-test.log",
+      "sha256": "9b604b4124fefaa3044a9a46c0178fd8ebad0ca580f49fda705fd308a7a9d5e4"
+    },
+    "build-kn10-kl-perf-v1.sh.log": {
+      "path": "/home/theseus/tmp/emulator-consolidation-20261212-v2.5WM8G3MZ/build-kn10-kl-perf-v1.sh.log",
+      "sha256": "0c9f49d47a9726ca1b4e0e11cd6471adf53630ae8e9fbb4fc16c790be443bec1"
+    },
+    "build-kn10-ks-batch-v1.sh.log": {
+      "path": "/home/theseus/tmp/emulator-consolidation-20261212-v2.5WM8G3MZ/build-kn10-ks-batch-v1.sh.log",
+      "sha256": "ae764afa46b3b6a9e575df1689cc3b88d90377d3149185564a7f9ee2b6d49d5b"
+    },
+    "build-kn10-ks-perf-v1.sh.log": {
+      "path": "/home/theseus/tmp/emulator-consolidation-20261212-v2.5WM8G3MZ/build-kn10-ks-perf-v1.sh.log",
+      "sha256": "6f754d12b4ea60b5cdf2470028f3db3476fab90e5a7315be9c244cedebda47de"
+    },
+    "build-ts10-ks-v1.sh.log": {
+      "path": "/home/theseus/tmp/emulator-consolidation-20261212-v2.5WM8G3MZ/build-ts10-ks-v1.sh.log",
+      "sha256": "4c1d7cb916512956d90f50903bdd42e21175f29f5d4a6a2c5379503b566b58c6"
+    },
+    "cty-v2.log": {
+      "path": "/home/theseus/tmp/emulator-consolidation-20261212-v2.5WM8G3MZ/cty-v2.log",
+      "sha256": "d900824d06c1e0d84cd24875f1fbbe361eb3b2de2531ea978df493b905184a50"
+    },
+    "dcs.log": {
+      "path": "/home/theseus/tmp/emulator-consolidation-20261212-v2.5WM8G3MZ/dcs.log",
+      "sha256": "9a73704b91dea5963956985265953973da8d22ef420d7f82db40f08fd842d8b8"
+    },
+    "installed-js-help.log": {
+      "path": "/home/theseus/tmp/emulator-consolidation-20261212-v2.5WM8G3MZ/installed-js-help.log",
+      "sha256": "1ad51a5c66a15e99d4e0f2603ca831018cbdb70688c146a7ed754c0c2d3d6cb5"
+    },
+    "installed-pcjs-help.log": {
+      "path": "/home/theseus/tmp/emulator-consolidation-20261212-v2.5WM8G3MZ/installed-pcjs-help.log",
+      "sha256": "b9c221328141a7f00088e497a45d6d8f523630d2fc9e021ae5014bafe1bdf4bf"
+    },
+    "ki10-shifts.log": {
+      "path": "/home/theseus/tmp/emulator-consolidation-20261212-v2.5WM8G3MZ/ki10-shifts.log",
+      "sha256": "bd151a725300482f3e2ccd6ce3ed95e77b992ee5b63371d6b2e3efa9c17d8b33"
+    },
+    "kl-perf.log": {
+      "path": "/home/theseus/tmp/emulator-consolidation-20261212-v2.5WM8G3MZ/kl-perf.log",
+      "sha256": "dcfe6dcbd932fb3ea4cf0d245a563893c0c88855bbc6d9ca3596b74b1e7a5e1c"
+    },
+    "klh10-build.log": {
+      "path": "/home/theseus/tmp/emulator-consolidation-20261212-v2.5WM8G3MZ/klh10-build.log",
+      "sha256": "d71eb7551f71f45ef06ae5b0665dc16b8adb7e67374639eb53cc7a6da0d64f06"
+    },
+    "klh10-isa.log": {
+      "path": "/home/theseus/tmp/emulator-consolidation-20261212-v2.5WM8G3MZ/klh10-isa.log",
+      "sha256": "0aeed0e5e8cdb3fe7ae2807eca3380d966db7c18a11915f6151fcb1b4c91c46f"
+    },
+    "ks-perf.log": {
+      "path": "/home/theseus/tmp/emulator-consolidation-20261212-v2.5WM8G3MZ/ks-perf.log",
+      "sha256": "323d0357c5b0f9ad3ce11fa8ade41f7caf75fc6fd46b6cc90663759cf4a5166a"
+    },
+    "kx10-build.log": {
+      "path": "/home/theseus/tmp/emulator-consolidation-20261212-v2.5WM8G3MZ/kx10-build.log",
+      "sha256": "b8e5c5ea0aa8b2215d73b255f25cd471acd9cd6f8efc4dec0bd5d29139fe2fee"
+    },
+    "kx10-smoke.log": {
+      "path": "/home/theseus/tmp/emulator-consolidation-20261212-v2.5WM8G3MZ/kx10-smoke.log",
+      "sha256": "d5400db7140756616b3b87137fbc5aeb28bc2935a231c5fa572fa0957d2bc161"
+    },
+    "pcjs-build.log": {
+      "path": "/home/theseus/tmp/emulator-consolidation-20261212-v2.5WM8G3MZ/pcjs-build.log",
+      "sha256": "38a645b43e9e5c616b379b340d6074b68973a8e6cefead7bba080a4bbbb6aa07"
+    },
+    "pdp10-js-build.log": {
+      "path": "/home/theseus/tmp/emulator-consolidation-20261212-v2.5WM8G3MZ/pdp10-js-build.log",
+      "sha256": "5a432f4e4fa988ab615f32e107f48a8980beec6576917df7fbca6b17617daa42"
+    },
+    "pdp10-ka-smoke.log": {
+      "path": "/home/theseus/tmp/emulator-consolidation-20261212-v2.5WM8G3MZ/pdp10-ka-smoke.log",
+      "sha256": "24a07bf54217b732132198b21c7392c8078668d160d80ef37b61ddc97aa8e9ea"
+    },
+    "pdp10-ki-smoke.log": {
+      "path": "/home/theseus/tmp/emulator-consolidation-20261212-v2.5WM8G3MZ/pdp10-ki-smoke.log",
+      "sha256": "b11efaf524e15ef14a8e68142559313f317b15d72994d935a3f8b507262c0b8f"
+    },
+    "pdp10-kl-smoke.log": {
+      "path": "/home/theseus/tmp/emulator-consolidation-20261212-v2.5WM8G3MZ/pdp10-kl-smoke.log",
+      "sha256": "5d72c290ee7bafa6e784de7f7346ab1e2bb042e45820bf2066415f132db906c9"
+    },
+    "pdp10-ks-smoke.log": {
+      "path": "/home/theseus/tmp/emulator-consolidation-20261212-v2.5WM8G3MZ/pdp10-ks-smoke.log",
+      "sha256": "fbb42979a098653bfb711853ff664c17458c3ac522c97c2ee89caa47bbb50d8c"
+    },
+    "pdp6-build.log": {
+      "path": "/home/theseus/tmp/emulator-consolidation-20261212-v2.5WM8G3MZ/pdp6-build.log",
+      "sha256": "a3760e1c407a468b1c197e6f977b4cebaf8d1869622e31aed23bb44a18ab65a8"
+    },
+    "pdp6-smoke.log": {
+      "path": "/home/theseus/tmp/emulator-consolidation-20261212-v2.5WM8G3MZ/pdp6-smoke.log",
+      "sha256": "96d8092bfa4b6f2d7835923e1a61ab91bf818d94a607fba6cf739a2ad46a9b84"
+    },
+    "sims-build.log": {
+      "path": "/home/theseus/tmp/emulator-consolidation-20261212-v2.5WM8G3MZ/sims-build.log",
+      "sha256": "baa0efb83f2f12e9fd742559f1dc671c64dad56e3b562ce9eb751c8921e550b7"
+    },
+    "ts10-build.log": {
+      "path": "/home/theseus/tmp/emulator-consolidation-20261212-v2.5WM8G3MZ/ts10-build.log",
+      "sha256": "a05094471c55b4ee1412ecd06d5904eb6460230d65cdb26ade1b4bbc5680d5e1"
+    },
+    "ts10-smoke.log": {
+      "path": "/home/theseus/tmp/emulator-consolidation-20261212-v2.5WM8G3MZ/ts10-smoke.log",
+      "sha256": "42ccc8e49bfa5d85c820bd4d99d8017f63f15cf4bff343d26607ec4c701a60d3"
+    }
+  },
+  "repositories": {
+    "klh10": {
+      "branch": "master",
+      "commit": "0525d33b14019bfa1027040678a9c1220336b7df",
+      "local_clean": true,
+      "one_remote_branch": true
+    },
+    "kx10": {
+      "branch": "master",
+      "commit": "b675f2fdea6eb4c89e6d2cb157a5cde7b09f9f2e",
+      "local_clean": true,
+      "one_remote_branch": true
+    },
+    "pcjs": {
+      "branch": "master",
+      "commit": "8a410a68d8eb1567d963b651acb26d52a1294aca",
+      "local_clean": true,
+      "one_remote_branch": true
+    },
+    "pdp10-js": {
+      "branch": "main",
+      "commit": "779305f3e7b3478309772a6d4e4889ade839e8e4",
+      "local_clean": true,
+      "one_remote_branch": true
+    },
+    "pdp6": {
+      "branch": "master",
+      "commit": "20bb6a1a4b16cae44b29596ec57c42cfa87217df",
+      "local_clean": true,
+      "one_remote_branch": true
+    },
+    "sims": {
+      "branch": "master",
+      "commit": "65e27fdb5b8e1d0d3bc6bd795e0361f6f41b3ef8",
+      "local_clean": true,
+      "one_remote_branch": true
+    },
+    "ts10": {
+      "branch": "master",
+      "commit": "cc145ca68fc6bd2822c7cf5880c45d4eaac6badb",
+      "local_clean": true,
+      "one_remote_branch": true
+    }
+  },
+  "schema": "pdp10-emulator-consolidation-20261212-v2"
+}
