@@ -29,6 +29,7 @@ def read_words(path):
 exp = [
     word(six('DXR'), 0),
     word(4, 0),
+    word(4, 1024),
     (0o200 << 27) | (5 << 23) | 3,
     (0o254 << 27) | (4 << 23),
     0,

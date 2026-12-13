@@ -17,10 +17,10 @@ def main(argv):
         fail("partial host word")
     words = [int.from_bytes(data[i:i + 8], "little") & WORD_MASK
              for i in range(0, len(data), 8)]
-    if len(words) < 5:
+    if len(words) < 6:
         fail("truncated image")
     image_words = (words[1] >> 18) & 0o777777
-    image = words[2:2 + image_words]
+    image = words[3:3 + image_words]
     label = 3
     expected = [
         10,

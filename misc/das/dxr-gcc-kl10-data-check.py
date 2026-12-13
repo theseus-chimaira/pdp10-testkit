@@ -23,7 +23,7 @@ def read_words(path):
 if len(sys.argv) != 2:
     raise SystemExit('usage: dxr-gcc-kl10-data-check.py file')
 words = read_words(sys.argv[1])
-if len(words) < 9:
+if len(words) < 10:
     raise SystemExit('DXR too short')
 magic = words[0] >> 18
 image_words = words[1] >> 18
@@ -32,7 +32,7 @@ if magic != six('DXR'):
     raise SystemExit('bad DXR magic')
 if image_words != 6:
     raise SystemExit('image word count mismatch: got %o expected 6' % image_words)
-image = words[2:2 + image_words]
+image = words[3:3 + image_words]
 expected = [
     (1 << 34) | (2 << 30) | int('123456701', 8),
     1,
@@ -46,7 +46,7 @@ if image != expected:
     print('expected:', ['%012o' % x for x in expected], file=sys.stderr)
     print('got:     ', ['%012o' % x for x in image], file=sys.stderr)
     raise SystemExit(1)
-reloc = words[2 + image_words:]
+reloc = words[3 + image_words:]
 if len(reloc) != reloc_words or reloc != [0]:
     raise SystemExit('absolute GIW must not have an RH18 relocation')
 print('DAS KL10 GCC data syntax contract passed')

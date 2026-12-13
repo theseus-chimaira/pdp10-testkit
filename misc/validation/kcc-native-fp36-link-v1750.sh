@@ -36,7 +36,7 @@ test -s "$native/runtime/fp36-signed-df-v1750.dobj"
 test -s "$native/runtime/fp36-unsigned-v1750.dobj"
 grep -F 'LINK ' "$work/native-build.log" | grep -F 'KPARSE.dxr' >/dev/null
 grep -F 'LINK ' "$work/native-build.log" | grep -F 'KGEN.dxr' >/dev/null
-sh "$DAIMOS_REPO/scripts/stage-kcc-sources-v1.sh" \
+sh "$DAIMOS_REPO/scripts/stage-kcc-sources.sh" \
     "$KCC_REPO" "$work/staged" "$PDP10_PREFIX/bin/csix" \
     "$PDP10_PREFIX/bin/s6text" "$DAIMOS_REPO" "$native" \
     > "$work/stage.log" 2>&1 || {

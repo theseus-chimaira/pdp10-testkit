@@ -25,7 +25,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for key in ('prefix','work','output','candidate-link','candidate-darc'):p.add_argument('--'+key,type=Path,required=True)
     a=p.parse_args();prefix,w=a.prefix.resolve(),a.work.resolve();w.mkdir();bin=prefix/'bin';newlink=a.candidate_link.resolve();newdarc=a.candidate_darc.resolve()
-    m=M/'PDP6-GCC-PHASE-G-STATIC-20261208-V334.json';require(sha(m)=='49d7eaa72011fd8f1144a2745a8f5f06b8eeded7e60ebaf1231bc82b0cd020a5','installation anchor');inst=json.loads(m.read_text());tools={'dlink':newlink,'darc':newdarc};source=ROOT.parent/'DAIMOS/tools/host';src={n:sha(source/n) for n in ('dlink.c','dlink-strip-v1.inc','darc.c','dobj.c','dobj.h')};hashes={k:sha(v) for k,v in tools.items()}
+    m=M/'PDP6-GCC-PHASE-G-STATIC-20261208-V334.json';require(sha(m)=='49d7eaa72011fd8f1144a2745a8f5f06b8eeded7e60ebaf1231bc82b0cd020a5','installation anchor');inst=json.loads(m.read_text());tools={'dlink':newlink,'darc':newdarc};source=ROOT.parent/'DAIMOS/tools/host';src={n:sha(source/n) for n in ('dlink.c','dlink-strip.inc','darc.c','dobj.c','dobj.h')};hashes={k:sha(v) for k,v in tools.items()}
     require(hashes=={'dlink':'cf8d6c3736b538ced3cf7a4199d0f53b33bf0c1b9986dba47c221455d91f28ea','darc':'8049fddabdba144e5612469f5d043dfd651eab6c4987b0bec02892973bd4d5ad'},'candidate binaries')
     def bind():
         for k,h in inst['tool_sha256'].items():require(sha(bin/k)==h,'live tool drift '+k)

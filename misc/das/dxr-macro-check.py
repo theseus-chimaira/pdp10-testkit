@@ -9,7 +9,7 @@ if len(raw) % 8:
 words = [int.from_bytes(raw[i:i + 8], 'little') & MASK
          for i in range(0, len(raw), 8)]
 count = words[1] >> 18
-payload = words[2:2 + count]
+payload = words[3:3 + count]
 expected = [
     1, 1, 2, 2,
     3, 3, 37, 6,

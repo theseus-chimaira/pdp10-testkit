@@ -27,11 +27,11 @@ image = [
     5,
 ]
 got = read_words(sys.argv[1])
-if len(got) != 2 + len(image) + 1:
+if len(got) != 3 + len(image) + 1:
     raise SystemExit('assignment-directive image size mismatch')
-if got[2:2 + len(image)] != image:
+if got[3:3 + len(image)] != image:
     print('assignment-directive word mismatch', file=sys.stderr)
     print('expected:', ['%012o' % x for x in image], file=sys.stderr)
-    print('got:     ', ['%012o' % x for x in got[2:2 + len(image)]], file=sys.stderr)
+    print('got:     ', ['%012o' % x for x in got[3:3 + len(image)]], file=sys.stderr)
     raise SystemExit(1)
 print('DAS assignment/directive source-order contract passed')

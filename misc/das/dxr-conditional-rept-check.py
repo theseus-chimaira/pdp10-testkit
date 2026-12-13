@@ -9,7 +9,7 @@ if len(raw) % 8:
 words = [int.from_bytes(raw[i:i + 8], 'little') & MASK
          for i in range(0, len(raw), 8)]
 count = words[1] >> 18
-payload = words[2:2 + count]
+payload = words[3:3 + count]
 expected = [1, 2, 3, 4, 5, 6, 7, 7, 7, 8, 8, 9, 8, 8, 9, 10]
 if payload != expected:
     raise SystemExit('DAS .ifdef/.ifndef/.rept output mismatch: %r' % payload)

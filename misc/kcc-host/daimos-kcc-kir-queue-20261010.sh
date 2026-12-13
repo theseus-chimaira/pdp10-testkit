@@ -7,10 +7,10 @@ trap 'rm -rf "$w"' EXIT HUP INT TERM
 cat > "$w/check.c" <<'C99'
 #include "cckirwrite.c"
 #include <stdio.h>
-NODE *vlaboundexpr_v11(TYPE *t) { (void)t; return 0; }
-SYMBOL *vlaboundsym_v11(TYPE *t) { (void)t; return 0; }
-SYMBOL *vlabase_v11(SYMBOL *s) { (void)s; return 0; }
-SYMBOL *vlaobjmarkget_v12(SYMBOL *s) { (void)s; return 0; }
+NODE *vlaboundexpr(TYPE *t) { (void)t; return 0; }
+SYMBOL *vlaboundsym(TYPE *t) { (void)t; return 0; }
+SYMBOL *vlabase(SYMBOL *s) { (void)s; return 0; }
+SYMBOL *vlaobjmarkget(SYMBOL *s) { (void)s; return 0; }
 int main(void)
 {
     enum { NN=12000, NS=9000, NT=5000 };

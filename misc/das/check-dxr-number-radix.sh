@@ -22,7 +22,7 @@ if len(data) % 8:
 words = [int.from_bytes(data[i:i + 8], 'little') & mask
          for i in range(0, len(data), 8)]
 count = (words[1] >> 18) & 0o777777
-image = words[2:2 + count]
+image = words[3:3 + count]
 want = [
     0o12, 0o10, 0o103335, 0o34525,
     0o201040000010, 0o201100000010, 0o201140000012,

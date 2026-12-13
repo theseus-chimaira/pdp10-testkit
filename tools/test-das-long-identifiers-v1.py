@@ -84,12 +84,14 @@ def main():
         rec=cap/'das2';rec.write_text('#!/bin/sh\nfor last do :; done\ncp "$last" captured.d2r\n',encoding='ascii');rec.chmod(0o755)
         run([cap/'das','-O',w/'capture.dxr',src],w)
         stream=(w/'captured.d2r').read_bytes()
-        assert len(stream)>8 and int.from_bytes(stream[:8],'little')==0o444163516223,stream[:8]
+        assert len(stream)>8 and int.from_bytes(stream[:8],'little')==0o444163436470,stream[:8]
         run([DAS2,'-P','-O',w/'captured.dxr'],w,data=stream)
-        for bad in ((0o444163516222).to_bytes(8,'little')+stream[8:],stream[:100]):
+        for bad in ((0o444163516222).to_bytes(8,'little')+stream[8:],
+                    (0o444163516223).to_bytes(8,'little')+stream[8:],
+                    stream[:100]):
             r=run([DAS2,'-P','-O',w/'invalid.dxr'],w,False,data=bad)
-            assert b'malformed private DASIR3' in r.stderr,r.stderr
-    print('DAS 63-character identity, spill, phase pair, DOBJ/link, 12 rejection cases and 2 bad streams PASS')
+            assert b'malformed private DASCTX' in r.stderr,r.stderr
+    print('DAS 63-character identity, spill, phase pair, DOBJ/link, 12 rejection cases and 3 bad streams PASS')
 
 
 if __name__=='__main__':

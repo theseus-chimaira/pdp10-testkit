@@ -8,7 +8,7 @@ set -eu
 work=$(mktemp -d "$TMPDIR/daimos-kcc-stage-readonly-20261009-v1.XXXXXX")
 trap 'rm -rf "$work"' EXIT HUP INT TERM
 stage() {
-    sh "$DAIMOS_REPO/scripts/stage-kcc-sources-v1.sh" \
+    sh "$DAIMOS_REPO/scripts/stage-kcc-sources.sh" \
         "$KCC_REPO" "$work/staged" "$PDP10_PREFIX/bin/csix" \
         "$PDP10_PREFIX/bin/s6text" "$DAIMOS_REPO" \
         "$PDP10_PREFIX/lib/kcc/bootstrap"

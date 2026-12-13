@@ -12,7 +12,7 @@ trap 'rm -rf "$work"' EXIT HUP INT TERM
 [ -f "$kcc/Makefile" ] && [ -f "$kcc/native.mk" ] && [ -f "$kcc/daimos.mk" ]
 (cd "$kcc" && make -n cross > "$work/host.log")
 (cd "$kcc" && make -n native > "$work/cross.log")
-sh "$DAIMOS_REPO/scripts/stage-kcc-sources-v1.sh" \
+sh "$DAIMOS_REPO/scripts/stage-kcc-sources.sh" \
     "$kcc" "$work/staged" "$PDP10_PREFIX/bin/csix" \
     "$PDP10_PREFIX/bin/s6text" "$DAIMOS_REPO" \
     "$PDP10_PREFIX/lib/kcc/bootstrap"

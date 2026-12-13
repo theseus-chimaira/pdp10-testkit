@@ -193,7 +193,7 @@ def main():
                  '--step-limit','20000000','--timeout','90','--workdir',folder/mode,
                  '--name',tag+'-'+mode,'--expect','__test_exit=0',
                  ROOT/'misc/kcc-regression/semantic-crt0.s',*assemblies,
-                 daimos/'userland/libc/memcpy.s',daimos/'userland/libc/memset-v1.s']
+                 daimos/'userland/libc/memcpy.s',daimos/'userland/libc/memset.s']
             with log.open('w') as f:
                 subprocess.run(list(map(str,cmd)),stdout=f,stderr=subprocess.STDOUT,
                                check=True,timeout=110,env=env)

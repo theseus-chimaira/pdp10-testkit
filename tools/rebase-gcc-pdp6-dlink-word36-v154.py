@@ -42,7 +42,7 @@ def main():
             sources[k] = h
     for k in ('userland/manual/DLINK.SIXMD','userland/Makefile',
               'userland/libc/stdlib.c','userland/libc/memcpy.s',
-              'userland/libc/memset-v1.s','userland/libc/u.c','userland/libc/u.h'):
+              'userland/libc/memset.s','userland/libc/u.c','userland/libc/u.h'):
         sources['DAIMOS/'+k] = sha(root/'DAIMOS'/k)
     env = dict(os.environ,PDP10_PREFIX=str(prefix))
     gcc = tools/'pdp10-dec-none-gcc'

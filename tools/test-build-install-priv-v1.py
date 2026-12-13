@@ -13,10 +13,17 @@ REPOS = ("DAIMOS", "daimos-testkit", "daimos-tools", "das", "kcc",
 
 
 def main():
-    helper = ROOT / "daimos-tools/install-priv-v1.sh"
+    helper = ROOT / "daimos-tools/install-priv.sh"
     for name in REPOS:
         repo = ROOT / name
-        assert (repo / helper.name).read_bytes() == helper.read_bytes(), name
+        # GCC retains its source name until the concurrent compiler work is
+        # complete. Older standalone emulator builders still have inline
+        # helpers; they require their own consolidation, not a fictitious file.
+        copy = repo / ("install-priv-v1.sh" if name == "pdp10-gcc" else helper.name)
+        if name not in ("pcjs", "pdp10-js", "pdp6", "sims", "ts10"):
+            assert copy.read_bytes() == helper.read_bytes(), name
+        else:
+            print("NOT COVERED by shared helper check (inline builder):", name)
         subprocess.run(["sh", "-n", str(repo / "build.sh")], check=True)
     TMP.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="build-install-priv-v1.",

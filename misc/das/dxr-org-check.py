@@ -14,7 +14,7 @@ def read_words(path):
 words = read_words(sys.argv[1])
 if (words[1] >> 18) != 12 or (words[1] & HALF) != 5:
     raise SystemExit('unexpected .org image/BSS size')
-if words[2:14] != [1, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 4]:
-    print(['%012o' % x for x in words[2:14]], file=sys.stderr)
+if words[3:15] != [1, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 4]:
+    print(['%012o' % x for x in words[3:15]], file=sys.stderr)
     raise SystemExit('DAS .org zero-fill mismatch')
 print('DAS .org/.p2align/.zero location contract passed')

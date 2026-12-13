@@ -34,6 +34,7 @@ image_words = 5
 exp = [
     word(six('DXR'), 0),
     word(image_words, 0),
+    word(image_words, 1024),
     0o12345670123,
     1,
     2,

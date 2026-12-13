@@ -1,0 +1,63 @@
+{
+  "assembler": {
+    "exact_nofold_objects": 1024,
+    "sha256": "cf8a17e599ebb32c419c29af947c9969f462209e8cb41005329c7d609afccb19"
+  },
+  "compiler": {
+    "private_candidate_sha256": "4e3697fed8b6597432aa2a28e87a11907c0f6839461baa2e694650775b904a19",
+    "rebuilt_cc1_sha256": "90d0bf0d8e4ede9def9aef35450b48dee710f389488a7889b58e428ed5c637a4"
+  },
+  "date": "2026-12-13",
+  "evidence": {
+    "check-das-phase-ir.sh.log": "aca33fd0a5161e498ced00aba215f2ff7073a5b9d5a30d6666548a12f6a7dd3c",
+    "check-s6filter.sh.log": "c2c5afdf3058b7801985130ba4bc01f4e8a0e9cc0f18440bd76b4f9fb2384f0d",
+    "das-long-identifiers.log": "9dba53fca095ed8ae37cde01eee130bf9e8403792b0c2110584ce37758895146",
+    "das-native.log": "0a74923d6d0b8b687518c8e7489c3ac5058450498acf5c840fd55592b20df6da",
+    "das-object-check.json": "28ae9c4c13787c9366a043ffc25edc6fe56bc60a660c94f1eda9f60f24f2ee7a",
+    "gcc-consolidated.patch": "bebc1cc1e176ce41d90c43ac3d6009f92598aa126e8352fddd008ccb5c0a092b",
+    "gcc-full/report.json": "87816d4f5ff097af776892603bcaa52a28df26a0eb3436f5a23de928e2a7c50c",
+    "gcc-legacy/report.json": "428e531dc3afb40d97cea20df7eb92e90d364902bbc13d79ff048faaf655f059",
+    "rebuilt-field-offset.log": "afac2fa6991f5cc5504af8a378546db8cf24f6d6305c18e8b993bb25b1d34d51",
+    "rebuilt-frame-address.log": "d8bc33bcf7f65e290d1f5afcc2e8db07da5eb9d8d9661d1659b9017cf362d06a",
+    "rebuilt-full/report.json": "9ad144d1a7447824ff81cccc0a54eb6a61f7ce33687068d972af7cb67a0701e4",
+    "rebuilt-g462/results.jsonl": "4612964fdc4576d92e8253a23acebee8048ea6baa228ded2106069ed357c07ed",
+    "rebuilt-legacy/report.json": "e95938e6739a30f3f8d3a2690fb88f6ed67958d7b20b59c30e14f6d58de8be1c",
+    "run-das-fast-tests.sh.log": "f094281a1cb7e074643a5d8a38c60bbbd4bdc195fb78326d8f0c3238e033ba52",
+    "run-dobj-link-tests.sh.log": "d77fdfb84693a83d915a52b0d2b42aa5589ba458ad103b785393128774a400bb",
+    "testkit-install-helper.log": "94b09d766874c04667ae538ac6850bd82f1862200b97f4848deba13c84811b79"
+  },
+  "evidence_root": "/home/theseus/tmp/repository-consolidation.qsKWposZ",
+  "limits": [
+    "H1024 measurements reused only for exact object/link identity; not all fresh guest executions",
+    "G462 assembly exact to V2273",
+    "Independent KCC comparison, broader physical observations and final cross-CPU/system qualification remain open",
+    "Other repository and shared runtime changes are outside this consolidation; historical tests with external source dependencies are not all replayed"
+  ],
+  "policy": {
+    "legacy": {
+      "O1_deficits": 0,
+      "O2_deficits": 52,
+      "Os_size_deficits": 38,
+      "positive_O2_gap_ticks": 12534291
+    },
+    "nofold": {
+      "O1_deficits": 0,
+      "O2_deficits": 52,
+      "Os_size_deficits": 40,
+      "absolute_losses_vs_V2214": 0,
+      "aggregate_delta_vs_V2214": [
+        -2176,
+        -902772392,
+        -68
+      ],
+      "positive_O2_gap_ticks": 12177676
+    },
+    "relative_ranks": "diagnostic; O2 first, then Os; absolute per-profile gates unchanged"
+  },
+  "scope": "Consolidated GCC cc1 and canonical DAS, with existing runtime archives retained; local toolchain qualification, not whole system or final cross-CPU qualification",
+  "source": {
+    "das": "32ef112c872d660880b05f53e910d93cf51e748b",
+    "gcc": "1dba590dd8a94c91518fae1394b227726e9fca17",
+    "gcc_parent": "da9b6ee0d39345178c41f1229d2ff68c4739510e"
+  }
+}

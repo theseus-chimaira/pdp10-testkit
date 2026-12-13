@@ -105,7 +105,7 @@ def main():
                  '--exec-mode','step','--step-limit','30000000','--timeout','45',
                  '--workdir',run,'--name',tag+'-'+mode,'--expect','__test_exit=0',
                  ROOT/'misc/kcc-regression/semantic-crt0.s',*assemblies,
-                 daimos/'userland/libc/memcpy.s',daimos/'userland/libc/memset-v1.s']
+                 daimos/'userland/libc/memcpy.s',daimos/'userland/libc/memset.s']
             with log.open('w') as f:
                 subprocess.run(list(map(str,cmd)),stdout=f,stderr=subprocess.STDOUT,
                                check=True,timeout=60,env=env)
@@ -118,7 +118,7 @@ def main():
                 source_sha256=sha(a.source),dobj_source_sha256=sha(daimos/'userland/toolchain/dobj.c'),
                 tools_sha256={k:sha(tools/k) for k in ('kcc','p10run','das','dlink','pdp6')},
                 runtime_sources_sha256={k:sha(daimos/'userland/libc'/k)
-                    for k in ('stdlib.c','memcpy.s','memset-v1.s')},
+                    for k in ('stdlib.c','memcpy.s','memset.s')},
                 crt_sha256=sha(ROOT/'misc/kcc-regression/semantic-crt0.s'),
                 oracle_sha256={k:sha(ROOT/'tools'/k) for k in
                     ('test-dlink-word36-absolute-v154.py','test-dobj3-word36-v65f.py')},

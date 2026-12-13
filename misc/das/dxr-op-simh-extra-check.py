@@ -50,10 +50,10 @@ if len(data) % 8:
     raise SystemExit('bad DXR length')
 words = [int.from_bytes(data[i:i + 8], 'little') & MASK36
          for i in range(0, len(data), 8)]
-if len(words) < 2 + len(expected) or (words[1] >> 18) != len(expected):
+if len(words) < 3 + len(expected) or (words[1] >> 18) != len(expected):
     raise SystemExit('unexpected image size')
-if words[2:2 + len(expected)] != expected:
-    for i, (got, want) in enumerate(zip(words[2:], expected)):
+if words[3:3 + len(expected)] != expected:
+    for i, (got, want) in enumerate(zip(words[3:], expected)):
         if got != want:
             raise SystemExit('SIMH opcode mismatch at %d: %012o != %012o' %
                              (i, got, want))

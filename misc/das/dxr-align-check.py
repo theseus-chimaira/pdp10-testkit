@@ -17,7 +17,7 @@ words = read_words(sys.argv[1])
 # similarly aligns its section location independently.
 if (words[1] >> 18) != 8 or (words[1] & HALF) != 3:
     raise SystemExit('unexpected aligned image/BSS size')
-if words[2:10] != [1, 0, 2, 3, 0, 0, 0, 4]:
-    print(['%012o' % x for x in words[2:10]], file=sys.stderr)
+if words[3:11] != [1, 0, 2, 3, 0, 0, 0, 4]:
+    print(['%012o' % x for x in words[3:11]], file=sys.stderr)
     raise SystemExit('DAS .align padding mismatch')
 print('DAS .align power-of-two byte alignment contract passed')

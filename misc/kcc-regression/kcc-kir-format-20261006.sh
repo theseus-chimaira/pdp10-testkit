@@ -188,19 +188,19 @@ static int vla_metadata_roundtrip(void)
     bound.Nop=N_ICONST; bound.Ntype=&base; bound.Niconst=7;
     ident.Nop=Q_IDENT; ident.Ntype=&vla; ident.Nid=&obj;
     root.Nop=N_EXPRLIST; root.Ntype=&base; root.Nleft=&ident;
-    if (vlainfoadd_v12(&vla,&bound,&bsym,1) != 0) return 302;
-    if (vlaobjaddmeta_v12(&obj,&baseptr,&mark) != 0) return 303;
+    if (vlainfoadd(&vla,&bound,&bsym,1) != 0) return 302;
+    if (vlaobjaddmeta(&obj,&baseptr,&mark) != 0) return 303;
     if (kir_write_header(fp) != 0 || kir_write_extdef(fp,&root) != 0) return 304;
-    rewind(fp); vlaclear_v12();
+    rewind(fp); vlaclear();
     if (kir_read_header(fp) != 0 || kir_read_next(fp,&kind,&out) != 0) return 305;
     if (kind != KIR_REC_EXTDEF || out == NULL) return 306;
     oobj=out->Nleft->Nid;
-    obound=vlaboundexpr_v11(out->Nleft->Ntype);
+    obound=vlaboundexpr(out->Nleft->Ntype);
     if (obound == NULL || obound->Nop != N_ICONST || obound->Niconst != 7) return 307;
-    if (vlaboundsym_v11(out->Nleft->Ntype) == NULL) return 308;
-    if (!vlaboundcaptured_v12(out->Nleft->Ntype)) return 309;
-    if (vlabase_v11(oobj) == NULL || vlaobjmarkget_v12(oobj) == NULL) return 310;
-    kir_free_graph(out); vlaclear_v12(); fclose(fp);
+    if (vlaboundsym(out->Nleft->Ntype) == NULL) return 308;
+    if (!vlaboundcaptured(out->Nleft->Ntype)) return 309;
+    if (vlabase(oobj) == NULL || vlaobjmarkget(oobj) == NULL) return 310;
+    kir_free_graph(out); vlaclear(); fclose(fp);
     return 0;
 }
 

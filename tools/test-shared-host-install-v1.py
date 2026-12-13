@@ -43,7 +43,7 @@ def main():
         shared = ("bin/dlink", "bin/darc", "bin/pdp10-objdump",
                   "include/tsfs-format.h")
         private = ("bin/p10run", "bin/d6lz", "bin/p10run-js-v1")
-        marker = prefix / "share/daimos/p10run-bootstrap-owner-v2.txt"
+        marker = prefix / "share/daimos/p10run-bootstrap-owner.txt"
         run(*integrated, "-j2", "install")
         assert marker.is_file()
         bootstrap_version = version(prefix)
@@ -60,7 +60,7 @@ def main():
         assert digest(prefix, shared) == expected
         assert all(not (prefix / name).exists() for name in private)
         run(*integrated, "uninstall")
-        assert not (prefix / "share/daimos/host-tools-owner-v1.txt").exists()
+        assert not (prefix / "share/daimos/host-tools-owner.txt").exists()
     print("PASS: standalone fallback, owner transfer, reinstall and uninstall")
 
 
