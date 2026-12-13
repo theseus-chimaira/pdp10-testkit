@@ -99,7 +99,7 @@ def main():
     # The existing DXR linker and local-only optimizers must fail closed.
     run('dlink','-o',root/'rejected.dxr',obj,fail=True,diagnostic='DOBJ2')
     run('p10fold',obj,fail=True,diagnostic='DOBJ2')
-    run('p10super',obj,fail=True,diagnostic='DOBJ2')
+    run('p10objopt',obj,fail=True,diagnostic='DOBJ2')
     archive = root/'mixed.darc'
     run('darc','-o',archive,obj)
     assert obj.read_bytes() in archive.read_bytes()

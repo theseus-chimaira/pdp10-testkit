@@ -35,7 +35,7 @@ printf 'pdp10-tools independent source revision: %s\n' "$revision"
 
 ${MAKE:-make} -C "$work/source" all
 
-for f in dlink darc p10run pdp10-objdump p10fold p10super csix \
+for f in dlink darc p10run pdp10-objdump p10fold p10objopt csix \
     mkdt mkstream words2pt utf9-file-v1 utf9-s6rec-v1 s6rec-utf9-v1; do
     ln -s "$work/source/$f" "$work/$f"
 done

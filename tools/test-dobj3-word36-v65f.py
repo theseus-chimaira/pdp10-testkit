@@ -142,7 +142,7 @@ def main():
                       "-N", "pack", root, provider], False)
         assert not (work / "zero.dxr").exists()
         assert not (work / "mres.dobj").exists()
-        for tool in ("p10fold", "p10super"):
+        for tool in ("p10fold", "p10objopt"):
             run(tool, [root], False)
         plan = work / "empty.plan"
         plan.write_text("", encoding="ascii")

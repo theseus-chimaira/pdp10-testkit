@@ -43,13 +43,14 @@ def main():
         shared = ("bin/dlink", "bin/darc", "bin/pdp10-objdump",
                   "include/tsfs-format.h")
         private = ("bin/p10run", "bin/d6lz", "bin/p10run-js-v1")
-        marker = prefix / "share/daimos/legacy-p10run-owner-v1.txt"
+        marker = prefix / "share/daimos/p10run-bootstrap-owner-v2.txt"
         run(*integrated, "-j2", "install")
         assert marker.is_file()
-        assert version(prefix).startswith("p10run-")
+        bootstrap_version = version(prefix)
+        assert bootstrap_version.startswith("p10run-backend-")
         expected = digest(prefix, shared)
         run(*standalone, "install")
-        assert version(prefix).startswith("p10run-backend-")
+        assert version(prefix) == bootstrap_version
         assert not marker.exists()
         assert digest(prefix, shared) == expected
         expected_private = digest(prefix, private)
