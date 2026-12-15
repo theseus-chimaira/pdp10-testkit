@@ -29,7 +29,7 @@ def main():
         # complete. Older standalone emulator builders still have inline
         # helpers; they require their own consolidation, not a fictitious file.
         copy = repo / ("install-priv-v1.sh" if name == "pdp10-gcc" else helper.name)
-        if name not in ("pcjs", "pdp10-js", "pdp6", "sims"):
+        if name not in ("pcjs", "pdp6", "sims"):
             assert copy.read_bytes() == helper.read_bytes(), name
         else:
             print("NOT COVERED by shared helper check (inline builder):", name)
