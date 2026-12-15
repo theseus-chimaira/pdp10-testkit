@@ -1,63 +1,139 @@
 {
-  "assembler": {
-    "exact_nofold_objects": 1024,
-    "sha256": "cf8a17e599ebb32c419c29af947c9969f462209e8cb41005329c7d609afccb19"
-  },
   "compiler": {
-    "private_candidate_sha256": "4e3697fed8b6597432aa2a28e87a11907c0f6839461baa2e694650775b904a19",
-    "rebuilt_cc1_sha256": "90d0bf0d8e4ede9def9aef35450b48dee710f389488a7889b58e428ed5c637a4"
+    "installed_cc1_sha256": "d2d5e34452879fcc1ac106e0785e20aa9d856f36737c8d4dbcec8cd698d6206c",
+    "previous_cc1_sha256": "3d7610f1b4003a2481f9db5ea22f0ecab3cedae60c12f207456363d2a3c5de8e",
+    "private_candidate_sha256": "34e4d9586391acaffa693e047bc858d46295d53588f6c582dcc98a7437e9ccb5",
+    "rebuilt_cc1_sha256": "d2d5e34452879fcc1ac106e0785e20aa9d856f36737c8d4dbcec8cd698d6206c"
   },
-  "date": "2026-12-13",
+  "date": "2026-12-15",
   "evidence": {
-    "check-das-phase-ir.sh.log": "aca33fd0a5161e498ced00aba215f2ff7073a5b9d5a30d6666548a12f6a7dd3c",
-    "check-s6filter.sh.log": "c2c5afdf3058b7801985130ba4bc01f4e8a0e9cc0f18440bd76b4f9fb2384f0d",
-    "das-long-identifiers.log": "9dba53fca095ed8ae37cde01eee130bf9e8403792b0c2110584ce37758895146",
-    "das-native.log": "0a74923d6d0b8b687518c8e7489c3ac5058450498acf5c840fd55592b20df6da",
-    "das-object-check.json": "28ae9c4c13787c9366a043ffc25edc6fe56bc60a660c94f1eda9f60f24f2ee7a",
-    "gcc-consolidated.patch": "bebc1cc1e176ce41d90c43ac3d6009f92598aa126e8352fddd008ccb5c0a092b",
-    "gcc-full/report.json": "87816d4f5ff097af776892603bcaa52a28df26a0eb3436f5a23de928e2a7c50c",
-    "gcc-legacy/report.json": "428e531dc3afb40d97cea20df7eb92e90d364902bbc13d79ff048faaf655f059",
-    "rebuilt-field-offset.log": "afac2fa6991f5cc5504af8a378546db8cf24f6d6305c18e8b993bb25b1d34d51",
-    "rebuilt-frame-address.log": "d8bc33bcf7f65e290d1f5afcc2e8db07da5eb9d8d9661d1659b9017cf362d06a",
-    "rebuilt-full/report.json": "9ad144d1a7447824ff81cccc0a54eb6a61f7ce33687068d972af7cb67a0701e4",
-    "rebuilt-g462/results.jsonl": "4612964fdc4576d92e8253a23acebee8048ea6baa228ded2106069ed357c07ed",
-    "rebuilt-legacy/report.json": "e95938e6739a30f3f8d3a2690fb88f6ed67958d7b20b59c30e14f6d58de8be1c",
-    "run-das-fast-tests.sh.log": "f094281a1cb7e074643a5d8a38c60bbbd4bdc195fb78326d8f0c3238e033ba52",
-    "run-dobj-link-tests.sh.log": "d77fdfb84693a83d915a52b0d2b42aa5589ba458ad103b785393128774a400bb",
-    "testkit-install-helper.log": "94b09d766874c04667ae538ac6850bd82f1862200b97f4848deba13c84811b79"
+    "build.log": "f6f97abac1903ce8aaf7c7cf741b318c782d0af0b24e19e66a6aade95e7fc1a2",
+    "cross-cpu-active/summary.txt": "ab49ada7ac06aa020da4042eeb5a9379f6790c97eff1a46911165980cfc670c7",
+    "g462/results.jsonl": "d276631107a5772a9c6250d2aabb6ed092a3544b6d8eb8b5a1870ad375c6c471",
+    "gcc-address-subtraction.log": "6292edc9a7ec24faf7923601fe1cdd695520c7b9c5084a43c38e0d928112924b",
+    "gcc-frame-address-reload.log": "03a6cc93686c42d0a762e15b1820e5029979fb8e8a03a84359506b241ee46caa",
+    "gcc-immediate-check-pair.log": "329f9876a46e22c74a7a4c73610371c2a3de1573bea247e91e6f67785b240042",
+    "gcc-shared-return.log": "4c2a40a1afc15c36618db3fed0a27b227b47f4844992280ca94033b9698b5275",
+    "install.log": "a5d8ca4c50d5c24a8fa3d5053a42b35e1dc16823f0d8efeb5a9cc499dc4b86e7",
+    "installed-frame-address.log": "fb65e980d81c819819aa457daa387ffe15be007b5f2d59ff47c2b8f6887b9f8c",
+    "integrated.patch": "e187aa44affec3e2c8bcd5b5e6b83212bb2c31de820380b7f05296e3cd5b44b0",
+    "lowering-canonical/report.json": "a5e1c43c3c92ddc14dcfea8f7add4990b6703bb3d826763f9d52fe1ab8a53bba",
+    "matrix-full/report.json": "d13b7405be6c6040f50b19907f4b82144eaa0dc4aa8fdc9ed1d3baac777599b0",
+    "matrix-legacy/report.json": "6946d25a99e9a449878a955c29289481630270d964da61e964e95fd3f0d7ba77",
+    "packed-observer/report.json": "8748c33e44fcfa3ef427b83c41c5bdc58e4809bc65f60c5e5cd3af891df40b38",
+    "prefix-after.json": "762fdc31b698a6ca437548f1d0b22432986d3394f0543997121bb21dd325c594",
+    "prefix-before.json": "762fdc31b698a6ca437548f1d0b22432986d3394f0543997121bb21dd325c594",
+    "remote-master": "37f98c3222312d2251403a9963984ce5d5c57f683bbf607ab8221259189abbe1",
+    "test-gcc-math-archive-v1.py.log": "fcd6b2eeb056d59b00659275473b45fea006f887c072930d290cd355ad01bd05",
+    "test-gcc-p10stdio-compiler-archive.py.log": "75ef929b27efcb0bf70fb419cfbb30b46eaefdf3bc932edd5dc97c947547610f",
+    "test-gcc-pdp6-library-abi-v103.py.log": "6076236b6cc715d3fbe607d4606dc657d93ddab8f9688c285ad21d31286b9802"
   },
-  "evidence_root": "/home/theseus/tmp/repository-consolidation.qsKWposZ",
+  "evidence_root": "/home/theseus/tmp/gcc-clean-integration.qzgGikC9",
   "limits": [
-    "H1024 measurements reused only for exact object/link identity; not all fresh guest executions",
-    "G462 assembly exact to V2273",
-    "Independent KCC comparison, broader physical observations and final cross-CPU/system qualification remain open",
-    "Other repository and shared runtime changes are outside this consolidation; historical tests with external source dependencies are not all replayed"
+    "Development compiler promotion, not exhaustive production qualification.",
+    "H1024 reused object-bound measurements; G462 canonical renaming changed only RTL annotation comments.",
+    "Selected cross-CPU tests and KCC semantic tests are not the complete release sweep or independent comparative performance matrix. Broader physical observations remain open.",
+    "Staged new runtime archives are not installed; separate archive migration qualification remains open."
   ],
   "policy": {
-    "legacy": {
-      "O1_deficits": 0,
-      "O2_deficits": 52,
-      "Os_size_deficits": 38,
-      "positive_O2_gap_ticks": 12534291
+    "modes": {
+      "matrix-full": {
+        "absolute_losses": [],
+        "installed_comparison_delta": [
+          -3483,
+          -9837236158,
+          -195
+        ],
+        "relative": {
+          "O2_deficits": 0,
+          "O2_gap": 0,
+          "Os_deficits": 26,
+          "Os_gap": 80,
+          "Os_slower": 1,
+          "Os_slower_ticks": 52263,
+          "Os_stack_conflict": 1,
+          "Os_stack_conflict_ticks": 14223,
+          "Os_stack_deficits": 0,
+          "Os_stack_gap": 0
+        }
+      },
+      "matrix-legacy": {
+        "absolute_losses": [],
+        "installed_comparison_delta": [
+          -3487,
+          -9835834297,
+          -195
+        ],
+        "relative": {
+          "O2_deficits": 0,
+          "O2_gap": 0,
+          "Os_deficits": 26,
+          "Os_gap": 79,
+          "Os_slower": 1,
+          "Os_slower_ticks": 52123,
+          "Os_stack_conflict": 1,
+          "Os_stack_conflict_ticks": 18063,
+          "Os_stack_deficits": 0,
+          "Os_stack_gap": 0
+        }
+      }
     },
-    "nofold": {
-      "O1_deficits": 0,
-      "O2_deficits": 52,
-      "Os_size_deficits": 40,
-      "absolute_losses_vs_V2214": 0,
-      "aggregate_delta_vs_V2214": [
-        -2176,
-        -902772392,
-        -68
+    "ram_timing_policy": {
+      "anchor_cc1_sha256": "e0eb350d658277de051ae7f17c66d562ed91f844cb4edd6096c8eda8bf4e221a",
+      "anchor_path": "/home/theseus/tmp/gcc-volatile-integer-pair.kJSx8xDD",
+      "anchor_report_sha256": {
+        "matrix-full": "9cbd7d5b0774f9cce0aae22f50e104aef52ed4902b0676a7abb36298fbf62ca6",
+        "matrix-legacy": "a0f1353da41dde391ea74db622cca8f190416a748989e22ed90f562441c40f2d"
+      },
+      "eligible_levels": [
+        "Os"
       ],
-      "positive_O2_gap_ticks": 12177676
+      "max_slowdown_percent": 1
     },
-    "relative_ranks": "diagnostic; O2 first, then Os; absolute per-profile gates unchanged"
+    "relative_ranks": "diagnostic"
   },
-  "scope": "Consolidated GCC cc1 and canonical DAS, with existing runtime archives retained; local toolchain qualification, not whole system or final cross-CPU qualification",
+  "private_manifest": {
+    "path": "/home/theseus/tmp/gcc-local-call-coordinate.S9GgMKBR/manifest.json",
+    "sha256": "40f026fb40777a0fe0a160ca9d7e7db3338fe080dc9cca5673f024d79134c2e8"
+  },
+  "results": {
+    "G462_comment_rename_only": 38,
+    "G462_exact_assembly_hash": 424,
+    "G462_renamed_DAS_objects_identical": 38,
+    "H1024_legacy_identical": 1024,
+    "H1024_nofold_identical": 1024,
+    "cross_cpu_simh": {
+      "GCC": 280,
+      "KCC": 108,
+      "fail": 0
+    },
+    "directed_pass": 72,
+    "installed_frame_address_reload_pass": 8,
+    "observer_intervals": 512,
+    "observer_pass": 32,
+    "observer_requests": 1584,
+    "original_stack_targets_met": 6,
+    "other_regular_prefix_files_unchanged": 9028,
+    "staged_library_abi": {
+      "guest_runs": 64,
+      "links": 32,
+      "rows_per_guest": 45
+    },
+    "staged_math_archive": 4,
+    "staged_stdio_archive": "PASS"
+  },
+  "scope": "Qualified local GCC development compiler; existing runtime archives retained",
   "source": {
-    "das": "32ef112c872d660880b05f53e910d93cf51e748b",
-    "gcc": "1dba590dd8a94c91518fae1394b227726e9fca17",
-    "gcc_parent": "da9b6ee0d39345178c41f1229d2ff68c4739510e"
+    "gcc": "9dad58d44091ad4e5810e6959685e2c6d9410fd8",
+    "gcc_parent": "afefe202448bf83df95e17b507d4d138f58a6ace",
+    "source_sha256": {
+      "gcc/bb-reorder.c": "6e123c37c6a64630d567d675dc140d2d0f2a7cbadb565b7b8798659ee84ce863",
+      "gcc/config/pdp10/pdp10.c": "631b9aade4c8d9e4a1693c66ddedcdc362f55b3432917b390e86010cc62037c8",
+      "gcc/config/pdp10/pdp10.h": "acc99268d0e172b5c4c489e07791926d0ee9b4ff4b39dcf44692bb22d7f7fa57",
+      "gcc/cse.c": "2f61e49a05cdbdd31c168eddc7b36d466596616f46fad18dd2c4c5cc99c4387a",
+      "gcc/expr.c": "7d3311e635dd09c50b8608adbc545c6a412d94c25ec328448e533b526a3efa96",
+      "gcc/gcse.c": "3c46a420e3a481e9340bbf505e978a5df16ea0ecf98109fd1414e39eb2cecda1",
+      "gcc/loop.c": "c526cddb1565a8eeb947ee17a06b0b3cd56403ac4e236a140ab851ca724c663a"
+    }
   }
 }
