@@ -209,9 +209,9 @@ SUPPORT_SOURCE_OWNERS = {
     "tests/semantic/upstream/extensions/builtin-prefetch-1.c": "tests/semantic/regression/pdp10-prefetch-original-forms-v1.c",
     "tests/semantic/upstream/extensions/builtin-prefetch-2.c": "tests/semantic/regression/pdp10-prefetch-global-local-original-v1.c",
     "tests/semantic/upstream/extensions/builtin-prefetch-3.c": "tests/semantic/regression/pdp10-prefetch-volatile-original-v1.c",
-    "tests/diagnostic/gcc-historical-v1/cpp-19990413-1.c": "tools/test-diagnostic-oracles-v1.py",
-    "tests/diagnostic/gcc-historical-v1/return-type-1.c": "tools/test-diagnostic-oracles-v1.py",
-    "tests/diagnostic/gcc-historical-v1/unused-1.c": "tools/test-diagnostic-oracles-v1.py",
+    "tests/diagnostic/gcc-historical-v1/cpp-19990413-1.c": "tools/test-diagnostic-oracles.py",
+    "tests/diagnostic/gcc-historical-v1/return-type-1.c": "tools/test-diagnostic-oracles.py",
+    "tests/diagnostic/gcc-historical-v1/unused-1.c": "tools/test-diagnostic-oracles.py",
     "tests/validation/gcc-soja-label-v67g/cindfiles.c":
         "misc/validation/test-gcc-soja-label-v67g.sh",
     "tests/semantic/regression/gcc-return-pc-local-v60o.c":
@@ -301,9 +301,9 @@ SUPPORT_SOURCE_OWNERS = {
     "tests/isa/das-port/pdp10-used-extern-negative-v1.s":
         "tools/test-p1-920428-kl10-toolchain-prereqs-v1.py",
     "tests/semantic/utf9-codec-pdp6-v1.c":
-        "misc/compat/test-utf9-pdp6-runtime-v1.sh",
+        "misc/compat/test-utf9-pdp6-runtime.sh",
     "tests/semantic/utf9-codec-pdp6-v2.c":
-        "misc/compat/test-utf9-pdp6-runtime-v1.sh",
+        "misc/compat/test-utf9-pdp6-runtime.sh",
     "tests/semantic/validation-gcc/bare-runtime/badl-tables.c":
         "misc/validation/test-badl-tables-v2.sh",
     "tests/semantic/validation-gcc/byteptr2/no-xkl2-byte-extend.c":

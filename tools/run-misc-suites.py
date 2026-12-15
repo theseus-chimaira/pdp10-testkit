@@ -173,11 +173,11 @@ def main(suite):
         # registered utility test then receives the same private build root;
         # per-case failures are recorded independently and cleanup is always
         # performed, including after a failed prepare or timed-out case.
-        with tempfile.TemporaryDirectory(prefix="pdp10-tools-registry-v2.",
+        with tempfile.TemporaryDirectory(prefix="pdp10-tools-registry.",
                                          dir=TMP) as work:
             env = dict(ENV, PDP10_TOOLS_REPO=str(repo),
                        PDP10_TOOLS_WORK=work)
-            run("sh", ROOT / "misc/tools/prepare-v2.sh", work,
+            run("sh", ROOT / "misc/tools/prepare.sh", work,
                 env=env, timeout=240)
             failures += run_special("tools", env=env)
     elif suite == "kcc-regression":

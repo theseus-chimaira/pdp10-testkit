@@ -1,7 +1,7 @@
 path	disposition	owner	reason
-misc/compat/test-s6rec-utf9-v1.py	delegated	misc/tools/cases/s6rec-utf9-v3.sh	UTF-9 converter check owned by independent tools registry case
-misc/compat/test-utf9-file-v1.py	delegated	misc/tools/cases/utf9-file-v3.sh	UTF-9 converter check owned by independent tools registry case
-misc/compat/test-utf9-s6rec-v1.py	delegated	misc/tools/cases/utf9-s6rec-v3.sh	UTF-9 converter check owned by independent tools registry case
+misc/compat/test-s6rec-utf9.py	delegated	misc/compat/run-s6rec-utf9.sh	External UTF-9 implementation; explicit manual compatibility root
+misc/compat/test-utf9-file.py	delegated	misc/compat/run-utf9-file.sh	External UTF-9 implementation; explicit manual compatibility root
+misc/compat/test-utf9-s6rec.py	delegated	misc/compat/run-utf9-s6rec.sh	External UTF-9 implementation; explicit manual compatibility root
 misc/das/check-das-native-chain.py	module-helper	tools/rebase-gcc-pdp6-das-encoding-v144.py	Historical G3 native-image parser retained for hash-bound replay; no live phase-chain test
 misc/das/check-das-noopt-v1.py	delegated	misc/das/check-das-phase-ir.sh	Canonical unoptimized instruction relocation and label oracle
 misc/das/check-dxr-block-expr.sh	delegated	misc/das/run-das-fast-tests.sh	DAS phase/format checker consumes owning assembly fixture
@@ -56,15 +56,14 @@ misc/das/dxrconvert-check.py	delegated	misc/das/run-das-tests.sh	DAS phase/forma
 misc/kcc-host/daimos-kcc-make-auto-vars-20261010-v1.py	manual-tool		Source graph comparison requires two explicit KCC platform makefiles
 misc/kcc-host/daimos-kcc-make-normalization-20261010-v1.py	manual-tool		Source graph comparison requires two explicit makefile snapshots
 misc/kcc-regression/kcc-env.sh	delegated	misc/kcc-regression/adjbp-direct-marshalling.sh	Sourced KCC regression setup helper
-misc/tools/csix-test.sh	delegated	misc/tools/cases/csix-v2.sh	Invoked by independent tools shared-build registry case
-misc/tools/install-cleanup-test.sh	delegated	misc/tools/cases/install-v2.sh	Invoked by independent tools shared-build registry case
-misc/tools/media-encoders-test-v1.py	delegated	misc/tools/cases/media-v2.sh	Invoked by independent tools shared-build registry case
-misc/tools/p10fold-link-test.sh	delegated	misc/tools/cases/p10fold-v2.sh	Invoked by independent tools shared-build registry case
-misc/tools/p10run-functional-test.sh	delegated	misc/tools/cases/p10run-v2.sh	Invoked by independent tools shared-build registry case
-misc/tools/p10super-cfg-test.sh	delegated	misc/tools/cases/p10super-cfg-v2.sh	Invoked by independent tools shared-build registry case
-misc/tools/p10super-rewrite-test.sh	delegated	misc/tools/cases/p10super-rewrite-v2.sh	Invoked by independent tools shared-build registry case
-misc/tools/pdp10-objdump-test.sh	delegated	misc/tools/cases/objdump-v2.sh	Invoked by independent tools shared-build registry case
-misc/tools/prepare-v2.sh	delegated	tools/run-misc-suites.py	One shared independent tools snapshot and fixture build
+misc/tools/install-cleanup-test.sh	delegated	misc/tools/cases/install.sh	Invoked by independent tools shared-build registry case
+misc/tools/media-encoders-test.py	delegated	misc/tools/cases/media.sh	Invoked by independent tools shared-build registry case
+misc/tools/p10fold-link-test.sh	delegated	misc/tools/cases/p10fold.sh	Invoked by independent tools shared-build registry case
+misc/tools/p10run-functional-test.sh	delegated	misc/tools/cases/p10run.sh	Invoked by independent tools shared-build registry case
+misc/tools/p10objopt-cfg-test.sh	delegated	misc/tools/cases/p10objopt-cfg.sh	Invoked by independent tools shared-build registry case
+misc/tools/p10objopt-rewrite-test.sh	delegated	misc/tools/cases/p10objopt-rewrite.sh	Invoked by independent tools shared-build registry case
+misc/tools/pdp10-objdump-test.sh	delegated	misc/tools/cases/objdump.sh	Invoked by independent tools shared-build registry case
+misc/tools/prepare.sh	delegated	tools/run-misc-suites.py	One shared independent tools snapshot and fixture build
 misc/tools/run.sh	compat-entrypoint		Legacy entry point delegates to authoritative tools dispatcher; not a test
 misc/validation/dxr2-st2-v1070.py	delegated	misc/validation/dxr2-st2-v1070.sh	DAS DXR2 format checks executed by registered checker script
 misc/validation/kcc-indptr-call-v1395/check-v1395.py	delegated	misc/validation/kcc-indptr-call-v1395/run-v1395.sh	Compiler assembly form checker invoked by the registered KCC fixture
@@ -73,7 +72,7 @@ refs/gcc-pdp10-target-v2/libgcc-empty-static-members.sh	delegated	misc/validatio
 refs/gcc-pdp10-target-v2/wide-int-mode-options.sh	delegated	misc/validation/test-gcc-target-wide-macros-v3.sh	Original 71-bit and 72-bit macro probes use retained companion C source
 tools/aap-class-events-v1.py	delegated	misc/compat/test-aap-class-events-v1.py	Invocation/checking helper used by registered suite
 tools/aap-execution-class-v1.py	delegated	misc/compat/test-aap-execution-class-parser-v1.py	Invocation/checking helper used by registered suite
-tools/aap-kernel-coverage-v1.py	delegated	misc/compat/test-aap-exact-form-registry-v1.py	Invocation/checking helper used by registered suite
+tools/aap-kernel-coverage.py	delegated	misc/compat/test-aap-exact-form-registry.py	Invocation/checking helper used by registered suite
 tools/aap-linked-image-verify-v1.py	delegated	misc/compat/test-aap-linked-image-verify-v1.py	Invocation/checking helper used by registered suite
 tools/aap-linked-pc-profile-v1.py	delegated	misc/compat/test-aap-linked-pc-profile-v1.py	Invocation/checking helper used by registered suite
 tools/aap-profile-provenance-v1.py	delegated	misc/compat/test-aap-profile-provenance-v1.py	Invocation/checking helper used by registered suite
@@ -91,7 +90,7 @@ tools/check-aap-broad-coverage-v1.py	delegated	misc/compat/test-aap-broad-covera
 tools/check-kcc-rejection-v1.py	delegated	misc/compat/test-language-compat.sh	Invocation/checking helper used by registered suite
 tools/codegen_declared_oracles_v1.py	module-helper	tools/run-tests.py	Versioned assembly form, helper symbol and compiler target-macro oracle predicates imported by matrix runner
 tools/compare-aap-tick-cost-v1.py	delegated	misc/compat/test-aap-tick-comparison-v1.py	Invocation/checking helper used by registered suite
-tools/compare-pdp6-profiles-v1.py	delegated	misc/compat/test-pdp6-profile-comparison-v1.py	Invocation/checking helper used by registered suite
+tools/compare-pdp6-profiles.py	delegated	misc/compat/test-pdp6-profile-comparison.py	Invocation/checking helper used by registered suite
 tools/compiler_negative_policy_v1.py	module-helper	tools/run-tests.py	Imported Python module helper
 tools/compiler_stdlib_prefix.py	module-helper	tools/test-compiler-stdlib-prefix.py	Compiler stdlib-only guest prefix selection with exact archive provenance and restart checkpoint policy
 tools/derive-gcc-pdp6-packed-pair-v204.py	module-helper	tools/test-gcc-pdp6-packed-element-v204.py	Derived packed-pair regression source generator imported by the registered suite
@@ -113,7 +112,7 @@ tools/kcc_assembly_checks.py	module-helper	tools/run-tests.py	Imported Python mo
 tools/kcc_noopt_policy_v66g.py	module-helper	tools/kcc_assembly_checks.py	Mode-aware KCC lowering contract implementation
 tools/kcc_special_checks.py	module-helper	tools/run-tests.py	Imported Python module helper
 tools/pdp10-env.sh	delegated	misc/compat/test-aggregate-return-abi.sh	Invocation/checking helper used by registered suite
-tools/report-pdp6-opcodes-v1.py	delegated	misc/compat/test-pdp6-opcode-report-v1.py	Invocation/checking helper used by registered suite
+tools/report-pdp6-opcodes-v1.py	delegated	misc/compat/test-pdp6-opcode-report.py	Invocation/checking helper used by registered suite
 tools/run-misc-suites.py	entrypoint		Authoritative test or specialized suite dispatcher invoked by shell entry point
 tools/run-special-tests.py	module-helper	tools/test-run-special-tests.py	Explicit special runner module imported by bounded dispatch test; CLI wrapper invokes it separately
 tools/run-tests.py	entrypoint		Authoritative test or specialized suite dispatcher invoked by shell entry point
@@ -132,3 +131,7 @@ tools/test_dobj3_helpers_v65f.py	module-helper	tools/test-dobj3-native-v65f.py	I
 refs/asm-minimal/range-driver.py	delegated	tools/test-asm-minimal.py	Generate existing 75-case assembly calibration driver
 tools/test-gcc-pdp6-signed-storehi-length-v680.py	delegated	tools/test-native-storehi.py	Current named-pattern length and complete case-extent checks
 tools/test-gcc-pdp6-signed-storehi-exec-v681.py	module-helper	tools/test-native-storehi.py	Original StoreHI register memory stack and negative-control oracle
+tools/p10perf_ks10_testlib.py	module-helper	tools/test-p10perf-ks10-cache.py	Shared Icarus workspace, compilation and execution used by twelve KS10 module regressions
+tools/p10perf_js_testlib.py	module-helper	tools/test-p10perf-ka10-core.py	Shared JS batch setup and validated profile reading for KA10/KI10 and native-form tests
+misc/compat/aap-direct-testlib.sh	delegated	misc/compat/test-aap-pulse-cancel.sh	Shared private direct APR build used by four hardware fixture roots
+tools/aap_batch_testlib.py	module-helper	misc/compat/test-aap-batch-basic-addressing.py	Shared direct APR execution and original timing/semantic oracles for 34 batch groups and repeatability test

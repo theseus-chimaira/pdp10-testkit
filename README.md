@@ -60,9 +60,9 @@ Source-located diagnostic assertions are special tests rather than
 matrix cells.
 
 ```sh
-./run-misc-tests.sh run-id test-diagnostic-oracles-v1
+./run-misc-tests.sh run-id test-diagnostic-oracles
 ./run-misc-tests.sh list-manual
-./run-misc-tests.sh run-id p10run-backends-v1 --manual
+./run-misc-tests.sh run-id p10run-backends --manual
 ./run-misc-tests.sh das-fast
 ./run-misc-tests.sh pdp10-tools
 ```
@@ -80,15 +80,68 @@ Manual roots require explicit selection or the manual dispatcher.
 `./run-special-tests.sh run ID` executes one; `run-all` executes
 all eligible manual roots only when the reviewed manual-root contract
 matches the registry. The current contract is stale (52 reviewed rows,
-1014 manual registrations); aggregate dispatch is refused pending review.
+1005 manual registrations); aggregate dispatch is refused pending review.
 Use explicit selection for an individually reviewed root with its required
 matched compiler/runtime prefix and documented prerequisites. `run-misc-tests.sh verify` runs
 the enabled verify, compatibility and validation groups, not just
 static inventory checks.
 
+The canonical manual P10PERF tests include `p10perf-source`,
+`p10perf-dskfa`, `p10perf-ks10-seq`, `p10perf-ks10-rtl`,
+`p10perf-dskfa-rtl`, `p10perf-dskfa-rtl-paged` and
+`p10perf-dskfa-report`. The source and DEC replay tests can run
+synthetic checks without external source data; full original-listing
+and RTL checks require local source/ROM/extraction inputs as described
+by --help and pdp10-doc/TOOLCHAIN/P10PERF-KS10-DSKFA.MD.
+Use the canonical extraction and system Verilator/Icarus. The unpaged
+T-clock test is independent of the current paged MOS/refresh model. The
+model-specific KS10 module tests share `tools/p10perf_ks10_testlib.py`.
+The paged-adapter test requires `--write-test bus` or `--write-test local`
+with the corresponding prepared RTL. Translation and MOS paging are
+separate fixtures. See P10PERF-KS10-CACHE-AND-MEMORY.MD in pdp10-doc.
+
 Optional source overrides: `KCC_REPO`, `DAS_ROOT`,
 `DAIMOS_TESTKIT_REPO` and `PDP10_TOOLS_REPO`.
 The last defaults to `../daimos-tools`.
+
+The host registry, runner-accounting, codegen-oracle and KCC diagnostic
+capture/rejection tests have canonical unversioned IDs. The independent
+`pdp10-tools` suite builds a clean committed source snapshot once and
+passes all eight current tool cases. CSIX belongs to DAIMOS: `run-id
+csix-host` builds the host converter from that repository and executes
+the original independent round-trip and refusal fixture. The source
+located diagnostic test (`run-id test-diagnostic-oracles`) passes five
+real compiler probes; the three historical originals are restored under
+refs/gcc-diagnostics with their existing SHA256 identities.
+
+UTF-9 host conversion and PDP-6 runtime coverage are optional external
+implementation tests, not in-tree tool-build requirements. They are
+retained as explicit manual roots; no compiler or converter assertion
+is removed. Supply the actual external executable/source paths:
+
+| Manual root | Required environment variables |
+| --- | --- |
+| utf9-file | UTF9_FILE |
+| utf9-s6rec | UTF9_FILE, UTF9_S6REC, CSIX |
+| s6rec-utf9 | UTF9_S6REC, S6REC_UTF9, UTF9_FILE |
+| utf9-pdp6-runtime | UTF9_CODEC_SOURCE (codec source with header) |
+
+Use `./run-misc-tests.sh run-id ID --manual`. Missing prerequisites
+fail explicitly. No implementation execution or release qualification
+of these four roots is claimed. They have not been added to the
+reviewed aggregate manual-root contract.
+
+The canonical direct AAP hardware roots (pulse-cancel, carry-timing,
+memory-latency, dectape-motion, instruction-reference, apr-device-layout)
+pass with current source. The direct instruction reference executes 364
+probes. The 34 canonical AAP instruction batch roots execute 2900
+independent cases via a shared test-only direct APR pulse observer and
+the existing native batch loader. All 2900 pass both the original and
+consolidated oracles on the same measured traces. The separate
+instrumentation root passes 20 cases / 60 executions; the static
+coverage inventory retains the same 177 family labels. The removed
+production console tracing is not restored. See pdp10-doc
+TOOLCHAIN/P10PERF-PDP6-INSTRUCTION-REFERENCE.MD.
 
 ## Inventory and preflight
 
@@ -103,11 +156,11 @@ python3 tools/test-testkit-boundary.py --require-cross
 Current audit status (2026-12-15): inventory PASS (0 unowned test
 sources; 146 companion sources), script ownership FAIL (102 scripts reported both without a
 registered root and unconnected), raw p10run ownership PASS (85
-classified), cross-repository boundary FAIL (5 native KCC files).
-Registered fixture integrity PASS (1655 scripts, 2739 C-source
+classified), cross-repository boundary PASS (zero problems).
+Registered fixture integrity PASS (1645 scripts, 2739 C-source
 entries, 375 quoted includes). The canonical boundary audit preserves original transfer hashes.
-Review the remaining historical native KCC scripts individually rather
-than registering or dropping tests merely to pass.
+The final native DLINK checkpoint replay was replaced by the current
+DAIMOS guest capacity test, preserving its original inputs and assertions.
 These are static results, not compiler or guest execution. See TODO.md.
 The registered manual native-pointer-wrap and native-frame-address suites
 reuse the existing typed-wrap oracle and guest harness; see TODO.md for

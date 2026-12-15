@@ -136,8 +136,30 @@ static int check_purity_flags(void)
     FILE *f;
     int rc;
 
+    /* Absolute addresses 0..017 select ACs, not image TEXT. A local
+       RH18 relocation identifies an actual write to the first TEXT word. */
     make_plain(&o, 0202UL << 9);
-    if (o.text == NULL || save_object("tests/impure-write.dobj", &o) != 0) {
+    if (o.text == NULL || save_object("tests/ac-write.dobj", &o) != 0) {
+        dobj_free(&o);
+        return -1;
+    }
+    dobj_free(&o);
+    rc = system("./dlink --pure -o tests/ac-write.dxr tests/ac-write.dobj");
+    if (rc != 0)
+        return -1;
+    remove("tests/ac-write.dobj");
+    remove("tests/ac-write.dxr");
+
+    make_plain(&o, 0202UL << 9);
+    o.reloc_count = 1UL;
+    o.relocs = (struct dobj_reloc *)calloc(1U, sizeof(*o.relocs));
+    if (o.relocs != NULL) {
+        o.relocs[0].loc_sec = DOBJ_SEC_TEXT;
+        o.relocs[0].type = DOBJ_RELOC_LOCAL_RH18;
+        o.relocs[0].target_sec = DOBJ_SEC_TEXT;
+    }
+    if (o.text == NULL || o.relocs == NULL ||
+        save_object("tests/impure-write.dobj", &o) != 0) {
         dobj_free(&o);
         return -1;
     }
@@ -261,7 +283,7 @@ static int check_dxr(const char *name)
         w.rh != 0UL) goto bad;
     if (dobj_read_word(f, &w) != 0 || w.lh != 4UL || w.rh != 0UL) goto bad;
     if (dobj_read_word(f, &w) != 0 || w.lh != 4UL ||
-        w.rh != 0647022UL) goto bad;
+        w.rh != 02000UL) goto bad;
     for (i = 0; i < 4; i++) if (dobj_read_word(f, &image[i]) != 0) goto bad;
     if (dobj_read_word(f, &map) != 0) goto bad;
     fclose(f);
@@ -324,7 +346,15 @@ static int check_mres_output(void)
     fprintf(mf, "__fixed                          000060\n");
     if (fclose(mf) != 0)
         return -1;
+    /* MRES has a two-bit relocation map; relocatable DXR cannot
+       represent LH18. A simultaneous DXR request must be refused. */
     rc = system("./dlink -o tests/mres.dxr -M tests/mres.map "
+                "-A tests/mres-abs.map -R tests/mres-package.dobj "
+                "-N mres_package -X mres_entry tests/mres-input.dobj "
+                ">/dev/null 2>&1");
+    if (rc == 0)
+        return -1;
+    rc = system("./dlink -M tests/mres.map "
                 "-A tests/mres-abs.map -R tests/mres-package.dobj "
                 "-N mres_package -X mres_entry tests/mres-input.dobj");
     if (rc != 0)

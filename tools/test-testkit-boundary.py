@@ -264,6 +264,7 @@ def audit(daimos):
             'tests/validation/native-dlink-symbols/overlay.s',
             'tests/validation/native-dlink-symbols/resident.s',
             'tests/validation/native-dlink-symbols/run.sh',
+            'tests/validation/native-dlink-symbols/kcpp-link-inputs.tar.gz',
             # Bounded host checks of OS staging and native build integration.
             'tests/validation/daimos-native-kcc-filename-limit.sh',
             'tests/validation/daimos-native-kcc-phase-graph.py',
@@ -274,6 +275,11 @@ def audit(daimos):
             'tests/validation/daimos-native-kcc-generation2-gate.sh',
             # Explicit selfhost root and shared checkpoint diagnostic helpers.
             'tests/validation/daimos-native-kcc-selfhost-full256.sh',
+            # Explicit native guest diagnostics; not automatic acceptance.
+            'tests/validation/daimos-native-kcc-ccpp-diagnostic.sh',
+            'tests/validation/daimos-native-kcc-ccpp-exit-trace.sh',
+            'tests/validation/daimos-native-kcc-kpt-fatal.sh',
+            'tests/validation/daimos-native-kcc-kpt-replay.sh',
             'tests/validation/daimos-native-kcc-resume-assignment.py',
             'tests/validation/daimos-native-kcc-resume-media.py',
             'tests/validation/daimos-native-kgen-cceval-replay.sh',

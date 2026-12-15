@@ -3,34 +3,111 @@
 ## Current inventory and ownership blockers (2026-12-15)
 
 The list-only runner selects 136834 SIMH and 243473 all-backend cells.
-There are 2739 compiler-matrix sources and 1428 special registrations
-(414 enabled, 1014 manual). Counts are selection, not execution.
+There are 2739 compiler-matrix sources and 1415 special registrations
+(410 enabled, 1005 manual). Counts are selection, not execution.
 
 Restore the existing ownership contracts before declaring a clean
 inventory. Fresh audit results: 0 unowned sources (inventory PASS), 102 unowned/
-unconnected scripts (204 diagnostics), and 5 cross-repository boundary issues
-(unregistered native KCC files). The manual-root contract also needs review:
-1014 manual registrations, 52 reviewed roots, 963 additions and one removed
+unconnected scripts (204 diagnostics). The cross-repository boundary
+audit now passes with zero problems. The manual-root contract still needs review:
+1005 manual registrations, 52 reviewed roots, 954 additions and one removed
 root; the common rows have identical order. Both dispatcher tests reject
 this mismatch. Do not blanket approve the historical campaign roots or
 weaken aggregate dispatch. The live prefix additionally lacks the canonical
 KCC freestanding libp10c.a; a matched private prefix reaches the contract
 check. See README.md for the canonical entry points.
+P10PERF: 51 manual registrations remain. The corrected DSKFA extraction
+and uniform finite-loop results are unchanged. Thirteen independent
+KS10 module/schedule tests use descriptive names; twelve share the
+Icarus build/execution library without changing their RTL benches.
+The bus/local paging variants share one explicit-model runner;
+translation and MOS paging retain their own regressions. All thirteen
+module/schedule tests pass before and after refactoring; all twelve
+SystemVerilog benches are byte-identical. Eleven fresh NICOND loops
+and the prefetch trace oracle pass. All 21 paging runs pass on freshly
+prepared matching RTL with system Verilator. Current ownership and
+boundary audits are unchanged. The last six KS10 roots (TIMEX interrupt/ITRCLK, trace comparison,
+write strobe, batch and diagnostic-class observer) are canonical.
+Both fresh timer summaries match historical results; the current
+batch and class observer were rebuilt and passed.
+One original 1000-ms MOVEI TIMEX/ITRCLK run was already qualified on
+the separate abort-admission model (see pdp10-doc TIMEX); all-case
+coverage and physical calibration are not established. Respect the
+operator's freeze on further KS10 calibration.
+
+KA10/KI10: 14 canonical roots (six KA10, five KI10, one combined
+native-forms, two reference). All 72 guests pass before/after; original
+assembly and assertion ASTs unchanged. Twelve clients share JS setup
+and report reading. Current staged source runner/analyzer and CPU roots;
+no live deployment. PDP-6 aggregate, calibration, arithmetic and stack, and KL10 class
+observer roots are now canonical and passed with newly built backends.
+The shared test-p10run-backends.py passed all 88 checks before and
+after its rename; its existing reviewed root migrated one-to-one.
+Remaining versioned P10PERF roots: coverage audit and both source
+inventories (GCC consumers require coordination).
+
+Host harness consolidation: eight enabled roots and the delegated
+compare-pdp6-profiles.py now use canonical names. All eight pass
+before/after and via run-id, including 17 KCC policy checks and 534
+codegen directives. Shared opcode reporter and compiler policy modules
+remain unchanged while GCC work uses them. The actual independent tools suite now passes 8/8 on a clean committed
+DAIMOS-tools snapshot; canonical roots, current P10OBJOPT names and
+shared prepare.sh. DOBJ oracle corrected for the current 1024-word DXR
+stack header, absolute AC0 versus relocated TEXT writes and MRES-only
+LH18 packaging. Both original negative intents are retained. CSIX host
+oracle builds directly from DAIMOS and passes. Install/uninstall
+preserves separately owned CSIX and removes obsolete p10super.
+Four UTF-9 host/runtime roots now require explicit external prerequisites
+and manual selection; all assertions retained. Missing prerequisite
+refusal verified, actual external implementation not available. No
+new manual-root review approval. Restored three missing diagnostic
+originals byte-for-byte from pre-retirement Git revision ec579100^;
+all four SHA256-pinned rows unchanged except the original paths.
+Canonical diagnostic suite passes five real compiler probes.
+Continue independent non-GCC families; shared GCC modules unchanged.
+
+
+AAP direct hardware roots: six unversioned entries, six C fixtures
+byte-identical, four share aap-direct-testlib.sh. Complete before/after
+output identical except the renamed APR layout PASS label. Direct
+instruction reference 364 probes and registry dispatch PASS. The
+separate batch regression failure is resolved: the 34 canonical
+roots retain all 2900 independently generated cases and use explicit
+C99, aap-batch-probe.c and aap_batch_testlib.py. The native batch
+loader and direct APR callback provide actual HALT, result words,
+PC sequence and IT0/ET0A milestones; the existing tick parser is
+unchanged. All old and new oracles pass on the same actual records,
+including identical interval totals. All 36 renamed registrations
+retain their enable flags/timeouts; the two additional roots are
+instrumentation (20 cases/60 executions PASS) and exact-form registry
+attribution (PASS). Static coverage labels unchanged at 177; both
+DAIMOS-testkit coverage consumers PASS with the canonical tool path.
+BLT overlap run-id PASS 100/100. Original 4087 lines become 1900
+including shared Python and C support (53.5% smaller). No restored
+production trace or weakened assertion. Remaining older individual
+console trace consumers require separate audit. No GCC source or
+concurrent OVLPACK changes.
+
 Resolved 16 relocated path mismatches, the exact RUN ABI rename in the
 transferred DAS fixture and four registered native DLINK inputs. Original
 transfer hashes and ownership rules are unchanged. Four checkpoint-only
-KCC resume scripts and eight older DLINK replay variants were retired;
-two native KCC host checks were registered after execution. Retain the
-final DLINK replay and its four capacity assertions until current-source
-qualification. Six further native checkpoint/superseded scripts were
+KCC resume scripts and all nine DLINK checkpoint replay variants were
+retired; two native KCC host checks were registered after execution.
+The current native DLINK test preserves all four capacity assertions
+and the exact KCPP comparison against canonical DXR. Six further native checkpoint/superseded scripts were
 retired; four canonical native transition/probe paths are owned by the
 explicit OS Make targets. Actual transition status is recorded in
 daimos-testkit/TODO.MD; no full native self-host result is claimed. Two selfhost runners and
 the paired KGEN replay/media helpers have been consolidated; the
 shared assignment-recovery helper and six callers use canonical paths.
 Both recovery modes passed host argument-vector/configuration
-comparison. Five remaining native diagnostics/replays still need
-review. No new guest qualification is claimed.
+comparison. Four additional native KCC diagnostics now use canonical
+paths and explicit OS Make targets. The native KPT error-handling
+test passed nine probes on a fresh isolated 256K PDP-6 guest, including
+the retained truncated-stream fixture and orderly HALT; D6FS CLEAN.
+The other three diagnostics were checked on the host only. The current
+native DLINK capacity test passed 14 guest probes and exact host/native
+artifact comparisons; no full native self-host result is claimed.
 Fixture integrity and raw-p10run ownership pass. The raw caller
 ledger correction is limited to the reviewed byte-identical CRT
 rename; all four GCC optimization profiles passed using the
