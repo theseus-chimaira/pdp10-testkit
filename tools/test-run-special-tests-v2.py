@@ -22,8 +22,38 @@ with (ROOT / "manifests/PDP10-MANUAL-ROOTS-20261201-v4.tsv").open(
         encoding="ascii", newline="") as stream:
     pinned = list(csv.DictReader(stream, delimiter="\t"))
 assert pinned and tuple(pinned[0]) == ("id", "group", "path")
+
+# Exercise the existing contract independently of current registry drift.
+# No real test command is launched by these controls.
+reviewed = [dict(row, enabled="manual", profile="host") for row in pinned]
+with patch.object(runner, "entries", return_value=reviewed), \
+        patch.object(runner.subprocess, "run") as launch:
+    launch.return_value.returncode = 0
+    assert runner.main(["run-all"]) == 0
+    assert [call.args[0][2] for call in launch.call_args_list] == [
+        row["id"] for row in reviewed]
+
+mutations = (
+    reviewed[:-1],
+    list(reversed(reviewed)),
+    [dict(reviewed[0], path="unreviewed.py")] + reviewed[1:],
+    reviewed + [dict(reviewed[0], id="unreviewed-test-root")],
+)
+for changed in mutations:
+    with patch.object(runner, "entries", return_value=changed), \
+            patch.object(runner.subprocess, "run") as launch:
+        try:
+            runner.main(["run-all"])
+        except SystemExit as exc:
+            assert "differs from reviewed contract" in str(exc), exc
+        else:
+            raise AssertionError("aggregate admitted an unreviewed manual root")
+        launch.assert_not_called()
+print("Reviewed manual-root dispatch: positive and four negative controls PASS")
+
 assert [(r["id"], r["group"], r["path"]) for r in manual] == [
-    (r["id"], r["group"], r["path"]) for r in pinned]
+    (r["id"], r["group"], r["path"]) for r in pinned], \
+    "manual-root set differs from reviewed contract"
 assert pinned
 assert len(native) == 0, len(native)
 assert len(selectable) == len(pinned), len(selectable)

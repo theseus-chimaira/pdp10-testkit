@@ -1,6 +1,6 @@
 /* Comparison baseline for the PDP-6 assembler search routines (C89).
  * Link this instead of the assembler, never alongside it. This is not
- * production libc and is not compiled into libp10c-v2.a.
+ * production libc and is not compiled into libp10c.a.
  */
 char *
 strstr(const char *text, const char *pattern)

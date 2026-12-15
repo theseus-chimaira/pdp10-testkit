@@ -24,7 +24,7 @@ compiler_prefix=$(
     P10TK_ADJBP_RUNTIME_OUT="$scratch" \
     PYTHONPATH="$root/tools${PYTHONPATH:+:$PYTHONPATH}" \
     python3 -c 'import os
-from compiler_stdlib_prefix_v1 import prepare_script_prefix
+from compiler_stdlib_prefix import prepare_script_prefix
 print(prepare_script_prefix(os.environ["P10TK_ADJBP_RUNTIME_OUT"],
                             os.environ["PDP10_PREFIX"], "kcc"))'
 )

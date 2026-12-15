@@ -8,7 +8,7 @@ from pathlib import Path
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tool", type=Path, default=Path.home() /
-                        "git/daimos-tools/p10perf-ks10-trace-compare-v1.py")
+                        "git/daimos-tools/p10perf-ks10-trace-compare.py")
     parser.add_argument("--v117", type=Path, required=True)
     parser.add_argument("--crom", type=Path, required=True)
     parser.add_argument("--drom", type=Path, required=True)

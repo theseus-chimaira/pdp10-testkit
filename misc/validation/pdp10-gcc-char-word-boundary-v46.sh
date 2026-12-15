@@ -16,7 +16,7 @@ compiler_prefix=$(
         P10TK_CHAR_RUNTIME_OUT="$work" \
         PYTHONPATH="$root/tools${PYTHONPATH:+:$PYTHONPATH}" \
         python3 -c 'import os
-from compiler_stdlib_prefix_v1 import prepare_script_prefix
+from compiler_stdlib_prefix import prepare_script_prefix
 print(prepare_script_prefix(os.environ["P10TK_CHAR_RUNTIME_OUT"],
                             os.environ["PDP10_PREFIX"], "gcc"))'
 )
@@ -37,7 +37,7 @@ for optimize in 0 1 2 s; do
             --workdir "$work/run-$optimize" \
             --name "pdp10-gcc-char-word-boundary-v46-O$optimize" \
             --expect __test_exit=0 \
-            "$self/daimos-test-crt0-v1.s" \
+            "$self/daimos-test-crt0.s" \
             "$self/pdp10-gcc-char-word-boundary-helper-v45.s" \
             "$work/main.s" >/dev/null
         printf 'pdp10-gcc-char-word-boundary-v46: PASS -O%s\n' "$optimize"

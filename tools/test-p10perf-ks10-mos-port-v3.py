@@ -12,7 +12,7 @@ module tb;
   reg clk=0, reset=0, abort_cycle=0;
   reg request=0, write_cycle=0, write_ready=0, corrected=0, backing_ack=1;
   wire backing_request, ack, grant, busy, command, release_cycle;
-  p10perf_ks10_mos_port_v3 dut(.*);
+  p10perf_ks10_mos_port_waveform dut(.*);
   integer n=0, grants=0, responses=0, checks=0, t;
   task tick;
     begin
@@ -92,7 +92,7 @@ endmodule
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--module", type=Path, default=Path.home() /
-                        "git/daimos-tools/rtl-v1/p10perf-ks10-mos-port-v3.sv")
+                        "git/daimos-tools/rtl/p10perf-ks10-mos-port-waveform.sv")
     parser.add_argument("--iverilog", default="iverilog")
     parser.add_argument("--vvp", default="vvp")
     parser.add_argument("--ivl-lib", type=Path)

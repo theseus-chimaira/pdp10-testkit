@@ -23,7 +23,7 @@ module tb;
   wire cache_accept, memory_complete, cache_fill, pending, complete, rejected;
   wire [21:0] memory_address;
   wire [35:0] memory_write_data, result;
-  p10perf_ks10_memory_v1 dut(.*);
+  p10perf_ks10_memory_bus_test dut(.*);
   integer reads=0, writes=0, hits=0, fills=0, checks=0;
   reg [35:0] storage[0:4095];
   task tick;
@@ -161,7 +161,7 @@ endmodule
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rtl", type=Path, default=Path.home() /
-                        "git/daimos-tools/rtl-v1")
+                        "git/daimos-tools/rtl")
     parser.add_argument("--iverilog", default="iverilog")
     parser.add_argument("--vvp", default="vvp")
     parser.add_argument("--ivl-lib", type=Path)
@@ -175,8 +175,9 @@ def main():
         tb.write_text(BENCH,encoding="ascii")
         exe=d/"tb-v1.vvp"
         lib=["-B",str(args.ivl_lib)] if args.ivl_lib else []
-        modules=[args.rtl/("p10perf-ks10-"+kind+"-v1.sv")
-                 for kind in ("cache","transfer","memory")]
+        modules=[args.rtl/name for name in (
+            "p10perf-ks10-cache.sv", "p10perf-ks10-transfer-bus-test.sv",
+            "p10perf-ks10-memory-bus-test.sv")]
         subprocess.run([args.iverilog,*lib,"-g2012","-Wall","-s","tb",
                         "-o",str(exe),*map(str,modules),str(tb)],check=True)
         lib=["-M",str(args.ivl_lib)] if args.ivl_lib else []

@@ -30,7 +30,7 @@ def main():
     spec = importlib.util.spec_from_file_location("rtl", base_path)
     base = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(base)
-    tool_path = Path(os.environ["PDP10_PREFIX"])/"bin/p10perf-dskfa-v2"
+    tool_path = Path(os.environ["PDP10_PREFIX"])/"bin/p10perf-dskfa"
     from importlib.machinery import SourceFileLoader
     spec = importlib.util.spec_from_loader("dskfa", SourceFileLoader("dskfa", str(tool_path)))
     tool = importlib.util.module_from_spec(spec)

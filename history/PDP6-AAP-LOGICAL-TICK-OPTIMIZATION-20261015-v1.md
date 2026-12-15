@@ -636,7 +636,7 @@ The installed SIMH PDP-6 exposes all 512 dispatched opcode counters via
 using a disposable-media copy of DAIMOS's generated boot configuration
 returned a complete counter array, but only three distinct opcodes were
 active. This is *not* proof of KCORE/MRES execution. The checked-in
-`../daimos-testkit/tools/check-pdp6-linked-profile-v1.py` refuses such inadequate profiles,
+`../daimos-testkit/tools/check-pdp6-linked-profile.py` refuses such inadequate profiles,
 and the parser regression confirms that an incomplete or three-opcode
 bootstrap log cannot satisfy the gate. Counter diversity alone also is
 not sufficient: execution addresses must be correlated with actual linked
@@ -667,7 +667,7 @@ never treat temporary files as permanent evidence. The instrumented
 run used the installed SIMH PDP-6 build; its counted dispatches are not
 AAP logical ticks or calibrated microseconds.
 
-`../daimos-testkit/tools/check-pdp6-kernel-boot-profile-v1.py` authenticates the linked
+`../daimos-testkit/tools/check-pdp6-kernel-boot-profile.py` authenticates the linked
 kernel/module boot milestone plus bounded stop and complete 512 counter
 array. It intentionally reports **boot-stage coverage**, not full KCORE
 and MRES runtime hotpath coverage, and is tested against missing
@@ -686,7 +686,7 @@ reaching `INIT V1`. It is NOT accepted by the bounded boot-stage validator
 and must not be used as evidence of sustained MRES/KCORE runtime coverage.
 The stop reason requires further kernel/loader investigation.
 
-`../daimos-testkit/tools/pdp6-fresh-media-profile-v1.py` now constructs versioned isolated
+`../daimos-testkit/tools/pdp6-fresh-media-profile.py` now constructs versioned isolated
 media copies retaining disk/drum subdirectories, refuses to reuse outputs,
 sets the bootstrap PC explicitly to 020, disables optional GUI/network
 listeners, and records hashes of all media copies in a manifest. The
@@ -707,7 +707,7 @@ normal post-boot execution. The earlier successfully interactive boot
 log demonstrates the broader system can progress beyond that point,
 but this investigation does not yet establish why the copied image fails.
 
-`check-pdp6-boot-failure-v1.py` and its regression fail closed for
+`check-pdp6-boot-failure.py` and its regression fail closed for
 missing/mismatched boot, ?RT, HALT, and final PC records, and correctly
 identify the actual `?RT` stop at `071470`. The full linked-kernel
 hotpath gate remains incomplete pending a reproducible successful root
@@ -724,7 +724,7 @@ this checker result alone does **not** explain why KINIT printed `?RT`.
 The prior interactive SIMH boot log reached `INIT V1`, but it was recorded
 on a different occasion; do not assume its media contents were identical.
 
-`../daimos-testkit/tools/check-pdp6-root-media-v1.py` independently verifies all expected
+`../daimos-testkit/tools/check-pdp6-root-media.py` independently verifies all expected
 member image hashes and optionally records each read-only `d6fsck` result.
 Its regression rejects divergent or missing members and invalid counts.
 No original DAIMOS disk image has been changed for this investigation.
@@ -746,7 +746,7 @@ does not yet isolate which validation step or rollback prevented the
 mount from succeeding. No kernel change is justified by these facts
 alone.
 
-`check-pdp6-root-snapshot-v1.py` reads the actual symbol addresses from
+`check-pdp6-root-snapshot.py` reads the actual symbol addresses from
 the linked map, requires a fatal ?RT/HALT and a complete unambiguous
 memory snapshot, and fails closed on missing addresses, absent reader,
 invalid handoff or a mounted namespace. Its regression covers these
@@ -764,7 +764,7 @@ A provisional SIMH breakpoint at `vfs_mount` (005466) did not fire,
 but breakpoint delivery/coverage has not been independently validated;
 therefore do **not** conclude the function was never called.
 
-The linked-map-aware `check-pdp6-root-snapshot-v1.py` now additionally
+The linked-map-aware `check-pdp6-root-snapshot.py` now additionally
 rejects nonempty VFS mount table slots and its regression includes that
 negative case. The precise upstream D6FS validation or rollback site
 remains unresolved. No kernel behavior has been altered.
@@ -924,7 +924,7 @@ measurements remain suspended while TSFS root is broken; gate is 16/19.
 Scope expanded beyond kernel-only assembly to every `*.s`/`*.S` under
 `system/` and `userland/`. `build/` is counted separately because it includes
 generated compiler/assembler output and duplicate snapshots; it must not
-inflate maintained-source coverage. `aap-daimos-asm-coverage-v1.py` reports
+inflate maintained-source coverage. `aap-daimos-asm-coverage.py` reports
 known mnemonic references, AAP fixture-label matches, and unknown leading
 tokens requiring macro/instruction classification. Current source snapshot:
 82 system assembler files (17,463 recognized mnemonic references; 17,004
@@ -1365,7 +1365,7 @@ merely coincident trace addresses. KINIT executes `kcore_load`, `mres_init`,
 `mres_install`, and `module_run_minits` before low-core KCORE and dynamically
 installed MRES instructions execute.
 
-`../daimos-testkit/tools/aap-linked-runtime-profile-v2.py` independently parses actual
+`../daimos-testkit/tools/aap-linked-runtime-profile.py` independently parses actual
 AAP IT0/ET0A records, using ET0A for opcode decoding, the matching
 `kinit.map` KCORE boundary and the linked-image readback checks. One
 representative run reports 84,087 KINIT/other starts, 640 KCORE starts

@@ -77,7 +77,7 @@ no console backend. GCC's *separate* optional
 `libp10stdio-daimos-v1.a` does implement `puts` with the real
 DAIMOS WRITECHAR veneer; this functionality was validated in a
 booted DAIMOS guest on 2026-11-23 (see pdp10-doc
-`TOOLCHAIN/GCC-DAIMOS-CONSOLE-ARGV-GUEST-20261123-V1822.MD`).
+`TOOLCHAIN/GCC-DAIMOS-CONSOLE.MD#guest-and-abi`).
 The current bare-machine upstream semantic test runner must not
 silently link the OS-specific provider. For KCC, a proper KCC ABI
 console provider also requires concrete ownership/validation.

@@ -5,7 +5,7 @@
 __p10rt_heap_init_v59x:
         move 1,[POINT 9,__p10rt_heap_v59x,8]
         movei 2,040000
-        jrst p10heap_init_v1
+        jrst p10heap_init
 .bss
 __p10rt_heap_v59x:
         .block 010000

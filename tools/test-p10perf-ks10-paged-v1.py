@@ -20,7 +20,7 @@ def main():
     parser.add_argument("--verilator-root", type=Path)
     parser.add_argument("--evidence", type=Path)
     parser.add_argument("--analyzer", type=Path, default=Path(os.environ["PDP10_PREFIX"]) /
-                        "bin/p10perf-ks10-seq-v2")
+                        "bin/p10perf-ks10-seq")
     args = parser.parse_args()
     p = Path(__file__).with_name("test-p10perf-ks10-rtl-v2.py")
     spec = importlib.util.spec_from_file_location("ksrtl", p)

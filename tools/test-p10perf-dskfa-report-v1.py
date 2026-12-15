@@ -16,10 +16,10 @@ import tempfile
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tool", type=Path, default=Path.home() /
-                        "git/daimos-tools/p10perf-dskfa-report-v1.py")
+                        "git/daimos-tools/p10perf-dskfa-report.py")
     parser.add_argument("--extraction", type=Path, required=True)
     parser.add_argument("--reference", type=Path, default=Path.home() /
-                        "git/daimos-tools/p10perf-reference-v1/ks10-v1.tsv")
+                        "git/daimos-tools/p10perf-reference/ks10.tsv")
     parser.add_argument("--checkpoint", type=Path, required=True)
     args = parser.parse_args()
     spec = importlib.util.spec_from_file_location("report", args.tool)

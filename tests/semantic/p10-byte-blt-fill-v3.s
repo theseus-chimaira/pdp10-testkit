@@ -5,7 +5,7 @@ main:
  move 1,ptr6
  move 2,value6
  movei 3,142
- pushj 17,p10bfill_v2
+ pushj 17,p10bfill
  movei 4,dst6
  movei 5,expected6
  movei 6,21
@@ -19,7 +19,7 @@ check6:
  move 1,ptr9
  move 2,value9
  movei 3,102
- pushj 17,p10bfill_v2
+ pushj 17,p10bfill
  movei 4,dst9
  movei 5,expected9
  movei 6,21
@@ -33,7 +33,7 @@ check9:
  move 1,ptr18
  move 2,value18
  movei 3,41
- pushj 17,p10bfill_v2
+ pushj 17,p10bfill
  movei 4,dst18
  movei 5,expected18
  movei 6,21
@@ -47,7 +47,7 @@ check18:
  move 1,ptr36
  move 2,value36
  movei 3,20
- pushj 17,p10bfill_v2
+ pushj 17,p10bfill
  movei 4,dst36
  movei 5,expected36
  movei 6,20

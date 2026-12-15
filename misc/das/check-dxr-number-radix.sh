@@ -2,11 +2,11 @@
 set -eu
 root=${1:-.}
 assembler=${2:-$root/das}
-# The GCC compatibility alias uses the historical -b/-a/-o interface;
-# standalone DAS uses -B/-A/-O. Test the same octal oracle through both.
+# The GCC compatibility alias uses the historical -a/-o interface;
+# standalone DAS uses -A/-O. Test the same octal oracle through both.
 case ${assembler##*/} in
-    pdp10-dec-none-as) set -- -b -a -o ;;
-    *) set -- -B -A -O ;;
+    pdp10-dec-none-as) set -- -a -o ;;
+    *) set -- -A -O ;;
 esac
 TMPDIR=${TMPDIR:?set TMPDIR to a writable temporary directory}
 tmp=$TMPDIR/das-radix.$$

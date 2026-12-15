@@ -12,8 +12,8 @@ work=$(mktemp -d "$tmpbase/p10tk-byte-widths-v2.XXXXXXXX")
 trap 'rm -rf "$work"' EXIT HUP INT TERM
 
 library=${KCC_FREESTANDING_DIR:-$PDP10_PREFIX/lib/kcc/freestanding}
-if [ ! -f "$library/p10bytes-v2.s" ]; then
-    echo "missing installed packed-byte primitives: $library/p10bytes-v2.s" >&2
+if [ ! -f "$library/p10bytes.s" ]; then
+    echo "missing installed packed-byte primitives: $library/p10bytes.s" >&2
     exit 2
 fi
 
@@ -23,4 +23,4 @@ fi
     --expect __test_exit=0 \
     "$root/support/crt0-upstream-v1.s" \
     "$root/tests/semantic/p10-byte-pointer-widths-v2.s" \
-    "$library/p10bytes-v2.s"
+    "$library/p10bytes.s"

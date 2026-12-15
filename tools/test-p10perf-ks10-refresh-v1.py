@@ -12,7 +12,7 @@ module tb;
   reg clk=0, reset=0, array_idle=1;
   wire pending, active, done, error;
   wire [6:0] row;
-  p10perf_ks10_refresh_v1 dut(.*);
+  p10perf_ks10_refresh dut(.*);
   integer n=0, checks=0, k;
   task tick;
     begin #5; clk=1; #5; clk=0; #1; n=n+1; end
@@ -56,7 +56,7 @@ endmodule
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--module", type=Path, default=Path.home() /
-                        "git/daimos-tools/rtl-v1/p10perf-ks10-refresh-v1.sv")
+                        "git/daimos-tools/rtl/p10perf-ks10-refresh.sv")
     parser.add_argument("--iverilog", default="iverilog")
     parser.add_argument("--vvp", default="vvp")
     parser.add_argument("--ivl-lib", type=Path)

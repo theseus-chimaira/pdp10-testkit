@@ -3,7 +3,7 @@
  */
 #include <stddef.h>
 #include <stdlib.h>
-#include <p10heap-arena-v1.h>
+#include <p10heap-arena.h>
 static union {
     long double alignment;
     unsigned char bytes[256];
@@ -15,7 +15,7 @@ int main(void)
     size_t i;
     fail_id = 1;
     if (malloc(4) || calloc(1, 4) || realloc(0, 4)) return 1;
-    p10heap_init_v1(arena.bytes, sizeof(arena.bytes));
+    p10heap_init(arena.bytes, sizeof(arena.bytes));
     fail_id = 2;
     a = (unsigned char *)malloc(24);
     b = (unsigned char *)malloc(24);
@@ -42,7 +42,7 @@ int main(void)
     fail_id = 6;
     a = (unsigned char *)malloc(16);
     if (!a || realloc(a, 0) || !malloc(248)) return 6;
-    p10heap_init_v1(0, 0);
+    p10heap_init(0, 0);
     if (malloc(1)) return 6;
     fail_id = 0;
     return 0;

@@ -24,7 +24,16 @@ V = runpy.run_path(str(ROOT/'tools/test-gcc-pdp6-packed-volatile-pair-v196a.py')
 C,O,sha,require,L,guest = (V[k] for k in ('C','O','sha','require','L','guest'))
 
 
-def observer(w):
+def observer(w, canonical=False):
+    """Build the existing pulse observer for the selected source identity.
+
+    Historical manifests keep their original names and identity checks.
+    Current replay selects the canonical source names explicitly.
+    """
+    suffix = '' if canonical else '-v1'
+    core_name = 'apr-batch-core' + suffix + '.c'
+    adapter_name = 'pdp6-aap-batch' + suffix + '.c'
+    header_name = 'p10run-batch' + suffix + '.h'
     repo=ROOT.parent
     source=repo/'pdp6'
     tools=repo/'daimos-tools'
@@ -37,8 +46,8 @@ def observer(w):
     anchor='\tapr->c = apr->n;\n\ttracestate(apr);'
     require(core.count(anchor)==1,'state commit')
     core=core.replace(anchor,'batch_done:\n'+anchor)
-    (w/'apr-batch-core-v1.c').write_text(core,encoding='ascii')
-    adapter=(tools/'pdp6-aap-batch-v1.c').read_text()
+    (w/core_name).write_text(core,encoding='ascii')
+    adapter=(tools/adapter_name).read_text()
     # Read only the request signals and relocated word address.
     # No timing or memory changes; marker and object ranges are explicit.
     anchor='    if (perf)\n        perf_pulse(apr, p);'
@@ -63,13 +72,13 @@ def observer(w):
     watch_marker = strtoul(getenv("WATCH202_M"), NULL, 8);
 '''+anchor)
     a=w/'batch-watch-v202.c';a.write_text(adapter,encoding='ascii')
-    inputs=[source/'emu/apr.c',tools/'pdp6-aap-batch-v1.c',tools/'p10run-batch-v1.h',
+    inputs=[source/'emu/apr.c',tools/adapter_name,tools/header_name,
             source/'emu/mem.c',source/'emu/threading.c',source/'tools/pdp6common.c']
     inputs+=sorted((source/'emu').glob('*.h'))
     inputs+=sorted((source/'tools').glob('*.h'))
     hashes={str(p.relative_to(repo)):sha(p) for p in inputs}
     model=hashlib.sha256()
-    for p in [w/'apr-batch-core-v1.c',a,*inputs]:
+    for p in [w/core_name,a,*inputs]:
         model.update(p.read_bytes())
     model_id=model.hexdigest()
     exe=w/'pdp6-aap-watch-v202'
@@ -81,7 +90,7 @@ def observer(w):
             str(source/'emu/mem.c'),str(source/'emu/threading.c'),
             str(source/'tools/pdp6common.c'),'-Wl,--gc-sections','-lpthread','-lm','-o',str(exe)]
     L['run'](cmd,w/'observer-build.log',dict(os.environ))
-    return exe,dict(input_sha256=hashes,generated_cpu_sha256=sha(w/'apr-batch-core-v1.c'),
+    return exe,dict(input_sha256=hashes,generated_cpu_sha256=sha(w/core_name),
                     adapter_sha256=sha(a),model_id=model_id,observer_sha256=sha(exe))
 
 

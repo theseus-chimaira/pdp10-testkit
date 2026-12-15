@@ -46,7 +46,7 @@ def compile_case(prefix, folder, name, variant, compiler, opt):
     sources = [str(ROOT / "support/crt0-upstream-v1.s"), str(output)]
     if variant == "asm":
         sources.append(str(prefix / ("lib/kcc/freestanding/"
-                                     "kcc-libc-%s-v1.s" % name)))
+                                     "kcc-libc-%s.s" % name)))
     else:
         reference = work / "reference.s"
         call(cc + ["-o", str(reference), str(refsource)])

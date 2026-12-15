@@ -14,12 +14,12 @@ cpp_src=$(sed -n "s/^cpp_src='\(.*\)'/\1/p" "$here/kcc-phase-byte-identity-20261
 parse_src=$(sed -n "s/^kparse_src='\(.*\)'/\1/p" "$here/kcc-phase-byte-identity-20261006.sh")
 (
     cd "$root"
-    "$HOSTCC" -std=c99 -funsigned-char -O2 -DHOST_DAIMOS=1 -DHOST_UNIX=0 -DTEST_CPP -DKCC_PHASE_CPP=1 -DKCC_NATIVE_MERGED_V64J=1 $cpp_src "$here/host-parse-launch-v67f.c" -o "$work/frontend"
+    "$HOSTCC" -std=c99 -funsigned-char -O2 -DHOST_DAIMOS=1 -DHOST_UNIX=0 -DTEST_CPP -DKCC_PHASE_CPP=1 -DKCC_NATIVE_MERGED=1 $cpp_src "$here/host-parse-launch-v67f.c" -o "$work/frontend"
 ) &
 a=$!
 (
     cd "$root"
-    "$HOSTCC" -std=c99 -funsigned-char -O2 -DHOST_DAIMOS=1 -DHOST_UNIX=0 -DKCC_PHASE_PARSE=1 -DKCC_PARSE_WORKER_V67F=1 $parse_src "$here/host-parse-launch-v67f.c" -o "$work/worker"
+    "$HOSTCC" -std=c99 -funsigned-char -O2 -DHOST_DAIMOS=1 -DHOST_UNIX=0 -DKCC_PHASE_PARSE=1 -DKCC_PARSE_WORKER=1 $parse_src "$here/host-parse-launch-v67f.c" -o "$work/worker"
 ) &
 b=$!
 (

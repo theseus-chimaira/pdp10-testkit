@@ -22,7 +22,7 @@ static void ret(int words)
 {
 #if KPCODE_VERSION >= 26
     if (words) {
-        codereturn_v65q(words);
+        codereturn(words);
         return;
     }
 #endif

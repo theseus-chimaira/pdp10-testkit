@@ -14,7 +14,7 @@ module tb;
   wire pending;
   reg expected;
   integer i,j,count=0;
-  p10perf_ks10_memcycle_v1 dut(
+  p10perf_ks10_memcycle dut(
       .clk(clk), .reset(reset), .enable(enable), .start_cycle(start_cycle),
       .wait_cycle(wait_cycle), .abort_cycle(abort_cycle), .pending(pending));
   task clock_once;
@@ -85,7 +85,7 @@ def check_evidence(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--module", type=Path, default=Path.home() /
-                        "git/daimos-tools/rtl-v1/p10perf-ks10-memcycle-v1.sv")
+                        "git/daimos-tools/rtl/p10perf-ks10-memcycle.sv")
     parser.add_argument("--iverilog", default="iverilog")
     parser.add_argument("--vvp", default="vvp")
     parser.add_argument("--ivl-lib", type=Path)

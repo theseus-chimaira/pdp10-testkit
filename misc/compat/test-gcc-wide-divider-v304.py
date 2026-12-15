@@ -9,7 +9,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
-from compiler_stdlib_prefix_v1 import prepare_script_prefix
+from compiler_stdlib_prefix import prepare_script_prefix
 B = 1 << 35
 LIMIT = 1 << 71
 MASK = (1 << 36) - 1

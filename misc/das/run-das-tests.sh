@@ -93,10 +93,10 @@ rm -f "$OUT19.labels"
 "$DAS_BIN" -O "$OUT8" "$TEST_ROOT/dxr-pseudo-more.s"
 "$TEST_ROOT/dxr-pseudo-more-check.py" "$OUT8"
 "$DXRCHECK_BIN" -q "$OUT8"
-"$DAS_BIN" -B -O "$OUT9" "$TEST_ROOT/dxr-strict-base.s"
+"$DAS_BIN" -O "$OUT9" "$TEST_ROOT/dxr-strict-base.s"
 "$TEST_ROOT/dxr-check.py" "$OUT9" 4 0 0 0,1
 "$DXRCHECK_BIN" -q "$OUT9"
-"$DAS_BIN" -B -O "$OUT12" "$TEST_ROOT/dxr-strict-base-byte.s"
+"$DAS_BIN" -O "$OUT12" "$TEST_ROOT/dxr-strict-base-byte.s"
 "$TEST_ROOT/dxr-check.py" "$OUT12" 6 0 0 0,1,2,4
 "$DXRCHECK_BIN" -q "$OUT12"
 "$DAS_BIN" -K -O "$OUT13" "$TEST_ROOT/dxr-base-kernel-io.s"
@@ -129,12 +129,16 @@ rm -f "$OUT19.labels"
 "$DAS_BIN" -O "$OUT22" "$TEST_ROOT/dxr-literal-set-nested.s"
 "$TEST_ROOT/dxr-literal-set-nested-check.py" "$OUT22"
 "$DXRCHECK_BIN" -q "$OUT22"
-for badbase in dxr-bad-nonbase.s dxr-bad-nonbase-fp.s dxr-bad-nonbase-df.s dxr-bad-base-io.s; do
-    if "$DAS_BIN" -B -O "$BAD" "$TEST_ROOT/$badbase" 2>/dev/null; then
+for badbase in dxr-bad-nonbase.s dxr-bad-nonbase-fp.s dxr-bad-nonbase-df.s; do
+    if "$DAS_BIN" -K -O "$BAD" "$TEST_ROOT/$badbase" 2>/dev/null; then
         echo "non-base opcode accepted in strict mode: $badbase" >&2
         exit 1
     fi
 done
+# I/O is valid in both unrestricted and kernel-profile assembly.
+"$DAS_BIN" -O "$BAD" "$TEST_ROOT/dxr-bad-base-io.s"
+"$DAS_BIN" -K -O "$OUT13" "$TEST_ROOT/dxr-bad-base-io.s"
+cmp "$BAD" "$OUT13"
 for badsrc in dxr-bad-leftreloc.s dxr-bad-worddot.s dxr-bad-double-reloc.s dxr-bad-neg-reloc.s dxr-bad-duplicate-symbol.s dxr-bad-malformed-expr.s dxr-bad-owgbp.s dxr-bad-radix.s dxr-bad-pseudo.s; do
     if "$DAS_BIN" -O "$BAD" "$TEST_ROOT/$badsrc" 2>/dev/null; then
         echo "bad relocation was accepted: $badsrc" >&2

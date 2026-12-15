@@ -28,7 +28,9 @@ only semantic tests. Semantic tests must produce a main entry point;
 missing main is a test policy failure, not a successful runtime test.
 
 `COMPILER_MATRIX.tsv` defines active compiler cells. Current selection:
-136282 SIMH cells, 242361 cells across all seven backends.
+2026-12-14 list-only selection: 136834 SIMH cells, 243473 cells
+across all seven backends; 2739 matrix sources. Recount with the
+current runner rather than relying on a dated total.
 A scheduled cell is not evidence that it passed.
 
 ```sh
@@ -39,7 +41,10 @@ A scheduled cell is not evidence that it passed.
 ```
 
 Successful checkpoints are reused on restart. Failures are retried by
-default. Each emulator has a separate checkpoint directory. A changed
+default. The normal strict exit policy is required for acceptance.
+The optional ice-only exit policy is for triage: ordinary failed cells
+remain recorded even if the command exits successfully. Neither a
+list-only count nor a successful triage exit establishes a passing sweep. Each emulator has a separate checkpoint directory. A changed
 matrix kind invalidates old checkpoints for the affected cells; old
 semantic compile-only checkpoints are not runtime success evidence.
 Use `--help` for current filters, `--reset`, `--skip-failures` and output
@@ -61,6 +66,14 @@ matrix cells.
 ./run-misc-tests.sh das-fast
 ./run-misc-tests.sh pdp10-tools
 ```
+
+The registered manual assembly suites are arithmetic-shifts (existing
+ASH/ASHC result, overflow and trap fixtures) and asm-minimal (existing
+75-input, three-variant calibration). Use run-id ID --manual. Select a
+matched compiler-runtime prefix as required by the existing dispatcher.
+The installed emulator set currently fails eight of ten ASH cells;
+explicitly selected corrected private candidates pass ten of ten.
+The assembly calibration passes nine of nine native executions.
 
 Manual roots require explicit selection or the manual dispatcher.
 `./run-special-tests-v1.sh list` lists those roots.
@@ -84,12 +97,38 @@ python3 tools/test-registered-fixture-integrity-v1.py
 python3 tools/test-testkit-boundary-v1.py --require-cross
 ```
 
+Current audit status (2026-12-14): inventory PASS (0 unowned test
+sources; 146 companion sources), script ownership FAIL (107 scripts reported both without a
+registered root and unconnected), raw p10run ownership PASS (85
+classified), cross-repository boundary FAIL (51 issues).
+Registered fixture integrity PASS (1660 scripts, 2739 C-source
+entries, 375 quoted includes). The boundary audit still uses some
+pre-consolidation names and hashes; investigate each mismatch rather
+than updating expected digests or dropping tests merely to pass.
+These are static results, not compiler or guest execution. See TODO.md.
+The registered manual native-pointer-wrap and native-frame-address suites
+reuse the existing typed-wrap oracle and guest harness; see TODO.md for
+the qualified private toolchain and exact execution counts.
+The manual native-paired-division suite preserves three distinct
+source forms and both original unsigned vector tables; see
+refs/paired-division/README.md. The manual native-modular-multiply
+and native-narrow-slot suites retain the original arithmetic and raw
+pointer cases; see refs/modular-multiply/README.md.
+The manual native-truncation suite retains the exact original matrix
+fixture and both integer ABIs. The native-storehi suite reuses the
+original named-pattern length, result and physical-access oracles;
+its printer checks require GDB with a debug-enabled cc1.
+
 Every source under tests must have an active matrix cell or a named
 special-test/companion owner. Every test script must be registered or
 have a current delegated owner. Retired originals, old version-paired
 phase runners, historical evidence replayers and unused archived
 test-source copies are not part of the current inventory.
 Active upstream-origin tests and genuinely used fixtures remain.
+The retired-campaign-scripts.tsv manifest records original Git revision,
+SHA256, historical result manifest and current suite where applicable.
+Retired revision-bound drivers can be recovered with git show REV:PATH;
+they are not current execution evidence.
 
 `tests/` contains compiler and ISA sources; `misc/` contains special
 suites; `tools/` contains runners and host checks; `support/` and

@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-from compiler_stdlib_prefix_v1 import prepare_script_prefix
+from compiler_stdlib_prefix import prepare_script_prefix
 
 PREFIX = Path(os.environ["PDP10_PREFIX"]).resolve()
 TMP = Path(os.environ.get("TMPDIR") or (Path.home() / "tmp"))
@@ -244,7 +244,7 @@ def ts10_console(env=None):
     out = run("ts10-console", "ks10", "ts10", source,
               ("empty_flags=0", "first_mailbox=0", "last_mailbox=0",
                "done_flags=20"), stop="HALT", env=env)
-    diagnostics = (out / "guest-backend-v1.stderr").read_bytes()
+    diagnostics = (out / "guest-backend.stderr").read_bytes()
     assert diagnostics.splitlines().count(b"AB") == 1, diagnostics
 
 
@@ -418,7 +418,7 @@ skip_count: .word -1
               "skip_count=0")
     out = run("pcjs-cty", "ka10", "pcjs", source, checks, stop="HALT",
               extra=("--step-limit", "300000"), env=env)
-    assert (out / "guest-backend-v1.stderr").read_bytes() == b"A"
+    assert (out / "guest-backend.stderr").read_bytes() == b"A"
 
 
 def ka10_float_words(backend, env=None):

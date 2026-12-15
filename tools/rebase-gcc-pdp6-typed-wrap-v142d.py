@@ -182,7 +182,9 @@ def main():
         unchanged_definitions=567,unchanged_generated_rows=562,added_definition=ADDED,code_map=codes,
         profile_states=64,static_paths=static,dynamic_paths=dynamic,reviewed_output_paths=static+dynamic,
         reviewed_lowering_roots=roots,remaining_lowering_roots=[],archives=archives,changed_archive_resident_words=changed,
-        archive_tool_sha256=sha(HERE/'test-gcc-raw72-optional-v46.py'),replay_evidence=evidence,
+        archive_tool_sha256=hashlib.sha256(subprocess.check_output(
+            ['git','-C',str(ROOT),'cat-file','blob',
+             '54b221bc85df807c121c585cea1e626d4086aacb'])).hexdigest(),replay_evidence=evidence,
         synthetic_checks=116856,old_mismatch_checks=10,constructor_checks=2352,guest_checks=144,
         identical_c_cells=sum(r['identical'] for r in cr),negative_controls=negatives,
         source_complete=False,deployment_ready=False)

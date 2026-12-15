@@ -150,7 +150,7 @@ def rtl_check(seq, control, args, tmp):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tool", type=Path, default=Path(os.environ["PDP10_PREFIX"]) /
-                        "bin/p10perf-ks10-seq-v1")
+                        "bin/p10perf-ks10-seq-dec")
     parser.add_argument("--control", type=Path)
     parser.add_argument("--rtl", type=Path)
     parser.add_argument("--iverilog", default="iverilog")

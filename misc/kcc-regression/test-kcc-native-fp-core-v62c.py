@@ -73,7 +73,7 @@ def main():
               'for(i=0;i<sizeof(tests)/sizeof(tests[0]);++i) {',
               'const struct testcase *t=&tests[i]; fail_id=i+1;',
               'w[0]=t->a[0]; w[1]=t->a[1];',
-              'fp_bin_v62c(w,t->b,t->op,t->single,t->mode);',
+              'fp_bin(w,t->b,t->op,t->single,t->mode);',
               'if(w[0]!=t->want[0] || w[1]!=t->want[1] || fail_id==0777777) return 1;',
               '} fail_id=0; return 0; }']
         src=d/"guest.c"; src.write_text("\n".join(c)+"\n",encoding="ascii")

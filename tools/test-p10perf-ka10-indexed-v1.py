@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     prefix = Path(os.environ["PDP10_PREFIX"])
-    parser.add_argument("--backend", default=str(prefix / "bin/p10run-js-v1"))
+    parser.add_argument("--backend", default=str(prefix / "bin/p10run-js"))
     parser.add_argument("--analyzer", default=str(prefix / "bin/p10perf"))
     args = parser.parse_args()
     spec = importlib.util.spec_from_file_location(
@@ -89,7 +89,7 @@ last: .word 0
 
     # A bad index witness, missing witness, and indirect pointer must not
     # be priced. These are unit-level guards, not substitute guest tests.
-    module = str(Path(args.backend).resolve().parent / "p10perf-ka10-v4.cjs")
+    module = str(Path(args.backend).resolve().parent / "p10perf-ka10-indexed-byte.cjs")
     check = """
 const m = require(process.argv[1]);
 const half = 2 ** 18;

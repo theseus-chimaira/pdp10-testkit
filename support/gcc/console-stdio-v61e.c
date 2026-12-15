@@ -7,7 +7,7 @@
 #include <stddef.h>
 
 extern int p10_test_console_emit_v61e(void *, int);
-extern int __p10stdio_vformat_v2(const char *, va_list,
+extern int __p10stdio_vformat(const char *, va_list,
                                int (*)(void *, int), void *);
 
 #ifdef P10_CONSOLE_PRINTF
@@ -16,7 +16,7 @@ int printf(const char *format, ...)
     va_list ap;
     int result;
     va_start(ap, format);
-    result = __p10stdio_vformat_v2(format, ap, p10_test_console_emit_v61e,
+    result = __p10stdio_vformat(format, ap, p10_test_console_emit_v61e,
                                   (void *)0);
     va_end(ap);
     return result;
@@ -26,7 +26,7 @@ int printf(const char *format, ...)
 #ifdef P10_CONSOLE_VPRINTF
 int vprintf(const char *format, va_list ap)
 {
-    return __p10stdio_vformat_v2(format, ap, p10_test_console_emit_v61e,
+    return __p10stdio_vformat(format, ap, p10_test_console_emit_v61e,
                                 (void *)0);
 }
 #endif
@@ -84,7 +84,7 @@ int fprintf(int *stream, const char *format, ...)
     if (!p10_console_valid_v65s(stream))
         return -1;
     va_start(ap, format);
-    result = __p10stdio_vformat_v2(format, ap, p10_test_console_emit_v61e,
+    result = __p10stdio_vformat(format, ap, p10_test_console_emit_v61e,
                                   (void *)0);
     va_end(ap);
     return result;

@@ -1,6 +1,189 @@
 # PDP-10 testkit — outstanding work
 
-**Current inventory (2026-12-01):** Retired historical-only tests,
+## Current inventory and ownership blockers (2026-12-14)
+
+The list-only runner selects 136834 SIMH and 243473 all-backend cells.
+There are 2739 compiler-matrix sources and 1428 special registrations
+(414 enabled, 1014 manual). Counts are selection, not execution.
+
+Restore the existing ownership contracts before declaring a clean
+inventory. Fresh audit results: 0 unowned sources (inventory PASS), 107 unowned/
+unconnected scripts (214 diagnostics), and 51 cross-repository boundary issues (16 missing
+relocated paths, 34 unregistered native files, one changed fixture).
+Fixture integrity and raw-p10run ownership pass. The raw caller
+ledger correction is limited to the reviewed byte-identical CRT
+rename; all four GCC optimization profiles passed using the
+qualified private compiler-runtime prefix. These categories may overlap.
+
+Resolve canonical rename mappings against actual source history,
+current registry and retained assertions. Distinguish active tests
+from obsolete campaign tools and historical evidence. Do not blanket
+register historical scripts or rebaseline changed fixtures without
+review. The p10-ash-boundaries.s, p10-ash-trap.s and
+refs/asm-minimal/range-driver.py inputs now have registered owners
+(arithmetic-shifts and asm-minimal). All ten ASH configurations
+pass with explicit corrected private emulator candidates, but only
+two with installed emulators. Resolve emulator defects through the
+owning sources and qualified deployment, not by weakening the tests.
+The range suite passes all nine native executions.
+
+Restored 21 companion-source ownership mappings to existing registered
+manual roots. Two of these belong to the separate-unit alias-storage
+driver, which passed its original eight native71 PDP-6 SIMH/AAP cells.
+The other 19 mappings identify existing consumers; their historical
+version-pinned campaigns were not replayed. Restored eleven standalone
+C sources to the current GCC PDP-6 native/base semantic matrix:
+all 176 cells PASS (four optimization levels, SIMH and AAP).
+All source bytes and assertions are unchanged. Matched private runtime
+prefix used; live installation unchanged.
+
+Restored fourteen further companion-source mappings through the registered
+manual suites native-pointer-wrap and native-frame-address. The pointer suite
+reuses the existing independent typed-wrap oracle and guest runner, with the
+original fixed/runtime selector domains and symbolic cases, including extreme
+signed indices and relocated symbols. Four byte-identical early symbolic
+fixtures are checked for equality and compiled once. All 160 actual guest
+executions passed (80 per integer ABI), with 34272 pointer checks.
+
+The frame suite preserves all five original sources and their assertions.
+It compiles all 40 source/profile cells (base/PDP-6, native71/raw72, O2/Os),
+checks frame-lowering reachability, and reuses an execution only when the
+three explicitly equivalent source variants emit the same assembly after
+normalizing their known symbol names and removing annotation comments.
+All 40 cells passed, with 48 actual guest executions and 16 reused cells.
+
+The first pointer replay on the previous private prefix passed all 80 native71
+executions, but raw72 stopped before guest execution: the old p10run binary
+looked for freestanding/libp10c-v2.a. The current source already selects
+freestanding/libp10c.a and canonical backend names. Rebuilt p10run and the
+AAP batch adapter from current owning sources into a separate private matched
+prefix. All 104 raw72 and 104 native71 guest reports in the two completed suites
+show successful termination; raw72 reports select the canonical archive.
+Live installation unchanged. No obsolete archive aliases were introduced.
+
+The four remaining C sources are now owned by the registered manual
+native-physical-access suite. All 32 profiles PASS (64 actual guest
+executions, 4800 marked intervals, 14464 physical requests on the AAP
+model). The existing V202 pulse observer is reused with canonical
+source filenames; original C fixtures and ordered access requirements
+are unchanged. Crossword and wide-bitfield accessor bodies are compared
+against the corresponding ordinary fixtures compiled with the same
+compiler/profile. The wide trace oracle is extracted from the original
+V1467 comparison report verified against its retained V1470 manifest,
+not derived from the compiler under test. The first replay passed 28/32;
+the halfword fixture defines __test_exit itself, so the common guest
+helper was extended to select the original support/crt0.s for that
+fixture. Full repeat 32/32 PASS. No compiler or installation change.
+Inventory now PASS: 2739 matrix sources, 142 companion sources,
+1423 special registrations, zero unowned sources.
+Retired 158 revision-bound campaign scripts, preserving original Git
+identities and existing manifests: 19 frame/symbolic Native9 comparisons
+with current registered coverage, twelve G462 comparisons pinned to
+historical legacy/nofold DAS binaries, 45 historical G462 compiler
+comparisons, 18 H1024 production object-identity comparisons, ten
+changed-object requalification runners tied to historical reports and
+runtime archives, 35 frozen GCC/KCC textual assembly inventories, and
+19 Short-EA nofold experiments bound to V979 controls. All 158 original
+byte streams are recoverable from Git with SHA256 identities recorded
+in manifests/retired-campaign-scripts.tsv. The campaign results are
+historical evidence, not replacements for current qualification gates.
+No registered Phase-G/H root, test fixture, shared helper or matrix
+entry removed. Inventory, raw p10run ownership and fixture integrity
+remain PASS; 1815 scripts inspected.
+
+Subsequent retirement: 23 historical physical-access comparisons,
+three runtime selector replays and fourteen paired-division drivers.
+The existing V202/V203/V206 observer and native-physical-access roots
+remain intact; historical comparisons are not fresh qualification.
+The selector source and original domain are retained by
+native-pointer-wrap. Recovered three distinct generated paired-division
+C bodies and two independent unsigned vector tables from hash-bound
+historical report artifacts. Signed fixture 62 vectors, original
+unsigned fixture 110, extended constant-divisor fixture 121.
+The only C changes are the two included header names. The registered
+native-paired-division suite reuses the typed-wrap guest helper;
+all 96 actual guest executions PASS (48 source/profile cells,
+base/PDP-6, native71/raw72, O0/O1/O2/Os, SIMH/AAP). Historical
+instruction-count comparisons remain evidence, not current
+performance qualification. Provenance: refs/paired-division/.
+
+The retirement ledger now contains 198 scripts, all byte-recoverable
+from Git. Current inventory PASS: 2739 matrix sources, 145 companions,
+1424 special registrations. Fixture integrity PASS 1776 scripts,
+375 quoted includes in the matrix audit; both recovered companion
+headers additionally verified against their original hashes and
+executed by the suite. Raw p10run ownership PASS 85/85.
+
+Subsequent arithmetic consolidation: retired three modular multiplication
+and nine narrow-slot campaign scripts after qualifying the registered
+manual native-modular-multiply and native-narrow-slot suites. The
+existing 459-check multiplication fixture is byte-identical to its
+historical generated source; reuse it from the matrix. The distinct
+612-check shift/subtract source is recovered byte-identically from
+the hash-bound original report artifact. Both original lowering
+patterns reached; 48/48 actual guest executions PASS (24480 product
+checks, original profile domains). Narrow-slot compiles the existing
+matrix source and extracts all three original address functions.
+The independent typed-wrap oracle checks 720 raw-pointer cases per
+profile, including the full signed count boundary set; 32/32 actual
+guest executions PASS (23040 pointer checks). Both suites reuse the
+matched private prefix and existing guest helper. Historical defective
+compiler negative controls and performance comparisons remain evidence,
+not new qualification. Provenance: refs/modular-multiply/.
+
+Subsequent truncation consolidation: all four historical replay drivers
+used the byte-identical current matrix fixture. The registered manual
+native-truncation suite retains base/PDP-6, native71/raw72, O1/O2/Os,
+SIMH/AAP. All 24 guest executions PASS. Historical compiler pair
+results remain evidence; provenance refs/truncation/.
+
+StoreHI length harness repair: the old numeric recognition codes
+78/79/80 no longer identify the same GCC patterns (current 86/87/88).
+The previous harness returned success even with all 720 cases
+rejected. Current execution matches the stable pattern names
+*sloadhi_1, *sloadhi_2 and storehi and fails on rejects or an incomplete
+case extent. Original numeric case classifications and historical
+script-generation mode retained. Current O2 and Os length checks:
+720 cases each, no rejects or deviations.
+
+Registered native-storehi reuses the original V680 length and V681
+register/memory/stack/negative-control oracles and V202 physical
+observer, using the canonical private toolchain. The dispatcher
+replayed both length profiles and all 116 functional cells: 232
+positive and 24 negative guest executions, 3136 positive checks,
+608 marked logical-access intervals, 9808 observed requests.
+All 256 guest HALT reports and both expected result words checked;
+the explicit HALT guard was added to the suite after this report
+inspection. Original V680/V681 helpers now have actual registered
+owners. Nine revision-paired bitstream/timing drivers retired.
+Historical timings remain evidence, not newly qualified performance.
+The current length probe requires GDB and debug symbols in cc1.
+
+Subsequent measurement campaign retirement: 91 historical staged GCC
+candidate comparisons against the frozen V591 corpus and four frozen
+GCC/KCC comparisons were retired. Each is tracked, byte-identical to
+Git and bound to its retained historical manifests. The scoped script
+family search found no live consumers. The registered V588/V589/V591
+measurement/audit roots, compiler matrix and registries are unchanged
+by hash. Current independent KCC comparison and absolute size,
+timing, peak-stack, semantic and applicable physical-access
+qualification remain open where previously required. Historical
+measurement results are not fresh qualification.
+
+Current retirement ledger: 318 byte-recoverable scripts. Inventory
+PASS 2739 matrix sources, 146 companions, 1428 special registrations;
+fixture integrity PASS 1660 scripts, 375 matrix quoted includes;
+raw p10run ownership PASS 85/85.
+
+Remaining 107 unowned scripts require individual scope and dependency
+review. Prior literal-reference classification is not sufficient proof
+of retirement: check dynamic references, historical identities and
+actual test scope. No blanket registration or new verifier.
+Cross-repository boundary findings were not rerun in this pass.
+
+## Historical inventory checkpoint (2026-12-01)
+
+Retired historical-only tests,
 superseded scripts and archive evidence replayers are removed.
 The current compiler matrix has 2672 sources, 136282 SIMH cells,
 242361 all-backend cells, and 437 special registrations. Fifty-seven
@@ -21,7 +204,7 @@ replacement oracles. The stale-oracle cleanup and classification of
 versioned result/scope manifests. Do not equate the green shared
 suite with exhaustive ISO C99 or native self-host conformance.
 
-**2026-12-01 inventory and ownership repair complete:** Inventory,
+**Historical 2026-12-01 inventory and ownership repair:** Inventory,
 upstream consolidation, script ownership, cross-repository boundary and
 both dispatcher audits pass. The 133-file standalone phase transfer
 preserves all C/ASM/header fixture bytes; 48 version-specific roots are
@@ -549,21 +732,19 @@ compiler sweep.
   defining UTF-9 decoding, locale behavior and 9-bit code-unit
   semantics. Keep the existing source in the normal matrix,
   recorded as blocked; continue other P1 testkit obligations.
-  GCC stdio.h now declares real sprintf, vsprintf, snprintf and
-  vsnprintf backed by libp10stdio-v1.a with genuine GCC stdarg.
-  The registered compatibility suite verifies production archive
-  extraction and sixteen guest PASS runs across four CPU types;
-  stdout, FILE and printf/fprintf remain a distinct OS backend
-  obligation. Prior missing-header manifests remain historical.
-  The GCC v2 shared formatter is now separately verified by
-  `misc/compat/test-gcc-p10stdio-v2.sh` (16 native PDP-6/KA10/
-  KI10/KS10 compiler/CPU executions and real archive extraction).
-  Generic C stdio test ownership stays here. DAIMOS-specific
-  WRITECHAR console ABI and booted-guest tests are owned only
-  by `daimos-testkit/tests/validation/`; the recording-sink
-  ABI test passes eight cells, while the real DAIMOS console
-  guest remains blocked before application startup by boot/root
-  I/O. They are not part of this generic compiler test registry.
+  GCC stdio.h declares sprintf, vsprintf, snprintf and vsnprintf
+  with genuine GCC stdarg. The canonical buffer and integer profiles
+  are separately verified by test-gcc-p10stdio-buffer.sh and
+  test-gcc-p10stdio-integer.sh under misc/compat; both pass 16 native
+  executions across PDP-6/KA10/KI10/KS10 and real archive extraction
+  with the matched private runtime. Generic C stdio test ownership
+  stays here. DAIMOS-specific WRITECHAR console ABI and booted-guest
+  tests remain owned by daimos-testkit/tests/validation; the eight-cell
+  recording-sink test passes. The historical 2026-11-23 guest PASS
+  followed the earlier boot/root I/O failure; no fresh guest replay
+  of the canonical runtime has completed. They are not part of this
+  generic compiler test registry. Prior missing-header manifests
+  remain historical.
   A new native freestanding, source-pinned C89 diagnostic
   `pdp10-fp-signed-conversion-v1.c` now independently checks
   signed integer-to-float/double and float/double-to-integer

@@ -80,7 +80,7 @@ def main():
             "fail_id: .word 0", "saved_sp: .word 0", "cursor: .word 0",
             "cases:"]
     for op, words in rows:
-        asm += [".word __kcc_df%s_rt_v62a" % op]
+        asm += [".word __kcc_df%s_rt" % op]
         asm += [".word 0%012o" % w for w in words]
     asm += ["cases_end:"]
     tmp = pathlib.Path(os.environ.get("TMPDIR", str(pathlib.Path.home()/"tmp")))
@@ -89,7 +89,7 @@ def main():
         d = pathlib.Path(path)
         src = d/"oracle.s"
         src.write_text("\n".join(asm)+"\n", encoding="ascii")
-        files = [PREFIX/"lib/kcc"/("kccrt-df%s-v62a.s" % op)
+        files = [PREFIX/"lib/kcc"/("kccrt-df%s.s" % op)
                  for op in ("add","mul","div","core")]
         for cpu in ("pdp6","ka10","ki10","ks10"):
             subprocess.run([str(PREFIX/"bin/p10run"), "--machine", cpu,

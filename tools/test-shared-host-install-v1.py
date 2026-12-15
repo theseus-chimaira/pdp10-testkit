@@ -10,7 +10,7 @@ HOME = Path.home()
 DAIMOS = Path(os.environ.get("DAIMOS_REPO", HOME / "git/DAIMOS"))
 TOOLS = Path(os.environ.get("PDP10_TOOLS_REPO", HOME / "git/daimos-tools"))
 # Some historical callers point PDP10_TOOLS_REPO at DAIMOS/tools/host.
-if not (TOOLS / "p10run-js-v1.cjs").is_file():
+if not (TOOLS / "p10run-js.cjs").is_file():
     TOOLS = HOME / "git/daimos-tools"
 TMP = Path(os.environ.get("TMPDIR") or HOME / "tmp")
 
@@ -42,7 +42,7 @@ def main():
                       "PDP10_PREFIX=" + str(prefix)]
         shared = ("bin/dlink", "bin/darc", "bin/pdp10-objdump",
                   "include/tsfs-format.h")
-        private = ("bin/p10run", "bin/d6lz", "bin/p10run-js-v1")
+        private = ("bin/p10run", "bin/d6lz", "bin/p10run-js")
         marker = prefix / "share/daimos/p10run-bootstrap-owner.txt"
         run(*integrated, "-j2", "install")
         assert marker.is_file()

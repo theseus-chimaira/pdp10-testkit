@@ -77,7 +77,7 @@ RULES = {
         + rules("auto_store arg_store", PAIR_STORE, PAIR_LOAD),
     "direct-deref-tail": rules("direct", CALL+"foo$")
         + rules("indirect", CALL+r"0\([0-7]+\)$"),
-    "double-store-forward": rules("forwarded", r"(?:DFSB\s|PUSHJ\s+17,__kcc_dfsub_rt_v62a)", PAIR_STORE, PAIR_LOAD)
+    "double-store-forward": rules("forwarded", r"(?:DFSB\s|PUSHJ\s+17,__kcc_dfsub_rt)", PAIR_STORE, PAIR_LOAD)
         + rules("volatile_reload", r"MOVEI\s+[0-7]+,vd$", PAIR_LOAD, PAIR_STORE),
     "duplicate-andi-fold": rules("copy_cred", r"LSH\s", r"AND\s", r"IOR\s", STORE)
         + rules("narrower_mask", r"AND\s"),

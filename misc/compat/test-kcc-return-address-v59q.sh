@@ -10,7 +10,7 @@ work=$(mktemp -d "$TMPDIR/kcc-return-address-v59q.XXXXXXXX")
 trap 'rm -rf "$work"' EXIT HUP INT TERM
 PDP10_PREFIX=$(PYTHONPATH="$root/tools" python3 - "$work" "$PDP10_PREFIX" <<'PY'
 import sys
-from compiler_stdlib_prefix_v1 import prepare_script_prefix
+from compiler_stdlib_prefix import prepare_script_prefix
 print(prepare_script_prefix(sys.argv[1], sys.argv[2], 'kcc'))
 PY
 )

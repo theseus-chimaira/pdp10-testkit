@@ -21,7 +21,7 @@ def load(name, path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     prefix = Path(os.environ["PDP10_PREFIX"])
-    parser.add_argument("--backend", default=str(prefix / "bin/pdp6-aap-batch-v1"))
+    parser.add_argument("--backend", default=str(prefix / "bin/pdp6-aap-batch"))
     parser.add_argument("--analyzer", default=str(prefix / "bin/p10perf"))
     args = parser.parse_args()
     reg = load("reg", HERE / "test-p10run-backends-v1.py")

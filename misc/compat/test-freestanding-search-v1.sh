@@ -43,9 +43,9 @@ for compiler in kcc gcc; do
             --expect __test_exit=0 --expect semantic_fail_id=0 \
             --examine search_observed_ptr --examine search_expected_ptr \
             "$root/support/crt0-upstream-v1.s" "$out" \
-            "$libdir/kcc-libc-strstr-v1.s" \
-            "$libdir/kcc-libc-strpbrk-v1.s" \
-            "$libdir/kcc-libc-strspn-v1.s" \
+            "$libdir/kcc-libc-strstr.s" \
+            "$libdir/kcc-libc-strpbrk.s" \
+            "$libdir/kcc-libc-strspn.s" \
             "$root/support/exit-v1.s" "$root/support/abort-v1.s"
         echo "PASS freestanding search: $compiler $profile PDP-6"
     done

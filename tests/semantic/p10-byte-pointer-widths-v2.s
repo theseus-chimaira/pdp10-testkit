@@ -1,4 +1,4 @@
-; PDP-6 native byte-pointer-width regression for freestanding p10bytes-v2.s.
+; PDP-6 native byte-pointer-width regression for freestanding p10bytes.s.
 ; Exercises full-word 6/9/18/36-bit copying and filling, as well as 7/8-bit
 ; unaligned byte-pointer fallback and unsigned comparisons. All results are
 ; examined through main's return value by crt0-upstream-v1.s.
@@ -8,7 +8,7 @@ main:
  move 1,ptr6dst
  move 2,ptr6src
  movei 3,6
- pushj 17,p10bcopy_v2
+ pushj 17,p10bcopy
  move 4,source6
  camn 4,dest6
  jrst width9
@@ -18,7 +18,7 @@ width9:
  move 1,ptr9dst
  move 2,ptr9src
  movei 3,4
- pushj 17,p10bcopy_v2
+ pushj 17,p10bcopy
  move 4,source9
  camn 4,dest9
  jrst width18
@@ -28,7 +28,7 @@ width18:
  move 1,ptr18dst
  move 2,ptr18src
  movei 3,2
- pushj 17,p10bcopy_v2
+ pushj 17,p10bcopy
  move 4,source18
  camn 4,dest18
  jrst width36
@@ -38,7 +38,7 @@ width36:
  move 1,ptr36dst
  move 2,ptr36src
  movei 3,1
- pushj 17,p10bcopy_v2
+ pushj 17,p10bcopy
  move 4,source36
  camn 4,dest36
  jrst width7
@@ -48,11 +48,11 @@ width7:
  move 1,ptr7dst
  move 2,ptr7src
  movei 3,5
- pushj 17,p10bcopy_v2
+ pushj 17,p10bcopy
  move 1,ptr7dst
  move 2,ptr7src
  movei 3,5
- pushj 17,p10bcmp_v2
+ pushj 17,p10bcmp
  jumpe 1,width8
  movei 1,5
  popj 17,
@@ -60,11 +60,11 @@ width8:
  move 1,ptr8dst
  move 2,ptr8src
  movei 3,4
- pushj 17,p10bcopy_v2
+ pushj 17,p10bcopy
  move 1,ptr8dst
  move 2,ptr8src
  movei 3,4
- pushj 17,p10bcmp_v2
+ pushj 17,p10bcmp
  jumpe 1,fill6
  movei 1,6
  popj 17,
@@ -72,7 +72,7 @@ fill6:
  move 1,ptr6dst
  movei 2,17
  movei 3,6
- pushj 17,p10bfill_v2
+ pushj 17,p10bfill
  move 4,dest6
  camn 4,fill6expected
  jrst fill9
@@ -82,7 +82,7 @@ fill9:
  move 1,ptr9dst
  movei 2,123
  movei 3,4
- pushj 17,p10bfill_v2
+ pushj 17,p10bfill
  move 4,dest9
  camn 4,fill9expected
  jrst fill18
@@ -92,7 +92,7 @@ fill18:
  move 1,ptr18dst
  movei 2,123456
  movei 3,2
- pushj 17,p10bfill_v2
+ pushj 17,p10bfill
  move 4,dest18
  camn 4,fill18expected
  jrst fill36
@@ -102,7 +102,7 @@ fill36:
  move 1,ptr36dst
  move 2,fill36expected
  movei 3,1
- pushj 17,p10bfill_v2
+ pushj 17,p10bfill
  move 4,dest36
  camn 4,fill36expected
  jrst fill7
@@ -112,7 +112,7 @@ fill7:
  move 1,ptr7dst
  movei 2,17
  movei 3,5
- pushj 17,p10bfill_v2
+ pushj 17,p10bfill
  move 4,ptr7dst
  movei 5,5
 fill7check:
@@ -125,7 +125,7 @@ fill7check:
  move 1,ptr36high
  move 2,ptr36zero
  movei 3,1
- pushj 17,p10bcmp_v2
+ pushj 17,p10bcmp
  jumpg 1,compare_reverse
  movei 1,14
  popj 17,
@@ -133,7 +133,7 @@ compare_reverse:
  move 1,ptr36zero
  move 2,ptr36high
  movei 3,1
- pushj 17,p10bcmp_v2
+ pushj 17,p10bcmp
  jumpl 1,compare_equal
  movei 1,15
  popj 17,
@@ -141,7 +141,7 @@ compare_equal:
  move 1,ptr36high
  move 2,ptr36high
  movei 3,1
- pushj 17,p10bcmp_v2
+ pushj 17,p10bcmp
  jumpe 1,zero_count
  movei 1,16
  popj 17,
@@ -149,7 +149,7 @@ zero_count:
  move 1,ptr7dst
  move 2,ptr7src
  setz 3,
- pushj 17,p10bcmp_v2
+ pushj 17,p10bcmp
  jumpe 1,success
  movei 1,17
  popj 17,

@@ -563,8 +563,8 @@ def test_kcc_dimode_helper_ownership(runner):
 
 
 def test_kcc_df_helper_ownership(runner):
-    symbols = ("__kcc_dfadd_rt_v62a", "__kcc_dfsub_rt_v62a",
-               "__kcc_dfmul_rt_v62a", "__kcc_dfdiv_rt_v62a")
+    symbols = ("__kcc_dfadd_rt", "__kcc_dfsub_rt",
+               "__kcc_dfmul_rt", "__kcc_dfdiv_rt")
     files, error = runner.kcc_runtime_fragments("pdp6", symbols)
     require(error is None and len(files) == 4,
             "D-format core or operation member missing or duplicated")
@@ -642,7 +642,7 @@ def test_missing_gcc_libc_error(runner, outroot):
         require(status == 'setup_fail', 'missing GCC member not a setup failure')
         log = runner.cell_dir(outroot, source, cell) / 'cell.log'
         require('SETUP_FAIL missing gcc freestanding libc fragment: '
-                'kcc-libc-ctype-c-locale-v1.s' in log.read_text(encoding='utf8'),
+                'kcc-libc-ctype-c-locale.s' in log.read_text(encoding='utf8'),
                 'missing GCC member diagnostic was lost')
     finally:
         runner.compile_to_asm = old_compile

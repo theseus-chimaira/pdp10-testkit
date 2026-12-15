@@ -15,7 +15,7 @@ ROOT = pathlib.Path(os.environ.get("PDP10_TESTKIT_ROOT",
                                   str(pathlib.Path(__file__).resolve().parents[2])))
 PREFIX = pathlib.Path(os.environ.get("PDP10_PREFIX", str(pathlib.Path.home()/"cross")))
 sys.path.insert(0, str(ROOT / "tools"))
-from compiler_stdlib_prefix_v1 import prepare_script_prefix
+from compiler_stdlib_prefix import prepare_script_prefix
 
 MASK = (1 << 36) - 1
 HALF = (1 << 18) - 1

@@ -54,7 +54,7 @@ int main(int argc, char **argv)
     if (test == 4 || test == 5)
         text("\tSETZ 1,\n\tCAIE 2,0\n");
     if (optimize)
-        rec(test >= 6 ? KPCODE_REC_STREAM_BEGIN_V65L : KPCODE_REC_FLUSH_BEGIN,
+        rec(test >= 6 ? KPCODE_REC_STREAM_BEGIN : KPCODE_REC_FLUSH_BEGIN,
             NULL, 0);
 
     if (test == 3 || test == 9) {

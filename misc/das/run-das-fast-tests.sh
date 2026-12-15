@@ -73,10 +73,17 @@ $CC $CFLAGS -o "$MKU9" "$TEST_ROOT/mkutf9.c"
 "$DAS_ROOT/das" -S -O "$S6" "$S6SRC"
 cmp "$ASCII" "$UTF9"
 cmp "$ASCII" "$S6"
+if "$DAS_ROOT/das" -U -O "$ASCII" "$UTF9SRC" >"$BASE-utf9.log" 2>&1; then
+    echo "DAS UTF-9 stub unexpectedly accepted input" >&2
+    exit 1
+fi
+grep -q 'UTF-9 input not implemented' "$BASE-utf9.log"
+cmp "$ASCII" "$S6"
+rm -f "$BASE-utf9.log"
 "$DAS_ROOT/dxrcheck" -q "$ASCII"
 # -o is an intentionally supported legacy output flag and is exercised via
 # pdp10-dec-none-as below; it is not an obsolete option to reject here.
-for oldopt in --ascii --optimize -a; do
+for oldopt in --ascii --optimize -a -B -b; do
     if "$DAS_ROOT/das" "$oldopt" -O "$BAD_EXPR" \
             "$TEST_ROOT/dxr-input-equivalence.s" >/dev/null 2>&1; then
         echo "DAS accepted retired option spelling: $oldopt" >&2
@@ -91,7 +98,7 @@ done
 "$DAS_ROOT/das" -A -O "$COMMON_BSS" "$TEST_ROOT/dxr-common-bss-only.s"
 "$DAS_ROOT/dxrcheck" -q "$COMMON_BSS"
 
-"$DAS_ROOT/das" -B -A -O "$LONG_DECIMAL" \
+"$DAS_ROOT/das" -A -O "$LONG_DECIMAL" \
     "$TEST_ROOT/dxr-long-decimal.s"
 "$TEST_ROOT/check-dxr-long-decimal.py" "$LONG_DECIMAL"
 "$TEST_ROOT/check-dxr-number-radix.sh" "$TEST_ROOT" "$DAS_ROOT/das"
@@ -113,8 +120,8 @@ grep -q '^runtime_compare_subword_branches_all[[:space:]]' "$GCC_SYNTAX_LABELS"
 
 "$DAS_ROOT/das" -A -O "$EXTENDED_OPS" "$TEST_ROOT/dxr-op-extended.s"
 "$TEST_ROOT/dxr-op-extended-check.py" "$EXTENDED_OPS"
-if "$DAS_ROOT/das" -B -A -O "$EXTENDED_OPS" "$TEST_ROOT/dxr-op-extended.s" >/dev/null 2>&1; then
-    echo "DAS strict base accepted EXTEND/MAP" >&2
+if "$DAS_ROOT/das" -K -A -O "$EXTENDED_OPS" "$TEST_ROOT/dxr-op-extended.s" >/dev/null 2>&1; then
+    echo "DAS kernel profile accepted EXTEND/MAP" >&2
     exit 1
 fi
 

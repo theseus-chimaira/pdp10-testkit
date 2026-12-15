@@ -14,7 +14,7 @@ module tb;
   wire backing_request, ack, grant, busy, command, release_cycle;
   wire refresh_pending, refresh_active, refresh_done, refresh_error;
   wire [6:0] refresh_row;
-  p10perf_ks10_mos_refresh_v1 dut(.*);
+  p10perf_ks10_mos_refresh dut(.*);
   integer n=0, grants=0, responses=0, checks=0, done_count=0, t;
   task tick;
     begin
@@ -106,7 +106,7 @@ endmodule
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--module", type=Path, default=Path.home() /
-                        "git/daimos-tools/rtl-v1/p10perf-ks10-mos-refresh-v1.sv")
+                        "git/daimos-tools/rtl/p10perf-ks10-mos-refresh.sv")
     parser.add_argument("--iverilog", default="iverilog")
     parser.add_argument("--vvp", default="vvp")
     parser.add_argument("--ivl-lib", type=Path)
@@ -122,7 +122,7 @@ def main():
         subprocess.run([args.iverilog,*lib,"-g2012","-Wall","-s","tb",
                         "-o",str(exe),str(args.module),
                         *[str(args.module.parent / ("p10perf-ks10-"+kind+".sv"))
-                          for kind in ("mos-port-v4","refresh-v1")],
+                          for kind in ("mos-port","refresh")],
                         str(tb)],check=True)
         lib=["-M",str(args.ivl_lib)] if args.ivl_lib else []
         result=subprocess.run([args.vvp,*lib,str(exe)],capture_output=True,text=True)

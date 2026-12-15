@@ -21,7 +21,7 @@ PROBE = '''#include "c-env.h"
 #if HOST_UNIX != EXPECT_UNIX
 #error Wrong Unix personality
 #endif
-#if KCC_INLINE_SPOOL_V66M != EXPECT_SPOOL
+#if KCC_INLINE_SPOOL != EXPECT_SPOOL
 #error Wrong inline spool personality
 #endif
 int probe;

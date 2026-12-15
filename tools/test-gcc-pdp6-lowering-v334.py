@@ -16,7 +16,7 @@ import re
 import runpy
 import subprocess
 
-from compiler_stdlib_prefix_v1 import prepare_script_prefix
+from compiler_stdlib_prefix import prepare_script_prefix
 
 ROOT=Path(__file__).resolve().parents[1]
 M=ROOT/'manifests'

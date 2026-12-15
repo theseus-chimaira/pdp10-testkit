@@ -9,11 +9,11 @@ mkdir -p "$TMPDIR"
 work=$(mktemp -d "$TMPDIR/p10tk-gcc-heap-v1.XXXXXXXX")
 trap 'rm -rf "$work"' EXIT HUP INT TERM
 libdir="$PDP10_PREFIX/lib/gcc-lib/pdp10-dec-none/3.2/freestanding"
-heap="$libdir/libp10heap-arena-v1.a"
-source="$libdir/p10heap-arena-v1.s"
+heap="$libdir/libp10heap-arena.a"
+source="$libdir/p10heap-arena.s"
 header="$PDP10_PREFIX/pdp10-dec-none/include"
 libgcc=$("$PDP10_GCC" -print-libgcc-file-name)
-for file in "$heap" "$source" "$header/p10heap-arena-v1.h"; do
+for file in "$heap" "$source" "$header/p10heap-arena.h"; do
     test -f "$file" || { echo "missing allocator: $file" >&2; exit 2; }
 done
 for cpu in pdp6 ka10 ki10 ks10; do
@@ -42,7 +42,7 @@ done
     -M "$work/archive.map" "$work/crt0-upstream-v1.dobj" \
     "$work/client.dobj" "$work/exit-v1.dobj" "$work/abort-v1.dobj" \
     "$heap" "$libgcc"
-for symbol in malloc free calloc realloc p10heap_init_v1; do
+for symbol in malloc free calloc realloc p10heap_init; do
     grep -q "^$symbol[[:space:]]" "$work/archive.map" || {
         echo "allocator archive did not extract $symbol" >&2; exit 1;
     }

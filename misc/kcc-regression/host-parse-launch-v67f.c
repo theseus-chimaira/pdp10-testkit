@@ -2,13 +2,13 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
-int daimos_parse_relay_v67f;
-int daimos_driver_active_v64j;
-FILE *daimos_driver_stream_v64j;
-char *daimos_parse_manifest_v67f(void) { return getenv("KCC_TEST_MANIFEST"); }
-void daimos_driver_cleanup_v64j(void) {}
+int daimos_parse_relay;
+int daimos_driver_active;
+FILE *daimos_driver_stream;
+char *daimos_parse_manifest(void) { return getenv("KCC_TEST_MANIFEST"); }
+void daimos_driver_cleanup(void) {}
 void daimos_unlink_path(char *p) { unlink(p); }
-int daimos_parse_launch_v67f(char *p) {
+int daimos_parse_launch(char *p) {
     char arg[512]; char *v[3];
     snprintf(arg,sizeof(arg),"-J=%s",p);
     v[0]="KPARSE"; v[1]=arg; v[2]=NULL;
@@ -29,16 +29,16 @@ int daimos_exec_kgen(char *p, char *kp, char *out, int opt) {
 }
 int daimos_exec_kopt(char *p,char *o) { (void)p;(void)o;return 126; }
 #ifdef TEST_CPP
-extern int kcpp_main_v64j(int,char **);
-extern int kcc_parse_one_v67f(char *,char *,char *,char *,int);
+extern int kcpp_main(int,char **);
+extern int kcc_parse_one(char *,char *,char *,char *,int);
 int main(int argc,char **argv) {
-    daimos_parse_relay_v67f = !strcmp(argv[0],"KPARSE");
+    daimos_parse_relay = !strcmp(argv[0],"KPARSE");
     if (getenv("KCC_TEST_CHAIN_NORMAL")) {
-        int rc=kcpp_main_v64j(argc,argv);
+        int rc=kcpp_main(argc,argv);
         if (rc) return rc;
-        return kcc_parse_one_v67f(getenv("KCC_TEST_KPT"),getenv("KCC_TEST_KIR"),
+        return kcc_parse_one(getenv("KCC_TEST_KPT"),getenv("KCC_TEST_KIR"),
             getenv("KCC_TEST_KP"),getenv("KCC_TEST_OUT"),0);
     }
-    return kcpp_main_v64j(argc,argv);
+    return kcpp_main(argc,argv);
 }
 #endif

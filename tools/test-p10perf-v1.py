@@ -20,7 +20,7 @@ def load(name, path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--backend", default=str(
-        Path(os.environ["PDP10_PREFIX"]) / "bin/pdp6-aap-batch-v1"))
+        Path(os.environ["PDP10_PREFIX"]) / "bin/pdp6-aap-batch"))
     parser.add_argument("--analyzer", default=str(
         Path(os.environ["PDP10_PREFIX"]) / "bin/p10perf"))
     args = parser.parse_args()
@@ -174,7 +174,7 @@ last: .word 0
     run("p10perf-interleave-blt", blt, ("got=7", "last=13"),
         interleave, stop="HALT")
     invalid = subprocess.run(
-        [args.backend, str(first.parent / "guest-batch-v1.txt")],
+        [args.backend, str(first.parent / "guest-batch.txt")],
         env=dict(env, P10_AAP_INTERLEAVE_V1="invalid"),
         capture_output=True, text=True)
     assert invalid.returncode == 125 and "invalid P10_AAP_INTERLEAVE_V1" in invalid.stderr

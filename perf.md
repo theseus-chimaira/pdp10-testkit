@@ -17,6 +17,15 @@ semantic oracle. Optimize resident RAM consumption first, execution
 speed second, and disk consumption third. Avoid feature creep: extend
 processor timing coverage according to actual compiler workloads.
 
+For GCC Os and O2, equal resident image size is resolved by measured
+execution speed: prefer the faster qualified form in either level,
+subject to the existing independent stack, correctness and absolute
+regression checks. Os also prefers lower peak stack, including at equal
+time; do not increase stack to obtain a speed tie-break win. Use
+like-for-like profiles and assembler modes.
+Relative ranks remain diagnostic; do not slow or inflate another level.
+See pdp10-doc/TOOLCHAIN/GCC-PDP6-PHASE-H-ADDRESSING.MD for the policy.
+
 ## Processor readiness
 
 | Processor | Status | Remaining compiler-oriented work |
@@ -779,14 +788,14 @@ Relevant documents:
 
 - OPTIMIZATION-QUALITY-P10PERF-20261202-V3.MD
 - P10PERF-KA10-KI10-INTEGRATION-20261202-V2.MD
-- P10PERF-KA10-DYNAMIC-20261203-V4.MD
-- P10PERF-KA10-DYNAMIC-20261203-V5.MD
-- P10PERF-KI10-DYNAMIC-20261203-V3.MD
-- P10PERF-KI10-DYNAMIC-20261203-V4.MD
-- P10PERF-KI10-DYNAMIC-20261203-V5.MD
-- P10PERF-KS10-DSKFA-UNIFORM-V10-20261202-V1.MD
+- P10PERF-KA10-DYNAMIC.MD#indexed-local-byte-pointers-and-block-transfers
+- P10PERF-KA10-DYNAMIC.MD#zero-count-shifts-and-rotations
+- P10PERF-KI10-DYNAMIC.MD#byte-pointer-timing-coverage
+- P10PERF-KI10-DYNAMIC.MD#shift-count-semantics-and-timing
+- P10PERF-KI10-DYNAMIC.MD#residual-instruction-fetch
+- P10PERF-KS10-DSKFA.MD#dskfa-uniform-v10
 - P10PERF-KS10-RTL-BATCH-20261203-V1.MD
-- P10PERF-KS10-DSKFA-RESULTS-20261202-V3.TSV
-- P10PERF-KS10-TIMEX-FULL-20261202-V1.MD
+- P10PERF-KS10-DSKFA-RESULTS-UNIFORM-REFRESH.TSV
+- P10PERF-KS10-TIMEX.MD#timex-full
 - P10PERF-KL10-REFERENCE-PROFILE-20261202-V1.MD
 - P10PERF-NATIVE-COVERAGE-20261203-V6.MD

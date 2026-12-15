@@ -16,5 +16,5 @@ for kind in blt blt-fill; do
         --expect __test_exit=0 \
         "$root/support/crt0-upstream-v1.s" \
         "$root/tests/semantic/p10-byte-$kind-v3.s" \
-        "$library/p10bytes-v2.s"
+        "$library/p10bytes.s"
 done

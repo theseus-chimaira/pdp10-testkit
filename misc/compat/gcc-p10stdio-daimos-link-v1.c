@@ -1,5 +1,5 @@
 /* Link-only client: require the genuine DAIMOS console ABI symbols. */
-#include <p10stdio-daimos-v1.h>
+#include <p10stdio-daimos.h>
 
 int main(void)
 {

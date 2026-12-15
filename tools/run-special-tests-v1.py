@@ -11,6 +11,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "SPECIAL_TESTS.tsv"
+MANUAL_ROOTS = ROOT / "manifests/PDP10-MANUAL-ROOTS-20261201-v4.tsv"
 
 
 def entries():
@@ -28,6 +29,21 @@ def eligible(row):
 
 def aggregate_eligible(row):
     return eligible(row)
+
+
+def require_reviewed_manual_roots(rows):
+    """Apply the existing manual-root contract before aggregate execution."""
+    fields = ("id", "group", "path")
+    with MANUAL_ROOTS.open(encoding="ascii", newline="") as stream:
+        reader = csv.DictReader(stream, delimiter="\t")
+        if tuple(reader.fieldnames or ()) != fields:
+            raise SystemExit("invalid reviewed manual-root contract")
+        expected = [tuple(row[key] for key in fields) for row in reader]
+    actual = [tuple(row[key] for key in fields) for row in rows
+              if row["enabled"] == "manual"]
+    if not expected or actual != expected:
+        raise SystemExit("manual-root set differs from reviewed contract; "
+                         "review registrations before run-all")
 
 
 def main(argv):
@@ -48,6 +64,7 @@ def main(argv):
     elif argv[0] != "run-all" or len(argv) != 1:
         raise SystemExit("usage: run-special-tests-v1.sh list | run ID | run-all")
     if argv == ["run-all"]:
+        require_reviewed_manual_roots(rows)
         selected = [row for row in selected if aggregate_eligible(row)]
     failures = 0
     for row in selected:

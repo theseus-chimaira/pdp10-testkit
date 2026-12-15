@@ -64,7 +64,7 @@ def main():
     bad = subprocess.run([tool, "reference", "--machine", "unknown"],
                          capture_output=True)
     assert bad.returncode == 2 and not bad.stdout
-    print("p10perf-reference-v1: PASS")
+    print("p10perf-reference: PASS")
 
 
 if __name__ == "__main__":

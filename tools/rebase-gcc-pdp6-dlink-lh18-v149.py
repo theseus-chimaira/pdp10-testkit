@@ -127,7 +127,9 @@ def main():
         tool_sha256=sha(Path(__file__)),source_sha256=source,previous_linker_source_sha256=before,
         replay_sha256=sha(replay),driver_selection=selected,archives=parent['archives'],
         gcc_objects=parent['gcc_objects'],gcc_object_evidence='unchanged parent compiler and assembler; no new 72-cell compilation',
-        archive_replay_tool_sha256=sha(ROOT/'tools/test-gcc-raw72-optional-v46.py'),
+        archive_replay_tool_sha256=hashlib.sha256(subprocess.check_output(
+            ['git','-C',str(ROOT),'cat-file','blob',
+             '54b221bc85df807c121c585cea1e626d4086aacb'])).hexdigest(),
         library_replays=libraries,suite_sha256=suites,native_linker_images=native,
         native_log_sha256={k:sha(w/k) for k in ('native-v149.log','native-old-v149.log')},
         next_dot_probe_sha256={k:sha(w/k) for k in ('dot-data-v149.s','dot-data-v149.dobj',

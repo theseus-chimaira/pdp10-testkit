@@ -178,7 +178,7 @@ def main():
                         help="local KS10FPGA checkout")
     parser.add_argument("--verilator", default="verilator")
     parser.add_argument("--analyzer", default=str(
-        Path(os.environ["PDP10_PREFIX"]) / "bin/p10perf-ks10-seq-v2"))
+        Path(os.environ["PDP10_PREFIX"]) / "bin/p10perf-ks10-seq"))
     parser.add_argument("--dskfa", type=Path,
                         help="optional original DSKFAA0 extraction JSON")
     parser.add_argument("--evidence", type=Path,

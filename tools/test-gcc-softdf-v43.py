@@ -15,7 +15,7 @@ import runpy
 import subprocess
 import tempfile
 
-from compiler_stdlib_prefix_v1 import prepare_script_prefix
+from compiler_stdlib_prefix import prepare_script_prefix
 
 ROOT = Path(__file__).resolve().parents[1]
 ref = runpy.run_path(str(ROOT/'tools/test-gcc-softdf-v21.py'))

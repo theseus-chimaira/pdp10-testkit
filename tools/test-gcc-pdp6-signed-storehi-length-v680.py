@@ -31,7 +31,10 @@ def cases():
                 rows.append(dict(code=80 if op=='store' else 78,vol=vol,a=a,p=0,shape='direct',start=0,size=0,aligned=0))
     return rows
 
-def script(arch,bits,rows,opt):
+def script(arch,bits,rows,opt,pattern_names=False):
+    # The historical case codes classify the oracle's operations.
+    # Current GCC instruction numbers are generated, not a stable ABI.
+    # Keep the old script form for the archived comparison consumers.
     s=T['script'](arch,bits,rows).replace('-O2','-'+opt)
     a=s.index("    if c['shape']=='slot':")
     b=s.index("    cmd('set $m=gen_rtx_MEM",a)
@@ -71,6 +74,11 @@ def script(arch,bits,rows,opt):
     print('CASE',i,got,int(v('which_alternative')))""")
     s=s.replace("    cmd('set $out=(FILE*)fopen", "    length=int(v('(int)insn_default_length($i)'))\n    cmd('set $out=(FILE*)fopen")
     s=s.replace("print('CASE',i,got,int(v('which_alternative')))","print('CASE',i,got,int(v('which_alternative')),length)")
+    if pattern_names:
+        assert s.count("got!=c['code']")==2
+        predicate = ("(got < 0 or v('insn_data[%d].name'%got).string() != "
+                     "{78:'*sloadhi_1',79:'*sloadhi_2',80:'storehi'}[c['code']])")
+        s=s.replace("got!=c['code']",predicate)
     return s
 def instructions(s):
     out=[]
@@ -92,7 +100,7 @@ def main():
     def task(job):
         arch,bits=job;name='%s-%d'%job;d=a.work/name;d.mkdir()
         (d/'seed.c').write_text('unsigned f(unsigned x) { return x << 3; }\n')
-        (d/'probe.gdb').write_text(script(arch,bits,rows,a.opt))
+        (d/'probe.gdb').write_text(script(arch,bits,rows,a.opt,pattern_names=True))
         subprocess.run([cc,'-quiet','-march='+arch,'-mlong-long-%dbit'%bits,'-'+a.opt,'seed.c','-o','plain.s'],cwd=d,check=True)
         with (d/'gdb.log').open('xb') as f:subprocess.run(['gdb','-nx','-batch','-x','probe.gdb',cc],cwd=d,stdout=f,stderr=subprocess.STDOUT,check=True,timeout=240)
         log=(d/'gdb.log').read_text()
@@ -121,5 +129,6 @@ def main():
            source_complete=False,deployment_ready=False)
     with a.output.open('x') as f:json.dump(p,f,sort_keys=True,indent=2);f.write('\n')
     print('COMPLETE',p['cases'],p['deviations'],'deviations',p['rejected'],'rejects',len(errors),'errors')
-    if errors or p['deviations']:raise SystemExit(1)
+    if errors or p['deviations'] or p['rejected'] or p['cases'] != 4*len(rows):
+        raise SystemExit(1)
 if __name__=='__main__':main()

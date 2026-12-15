@@ -12,7 +12,7 @@ FILE p10_test_stdout_v1;
 FILE p10_test_stderr_v1;
 
 extern int p10_test_console_emit_v61e(void *, int);
-extern int __p10stdio_vformat_v2(const char *, va_list,
+extern int __p10stdio_vformat(const char *, va_list,
                                int (*)(void *, int), void *);
 
 #if defined(P10_STREAM_FPUTC) || defined(P10_STREAM_FPUTS) || \
@@ -73,7 +73,7 @@ int fprintf(FILE *stream, const char *format, ...)
     int result;
 
     va_start(ap, format);
-    result = __p10stdio_vformat_v2(format, ap, stream_emit, stream);
+    result = __p10stdio_vformat(format, ap, stream_emit, stream);
     va_end(ap);
     return result;
 }

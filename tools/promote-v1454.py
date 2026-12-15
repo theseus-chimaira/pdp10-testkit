@@ -30,7 +30,7 @@ try:
   for x in e.map(smoke,jobs):
    smoke_rows.append(x)
    if len(smoke_rows)%100==0:print('smoke',len(smoke_rows),flush=True)
- assert len(smoke_rows)==len(jobs);subprocess.run(['python3',kit/'tools/audit-installed-freestanding-v1.py'],env=env,check=True);assert all(sha(prefix/n)==v for n,v in live.items());assert all(sha(repo/n)==sha(z) for n,z in saved_sources.items());subprocess.run(['git','-C',str(repo),'apply',str(patch)],check=True);assert all(sha(repo/n)==m['source_files'][n]['sha256'] for n in srcs)
+ assert len(smoke_rows)==len(jobs);subprocess.run(['python3',kit/'tools/audit-installed-freestanding.py'],env=env,check=True);assert all(sha(prefix/n)==v for n,v in live.items());assert all(sha(repo/n)==sha(z) for n,z in saved_sources.items());subprocess.run(['git','-C',str(repo),'apply',str(patch)],check=True);assert all(sha(repo/n)==m['source_files'][n]['sha256'] for n in srcs)
  check=subprocess.run(['git','-C',str(repo),'diff','--check','--',*srcs],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);lines=check.stdout.splitlines();assert check.returncode==0 or (len(lines)==1 and lines[0].startswith('gcc/config/pdp10/pdp10.md:') and lines[0].endswith('new blank line at EOF.')),check.stdout
 except BaseException:
  t=target.with_name(target.name+'.rollback-v1454-'+uuid.uuid4().hex);shutil.copy2(saved,t);os.replace(t,target)

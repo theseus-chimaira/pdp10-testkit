@@ -1,5 +1,15 @@
 # Optimization acceptance policy v2, audit v4
 
+Historical comparison policy and audit record. For current PDP-6 GCC
+Phase H, relative ranks are diagnostic, not independent rejection
+gates. Preserve the existing absolute per-profile size, timing,
+stack, semantic and applicable physical-observation gates. At equal
+resident size prefer the faster qualified form in O2 and Os, without
+a higher peak stack for Os. See pdp10-doc/TOOLCHAIN/
+GCC-PDP6-PHASE-H-ADDRESSING.MD. The archived auditor below retains
+its original scope and comparisons; do not silently change its
+results or generalize the Phase H clarification to other suites.
+
 The required comparisons are KCC opt < noopt in total target words;
 GCC O1 < O0 in simulated ticks, O2 <= O1 and O2 <= Os in ticks,
 and Os < O0 in both total words and ticks. Text size is reported

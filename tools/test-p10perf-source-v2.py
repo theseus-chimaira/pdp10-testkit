@@ -87,7 +87,7 @@ def fixture_microcode(path, machine):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tool", default=str(
-        Path(os.environ["PDP10_PREFIX"]) / "bin/p10perf-source-v2"))
+        Path(os.environ["PDP10_PREFIX"]) / "bin/p10perf-source-word-layout"))
     parser.add_argument("--analyzer", default=str(
         Path(os.environ["PDP10_PREFIX"]) / "bin/p10perf"))
     parser.add_argument("--source-dir", type=Path,

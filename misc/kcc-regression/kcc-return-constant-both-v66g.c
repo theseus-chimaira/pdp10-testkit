@@ -78,7 +78,7 @@ int main(int argc, char **argv)
         ins((ones ? P_SETO : P_SETZ)+POF_BOTH,2,PTA_MINDEXED,0)->Pindex = index;
         ins(P_SETM,1,PTA_REGIS,2);
     }
-    if (words) codereturn_v65q(words);
+    if (words) codereturn(words);
     else code5(P_POPJ,VR_SP);
     flushcode();
     outstr("\t.bss\n\t.globl __test_exit\n__test_exit:\n\t.block 1\n");

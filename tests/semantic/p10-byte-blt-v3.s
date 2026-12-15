@@ -5,7 +5,7 @@ main:
  move 1,dstptr6
  move 2,srcptr6
  movei 3,140
- pushj 17,p10bcopy_v2
+ pushj 17,p10bcopy
  movei 4,src6
  movei 5,dst6
  movei 6,20
@@ -19,7 +19,7 @@ check6:
  move 1,dstptr9
  move 2,srcptr9
  movei 3,102
- pushj 17,p10bcopy_v2
+ pushj 17,p10bcopy
  movei 4,src9
  movei 5,dst9
  movei 6,21
@@ -33,7 +33,7 @@ check9:
  move 1,dstptr18
  move 2,srcptr18
  movei 3,41
- pushj 17,p10bcopy_v2
+ pushj 17,p10bcopy
  movei 4,src18
  movei 5,dst18
  movei 6,21
@@ -47,7 +47,7 @@ check18:
  move 1,dstptr36
  move 2,srcptr36
  movei 3,21
- pushj 17,p10bcopy_v2
+ pushj 17,p10bcopy
  movei 4,src36
  movei 5,dst36
  movei 6,21

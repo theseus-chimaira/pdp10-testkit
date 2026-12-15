@@ -157,10 +157,14 @@ def main():
         observed[:] = []
         rejected(lambda: dispatcher.run_selected(nested_id, True),
                  'nested DAS helper')
+        native_id = 'das-build-das-native-overlay-v327'
+        require(by_id[native_id]['enabled'] == 'yes' and
+                by_id[native_id]['profile'] == 'native',
+                'native DAS overlay fixture changed')
         with contextlib.redirect_stdout(io.StringIO()):
-            dispatcher.run_selected('das-build-das-native', allow_manual=True)
-        require(observed == [('sh', str(ROOT / by_id['das-build-das-native']['path']))],
-                'self-contained manual DAS native build was not dispatched once')
+            dispatcher.run_selected(native_id)
+        require(observed == [('sh', str(ROOT / by_id[native_id]['path']))],
+                'self-contained DAS native overlay build was not dispatched once')
         observed[:] = []
         source_var = 'PDP10_DEFERRED_LIBC_SOURCE'
         previous_source = os.environ.pop(source_var, None)

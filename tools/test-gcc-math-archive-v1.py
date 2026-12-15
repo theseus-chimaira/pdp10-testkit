@@ -9,7 +9,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = Path(os.environ['PDP10_PREFIX'])
 LIB = PREFIX / 'lib/gcc-lib/pdp10-dec-none/3.2'
-ARCHIVE = LIB / 'freestanding/libp10math-v1.a'
+ARCHIVE = LIB / 'freestanding/libp10math.a'
 
 
 def run(*args):

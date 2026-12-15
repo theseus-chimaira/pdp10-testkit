@@ -1,7 +1,7 @@
 /* Real allocator checks: reuse, coalescing, alignment, zeroing, growth. */
 #include <stddef.h>
 #include <stdlib.h>
-#include <p10heap-arena-v1.h>
+#include <p10heap-arena.h>
 
 static union {
     long double align;
@@ -15,7 +15,7 @@ int main(void)
     unsigned char *a, *b, *c, *d;
     size_t i;
     if (malloc(4) != (void *)0) return 1;
-    p10heap_init_v1(arena.bytes, sizeof(arena.bytes));
+    p10heap_init(arena.bytes, sizeof(arena.bytes));
     a = (unsigned char *)malloc(30);
     b = (unsigned char *)malloc(30);
     c = (unsigned char *)malloc(30);

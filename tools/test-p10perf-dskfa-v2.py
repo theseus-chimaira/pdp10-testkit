@@ -12,7 +12,7 @@ import tempfile
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tool", type=Path, default=Path(os.environ["PDP10_PREFIX"]) /
-                        "bin/p10perf-dskfa-v2")
+                        "bin/p10perf-dskfa")
     parser.add_argument("--extraction", type=Path, required=True)
     args = parser.parse_args()
     loader = importlib.machinery.SourceFileLoader("dskfa", str(args.tool))

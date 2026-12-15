@@ -970,7 +970,7 @@ Local evidence: $TMPDIR/kcc-link-console-v65d.RI9VyL41/ (replay-v1,
 oracle-v2, gcc-guard-v1, prototypes-v1.log, install-v65d).
 The replay used the source-matched e3d97f9 staged executable; only
 the corrected header was installed into PDP10_PREFIX, not a new binary.
-See pdp10-doc/TOOLCHAIN/KCC-STANDALONE-CONSOLE-20261130-V65D.MD.
+See pdp10-doc/TOOLCHAIN/KCC-RUNTIME-AND-LINKAGE.MD#standalone-console.
 
 ## Repair increment v65e (2026-11-30)
 

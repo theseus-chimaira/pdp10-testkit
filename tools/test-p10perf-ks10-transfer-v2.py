@@ -17,7 +17,7 @@ module tb;
   wire pending, complete;
   wire [35:0] result, fill_data;
   integer checks=0, fills=0, transfers=0, hits=0;
-  p10perf_ks10_transfer_v2 dut(.*);
+  p10perf_ks10_transfer_local_test dut(.*);
   task tick;
     begin
       #5;
@@ -131,7 +131,7 @@ endmodule
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--module", type=Path, default=Path.home() /
-                        "git/daimos-tools/rtl-v1/p10perf-ks10-transfer-v2.sv")
+                        "git/daimos-tools/rtl/p10perf-ks10-transfer-local-test.sv")
     parser.add_argument("--iverilog", default="iverilog")
     parser.add_argument("--vvp", default="vvp")
     parser.add_argument("--ivl-lib", type=Path)

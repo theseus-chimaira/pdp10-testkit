@@ -37,14 +37,14 @@ def main():
          'TYPE *typeptr[TS_MAX]; int tgcpu = TGCPU_PDP6;',
          'INT sizetype(TYPE *t) { return t->Tsize; }',
          'int tisbytepointer(TYPE *t) { (void)t; return 0; }',
-         'int tisdimode_v66y(TYPE *t) { return t && tisinteg(t) && sizetype(t)==2 && !tisfloat(t); }',
-         fn(current, "dimode_iconst_words_v66z"), wide, overflow,
+         'int tisdimode_impl(TYPE *t) { return t && tisinteg(t) && sizetype(t)==2 && !tisfloat(t); }',
+         fn(current, "dimode_iconst_words_impl"), wide, overflow,
          source[source.index("/* Canonical target floating images."):],
          fn(source, "targetint"), fn(source, "tolong"),
          fn(source, "copyflag"), fn(source, "setlog"),
-         fn(source, "dimode_narrow_word_v61g")]
-    if "fold_relation_v67d(int" in source:
-        c.append(fn(source, "fold_relation_v67d"))
+         fn(source, "dimode_narrow_word")]
+    if "fold_relation(int" in source:
+        c.append(fn(source, "fold_relation"))
     c.extend([fn(source, "evalbinop"), fn(source, "evalcast"),
               'static TYPE si,ui,sw,uw; static NODE a,b,e;',
               'static void init(TYPE *t,int spec,int bits,int uns) {',

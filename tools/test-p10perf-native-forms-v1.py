@@ -12,7 +12,7 @@ import subprocess
 def main():
     prefix = Path(os.environ["PDP10_PREFIX"])
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--backend", default=str(prefix / "bin/p10run-js-v1"))
+    parser.add_argument("--backend", default=str(prefix / "bin/p10run-js"))
     args = parser.parse_args()
     spec = importlib.util.spec_from_file_location(
         "reg", Path(__file__).with_name("test-p10run-backends-v1.py"))

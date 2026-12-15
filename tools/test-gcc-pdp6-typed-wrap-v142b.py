@@ -97,11 +97,11 @@ def compile_source(prefix,source,asm,arch,bits,opt,d,log):
         stdout=log,stderr=subprocess.STDOUT,check=True,timeout=60)
 
 
-def guest(prefix,d,arch,bits,emu,inputs,log):
+def guest(prefix,d,arch,bits,emu,inputs,log,startup=None,expected=(0,0)):
     subprocess.run([prefix/'bin/p10run','--machine','pdp6','--emulator',emu,'--gcc-extra',
         '-mlong-long-%dbit'%bits,'--gcc-extra','-march='+arch,'--mode','deposit','--exec-mode','step',
         '--step-limit','10000000','--timeout','45','--workdir',d/emu,'--name','typed-wrap-v142',
-        '--expect','__test_exit=0','--expect','fail_id=0',SUPPORT[0],*inputs,*SUPPORT[1:]],
+        '--expect','__test_exit=%o'%expected[0],'--expect','fail_id=%o'%expected[1],SUPPORT[0] if startup is None else startup,*inputs,*SUPPORT[1:]],
         env=dict(os.environ,PDP10_PREFIX=str(prefix)),stdout=log,stderr=subprocess.STDOUT,check=True,timeout=65)
 
 

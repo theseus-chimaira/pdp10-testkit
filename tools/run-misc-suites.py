@@ -10,7 +10,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from compiler_stdlib_prefix_v1 import prepare_shared, POLICY as STDLIB_POLICY
+from compiler_stdlib_prefix import prepare_shared, POLICY as STDLIB_POLICY
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = os.environ["PDP10_PREFIX"]

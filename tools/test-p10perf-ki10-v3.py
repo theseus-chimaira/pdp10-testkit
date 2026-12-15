@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     prefix = Path(os.environ["PDP10_PREFIX"])
-    parser.add_argument("--backend", default=str(prefix / "bin/p10run-js-v1"))
+    parser.add_argument("--backend", default=str(prefix / "bin/p10run-js"))
     parser.add_argument("--analyzer", default=str(prefix / "bin/p10perf"))
     args = parser.parse_args()
     spec = importlib.util.spec_from_file_location(

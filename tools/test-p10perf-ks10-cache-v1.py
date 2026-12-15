@@ -21,7 +21,7 @@ module tb;
     wire [35:0] word;
     reg expect_hit;
     reg [35:0] expect_word;
-    p10perf_ks10_cache_v1 dut(
+    p10perf_ks10_cache dut(
         .clk(clk), .reset(reset), .lookup_address(addr),
         .lookup_user(flags[0]), .lookup_read(flags[1]),
         .lookup_physical(flags[2]), .lookup_io(flags[3]),
@@ -60,7 +60,7 @@ endmodule
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--module", type=Path, default=Path.home() /
-                        "git/daimos-tools/rtl-v1/p10perf-ks10-cache-v1.sv")
+                        "git/daimos-tools/rtl/p10perf-ks10-cache.sv")
     parser.add_argument("--iverilog", default="iverilog")
     parser.add_argument("--vvp", default="vvp")
     parser.add_argument("--ivl-lib", type=Path)

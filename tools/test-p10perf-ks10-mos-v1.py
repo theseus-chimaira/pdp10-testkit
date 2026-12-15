@@ -10,7 +10,7 @@ import random
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tool", type=Path, default=Path.home() /
-                        "git/daimos-tools/p10perf-ks10-mos-v1.py")
+                        "git/daimos-tools/p10perf-ks10-mos.py")
     args = parser.parse_args()
     loader = importlib.machinery.SourceFileLoader("ksmos", str(args.tool))
     spec = importlib.util.spec_from_loader(loader.name, loader)
