@@ -16,11 +16,20 @@ def main():
     helper = ROOT / "daimos-tools/install-priv.sh"
     for name in REPOS:
         repo = ROOT / name
+        if name == "ts10":
+            # TS10 owns build and installation in its root Makefile.
+            assert not (repo / "build.sh").exists(), name
+            assert not (repo / "install-priv.sh").exists(), name
+            for target in ("build", "all", "install", "clean"):
+                subprocess.run(["make", "-n", "-C", str(repo), target],
+                               stdout=subprocess.DEVNULL, check=True)
+            print("PASS: TS10 Makefile entry points")
+            continue
         # GCC retains its source name until the concurrent compiler work is
         # complete. Older standalone emulator builders still have inline
         # helpers; they require their own consolidation, not a fictitious file.
         copy = repo / ("install-priv-v1.sh" if name == "pdp10-gcc" else helper.name)
-        if name not in ("pcjs", "pdp10-js", "pdp6", "sims", "ts10"):
+        if name not in ("pcjs", "pdp10-js", "pdp6", "sims"):
             assert copy.read_bytes() == helper.read_bytes(), name
         else:
             print("NOT COVERED by shared helper check (inline builder):", name)
@@ -69,7 +78,7 @@ def main():
                 assert not (blocked / "sample-v1").exists()
             finally:
                 blocked.chmod(0o755)
-    print("PASS: 15 helper copies, syntax, writable/forced dispatch, "
+    print("PASS: helper copies, builder entry points, writable/forced dispatch, "
           "sudo fallback and denied symlink destination")
 
 
