@@ -10,7 +10,9 @@ mkdir -p "$tmp/prefix/bin" "$tmp/work"
 cat > "$tmp/prefix/bin/pdp10-dec-none-gcc" <<EOF_GCC
 #!/bin/sh
 set -eu
-if test "\${1-}" = -print-libgcc-file-name; then
+# P10RUN asks for the runtime with the selected machine architecture.
+if test "\${1-}" = -march=ka10 && test "\${2-}" = -print-libgcc-file-name; then
+    test "\$#" -eq 2
     echo "$tmp/prefix/libgcc.darc"
     exit 0
 fi
