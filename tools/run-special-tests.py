@@ -11,7 +11,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "SPECIAL_TESTS.tsv"
-MANUAL_ROOTS = ROOT / "manifests/PDP10-MANUAL-ROOTS-20261201-v4.tsv"
+MANUAL_ROOTS = ROOT / "manifests/reviewed-manual-roots.tsv"
 
 
 def entries():
@@ -48,7 +48,7 @@ def require_reviewed_manual_roots(rows):
 
 def main(argv):
     if not argv or argv[0] not in ("list", "run", "run-all"):
-        raise SystemExit("usage: run-special-tests-v1.sh list | run ID | run-all")
+        raise SystemExit("usage: run-special-tests.sh list | run ID | run-all")
     rows = entries()
     selected = [row for row in rows if eligible(row)]
     if argv[0] == "list" and len(argv) == 1:
@@ -62,7 +62,7 @@ def main(argv):
         if len(selected) != 1:
             raise SystemExit("unknown, ineligible or native DAIMOS test: " + argv[1])
     elif argv[0] != "run-all" or len(argv) != 1:
-        raise SystemExit("usage: run-special-tests-v1.sh list | run ID | run-all")
+        raise SystemExit("usage: run-special-tests.sh list | run ID | run-all")
     if argv == ["run-all"]:
         require_reviewed_manual_roots(rows)
         selected = [row for row in selected if aggregate_eligible(row)]

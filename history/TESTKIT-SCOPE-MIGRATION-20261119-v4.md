@@ -24,7 +24,9 @@ The v4 ledger is mirrored in `daimos-testkit/tests/validation/`.
 The normal compiler matrix is unchanged. `SPECIAL_TESTS.tsv` now has
 260 entries: 235 enabled direct, 19 manual and six nested. The 25
 native guest tests are no longer registered or dispatched here. The
-separate `run-special-tests-v1.sh` selects only standalone manual roots.
+separate manual dispatcher selects only standalone manual roots. For
+current entry points and limitations, see the repository README.md;
+the command names below identify the historical checks.
 DAIMOS registers the 25 guest-native roots in its own independent
 `NATIVE-TOOLCHAIN-TESTS-v1.tsv`. All guest execution remains opt-in.
 

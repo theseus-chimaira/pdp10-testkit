@@ -7,7 +7,7 @@ import csv
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location(
-    "special_runner_v1", ROOT / "tools/run-special-tests-v1.py")
+    "special_runner", ROOT / "tools/run-special-tests.py")
 runner = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(runner)
 
@@ -18,7 +18,7 @@ historical = [row for row in manual if row["profile"] == "historical"]
 aggregate = [row for row in manual if runner.aggregate_eligible(row)]
 assert not historical and aggregate == selectable
 native = [row for row in manual if runner.native(row)]
-with (ROOT / "manifests/PDP10-MANUAL-ROOTS-20261201-v4.tsv").open(
+with (ROOT / "manifests/reviewed-manual-roots.tsv").open(
         encoding="ascii", newline="") as stream:
     pinned = list(csv.DictReader(stream, delimiter="\t"))
 assert pinned and tuple(pinned[0]) == ("id", "group", "path")
@@ -90,5 +90,5 @@ with patch.object(runner.subprocess, "run", side_effect=fake_run):
     assert not calls
     assert runner.main(["list"]) == 0
     assert not calls
-print("special runner dispatch v2: PASS (%d selectable, 0 native roots)" %
+print("special runner dispatch: PASS (%d selectable, 0 native roots)" %
       len(pinned))

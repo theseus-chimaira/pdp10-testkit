@@ -4,4 +4,4 @@ set -eu
 cd "$(dirname "$0")"
 export TMPDIR="${TMPDIR:-$HOME/tmp}"
 mkdir -p "$TMPDIR"
-exec python3 tools/run-special-tests-v1.py "$@"
+exec python3 tools/run-special-tests.py "$@"

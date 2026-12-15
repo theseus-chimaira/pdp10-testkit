@@ -82,7 +82,7 @@ retained old-owner source paths, invalid category placements, altered
 C/ASM fixture bytes and manifest changes. Its `--require-cross`
 option explicitly demands both repositories. It is registered under
 the PDP10 host `verify` suite; the DAIMOS Makefile exposes the same
-cross-repository check through `make test-testkit-scope-v1`.
+cross-repository check through `make test-testkit-scope`.
 `tools/audit-test-inventory-v1.py` and
 `tools/audit-script-ownership-v4.py` retain exact matrix/entrypoint
 ownership and manual/delegated script accounting. The DAIMOS OS

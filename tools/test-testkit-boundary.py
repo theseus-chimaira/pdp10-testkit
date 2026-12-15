@@ -254,21 +254,24 @@ def audit(daimos):
         # Native toolchain directories are now allowed here only when each
         # actual source is explicitly recorded in the v4 return ledger.
         approved = {r['new_path'] for r in ret}
-        # New guest-native smoke tests are not historical v4 transfers.
+        # Additional OS integration checks are not historical transfers.
         # Keep this list exact: a broad prefix exemption would hide
         # accidental compiler-only tests added to the DAIMOS checkout.
-        followon_guest_smokes = {
+        followon_checks = {
             'tests/validation/daimos-native-kcc-hello-v1.sh',
             'tests/validation/daimos-native-kcc-hello-v1.md',
             'tests/validation/native-dlink-symbols/absolute.s',
             'tests/validation/native-dlink-symbols/overlay.s',
             'tests/validation/native-dlink-symbols/resident.s',
             'tests/validation/native-dlink-symbols/run.sh',
+            # Bounded host checks of OS staging and native build integration.
+            'tests/validation/daimos-native-kcc-filename-limit.sh',
+            'tests/validation/daimos-native-kcc-phase-graph.py',
         }
-        for name in sorted(followon_guest_smokes):
+        for name in sorted(followon_checks):
             if not safe_path(daimos, name).is_file():
-                errors.append('missing approved guest smoke: ' + name)
-        approved.update(followon_guest_smokes)
+                errors.append('missing approved OS integration check: ' + name)
+        approved.update(followon_checks)
         for prefix in ('kcc-native-', 'kcc-kgen-', 'kcc-kir-',
                        'kcc-gccabi-', 'kcc-symbolic-', 'das-native-ascii7-',
                        'das-native-dobj-', 'das-native-global-spill-',

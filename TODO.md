@@ -7,11 +7,22 @@ There are 2739 compiler-matrix sources and 1428 special registrations
 (414 enabled, 1014 manual). Counts are selection, not execution.
 
 Restore the existing ownership contracts before declaring a clean
-inventory. Fresh audit results: 0 unowned sources (inventory PASS), 107 unowned/
-unconnected scripts (214 diagnostics), and 34 cross-repository boundary issues (unregistered native KCC files).
+inventory. Fresh audit results: 0 unowned sources (inventory PASS), 102 unowned/
+unconnected scripts (204 diagnostics), and 20 cross-repository boundary issues
+(unregistered native KCC files). The manual-root contract also needs review:
+1014 manual registrations, 52 reviewed roots, 963 additions and one removed
+root; the common rows have identical order. Both dispatcher tests reject
+this mismatch. Do not blanket approve the historical campaign roots or
+weaken aggregate dispatch. The live prefix additionally lacks the canonical
+KCC freestanding libp10c.a; a matched private prefix reaches the contract
+check. See README.md for the canonical entry points.
 Resolved 16 relocated path mismatches, the exact RUN ABI rename in the
 transferred DAS fixture and four registered native DLINK inputs. Original
-transfer hashes and ownership rules are unchanged.
+transfer hashes and ownership rules are unchanged. Four checkpoint-only
+KCC resume scripts and eight older DLINK replay variants were retired;
+two native KCC host checks were registered after execution. Retain the
+final DLINK replay and its four capacity assertions until current-source
+qualification. No new guest execution is claimed.
 Fixture integrity and raw-p10run ownership pass. The raw caller
 ledger correction is limited to the reviewed byte-identical CRT
 rename; all four GCC optimization profiles passed using the
@@ -177,11 +188,17 @@ PASS 2739 matrix sources, 146 companions, 1428 special registrations;
 fixture integrity PASS 1660 scripts, 375 matrix quoted includes;
 raw p10run ownership PASS 85/85.
 
-Remaining 107 unowned scripts require individual scope and dependency
-review. Prior literal-reference classification is not sufficient proof
-of retirement: check dynamic references, historical identities and
-actual test scope. No blanket registration or new verifier.
-Cross-repository boundary findings were not rerun in this pass.
+Retired five additional revision-bound G changed-cell replay scripts
+with exact original Git and manifest hashes, leaving the registered
+runtime compatibility and Phase H measurement roots unchanged.
+The retirement ledger now contains 323 scripts. Remaining 102 unowned
+scripts require individual scope and dependency review. Prior literal-reference
+classification is not sufficient proof of retirement: check dynamic
+references, historical identities and actual test scope. No blanket
+registration or new verifier. Current boundary findings are 30 native
+KCC files; four one-off recovery scripts were retired in daimos-testkit.
+Fixture integrity now covers 1655 scripts; the matrix and all registration
+counts are unchanged.
 
 ## Historical inventory checkpoint (2026-12-01)
 

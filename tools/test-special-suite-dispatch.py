@@ -19,7 +19,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 os.environ.setdefault('PDP10_PREFIX', str(Path.home() / 'cross'))
 MODULE = ROOT / 'tools/run-misc-suites.py'
-MANUAL_ROOTS = ROOT / 'manifests/PDP10-MANUAL-ROOTS-20261201-v4.tsv'
+MANUAL_ROOTS = ROOT / 'manifests/reviewed-manual-roots.tsv'
 
 
 def require(condition, reason):
@@ -28,7 +28,7 @@ def require(condition, reason):
 
 
 def main():
-    spec = importlib.util.spec_from_file_location('testkit_special_dispatch_v1',
+    spec = importlib.util.spec_from_file_location('testkit_special_dispatch',
                                                   str(MODULE))
     dispatcher = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(dispatcher)
@@ -123,7 +123,7 @@ def main():
     # or turn any source-pinned manual root into automatic coverage.
     by_id = {r['id']: r for r in registered}
     require(len(by_id) == len(registered), 'duplicate registered test ID')
-    enabled_id = 'test-script-ownership-v6'
+    enabled_id = 'test-script-ownership'
     manual_id = 'kcc-pdp6-rounded-fp-boundaries-v2'
     nested_id = next(r['id'] for r in registered
                      if r['group'] == 'das' and r['profile'] == 'nested')
@@ -213,7 +213,7 @@ def main():
                      if r['enabled'] == 'manual']
     pinned_manual = [(r['id'], r['group'], r['path']) for r in pinned]
     require(actual_manual == pinned_manual and bool(pinned_manual),
-            'manual-root set changed; explicitly review and version contract')
+            'manual-root set changed; explicitly review and update contract')
     listed = [line.split('\t', 1)[0] for line in
               listing.stdout.splitlines()]
     require(listed == expected_manual,

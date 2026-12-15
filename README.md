@@ -76,10 +76,13 @@ explicitly selected corrected private candidates pass ten of ten.
 The assembly calibration passes nine of nine native executions.
 
 Manual roots require explicit selection or the manual dispatcher.
-`./run-special-tests-v1.sh list` lists those roots.
-`./run-special-tests-v1.sh run ID` executes one; `run-all` executes
-all eligible manual roots. Some need a particular installed target or
-additional documented prerequisites. `run-misc-tests.sh verify` runs
+`./run-special-tests.sh list` lists those roots.
+`./run-special-tests.sh run ID` executes one; `run-all` executes
+all eligible manual roots only when the reviewed manual-root contract
+matches the registry. The current contract is stale (52 reviewed rows,
+1014 manual registrations); aggregate dispatch is refused pending review.
+Use explicit selection for an individually reviewed root with its required
+matched compiler/runtime prefix and documented prerequisites. `run-misc-tests.sh verify` runs
 the enabled verify, compatibility and validation groups, not just
 static inventory checks.
 
@@ -90,18 +93,18 @@ The last defaults to `../daimos-tools`.
 ## Inventory and preflight
 
 ```sh
-python3 tools/audit-test-inventory-v2.py
-python3 tools/audit-script-ownership-v6.py
-python3 tools/audit-raw-p10run-v2.py
-python3 tools/test-registered-fixture-integrity-v1.py
+python3 tools/audit-test-inventory.py
+python3 tools/audit-script-ownership.py
+python3 tools/audit-raw-p10run.py
+python3 tools/test-registered-fixture-integrity.py
 python3 tools/test-testkit-boundary.py --require-cross
 ```
 
 Current audit status (2026-12-15): inventory PASS (0 unowned test
-sources; 146 companion sources), script ownership FAIL (107 scripts reported both without a
+sources; 146 companion sources), script ownership FAIL (102 scripts reported both without a
 registered root and unconnected), raw p10run ownership PASS (85
-classified), cross-repository boundary FAIL (34 native KCC files).
-Registered fixture integrity PASS (1660 scripts, 2739 C-source
+classified), cross-repository boundary FAIL (20 native KCC files).
+Registered fixture integrity PASS (1655 scripts, 2739 C-source
 entries, 375 quoted includes). The canonical boundary audit preserves original transfer hashes.
 Review the remaining historical native KCC scripts individually rather
 than registering or dropping tests merely to pass.

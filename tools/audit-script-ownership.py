@@ -13,7 +13,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-LEDGER = ROOT / 'manifests/TEST-SCRIPT-OWNERSHIP-20261201-v10.tsv'
+LEDGER = ROOT / 'manifests/script-ownership.tsv'
 REGISTRY = ROOT / 'SPECIAL_TESTS.tsv'
 FIELDS = ('path', 'disposition', 'owner', 'reason')
 DISPATCHED_GROUPS = frozenset((
@@ -139,7 +139,7 @@ def audit():
                  direct[p]['enabled'] == 'yes' for p in scripts)
     manual = sum(p in direct and p not in owners and
                  direct[p]['enabled'] == 'manual' for p in scripts)
-    print('script_ownership_v6 scripts=%d registered_enabled=%d '
+    print('script_ownership scripts=%d registered_enabled=%d '
           'registered_manual=%d delegated=%d modules=%d '
           'entrypoints=%d manual_tools=%d replaced=%d superseded=%d' %
           (len(scripts), active, manual, counts['delegated'], counts['module-helper'],
