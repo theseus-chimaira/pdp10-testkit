@@ -9,10 +9,9 @@ work="$TMPDIR/daimos-p10fold-io-skip-20261012-v1-$$"
 mkdir -p "$work"
 trap 'rm -rf "$work"' EXIT HUP INT TERM
 
-make -C "$DAIMOS_REPO/tools/host" \
-    "$work/tools/host/p10fold" BUILD_ROOT="$work" \
+make -C "${PDP10_TOOLS_REPO:-$DAIMOS_REPO/../daimos-tools}" p10fold \
     PDP10_PREFIX="$PDP10_PREFIX" >/dev/null
-fold="$work/tools/host/p10fold"
+fold="${PDP10_TOOLS_REPO:-$DAIMOS_REPO/../daimos-tools}/p10fold"
 assembler="$PDP10_PREFIX/bin/das"
 
 # Both loops have the same instruction pair, but different fall-throughs.

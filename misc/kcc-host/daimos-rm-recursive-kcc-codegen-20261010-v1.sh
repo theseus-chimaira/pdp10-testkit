@@ -12,7 +12,7 @@ cd "$DAIMOS_REPO"
     -Iuserland/libc -Iuserland/exec \
     -Isystem/kernel/boot -Isystem/kernel/core \
     -Isystem/kernel/fs -Isystem/kernel/proc \
-    -Isystem/kernel/storage -Isystem/kernel/drivers -Itools/host \
+    -Isystem/kernel/storage -Isystem/kernel/drivers -I"$DAIMOS_REPO/../daimos-tools" \
     -DDAIMOS_CMD_PROGRAM=5 -S userland/exec/commands.c \
     -o "$work/commands.s" > "$work/kcc.log" 2>&1 || {
         cat "$work/kcc.log" >&2

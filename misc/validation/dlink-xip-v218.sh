@@ -11,8 +11,8 @@ mkdir -p "$work"
 trap 'rm -rf "$work"' EXIT HUP INT TERM
 
 ${HOST_CC:-cc} -std=c99 -O2 -Wall -Wextra -Werror \
-    -o "$work/dlink-v218" "$DAIMOS_REPO/tools/host/dlink.c" \
-    "$DAIMOS_REPO/tools/host/dobj.c"
+    -o "$work/dlink-v218" "${PDP10_TOOLS_REPO:-$DAIMOS_REPO/../daimos-tools}/dlink.c" \
+    "${PDP10_TOOLS_REPO:-$DAIMOS_REPO/../daimos-tools}/dobj.c"
 ${HOST_CC:-cc} -std=c99 -O2 -Wall -Wextra -Werror \
     -o "$work/xip-check-v218" "$here/dlink-xip-v218-check.c"
 

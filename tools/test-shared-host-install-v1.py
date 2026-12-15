@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the standalone and integrated host tool installation owners."""
+"""Verify mandatory daimos-tools installation and exclusive host tool ownership."""
 import hashlib
 import os
 from pathlib import Path
@@ -9,9 +9,6 @@ import tempfile
 HOME = Path.home()
 DAIMOS = Path(os.environ.get("DAIMOS_REPO", HOME / "git/DAIMOS"))
 TOOLS = Path(os.environ.get("PDP10_TOOLS_REPO", HOME / "git/daimos-tools"))
-# Some historical callers point PDP10_TOOLS_REPO at DAIMOS/tools/host.
-if not (TOOLS / "p10run-js.cjs").is_file():
-    TOOLS = HOME / "git/daimos-tools"
 TMP = Path(os.environ.get("TMPDIR") or HOME / "tmp")
 
 
@@ -41,27 +38,44 @@ def main():
         standalone = ["make", "-C", TOOLS,
                       "PDP10_PREFIX=" + str(prefix)]
         shared = ("bin/dlink", "bin/darc", "bin/pdp10-objdump",
-                  "include/tsfs-format.h")
-        private = ("bin/p10run", "bin/d6lz", "bin/p10run-js")
-        marker = prefix / "share/daimos/p10run-bootstrap-owner.txt"
-        run(*integrated, "-j2", "install")
-        assert marker.is_file()
-        bootstrap_version = version(prefix)
-        assert bootstrap_version.startswith("p10run-backend-")
-        expected = digest(prefix, shared)
+                  "bin/d6block", "bin/img2dpic", "bin/p10run",
+                  "bin/d6lz", "bin/p10run-js", "bin/sixmd-check",
+                  "include/tsfs-format.h", "include/pdp10-sixbit.h",
+                  "share/daimos-tools/libhelp/sixmd-desc.c",
+                  "share/daimos-tools/libhelp/sixmd-desc.h",
+                  "share/daimos-tools/libhelp/sixmd-bundle.h")
+        private = ("bin/mkauxstore", "bin/mkdtfs", "bin/csix")
+        missing = subprocess.run(list(map(str, integrated + ["install"])),
+                                 capture_output=True, text=True, timeout=120)
+        assert missing.returncode != 0
+        assert "Install daimos-tools first" in missing.stderr
+        assert all(not (prefix / name).exists() for name in shared + private)
+        markers = [prefix / "share/daimos" / name for name in
+                   ("p10run-bootstrap-owner.txt", "host-tools-owner.txt",
+                    "host-tools-owner-v1.txt")]
+        markers[0].parent.mkdir(parents=True)
+        for marker in markers:
+            marker.write_text("obsolete")
         run(*standalone, "install")
-        assert version(prefix) == bootstrap_version
-        assert not marker.exists()
+        assert version(prefix).startswith("p10run-backend-")
+        assert not any(marker.exists() for marker in markers)
+        expected = digest(prefix, shared)
+        run(*integrated, "install")
         assert digest(prefix, shared) == expected
         expected_private = digest(prefix, private)
-        run(*integrated, "install")
+        run(*standalone, "install")
         assert digest(prefix, private) == expected_private
-        run(*standalone, "uninstall")
+        assert digest(prefix, shared) == expected
+        run(*integrated, "uninstall")
         assert digest(prefix, shared) == expected
         assert all(not (prefix / name).exists() for name in private)
+        run(*integrated, "install")
+        run(*standalone, "uninstall")
+        assert all(not (prefix / name).exists() for name in shared)
+        assert digest(prefix, private) == expected_private
         run(*integrated, "uninstall")
-        assert not (prefix / "share/daimos/host-tools-owner.txt").exists()
-    print("PASS: standalone fallback, owner transfer, reinstall and uninstall")
+        assert all(not (prefix / name).exists() for name in private)
+    print("PASS: prerequisite refusal, exclusive owners, reinstall and uninstall")
 
 
 if __name__ == "__main__":

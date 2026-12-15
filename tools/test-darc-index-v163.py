@@ -109,7 +109,7 @@ def main():
             print('PASS',name,mode,len(cells)*2,flush=True)
     report=dict(schema='darc-index-v163',parent_sha256=sha(PARENT),historical_sha256=sha(HIST),
                 sources_sha256={str(f.relative_to(ROOT.parent)):sha(f) for f in
-                     (source/'dlink.c',source/'dobj.c',source/'dobj.h',daimos/'tools/host/dlink.c',daimos/'tools/host/dobj.c')},
+                     (source/'dlink.c',source/'dobj.c',source/'dobj.h')},
                 old_native_sha256=sha(a.old_native),tool_sha256=sha(Path(__file__)),
                 harness_sha256=sha(harness),
                 tools_sha256={k:sha(tools/k) for k in ('dlink','darc','das','kcc','p10run','pdp6')},

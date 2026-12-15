@@ -177,8 +177,7 @@ def main():
     report=dict(schema='darc-framing-v162',parent_sha256=sha(PARENT),
                 tool_sha256=sha(Path(__file__)),harness_sha256=sha(harness),
                 source_sha256={str(f.relative_to(ROOT.parent)):sha(f) for f in
-                    [*(source/n for n in ('dobj.c','dobj.h','dlink.c','darc.c')),
-                     daimos/'tools/host/dobj.c',daimos/'tools/host/dobj.h']},
+                    [*(source/n for n in ('dobj.c','dobj.h','dlink.c','darc.c'))]},
                 tools_sha256={k:sha(tools/k) for k in ('dlink','darc','das','kcc','p10run','pdp6')},
                 cases=cases,writer=writer,builds=builds,
                 source_complete=False,deployment_ready=False)
