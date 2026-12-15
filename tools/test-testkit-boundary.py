@@ -267,6 +267,11 @@ def audit(daimos):
             # Bounded host checks of OS staging and native build integration.
             'tests/validation/daimos-native-kcc-filename-limit.sh',
             'tests/validation/daimos-native-kcc-phase-graph.py',
+            'tests/validation/daimos-native-kcc-generation2-probes.sh',
+            'tests/validation/daimos-native-kcc-assembly-probes.py',
+            'tests/validation/daimos-native-kcc-probe-limits.py',
+            # Explicit native transition test, not a self-host claim.
+            'tests/validation/daimos-native-kcc-generation2-gate.sh',
         }
         for name in sorted(followon_checks):
             if not safe_path(daimos, name).is_file():
