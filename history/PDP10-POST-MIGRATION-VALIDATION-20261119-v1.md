@@ -9,7 +9,7 @@ in this sweep.
 
 ## Completed host-only checks
 
-- `test-testkit-boundary-v1.py --require-cross`: PASS after explicitly
+- `test-testkit-boundary.py --require-cross`: PASS after explicitly
   recognizing the two newly created DAIMOS-owned Hello-world smoke
   files. These are post-v4 files, not historical migration returns.
 - `audit-test-inventory-v1.py`: PASS, 2,210 matrix sources, 260 special

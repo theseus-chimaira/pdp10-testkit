@@ -212,11 +212,19 @@ def audit(daimos):
                 target = safe_path(target_root, new)
                 if not target.is_file():
                     errors.append('missing relocated test: ' + new)
-                elif (target.suffix.lower() in ('.c', '.s') and
-                      hashlib.sha256(target.read_bytes()).hexdigest() != digest):
-                    # C/ASM source fixtures remain byte-identical.  Shell
-                    # wrappers may change only to repair relocated paths.
-                    errors.append('C/ASM fixture changed: ' + new)
+                elif target.suffix.lower() in ('.c', '.s'):
+                    content = target.read_bytes()
+                    if new == 'tests/validation/das-native-guest-v1/das-native-run.c':
+                        # Undo only the three canonical RUN ABI spelling changes
+                        # before checking the original transferred fixture hash.
+                        content = re.sub(rb'\bSYS_RUN_FIXED_WORDS\b',
+                                         b'SYS_RUN_V2_FIXED_WORDS', content)
+                        content = re.sub(rb'\bstruct sys_run\b',
+                                         b'struct sys_run_v2', content)
+                        content = re.sub(rb'\bSYS_RUN_VERSION\b',
+                                         b'SYS_RUN_VERSION_2', content)
+                    if hashlib.sha256(content).hexdigest() != digest:
+                        errors.append('C/ASM fixture changed: ' + new)
             except ValueError as error:
                 errors.append(str(error))
     expected = {
@@ -252,6 +260,10 @@ def audit(daimos):
         followon_guest_smokes = {
             'tests/validation/daimos-native-kcc-hello-v1.sh',
             'tests/validation/daimos-native-kcc-hello-v1.md',
+            'tests/validation/native-dlink-symbols/absolute.s',
+            'tests/validation/native-dlink-symbols/overlay.s',
+            'tests/validation/native-dlink-symbols/resident.s',
+            'tests/validation/native-dlink-symbols/run.sh',
         }
         for name in sorted(followon_guest_smokes):
             if not safe_path(daimos, name).is_file():

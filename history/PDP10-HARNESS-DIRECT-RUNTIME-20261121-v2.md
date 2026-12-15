@@ -62,7 +62,7 @@ Tests run against the installed toolchain (`PDP10_PREFIX=$HOME/cross`):
 - `tools/test-special-compiler-stdlib-dispatch-v1.py`: PASS.
 - `tools/test-runner-result-accounting-v1.py`: PASS.
 - `tools/test-registered-fixture-integrity-v1.py`: PASS.
-- `tools/test-testkit-boundary-v1.py --require-cross`: PASS.
+- `tools/test-testkit-boundary.py --require-cross`: PASS.
 - Three injected ownership negative controls: a wrong supersession
   target, an orphaned historical script, and duplicate active ownership
   were each rejected by the v5 ownership audit.

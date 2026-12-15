@@ -77,7 +77,7 @@ fixture without removing the shared OS CRT used by DAIMOS tests.
 
 ## Enforced static validation
 
-`tools/test-testkit-boundary-v1.py` rejects missing destinations,
+`tools/test-testkit-boundary.py` rejects missing destinations,
 retained old-owner source paths, invalid category placements, altered
 C/ASM fixture bytes and manifest changes. Its `--require-cross`
 option explicitly demands both repositories. It is registered under

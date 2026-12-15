@@ -304,7 +304,7 @@ gcc-multidim-char-20261012-v1	validation	sh	misc/validation/pdp10-gcc-multidim-c
 linker-xip-format-v218	validation	sh	misc/validation/dlink-xip-v218.sh	host	manual	240
 das-dxr2-st2-v1070	validation	sh	misc/validation/dxr2-st2-v1070.sh	host	manual	180
 kcc-native-make-clean-suffix-v1	kcc-host	sh	misc/kcc-host/kcc-native-make-clean-suffix-20261010-v1.sh	host	yes	120
-testkit-compiler-os-boundary-v1	verify	python3	tools/test-testkit-boundary-v1.py	host	yes	120
+testkit-compiler-os-boundary	verify	python3	tools/test-testkit-boundary.py	host	yes	120
 das-check-920428-port-v1	das	sh	misc/das/check-920428-port-v1.sh	fast	yes	120
 kcc-c89-constant-eval-v1683	validation	sh	misc/validation/kcc-constant-eval-v1683/run-v1683.sh	pdp6	yes	180
 freestanding-selection	verify	python3	tools/test-freestanding-selection.py	host	yes	120
@@ -410,7 +410,7 @@ kcc-policy-split-v66g	verify	python3	tools/test-kcc-policy-split-v66g.py	multi-c
 kcc-return-constant-both-v66g	verify	python3	tools/test-kcc-return-constant-both-v66g.py	multi-cpu	yes	180
 gcc-return-pc-local-v60o	validation	python3	tools/test-gcc-return-pc-local-v60o.py	multi-cpu	manual	240
 gcc-trampoline-preserve-v60r	validation	python3	tools/test-gcc-trampoline-preserve-v60r.py	multi-cpu	manual	240
-phase-suite-ownership-v1	verify	python3	tools/test-phase-suite-ownership-v1.py	host	yes	120
+phase-suite-ownership	verify	python3	tools/test-phase-suite-ownership.py	host	yes	120
 exact-failure-selection-v28	verify	python3	tools/test-exact-failure-selection-v28.py	host	yes	120
 optimization-quality-v1	verify	python3	tools/test-optimization-quality-v1.py	host	yes	120
 optimization-quality-v2	verify	python3	tools/test-optimization-quality-v2.py	host	yes	120

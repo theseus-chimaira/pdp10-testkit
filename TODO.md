@@ -1,6 +1,6 @@
 # PDP-10 testkit — outstanding work
 
-## Current inventory and ownership blockers (2026-12-14)
+## Current inventory and ownership blockers (2026-12-15)
 
 The list-only runner selects 136834 SIMH and 243473 all-backend cells.
 There are 2739 compiler-matrix sources and 1428 special registrations
@@ -8,8 +8,10 @@ There are 2739 compiler-matrix sources and 1428 special registrations
 
 Restore the existing ownership contracts before declaring a clean
 inventory. Fresh audit results: 0 unowned sources (inventory PASS), 107 unowned/
-unconnected scripts (214 diagnostics), and 51 cross-repository boundary issues (16 missing
-relocated paths, 34 unregistered native files, one changed fixture).
+unconnected scripts (214 diagnostics), and 34 cross-repository boundary issues (unregistered native KCC files).
+Resolved 16 relocated path mismatches, the exact RUN ABI rename in the
+transferred DAS fixture and four registered native DLINK inputs. Original
+transfer hashes and ownership rules are unchanged.
 Fixture integrity and raw-p10run ownership pass. The raw caller
 ledger correction is limited to the reviewed byte-identical CRT
 rename; all four GCC optimization profiles passed using the

@@ -31,7 +31,7 @@ DAIMOS registers the 25 guest-native roots in its own independent
 Run the following host-only checks after a transfer:
 
 ```
-python3 tools/test-testkit-boundary-v1.py --require-cross
+python3 tools/test-testkit-boundary.py --require-cross
 python3 tools/audit-test-inventory-v1.py
 python3 tools/audit-script-ownership-v4.py
 python3 tools/test-special-suite-dispatch-v1.py

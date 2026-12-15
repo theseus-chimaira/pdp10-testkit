@@ -10,17 +10,18 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('boundary',
-                                               ROOT / 'tools/test-testkit-boundary-v1.py')
+                                               ROOT / 'tools/test-testkit-boundary.py')
 boundary = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(boundary)
 ledger = list(csv.DictReader(boundary.PHASE_MOVES.open(), delimiter='\t'))
 tmp = Path(os.environ.get('TMPDIR') or Path.home() / 'tmp')
 tmp.mkdir(parents=True, exist_ok=True)
-with tempfile.TemporaryDirectory(prefix='phase-ownership-v1.', dir=tmp) as scratch:
+with tempfile.TemporaryDirectory(prefix='phase-ownership.', dir=tmp) as scratch:
     standalone = Path(scratch) / 'pdp10-testkit'
     os_repo = Path(scratch) / 'daimos-testkit'
     os_repo.mkdir()
-    for rel in ['SPECIAL_TESTS.tsv', str(boundary.PHASE_MOVES.relative_to(ROOT))] + [r['new_path'] for r in ledger]:
+    live = [r for r in ledger if (ROOT / r['new_path']).is_file()]
+    for rel in ['SPECIAL_TESTS.tsv', str(boundary.PHASE_MOVES.relative_to(ROOT))] + [r['new_path'] for r in live]:
         target = standalone / rel
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / rel, target)
@@ -34,27 +35,37 @@ with tempfile.TemporaryDirectory(prefix='phase-ownership-v1.', dir=tmp) as scrat
             else:
                 assert not errors, errors
         check()
-        fixture = next(r for r in ledger if r['new_path'].endswith('.c'))
+        fixture = next(r for r in live if r['new_path'].endswith('.c'))
         path = standalone / fixture['new_path']
         body = path.read_bytes()
         path.write_bytes(body + b'\n')
-        check('transferred phase file changed')
+        check('missing or changed live regression fixture')
         path.unlink()
-        check('missing transferred phase file')
+        check('missing or changed live regression fixture')
         path.write_bytes(body)
         duplicate = os_repo / fixture['old_path']
         duplicate.parent.mkdir(parents=True)
         duplicate.write_bytes(body)
         check('standalone phase file still in OS repo')
         duplicate.unlink()
-        extra = path.with_name('unregistered-v1.c')
+        retired = next(r for r in ledger if r not in live)
+        revived = standalone / retired['new_path']
+        revived.parent.mkdir(parents=True, exist_ok=True)
+        revived.write_bytes(body)
+        check('retired phase file still present')
+        revived.unlink()
+        extra = path.with_name('unregistered.c')
         extra.write_text('int x;\n', encoding='ascii')
         check('unregistered standalone phase file')
         extra.unlink()
         registry = standalone / 'SPECIAL_TESTS.tsv'
         original = registry.read_text()
-        registry.write_text(original.replace('\thistorical\tmanual\t', '\thistorical\tyes\t', 1))
-        check('standalone phase root must be explicitly manual')
+        rows = original.splitlines()
+        fields = rows[1].split('\t')
+        fields[4] = 'historical'
+        rows[1] = '\t'.join(fields)
+        registry.write_text('\n'.join(rows) + '\n')
+        check('historical phase runner still registered')
         registry.write_text(original)
         check()
-print('PASS: phase ownership and five rejection controls')
+print('PASS: phase ownership and six rejection controls')

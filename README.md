@@ -94,17 +94,17 @@ python3 tools/audit-test-inventory-v2.py
 python3 tools/audit-script-ownership-v6.py
 python3 tools/audit-raw-p10run-v2.py
 python3 tools/test-registered-fixture-integrity-v1.py
-python3 tools/test-testkit-boundary-v1.py --require-cross
+python3 tools/test-testkit-boundary.py --require-cross
 ```
 
-Current audit status (2026-12-14): inventory PASS (0 unowned test
+Current audit status (2026-12-15): inventory PASS (0 unowned test
 sources; 146 companion sources), script ownership FAIL (107 scripts reported both without a
 registered root and unconnected), raw p10run ownership PASS (85
-classified), cross-repository boundary FAIL (51 issues).
+classified), cross-repository boundary FAIL (34 native KCC files).
 Registered fixture integrity PASS (1660 scripts, 2739 C-source
-entries, 375 quoted includes). The boundary audit still uses some
-pre-consolidation names and hashes; investigate each mismatch rather
-than updating expected digests or dropping tests merely to pass.
+entries, 375 quoted includes). The canonical boundary audit preserves original transfer hashes.
+Review the remaining historical native KCC scripts individually rather
+than registering or dropping tests merely to pass.
 These are static results, not compiler or guest execution. See TODO.md.
 The registered manual native-pointer-wrap and native-frame-address suites
 reuse the existing typed-wrap oracle and guest harness; see TODO.md for
