@@ -30,7 +30,10 @@ print(prepare_script_prefix(os.environ["P10TK_ADJBP_RUNTIME_OUT"],
 )
 
 for cpu in pdp6 ka10 ks10; do
-    runtime="$PDP10_PREFIX/lib/kcc/${cpu}rt-adjbp.s"
+    case "$cpu" in
+        pdp6|ka10) runtime="$PDP10_PREFIX/lib/kcc/kccrt-adjbp.s" ;;
+        ks10) runtime="$PDP10_PREFIX/lib/kcc/ks10rt-adjbp.s" ;;
+    esac
     mkdir -p "$scratch/run-$cpu"
     if PDP10_PREFIX="$compiler_prefix" "$p10run" \
         --machine "$cpu" --mode deposit --exec-mode step \
