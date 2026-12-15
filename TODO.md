@@ -8,7 +8,7 @@ There are 2739 compiler-matrix sources and 1428 special registrations
 
 Restore the existing ownership contracts before declaring a clean
 inventory. Fresh audit results: 0 unowned sources (inventory PASS), 102 unowned/
-unconnected scripts (204 diagnostics), and 10 cross-repository boundary issues
+unconnected scripts (204 diagnostics), and 5 cross-repository boundary issues
 (unregistered native KCC files). The manual-root contract also needs review:
 1014 manual registrations, 52 reviewed roots, 963 additions and one removed
 root; the common rows have identical order. Both dispatcher tests reject
@@ -25,7 +25,12 @@ final DLINK replay and its four capacity assertions until current-source
 qualification. Six further native checkpoint/superseded scripts were
 retired; four canonical native transition/probe paths are owned by the
 explicit OS Make targets. Actual transition status is recorded in
-daimos-testkit/TODO.MD; no full native self-host result is claimed.
+daimos-testkit/TODO.MD; no full native self-host result is claimed. Two selfhost runners and
+the paired KGEN replay/media helpers have been consolidated; the
+shared assignment-recovery helper and six callers use canonical paths.
+Both recovery modes passed host argument-vector/configuration
+comparison. Five remaining native diagnostics/replays still need
+review. No new guest qualification is claimed.
 Fixture integrity and raw-p10run ownership pass. The raw caller
 ledger correction is limited to the reviewed byte-identical CRT
 rename; all four GCC optimization profiles passed using the

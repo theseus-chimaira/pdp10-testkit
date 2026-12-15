@@ -103,7 +103,7 @@ python3 tools/test-testkit-boundary.py --require-cross
 Current audit status (2026-12-15): inventory PASS (0 unowned test
 sources; 146 companion sources), script ownership FAIL (102 scripts reported both without a
 registered root and unconnected), raw p10run ownership PASS (85
-classified), cross-repository boundary FAIL (10 native KCC files).
+classified), cross-repository boundary FAIL (5 native KCC files).
 Registered fixture integrity PASS (1655 scripts, 2739 C-source
 entries, 375 quoted includes). The canonical boundary audit preserves original transfer hashes.
 Review the remaining historical native KCC scripts individually rather

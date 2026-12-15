@@ -272,6 +272,11 @@ def audit(daimos):
             'tests/validation/daimos-native-kcc-probe-limits.py',
             # Explicit native transition test, not a self-host claim.
             'tests/validation/daimos-native-kcc-generation2-gate.sh',
+            # Explicit selfhost root and shared checkpoint diagnostic helpers.
+            'tests/validation/daimos-native-kcc-selfhost-full256.sh',
+            'tests/validation/daimos-native-kcc-resume-assignment.py',
+            'tests/validation/daimos-native-kcc-resume-media.py',
+            'tests/validation/daimos-native-kgen-cceval-replay.sh',
         }
         for name in sorted(followon_checks):
             if not safe_path(daimos, name).is_file():
