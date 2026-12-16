@@ -51,9 +51,9 @@ def main():
             assert 'result=PASS\n' in report
             fields = dict(line.split('=',1) for line in report.splitlines()
                           if '=' in line and line.split('=',1)[0] in ('libc','integer_abi'))
-            expected = (prefix/'lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10c-v2.a'
-                        if bits==72 else prefix/'lib/kcc/freestanding/libp10c-v2.a'
-                        if cc=='kcc' else prefix/'lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10c-v2.a')
+            expected = (prefix/'lib/gcc-lib/pdp10-dec-none/3.2/raw72/freestanding/libp10c.a'
+                        if bits==72 else prefix/'lib/kcc/freestanding/libp10c.a'
+                        if cc=='kcc' else prefix/'lib/gcc-lib/pdp10-dec-none/3.2/freestanding/libp10c.a')
             assert Path(fields['libc']).samefile(expected),(folder,fields,expected)
             assert fields['integer_abi']==str(bits),(folder,fields)
             images.append((path/'guest.dxr').read_bytes())

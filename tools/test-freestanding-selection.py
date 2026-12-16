@@ -24,7 +24,7 @@ def main():
            ["kcc-libc-strpbrk.s", "kcc-libc-strspn.s"],
            ("strpbrk", "strspn"))
     expect("pushj 17,strcpy\npushj 17,strchr\n", "pdp6",
-           ["kcc-libc-string.s"], ("strcpy", "strchr"))
+           ["kcc-libc-strchr.s", "kcc-libc-strcpy.s"], ("strcpy", "strchr"))
     expect("memcpy:\n popj 17,\n pushj 17,memcpy\n", "pdp6", [], ())
     expect("pushj 17,memset\n", "pdp6", ["kcc-libc-memset.s"],
            ("memset",))

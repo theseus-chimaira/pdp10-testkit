@@ -27,7 +27,7 @@ CTYPE_C_LOCALE_SYMBOLS = ("isprint", "isspace")
 # A single source file may export several symbols.
 MEMBERS = {
     **{symbol: "kcc-libc-ctype-c-locale.s" for symbol in CTYPE_C_LOCALE_SYMBOLS},
-    **{symbol: "kcc-libc-string.s" for symbol in STRING_SYMBOLS},
+    **{symbol: "kcc-libc-%s.s" % symbol for symbol in STRING_SYMBOLS},
     **{symbol: "kcc-libc-%s.s" % symbol
        for symbol in ("strlen", "strcmp", "strncmp") + SEARCH_SYMBOLS},
     "memcmp": "kcc-libc-memcmp.s",
