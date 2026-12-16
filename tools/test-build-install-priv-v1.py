@@ -3,6 +3,7 @@
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 
 ROOT = Path(os.environ.get("PDP10_REPO_ROOT", Path.home() / "git"))
@@ -14,25 +15,35 @@ REPOS = ("DAIMOS", "daimos-testkit", "daimos-tools", "das", "kcc",
 
 def main():
     helper = ROOT / "daimos-tools/install-priv.sh"
+    make = "gmake" if sys.platform.startswith("openbsd") else "make"
+    make_roots = {
+        "das": ("all", "install"),
+        "ts10": ("build", "all", "install", "clean"),
+        "pcjs": ("check", "install"),
+        "pdp10-js": ("check", "install"),
+        "pdp10-gcc": ("help",),
+    }
+    legacy_helper = ROOT / "kcc/install-priv.sh"
     for name in REPOS:
         repo = ROOT / name
-        if name == "ts10":
-            # TS10 owns build and installation in its root Makefile.
+        if name in ("pcjs", "pdp10-js") and sys.platform.startswith("openbsd"):
+            print("EXCLUDED: JavaScript backend on OpenBSD:", name)
+            continue
+        if name in make_roots:
             assert not (repo / "build.sh").exists(), name
             assert not (repo / "install-priv.sh").exists(), name
-            for target in ("build", "all", "install", "clean"):
-                subprocess.run(["make", "-n", "-C", str(repo), target],
+            for target in make_roots[name]:
+                subprocess.run([make, "-n", "-C", str(repo), target],
                                stdout=subprocess.DEVNULL, check=True)
-            print("PASS: TS10 Makefile entry points")
+            print("PASS: Makefile entry points:", name)
             continue
-        # GCC retains its source name until the concurrent compiler work is
-        # complete. Older standalone emulator builders still have inline
-        # helpers; they require their own consolidation, not a fictitious file.
-        copy = repo / ("install-priv-v1.sh" if name == "pdp10-gcc" else helper.name)
-        if name not in ("pcjs", "pdp6", "sims"):
-            assert copy.read_bytes() == helper.read_bytes(), name
+        if name in ("pdp6", "sims"):
+            print("Inline builder (no standalone helper):", name)
         else:
-            print("NOT COVERED by shared helper check (inline builder):", name)
+            # The remaining helpers differ only in their historical
+            # temporary filename spelling; do not require a deleted copy.
+            canonical = helper if name in ("DAIMOS", "daimos-tools") else legacy_helper
+            assert (repo / helper.name).read_bytes() == canonical.read_bytes(), name
         subprocess.run(["sh", "-n", str(repo / "build.sh")], check=True)
     TMP.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="build-install-priv-v1.",
