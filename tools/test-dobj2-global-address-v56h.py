@@ -26,7 +26,14 @@ def read_words(path):
 
 def read_object(path):
     w = read_words(path)
-    version = {sixbit('DOBJ1 '): 1, sixbit('DOBJ2 '): 2}[w[0]]
+    # Current DAS also emits DOBJ3 and ABI-tagged DOBJnA objects.
+    # Their five-word header and record layout are identical; the tag
+    # requires the corresponding ABI in the right half of header word 3.
+    magic = {sixbit('DOBJ%d%s' % (version, suffix)): (version, suffix)
+             for version in (1, 2, 3) for suffix in (' ', 'A')}
+    version, suffix = magic[w[0]]
+    abi = w[3] & RH
+    assert (suffix == ' ' and abi == 0) or (suffix == 'A' and abi in (71, 72))
     t, d = w[1] >> 18, w[1] & RH
     b, ns = w[2] >> 18, w[2] & RH
     nr = w[3] >> 18
