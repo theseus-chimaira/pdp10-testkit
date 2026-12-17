@@ -3927,5 +3927,50 @@
       "Parallel work changed a shared temporary path marker; verified fixed absolute evidence directory used for final results. No other workspace changed.",
       "No emulator, timing, installed compiler or runtime changes."
     ]
+  },
+  "extended_unpacked_wide_bitfield": {
+    "date": "2026-12-17",
+    "baseline_master": "d3eca481",
+    "master": "7e60d6bfb5f48ff0a677f4ed2feb4f275d7b04d1",
+    "previous_ka10": "e9db5a90",
+    "ka10_merged": "6f00d6eebcadc4f45ae4f4423420d67e99885880",
+    "master_cc1_sha256": "edc95b97f430afc25489834592dd7ef053a1edd19fd66dcd9e947238a8940199",
+    "ka10_cc1_sha256": "34f79d9ea8b4bbe281b01669574c834522243ab3c7a7db7e9b66a44cbaffe56e",
+    "source_paths_checked_per_compiler": 1904,
+    "scope": "Permit existing physical partial-DI field coordinate walker for an actual 37..71-bit DECL_BIT_FIELD in extended mode, even when enclosing record is unpacked. Seven inserted lines in expr.c. No full DI pair change.",
+    "previous_failures_repaired": 4,
+    "registered_fixtures": [
+      "gcc-wide-bitfield-words-v60b",
+      "gcc-wide-bitfield-watch-v1467",
+      "gcc-wide-bitfield-static-v60b"
+    ],
+    "focused_guest_runs": 48,
+    "control_profiles": 1296,
+    "control_exact": 1280,
+    "non_kl10_exact": 1080,
+    "changed_profiles": 16,
+    "changed_guest_runs_passed": 32,
+    "canonical_target_files_exact": 81,
+    "ka10_assembly_exact": 514,
+    "ka10_unsupported_diagnostics_exact": 6,
+    "registered_guest_runs_per_compiler": 288,
+    "prior_artifacts_exact": 360,
+    "combined_artifacts_exact": 432,
+    "evidence_root": "tmp/gcc-kl10-unpacked-wide.zEPneecH",
+    "evidence_sha256": {
+      "controls.json": "4682cf4d46965c77e5f668c524e6eac1faa56b9e3f947227292d4d166b9b5f1e",
+      "ka10-replay.json": "3766de2c99c9e35ed44d8932dfa0f96a0f1faec7f39e98d7318479f62e34bda7",
+      "canonical.sha256": "f94d71085e5f0a74050c860b4a874c437aedcd525ba2badcf20ef064fb4d26b1",
+      "registered.log": "d1307d81115b08a6259479dff60be981975564a071b7eaa129a9bfac016d32b0",
+      "registered.sha256": "b96dd3f48ba358d5bc718b4894c6cb7dada0671cefa6fd4d69be97045c50549b",
+      "combined-record.log": "0964112a0cfc5755a1d9a6c456d9e078de3c2222c97e8d5e899d05b3e752b747",
+      "combined-record.sha256": "b96dd3f48ba358d5bc718b4894c6cb7dada0671cefa6fd4d69be97045c50549b",
+      "gcc-wide-bitfield-words-v60b-focus.json": "e6471a57aaed434ca129b30a1966ca2ec5d9bdb16c0bac6803316cb80e7337bc",
+      "gcc-wide-bitfield-watch-v1467-focus.json": "e6471a57aaed434ca129b30a1966ca2ec5d9bdb16c0bac6803316cb80e7337bc",
+      "gcc-wide-bitfield-static-v60b-focus.json": "e6471a57aaed434ca129b30a1966ca2ec5d9bdb16c0bac6803316cb80e7337bc"
+    },
+    "limitations": [
+      "Scope is the enumerated wide bit-field regression and control profiles; no claim of general extended libc, full compiler qualification, timing or peak-stack qualification. No runtime, emulator or live installation change."
+    ]
   }
 }

@@ -84,6 +84,9 @@ def main():
         ('packed-pair-access', ROOT/'tests/semantic/regression/gcc-pdp6-packed-pair-access-v198.c', {}, {}),
         ('packed-param-pair', ROOT/'tests/semantic/regression/gcc-pdp6-packed-param-pair-v196.c', {}, {}),
         ('packed-wide-grid', ROOT/'tests/semantic/regression/gcc-pdp6-packed-wide-grid-v203.c', {}, {}),
+        ('wide-bitfield-words', ROOT/'tests/semantic/regression/gcc-wide-bitfield-words-v60b.c', {}, {}),
+        ('wide-bitfield-watch', ROOT/'tests/semantic/regression/gcc-wide-bitfield-watch-v1467.c', {}, {}),
+        ('wide-bitfield-static', ROOT/'tests/semantic/regression/gcc-wide-bitfield-static-v60b.c', {}, {}),
         ('packed-memory-home', ROOT/'tests/semantic/regression/gcc-pdp6-packed-memory-home-v867.c', {}, {}),
         ('packed-double-continuous', ROOT/'tests/semantic/regression/gcc-packed-double-continuous-v60d.c', {}, {}),
         ('packed-pointer-continuous', ROOT/'tests/semantic/regression/gcc-packed-pointer-continuous-v60c.c', {}, {}),
@@ -112,7 +115,7 @@ def main():
                 syms={n:int(v,8) for n,v in (l.split() for l in mp.read_text().splitlines())}
                 probes=dict(expected);probes[syms['fail_id']]=0
                 # The independent bitwise pair-layout oracle is intentionally slow.
-                steps=10000000 if name in ('packed-pair-access', 'packed-memory-home', 'packed-wide-grid') else 100000
+                steps=10000000 if name in ('packed-pair-access', 'packed-memory-home', 'packed-wide-grid', 'wide-bitfield-words', 'wide-bitfield-watch', 'wide-bitfield-static') else 100000
                 m.execute(image,case,probes,syms['done'],steps=steps,extra_words=seed)
     print('PASS native global record and pointer regressions',work,flush=True)
 
