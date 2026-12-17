@@ -79,6 +79,7 @@ def main():
         ('packed-union', ROOT/'tests/semantic/regression/gcc-pdp6-packed-union-width-v192.c', {}, {}),
         ('packed-crossing', ROOT/'tests/codegen/kl10/gcc-global-packed-crossing.c', extra, final),
         ('packed-named', ROOT/'tests/semantic/regression/gcc-pdp6-packed-named-v187.c', {}, {}),
+        ('packed-param-array', ROOT/'tests/semantic/regression/gcc-pdp6-packed-param-array-v189.c', {}, {}),
         ('packed-convert', ROOT/'tests/semantic/regression/gcc-pdp6-packed-convert-v27.c', {}, {}),
         ('packed-block-copy', ROOT/'tests/codegen/kl10/gcc-global-packed-block-copy.c', block_seed, block_final),
     )

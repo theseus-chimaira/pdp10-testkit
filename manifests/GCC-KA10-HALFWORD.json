@@ -3522,5 +3522,48 @@
       "Pre-existing KL10 failures are not passes; fix before further optimization. No emulator, runtime, installation, or master changes.",
       "The rejected broad rematerialization and expiry candidates have not been fully semantically qualified; the accepted limited candidate passes all changed guest profiles."
     ]
+  },
+  "extended_dynamic_packed_scalar": {
+    "date": "2026-12-17",
+    "baseline_master": "6f388a23",
+    "master": "6f693252d826ebe096caa3f42a90b019ca92c112",
+    "previous_ka10": "b0919093",
+    "ka10_merged": "7a5d319d7005c5e6672e9fb66d2eac75bdebc60e",
+    "master_cc1_sha256": "689413784a864d25b16ba8f654dd8b612711fd8e8215356c09ea853f9d091b9d",
+    "ka10_cc1_sha256": "85a32c4c24a5277ee2e75316d15b4f683620800ac076b2bcc97560117a8db91f",
+    "source_paths_checked_per_compiler": 1904,
+    "scope": "Extended scalar packed fields with proved word-addressed root and byte-integral dynamic stride. Constant field position and dynamic word/byte coordinates stay separate. Reuse physical scalar slices before reload; exclude local-only even-position optimization. No packed-record pointer ABI change.",
+    "fixture": "tests/semantic/regression/gcc-pdp6-packed-param-array-v189.c",
+    "fixed_ice_profiles": 2,
+    "focused_guest_runs": 16,
+    "registered_guest_runs_per_compiler": 112,
+    "prior_artifacts_exact": 144,
+    "combined_artifacts_exact": 168,
+    "control_profiles": 720,
+    "control_exact": 696,
+    "control_changed": 14,
+    "control_fixed_compile": 2,
+    "control_existing_ice": 8,
+    "combined_ka10_exact": 514,
+    "combined_ka10_unsupported_diagnostics_exact": 6,
+    "remaining_failures": {
+      "packed-memory-home-v867": "Eight extended ICE profiles; address of 54-bit packed array element at bit 9, word pointer cannot encode byte position. Need coherent extended continuous aggregate pointer representation, not rounded address or removal of abort.",
+      "gcc-packed-double-words-v60d": "All eight SIMH profiles on both baseline and candidate return 1, fail_id=1; packed double word layout remains wrong. Changed dynamic scalar prefix/suffix lowering occurs later, not validated by failing guest; no full semantic pass claimed."
+    },
+    "evidence_root": "tmp/gcc-kl10-packed-home.6y2nctOb",
+    "evidence_sha256": {
+      "controls.json": "b2b1fe3c039cee47f3e88b859ca26785b46f463b23c93a692e8f10e5e23f3f37",
+      "focus-second.json": "e6471a57aaed434ca129b30a1966ca2ec5d9bdb16c0bac6803316cb80e7337bc",
+      "registered-expanded.log": "a421201e18e0487b0c8567f3e47277605008648c2f9f865276e114aecb5737a0",
+      "registered-expanded.sha256": "571a7e3f190e63d196d9d5d0a8343789b8048f70084c4b915c3a53a0de84ca5a",
+      "combined-record.log": "7c7877178a6cca6d3d221f30d207e53565d555832cfed84eb94e8485b4b1b5e2",
+      "combined-record.sha256": "571a7e3f190e63d196d9d5d0a8343789b8048f70084c4b915c3a53a0de84ca5a",
+      "combined-replay.json": "961d056b625a9120972e9026f93f3a9c8757a79c9935663b6be15455ae248c0f",
+      "double-focus.json": "bebb24975a4795099d91beac221aa73abc0b3909c5efe35f2a1bafe48e945136"
+    },
+    "limitations": [
+      "First candidate entered a local even-field RTL pattern at Os. Exclude local-only branch and replay all eight profiles successfully.",
+      "Remaining eight packed-memory-home ICEs and packed double failure remain open, not accepted as passing controls. No runtime, emulator, timing or live publication changes."
+    ]
   }
 }
