@@ -16,7 +16,9 @@ def sha(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
-def script(arch,bits,opt):
+def script(arch,bits,opt,ka10=None):
+    active = arch != 'ka10' or ka10 == 'after'
+    forms = "[('pair', int(v('CODE_FOR_sign_extendsi')))]" if ka10 else repr(FORMS)
     return r'''set pagination off
 set confirm off
 break pdp10_elide_extensions
@@ -59,7 +61,7 @@ for name,code in FORMS:
         if context=='deleted_second':cmd('set $second->volatil=1')
         cmd('call pdp10_elide_extensions(get_insns())')
         actual=int(v('$test->volatil'))
-        expect=int(int(v('optimize'))>0 and context in ('adjacent','notes'))
+        expect=int(ACTIVE and int(v('optimize'))>0 and context in ('adjacent','notes'))
         print('CASE',name,context,got,actual,expect,actual_length)
         if actual!=expect:raise ValueError((name,context,actual,expect))
         if context!='deleted_second' and int(v('$second->volatil')):raise ValueError(('lost required zero extension',context))
@@ -68,16 +70,20 @@ for name,code in FORMS:
 print('DONE',len(FORMS)*len(CONTEXTS))
 end
 continue
-'''.replace('ARCH',arch).replace('BITS',str(bits)).replace('OPT',opt).replace('FORMS',repr(FORMS)).replace('CONTEXTS',repr(CONTEXTS))
+'''.replace('ARCH',arch).replace('BITS',str(bits)).replace('OPT',opt).replace('FORMS',forms).replace('CONTEXTS',repr(CONTEXTS)).replace('ACTIVE',repr(active))
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for n in ('cc1','work','output'):p.add_argument('--'+n,type=Path,required=True)
+    p.add_argument('--ka10',choices=('before','after'),
+                   help='include KA10, with adjacent-pair elimination disabled or enabled')
+    p.add_argument('--expected-sha256',default=CC_HASH,
+                   help='expected cc1 hash (historical compiler by default)')
     a=p.parse_args()
     a.work.mkdir()
     cc=a.cc1.resolve()
-    if sha(cc)!=CC_HASH:raise ValueError('compiler identity')
+    if sha(cc)!=a.expected_sha256:raise ValueError('compiler identity')
 
     def test(profile):
         arch,bits,opt=profile
@@ -85,7 +91,7 @@ def main():
         d=a.work/name
         d.mkdir()
         (d/'seed.c').write_text('unsigned f(unsigned x) { return x << 3; }\n')
-        (d/'probe.gdb').write_text(script(arch,bits,opt))
+        (d/'probe.gdb').write_text(script(arch,bits,opt,a.ka10))
         r=dict(profile=name,status='FAIL')
         try:
             subprocess.run([cc,'-quiet','-march='+arch,'-mlong-long-%dbit'%bits,'-'+opt,'seed.c','-o','plain.s'],cwd=d,check=True,timeout=60)
@@ -102,9 +108,10 @@ def main():
         print(name,r['status'],r.get('error',''),flush=True)
         return r
 
-    jobs=[(arch,bits,opt) for arch in ('base','pdp6') for bits in (71,72) for opt in ('O0','O1','O2','Os')]
+    arches=('base','pdp6','ka10') if a.ka10 else ('base','pdp6')
+    jobs=[(arch,bits,opt) for arch in arches for bits in (71,72) for opt in ('O0','O1','O2','Os')]
     with ThreadPoolExecutor(max_workers=4) as pool:rows=list(pool.map(test,jobs))
-    report=dict(schema='gcc-pdp6-extension-pair-proof-v704',cc1_sha256=CC_HASH,script_sha256=sha(__file__),profiles=rows,cases=sum(r.get('cases',0) for r in rows))
+    report=dict(schema='gcc-pdp6-extension-pair-proof-v704',cc1_sha256=a.expected_sha256,script_sha256=sha(__file__),profiles=rows,cases=sum(r.get('cases',0) for r in rows))
     with a.output.open('x') as out:json.dump(report,out,sort_keys=True,indent=2);out.write('\n')
     if not all(r['status']=='PASS' for r in rows):raise SystemExit(1)
     print('PASS',report['cases'],'cases')

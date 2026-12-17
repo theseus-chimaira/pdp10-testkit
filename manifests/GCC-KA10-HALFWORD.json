@@ -1220,5 +1220,602 @@
     "Initial corpus compile attempts omitted support/gcc and support/common include paths; final 456/456 compile with both.",
     "Legacy audit-optimization-quality-v3 read_image rejects the current DXR metadata. Existing dxrcheck validated each image and reported image/BSS extent. No legacy auditor changes.",
     "No emulator, runtime or live GCC changes."
-  ]
+  ],
+  "adjacent_extension_elision": {
+    "date": "2026-12-17",
+    "baseline": "7a964101",
+    "candidate": "d130ba8e72ffd0dd40323cdfe3805f33c370c60b",
+    "baseline_cc1_sha256": "58fc818fc85112cd18bc2b588241960fb083928ffe5cd2e6e1284f193de144ee",
+    "candidate_cc1_sha256": "86ffaeb3eb34bee8f086573cab73712b84db38a8051788e64cfd3f0482d37a13",
+    "status": "bounded-size-and-semantic-candidate; not merged or deployed",
+    "rtl_cases_per_compiler": 336,
+    "rtl_before_passed": 336,
+    "rtl_after_passed": 336,
+    "rtl_proof_sha256": {
+      "before": "8e8d50739f3a443a0702292daad05fc28f85fa77177c6e5ba3ca2d752bd22191",
+      "after": "321234e401c98b714eed4aab7121fb51a0963f7a1c86a751166252c2b59acf7d"
+    },
+    "rtl_runner_sha256": "c68192d74ca2c542fca49bb4f405aff0ffc4b4f54d47a44ba2bce32ea82b566e",
+    "unchanged_broad_profiles": 456,
+    "packed_profiles": 64,
+    "packed_unchanged": 52,
+    "packed_smaller": 12,
+    "guest_runs_passed": 24,
+    "resident_words_delta_sum": -60,
+    "other_cpu_control_profiles": 320,
+    "other_cpu_byte_identical": 318,
+    "preexisting_kl10_ice_profiles": 2,
+    "results": [
+      {
+        "source": "tests/semantic/regression/gcc-pdp6-packed-named-v187.c",
+        "source_sha256": "8058d80e985c636646d4a58da6a9d3b6c7151682512b3f8640f356a3dc375469",
+        "abi": 71,
+        "optimization": "O1",
+        "object_text_data_bss_words": [
+          [
+            399,
+            0,
+            8
+          ],
+          [
+            393,
+            0,
+            8
+          ]
+        ],
+        "linked_image_bss_words": [
+          [
+            407,
+            521
+          ],
+          [
+            401,
+            521
+          ]
+        ],
+        "resident_delta": -6,
+        "assembly_sha256": {
+          "old": "30f84b9c220e2b61acb951a9f549160fe9ed500561c2553a048e0d3fd0768a6c",
+          "new": "4f19311bf6a5deee10f21b1f40750cc708bdc91d5aa5ab2c293402dd06c39185"
+        },
+        "object_sha256": {
+          "old": "93e49b3c31571df29cbb8fd5b4fec05be0da2845dcf820f647e2bdb9ac365d8f",
+          "new": "59aadf87b5a0fdc4f857f90879d3f18126d05bf92bb52979cc05d6358da61047"
+        },
+        "guest_report_sha256": {
+          "old": "3c6762005d89d5bd16cc8251724ffe0d405963de2cc55ec804b474ea452d350e",
+          "new": "3b5cc3198a0df2975e31a5cf3085fe4caaaab6c2c1aba1deaeab9a703bcf8fb7"
+        },
+        "guest_image_sha256": {
+          "old": "3bb32b9ba556754ec0384f3650e6c67ec33a0b0a3e41c636084c7da8300ddb2a",
+          "new": "a8b1e7eaef9b7560db2d3ceb0160ab9f76c57d06b1c1807d7016387283554681"
+        }
+      },
+      {
+        "source": "tests/semantic/regression/gcc-pdp6-packed-named-v187.c",
+        "source_sha256": "8058d80e985c636646d4a58da6a9d3b6c7151682512b3f8640f356a3dc375469",
+        "abi": 71,
+        "optimization": "O2",
+        "object_text_data_bss_words": [
+          [
+            390,
+            0,
+            8
+          ],
+          [
+            384,
+            0,
+            8
+          ]
+        ],
+        "linked_image_bss_words": [
+          [
+            398,
+            521
+          ],
+          [
+            392,
+            521
+          ]
+        ],
+        "resident_delta": -6,
+        "assembly_sha256": {
+          "old": "785d5227e9576b331100595ffa8339ae346494a46773ace64adf0c8aec5782f2",
+          "new": "49bdcd14174b6b16fc3bf187b9122cf1be0d3155db805d7886d74754b1f5decb"
+        },
+        "object_sha256": {
+          "old": "51d5bbbe2c6d504e11f116343bc5a6ec567ccf2174d74dbe46c2ee7a6f15d6b2",
+          "new": "49011fc6acc19f5fcba53c6f02fc742b8ebf04cf7d82e7c4b37997bc708f14a3"
+        },
+        "guest_report_sha256": {
+          "old": "2d941f0ef330d8cf23779218d2526456b719dc5b1fa0abc4cff86720fc4e964d",
+          "new": "cc8f2dc01f98e77c069c6e20fc0538db3b3b783380f203d72d6f3e30b4caa52c"
+        },
+        "guest_image_sha256": {
+          "old": "77a2ed47c1e44061209c8bd2d2e298f26f9e8d2cd71f4bd4cebc7e91d4d734b4",
+          "new": "20cb05f92926b04fe197b499710cfc07dcceb48d65f76399a026e6a8c0cb1afe"
+        }
+      },
+      {
+        "source": "tests/semantic/regression/gcc-pdp6-packed-named-v187.c",
+        "source_sha256": "8058d80e985c636646d4a58da6a9d3b6c7151682512b3f8640f356a3dc375469",
+        "abi": 71,
+        "optimization": "Os",
+        "object_text_data_bss_words": [
+          [
+            390,
+            0,
+            8
+          ],
+          [
+            384,
+            0,
+            8
+          ]
+        ],
+        "linked_image_bss_words": [
+          [
+            398,
+            521
+          ],
+          [
+            392,
+            521
+          ]
+        ],
+        "resident_delta": -6,
+        "assembly_sha256": {
+          "old": "da6029299b5e7f8093cde8ddda3c84277208914edc3b8c874d56382eb436da9d",
+          "new": "db7829a1437fb76ac650d571b6909b6a91e18da3952be027e650dd7a635ee561"
+        },
+        "object_sha256": {
+          "old": "1773c630092a4ffcb8498446006307555d0b3a2288cd93b65c92474ae8e886a3",
+          "new": "543fcf09d6111a79adb7e597174fa1ce7fd4b66293978b2a1d01e0791e21c85a"
+        },
+        "guest_report_sha256": {
+          "old": "cbcdcbcccbd1121a688d2fe65d8145d53b7ecbdc1c9273e341b1ac19f7d1f7ff",
+          "new": "cc8f2dc01f98e77c069c6e20fc0538db3b3b783380f203d72d6f3e30b4caa52c"
+        },
+        "guest_image_sha256": {
+          "old": "ab38e5ebc38cb4d0d670b8c8adc8fda3c0c3978b022186a23714cc1d564cf625",
+          "new": "6c24a1f04c1df722fddac5c8fa2915c4e543a8ef31f3d06ad37af5f32747d9a2"
+        }
+      },
+      {
+        "source": "tests/semantic/regression/gcc-pdp6-packed-named-v187.c",
+        "source_sha256": "8058d80e985c636646d4a58da6a9d3b6c7151682512b3f8640f356a3dc375469",
+        "abi": 72,
+        "optimization": "O1",
+        "object_text_data_bss_words": [
+          [
+            399,
+            0,
+            8
+          ],
+          [
+            393,
+            0,
+            8
+          ]
+        ],
+        "linked_image_bss_words": [
+          [
+            407,
+            521
+          ],
+          [
+            401,
+            521
+          ]
+        ],
+        "resident_delta": -6,
+        "assembly_sha256": {
+          "old": "4c95ac8d74552ea697de4df2bc0516cb677d410cad35155824e2bd4038bba8d1",
+          "new": "3b37e840e69d9522f74c2da08ad5b2958a32034055073118a2a4aee0d6a5273e"
+        },
+        "object_sha256": {
+          "old": "eac4031534fd2bff58fa4deabf9a3589795ee9f38dc202590dd305eee9c7774f",
+          "new": "96d62d65b762a8f4ea9ed43670332a72d34073ef07f30f3006f83da166a914ea"
+        },
+        "guest_report_sha256": {
+          "old": "f4e23e7db46155dc84874ca1b27d793aac9e8f3b1daf5d0587fcc7adce3ae804",
+          "new": "6138374a4fcee02aa9abee8577f4183bd3e577577df05dfd03135c93a870ba23"
+        },
+        "guest_image_sha256": {
+          "old": "3bb32b9ba556754ec0384f3650e6c67ec33a0b0a3e41c636084c7da8300ddb2a",
+          "new": "a8b1e7eaef9b7560db2d3ceb0160ab9f76c57d06b1c1807d7016387283554681"
+        }
+      },
+      {
+        "source": "tests/semantic/regression/gcc-pdp6-packed-named-v187.c",
+        "source_sha256": "8058d80e985c636646d4a58da6a9d3b6c7151682512b3f8640f356a3dc375469",
+        "abi": 72,
+        "optimization": "O2",
+        "object_text_data_bss_words": [
+          [
+            390,
+            0,
+            8
+          ],
+          [
+            384,
+            0,
+            8
+          ]
+        ],
+        "linked_image_bss_words": [
+          [
+            398,
+            521
+          ],
+          [
+            392,
+            521
+          ]
+        ],
+        "resident_delta": -6,
+        "assembly_sha256": {
+          "old": "3ca33a380c6aacd5fd3e832e56c47c4bec7b9a076ea3ea26cdd42fc9ce78014a",
+          "new": "0bbf677bb1532bd94dab48ac75f30a7143ecf2686d77583dd50d37a0840c489d"
+        },
+        "object_sha256": {
+          "old": "14ab671e753433db54c02b3513d19350b73975175363d9e2cbfefe72f16c2bcf",
+          "new": "3ed772413f83a14ffc7f9a725dce21165aa6c7ae1a87fc07e2e02fdb9e2a1e4d"
+        },
+        "guest_report_sha256": {
+          "old": "6546d626bb7e0b201e95633e224bd0307f926ddb6fb2e77a95a60c3f8c719529",
+          "new": "71e58e7f3279f6b5354ad24e8975efdaaf3a5da079e29130b419941967b77f2b"
+        },
+        "guest_image_sha256": {
+          "old": "77a2ed47c1e44061209c8bd2d2e298f26f9e8d2cd71f4bd4cebc7e91d4d734b4",
+          "new": "20cb05f92926b04fe197b499710cfc07dcceb48d65f76399a026e6a8c0cb1afe"
+        }
+      },
+      {
+        "source": "tests/semantic/regression/gcc-pdp6-packed-named-v187.c",
+        "source_sha256": "8058d80e985c636646d4a58da6a9d3b6c7151682512b3f8640f356a3dc375469",
+        "abi": 72,
+        "optimization": "Os",
+        "object_text_data_bss_words": [
+          [
+            390,
+            0,
+            8
+          ],
+          [
+            384,
+            0,
+            8
+          ]
+        ],
+        "linked_image_bss_words": [
+          [
+            398,
+            521
+          ],
+          [
+            392,
+            521
+          ]
+        ],
+        "resident_delta": -6,
+        "assembly_sha256": {
+          "old": "1648c190dfa48f639fddc5127965011936eb5085d5b5e74c03eb3f993ad210c4",
+          "new": "a097fbd21deacd0664979a67f4804f05ddacef668c2611699b1bb080973648ef"
+        },
+        "object_sha256": {
+          "old": "54560c881e0e500d1a07890443397a7ae3b7ee80aaa3bd1df5b28b52f96fb3b6",
+          "new": "899d983fd45837d7d2bd86824fa60f5798a26cd5cac4cb77b95d26bb2fb627f3"
+        },
+        "guest_report_sha256": {
+          "old": "6546d626bb7e0b201e95633e224bd0307f926ddb6fb2e77a95a60c3f8c719529",
+          "new": "71e58e7f3279f6b5354ad24e8975efdaaf3a5da079e29130b419941967b77f2b"
+        },
+        "guest_image_sha256": {
+          "old": "ab38e5ebc38cb4d0d670b8c8adc8fda3c0c3978b022186a23714cc1d564cf625",
+          "new": "6c24a1f04c1df722fddac5c8fa2915c4e543a8ef31f3d06ad37af5f32747d9a2"
+        }
+      },
+      {
+        "source": "tests/semantic/regression/gcc-pdp6-packed-union-width-v192.c",
+        "source_sha256": "596369abe2d095b3f18656135dc93a104c13ac4df9fb0004ff9b8102790e5c25",
+        "abi": 71,
+        "optimization": "O1",
+        "object_text_data_bss_words": [
+          [
+            387,
+            0,
+            12
+          ],
+          [
+            383,
+            0,
+            12
+          ]
+        ],
+        "linked_image_bss_words": [
+          [
+            395,
+            525
+          ],
+          [
+            391,
+            525
+          ]
+        ],
+        "resident_delta": -4,
+        "assembly_sha256": {
+          "old": "b281eb7bcb95b66796c82a2ad12e67206d9ce5d54f2891987b46faa4ab482d20",
+          "new": "8d724d1664d463b239bf01771d45f245a81269fcc71766526b427a59707ebafa"
+        },
+        "object_sha256": {
+          "old": "ac25b1b72dea40a80989c4f113277f60b8cdd0394d2f4b349718b11d375d20d2",
+          "new": "6aea2c73671aaa43400cdb5f8be70cbe67a1402dfff80dbafa51441cf73a513d"
+        },
+        "guest_report_sha256": {
+          "old": "d1b24ed7b11941254f8a052d9be72b3a6a9d662baf6867e628196ab3735e3aca",
+          "new": "4c5a76407cbab700d351c4bb67996431c1ad63807f3e47f03b9a9b7a1a52a149"
+        },
+        "guest_image_sha256": {
+          "old": "94c65547e920e9d1980faf883f8e3713aa024a309eeca2586955c306297d51c4",
+          "new": "9f8361664f8b14561b72ba0eb52c8fa4a197eb765824525d0b8888bdb204f30c"
+        }
+      },
+      {
+        "source": "tests/semantic/regression/gcc-pdp6-packed-union-width-v192.c",
+        "source_sha256": "596369abe2d095b3f18656135dc93a104c13ac4df9fb0004ff9b8102790e5c25",
+        "abi": 71,
+        "optimization": "O2",
+        "object_text_data_bss_words": [
+          [
+            391,
+            0,
+            12
+          ],
+          [
+            387,
+            0,
+            12
+          ]
+        ],
+        "linked_image_bss_words": [
+          [
+            399,
+            525
+          ],
+          [
+            395,
+            525
+          ]
+        ],
+        "resident_delta": -4,
+        "assembly_sha256": {
+          "old": "e5071894a0021d6611fe7b5c550a88a3462fff99a62df739a6ec8fb5e2f076a0",
+          "new": "2bd9424a401acd1ff7a154f95a7ffe6ec7524806bfd6b04a4e9cd382c3a06873"
+        },
+        "object_sha256": {
+          "old": "cb30dce8f342c310d8332a75874d47a8dd6191671ef3a6e79f50d055ed193fa5",
+          "new": "931effb9974b86240c551b2d61da92f53c140163c130b288555abe57ce5b51bd"
+        },
+        "guest_report_sha256": {
+          "old": "d757d67bbd209c4623f4cd646208db4da5f5c4acf4323e63058c2d73b6241e68",
+          "new": "d1b24ed7b11941254f8a052d9be72b3a6a9d662baf6867e628196ab3735e3aca"
+        },
+        "guest_image_sha256": {
+          "old": "d9fa01a75f4715cec9173020c295a96ee66e0a649fa731988581a572e7052152",
+          "new": "4bd13ee13ed66697d40a9867ef42d563dd6ca94f6de87861abddf73e237ded9f"
+        }
+      },
+      {
+        "source": "tests/semantic/regression/gcc-pdp6-packed-union-width-v192.c",
+        "source_sha256": "596369abe2d095b3f18656135dc93a104c13ac4df9fb0004ff9b8102790e5c25",
+        "abi": 71,
+        "optimization": "Os",
+        "object_text_data_bss_words": [
+          [
+            382,
+            0,
+            12
+          ],
+          [
+            378,
+            0,
+            12
+          ]
+        ],
+        "linked_image_bss_words": [
+          [
+            390,
+            525
+          ],
+          [
+            386,
+            525
+          ]
+        ],
+        "resident_delta": -4,
+        "assembly_sha256": {
+          "old": "862d2a4819998504bdb43ad15af2ac2fe85505db3379194cee17480158be67f2",
+          "new": "bba9af978c723cd256723b1492be2c2fe5d27b5749b07ad5df720afc0a06c291"
+        },
+        "object_sha256": {
+          "old": "78b72bb960b19a5623cfe6f922dbc5f7ee2673455ea328216c1cd11eda8edfd1",
+          "new": "3ca2d1180422cfc5c40f671bba823bb73dfb58bf4e16e6886c1491f5cfa7b7d5"
+        },
+        "guest_report_sha256": {
+          "old": "0e939996841338d3b54012fd5050d950d933b951eb5a261b9ec6f72beb8ad611",
+          "new": "6c54576e4a5a63bcb76846c0607d866ae45e52b3bd43fb8edf47d17d0436eebf"
+        },
+        "guest_image_sha256": {
+          "old": "15a7db71a88ea7ea19bb25edb4e8cec5aab74eef7c4116d0f6f59757fa3679d9",
+          "new": "0e5dbcf2ff6bee32636f2fd2abc822202a3313d63ab5415539329f6a98396c9f"
+        }
+      },
+      {
+        "source": "tests/semantic/regression/gcc-pdp6-packed-union-width-v192.c",
+        "source_sha256": "596369abe2d095b3f18656135dc93a104c13ac4df9fb0004ff9b8102790e5c25",
+        "abi": 72,
+        "optimization": "O1",
+        "object_text_data_bss_words": [
+          [
+            387,
+            0,
+            12
+          ],
+          [
+            383,
+            0,
+            12
+          ]
+        ],
+        "linked_image_bss_words": [
+          [
+            395,
+            525
+          ],
+          [
+            391,
+            525
+          ]
+        ],
+        "resident_delta": -4,
+        "assembly_sha256": {
+          "old": "b1b4135f90b9780a3b1d520d0b06480fac3cca324ac42cd379433722b98a4795",
+          "new": "41150918a602f2fbebb19f44c01fbdaa4f1a87cf29a7153406511118376d3c7b"
+        },
+        "object_sha256": {
+          "old": "de113e2e59ba845929a9224ea80fb4b1728c68128e4c196706558170ed91a446",
+          "new": "a3014b2f5da5e03395225e928027f74c0ce6a9d9da452082b5e74ccc9ca5cac0"
+        },
+        "guest_report_sha256": {
+          "old": "7fd301f84bbb1d31dbb40655c6907c58d07168297c5faa7565c5f0fdf5317f2d",
+          "new": "617fd9e65dcc7aaff8503c4198273b15a73b525eb99425c08bd3b10a9381ac16"
+        },
+        "guest_image_sha256": {
+          "old": "94c65547e920e9d1980faf883f8e3713aa024a309eeca2586955c306297d51c4",
+          "new": "9f8361664f8b14561b72ba0eb52c8fa4a197eb765824525d0b8888bdb204f30c"
+        }
+      },
+      {
+        "source": "tests/semantic/regression/gcc-pdp6-packed-union-width-v192.c",
+        "source_sha256": "596369abe2d095b3f18656135dc93a104c13ac4df9fb0004ff9b8102790e5c25",
+        "abi": 72,
+        "optimization": "O2",
+        "object_text_data_bss_words": [
+          [
+            391,
+            0,
+            12
+          ],
+          [
+            387,
+            0,
+            12
+          ]
+        ],
+        "linked_image_bss_words": [
+          [
+            399,
+            525
+          ],
+          [
+            395,
+            525
+          ]
+        ],
+        "resident_delta": -4,
+        "assembly_sha256": {
+          "old": "554a99767c8886ce5938cdcc55a75926bd5d1701c4466b4e4a67d054ad4a954d",
+          "new": "b83a4f3eb9ffd51a7e41c5050a94cc5df48037fe3cd6f2be6ef8acbc439bd866"
+        },
+        "object_sha256": {
+          "old": "7cf6b32324e96dddd4da7d301df68dad78ec1a67bf9f667a1bd4e887883e4839",
+          "new": "0b87cfe191cafc1eb90e33552faa76027df72efb60b133aa723815ba93338477"
+        },
+        "guest_report_sha256": {
+          "old": "fcbbdfb019b352934e1166a5d83decd3bb4ca4141fa67b3819d91fee525af1ca",
+          "new": "7fd301f84bbb1d31dbb40655c6907c58d07168297c5faa7565c5f0fdf5317f2d"
+        },
+        "guest_image_sha256": {
+          "old": "d9fa01a75f4715cec9173020c295a96ee66e0a649fa731988581a572e7052152",
+          "new": "4bd13ee13ed66697d40a9867ef42d563dd6ca94f6de87861abddf73e237ded9f"
+        }
+      },
+      {
+        "source": "tests/semantic/regression/gcc-pdp6-packed-union-width-v192.c",
+        "source_sha256": "596369abe2d095b3f18656135dc93a104c13ac4df9fb0004ff9b8102790e5c25",
+        "abi": 72,
+        "optimization": "Os",
+        "object_text_data_bss_words": [
+          [
+            382,
+            0,
+            12
+          ],
+          [
+            378,
+            0,
+            12
+          ]
+        ],
+        "linked_image_bss_words": [
+          [
+            390,
+            525
+          ],
+          [
+            386,
+            525
+          ]
+        ],
+        "resident_delta": -4,
+        "assembly_sha256": {
+          "old": "f3f707f13ddbb9f163515422e281b858f73074a9a1140afe405bc0f3cc09f744",
+          "new": "5712d52474c43ab241108e3b009b45e03751aa51aaa43c5dd6d76cb523a79f03"
+        },
+        "object_sha256": {
+          "old": "15c1e3a65109e164845cf79c1e67440f6eb60f3e79773542b36faf3387f3475b",
+          "new": "c4773a3083606e886c36c9ff8bd52d5188e3abe5f0a236467a692193a514e9a2"
+        },
+        "guest_report_sha256": {
+          "old": "9afe43bcc1f4657d93625623a6e1e2d03d9fa40b4f9e0e42d8ac68937a5eb850",
+          "new": "236f2b366cd14d08347c77df54e2c9cb244f68b1796fbe2af237548c5f8391c2"
+        },
+        "guest_image_sha256": {
+          "old": "15a7db71a88ea7ea19bb25edb4e8cec5aab74eef7c4116d0f6f59757fa3679d9",
+          "new": "0e5dbcf2ff6bee32636f2fd2abc822202a3313d63ab5415539329f6a98396c9f"
+        }
+      }
+    ],
+    "evidence_root": "tmp/gcc-ka10-extension.rQRxwDem",
+    "preexisting_ice": {
+      "fixture": "tests/semantic/regression/gcc-pdp6-packed-union-width-v192.c",
+      "function": "put_3",
+      "optimization": "O0",
+      "machine": "kl10",
+      "abi": [
+        71,
+        72
+      ],
+      "confirmed_on": [
+        "c118d416",
+        "7a964101",
+        "d130ba8e72ffd0dd40323cdfe3805f33c370c60b"
+      ],
+      "diagnostic": "Internal compiler error in pdp10_print_operand_address at config/pdp10/pdp10.c:6744; PLUS(MEM(PLUS(REG14,1)),1)",
+      "log_sha256": {
+        "kl10-candidate-71.log": "ebf1d40a8a3653bf5ec0e4fb61063b745bca156e25757aa19488478a72cbfe66",
+        "kl10-candidate-72.log": "ebf1d40a8a3653bf5ec0e4fb61063b745bca156e25757aa19488478a72cbfe66",
+        "kl10-master-71.log": "ebf1d40a8a3653bf5ec0e4fb61063b745bca156e25757aa19488478a72cbfe66",
+        "kl10-master-72.log": "ebf1d40a8a3653bf5ec0e4fb61063b745bca156e25757aa19488478a72cbfe66",
+        "kl10-prior-71.log": "ebf1d40a8a3653bf5ec0e4fb61063b745bca156e25757aa19488478a72cbfe66",
+        "kl10-prior-72.log": "ebf1d40a8a3653bf5ec0e4fb61063b745bca156e25757aa19488478a72cbfe66"
+      }
+    },
+    "limitations": [
+      "No timing or peak-stack acceptance. No master merge or live install.",
+      "Initial detached test used obsolete RTL insn number and misclassified base length; final existing runner resolves current code and reproduces both compilers.",
+      "Other CPU controls are 318 exact, two pre-existing KL10 O0 ICEs on all three compilers; the ICE is unresolved and takes priority over further optimization."
+    ]
+  }
 }
