@@ -145,7 +145,7 @@ def main():
     xmovei=asm('xmovei','.text\n xmovei 17,2(17)\n')
     version,secs,_,_,_=obj.read_object(xmovei)
     assert secs[1]==[0o415757000002]
-    run([tools/'das','-B','-C','-O',root/'base-xmovei.dobj',root/'xmovei.s'],
+    run([tools/'das','-K','-C','-O',root/'base-xmovei.dobj',root/'xmovei.s'],
         'non-base opcode rejected')
     # Compare the exact local link bytes with an optional previous linker.
     local=asm('local','.text\n.entry local_start\n.globl local_start\nlocal_start: move 1,[123]\n halt 0\n.data\n .long local_start\n')

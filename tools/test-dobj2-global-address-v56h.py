@@ -26,7 +26,13 @@ def read_words(path):
 
 def read_object(path):
     w = read_words(path)
-    version = {sixbit('DOBJ1 '): 1, sixbit('DOBJ2 '): 2}[w[0]]
+    # A-tagged objects use the same five-word header and record layout.
+    # The low half of header word 3 carries the decimal integer ABI.
+    formats = {sixbit('DOBJ%d%s' % (v, suffix)): (v, suffix == 'A')
+               for v in (1, 2) for suffix in (' ', 'A')}
+    version, tagged = formats[w[0]]
+    abi = w[3] & RH
+    assert abi in ((71, 72) if tagged else (0,)), (path, abi, tagged)
     t, d = w[1] >> 18, w[1] & RH
     b, ns = w[2] >> 18, w[2] & RH
     nr = w[3] >> 18
@@ -114,7 +120,38 @@ def main():
     for i,s in enumerate(bad):
         asm(f'bad-{i}', '.text\nlocal:\n '+s+'\n','-C',fail=True)
     asm('no-dxr-reloc','.text\nlocal: GIW local\n',fail=True)
-    asm('no-base-global','.text\n OWGBP 70,1000\n','-B','-C',fail=True)
+    strict_source = root/'no-base-global.s'
+    strict_source.write_text('.text\n OWGBP 70,1000\n', encoding='ascii')
+    run('das', '-K', '-C', '-O', root/'no-base-global.dobj',
+        strict_source, fail=True, diagnostic='global')
+    # Integer ABI tags do not change the selector or relocation records.
+    for tag, abi in (('native71', 71), ('raw72', 72)):
+        tagged = asm('tagged-'+tag, '.abi '+tag+'\n.text\n'+
+                     'OWGBP 70,2001000\n.extern other\nGIW other-2\n', '-C')
+        version, secs, _, relocs, _ = read_object(tagged)
+        tagged_words = read_words(tagged)
+        assert version == 2 and tagged_words[0] == sixbit('DOBJ2A')
+        assert tagged_words[3] & RH == abi
+        assert secs[1] == [(0o70 << 30) | 0o2001000, 0]
+        assert relocs == {(1, 1): (6, 0, 'other', -2)}
+        local_tagged = asm('local-'+tag, '.abi '+tag+'\n.text\n halt 0\n', '-C')
+        assert read_words(local_tagged)[0] == sixbit('DOBJ1A')
+        assert read_words(local_tagged)[3] & RH == abi
+        assert read_object(local_tagged)[0] == 1
+        for bad_magic, bad_abi in ((sixbit('DOBJ2A'), 0),
+                                   (sixbit('DOBJ2 '), abi),
+                                   (sixbit('DOBJ2A'), 73)):
+            broken = tagged_words.copy()
+            broken[0] = bad_magic
+            broken[3] = (broken[3] & ~RH) | bad_abi
+            invalid = root/'bad-tag.dobj'
+            invalid.write_bytes(b''.join(w.to_bytes(8,'little') for w in broken))
+            try:
+                read_object(invalid)
+            except AssertionError:
+                pass
+            else:
+                raise AssertionError(('accepted invalid ABI header', bad_magic, bad_abi))
     # Reader validation is independent of the assembler. Mutate one field
     # at a time: version, type, overlap, displacement, control/address bits.
     words = read_words(obj)
