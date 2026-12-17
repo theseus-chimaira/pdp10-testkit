@@ -2195,5 +2195,440 @@
         "No runtime migration, KA10 optimization deployment, timing or emulator changes. OpenBSD excluded."
       ]
     }
+  },
+  "typed_residual_cse": {
+    "date": "2026-12-17",
+    "baseline": "796fe80a",
+    "candidate": "b9b7900ddd9a98bbba0c04e715c046ce7e1166b5",
+    "baseline_cc1_sha256": "667352fd90193bc152e4aa6a6759c938418b6808477df88cac958a348da61ee3",
+    "candidate_cc1_sha256": "5e09d8310bc534c9984d8b3f8b5be3316477a38492b14c11da90137e730510ca",
+    "scope": "KA10 Os only, local native9 residual REG_EQUAL and CSE fold; no change to CSE expiry or timing prices",
+    "sources": 251,
+    "profiles": 502,
+    "unchanged_assembly": 478,
+    "unsupported_input_profiles_same_diagnostic": 6,
+    "changed_profiles": 18,
+    "smaller_profiles": 16,
+    "equal_size_changed_profiles": 2,
+    "object_text_delta_sum": -326,
+    "semantic_smaller_profiles": 14,
+    "semantic_equal_size_changed_profiles": 2,
+    "semantic_resident_delta_sum": -306,
+    "changed_guest_runs_passed": 32,
+    "companion_guest_runs_passed": 16,
+    "synthetic_pointer_checks": 19476,
+    "other_cpu_and_optimization_controls_exact": 414,
+    "changed_profiles_evidence": [
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-packed-mixed-align-v1.c",
+        "abi": 71,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-residual.7feHOcHn/corpus-qualified/gcc-packed-mixed-align-v1-71-Os",
+        "status": "changed",
+        "old_bytes": 6928,
+        "new_bytes": 6824,
+        "delta": -19,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            558,
+            520
+          ],
+          [
+            539,
+            520
+          ]
+        ],
+        "linked_delta": -19
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-packed-mixed-align-v1.c",
+        "abi": 72,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-residual.7feHOcHn/corpus-qualified/gcc-packed-mixed-align-v1-72-Os",
+        "status": "changed",
+        "old_bytes": 6928,
+        "new_bytes": 6824,
+        "delta": -19,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            558,
+            520
+          ],
+          [
+            539,
+            520
+          ]
+        ],
+        "linked_delta": -19
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-packed-record-byte-position-v48d.c",
+        "abi": 71,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-residual.7feHOcHn/corpus-qualified/gcc-packed-record-byte-position-v48d-71-Os",
+        "status": "changed",
+        "old_bytes": 4856,
+        "new_bytes": 4552,
+        "delta": -38,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            377,
+            521
+          ],
+          [
+            339,
+            521
+          ]
+        ],
+        "linked_delta": -38
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-packed-record-byte-position-v48d.c",
+        "abi": 72,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-residual.7feHOcHn/corpus-qualified/gcc-packed-record-byte-position-v48d-72-Os",
+        "status": "changed",
+        "old_bytes": 4856,
+        "new_bytes": 4552,
+        "delta": -38,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            377,
+            521
+          ],
+          [
+            339,
+            521
+          ]
+        ],
+        "linked_delta": -38
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-known-packed-origin-v837.c",
+        "abi": 71,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-residual.7feHOcHn/corpus-qualified/gcc-pdp6-known-packed-origin-v837-71-Os",
+        "status": "changed",
+        "old_bytes": 11608,
+        "new_bytes": 11624,
+        "delta": -4,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            1061,
+            529
+          ],
+          [
+            1057,
+            529
+          ]
+        ],
+        "linked_delta": -4
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-known-packed-origin-v837.c",
+        "abi": 72,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-residual.7feHOcHn/corpus-qualified/gcc-pdp6-known-packed-origin-v837-72-Os",
+        "status": "changed",
+        "old_bytes": 11608,
+        "new_bytes": 11624,
+        "delta": -4,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            1061,
+            529
+          ],
+          [
+            1057,
+            529
+          ]
+        ],
+        "linked_delta": -4
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-packed-aggregate-address-v778.c",
+        "abi": 71,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-residual.7feHOcHn/corpus-qualified/gcc-pdp6-packed-aggregate-address-v778-71-Os",
+        "status": "changed",
+        "old_bytes": 5304,
+        "new_bytes": 5104,
+        "delta": -25,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            469,
+            532
+          ],
+          [
+            444,
+            532
+          ]
+        ],
+        "linked_delta": -25
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-packed-aggregate-address-v778.c",
+        "abi": 72,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-residual.7feHOcHn/corpus-qualified/gcc-pdp6-packed-aggregate-address-v778-72-Os",
+        "status": "changed",
+        "old_bytes": 5304,
+        "new_bytes": 5104,
+        "delta": -25,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            469,
+            532
+          ],
+          [
+            444,
+            532
+          ]
+        ],
+        "linked_delta": -25
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-typed-residual-cse-v1554.c",
+        "abi": 71,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-residual.7feHOcHn/corpus-qualified/gcc-pdp6-typed-residual-cse-v1554-71-Os",
+        "status": "changed",
+        "old_bytes": 7976,
+        "new_bytes": 7496,
+        "delta": -24,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            497,
+            524
+          ],
+          [
+            473,
+            524
+          ]
+        ],
+        "linked_delta": -24
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-typed-residual-cse-v1554.c",
+        "abi": 72,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-residual.7feHOcHn/corpus-qualified/gcc-pdp6-typed-residual-cse-v1554-72-Os",
+        "status": "changed",
+        "old_bytes": 7976,
+        "new_bytes": 7496,
+        "delta": -24,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            497,
+            524
+          ],
+          [
+            473,
+            524
+          ]
+        ],
+        "linked_delta": -24
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/kcc-gnu-align-void-pointer-v35e.c",
+        "abi": 71,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-residual.7feHOcHn/corpus-qualified/kcc-gnu-align-void-pointer-v35e-71-Os",
+        "status": "changed",
+        "old_bytes": 1456,
+        "new_bytes": 1456,
+        "delta": 0,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            129,
+            513
+          ],
+          [
+            129,
+            513
+          ]
+        ],
+        "linked_delta": 0
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/kcc-gnu-align-void-pointer-v35e.c",
+        "abi": 72,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-residual.7feHOcHn/corpus-qualified/kcc-gnu-align-void-pointer-v35e-72-Os",
+        "status": "changed",
+        "old_bytes": 1456,
+        "new_bytes": 1456,
+        "delta": 0,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            129,
+            513
+          ],
+          [
+            129,
+            513
+          ]
+        ],
+        "linked_delta": 0
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/kcc-packed-tag-layout-v61j.c",
+        "abi": 71,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-residual.7feHOcHn/corpus-qualified/kcc-packed-tag-layout-v61j-71-Os",
+        "status": "changed",
+        "old_bytes": 2136,
+        "new_bytes": 2032,
+        "delta": -10,
+        "guest": "FAIL",
+        "side": "old",
+        "log": "/home/theseus/tmp/gcc-ka10-residual.7feHOcHn/guests/kcc-packed-tag-layout-v61j-71-Os/old.log"
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/kcc-packed-tag-layout-v61j.c",
+        "abi": 72,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-residual.7feHOcHn/corpus-qualified/kcc-packed-tag-layout-v61j-72-Os",
+        "status": "changed",
+        "old_bytes": 2136,
+        "new_bytes": 2032,
+        "delta": -10,
+        "guest": "FAIL",
+        "side": "old",
+        "log": "/home/theseus/tmp/gcc-ka10-residual.7feHOcHn/guests/kcc-packed-tag-layout-v61j-72-Os/old.log"
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/pdp10-space-token-pointer-v1.c",
+        "abi": 71,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-residual.7feHOcHn/corpus-qualified/pdp10-space-token-pointer-v1-71-Os",
+        "status": "changed",
+        "old_bytes": 7896,
+        "new_bytes": 7808,
+        "delta": -20,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            408,
+            837
+          ],
+          [
+            388,
+            837
+          ]
+        ],
+        "linked_delta": -20
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/pdp10-space-token-pointer-v1.c",
+        "abi": 72,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-residual.7feHOcHn/corpus-qualified/pdp10-space-token-pointer-v1-72-Os",
+        "status": "changed",
+        "old_bytes": 7896,
+        "new_bytes": 7808,
+        "delta": -20,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            406,
+            837
+          ],
+          [
+            386,
+            837
+          ]
+        ],
+        "linked_delta": -20
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/runtime/runtime-qimem-corners.c",
+        "abi": 71,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-residual.7feHOcHn/corpus-qualified/runtime-qimem-corners-71-Os",
+        "status": "changed",
+        "old_bytes": 5280,
+        "new_bytes": 5096,
+        "delta": -23,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            422,
+            524
+          ],
+          [
+            399,
+            524
+          ]
+        ],
+        "linked_delta": -23
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/runtime/runtime-qimem-corners.c",
+        "abi": 72,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-residual.7feHOcHn/corpus-qualified/runtime-qimem-corners-72-Os",
+        "status": "changed",
+        "old_bytes": 5280,
+        "new_bytes": 5096,
+        "delta": -23,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            422,
+            524
+          ],
+          [
+            399,
+            524
+          ]
+        ],
+        "linked_delta": -23
+      }
+    ],
+    "unqualified_kcc_fixture": {
+      "source": "tests/semantic/regression/kcc-packed-tag-layout-v61j.c",
+      "matrix_gcc_status": "no_test",
+      "abi": [
+        71,
+        72
+      ],
+      "baseline_result": {
+        "return": 2,
+        "fail_id": 1
+      },
+      "candidate_result": {
+        "return": 2,
+        "fail_id": 1
+      },
+      "object_text_delta_sum": -20,
+      "excluded_from_semantically_qualified_savings": true,
+      "next": "Determine whether packed tag static initialization or field access is incorrect in GCC before more optimization. Do not mark as a semantic pass."
+    },
+    "evidence_root": "tmp/gcc-ka10-residual.7feHOcHn",
+    "evidence_sha256": {
+      "corpus-qualified.json": "5d5bc02e67715160d5d930121795e28440d61e867f69d144dde513b88bf384c6",
+      "guest-measured.json": "ea14dca402dd05f3adb66e13b47ca98e94a083caefda2bc818b4b198899cd6c0",
+      "controls.json": "754c92120fc67744acef52a6a8e2e82266b8f69e1865ff83371cd7a713c1383e",
+      "wrap-results.json": "76377839c6ca1d4c093909bade61bcd9850ad429b775080313b94dcc59a65dea",
+      "companion.json": "d48650c94d463957671feb80cbecb250a710f89603a7a706c375e9d40f880d1b",
+      "guests.log": "269e2c8359baa3d6ae9a0c4cdaf4db587ae5ade19cc36ab901e1ac9b77d7e203"
+    },
+    "limitations": [
+      "Two KCC-oriented profiles are not qualified for GCC and return the same wrong result before/after. Six other KCC-specific inputs fail identically on both compilers.",
+      "No timing, peak stack qualification or live installation. No CSE expiry change. Alpine live compiler remains 42ed0acc; use qualified private compiler pair."
+    ]
   }
 }
