@@ -2103,5 +2103,39 @@
       "Initial control runner stopped at an existing ICE; final complete matrix compares all controls including exact master diagnostics.",
       "No master merge, deployment, runtime or emulator changes."
     ]
+  },
+  "symbolic_narrow_coordinate_repair": {
+    "baseline": "42ed0acc",
+    "master": "805cbb5a59cf5d3a754c1c8ee7fb62faa565224f",
+    "ka10_previous": "daf89dd2",
+    "ka10_merged": "796fe80a69e07e2a50fe85cc2a6a9dc13b6ed9f0",
+    "master_cc1_sha256": "a5d99802e88a5cdfa96448852710fa3e56fb805def48d8a9d14a4ce9c35f262d",
+    "merged_cc1_sha256": "667352fd90193bc152e4aa6a6759c938418b6808477df88cac958a348da61ee3",
+    "source_paths_checked": 1904,
+    "root_cause": "Known local narrow byte selector path passed symbolic or numeric constants directly to a register-input AND RTL pattern. Recover local word coordinate using existing symbolic word36 decomposition and masked Y addend; fold numeric constants, materialize other operands before masking.",
+    "profiles": 72,
+    "fixed_ice": 36,
+    "exact_assembly": 36,
+    "ka10_exact_assembly": 24,
+    "simh_guest_runs": 24,
+    "aap_guest_runs": 16,
+    "standard_matrix_pass": 24,
+    "canonical_target_files_exact": 81,
+    "ka10_combined_profiles_exact": 1488,
+    "unsupported_kcc_input_profiles": 18,
+    "rtl_context_cases_passed": 336,
+    "evidence_root": "tmp/gcc-narrow-coordinate.ooAto8Dq",
+    "evidence_sha256": {
+      "replay.json": "a039290a12a7350b6b14ab9a8d7d2a2a1225227fb8f068dfe5067aac4e3c1817",
+      "replay-final.log": "1f0e4fe662569a5073e8cd62ae5abe29a3f7fc0a5d79fa08bd187a9b470ac3b7",
+      "canonical.sha256": "f94d71085e5f0a74050c860b4a874c437aedcd525ba2badcf20ef064fb4d26b1",
+      "standard-matrix.log": "fac8e9bdae5460f7f7ccb8edbf093612d595e7cc34b94eb98d322ec524cefede",
+      "combined-replay.json": "e68e46629375f556655512fd2b3427ce7a2a5fda593b85e97e021b38b3349863",
+      "combined-proof.json": "c7062e060bc1f71ffbd13242443fe46ec3b70f370399fb42e4341c8b30a5a731"
+    },
+    "limitations": [
+      "Increment/decrement fixtures are compile-only; execution evidence is from existing runtime-byte-pointer-diff fixture. Initial detached runner misclassified successful AAP HALT wording; final run recognizes backend-specific halt and checks return values.",
+      "Master and KA10 branch published; installed compilers unchanged. No timing, stack, runtime, OpenBSD or emulator changes."
+    ]
   }
 }
