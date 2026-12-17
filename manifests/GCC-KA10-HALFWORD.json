@@ -1,0 +1,1224 @@
+{
+  "date": "2026-12-17",
+  "baseline": "c118d416",
+  "candidate": "7a964101d7df5ae28172a39ecda49ce186d4913d",
+  "branch": "ka10-integration",
+  "status": "bounded-size-and-semantic-candidate; not merged or deployed",
+  "baseline_cc1_sha256": "a7d98f1233d79fd06234608b84151d92173a357eb799014a0923459c59d9ee76",
+  "candidate_cc1_sha256": "58fc818fc85112cd18bc2b588241960fb083928ffe5cd2e6e1284f193de144ee",
+  "testkit_revision": "e681a32f",
+  "source_count": 114,
+  "profile_count": 456,
+  "unchanged_assembly_profiles": 432,
+  "changed_profiles": 24,
+  "guest_runs_passed": 48,
+  "resident_words_delta_sum": -40,
+  "unchanged_controls": 252,
+  "corpus_source_sha256": {
+    "tests/semantic/regression/gcc-bitfield-cast-promotion-v1.c": "1f0473b6a5a25384a2f388fec5b8798755802f0ff82f2ff5c12fcf91f295afbd",
+    "tests/semantic/regression/gcc-bitfield-word-displacement-v59x.c": "862b57fdff7b8c46a41033136a7e41aef95525c316fb9192a06fc4ac91fbf21e",
+    "tests/semantic/regression/gcc-constant-halfword-store-v1.c": "20fc58f731e0e4aa626b984ec1c39a9e65dd2d85818f9c7aff8ceb6a226d385e",
+    "tests/semantic/regression/gcc-indexed-bitfield-copy-v59z.c": "33a063353104c51772e97044ffd963d4470780d15ab9613d917b0b6a653ccfae",
+    "tests/semantic/regression/gcc-indexed-bitfield-words-v59z.c": "9eb27b439f945572f3a612deff317b38f6792bb4d8343d251981890344e26e99",
+    "tests/semantic/regression/gcc-narrow-register-truncation-v1.c": "c39219c98505b2eac1c57e4c8d85cd10ff70a5e430d34360641b7083672e9562",
+    "tests/semantic/regression/gcc-native-narrow-index-v61a.c": "caccace396b520c7ab08aaa73254b6ae6c65695ab117c43909a41e6aa544fc1b",
+    "tests/semantic/regression/gcc-pdp6-clear-halfword-v930.c": "f78f982edfc132c92bc0da05bcba4b3d0850bdd5f93e90194019372697d91d48",
+    "tests/semantic/regression/gcc-pdp6-halfword-member-array-v172a.c": "e4b8b8ccc3c584fa63bfab454deeb7e9b6a9e1fbcf585b0ca7ef66c3ca58e119",
+    "tests/semantic/regression/gcc-pdp6-halfword-signed-pointer-v262.c": "cf9ed7c35426d4c452444d7a3545cdf6a28d226a6c1fa3aee4aceafa1f38a191",
+    "tests/semantic/regression/gcc-pdp6-narrow-conversion-v260.c": "4dfbf6d0175c2c13e251a46707351828938e9cd2a63dfe8d47118ae7d4c9c18e",
+    "tests/semantic/regression/gcc-pdp6-narrow-ice-v260.c": "6aa840a19e9fde9bb0627c9a2203332a47ebc29e57da9ee43c716db7cc03ba57",
+    "tests/semantic/regression/gcc-pdp6-narrow-pointer-v260.c": "a771660f3cf39068f058ff78061d6900f66009e5da019a4372068a881eca1327",
+    "tests/semantic/regression/gcc-pdp6-narrow-shift-v25.c": "bbda7fd165d3377fb37132eddba0b6c8b87d979dc39a8e8288eb02e037f1169c",
+    "tests/semantic/regression/gcc-pdp6-volatile-halfword-origin-v1930.c": "b2f25ccd0405a912f4e3613958e4affc5f96a841387b98767431bda2d1be36a2",
+    "tests/semantic/regression/gcc-pdp6-volatile-halfword-v899.c": "0f68e3447b475b825c36a09369f5eefc1758cf64568b8a45b062ac21c8c8adc5",
+    "tests/semantic/regression/gcc-stack-narrow-array-v1.c": "24e50f1a06ee5764ca6b3bcd9dd6881be7cf40a79d72b31b860820b8cab19fd4",
+    "tests/semantic/regression/gcc-stack-narrow-reloc-v1.c": "8d73460134a1a953e28726a268400eaecabe8346407cd5ed8bd011dc243bdaa3",
+    "tests/semantic/regression/gcc-volatile-indexed-bitfields-v60a.c": "d3028f461b405746259b9ab2d6cd0ebda9442b503fea641d29a9f03455aa7f69",
+    "tests/semantic/regression/gcc-wide-bitfield-static-v60b.c": "2965f042eaa981c5ac1bebb07ebf4b5295c5b99ea32ed7b3c5ff44861c987bff",
+    "tests/semantic/regression/gcc-wide-bitfield-watch-v1467.c": "c7d4795b21605d7a4cbdfc804f7a48fc35f0917fe352fa01533ec6dba57be488",
+    "tests/semantic/regression/gcc-wide-bitfield-words-v60b.c": "9c6f79ae9d51bc4f7b0870e50f6e930b483a30167c96fffeb30c38fa21bb06a3",
+    "tests/semantic/regression/halfword.c": "18ccba5dd6de253fa859ebcf428d0b49fb5bc13ddf96691cc7d40c19bb1a01ae",
+    "tests/semantic/regression/kcc-bitfield-constant-width-v60l.c": "47699aeb11b06990c4f594fc93ddb1fb7d65d52e56e57586dddbb4de5d1aea03",
+    "tests/semantic/regression/kcc-integral-bitfield-v60m.c": "50737ae99a4b03b7d25fcd3253d2187811ba56acef827dd9d5f3885b708b70d2",
+    "tests/semantic/regression/kcc-longlong-narrow-field-v61g.c": "74b5d05dc27f2ee2fb9eb1448d4ec9f12b00dea4a2ce6cb2520b3d660208e489",
+    "tests/semantic/regression/kcc-wide-narrow-constant-v61g.c": "85d3b06d21b880c475869991c2664af39eb7c20f79a777fba26d5e64d32d5120",
+    "tests/semantic/regression/pdp10-bitfield-36bit-promotions-v1.c": "dc7f8705a6dff5cb54f7e7c6d3b18ce9050e6cb5ba2e1843e797de6589ffed75",
+    "tests/semantic/regression/pdp10-bitfield-array-writeback-v1.c": "ca3f5161a205d1e4acb2ee7e53aa99dd2029fac2a29f9944a17daecb3205b08f",
+    "tests/semantic/regression/pdp10-enum-bitfield-policy-v1.c": "5ef4ff158c26668d44d9d152e51da52bbd33c48c67b7623ca77d328c945e7748",
+    "tests/semantic/regression/pdp10-enum-code-bitfield-switch-v1.c": "5e8b294c95df234007a3c4a7dfa2e118c35c00a0733b851b786f4ec137e77318",
+    "tests/semantic/regression/pdp10-gnu-wide-bitfield-promotions-v1.c": "f01a1968b42efe13c4b24139de53d57e30c89b776608db65ac3b1c60824ecb58",
+    "tests/semantic/regression/pdp10-signed-bitfields-52-53-v1.c": "299569f512357b1ad65b592b84c7ffd4d556c357d7e998c2522f599419c00040",
+    "tests/semantic/regression/pdp10-signed-bitfields-operations-v1.c": "327799ef4034a6b727addba3a3ecd83566ac1667b297a8ba16108711334b2264",
+    "tests/semantic/runtime/runtime-array-subword-ref.c": "fd7ecd8cb460968ff3b90c12ae11f08328c7015e730d22b0b419569f5ddf7933",
+    "tests/semantic/runtime/runtime-builtin-memcpy-string-1byte.c": "1c08abb4b7f447e6d8bc084d27956d5d11c40d9913bcfc1d5832161f9d88197b",
+    "tests/semantic/runtime/runtime-byte-pointer-diff.c": "87e3139c05b10a0295b24ec6199539a649ec505f7aae3fb01324efcc93716387",
+    "tests/semantic/runtime/runtime-byteptr-prepost.c": "95721da0666f3b9d456a7f336e7cbe719983f0fe7881021daca1e73f4e975e07",
+    "tests/semantic/runtime/runtime-casesi.c": "172443d428594b77f0af26d0efeb5403a8cfe390e84e3c1a1842795a2aa9d27e",
+    "tests/semantic/runtime/runtime-cbranchsf.c": "d1095d2b95b48627dcca9d446193004c9185ffb2a2451012848786f5cf3f1a6f",
+    "tests/semantic/runtime/runtime-comm-size-units.c": "610e90fff67166165b20327c7326b233ed72bc55dfddef9085b1b11605f99f7b",
+    "tests/semantic/runtime/runtime-compare-subword-branches.c": "040057d4f0d194d86edfa7cf25803f2c5a92beac1b6adbf40240e83e95d8aff9",
+    "tests/semantic/runtime/runtime-computed-goto.c": "ee437b61338a468a904fba26a72cefaf389827cd680beaa0a7757f8a1ae8e464",
+    "tests/semantic/runtime/runtime-debug-blt-dump.c": "b80bee1bc09cd99e6c5303b82b06bbdbd62236fd2f721ff49270b4aa9bcd7bd9",
+    "tests/semantic/runtime/runtime-global-init-subword.c": "c74f7f6e805d33eab4153935784b7441b7b8bfbd0a727870674aad58bb204a75",
+    "tests/semantic/runtime/runtime-insn-blt.c": "77748ff6ed76261ad23e530cdac155ad8b79ac6cc8d2074c15a161c582d73a0c",
+    "tests/semantic/runtime/runtime-insn-byteops.c": "ae436718b752e70f2ca4ebb9ab7da81d4168c55deb908f9db4ebdcc4420fc56c",
+    "tests/semantic/runtime/runtime-memcpy-string-1byte.c": "1c08abb4b7f447e6d8bc084d27956d5d11c40d9913bcfc1d5832161f9d88197b",
+    "tests/semantic/runtime/runtime-movdi-unused-half.c": "bc3eb589752a57e995dbf95a78f29f9935d5eef8e273779cf9eca65723ec8acc",
+    "tests/semantic/runtime/runtime-partial-arg-push.c": "ba56e29aa3b747a7a3c0e53b1a2e8b48da911ac84d9b42c21bec2ef5ce1b6d35",
+    "tests/semantic/runtime/runtime-pattern-array-copy-blt.c": "e35197d80de0b885f880c42fdba8b89bf162f212124c5fc603e23570b58d4308",
+    "tests/semantic/runtime/runtime-pattern-cbranchsi.c": "c97ec0deb904bbe6568ec2cc7a008a7784e1902c83aff0d130e4abcf69e3191c",
+    "tests/semantic/runtime/runtime-pattern-divmod-si-signed.c": "165673800eb4f23230e2afa3f9ca99e8b632562e78f60cfeeb0497358a1be13a",
+    "tests/semantic/runtime/runtime-pattern-divmod-si-unsigned.c": "ab3c99dce8bf058bfa1535af50c6acb187f5eaf79e0b6a49fe5135781fef9695",
+    "tests/semantic/runtime/runtime-pattern-divmod-si.c": "6123e9a6f60759d4def4e563cb074a45b98ddd44c794d1c9b0ba46386d2fa61a",
+    "tests/semantic/runtime/runtime-pattern-extv-insv.c": "9e1443727ef786c24aca14a87f7073b2a51878dce7bf714f42b44f40243f86bc",
+    "tests/semantic/runtime/runtime-pattern-mulsi3-unsigned.c": "a4d4b2798354b1ca0bd5e32fb0bb2a83c9d953caa0099f31804ac1a3e55ff3c4",
+    "tests/semantic/runtime/runtime-pattern-scc-bool.c": "d3a38c36af8f6af2ab8bb07412ebe952c27bafa93d4661b639502103718798c9",
+    "tests/semantic/runtime/runtime-pattern-shifts-si.c": "6ce789b10fd72c7394e87c8d7c14318161b7da3df6229f4974994575fb8b5d04",
+    "tests/semantic/runtime/runtime-pattern-struct-assign-blt.c": "c85a1279eb8a2f234a5510a34f833172658c04dd35679e9b435383e6f80b0586",
+    "tests/semantic/runtime/runtime-pointer-roundtrip.c": "4e460f2c587f19657de5d610462a231a318900ca70eded718d0bc0b6217295d9",
+    "tests/semantic/runtime/runtime-qimem-corners.c": "6ba701e6dd2838b705282c7184b7b782671e4aa9a4349dca506e0cbf8cb27b5e",
+    "tests/semantic/runtime/runtime-reduce-aoj-soj-values.c": "75ac557c64e76077a8069aa6230787b0cc07c15e793e240f527c2371bd192079",
+    "tests/semantic/runtime/runtime-reduce-blt-word-copy.c": "5f83cbb40b73c1a1c545428a26faacc55bdd42729d4d4a699cdfcb4355784178",
+    "tests/semantic/runtime/runtime-reduce-c6-then-uc6.c": "a7e76230045fc172166dd2f02e568fc95563fc034b76060951ffc9a0b5bcffe7",
+    "tests/semantic/runtime/runtime-reduce-c9-sign.c": "44394609ec50813570fba7de6c84bbd3e82f528beff5d9194314a0c3cf64c1aa",
+    "tests/semantic/runtime/runtime-reduce-dimode-addsub-basic.c": "cbf7077591e36b22984bf8a375ab0f099f6ac63052fda31ae5c2dbeb6d0b3bad",
+    "tests/semantic/runtime/runtime-reduce-dimode-addsub-carry.c": "0d27ec6a57d3a90acbcfa7d3ca07a091a53d389a4449df65effe6ee95df7f2ee",
+    "tests/semantic/runtime/runtime-reduce-dimode-bitwise-basic.c": "745ef24bdd11294270da3da67965d1708e652d3d303d712a3a3a7f1c64e30f97",
+    "tests/semantic/runtime/runtime-reduce-dimode-compare-basic.c": "04c08b732eac4f2366e087089503c43cd0f1b9ee492003f4bcd064680b6d542e",
+    "tests/semantic/runtime/runtime-reduce-dimode-compare-boundary.c": "40043db4b1d31c9d57e4dd9b5d7c458b6cce3459135cce25523e45b885c3df05",
+    "tests/semantic/runtime/runtime-reduce-dimode-divmod-arbitrary.c": "f883d859fed2c9015b6d03b83249e55e9224ba6a38d0e25a6668a34a498b39ff",
+    "tests/semantic/runtime/runtime-reduce-dimode-mul-basic.c": "2b25b736acc77e1de7fad63272c00cf57d66ed81930f4bc01bbc40998751c484",
+    "tests/semantic/runtime/runtime-reduce-dimode-shift-boundary.c": "a36a8d9f11bcd08089594c12fd5c62508c876aac97341f94f4fe0e6540aed780",
+    "tests/semantic/runtime/runtime-reduce-dimode-shift-positive.c": "97b7e096406f9bedec5e2912d09d86e360c2fa1cc87bc5d765451eac6f39d545",
+    "tests/semantic/runtime/runtime-reduce-dimode-sra-neg1.c": "490b0cc3a5cfdbf7748e0235fc2b92a0d783657287d4120343219343928087bb",
+    "tests/semantic/runtime/runtime-reduce-divsi3-idiv.c": "b60310eb707c9673425caeaa8d6ce45175d5acc158054c19cafdc533e1df14ec",
+    "tests/semantic/runtime/runtime-reduce-local-char9-b1.c": "d5daf64c21df9210e29c9732db74529da7baa649010f7abc812792b1ae210ca4",
+    "tests/semantic/runtime/runtime-reduce-modsi3-idiv.c": "ef041717213b0cfc6f58af6058a5f97f1363416ea92720afc8d55be334e456a2",
+    "tests/semantic/runtime/runtime-reduce-movdi-call-abi.c": "935e7431c59f52495b621f38496550ffa04f5af6303f7e86b1deb0f0494b1ce3",
+    "tests/semantic/runtime/runtime-reduce-movdi-constants.c": "934bc1132b782ea74fa953c71ab6f2e897a60e2829a8ca7502b1b4b61023b9ec",
+    "tests/semantic/runtime/runtime-reduce-movdi-counter-storage.c": "fd7a0fbca9f867d33ac3963ba9d45bd8b6e6cb632664ada1ffcbb1ac395adac3",
+    "tests/semantic/runtime/runtime-reduce-movdi-load-store.c": "644f07116af86d02d80e239c559d8b09e0da9a1c4f4150fe3b821e4ac098bbde",
+    "tests/semantic/runtime/runtime-reduce-movdi-wordpair.c": "36b8adb5a6a4ddd37589a47301ec8f3192990fcbe8547827c28dc92dd6a81283",
+    "tests/semantic/runtime/runtime-reduce-plain-h18-array-index.c": "65549add958a6da1f458492698593ca5dba06dd8ecaad68e19ad952156d0170d",
+    "tests/semantic/runtime/runtime-reduce-push-pop-call-pressure.c": "c78700ff5bbd79be8bfe34c31eec07c0518e11c481fcc7be14d3a58553113898",
+    "tests/semantic/runtime/runtime-reduce-rot-si-values.c": "61485049f589fbff2de25edfe3dae42ebc6102192b4c076c1b5d92b928160841",
+    "tests/semantic/runtime/runtime-reduce-s16-arrayptr.c": "d3c42678e977134fb30310f33af1edd1476cd1c399456cf1e2c6210ef0a6d476",
+    "tests/semantic/runtime/runtime-reduce-s16-scalarptr.c": "7daffb4e0da0a90a3631ef28a34f2e7e1395773cf9cefc306a8e65c4b1196256",
+    "tests/semantic/runtime/runtime-reduce-s18-compare-sign.c": "233b658be0a793d95e7f14675a9ecea265fd416db1723a9ad8a133705b4a45f7",
+    "tests/semantic/runtime/runtime-reduce-scc-bool-values.c": "02da39837acb543b30f696bec4c63d2ec784c1a4a835fa49831172f9b89f87eb",
+    "tests/semantic/runtime/runtime-reduce-struct-assign-small.c": "60cb528e958a36c122258c9c550aea4a0986c0ab376f708745ea4a0d2e68704d",
+    "tests/semantic/runtime/runtime-reduce-struct-blt-byvalue-return-global.c": "57aa9f4d7aecb6e155dd4a8934fc0f306274f75ee90f75cfdf0116ff1c73bbbb",
+    "tests/semantic/runtime/runtime-reduce-struct-blt-byvalue-return-local.c": "95fb97a0d1155358ab8eb0da4a8cf721e341889385e5d03dace774d3a96b5b19",
+    "tests/semantic/runtime/runtime-reduce-struct-blt-large-index.c": "13c0e779b90509c2eaf938a8ae596516a24426584ac49cec0da5a4269c11677f",
+    "tests/semantic/runtime/runtime-reduce-struct-blt-large-return.c": "042a0413ec91544b21092da15de1972018a589c8f843cdfd22203e27a760fd27",
+    "tests/semantic/runtime/runtime-reduce-struct-blt-large-store.c": "566ab55b6a3e9834b7836d3055e3f6977991a3175c15752976180de600047352",
+    "tests/semantic/runtime/runtime-reduce-struct-blt-mixed-store.c": "ebcb74fbabb3c2328ad1e3583c7cc8408353876242e70221cb0d21dc205ffae4",
+    "tests/semantic/runtime/runtime-reduce-struct-c8-arrayptr.c": "f56a9517c9d1cd3d53ec0df51b758c082676395c60792b8cfee0ad135d99347d",
+    "tests/semantic/runtime/runtime-reduce-struct-h18-array-index.c": "6dade6330ab4bbc2b77e7393952c96acc1763d20a3f08c00d1cd2ca9cab08c7c",
+    "tests/semantic/runtime/runtime-reduce-uc6-stackptr-frame.c": "844a1eceb1a52efcfc20a1d2c5b6a3357036e78967cdeb332e0ab4e5c8179ea7",
+    "tests/semantic/runtime/runtime-reduce-uc6-stackptr.c": "06527247c08845cb26eb5b1749131a1c684b205fa2df46cfc3137503ed3a2459",
+    "tests/semantic/runtime/runtime-reduce-udivsi3-libgcc.c": "7ce5fd46d69b54658cc299f5b0090950ef22732844b71b569d944f1823a571b9",
+    "tests/semantic/runtime/runtime-reduce-umodsi3-libgcc.c": "1805c81669123cd6ec059a569bb24bbe76a36268b584544b4f20386e826f17e4",
+    "tests/semantic/runtime/runtime-reduce-umulsi3-signbit.c": "92c17706586e7362c6ecbcb202d46eb9ebb7eb7e67f81dbbcc8ff3dda0230177",
+    "tests/semantic/runtime/runtime-return-promote.c": "1c4f6abf25a97616b7e7cfefd717641133a45bcda2df8c9c3b014ec33f739abc",
+    "tests/semantic/runtime/runtime-stack-array-temp.c": "8d8ad81039262403475e780fb157b5a646e5c191c01205682bcde2288503396b",
+    "tests/semantic/runtime/runtime-stack-byte-halfword-stores.c": "f6ec136b1c2b1e57cf9c2cf11bb8dfe80eab996f0b215c43879ddbe279f1d872",
+    "tests/semantic/runtime/runtime-stackvar-scalar-deref.c": "f7beddf4c717b661ad4ee7a4e35fca86e46a48e16f11a94d46381c1e228e6d69",
+    "tests/semantic/runtime/runtime-string-char9.c": "f63cef15e11c1b99cf857941c3d2ce5f729807a93b7e8b710749a180b8aeb45e",
+    "tests/semantic/runtime/runtime-struct-copy-packed.c": "bebd8f44a5ac9596ef6840841fede09d3556ef9d59fdba5ccdd07d8572ec74ea",
+    "tests/semantic/runtime/runtime-struct-pointer-fields.c": "409169d57d6354b52d9d21d78fba7fe43af4b3746b5a874703a23024d0d024f7",
+    "tests/semantic/runtime/runtime-struct-subword.c": "ba5b306ff0894483be6b06df22302677f52d9d36c5cfb6e6ef121237a5528667",
+    "tests/semantic/runtime/runtime-subword-stack.c": "e0a756fbcab08ce730b01181ef08c1caa49125942c4ac9714e1495c20d027116"
+  },
+  "results": [
+    {
+      "source": "tests/semantic/regression/gcc-native-narrow-index-v61a.c",
+      "source_sha256": "caccace396b520c7ab08aaa73254b6ae6c65695ab117c43909a41e6aa544fc1b",
+      "abi": 71,
+      "optimization": "O2",
+      "object_text_data_bss_words": [
+        [
+          1673,
+          10,
+          21
+        ],
+        [
+          1669,
+          10,
+          21
+        ]
+      ],
+      "linked_image_bss_words": [
+        [
+          1691,
+          534
+        ],
+        [
+          1687,
+          534
+        ]
+      ],
+      "resident_delta": -4,
+      "assembly_sha256": {
+        "old": "3dcb802f1f0724de19968a648d3388fa631caf8bb1d014cf7f7c27c86f2fe20f",
+        "new": "3f6bd780fd986040d73c28f11dfd340d93c4b6a5b5054c125b8b173a9a5a14c9"
+      },
+      "object_sha256": {
+        "old": "81c9b84aea13eb78521baa35370c2679bdc9cd7260e5a04d9eac45399ee9e323",
+        "new": "838ad028930fd77dce18c33b9503576924daca27be79da957185b5f70aadfec1"
+      },
+      "guest_report_sha256": {
+        "old": "7df9bb748d56b0664e97deed1c507a48bc3b441af06777144b5c00ad9bc2e333",
+        "new": "136ee470cdf9b2a530a17314d0e07ca12eb7fc68cfeea74c050e54faf72b65d4"
+      },
+      "guest_image_sha256": {
+        "old": "7b91d3d80143054a9dd894291a56cf61b7c2e666c15a98d4263a4e866918caef",
+        "new": "dd4d5ef8d75ac9c4a46f9880f4b4c3b80edc291eb2d07a41e1a0a38d2cc05c2b"
+      }
+    },
+    {
+      "source": "tests/semantic/regression/gcc-native-narrow-index-v61a.c",
+      "source_sha256": "caccace396b520c7ab08aaa73254b6ae6c65695ab117c43909a41e6aa544fc1b",
+      "abi": 71,
+      "optimization": "Os",
+      "object_text_data_bss_words": [
+        [
+          1627,
+          10,
+          21
+        ],
+        [
+          1623,
+          10,
+          21
+        ]
+      ],
+      "linked_image_bss_words": [
+        [
+          1645,
+          534
+        ],
+        [
+          1641,
+          534
+        ]
+      ],
+      "resident_delta": -4,
+      "assembly_sha256": {
+        "old": "e60218686f52902aa4ef5894cacfbee2e8799ad0abee1b161f57d9fbeeb85404",
+        "new": "a77dab18729e6003fc453426ab3b76ffaa67ab9d156ab09b6e61725d800fa7bc"
+      },
+      "object_sha256": {
+        "old": "8ccbb931b12daa275a803c13f3f3fdce2306d2c0176b3520e2e266f8c08e2733",
+        "new": "0a9b914acb545126ccba76afb8946a793feeb913772100234c71ecfc72c22e54"
+      },
+      "guest_report_sha256": {
+        "old": "7ced2d025e75b51845931dcbed929941224f4e2ee6fcd5d8c5660386455df436",
+        "new": "02f524700d9db3ab18a088144ba911eab4b349ddea03955bef7c7c0db4d612fb"
+      },
+      "guest_image_sha256": {
+        "old": "399d30209041b4e0c3dd84b2cc774b9f35b4329fe5ce44efc4cb618cae3b6925",
+        "new": "190fee6a3979f5b630886672d0c5561a947fa4c93cdc5cefbf4bd031db8bbcc3"
+      }
+    },
+    {
+      "source": "tests/semantic/regression/gcc-native-narrow-index-v61a.c",
+      "source_sha256": "caccace396b520c7ab08aaa73254b6ae6c65695ab117c43909a41e6aa544fc1b",
+      "abi": 72,
+      "optimization": "O2",
+      "object_text_data_bss_words": [
+        [
+          1673,
+          10,
+          21
+        ],
+        [
+          1669,
+          10,
+          21
+        ]
+      ],
+      "linked_image_bss_words": [
+        [
+          1691,
+          534
+        ],
+        [
+          1687,
+          534
+        ]
+      ],
+      "resident_delta": -4,
+      "assembly_sha256": {
+        "old": "a31836150172abddb998bcd556b4b02c200b5207befae7d7d042a90d695829c8",
+        "new": "ee42f74f0eec4190c60fe033e071b0dd0d66f356ad40846f0d43e90b106810e2"
+      },
+      "object_sha256": {
+        "old": "ef129f16758399fb6135a261c23ba1c6273248a2fac2d28b639a0205a3f7ed66",
+        "new": "ce6421cc2d27490094da74bfee8e7a92f3cb67ecc25b9e2f863c3ed1a8eb2eb2"
+      },
+      "guest_report_sha256": {
+        "old": "829be496442b82762ac7996bcaff218a3e22bf6932d77647086479982ef72a29",
+        "new": "445f0e8b909c46852c4e6c1912648a152904eec32ba8821db2dcb349f5ab9d89"
+      },
+      "guest_image_sha256": {
+        "old": "7b91d3d80143054a9dd894291a56cf61b7c2e666c15a98d4263a4e866918caef",
+        "new": "dd4d5ef8d75ac9c4a46f9880f4b4c3b80edc291eb2d07a41e1a0a38d2cc05c2b"
+      }
+    },
+    {
+      "source": "tests/semantic/regression/gcc-native-narrow-index-v61a.c",
+      "source_sha256": "caccace396b520c7ab08aaa73254b6ae6c65695ab117c43909a41e6aa544fc1b",
+      "abi": 72,
+      "optimization": "Os",
+      "object_text_data_bss_words": [
+        [
+          1627,
+          10,
+          21
+        ],
+        [
+          1623,
+          10,
+          21
+        ]
+      ],
+      "linked_image_bss_words": [
+        [
+          1645,
+          534
+        ],
+        [
+          1641,
+          534
+        ]
+      ],
+      "resident_delta": -4,
+      "assembly_sha256": {
+        "old": "c3b81d2a040c165904bce94cd88cd6817b2e6823e81809e506582f9b5b0acc6e",
+        "new": "59d3218c84936f0c52962f86bbfadfc54bd33abc18987be84636757380bb5041"
+      },
+      "object_sha256": {
+        "old": "188cdd3bd30a3d7005db4272fc85a569aa3a4a75b6b31bd600cea39c7a5da920",
+        "new": "95355e1d716cc418873bdc2dbec58ba63f1731258f872b48851b4e55816a8bdb"
+      },
+      "guest_report_sha256": {
+        "old": "5b7603f27ebbfca51539eb37521e14d20bebf9fbf34f5695a76f69cf43ce14bc",
+        "new": "720586a337c24c55edd127f2fc24d801db39b3abf0330ed5a13220347d0f847e"
+      },
+      "guest_image_sha256": {
+        "old": "399d30209041b4e0c3dd84b2cc774b9f35b4329fe5ce44efc4cb618cae3b6925",
+        "new": "190fee6a3979f5b630886672d0c5561a947fa4c93cdc5cefbf4bd031db8bbcc3"
+      }
+    },
+    {
+      "source": "tests/semantic/runtime/runtime-pattern-struct-assign-blt.c",
+      "source_sha256": "c85a1279eb8a2f234a5510a34f833172658c04dd35679e9b435383e6f80b0586",
+      "abi": 71,
+      "optimization": "O2",
+      "object_text_data_bss_words": [
+        [
+          304,
+          0,
+          111
+        ],
+        [
+          303,
+          0,
+          111
+        ]
+      ],
+      "linked_image_bss_words": [
+        [
+          312,
+          623
+        ],
+        [
+          311,
+          623
+        ]
+      ],
+      "resident_delta": -1,
+      "assembly_sha256": {
+        "old": "a26ad8ce9a0ee5b0edf041561916e56521b7c116ae6c7a87562f8003b0487e5f",
+        "new": "0f9996fd1d2f0a0c784a9beaf7590eafe617b020f66b7301996134cb47135513"
+      },
+      "object_sha256": {
+        "old": "a4b7b834f937dc1bcdbf18603b3322ef2529e05c6249122761fb7ff1412a1864",
+        "new": "99c2fb97e9b30bf1106278f02e14f744bd447f92eb6439374d217156287be6eb"
+      },
+      "guest_report_sha256": {
+        "old": "5535038ba41af9791d80b42d497d139afbf1578974b8cbc214eea6f7709bbe03",
+        "new": "a2695e6837815786638ec6c0ed22dbc08f9d165f851f5a5fd976a7d5475ad832"
+      },
+      "guest_image_sha256": {
+        "old": "72232a6e5b2a85d51bc3499b1bb4344076c00e4bbfdf1858e0cb28ec54647bfd",
+        "new": "859fce617598e109b0f413eb9b281517a05b568ad20488d40c48af0e9e518e24"
+      }
+    },
+    {
+      "source": "tests/semantic/runtime/runtime-pattern-struct-assign-blt.c",
+      "source_sha256": "c85a1279eb8a2f234a5510a34f833172658c04dd35679e9b435383e6f80b0586",
+      "abi": 71,
+      "optimization": "Os",
+      "object_text_data_bss_words": [
+        [
+          296,
+          0,
+          111
+        ],
+        [
+          295,
+          0,
+          111
+        ]
+      ],
+      "linked_image_bss_words": [
+        [
+          304,
+          623
+        ],
+        [
+          303,
+          623
+        ]
+      ],
+      "resident_delta": -1,
+      "assembly_sha256": {
+        "old": "c88f62d2e88589c375ea7231104ee5795ceb1e6a13bff5dc665940125e71d0f3",
+        "new": "f10fdcf8df1c45c8e523fe08c65539cf81526d97ba4eddbde21b268cd6fa7d87"
+      },
+      "object_sha256": {
+        "old": "72c4726be15f6fcbaa5d85a61b86da4b1781c0725b72d039e174ee7069a22d5a",
+        "new": "a3988761b934a66d60d43b583c9b313aceec6caef79dad0e78653de4b3de79e8"
+      },
+      "guest_report_sha256": {
+        "old": "61f7f7358e277d0b19f47dc4ec2e934aef66c41931c603aea06f227dc8471549",
+        "new": "221bf9272face2c37f3acea2884e77d46c588c078ae6dab53c8945db58434576"
+      },
+      "guest_image_sha256": {
+        "old": "5c454890a3d5529dc262dff1a5e4a5246173e63f7d4c9ed7db13a56e8022b5c5",
+        "new": "8aadda41d9ed12b82fdafb33253cf597cb1a4f1feb3e4495467dfc41cf033e3b"
+      }
+    },
+    {
+      "source": "tests/semantic/runtime/runtime-pattern-struct-assign-blt.c",
+      "source_sha256": "c85a1279eb8a2f234a5510a34f833172658c04dd35679e9b435383e6f80b0586",
+      "abi": 72,
+      "optimization": "O2",
+      "object_text_data_bss_words": [
+        [
+          304,
+          0,
+          111
+        ],
+        [
+          303,
+          0,
+          111
+        ]
+      ],
+      "linked_image_bss_words": [
+        [
+          312,
+          623
+        ],
+        [
+          311,
+          623
+        ]
+      ],
+      "resident_delta": -1,
+      "assembly_sha256": {
+        "old": "6c22cd6f5cf45bf272c3f16c316bf8e6751344346655890cea97c3a419484964",
+        "new": "087ca26f69d82b593c24906135c055e4f3f2943bc9017129c2dfbd7c55e0b923"
+      },
+      "object_sha256": {
+        "old": "a7326ac16663b07eb34e001cb6ddf609e726812c2fd7d9c5f41a4c02be338150",
+        "new": "407d846eb2aded27c2473cf8e39d8d0b096b9ff5bcc40e5db914172d580921e9"
+      },
+      "guest_report_sha256": {
+        "old": "ce47afbf57a857badb113611f813a00e837686a59038ebb3bac82cd193355835",
+        "new": "54ca5bd2a7504ada62b1a9a56e7f84d24f2557eba80b7d63681470da6ab4b513"
+      },
+      "guest_image_sha256": {
+        "old": "72232a6e5b2a85d51bc3499b1bb4344076c00e4bbfdf1858e0cb28ec54647bfd",
+        "new": "859fce617598e109b0f413eb9b281517a05b568ad20488d40c48af0e9e518e24"
+      }
+    },
+    {
+      "source": "tests/semantic/runtime/runtime-pattern-struct-assign-blt.c",
+      "source_sha256": "c85a1279eb8a2f234a5510a34f833172658c04dd35679e9b435383e6f80b0586",
+      "abi": 72,
+      "optimization": "Os",
+      "object_text_data_bss_words": [
+        [
+          296,
+          0,
+          111
+        ],
+        [
+          295,
+          0,
+          111
+        ]
+      ],
+      "linked_image_bss_words": [
+        [
+          304,
+          623
+        ],
+        [
+          303,
+          623
+        ]
+      ],
+      "resident_delta": -1,
+      "assembly_sha256": {
+        "old": "39a78fd44100bece8cbdad10abcbcdf037859df09653497abe70e6cf4b65ab86",
+        "new": "79da899e3ad0856e33685dda22b8da15b25e79ff9ee65a26687b2fc4ba0eddf8"
+      },
+      "object_sha256": {
+        "old": "c14b82b65a55a0fe0c572937a296d0823ff75d2abe6081fdceeaa50e953c0e73",
+        "new": "cc362b2b640c875a887f65f0319ff0789080a5257871d48841796a7210d1432d"
+      },
+      "guest_report_sha256": {
+        "old": "a477a61d5fdd7202bc5b50853be649487a748dba1d4a477ed43aa0e98c32fa58",
+        "new": "600861752864fa0937d9a7f9a318cd09460c4a0bd36d5c955bbab3d09bd761cd"
+      },
+      "guest_image_sha256": {
+        "old": "5c454890a3d5529dc262dff1a5e4a5246173e63f7d4c9ed7db13a56e8022b5c5",
+        "new": "8aadda41d9ed12b82fdafb33253cf597cb1a4f1feb3e4495467dfc41cf033e3b"
+      }
+    },
+    {
+      "source": "tests/semantic/runtime/runtime-reduce-struct-blt-mixed-store.c",
+      "source_sha256": "ebcb74fbabb3c2328ad1e3583c7cc8408353876242e70221cb0d21dc205ffae4",
+      "abi": 71,
+      "optimization": "O2",
+      "object_text_data_bss_words": [
+        [
+          181,
+          0,
+          31
+        ],
+        [
+          180,
+          0,
+          31
+        ]
+      ],
+      "linked_image_bss_words": [
+        [
+          189,
+          543
+        ],
+        [
+          188,
+          543
+        ]
+      ],
+      "resident_delta": -1,
+      "assembly_sha256": {
+        "old": "17419f9a23014c02648c03ea4309d7b00eaa0ff84b0df0f79763555203f366a1",
+        "new": "cd47536d83ada83dd460843ca9737926a40ff1b8778f792ed865a4fc6318245e"
+      },
+      "object_sha256": {
+        "old": "05bf34f8e1e0ed2dd8349cd46b10080ab3d3b9522581d04ebcaaefe9473b82e6",
+        "new": "f29bd42acfba7ab3c68b7da96d8227570f4a0a9eaa89277303046d4864511145"
+      },
+      "guest_report_sha256": {
+        "old": "95ae9833eed2b751eed12a0754a41f2fe807bc9a5e75c34f4c1ad6ee5ebee281",
+        "new": "87144534b5265a55349562030d7ad097b332cc22efb3758048a387373162e630"
+      },
+      "guest_image_sha256": {
+        "old": "8e201f2eb5d73008f586403df0519816c965af08d20ef1637a0df207faf62c4b",
+        "new": "562a27814710eb114b87d831feede5f94040682d7d929e63bb98e218ccfb0a95"
+      }
+    },
+    {
+      "source": "tests/semantic/runtime/runtime-reduce-struct-blt-mixed-store.c",
+      "source_sha256": "ebcb74fbabb3c2328ad1e3583c7cc8408353876242e70221cb0d21dc205ffae4",
+      "abi": 71,
+      "optimization": "Os",
+      "object_text_data_bss_words": [
+        [
+          167,
+          0,
+          31
+        ],
+        [
+          166,
+          0,
+          31
+        ]
+      ],
+      "linked_image_bss_words": [
+        [
+          175,
+          543
+        ],
+        [
+          174,
+          543
+        ]
+      ],
+      "resident_delta": -1,
+      "assembly_sha256": {
+        "old": "77527b63953b0b5a8d12aae9b1fba64dac7c772a5b4d5d16912cf784e9f69985",
+        "new": "1968121383d89f6b240fafd72b5101e80789c3010e022340fecf061dc4578feb"
+      },
+      "object_sha256": {
+        "old": "51ba55ce807f96196dc380f81ebb9daced30600969e50e933a2a22a9917e0012",
+        "new": "a4eb67af58a95f4246443322ccd205654f59f1adb4c3f91ad9db98567fac5b15"
+      },
+      "guest_report_sha256": {
+        "old": "b5a4185592977b981b13276fa6069a36cd0f93b859a2bd551b352106e55ab155",
+        "new": "7c03992d1237408286a1cec281e1ea0daa5079fbba219fcaefc6c018dd275ec4"
+      },
+      "guest_image_sha256": {
+        "old": "577929ba6b41f2dd3762ac9303a8c1ad5f15e6336f3c69e810faae2468dfed40",
+        "new": "e0c2e6f889e7e41ef56e793ca5fe48ce150ccf4844dfe5e0b4076ec9de4a6014"
+      }
+    },
+    {
+      "source": "tests/semantic/runtime/runtime-reduce-struct-blt-mixed-store.c",
+      "source_sha256": "ebcb74fbabb3c2328ad1e3583c7cc8408353876242e70221cb0d21dc205ffae4",
+      "abi": 72,
+      "optimization": "O2",
+      "object_text_data_bss_words": [
+        [
+          181,
+          0,
+          31
+        ],
+        [
+          180,
+          0,
+          31
+        ]
+      ],
+      "linked_image_bss_words": [
+        [
+          189,
+          543
+        ],
+        [
+          188,
+          543
+        ]
+      ],
+      "resident_delta": -1,
+      "assembly_sha256": {
+        "old": "cbd6f60c04c44511cd7c5212452decbfb8e6ed5982152ce1dd36ff0ef02ae686",
+        "new": "5811b190111d656a2ab50c2d2dbf76aa0eaa5d58c3fb56e6bbdc8de3c5979898"
+      },
+      "object_sha256": {
+        "old": "dbf46520e28e837910c96bc70c7ebc3d069244c3694e1dc88636cc692a58ce70",
+        "new": "31589d6b0a941b49aace6803eae85fcec7bdc55a2f43c779208744a4487d2f5b"
+      },
+      "guest_report_sha256": {
+        "old": "36355286faac10f368853aa85e3c80c607976e5d0e9c6cfb803995de047d6bfc",
+        "new": "ee1aeb237c9f0f5788b61f2e92923dc4e79997fb7baa9bb3ce786e4340c63e13"
+      },
+      "guest_image_sha256": {
+        "old": "8e201f2eb5d73008f586403df0519816c965af08d20ef1637a0df207faf62c4b",
+        "new": "562a27814710eb114b87d831feede5f94040682d7d929e63bb98e218ccfb0a95"
+      }
+    },
+    {
+      "source": "tests/semantic/runtime/runtime-reduce-struct-blt-mixed-store.c",
+      "source_sha256": "ebcb74fbabb3c2328ad1e3583c7cc8408353876242e70221cb0d21dc205ffae4",
+      "abi": 72,
+      "optimization": "Os",
+      "object_text_data_bss_words": [
+        [
+          167,
+          0,
+          31
+        ],
+        [
+          166,
+          0,
+          31
+        ]
+      ],
+      "linked_image_bss_words": [
+        [
+          175,
+          543
+        ],
+        [
+          174,
+          543
+        ]
+      ],
+      "resident_delta": -1,
+      "assembly_sha256": {
+        "old": "cf02aebc96607f383378fd1f5ec805162128fc619fecdbc914234e6755945997",
+        "new": "c7f91fda6a035a434d321974b44d2404051d2283969fa21f3c5d911f374dec7b"
+      },
+      "object_sha256": {
+        "old": "c6513b54a37a722c8cc856b1ac8a7af26e216576f55e42636b3b37cb56437112",
+        "new": "f77587e91cc6424b65df09ecc69fe3ca8ac896ce2382d197ecff5c4014c846b8"
+      },
+      "guest_report_sha256": {
+        "old": "1ff2a67bb5e350fe8339262de36faa543fd1dc6b4f3ecb83080d8df177bbe4cd",
+        "new": "d3d4d114cec91a98901b0fc351617a2bcecb06cedc44341d102ef1796b26329b"
+      },
+      "guest_image_sha256": {
+        "old": "577929ba6b41f2dd3762ac9303a8c1ad5f15e6336f3c69e810faae2468dfed40",
+        "new": "e0c2e6f889e7e41ef56e793ca5fe48ce150ccf4844dfe5e0b4076ec9de4a6014"
+      }
+    },
+    {
+      "source": "tests/semantic/runtime/runtime-reduce-struct-h18-array-index.c",
+      "source_sha256": "6dade6330ab4bbc2b77e7393952c96acc1763d20a3f08c00d1cd2ca9cab08c7c",
+      "abi": 71,
+      "optimization": "O2",
+      "object_text_data_bss_words": [
+        [
+          118,
+          0,
+          17
+        ],
+        [
+          117,
+          0,
+          17
+        ]
+      ],
+      "linked_image_bss_words": [
+        [
+          126,
+          529
+        ],
+        [
+          125,
+          529
+        ]
+      ],
+      "resident_delta": -1,
+      "assembly_sha256": {
+        "old": "830af9e0ced3be2e035bd6aa620fea878f301bf1cf30beaca37601a102d1f8d6",
+        "new": "5c297f3eb691333308633726e2270d4e3253692498505a21ead043a64fabe359"
+      },
+      "object_sha256": {
+        "old": "b0a895e6480f7b28aa81fb27528051a6c11ed8cefb3e62417f943efe3dbfa896",
+        "new": "ee9ff8868ae2c1569c9b075b35c1b0e354def701fcfe56edb47c4b03502be1f3"
+      },
+      "guest_report_sha256": {
+        "old": "7c26ab964e7779b80a49c78764db5ce6bdee2be6e8e6e7a5594b795f24490e2c",
+        "new": "64c5dbe1681d7b0e3c381ad67a822d1f64a4daf204d3108b2419415b300216dd"
+      },
+      "guest_image_sha256": {
+        "old": "b582fb1a6c24cb815acadd2d57e5cbe98539e33a39654b2f658f1edaee305f23",
+        "new": "65be08140c284787783a36733a01b3c7722e5d2debc12d39e3588b6bd3916852"
+      }
+    },
+    {
+      "source": "tests/semantic/runtime/runtime-reduce-struct-h18-array-index.c",
+      "source_sha256": "6dade6330ab4bbc2b77e7393952c96acc1763d20a3f08c00d1cd2ca9cab08c7c",
+      "abi": 71,
+      "optimization": "Os",
+      "object_text_data_bss_words": [
+        [
+          108,
+          0,
+          17
+        ],
+        [
+          107,
+          0,
+          17
+        ]
+      ],
+      "linked_image_bss_words": [
+        [
+          116,
+          529
+        ],
+        [
+          115,
+          529
+        ]
+      ],
+      "resident_delta": -1,
+      "assembly_sha256": {
+        "old": "d7d73f42c8aa9cdb9b74bfbdc8806cdb049eb579b9f4ecd27104b40b1343e204",
+        "new": "1f5befa1860987a0f70133c32cbe415955ae637e5acb07bc77b2344ab632a8d9"
+      },
+      "object_sha256": {
+        "old": "a98e508b2767b3f8f5bee9f22e67fd7f0992b365ea651653254ef1c9a88f761d",
+        "new": "ad54b1e583acc7609badbced29fdc5adb0f3c3b46bc51b2b180bfe81400178a6"
+      },
+      "guest_report_sha256": {
+        "old": "65506802c161ab4a3e74428a4a9558de45b1cf723ed7c39116beeee2d4fb92c5",
+        "new": "890aed2bed5f56ed6dc09ace5cc5c01c204fbd7ae9cec7498bc137c97372fec8"
+      },
+      "guest_image_sha256": {
+        "old": "6931277278e4674394030a701e145fcfe0615235ea5c5624dbca93a26b5de2ce",
+        "new": "3901da0ad17046008ccad1bb637da060a78f9fbeea02427b0fb52def2924c56f"
+      }
+    },
+    {
+      "source": "tests/semantic/runtime/runtime-reduce-struct-h18-array-index.c",
+      "source_sha256": "6dade6330ab4bbc2b77e7393952c96acc1763d20a3f08c00d1cd2ca9cab08c7c",
+      "abi": 72,
+      "optimization": "O2",
+      "object_text_data_bss_words": [
+        [
+          118,
+          0,
+          17
+        ],
+        [
+          117,
+          0,
+          17
+        ]
+      ],
+      "linked_image_bss_words": [
+        [
+          126,
+          529
+        ],
+        [
+          125,
+          529
+        ]
+      ],
+      "resident_delta": -1,
+      "assembly_sha256": {
+        "old": "24921cd6104d8ee4a18a87dce75c2cd1ddccb50bf8ecfdb24d1c0c609f7603f4",
+        "new": "69f5104c7fcd08ca66eada8021b63b86473cd91ecc6f9b16b4d5e9c20e899bae"
+      },
+      "object_sha256": {
+        "old": "2c24a8794f9ea1560a19d87f1dc04194db4722696aaf624e8037bf64f7d95f78",
+        "new": "dce76a98ee285d615b075d17db1bfb09edde102473fe133c3b66e5e379047244"
+      },
+      "guest_report_sha256": {
+        "old": "753f7ddf763fe2a0671e67693fa20d226cfd1a24b71858e36fea578c99993a1f",
+        "new": "9261625e4a18b75006da3ae2671dc3f9dbdac1f34c738099a9448c763a5d0caa"
+      },
+      "guest_image_sha256": {
+        "old": "b582fb1a6c24cb815acadd2d57e5cbe98539e33a39654b2f658f1edaee305f23",
+        "new": "65be08140c284787783a36733a01b3c7722e5d2debc12d39e3588b6bd3916852"
+      }
+    },
+    {
+      "source": "tests/semantic/runtime/runtime-reduce-struct-h18-array-index.c",
+      "source_sha256": "6dade6330ab4bbc2b77e7393952c96acc1763d20a3f08c00d1cd2ca9cab08c7c",
+      "abi": 72,
+      "optimization": "Os",
+      "object_text_data_bss_words": [
+        [
+          108,
+          0,
+          17
+        ],
+        [
+          107,
+          0,
+          17
+        ]
+      ],
+      "linked_image_bss_words": [
+        [
+          116,
+          529
+        ],
+        [
+          115,
+          529
+        ]
+      ],
+      "resident_delta": -1,
+      "assembly_sha256": {
+        "old": "82708ec753fc4ad6131f9ae1c846bb8241b0e1607b97e65a20b6e389f48bcf44",
+        "new": "220f2520f848dbc10c742ab1e2c07261020f974a271fbc862e6a5b20bf79668b"
+      },
+      "object_sha256": {
+        "old": "c5dadb8ed2227b46c08affb1377e4dfee0d2ac2a84875ee1042dc44d15331d30",
+        "new": "033d614c9d9b08cf884f9522b893f8b2af8da7df89c348b304bbc36078d43e71"
+      },
+      "guest_report_sha256": {
+        "old": "781446d7aed7fa911c942c27f5ac581220aaa56e1f7d5690e9a89b51236420f6",
+        "new": "54ca561c0e630cd4e44e9c3b1ea2a0ae3b601e8f721dc3aed1c39cae382109bd"
+      },
+      "guest_image_sha256": {
+        "old": "6931277278e4674394030a701e145fcfe0615235ea5c5624dbca93a26b5de2ce",
+        "new": "3901da0ad17046008ccad1bb637da060a78f9fbeea02427b0fb52def2924c56f"
+      }
+    },
+    {
+      "source": "tests/semantic/runtime/runtime-struct-copy-packed.c",
+      "source_sha256": "bebd8f44a5ac9596ef6840841fede09d3556ef9d59fdba5ccdd07d8572ec74ea",
+      "abi": 71,
+      "optimization": "O2",
+      "object_text_data_bss_words": [
+        [
+          329,
+          0,
+          3
+        ],
+        [
+          328,
+          0,
+          3
+        ]
+      ],
+      "linked_image_bss_words": [
+        [
+          337,
+          515
+        ],
+        [
+          336,
+          515
+        ]
+      ],
+      "resident_delta": -1,
+      "assembly_sha256": {
+        "old": "8ca899e8a8ff196196d4ccd03c44fbe63340719b31f02589e076665a27ac6d42",
+        "new": "af829dafdac6f4bf53374486e35ab34b306e1cb61a9e58da0fa92ab041ee9db5"
+      },
+      "object_sha256": {
+        "old": "fffd4431b158b9dd427d084ccf3e9ae7de6863cc6d96f66a4893ed3070994616",
+        "new": "c9362703d8225471559b80c01e0567c5fde59a1e65f2865bcca3d3afaa5f0ca9"
+      },
+      "guest_report_sha256": {
+        "old": "e1a46f10ab00dbb9e1f9fdb491a19466858832485faa5a9ea63c943eeeb2b051",
+        "new": "98a704621324468d7c97d37d821be8f3a187a029fef889265206c4b7aabfd02e"
+      },
+      "guest_image_sha256": {
+        "old": "35a75266b295a9e219bbd45739df6f68ab3a6a2eb240f62ff141e02c26f5fa71",
+        "new": "f026a3429ca09ad1eef76b1687b850da6c384b8c82b0e00a91e1f45fb658404c"
+      }
+    },
+    {
+      "source": "tests/semantic/runtime/runtime-struct-copy-packed.c",
+      "source_sha256": "bebd8f44a5ac9596ef6840841fede09d3556ef9d59fdba5ccdd07d8572ec74ea",
+      "abi": 71,
+      "optimization": "Os",
+      "object_text_data_bss_words": [
+        [
+          324,
+          0,
+          3
+        ],
+        [
+          323,
+          0,
+          3
+        ]
+      ],
+      "linked_image_bss_words": [
+        [
+          332,
+          515
+        ],
+        [
+          331,
+          515
+        ]
+      ],
+      "resident_delta": -1,
+      "assembly_sha256": {
+        "old": "814627304195df036459ef5dbf58f3b3e3d0bd7d3d82c8b66f8e4987e58fe4ed",
+        "new": "c9206b58424efea3ba0b97f376a9d3522f612bc6624ec6c6cc56b0bcd5538dd7"
+      },
+      "object_sha256": {
+        "old": "6edb42b8b7ef419fc1ae0de73dede51b61a0672a5d2bd1cea7560bb6dc91d99a",
+        "new": "e5d144d8b8d417e9389125a3e4e60503f3a7f6b66c58e88e8da5e768823e43d3"
+      },
+      "guest_report_sha256": {
+        "old": "5f5ec5e5eb4fa848b042abf0856056804f2a69b70bca6126e851405071fdba54",
+        "new": "09313e905cb23c865a3c3917d6a9eb03a6bf6b5b54065b646ceab4014487503c"
+      },
+      "guest_image_sha256": {
+        "old": "e22bb3c6473bcfd3d8db6f353f73086e5e0a3ccce1f7e7b908459be68578dccf",
+        "new": "a3d88895c965f0da66373e73427e3a231dbe5dca7f868582aa3b5ec7bf9c72a1"
+      }
+    },
+    {
+      "source": "tests/semantic/runtime/runtime-struct-copy-packed.c",
+      "source_sha256": "bebd8f44a5ac9596ef6840841fede09d3556ef9d59fdba5ccdd07d8572ec74ea",
+      "abi": 72,
+      "optimization": "O2",
+      "object_text_data_bss_words": [
+        [
+          329,
+          0,
+          3
+        ],
+        [
+          328,
+          0,
+          3
+        ]
+      ],
+      "linked_image_bss_words": [
+        [
+          337,
+          515
+        ],
+        [
+          336,
+          515
+        ]
+      ],
+      "resident_delta": -1,
+      "assembly_sha256": {
+        "old": "2b5487a5dd5ce6dc61d4ef639036f1b98e0adaab73bff9c198efc1b1f765c261",
+        "new": "dc69a5a52f25a4098c866ee52cb250a78b8eb6b243759dcc02cd13c45faed4e0"
+      },
+      "object_sha256": {
+        "old": "52e11cd81d36e852db6b1824e4ac2ccc68f4b96e5644dc055bb46c13720ef0f1",
+        "new": "8a9db2b1b8155b2039548c0a92e35afb73a0c5730797bbd5348a5fe0e926cd38"
+      },
+      "guest_report_sha256": {
+        "old": "931183d27ad9a98d35823c583064a816c618cbf67cab6ad5c0537dae69076015",
+        "new": "a100e2911e61cc6c489433a1b3019d0b11a08c8f30d139d1ac1055b3a3ad5e11"
+      },
+      "guest_image_sha256": {
+        "old": "35a75266b295a9e219bbd45739df6f68ab3a6a2eb240f62ff141e02c26f5fa71",
+        "new": "f026a3429ca09ad1eef76b1687b850da6c384b8c82b0e00a91e1f45fb658404c"
+      }
+    },
+    {
+      "source": "tests/semantic/runtime/runtime-struct-copy-packed.c",
+      "source_sha256": "bebd8f44a5ac9596ef6840841fede09d3556ef9d59fdba5ccdd07d8572ec74ea",
+      "abi": 72,
+      "optimization": "Os",
+      "object_text_data_bss_words": [
+        [
+          324,
+          0,
+          3
+        ],
+        [
+          323,
+          0,
+          3
+        ]
+      ],
+      "linked_image_bss_words": [
+        [
+          332,
+          515
+        ],
+        [
+          331,
+          515
+        ]
+      ],
+      "resident_delta": -1,
+      "assembly_sha256": {
+        "old": "d1f6c5554c42ded34493dc2f0c8d0092f12001097e9ac55bd387f17f8eb94522",
+        "new": "e227a7cec49ac63c624ef26526a10b8a1af43bd49f3b418b09cb395c686f64ca"
+      },
+      "object_sha256": {
+        "old": "ae0bbafd635d6d9cff939ad10b391c99bed0f95ac7b2b8f5d07224c9f1986b3f",
+        "new": "4e7c1941fcc61ec1e7d4359e0d367a3ca6f4982222248654accf754848e7edc5"
+      },
+      "guest_report_sha256": {
+        "old": "7fd69c86861cf07f68869a373472b46919f216dd8892a3ea9527d54faeeea65e",
+        "new": "e50f0b79b8109fa39f9a4b9fa3a73ebf1a9178736a61ff47bc3a241091b08c09"
+      },
+      "guest_image_sha256": {
+        "old": "e22bb3c6473bcfd3d8db6f353f73086e5e0a3ccce1f7e7b908459be68578dccf",
+        "new": "a3d88895c965f0da66373e73427e3a231dbe5dca7f868582aa3b5ec7bf9c72a1"
+      }
+    },
+    {
+      "source": "tests/semantic/runtime/runtime-struct-subword.c",
+      "source_sha256": "ba5b306ff0894483be6b06df22302677f52d9d36c5cfb6e6ef121237a5528667",
+      "abi": 71,
+      "optimization": "O2",
+      "object_text_data_bss_words": [
+        [
+          774,
+          0,
+          35
+        ],
+        [
+          772,
+          0,
+          35
+        ]
+      ],
+      "linked_image_bss_words": [
+        [
+          782,
+          547
+        ],
+        [
+          780,
+          547
+        ]
+      ],
+      "resident_delta": -2,
+      "assembly_sha256": {
+        "old": "8aaed4d54bad70027afc4d840ac998403428c935bbe88ab34eef5165c9047b34",
+        "new": "aa74d6b9bc01f43107f6ccb0d699781b3520f56b01949bb4a91384bea384d788"
+      },
+      "object_sha256": {
+        "old": "3be3de731c9f8eb1cdc8926acde3f456ead8e4698366b47cb5c5060939e34241",
+        "new": "c3b1f06b2c17135f7fc73d1e3238473c5eb68991f2d6c721a4710997e57cb481"
+      },
+      "guest_report_sha256": {
+        "old": "4f41aa89cad3c6c8306a932f1ad4c42c68df0ad6c494d29a5712cec61beb39de",
+        "new": "c2b4fe41483b7c5439cf5ec55b2708e3a735195f8246b6d7b6b0f41f178cd8d0"
+      },
+      "guest_image_sha256": {
+        "old": "28b339dce83d08f79f3eea309c3d5d9ada20099cd5e76ebb4479c17addbc255a",
+        "new": "98f428f7668b7f03f7af25a37268408b4c5753b4c0364070089e49d2a85c7c43"
+      }
+    },
+    {
+      "source": "tests/semantic/runtime/runtime-struct-subword.c",
+      "source_sha256": "ba5b306ff0894483be6b06df22302677f52d9d36c5cfb6e6ef121237a5528667",
+      "abi": 71,
+      "optimization": "Os",
+      "object_text_data_bss_words": [
+        [
+          760,
+          0,
+          35
+        ],
+        [
+          758,
+          0,
+          35
+        ]
+      ],
+      "linked_image_bss_words": [
+        [
+          768,
+          547
+        ],
+        [
+          766,
+          547
+        ]
+      ],
+      "resident_delta": -2,
+      "assembly_sha256": {
+        "old": "f2eaac0941a4e13ac629534609608183ad6a86d00d89a2702ccb6f9178a480b7",
+        "new": "eb3d674069c10b02b80437b3ffd9ed0dbf3870830fefa7cb6bea4798b1a00b11"
+      },
+      "object_sha256": {
+        "old": "4b9ec5f8966a809a8855cdc4d0f526fca7bfdfe3bd9337c4cff70d5b8f8e1225",
+        "new": "144fa2f3b15537bbf79630e58a14031d073242032a84a97c2cb987ff74329a43"
+      },
+      "guest_report_sha256": {
+        "old": "793000592233bb1e11c58972e8ecf0e97d49b86514f5befb638e4ed52604daec",
+        "new": "69c08b2c734c3cb17e4c9bfb45d0f95f3beff891de1bd7e20503074f6af6bc30"
+      },
+      "guest_image_sha256": {
+        "old": "defb26bc5b2a2472c86674350c8ddfe3e8b6661f6ffb41161b46d558953842d2",
+        "new": "a38692661c216e7e71dc008be9b4a01b9426af0ac9507b77fb0c581937524a0a"
+      }
+    },
+    {
+      "source": "tests/semantic/runtime/runtime-struct-subword.c",
+      "source_sha256": "ba5b306ff0894483be6b06df22302677f52d9d36c5cfb6e6ef121237a5528667",
+      "abi": 72,
+      "optimization": "O2",
+      "object_text_data_bss_words": [
+        [
+          774,
+          0,
+          35
+        ],
+        [
+          772,
+          0,
+          35
+        ]
+      ],
+      "linked_image_bss_words": [
+        [
+          782,
+          547
+        ],
+        [
+          780,
+          547
+        ]
+      ],
+      "resident_delta": -2,
+      "assembly_sha256": {
+        "old": "ecbee7acb8e534e0ee336c98a78a4dfbed0906c6abb31d43f097890a9d8b85d6",
+        "new": "dbb32aac968575089f59eebfeb2aa16cd5576477575a1660d6c3563904c0abc7"
+      },
+      "object_sha256": {
+        "old": "a1f962ae37a4bd50b2d897c4c874026e8788698d569562470a1c737252c220b9",
+        "new": "1b230a3378b3a009da8b8876440735e661db236fccb04b915b15ba78108a2344"
+      },
+      "guest_report_sha256": {
+        "old": "921c9289786e11e02f6555a777a1916f03a8589db0147a30965b656fc9dbcc46",
+        "new": "29ac34353519e4f4df1fb4959794301033305a833b82314044ff5a2ac3c3dfef"
+      },
+      "guest_image_sha256": {
+        "old": "28b339dce83d08f79f3eea309c3d5d9ada20099cd5e76ebb4479c17addbc255a",
+        "new": "98f428f7668b7f03f7af25a37268408b4c5753b4c0364070089e49d2a85c7c43"
+      }
+    },
+    {
+      "source": "tests/semantic/runtime/runtime-struct-subword.c",
+      "source_sha256": "ba5b306ff0894483be6b06df22302677f52d9d36c5cfb6e6ef121237a5528667",
+      "abi": 72,
+      "optimization": "Os",
+      "object_text_data_bss_words": [
+        [
+          760,
+          0,
+          35
+        ],
+        [
+          758,
+          0,
+          35
+        ]
+      ],
+      "linked_image_bss_words": [
+        [
+          768,
+          547
+        ],
+        [
+          766,
+          547
+        ]
+      ],
+      "resident_delta": -2,
+      "assembly_sha256": {
+        "old": "5190433ef6e15e4aa13e0a7537fcbaada344f4197c551de451fcae95fd0e8174",
+        "new": "8eb9be9bb4af9883ebf3db1b6a6e10def8431dee31c215e54b7636f729bf1def"
+      },
+      "object_sha256": {
+        "old": "3ad68a68174b28483a7de11bbd33d752f83df5f85925880a6afb2081f1eb3d3b",
+        "new": "b90ff0529738cf64a80727a670272668de554b0cd4b4ac8e428a151313e374c8"
+      },
+      "guest_report_sha256": {
+        "old": "16a50131aa7843ba3c82a0d8ae57465285caa4727f77cb2cbb128d10037a0291",
+        "new": "720d48c1081eded4a80c1dd95c5522fc4319eb614c8837628f9b7c7edf718233"
+      },
+      "guest_image_sha256": {
+        "old": "defb26bc5b2a2472c86674350c8ddfe3e8b6661f6ffb41161b46d558953842d2",
+        "new": "a38692661c216e7e71dc008be9b4a01b9426af0ac9507b77fb0c581937524a0a"
+      }
+    }
+  ],
+  "evidence_root": "tmp/gcc-ka10-halfword.u4iDo3Iq",
+  "preparation_evidence_root": "tmp/gcc-ka10-preparation.rkiX7EA3",
+  "limitations": [
+    "Timing acceptance intentionally deferred until parallel KA10 emulator work completes.",
+    "Alpine only, SIMH semantic execution, no full target matrix or stack peak acceptance.",
+    "Initial corpus compile attempts omitted support/gcc and support/common include paths; final 456/456 compile with both.",
+    "Legacy audit-optimization-quality-v3 read_image rejects the current DXR metadata. Existing dxrcheck validated each image and reported image/BSS extent. No legacy auditor changes.",
+    "No emulator, runtime or live GCC changes."
+  ]
+}
