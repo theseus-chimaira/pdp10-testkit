@@ -3699,5 +3699,81 @@
       "Forty frame profiles now link but fail a local-only pointer oracle before testing XBLT. They are not KL10 semantic passes and do not establish an extended ABI compiler defect.",
       "Eight existing packed-memory-home ICEs and continuous-record pointer ABI remain open. No DAS, runtime, emulator, timing or live publication changes."
     ]
+  },
+  "xblt_descriptor": {
+    "date": "2026-12-17",
+    "baseline_master": "0a86a26d",
+    "master": "e9b99f16f5022823ed479066b6435523eb12f6ef",
+    "previous_ka10": "21a476c5",
+    "ka10_merged": "3eed54d3ddf8a59ea6756e85b181bc457cb969a0",
+    "master_cc1_sha256": "86d422c849726e1d7f46420d4c64b872b6330b1940624bde6e8acb642d71cac8",
+    "ka10_cc1_sha256": "8bb308818b03de847f6642478f78ac43622f4b3bcb005d7f760b91fdf1d28c4e",
+    "scope": "Emit architectural EXTEND descriptor 020000000000 instead of undefined symbol xblt. No DAS or RTL memory-effect change.",
+    "control_profiles": 1104,
+    "exact_assembly": 904,
+    "md_comments_only_exact_objects": 144,
+    "descriptor_only_changed": 48,
+    "preexisting_ice_exact": 8,
+    "fixed_param_pair_profiles": 8,
+    "additional_global_frame_profiles": 40,
+    "additional_global_frame_guest_runs": 80,
+    "global_frame_oracle": "Private copies of historical five local native9 frame fixtures; replace local P/S and 18-bit Y calculation with (070 + residual) << 30 and 30-bit address. Original sources unchanged. The original local-only oracles fail first assertion on KL10, not an XBLT failure.",
+    "global_frame_sources": [
+      {
+        "source": "gcc-pdp6-frame-native9-v1675.c",
+        "private_sha256": "1c62174f25e1201be34c6320bb94e447788bcbfdd837dcd3cfa3299d6e89b430"
+      },
+      {
+        "source": "gcc-pdp6-frame-native9-v1701.c",
+        "private_sha256": "9c137088da95f66f7feea69aa52cfec443c5613f9f3e05cc59c33ab06787d0ee"
+      },
+      {
+        "source": "gcc-pdp6-frame-native9-v1708.c",
+        "private_sha256": "9019e18c2a330727037c4667650261685621f560f4a4561928fb8196e1ea7bcc"
+      },
+      {
+        "source": "gcc-pdp6-frame-native9-v1769.c",
+        "private_sha256": "3a770c6f1dd9047299fc4a26928ad9d3240f8afa0d72330c511079e2e1249cbe"
+      },
+      {
+        "source": "gcc-pdp6-frame-native9-v1820.c",
+        "private_sha256": "feab512c6968b0b4b668bf178518661ca3954f9e8549e531aeb2e5c0052cea6a"
+      }
+    ],
+    "registered_guest_runs_per_compiler": 160,
+    "prior_artifacts_exact": 216,
+    "combined_artifacts_exact": 240,
+    "canonical_target_files_exact": 81,
+    "rtl_checks_passed": 4,
+    "ka10_assembly_exact": 468,
+    "ka10_md_comments_only_exact_objects": 46,
+    "ka10_unsupported_diagnostics_exact": 6,
+    "evidence_root": "tmp/gcc-kl10-xblt.djFQItdn",
+    "evidence_sha256": {
+      "controls-final.json": "d515a5e927e5f041116eb69cfee4bfbb77f35aa5f2a35daadc445ef50fd0971b",
+      "combined-replay-final.json": "295a46b2f37439b796aa77686432868a31dc06fd19086013b31ae64167d1b3a6",
+      "registered.log": "2a9682f008b23c6992ff198ccb41e6ccc277de96dc515a8772a60ca859fd02fe",
+      "registered.sha256": "eaa4d645e1a5b3457dac1955d1491cff81f98a4e1b42c806b03962343d14ec3e",
+      "combined-record-final.log": "ac3c26c574631363cf930366f0ed8a4a2e453deac6782938f78aca229d453c29",
+      "combined.sha256": "eaa4d645e1a5b3457dac1955d1491cff81f98a4e1b42c806b03962343d14ec3e",
+      "canonical.sha256": "f94d71085e5f0a74050c860b4a874c437aedcd525ba2badcf20ef064fb4d26b1",
+      "rtl.log": "a042b80162b5e572793e6b03777ff85847c6136fea20c34bd89fb66c2ce5b8d1",
+      "focus.json": "e6471a57aaed434ca129b30a1966ca2ec5d9bdb16c0bac6803316cb80e7337bc",
+      "global-frame-1675.log": "a876730c9623f0195c8f741dad08a779172504463eee01733dd471848f5c1773",
+      "global-frame-1675.json": "e6471a57aaed434ca129b30a1966ca2ec5d9bdb16c0bac6803316cb80e7337bc",
+      "global-frame-1701.log": "0e7e5e78f3083dfcb9ac1a17dc34c6819cc1af6cfd821ce039105ed99bd05b6e",
+      "global-frame-1701.json": "e6471a57aaed434ca129b30a1966ca2ec5d9bdb16c0bac6803316cb80e7337bc",
+      "global-frame-1708.log": "508fc99ea861d2a33388f21b42f0079fb0476560f7e7140d1f96ae29e2b84899",
+      "global-frame-1708.json": "e6471a57aaed434ca129b30a1966ca2ec5d9bdb16c0bac6803316cb80e7337bc",
+      "global-frame-1769.log": "bd7740caf678b67c2eb35d3d669189f0a9ab7df2fc172823c4a9f856695d681d",
+      "global-frame-1769.json": "e6471a57aaed434ca129b30a1966ca2ec5d9bdb16c0bac6803316cb80e7337bc",
+      "global-frame-1820.log": "8744cb382d636c9ee1a809af532483bde38fa14fb6fdf7fd050637f4da55b94a",
+      "global-frame-1820.json": "e6471a57aaed434ca129b30a1966ca2ec5d9bdb16c0bac6803316cb80e7337bc"
+    },
+    "limitations": [
+      "Initial combined snapshot erroneously replaced the KA10 machine description with master; rejected build produced ICEs. Reapply just XBLT patch to KA10 source, check 1904 paths and rebuild; all final comparisons pass.",
+      "Global frame oracle copies are private evidence, not newly registered historical fixtures. Existing packed-param-pair registered in record runner.",
+      "Continuous aggregate pointer ABI and eight packed-memory-home ICEs still open. No runtime, emulator, timing or live installation changes."
+    ]
   }
 }
