@@ -2,19 +2,19 @@ id	status	mandatory	evidence	note
 instruction-boundaries	verified	yes	misc/compat/test-aap-tick-cost-v1.py	Strict paired instruction-start milestones and XCT/BLT/byte continuations
 memory-addressing	verified	yes	misc/compat/test-aap-addressing-v1.sh	Direct indexed indirect and multilevel indirect
 memory-configuration	verified	yes	misc/compat/test-aap-memory-no-fast-v1.sh	Fast-memory attached and absent with 16K/256K core tests
-conditional-branches	verified	yes	misc/compat/test-aap-batch100-v3.py	CAI CAM and JUMP SKIP path fixtures across registered batches
-calls-returns	verified	yes	misc/compat/test-aap-batch100-v4.py	PUSHJ POPJ with ten levels
-block-transfer	verified	yes	misc/compat/test-aap-batch100-v10.py	Forward overlapping BLT and full readback
-halfword	verified	yes	misc/compat/test-aap-batch100-v11.py	Transfer and memory destination variants
-byte-in-word	verified	yes	misc/compat/test-aap-batch100-v7.py	LDC DPC LDCI DPCI varying widths and positions
-byte-pointer-increment	verified	yes	misc/compat/test-aap-batch100-v8.py	IBP width/position variations
-byte-word-crossing	verified	yes	misc/compat/test-aap-batch100-v14.py	100 LDCI/DPCI crossing guests with pointer and data readback
-multiply-divide-boundaries	verified	yes	misc/compat/test-aap-aprflags-v1.py	IMUL positive and negative boundary batches v19/v22/v23/v24, signed and unsigned IDIV v20/v21, divide-zero and signed quotient overflow flags
-doubleword-shifts	verified	yes	misc/compat/test-aap-batch100-v18.py	ASHC positive and negative shifts with sign boundaries; LSHC ROTC verified in batch100 v16 and ASHC left in v17
-logical-left-half	verified	yes	misc/compat/test-aap-batch100-v15.py	100 corrected left-half TL test/modify guest cases with both skip outcomes
+conditional-branches	verified	yes	misc/compat/test-aap-batch-compare-skip.py	CAI CAM and JUMP SKIP path fixtures across registered batches
+calls-returns	verified	yes	misc/compat/test-aap-batch-call-chains.py	PUSHJ POPJ with ten levels
+block-transfer	verified	yes	misc/compat/test-aap-batch-blt-overlap.py	Forward overlapping BLT and full readback
+halfword	verified	yes	misc/compat/test-aap-batch-halfword-memory.py	Transfer and memory destination variants
+byte-in-word	verified	yes	misc/compat/test-aap-batch-byte-increment.py	LDC DPC LDCI DPCI varying widths and positions
+byte-pointer-increment	verified	yes	misc/compat/test-aap-batch-byte-pointer.py	IBP width/position variations
+byte-word-crossing	verified	yes	misc/compat/test-aap-batch-byte-word-boundary.py	100 LDCI/DPCI crossing guests with pointer and data readback
+multiply-divide-boundaries	verified	yes	misc/compat/test-aap-aprflags-v1.py	IMUL positive and negative boundary IMUL positive/negative and overflow batches, signed and positive IDIV batches, divide-zero and signed quotient overflow flags
+doubleword-shifts	verified	yes	misc/compat/test-aap-batch-ashc-right.py	ASHC positive and negative shifts with sign boundaries; LSHC/ROTC in aap-batch-doubleword-shift-rotate and ASHC left in aap-batch-ashc-left
+logical-left-half	verified	yes	misc/compat/test-aap-batch-left-bit-tests.py	100 corrected left-half TL test/modify guest cases with both skip outcomes
 fault-exclusions	verified	yes	misc/compat/test-aap-real-illop-v1.py	Real protected user-address ILLOP verified alongside NXM and PDLOV; class events fail closed in interval extractor and classifier
 interrupt-io-exclusions	verified	yes	misc/compat/test-aap-real-pi-v1.py	Real priority-interrupt PI_CYCLE with request/no-request control; genuine PI CONO and APR CONI I/O timing excluded fail closed
-instrumentation-repeatability	verified	yes	misc/compat/test-aap-instrumentation-v1.py	Twenty guest configurations checked with tracing off and twice on; identical guest results and repeatable tick intervals
+instrumentation-repeatability	verified	yes	misc/compat/test-aap-instrumentation.py	Twenty guest configurations checked with tracing off and twice on; identical guest results and repeatable tick intervals
 deterministic-completion	verified	yes	tools/aap_guest_console_v1.py	All 1800 Python batch cases now wait for simulator-thread HALTED acknowledgement
 profile-provenance	verified	yes	misc/compat/test-aap-profile-provenance-v1.py	Real AAP guest run fingerprints clean source revision executable configuration deposited memory image and trace; tampering regression checks
-linked-kernel-hotpaths	incomplete	yes	misc/compat/test-aap-ptr-handoff-v1.py	Real linked KCORE/MRES startup opcode counts now measured, but PI/PDLOV events prevent ordinary-tick hotpath attribution and complete boot is not proven
+linked-kernel-hotpaths	incomplete	yes	../daimos-testkit/tests/validation/test-aap-ptr-handoff-v1.py	Real linked KCORE/MRES startup opcode counts now measured, but PI/PDLOV events prevent ordinary-tick hotpath attribution and complete boot is not proven

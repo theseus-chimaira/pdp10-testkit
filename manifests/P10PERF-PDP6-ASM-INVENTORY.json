@@ -1,0 +1,5716 @@
+{
+  "scope": "Initial Type 166 projection of retained KA10 inventory; not an exhaustive ISA proof or current full timing qualification.",
+  "reference": "Existing DEC F-67 derivation and GCC-PDP6-NATIVE-DF-REPRESENTATION-20261204-V70.MD; live SIMH PDP6 conditions and AAP; historical byte mnemonics and optional hardware need review.",
+  "ka10_inventory_sha256": "bd2fba15490ea982aedc3f6ba4a3f64d48e63ae0bbed1c879742f9608293eefa",
+  "prior_audit": "tmp/gcc-pdp6-optional-v46.OdFg85xK/audit-v47.json",
+  "prior_audit_sha256": "20f6339df95b128e9065aaf2d6a0064a00943b847b859a4bdb7dc43fbea19cc7",
+  "current_sample_table_sha256": "ea01297c97f684e424c152a171e3ed51faf63405a710b445bd4d6f7a6b88f55b",
+  "counts": {
+    "excluded-from-pdp6-projection": 3,
+    "bounded-timing-evidence": 355
+  },
+  "limitations": [
+    "Prior evidence is from bounded historical audits and does not imply current model requalification.",
+    "The semantic floating family designation is historical bounded evidence, not a new timing claim.",
+    "UUO, I/O, reserved codes, interrupts, aliases, optional hardware and exact operand/address/flag variants remain separate.",
+    "The native ISA projection must be reconciled against original Type 166 manuals before final acceptance."
+  ],
+  "opcodes": [
+    {
+      "opcode_octal": "130",
+      "names": [
+        "UFA"
+      ],
+      "classification": "excluded-from-pdp6-projection",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "131",
+      "names": [
+        "DFN"
+      ],
+      "classification": "excluded-from-pdp6-projection",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "132",
+      "names": [
+        "FSC"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "133",
+      "names": [
+        "IBP"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "134",
+      "names": [
+        "ILDB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "135",
+      "names": [
+        "LDB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "136",
+      "names": [
+        "IDPB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "137",
+      "names": [
+        "DPB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "140",
+      "names": [
+        "FAD"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 30,
+      "historical_fp_semantic_family": "all-forms-cross-emulator"
+    },
+    {
+      "opcode_octal": "141",
+      "names": [
+        "FADL"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "all-forms-cross-emulator"
+    },
+    {
+      "opcode_octal": "142",
+      "names": [
+        "FADM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "all-forms-cross-emulator",
+      "additional_historical_timing_samples": [
+        {
+          "file": "PDP6-PRICE-FLOAT-20261203-V1.tsv",
+          "max_ticks": 16227,
+          "min_ticks": 6147,
+          "rows": 1352,
+          "sha256": "09e1e997cf1d90383f92a159a66770e6e44f5beee47e3b3681391eff50a47c01"
+        }
+      ]
+    },
+    {
+      "opcode_octal": "143",
+      "names": [
+        "FADB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "all-forms-cross-emulator",
+      "additional_historical_timing_samples": [
+        {
+          "file": "PDP6-PRICE-FLOAT-20261203-V1.tsv",
+          "max_ticks": 16747,
+          "min_ticks": 6667,
+          "rows": 1352,
+          "sha256": "09e1e997cf1d90383f92a159a66770e6e44f5beee47e3b3681391eff50a47c01"
+        }
+      ]
+    },
+    {
+      "opcode_octal": "144",
+      "names": [
+        "FADR"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "all-forms-cross-emulator"
+    },
+    {
+      "opcode_octal": "145",
+      "names": [
+        "FADRL"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "all-forms-cross-emulator"
+    },
+    {
+      "opcode_octal": "146",
+      "names": [
+        "FADRM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "all-forms-cross-emulator"
+    },
+    {
+      "opcode_octal": "147",
+      "names": [
+        "FADRB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "all-forms-cross-emulator"
+    },
+    {
+      "opcode_octal": "150",
+      "names": [
+        "FSB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 30,
+      "historical_fp_semantic_family": "all-forms-cross-emulator"
+    },
+    {
+      "opcode_octal": "151",
+      "names": [
+        "FSBL"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "all-forms-cross-emulator"
+    },
+    {
+      "opcode_octal": "152",
+      "names": [
+        "FSBM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "all-forms-cross-emulator",
+      "additional_historical_timing_samples": [
+        {
+          "file": "PDP6-PRICE-FLOAT-20261203-V1.tsv",
+          "max_ticks": 17096,
+          "min_ticks": 7146,
+          "rows": 1352,
+          "sha256": "09e1e997cf1d90383f92a159a66770e6e44f5beee47e3b3681391eff50a47c01"
+        }
+      ]
+    },
+    {
+      "opcode_octal": "153",
+      "names": [
+        "FSBB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "all-forms-cross-emulator",
+      "additional_historical_timing_samples": [
+        {
+          "file": "PDP6-PRICE-FLOAT-20261203-V1.tsv",
+          "max_ticks": 17616,
+          "min_ticks": 7666,
+          "rows": 1352,
+          "sha256": "09e1e997cf1d90383f92a159a66770e6e44f5beee47e3b3681391eff50a47c01"
+        }
+      ]
+    },
+    {
+      "opcode_octal": "154",
+      "names": [
+        "FSBR"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "all-forms-cross-emulator"
+    },
+    {
+      "opcode_octal": "155",
+      "names": [
+        "FSBRL"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "all-forms-cross-emulator"
+    },
+    {
+      "opcode_octal": "156",
+      "names": [
+        "FSBRM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "all-forms-cross-emulator"
+    },
+    {
+      "opcode_octal": "157",
+      "names": [
+        "FSBRB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "all-forms-cross-emulator"
+    },
+    {
+      "opcode_octal": "160",
+      "names": [
+        "FMP"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 62,
+      "historical_fp_semantic_family": "all-forms-cross-emulator"
+    },
+    {
+      "opcode_octal": "161",
+      "names": [
+        "FMPL"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "all-forms-cross-emulator"
+    },
+    {
+      "opcode_octal": "162",
+      "names": [
+        "FMPM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "all-forms-cross-emulator",
+      "additional_historical_timing_samples": [
+        {
+          "file": "PDP6-PRICE-FLOAT-20261203-V1.tsv",
+          "max_ticks": 20752,
+          "min_ticks": 10282,
+          "rows": 1352,
+          "sha256": "09e1e997cf1d90383f92a159a66770e6e44f5beee47e3b3681391eff50a47c01"
+        },
+        {
+          "file": "PDP6-PRICE-FP166-20261203-V1.tsv",
+          "max_ticks": 22322,
+          "min_ticks": 11002,
+          "rows": 4608,
+          "sha256": "a178f63c068156a639a1a535fe390af1fdf069a0467f963b78da161d4df6a3e4"
+        }
+      ]
+    },
+    {
+      "opcode_octal": "163",
+      "names": [
+        "FMPB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "all-forms-cross-emulator",
+      "additional_historical_timing_samples": [
+        {
+          "file": "PDP6-PRICE-FLOAT-20261203-V1.tsv",
+          "max_ticks": 21272,
+          "min_ticks": 10802,
+          "rows": 1352,
+          "sha256": "09e1e997cf1d90383f92a159a66770e6e44f5beee47e3b3681391eff50a47c01"
+        },
+        {
+          "file": "PDP6-PRICE-FP166-20261203-V1.tsv",
+          "max_ticks": 22842,
+          "min_ticks": 11522,
+          "rows": 4608,
+          "sha256": "a178f63c068156a639a1a535fe390af1fdf069a0467f963b78da161d4df6a3e4"
+        }
+      ]
+    },
+    {
+      "opcode_octal": "164",
+      "names": [
+        "FMPR"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "all-forms-cross-emulator"
+    },
+    {
+      "opcode_octal": "165",
+      "names": [
+        "FMPRL"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "all-forms-cross-emulator"
+    },
+    {
+      "opcode_octal": "166",
+      "names": [
+        "FMPRM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "all-forms-cross-emulator"
+    },
+    {
+      "opcode_octal": "167",
+      "names": [
+        "FMPRB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "all-forms-cross-emulator"
+    },
+    {
+      "opcode_octal": "170",
+      "names": [
+        "FDV"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 62,
+      "historical_fp_semantic_family": "all-forms-cross-emulator"
+    },
+    {
+      "opcode_octal": "171",
+      "names": [
+        "FDVL"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "all-forms-cross-emulator"
+    },
+    {
+      "opcode_octal": "172",
+      "names": [
+        "FDVM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "all-forms-cross-emulator",
+      "additional_historical_timing_samples": [
+        {
+          "file": "PDP6-PRICE-FLOAT-20261203-V1.tsv",
+          "max_ticks": 36352,
+          "min_ticks": 15667,
+          "rows": 1088,
+          "sha256": "09e1e997cf1d90383f92a159a66770e6e44f5beee47e3b3681391eff50a47c01"
+        },
+        {
+          "file": "PDP6-PRICE-FP166-20261203-V1.tsv",
+          "max_ticks": 41577,
+          "min_ticks": 16437,
+          "rows": 4608,
+          "sha256": "a178f63c068156a639a1a535fe390af1fdf069a0467f963b78da161d4df6a3e4"
+        }
+      ]
+    },
+    {
+      "opcode_octal": "173",
+      "names": [
+        "FDVB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "all-forms-cross-emulator",
+      "additional_historical_timing_samples": [
+        {
+          "file": "PDP6-PRICE-FLOAT-20261203-V1.tsv",
+          "max_ticks": 36872,
+          "min_ticks": 16187,
+          "rows": 1088,
+          "sha256": "09e1e997cf1d90383f92a159a66770e6e44f5beee47e3b3681391eff50a47c01"
+        },
+        {
+          "file": "PDP6-PRICE-FP166-20261203-V1.tsv",
+          "max_ticks": 42097,
+          "min_ticks": 16957,
+          "rows": 4608,
+          "sha256": "a178f63c068156a639a1a535fe390af1fdf069a0467f963b78da161d4df6a3e4"
+        }
+      ]
+    },
+    {
+      "opcode_octal": "174",
+      "names": [
+        "FDVR"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "all-forms-cross-emulator"
+    },
+    {
+      "opcode_octal": "175",
+      "names": [
+        "FDVRL"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "all-forms-cross-emulator"
+    },
+    {
+      "opcode_octal": "176",
+      "names": [
+        "FDVRM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "all-forms-cross-emulator"
+    },
+    {
+      "opcode_octal": "177",
+      "names": [
+        "FDVRB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "all-forms-cross-emulator"
+    },
+    {
+      "opcode_octal": "200",
+      "names": [
+        "MOVE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "201",
+      "names": [
+        "MOVEI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "202",
+      "names": [
+        "MOVEM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "203",
+      "names": [
+        "MOVES"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "204",
+      "names": [
+        "MOVS"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "205",
+      "names": [
+        "MOVSI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "206",
+      "names": [
+        "MOVSM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "207",
+      "names": [
+        "MOVSS"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "210",
+      "names": [
+        "MOVN"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "211",
+      "names": [
+        "MOVNI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "212",
+      "names": [
+        "MOVNM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "213",
+      "names": [
+        "MOVNS"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "214",
+      "names": [
+        "MOVM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "215",
+      "names": [
+        "MOVMI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "216",
+      "names": [
+        "MOVMM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "217",
+      "names": [
+        "MOVMS"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "220",
+      "names": [
+        "IMUL"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "221",
+      "names": [
+        "IMULI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "222",
+      "names": [
+        "IMULM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "223",
+      "names": [
+        "IMULB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "224",
+      "names": [
+        "MUL"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 32,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "225",
+      "names": [
+        "MULI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "226",
+      "names": [
+        "MULM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "227",
+      "names": [
+        "MULB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "-",
+      "additional_historical_timing_samples": [
+        {
+          "file": "PDP6-PRICE-MULDIV-20261203-V1.tsv",
+          "max_ticks": 54512,
+          "min_ticks": 10922,
+          "rows": 2312,
+          "sha256": "5ff4255f9c8398d0e6ace6ea43a064a5668e82b523db12391a442a22abefd742"
+        }
+      ]
+    },
+    {
+      "opcode_octal": "230",
+      "names": [
+        "IDIV"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 36,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "231",
+      "names": [
+        "IDIVI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "232",
+      "names": [
+        "IDIVM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "233",
+      "names": [
+        "IDIVB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "-",
+      "additional_historical_timing_samples": [
+        {
+          "file": "PDP6-PRICE-MULDIV-20261203-V1.tsv",
+          "max_ticks": 57441,
+          "min_ticks": 16631,
+          "rows": 752,
+          "sha256": "5ff4255f9c8398d0e6ace6ea43a064a5668e82b523db12391a442a22abefd742"
+        },
+        {
+          "file": "PDP6-PRICE-DIVIDE-WIDE-20261203-V2.tsv",
+          "max_ticks": 45816,
+          "min_ticks": 17781,
+          "rows": 768,
+          "sha256": "5a6b73b0ba3155851a8266f9f763bd38916374e7d850eba8f6807f075070e451"
+        }
+      ]
+    },
+    {
+      "opcode_octal": "234",
+      "names": [
+        "DIV"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 64,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "235",
+      "names": [
+        "DIVI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "236",
+      "names": [
+        "DIVM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "237",
+      "names": [
+        "DIVB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "-",
+      "additional_historical_timing_samples": [
+        {
+          "file": "PDP6-PRICE-MULDIV-20261203-V1.tsv",
+          "max_ticks": 57291,
+          "min_ticks": 16961,
+          "rows": 880,
+          "sha256": "5ff4255f9c8398d0e6ace6ea43a064a5668e82b523db12391a442a22abefd742"
+        },
+        {
+          "file": "PDP6-PRICE-DIVIDE-WIDE-20261203-V2.tsv",
+          "max_ticks": 47326,
+          "min_ticks": 18586,
+          "rows": 768,
+          "sha256": "5a6b73b0ba3155851a8266f9f763bd38916374e7d850eba8f6807f075070e451"
+        }
+      ]
+    },
+    {
+      "opcode_octal": "240",
+      "names": [
+        "ASH"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "241",
+      "names": [
+        "ROT"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "242",
+      "names": [
+        "LSH"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "243",
+      "names": [
+        "JFFO"
+      ],
+      "classification": "excluded-from-pdp6-projection",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "244",
+      "names": [
+        "ASHC"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "245",
+      "names": [
+        "ROTC"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "246",
+      "names": [
+        "LSHC"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "250",
+      "names": [
+        "EXCH"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "251",
+      "names": [
+        "BLT"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "252",
+      "names": [
+        "AOBJP"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 8,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "253",
+      "names": [
+        "AOBJN"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 8,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "254",
+      "names": [
+        "JRST"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "255",
+      "names": [
+        "JFCL"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "256",
+      "names": [
+        "XCT"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "260",
+      "names": [
+        "PUSHJ"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "261",
+      "names": [
+        "PUSH"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "262",
+      "names": [
+        "POP"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "263",
+      "names": [
+        "POPJ"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "264",
+      "names": [
+        "JSR"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "265",
+      "names": [
+        "JSP"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "266",
+      "names": [
+        "JSA"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "267",
+      "names": [
+        "JRA"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "270",
+      "names": [
+        "ADD"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "271",
+      "names": [
+        "ADDI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "272",
+      "names": [
+        "ADDM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "273",
+      "names": [
+        "ADDB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "274",
+      "names": [
+        "SUB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "275",
+      "names": [
+        "SUBI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "276",
+      "names": [
+        "SUBM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "277",
+      "names": [
+        "SUBB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "300",
+      "names": [
+        "CAI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "301",
+      "names": [
+        "CAIL"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "302",
+      "names": [
+        "CAIE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "303",
+      "names": [
+        "CAILE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "304",
+      "names": [
+        "CAIA"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "305",
+      "names": [
+        "CAIGE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "306",
+      "names": [
+        "CAIN"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "307",
+      "names": [
+        "CAIG"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "310",
+      "names": [
+        "CAM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "311",
+      "names": [
+        "CAML"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "312",
+      "names": [
+        "CAME"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "313",
+      "names": [
+        "CAMLE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "314",
+      "names": [
+        "CAMA"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "315",
+      "names": [
+        "CAMGE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "316",
+      "names": [
+        "CAMN"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "317",
+      "names": [
+        "CAMG"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "320",
+      "names": [
+        "JUMP"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "321",
+      "names": [
+        "JUMPL"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "322",
+      "names": [
+        "JUMPE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "323",
+      "names": [
+        "JUMPLE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "324",
+      "names": [
+        "JUMPA"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "-",
+      "additional_historical_timing_samples": [
+        {
+          "file": "PDP6-PRICE-SPECIAL-20261203-V1.tsv",
+          "max_ticks": 9850,
+          "min_ticks": 5150,
+          "rows": 304,
+          "sha256": "514884f4bb20851cb8bbde988dca61990f87aa708953a67f9d410d878436398c"
+        }
+      ]
+    },
+    {
+      "opcode_octal": "325",
+      "names": [
+        "JUMPGE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "326",
+      "names": [
+        "JUMPN"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "327",
+      "names": [
+        "JUMPG"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "330",
+      "names": [
+        "SKIP"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "331",
+      "names": [
+        "SKIPL"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "332",
+      "names": [
+        "SKIPE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "333",
+      "names": [
+        "SKIPLE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "334",
+      "names": [
+        "SKIPA"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "335",
+      "names": [
+        "SKIPGE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "336",
+      "names": [
+        "SKIPN"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "337",
+      "names": [
+        "SKIPG"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "340",
+      "names": [
+        "AOJ"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "341",
+      "names": [
+        "AOJL"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "342",
+      "names": [
+        "AOJE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 12,
+      "historical_fp_semantic_family": "-",
+      "additional_historical_timing_samples": [
+        {
+          "file": "PDP6-PRICE-SPECIAL-20261203-V1.tsv",
+          "max_ticks": 10620,
+          "min_ticks": 5215,
+          "rows": 304,
+          "sha256": "514884f4bb20851cb8bbde988dca61990f87aa708953a67f9d410d878436398c"
+        }
+      ]
+    },
+    {
+      "opcode_octal": "343",
+      "names": [
+        "AOJLE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 12,
+      "historical_fp_semantic_family": "-",
+      "additional_historical_timing_samples": [
+        {
+          "file": "PDP6-PRICE-SPECIAL-20261203-V1.tsv",
+          "max_ticks": 10620,
+          "min_ticks": 5215,
+          "rows": 304,
+          "sha256": "514884f4bb20851cb8bbde988dca61990f87aa708953a67f9d410d878436398c"
+        }
+      ]
+    },
+    {
+      "opcode_octal": "344",
+      "names": [
+        "AOJA"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "345",
+      "names": [
+        "AOJGE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "346",
+      "names": [
+        "AOJN"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "347",
+      "names": [
+        "AOJG"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 12,
+      "historical_fp_semantic_family": "-",
+      "additional_historical_timing_samples": [
+        {
+          "file": "PDP6-PRICE-SPECIAL-20261203-V1.tsv",
+          "max_ticks": 10620,
+          "min_ticks": 5215,
+          "rows": 304,
+          "sha256": "514884f4bb20851cb8bbde988dca61990f87aa708953a67f9d410d878436398c"
+        }
+      ]
+    },
+    {
+      "opcode_octal": "350",
+      "names": [
+        "AOS"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "351",
+      "names": [
+        "AOSL"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "352",
+      "names": [
+        "AOSE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "353",
+      "names": [
+        "AOSLE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "354",
+      "names": [
+        "AOSA"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "355",
+      "names": [
+        "AOSGE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "356",
+      "names": [
+        "AOSN"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "357",
+      "names": [
+        "AOSG"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "360",
+      "names": [
+        "SOJ"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "361",
+      "names": [
+        "SOJL"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 12,
+      "historical_fp_semantic_family": "-",
+      "additional_historical_timing_samples": [
+        {
+          "file": "PDP6-PRICE-SPECIAL-20261203-V1.tsv",
+          "max_ticks": 10820,
+          "min_ticks": 5415,
+          "rows": 304,
+          "sha256": "514884f4bb20851cb8bbde988dca61990f87aa708953a67f9d410d878436398c"
+        }
+      ]
+    },
+    {
+      "opcode_octal": "362",
+      "names": [
+        "SOJE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 12,
+      "historical_fp_semantic_family": "-",
+      "additional_historical_timing_samples": [
+        {
+          "file": "PDP6-PRICE-SPECIAL-20261203-V1.tsv",
+          "max_ticks": 10820,
+          "min_ticks": 5415,
+          "rows": 304,
+          "sha256": "514884f4bb20851cb8bbde988dca61990f87aa708953a67f9d410d878436398c"
+        }
+      ]
+    },
+    {
+      "opcode_octal": "363",
+      "names": [
+        "SOJLE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [],
+      "current_direct_samples": 12,
+      "historical_fp_semantic_family": "-",
+      "additional_historical_timing_samples": [
+        {
+          "file": "PDP6-PRICE-SPECIAL-20261203-V1.tsv",
+          "max_ticks": 10820,
+          "min_ticks": 5415,
+          "rows": 304,
+          "sha256": "514884f4bb20851cb8bbde988dca61990f87aa708953a67f9d410d878436398c"
+        }
+      ]
+    },
+    {
+      "opcode_octal": "364",
+      "names": [
+        "SOJA"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "365",
+      "names": [
+        "SOJGE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "366",
+      "names": [
+        "SOJN"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "367",
+      "names": [
+        "SOJG"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "370",
+      "names": [
+        "SOS"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "371",
+      "names": [
+        "SOSL"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "372",
+      "names": [
+        "SOSE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "373",
+      "names": [
+        "SOSLE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "374",
+      "names": [
+        "SOSA"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "375",
+      "names": [
+        "SOSGE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "376",
+      "names": [
+        "SOSN"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "377",
+      "names": [
+        "SOSG"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "400",
+      "names": [
+        "CLEAR",
+        "SETZ"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "401",
+      "names": [
+        "CLEARI",
+        "SETZI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "402",
+      "names": [
+        "CLEARM",
+        "SETZM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "403",
+      "names": [
+        "CLEARB",
+        "SETZB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "404",
+      "names": [
+        "AND"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 4,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "405",
+      "names": [
+        "ANDI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "406",
+      "names": [
+        "ANDM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "407",
+      "names": [
+        "ANDB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "410",
+      "names": [
+        "ANDCA"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "411",
+      "names": [
+        "ANDCAI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "412",
+      "names": [
+        "ANDCAM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "413",
+      "names": [
+        "ANDCAB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "414",
+      "names": [
+        "SETM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "415",
+      "names": [
+        "SETMI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "416",
+      "names": [
+        "SETMM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "417",
+      "names": [
+        "SETMB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "420",
+      "names": [
+        "ANDCM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "421",
+      "names": [
+        "ANDCMI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "422",
+      "names": [
+        "ANDCMM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "423",
+      "names": [
+        "ANDCMB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "424",
+      "names": [
+        "SETA"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "425",
+      "names": [
+        "SETAI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "426",
+      "names": [
+        "SETAM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "427",
+      "names": [
+        "SETAB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "430",
+      "names": [
+        "XOR"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "431",
+      "names": [
+        "XORI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "432",
+      "names": [
+        "XORM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "433",
+      "names": [
+        "XORB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "434",
+      "names": [
+        "IOR",
+        "OR"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "435",
+      "names": [
+        "IORI",
+        "ORI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "436",
+      "names": [
+        "IORM",
+        "ORM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "437",
+      "names": [
+        "IORB",
+        "ORB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "440",
+      "names": [
+        "ANDCB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "441",
+      "names": [
+        "ANDCBI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "442",
+      "names": [
+        "ANDCBM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "443",
+      "names": [
+        "ANDCBB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "444",
+      "names": [
+        "EQV"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "445",
+      "names": [
+        "EQVI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "446",
+      "names": [
+        "EQVM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "447",
+      "names": [
+        "EQVB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "450",
+      "names": [
+        "SETCA"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "451",
+      "names": [
+        "SETCAI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "452",
+      "names": [
+        "SETCAM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "453",
+      "names": [
+        "SETCAB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "454",
+      "names": [
+        "ORCA"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "455",
+      "names": [
+        "ORCAI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "456",
+      "names": [
+        "ORCAM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "457",
+      "names": [
+        "ORCAB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "460",
+      "names": [
+        "SETCM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "461",
+      "names": [
+        "SETCMI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "462",
+      "names": [
+        "SETCMM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "463",
+      "names": [
+        "SETCMB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "464",
+      "names": [
+        "ORCM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "465",
+      "names": [
+        "ORCMI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "466",
+      "names": [
+        "ORCMM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "467",
+      "names": [
+        "ORCMB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "470",
+      "names": [
+        "ORCB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "471",
+      "names": [
+        "ORCBI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "472",
+      "names": [
+        "ORCBM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "473",
+      "names": [
+        "ORCBB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "474",
+      "names": [
+        "SETO"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "475",
+      "names": [
+        "SETOI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "476",
+      "names": [
+        "SETOM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "477",
+      "names": [
+        "SETOB"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "500",
+      "names": [
+        "HLL"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "501",
+      "names": [
+        "HLLI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "502",
+      "names": [
+        "HLLM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "503",
+      "names": [
+        "HLLS"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "504",
+      "names": [
+        "HRL"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "505",
+      "names": [
+        "HRLI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "506",
+      "names": [
+        "HRLM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "507",
+      "names": [
+        "HRLS"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "510",
+      "names": [
+        "HLLZ"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "511",
+      "names": [
+        "HLLZI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "512",
+      "names": [
+        "HLLZM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "513",
+      "names": [
+        "HLLZS"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "514",
+      "names": [
+        "HRLZ"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "515",
+      "names": [
+        "HRLZI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "516",
+      "names": [
+        "HRLZM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "517",
+      "names": [
+        "HRLZS"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "520",
+      "names": [
+        "HLLO"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "521",
+      "names": [
+        "HLLOI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "522",
+      "names": [
+        "HLLOM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "523",
+      "names": [
+        "HLLOS"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "524",
+      "names": [
+        "HRLO"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "525",
+      "names": [
+        "HRLOI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "526",
+      "names": [
+        "HRLOM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "527",
+      "names": [
+        "HRLOS"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "530",
+      "names": [
+        "HLLE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "531",
+      "names": [
+        "HLLEI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "532",
+      "names": [
+        "HLLEM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "533",
+      "names": [
+        "HLLES"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "534",
+      "names": [
+        "HRLE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "535",
+      "names": [
+        "HRLEI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "536",
+      "names": [
+        "HRLEM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "537",
+      "names": [
+        "HRLES"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "540",
+      "names": [
+        "HRR"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "541",
+      "names": [
+        "HRRI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "542",
+      "names": [
+        "HRRM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "543",
+      "names": [
+        "HRRS"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "544",
+      "names": [
+        "HLR"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "545",
+      "names": [
+        "HLRI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "546",
+      "names": [
+        "HLRM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "547",
+      "names": [
+        "HLRS"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "550",
+      "names": [
+        "HRRZ"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "551",
+      "names": [
+        "HRRZI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "552",
+      "names": [
+        "HRRZM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "553",
+      "names": [
+        "HRRZS"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "554",
+      "names": [
+        "HLRZ"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "555",
+      "names": [
+        "HLRZI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "556",
+      "names": [
+        "HLRZM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "557",
+      "names": [
+        "HLRZS"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "560",
+      "names": [
+        "HRRO"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "561",
+      "names": [
+        "HRROI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "562",
+      "names": [
+        "HRROM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "563",
+      "names": [
+        "HRROS"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "564",
+      "names": [
+        "HLRO"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "565",
+      "names": [
+        "HLROI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "566",
+      "names": [
+        "HLROM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "567",
+      "names": [
+        "HLROS"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "570",
+      "names": [
+        "HRRE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "571",
+      "names": [
+        "HRREI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "572",
+      "names": [
+        "HRREM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "573",
+      "names": [
+        "HRRES"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "574",
+      "names": [
+        "HLRE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "575",
+      "names": [
+        "HLREI"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "576",
+      "names": [
+        "HLREM"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "577",
+      "names": [
+        "HLRES"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "600",
+      "names": [
+        "TRN"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "601",
+      "names": [
+        "TLN"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "602",
+      "names": [
+        "TRNE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "603",
+      "names": [
+        "TLNE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "604",
+      "names": [
+        "TRNA"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "605",
+      "names": [
+        "TLNA"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "606",
+      "names": [
+        "TRNN"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "607",
+      "names": [
+        "TLNN"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "610",
+      "names": [
+        "TDN"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "611",
+      "names": [
+        "TSN"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "612",
+      "names": [
+        "TDNE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "613",
+      "names": [
+        "TSNE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "614",
+      "names": [
+        "TDNA"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "615",
+      "names": [
+        "TSNA"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "616",
+      "names": [
+        "TDNN"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-special-or-extra"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "617",
+      "names": [
+        "TSNN"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "620",
+      "names": [
+        "TRZ"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "621",
+      "names": [
+        "TLZ"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "622",
+      "names": [
+        "TRZE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "623",
+      "names": [
+        "TLZE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "624",
+      "names": [
+        "TRZA"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "625",
+      "names": [
+        "TLZA"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "626",
+      "names": [
+        "TRZN"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "627",
+      "names": [
+        "TLZN"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "630",
+      "names": [
+        "TDZ"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "631",
+      "names": [
+        "TSZ"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "632",
+      "names": [
+        "TDZE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "633",
+      "names": [
+        "TSZE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "634",
+      "names": [
+        "TDZA"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "635",
+      "names": [
+        "TSZA"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "636",
+      "names": [
+        "TDZN"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "637",
+      "names": [
+        "TSZN"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "640",
+      "names": [
+        "TRC"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "641",
+      "names": [
+        "TLC"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "642",
+      "names": [
+        "TRCE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "643",
+      "names": [
+        "TLCE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "644",
+      "names": [
+        "TRCA"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "645",
+      "names": [
+        "TLCA"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "646",
+      "names": [
+        "TRCN"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "647",
+      "names": [
+        "TLCN"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "650",
+      "names": [
+        "TDC"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "651",
+      "names": [
+        "TSC"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "652",
+      "names": [
+        "TDCE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "653",
+      "names": [
+        "TSCE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "654",
+      "names": [
+        "TDCA"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "655",
+      "names": [
+        "TSCA"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "656",
+      "names": [
+        "TDCN"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "657",
+      "names": [
+        "TSCN"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "660",
+      "names": [
+        "TRO"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "661",
+      "names": [
+        "TLO"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "662",
+      "names": [
+        "TROE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "663",
+      "names": [
+        "TLOE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "664",
+      "names": [
+        "TROA"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "665",
+      "names": [
+        "TLOA"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula",
+        "prior-bounded-fixed-forms"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "666",
+      "names": [
+        "TRON"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "667",
+      "names": [
+        "TLON"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "670",
+      "names": [
+        "TDO"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "671",
+      "names": [
+        "TSO"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "672",
+      "names": [
+        "TDOE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "673",
+      "names": [
+        "TSOE"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "674",
+      "names": [
+        "TDOA"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "675",
+      "names": [
+        "TSOA"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "676",
+      "names": [
+        "TDON"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    },
+    {
+      "opcode_octal": "677",
+      "names": [
+        "TSON"
+      ],
+      "classification": "bounded-timing-evidence",
+      "prior_timing_evidence": [
+        "prior-bounded-word-formula"
+      ],
+      "current_direct_samples": 0,
+      "historical_fp_semantic_family": "-"
+    }
+  ],
+  "current_semantic_replay": {
+    "scope": "Semantic replay only; not physical memory residence or pulse timing.",
+    "cases": 552,
+    "passed": 552,
+    "opcodes": 52,
+    "simh_banner": "PDP6 simulator Open SIMH V4.1-0 Current        git commit id: bbfa0e9e+uncommitted-changes",
+    "simh_sha256": "e6931e481bee6a66a5bf1ff295a1d1d3e7e1cf71234183694d2bdd45459928d9",
+    "simh_cpu_source_sha256": "6c33b160b18c654c469c812bd22d2e1b01453d69015ca89a99b53d9483ec34b4",
+    "simh_pt_source_sha256": "5ba193509f2cb8be39827cd92ac108f79126dfadefa085f0e8ec6293d24eccd5",
+    "test": "tools/test-p10perf-reference.py --simh",
+    "test_sha256": "c8ab90f0c4b1cabb429456aea4e4f16aaadc4077462d483f19dd3ca8e06bfad1",
+    "evidence_root": "tmp/pdp6-reference-simh.2uwtr_kd",
+    "comparison_sha256": "6fff9edc7cc3888c688e5a00cd4612b407b9d7d6c2f40b59d014d57b7e1b5c3e",
+    "console_sha256": "e03c9d30c2746b6b00ca209072646f7ee5e5c55c41395d9747cfe55179381827",
+    "table_sha256": "ea01297c97f684e424c152a171e3ed51faf63405a710b445bd4d6f7a6b88f55b"
+  },
+  "current_float_address_sweeps": {
+    "scope": "Existing bounded independently checked address/seed matrix; no timing claim. Both backends use identical linked images for each batch.",
+    "backend_sha256": {
+      "pdp6": "4b4e1e707f26e35c4b2d7b4e9858bb2442f7a27c320201fe598a84b452d90a39",
+      "pdp6-aap-batch": "be1456a2e47bf4ab1718b32bd7d9b9aa48bf8e23683aebef1299d405b938fbb7",
+      "p10run": "67d019b613dcd1e39fbd7a5664d14fce8786700acd5c03b401e8bc9020031129",
+      "das": "a3b7385393c1653ccfbe4bed50a61f8180294f5f735ba8a017ff30fc86c56882",
+      "dlink": "d7960fe88abaf47c7f62e9153a143b064bd5df462cd05c658eca15c939172aba"
+    },
+    "cases_per_backend": 2560,
+    "evidence_root": "tmp/pdp6-reference-address.TMfwup9E",
+    "families": [
+      {
+        "family": "FAD/FSB/FMP",
+        "cases_per_backend": 1920,
+        "opcodes": 24,
+        "passed_per_backend": 1920,
+        "evidence_root": "tmp/pdp6-fam-v65.06in3crm",
+        "result_file": "results-v65.tsv",
+        "result_sha256": "bc5cf47951b25e575fced604b96f9de2c4b98d98b6de88878d6bb08000b22fa9",
+        "log_sha256": "bca5d853454f6e568a422eb980e20d159cf644f3cd729dc6e8896ad6f7af7af6"
+      },
+      {
+        "family": "FDV",
+        "cases_per_backend": 640,
+        "opcodes": 8,
+        "passed_per_backend": 640,
+        "evidence_root": "tmp/pdp6-fdv-v64.mkhllove",
+        "result_file": "results-v64.tsv",
+        "result_sha256": "6a7d613bdfa976424c13efd31d5948c34f20db29a0cf3f8730c86048f21f8c89",
+        "log_sha256": "d6b23e41ce30c9d7f41db5a1a2ca99842b5c71c66949be8277a00a10b66d155d"
+      }
+    ]
+  },
+  "current_address_timing_requalification": {
+    "scope": "Finite replay of existing reference matrices; older formula rows checked against existing records, not newly executed separately. Overlapping rows possible.",
+    "aap_git": "5efbfda1e79000ca7f51f6ebd4a87ddfefa1f35b",
+    "evidence_root": "tmp/pdp6-ea-requalification.3XJQLH2P",
+    "current_instruction_rows": 83849,
+    "current_stage_rows": 26853,
+    "historical_formula_rows": 14542,
+    "suites": [
+      {
+        "suite": "ea",
+        "manifest": "PDP6-EA-PRICE-20261203-V1.tsv",
+        "manifest_sha256": "42046add77f5f8bb6e129edf3413b9feb44255223741beaf2224d955c782499b",
+        "current_instruction_rows": 26853,
+        "current_stage_rows": 26853,
+        "log_sha256": "f502e242c6093271b8639b48834b9c15d34d9a454335b165c31247d39b33e9d9",
+        "result": "PASS"
+      },
+      {
+        "suite": "word-address",
+        "manifest": "PDP6-PRICE-WORD-ADDRESS-20261203-V1.tsv",
+        "manifest_sha256": "04b44c854d4a48b455d05cb2496c32302211c4bfc5b6c1c225eba83ee369b7ae",
+        "current_instruction_rows": 3600,
+        "current_stage_rows": 0,
+        "log_sha256": "d7f34a3bf1ac8b6a9598c2f530a01050ca2ebc936b4cff1fc86c6d78453ecba2",
+        "result": "PASS"
+      },
+      {
+        "suite": "transfer-v2",
+        "manifest": "PDP6-PRICE-TRANSFER-20261203-V2.tsv",
+        "manifest_sha256": "01ba76aee48c38e5d832b9cfa5e12719e25bacd0f61051f978373a15ad0571b5",
+        "current_instruction_rows": 3956,
+        "current_stage_rows": 0,
+        "log_sha256": "02a563455f0fe0529e87d2236820fa57132c3624917a79372200ad4c5f492c2f",
+        "result": "PASS",
+        "historical_formula_rows": 1486,
+        "historical_manifests": {
+          "PDP6-PRICE-TRANSFER-20261203-V1.tsv": "88bf24535bdd12f9accece6de135eab1e384477981840b83e82e72cd9fd5aef7"
+        }
+      },
+      {
+        "suite": "word-v2",
+        "manifest": "PDP6-WORD-PRICE-20261203-V1.tsv",
+        "manifest_sha256": "2319157e6c2453324ec2bf8b1a7738703baf66395745a3f31626e13b49fe7376",
+        "current_instruction_rows": 49440,
+        "current_stage_rows": 0,
+        "log_sha256": "17525046d282794a6492d1dd18840479db98e0b6f2d61633003a08789c7b4101",
+        "result": "PASS",
+        "historical_formula_rows": 13056,
+        "historical_manifests": {
+          "PDP6-PRICE-WORD-ADDRESS-20261203-V1.tsv": "04b44c854d4a48b455d05cb2496c32302211c4bfc5b6c1c225eba83ee369b7ae",
+          "PDP6-PRICE-LOGIC-ADDRESS-20261203-V1.tsv": "d6066995c6c6f8c36daf202dd76a3e917a812f186979d210bd1c4474c44ad532",
+          "PDP6-PRICE-OPERANDS-20261203-V1.tsv": "abd3cc094e51d40903ff01b61b198cb41c51fbedc88e9561f832ffd605588c98"
+        }
+      }
+    ]
+  },
+  "current_uuo_reference": {
+    "scope": "All 64 UUOs 000-077; six fixed EA forms, executive and user RLR=0/1 PR=0, three storage configurations; fixed JSR vector at physical 041.",
+    "table": "daimos-tools/p10perf-reference/pdp6-traps.tsv",
+    "table_sha256": "4576a075a6ba79fea65112f3c125ee09def920a64258cbaf60993a9869d38f5c",
+    "aap_git": "5efbfda1e79000ca7f51f6ebd4a87ddfefa1f35b",
+    "fixture_sha256": "589c1f3bf5ca1a1c80ec0217c9c2371951a970226151a9425df1fc9ca71a591b",
+    "cases": 3456,
+    "exact_entry_and_total_assertions": 3456,
+    "evidence_root": "tmp/pdp6-uuo-address.ko27hJZK",
+    "first_export_sha256": "d3deca66bc386a0c4b637d220a9f18ad09113f477c2721784db1c0cdc7daf8a6",
+    "repeated_export_sha256": "d3deca66bc386a0c4b637d220a9f18ad09113f477c2721784db1c0cdc7daf8a6",
+    "simh": {
+      "scope": "Semantic replay only; not physical memory residence or pulse timing.",
+      "cases": 3456,
+      "passed": 3456,
+      "opcodes": 64,
+      "simh_banner": "PDP6 simulator Open SIMH V4.1-0 Current        git commit id: bbfa0e9e+uncommitted-changes",
+      "simh_sha256": "e6931e481bee6a66a5bf1ff295a1d1d3e7e1cf71234183694d2bdd45459928d9",
+      "simh_cpu_source_sha256": "6c33b160b18c654c469c812bd22d2e1b01453d69015ca89a99b53d9483ec34b4",
+      "simh_pt_source_sha256": "5ba193509f2cb8be39827cd92ac108f79126dfadefa085f0e8ec6293d24eccd5",
+      "test": "tools/test-p10perf-reference.py --simh",
+      "test_sha256": "c8ab90f0c4b1cabb429456aea4e4f16aaadc4077462d483f19dd3ca8e06bfad1",
+      "evidence_root": "tmp/pdp6-reference-simh.3g7arkbz",
+      "comparison_sha256": "1ecc349ff815f20826ce9f3ca414be5e4b56da5d835df55fae801d03a27b7aa3",
+      "console_sha256": "6fd1457ac04430a7b1c9e96e07881c43ea0806db60f35672bdc4623cfaad0aa0",
+      "table_sha256": "4576a075a6ba79fea65112f3c125ee09def920a64258cbaf60993a9869d38f5c"
+    },
+    "limitations": [
+      "Not arbitrary handler timing, protection violations, deeper indirect chains or general index/operand values, other unassigned opcodes, nested traps, PI or I/O.",
+      "The split is a vector-read-request milestone, not an independently measured physical delay."
+    ],
+    "relocation_guard_cases": 1152,
+    "simh_defect": {
+      "before_cases": 576,
+      "before_passed": 483,
+      "failure": "001-037 with user RLR=1: missing relocation inhibit for UUO store and vector fetch",
+      "before_evidence": "tmp/pdp6-reference-simh.ok2t58tc",
+      "fixed_cpu_source_sha256": "35b0f0f87813363961b8f7632282186d7f98eec44dcddc922e62ef257f0af494",
+      "fixed_binary_sha256": "09900b239f420780a4383b30876ea7e58b30bad306dafcaa2c87273c9500191a",
+      "installed": false
+    },
+    "pointer_guard_cases": 384,
+    "address_form_cases": {
+      "direct": 576,
+      "indexed": 576,
+      "indirect-low": 576,
+      "indirect-core": 576,
+      "indexed-indirect-low": 576,
+      "indexed-indirect-core": 576
+    },
+    "revalidated_apr_sha256": "56d5ad989b520f2ffdb285792117bfd8e8a1a14c879a8b3f36fe3b538cf0eb1e"
+  },
+  "current_fault_reference": {
+    "scope": "Direct MOVE/MOVEM, failed instruction fetch, single indirect MOVE pointer fetch and AOS RMW; protection and NXM, executive/user relocation, three memory configurations (two for core fetch faults); PI6 fixed JSR vector; memory disable off.",
+    "table": "daimos-tools/p10perf-reference/pdp6-faults.tsv",
+    "table_sha256": "798687765633000627e78669d1954ce819b93d83cf81670bd2aab27af5a196be",
+    "fixture_sha256": "589c1f3bf5ca1a1c80ec0217c9c2371951a970226151a9425df1fc9ca71a591b",
+    "aap_apr_sha256": "56d5ad989b520f2ffdb285792117bfd8e8a1a14c879a8b3f36fe3b538cf0eb1e",
+    "cases": 56,
+    "exact_timing_assertion_cases": 56,
+    "first_export_sha256": "38cda5cb265477edd091a6335914d794005e2b5c65e317db0986519f37761c29",
+    "repeated_export_sha256": "38cda5cb265477edd091a6335914d794005e2b5c65e317db0986519f37761c29",
+    "evidence_root": "tmp/pdp6-compound-faults.LWZXmD7h",
+    "simh": {
+      "scope": "Semantic replay only; not physical memory residence or pulse timing.",
+      "cases": 56,
+      "passed": 56,
+      "opcodes": 3,
+      "simh_banner": "PDP6 simulator Open SIMH V4.1-0 Current        git commit id: bbfa0e9e+uncommitted-changes",
+      "simh_sha256": "e6931e481bee6a66a5bf1ff295a1d1d3e7e1cf71234183694d2bdd45459928d9",
+      "simh_cpu_source_sha256": "6c33b160b18c654c469c812bd22d2e1b01453d69015ca89a99b53d9483ec34b4",
+      "simh_pt_source_sha256": "5ba193509f2cb8be39827cd92ac108f79126dfadefa085f0e8ec6293d24eccd5",
+      "test": "tools/test-p10perf-reference.py --simh",
+      "test_sha256": "c8ab90f0c4b1cabb429456aea4e4f16aaadc4077462d483f19dd3ca8e06bfad1",
+      "evidence_root": "tmp/pdp6-reference-simh.jp_erozh",
+      "comparison_sha256": "5612c898a0dbc91de1e145fd13ca694122808eb2a4381d803cf32c51deee8775",
+      "console_sha256": "bea07d6146a992dc8df6ffff3b6e1fbabb436a9ad1c208be9308456810969fd2",
+      "table_sha256": "798687765633000627e78669d1954ce819b93d83cf81670bd2aab27af5a196be"
+    },
+    "limitations": [
+      "Not deeper indirect chains, arbitrary read-modify-write instructions, disabled PI or memory disable switch, other PI channels or arbitrary handlers. Fetch rows carry fixture encodings, not a successfully fetched instruction.",
+      "Candidate fixes not installed; no full DAIMOS regression."
+    ],
+    "aap_defect": "NXM write restart left stale data on memory bus; fixed by releasing write data after WR RS.",
+    "simh_defects": [
+      "Protected read PC increment despite abort",
+      "NXM read aborted instead of cleared MB completion; NXM write now completes with no receiver",
+      "Protected indirect pointer fetch retried indefinitely with PI pending; dispatch PI at the aborted EA boundary. Six isolated cases timed out before the correction."
+    ],
+    "installed": false,
+    "stage_counts": {
+      "operand": 24,
+      "fetch": 8,
+      "indirect": 12,
+      "rmw": 12
+    }
+  },
+  "current_pi_reference": {
+    "scope": "Executive CONO PI software request, selected contention and holds, JEN single/nested hold release or disabled PI; all seven channels, three code/AC residence configurations; PIO=177; fixed JSR vectors.",
+    "table": "daimos-tools/p10perf-reference/pdp6-pi.tsv",
+    "table_sha256": "080620ab7c2f20857aebc6f9f396fac50d9ade448a845755c7f231e499a0575e",
+    "fixture_sha256": "589c1f3bf5ca1a1c80ec0217c9c2371951a970226151a9425df1fc9ca71a591b",
+    "aap_apr_sha256": "56d5ad989b520f2ffdb285792117bfd8e8a1a14c879a8b3f36fe3b538cf0eb1e",
+    "cases": 165,
+    "distinct_rows": 159,
+    "operation_counts": {
+      "CONO-PI": 105,
+      "JEN": 60
+    },
+    "exact_timing_assertion_cases": 165,
+    "first_export_sha256": "42533d13c583ee7c26c2149d9adc6380812924e23c0d401741bd25b29b93ed83",
+    "repeated_export_sha256": "42533d13c583ee7c26c2149d9adc6380812924e23c0d401741bd25b29b93ed83",
+    "evidence_root": "tmp/pdp6-pi-reference.uK9lUpdh",
+    "simh": {
+      "scope": "Semantic replay only; not physical memory residence or pulse timing.",
+      "cases": 165,
+      "passed": 165,
+      "opcodes": 2,
+      "simh_banner": "PDP6 simulator Open SIMH V4.1-0 Current        git commit id: bbfa0e9e+uncommitted-changes",
+      "simh_sha256": "e6931e481bee6a66a5bf1ff295a1d1d3e7e1cf71234183694d2bdd45459928d9",
+      "simh_cpu_source_sha256": "6c33b160b18c654c469c812bd22d2e1b01453d69015ca89a99b53d9483ec34b4",
+      "simh_pt_source_sha256": "5ba193509f2cb8be39827cd92ac108f79126dfadefa085f0e8ec6293d24eccd5",
+      "test": "tools/test-p10perf-reference.py --simh",
+      "test_sha256": "c8ab90f0c4b1cabb429456aea4e4f16aaadc4077462d483f19dd3ca8e06bfad1",
+      "evidence_root": "tmp/pdp6-reference-simh.0v27tl2k",
+      "comparison_sha256": "682ab83f7044732f93b8fec85bc4e148800588b446f9fec1fa13f352f52ac397",
+      "console_sha256": "85a5564340f61d855a638b86c431013c3ee86f9128a3db632480f581507aaca7",
+      "table_sha256": "080620ab7c2f20857aebc6f9f396fac50d9ade448a845755c7f231e499a0575e"
+    },
+    "simh_defect": {
+      "before_cases": 105,
+      "before_passed": 81,
+      "failure": "PIR retains posted bits for held channels",
+      "fixed": "PDP6 CONO PI request posting masks PIH"
+    },
+    "limitations": [
+      "Six repeated setup rows in CONO matrix. Initial PI active/held/enabled state is seeded. Not all priority pairs, external device requests, pending delivery after JEN, user return, BLKI/BLKO PI overflow, arbitrary handlers or device timing.",
+      "Candidate fixes not installed; no full DAIMOS regression."
+    ]
+  },
+  "current_pi_sequences": {
+    "scope": "All 21 higher/lower channel pairs, three memory configurations, actual executive CONO PI and indirect JEN; nested L,H,H and deferred H,L sequences; PI initially active PIO=177 PIH=PIR=0.",
+    "table": "daimos-tools/p10perf-reference/pdp6-pi-sequences.tsv",
+    "table_sha256": "93a4baa52a03c8f2fb0281f5f6825b691a84bf54034bde942c78bb2fa0653e0c",
+    "fixture_sha256": "589c1f3bf5ca1a1c80ec0217c9c2371951a970226151a9425df1fc9ca71a591b",
+    "aap_apr_sha256": "56d5ad989b520f2ffdb285792117bfd8e8a1a14c879a8b3f36fe3b538cf0eb1e",
+    "cases": 126,
+    "operation_counts": {
+      "nested": 63,
+      "deferred": 63
+    },
+    "exact_timing_assertion_cases": 126,
+    "first_export_sha256": "faa856e48392b977b2a584cb63d34afe2192fd36a41193b16e143d61618ca83f",
+    "repeated_export_sha256": "faa856e48392b977b2a584cb63d34afe2192fd36a41193b16e143d61618ca83f",
+    "evidence_root": "tmp/pdp6-pi-sequences.aiaAiVRw",
+    "simh": {
+      "scope": "Semantic replay only; not physical memory residence or pulse timing.",
+      "cases": 126,
+      "passed": 126,
+      "opcodes": 3,
+      "simh_banner": "PDP6 simulator Open SIMH V4.1-0 Current        git commit id: bbfa0e9e+uncommitted-changes",
+      "simh_sha256": "e6931e481bee6a66a5bf1ff295a1d1d3e7e1cf71234183694d2bdd45459928d9",
+      "simh_cpu_source_sha256": "6c33b160b18c654c469c812bd22d2e1b01453d69015ca89a99b53d9483ec34b4",
+      "simh_pt_source_sha256": "5ba193509f2cb8be39827cd92ac108f79126dfadefa085f0e8ec6293d24eccd5",
+      "test": "tools/test-p10perf-reference.py --simh",
+      "test_sha256": "c8ab90f0c4b1cabb429456aea4e4f16aaadc4077462d483f19dd3ca8e06bfad1",
+      "evidence_root": "tmp/pdp6-reference-simh.nyqufxuh",
+      "comparison_sha256": "ce74967fbd7e4ee47e3e7a45442f5eb42afec35dfbf1670d08ddc6e496ab1b29",
+      "console_sha256": "9ae7946f86ae8a15170e17ab23ff37c67b05d6587e3503cd54d4236b6c030dc7",
+      "table_sha256": "93a4baa52a03c8f2fb0281f5f6825b691a84bf54034bde942c78bb2fa0653e0c"
+    },
+    "limitations": [
+      "Fixed two-channel executive sequences, not all possible nested depths, user returns, external device requests or block-transfer PI overflow.",
+      "Initial PI active and PIO=177 seeded, no initial holds.",
+      "First replay 63/126 due to repeated breakpoint at same handler and missing PCHNG expectation; corrected test checkpoints, no emulator source change.",
+      "Candidate fixes not installed; no full DAIMOS regression."
+    ]
+  },
+  "current_pi_user": {
+    "scope": "All seven channels, three memory configurations, user PR=0/RLR=0 or 1, already pending software request at initial user IT0; physical JSR, indirect JENF, resumed MOVEI.",
+    "table": "daimos-tools/p10perf-reference/pdp6-pi-user.tsv",
+    "table_sha256": "f4c6c2f2ab62257cc1ead2c5ad41aa7ae4d4e0ae8eb525946b36a94a5ded202c",
+    "fixture_sha256": "589c1f3bf5ca1a1c80ec0217c9c2371951a970226151a9425df1fc9ca71a591b",
+    "aap_apr_sha256": "56d5ad989b520f2ffdb285792117bfd8e8a1a14c879a8b3f36fe3b538cf0eb1e",
+    "cases": 42,
+    "exact_timing_assertion_cases": 42,
+    "first_export_sha256": "eb47d416c1728ca2ac60609e7b660185bc92d1c0784263895de0dfdc2581a858",
+    "repeated_export_sha256": "eb47d416c1728ca2ac60609e7b660185bc92d1c0784263895de0dfdc2581a858",
+    "evidence_root": "tmp/pdp6-pi-user.1kCA0Khf",
+    "simh": {
+      "scope": "Semantic replay only; not physical memory residence or pulse timing.",
+      "cases": 42,
+      "passed": 42,
+      "opcodes": 3,
+      "simh_banner": "PDP6 simulator Open SIMH V4.1-0 Current        git commit id: bbfa0e9e+uncommitted-changes",
+      "simh_sha256": "e6931e481bee6a66a5bf1ff295a1d1d3e7e1cf71234183694d2bdd45459928d9",
+      "simh_cpu_source_sha256": "6c33b160b18c654c469c812bd22d2e1b01453d69015ca89a99b53d9483ec34b4",
+      "simh_pt_source_sha256": "5ba193509f2cb8be39827cd92ac108f79126dfadefa085f0e8ec6293d24eccd5",
+      "test": "tools/test-p10perf-reference.py --simh",
+      "test_sha256": "c8ab90f0c4b1cabb429456aea4e4f16aaadc4077462d483f19dd3ca8e06bfad1",
+      "evidence_root": "tmp/pdp6-reference-simh.525v25d4",
+      "comparison_sha256": "9990faae07c5232958cfb4c2abafa377b48637670e1176f8b7d007b49216fa7d",
+      "console_sha256": "5104ffc060f825ea28a6197d7b76a232684677cc6cac2b4c0e9695bbc238a72f",
+      "table_sha256": "f4c6c2f2ab62257cc1ead2c5ad41aa7ae4d4e0ae8eb525946b36a94a5ded202c"
+    },
+    "limitations": [
+      "Pending state initialized via set_pir in AAP and real disabled-PI CONO in SIMH; not asynchronous external device delivery.",
+      "Direct SIMH PIR console deposit does not set PIPEND; preparation changed, not emulator source.",
+      "Fixed flags and handlers, not arbitrary user flag combinations or arrival phases.",
+      "Candidate fixes not installed; no full DAIMOS regression."
+    ]
+  },
+  "current_pi_devices": {
+    "scope": "Real Type 760 PTR and Type 761 PTP device callbacks: executive CONO ready+PIA, IOBus interrupt, JSR, CONSO ready, CONO clear, indirect JEN, JFCL; all seven channels and three memory configurations.",
+    "table": "daimos-tools/p10perf-reference/pdp6-pi-devices.tsv",
+    "table_sha256": "f9e9503d0bdf35cbaf3bc6772842ba9192af55aa908d0a3d5aae9aeeecedefda",
+    "fixture_sha256": "589c1f3bf5ca1a1c80ec0217c9c2371951a970226151a9425df1fc9ca71a591b",
+    "aap_apr_sha256": "56d5ad989b520f2ffdb285792117bfd8e8a1a14c879a8b3f36fe3b538cf0eb1e",
+    "aap_pt_sha256": "609091203318a06d8d9e49f54cdfccc25d9c01b7e2cf553bef225462618824ca",
+    "cases": 42,
+    "exact_timing_assertion_cases": 42,
+    "first_export_sha256": "233b7cdca95487fe6eb6103abe7cbef36842236a48597a404d02127a4b8c4624",
+    "repeated_export_sha256": "233b7cdca95487fe6eb6103abe7cbef36842236a48597a404d02127a4b8c4624",
+    "evidence_root": "tmp/pdp6-pi-device.hNl9Bi7b",
+    "simh": {
+      "scope": "Semantic replay only; not physical memory residence or pulse timing.",
+      "cases": 42,
+      "passed": 42,
+      "opcodes": 2,
+      "simh_banner": "PDP6 simulator Open SIMH V4.1-0 Current        git commit id: bbfa0e9e+uncommitted-changes",
+      "simh_sha256": "e6931e481bee6a66a5bf1ff295a1d1d3e7e1cf71234183694d2bdd45459928d9",
+      "simh_cpu_source_sha256": "6c33b160b18c654c469c812bd22d2e1b01453d69015ca89a99b53d9483ec34b4",
+      "simh_pt_source_sha256": "5ba193509f2cb8be39827cd92ac108f79126dfadefa085f0e8ec6293d24eccd5",
+      "test": "tools/test-p10perf-reference.py --simh",
+      "test_sha256": "c8ab90f0c4b1cabb429456aea4e4f16aaadc4077462d483f19dd3ca8e06bfad1",
+      "evidence_root": "tmp/pdp6-reference-simh.efl6bn1j",
+      "comparison_sha256": "c9cbe850fb63c22a06f0d7c8b851ff985aac5b5c56a04ad87b2e74c1277b60ee",
+      "console_sha256": "c4cacc8dddd6959910e2760377cb363bf8ea4f430734ae8c50181a688551c0c9",
+      "table_sha256": "f9e9503d0bdf35cbaf3bc6772842ba9192af55aa908d0a3d5aae9aeeecedefda"
+    },
+    "limitations": [
+      "Guest CONO generates ready flag; no asynchronous transport or host latency, no concurrent external requests, no other devices.",
+      "SIMH PTP additionally reports NO_TAPE_PP when unmounted; expected model-specific status bit checked separately.",
+      "Candidate fixes not installed; no full DAIMOS regression."
+    ]
+  },
+  "current_pi_transfers": {
+    "scope": "Real PTR/PTP service callbacks after guest CONO busy or DATAO, single byte 0253, seven channels, three memory configurations; JSR, CONSO, PTR DATAI, CONO clear, indirect JEN, resumed JFCL.",
+    "table": "daimos-tools/p10perf-reference/pdp6-pi-transfers.tsv",
+    "table_sha256": "bce27ccf54daae7d63892a18433047c3f03bdd325561b0961eecd8d8a89a8deb",
+    "fixture_sha256": "589c1f3bf5ca1a1c80ec0217c9c2371951a970226151a9425df1fc9ca71a591b",
+    "aap_apr_sha256": "56d5ad989b520f2ffdb285792117bfd8e8a1a14c879a8b3f36fe3b538cf0eb1e",
+    "aap_pt_sha256": "609091203318a06d8d9e49f54cdfccc25d9c01b7e2cf553bef225462618824ca",
+    "cases": 42,
+    "exact_timing_assertion_cases": 42,
+    "first_export_sha256": "6d24ef21736bc02b42108d25d2f30e38f95280aa9efb5c19f413a62a092b449a",
+    "repeated_export_sha256": "6d24ef21736bc02b42108d25d2f30e38f95280aa9efb5c19f413a62a092b449a",
+    "evidence_root": "tmp/pdp6-pi-transfer.tdEDsdA7",
+    "simh": {
+      "scope": "Semantic replay only; not physical memory residence or pulse timing.",
+      "cases": 42,
+      "passed": 42,
+      "opcodes": 2,
+      "simh_banner": "PDP6 simulator Open SIMH V4.1-0 Current        git commit id: bbfa0e9e+uncommitted-changes",
+      "simh_sha256": "e6931e481bee6a66a5bf1ff295a1d1d3e7e1cf71234183694d2bdd45459928d9",
+      "simh_cpu_source_sha256": "6c33b160b18c654c469c812bd22d2e1b01453d69015ca89a99b53d9483ec34b4",
+      "simh_pt_source_sha256": "5ba193509f2cb8be39827cd92ac108f79126dfadefa085f0e8ec6293d24eccd5",
+      "test": "tools/test-p10perf-reference.py --simh",
+      "test_sha256": "c8ab90f0c4b1cabb429456aea4e4f16aaadc4077462d483f19dd3ca8e06bfad1",
+      "evidence_root": "tmp/pdp6-reference-simh.h0gw40gv",
+      "comparison_sha256": "bd6ca13f8ef39cf1076378c5d24b5f98bc85c3f23e1f7abaab4fa6beea36e54c",
+      "console_sha256": "823725eeb0b4e650936b30d7912314011dcaa6dff258709a3052c0871bc07c43",
+      "table_sha256": "bce27ccf54daae7d63892a18433047c3f03bdd325561b0961eecd8d8a89a8deb"
+    },
+    "limitations": [
+      "AAP invokes the registered service callback at a fixed CPU IT0, not the normal asynchronous host scheduler; SIMH event wait=1. Mechanical delay and arbitrary arrival phases are excluded.",
+      "Single byte, one request, no binary multi-byte or concurrent device transfers.",
+      "Candidate fixes not installed; no full DAIMOS regression."
+    ]
+  },
+  "current_pi_block": {
+    "scope": "BLKI PTR and BLKO PTP in PI even vector, all seven channels, three memory configurations, block count -2/-1; odd vector JSR/JEN only on overflow; actual single byte 0253.",
+    "table": "daimos-tools/p10perf-reference/pdp6-pi-block.tsv",
+    "table_sha256": "6a34870c646dc90069ba569544d2ce98b24ad95a86f9ab867fa9dec895ef51d3",
+    "fixture_sha256": "589c1f3bf5ca1a1c80ec0217c9c2371951a970226151a9425df1fc9ca71a591b",
+    "aap_apr_sha256": "56d5ad989b520f2ffdb285792117bfd8e8a1a14c879a8b3f36fe3b538cf0eb1e",
+    "aap_pt_sha256": "609091203318a06d8d9e49f54cdfccc25d9c01b7e2cf553bef225462618824ca",
+    "cases": 84,
+    "exact_timing_assertion_cases": 84,
+    "first_export_sha256": "debd0a9c1c81842c6d93e3be7274cd3cb8c9e2c387dfe3abe8b75306b3e83ca4",
+    "repeated_export_sha256": "debd0a9c1c81842c6d93e3be7274cd3cb8c9e2c387dfe3abe8b75306b3e83ca4",
+    "evidence_root": "tmp/pdp6-pi-block.cB37D9PH",
+    "simh": {
+      "scope": "Semantic replay only; not physical memory residence or pulse timing.",
+      "cases": 84,
+      "passed": 84,
+      "opcodes": 2,
+      "simh_banner": "PDP6 simulator Open SIMH V4.1-0 Current        git commit id: bbfa0e9e+uncommitted-changes",
+      "simh_sha256": "e6931e481bee6a66a5bf1ff295a1d1d3e7e1cf71234183694d2bdd45459928d9",
+      "simh_cpu_source_sha256": "6c33b160b18c654c469c812bd22d2e1b01453d69015ca89a99b53d9483ec34b4",
+      "simh_pt_source_sha256": "5ba193509f2cb8be39827cd92ac108f79126dfadefa085f0e8ec6293d24eccd5",
+      "test": "tools/test-p10perf-reference.py --simh",
+      "test_sha256": "c8ab90f0c4b1cabb429456aea4e4f16aaadc4077462d483f19dd3ca8e06bfad1",
+      "evidence_root": "tmp/pdp6-reference-simh.fz34l65x",
+      "comparison_sha256": "bee4986d263459ae836eb1980ca888a8d929510dc8a528858c6df6a71ac03271",
+      "console_sha256": "b62c8e231297b57cbd3390ee8c3a3708d29b05dc49b3e077712d6b245f540889",
+      "table_sha256": "6a34870c646dc90069ba569544d2ce98b24ad95a86f9ab867fa9dec895ef51d3"
+    },
+    "simh_defect": "Type 760 service falsely signaled ready before read, even at EOF; repeated BLKI corrupted pointer. PDP6 ready now requires complete input and CONO cancels stale reader event.",
+    "limitations": [
+      "Fixed one-byte data and core pointer; no binary multi-byte/resumed partial word qualification, arbitrary device arrival phases, or general block I/O outside PI.",
+      "PTP actual output service after measured CPU interval; AAP controlled callback, SIMH delayed event.",
+      "Candidate fixes not installed; no full DAIMOS regression."
+    ]
+  },
+  "current_io_reference": {
+    "scope": "All eight executive I/O functions, PI disabled; PTR for BLKI/DATAI, PTP for remaining functions; four memory configurations, six addressing forms, block count -2/-1, status mask 010/020; actual byte 0253.",
+    "table": "daimos-tools/p10perf-reference/pdp6-io.tsv",
+    "table_sha256": "859420b973628034773282beff64c17e35e6af728e2904a29ba99898b064c5c6",
+    "fixture_sha256": "589c1f3bf5ca1a1c80ec0217c9c2371951a970226151a9425df1fc9ca71a591b",
+    "aap_apr_sha256": "56d5ad989b520f2ffdb285792117bfd8e8a1a14c879a8b3f36fe3b538cf0eb1e",
+    "aap_pt_sha256": "609091203318a06d8d9e49f54cdfccc25d9c01b7e2cf553bef225462618824ca",
+    "cases": 288,
+    "functions": 8,
+    "exact_timing_assertion_cases": 288,
+    "first_export_sha256": "01860badc6232b3f49b03d5d9dabae5fa197928e7473a40599ecd37abdb2986e",
+    "repeated_export_sha256": "01860badc6232b3f49b03d5d9dabae5fa197928e7473a40599ecd37abdb2986e",
+    "evidence_root": "tmp/pdp6-io-address.oNICv4TZ",
+    "simh": {
+      "scope": "Semantic replay only; not physical memory residence or pulse timing.",
+      "cases": 288,
+      "passed": 288,
+      "opcodes": 1,
+      "simh_banner": "PDP6 simulator Open SIMH V4.1-0 Current        git commit id: bbfa0e9e+uncommitted-changes",
+      "simh_sha256": "e6931e481bee6a66a5bf1ff295a1d1d3e7e1cf71234183694d2bdd45459928d9",
+      "simh_cpu_source_sha256": "6c33b160b18c654c469c812bd22d2e1b01453d69015ca89a99b53d9483ec34b4",
+      "simh_pt_source_sha256": "5ba193509f2cb8be39827cd92ac108f79126dfadefa085f0e8ec6293d24eccd5",
+      "test": "tools/test-p10perf-reference.py --simh",
+      "test_sha256": "c8ab90f0c4b1cabb429456aea4e4f16aaadc4077462d483f19dd3ca8e06bfad1",
+      "evidence_root": "tmp/pdp6-reference-simh.dxutjx9c",
+      "comparison_sha256": "dab57e52a111e45bd3a5601c5ec2e66999e671821543343b26a1e538cdde82ca",
+      "console_sha256": "b7c10a956ab5b0f4ff0f353230dcc1f7e3d6fe0bb4a682bb4e32c93b3e6b4f86",
+      "table_sha256": "859420b973628034773282beff64c17e35e6af728e2904a29ba99898b064c5c6"
+    },
+    "limitations": [
+      "Fixed single-level EA forms, executive PI disabled, one byte, ready devices; not arbitrary device codes, multi-byte or concurrent devices.",
+      "Input prepared before IT0; physical output completed after measured interval.",
+      "No emulator source change in this step; previous candidate fixes not installed; no full DAIMOS regression."
+    ]
+  },
+  "current_io_traps": {
+    "scope": "Unpermitted user I/O for both paper tape devices and all eight functions, six addressing forms, three memory configurations, PR=0 RLR=0/1; physical UUO dispatch to JSR.",
+    "table": "daimos-tools/p10perf-reference/pdp6-io-traps.tsv",
+    "table_sha256": "17ae9fdfe7703e2e68a3f341302c44be6bdc79cd5aec83ee752e37b79d66048d",
+    "fixture_sha256": "589c1f3bf5ca1a1c80ec0217c9c2371951a970226151a9425df1fc9ca71a591b",
+    "aap_apr_sha256": "56d5ad989b520f2ffdb285792117bfd8e8a1a14c879a8b3f36fe3b538cf0eb1e",
+    "cases": 576,
+    "exact_timing_assertion_cases": 576,
+    "first_export_sha256": "38ece524406a5537fe266ca373155e1de0e1e4da73458c890b82da7bbf8c48f6",
+    "repeated_export_sha256": "38ece524406a5537fe266ca373155e1de0e1e4da73458c890b82da7bbf8c48f6",
+    "evidence_root": "tmp/pdp6-io-address.oNICv4TZ",
+    "simh": {
+      "scope": "Semantic replay only; not physical memory residence or pulse timing.",
+      "cases": 576,
+      "passed": 576,
+      "opcodes": 1,
+      "simh_banner": "PDP6 simulator Open SIMH V4.1-0 Current        git commit id: bbfa0e9e+uncommitted-changes",
+      "simh_sha256": "e6931e481bee6a66a5bf1ff295a1d1d3e7e1cf71234183694d2bdd45459928d9",
+      "simh_cpu_source_sha256": "6c33b160b18c654c469c812bd22d2e1b01453d69015ca89a99b53d9483ec34b4",
+      "simh_pt_source_sha256": "5ba193509f2cb8be39827cd92ac108f79126dfadefa085f0e8ec6293d24eccd5",
+      "test": "tools/test-p10perf-reference.py --simh",
+      "test_sha256": "c8ab90f0c4b1cabb429456aea4e4f16aaadc4077462d483f19dd3ca8e06bfad1",
+      "evidence_root": "tmp/pdp6-reference-simh.ovc2hbxr",
+      "comparison_sha256": "be46341e5bdf324adc0693501350387bf5db53198fdc282ebcbe34613875963a",
+      "console_sha256": "5bded43e8be3c661d228861476e8f43af3fb8d8ebf97d421876cf4da283456a6",
+      "table_sha256": "17ae9fdfe7703e2e68a3f341302c44be6bdc79cd5aec83ee752e37b79d66048d"
+    },
+    "limitations": [
+      "No attached device in AAP user trap tests; dispatch/state checked, not peripheral side effects with an attached device.",
+      "Permitted user I/O, arbitrary device codes, deeper indirection and nested traps not qualified.",
+      "Candidate fixes not installed; no full DAIMOS regression."
+    ]
+  },
+  "current_io_user": {
+    "scope": "Permitted user I/O: eight functions, six EA forms, four memory configurations, RLR=0/1 PR=0; permission seeded, real device data and physical operand guards.",
+    "table": "daimos-tools/p10perf-reference/pdp6-io-user.tsv",
+    "table_sha256": "39710ac8371fc1bc6bec2b9a37c71099174aa3fc5572b26feb0e1b338c80cd39",
+    "fixture_sha256": "589c1f3bf5ca1a1c80ec0217c9c2371951a970226151a9425df1fc9ca71a591b",
+    "aap_apr_sha256": "56d5ad989b520f2ffdb285792117bfd8e8a1a14c879a8b3f36fe3b538cf0eb1e",
+    "aap_pt_sha256": "609091203318a06d8d9e49f54cdfccc25d9c01b7e2cf553bef225462618824ca",
+    "cases": 576,
+    "exact_timing_assertion_cases": 576,
+    "first_export_sha256": "5f636d94ec57f9aff217c62fd8d53f11e9736918d1b0e3a680868c6ba2977ae5",
+    "repeated_export_sha256": "5f636d94ec57f9aff217c62fd8d53f11e9736918d1b0e3a680868c6ba2977ae5",
+    "evidence_root": "tmp/pdp6-user-io.Swe2sReR",
+    "simh": {
+      "scope": "Semantic replay only; not physical memory residence or pulse timing.",
+      "cases": 576,
+      "passed": 576,
+      "opcodes": 1,
+      "simh_banner": "PDP6 simulator Open SIMH V4.1-0 Current        git commit id: bbfa0e9e+uncommitted-changes",
+      "simh_sha256": "e6931e481bee6a66a5bf1ff295a1d1d3e7e1cf71234183694d2bdd45459928d9",
+      "simh_cpu_source_sha256": "6c33b160b18c654c469c812bd22d2e1b01453d69015ca89a99b53d9483ec34b4",
+      "simh_pt_source_sha256": "5ba193509f2cb8be39827cd92ac108f79126dfadefa085f0e8ec6293d24eccd5",
+      "test": "tools/test-p10perf-reference.py --simh",
+      "test_sha256": "c8ab90f0c4b1cabb429456aea4e4f16aaadc4077462d483f19dd3ca8e06bfad1",
+      "evidence_root": "tmp/pdp6-reference-simh.2358jt2n",
+      "comparison_sha256": "32ac9a5a21f76735365fa1ea203eedaeb76f666ba0a2e8f7a023b831bee59e3c",
+      "console_sha256": "b84e19a035988ea027f0f63c144c38c1a851470d3ee5f6b1f1b123ee89a3ad5d",
+      "table_sha256": "39710ac8371fc1bc6bec2b9a37c71099174aa3fc5572b26feb0e1b338c80cd39"
+    },
+    "limitations": [
+      "Permission latch seeded; actual APR CONO grant/revoke semantics not qualified.",
+      "Single byte, fixed EA/storage, no arbitrary device codes, arrival phases or concurrent transfers.",
+      "Candidate fixes not installed; no full DAIMOS regression."
+    ]
+  },
+  "current_io_attached_traps": {
+    "scope": "Unpermitted user I/O with attached ready PTR/PTP, eight functions, six EA forms, three memory configurations, RLR=0/1 PR=0; physical UUO, operand guards, device state unchanged.",
+    "table": "daimos-tools/p10perf-reference/pdp6-io-attached-traps.tsv",
+    "table_sha256": "cc071ab4b762cba1847c8f95caed79685f142d546eae20282ce9461601af481a",
+    "fixture_sha256": "589c1f3bf5ca1a1c80ec0217c9c2371951a970226151a9425df1fc9ca71a591b",
+    "aap_apr_sha256": "56d5ad989b520f2ffdb285792117bfd8e8a1a14c879a8b3f36fe3b538cf0eb1e",
+    "aap_pt_sha256": "609091203318a06d8d9e49f54cdfccc25d9c01b7e2cf553bef225462618824ca",
+    "cases": 576,
+    "exact_timing_assertion_cases": 576,
+    "first_export_sha256": "38ece524406a5537fe266ca373155e1de0e1e4da73458c890b82da7bbf8c48f6",
+    "repeated_export_sha256": "38ece524406a5537fe266ca373155e1de0e1e4da73458c890b82da7bbf8c48f6",
+    "evidence_root": "tmp/pdp6-user-io.Swe2sReR",
+    "simh": {
+      "scope": "Semantic replay only; not physical memory residence or pulse timing.",
+      "cases": 576,
+      "passed": 576,
+      "opcodes": 1,
+      "simh_banner": "PDP6 simulator Open SIMH V4.1-0 Current        git commit id: bbfa0e9e+uncommitted-changes",
+      "simh_sha256": "e6931e481bee6a66a5bf1ff295a1d1d3e7e1cf71234183694d2bdd45459928d9",
+      "simh_cpu_source_sha256": "6c33b160b18c654c469c812bd22d2e1b01453d69015ca89a99b53d9483ec34b4",
+      "simh_pt_source_sha256": "5ba193509f2cb8be39827cd92ac108f79126dfadefa085f0e8ec6293d24eccd5",
+      "test": "tools/test-p10perf-reference.py --simh",
+      "test_sha256": "c8ab90f0c4b1cabb429456aea4e4f16aaadc4077462d483f19dd3ca8e06bfad1",
+      "evidence_root": "tmp/pdp6-reference-simh.7r0pzagu",
+      "comparison_sha256": "be46341e5bdf324adc0693501350387bf5db53198fdc282ebcbe34613875963a",
+      "console_sha256": "caf41cb2b13959da5dd82cd7eea86d87d979517250dfffd4503026ae93794f63",
+      "table_sha256": "cc071ab4b762cba1847c8f95caed79685f142d546eae20282ce9461601af481a"
+    },
+    "limitations": [
+      "Architectural/timing rows identical to detached trap rows; separate attached-device setup and side-effect assertions.",
+      "SIMH checks device status and tape bytes, not internal unexposed device buffers; AAP checks buffers too.",
+      "Candidate fixes not installed; no full DAIMOS regression."
+    ]
+  },
+  "current_pi_contention": {
+    "scope": "Both PTR/PTP ready via CONO with PI initially disabled; all 49 channel pairs, three memory configurations, guest PI enable, actual JSR/acknowledgment/JEN handlers and mainline return.",
+    "table": "daimos-tools/p10perf-reference/pdp6-pi-contention.tsv",
+    "table_sha256": "2fa8f67bf7d2c9285c888ab626474c64b8740f587c34c7c0f0a2ece3070f6299",
+    "fixture_sha256": "589c1f3bf5ca1a1c80ec0217c9c2371951a970226151a9425df1fc9ca71a591b",
+    "aap_apr_sha256": "56d5ad989b520f2ffdb285792117bfd8e8a1a14c879a8b3f36fe3b538cf0eb1e",
+    "aap_pt_sha256": "609091203318a06d8d9e49f54cdfccc25d9c01b7e2cf553bef225462618824ca",
+    "cases": 147,
+    "distinct_channel_cases": 126,
+    "shared_channel_cases": 21,
+    "exact_timing_assertion_cases": 147,
+    "first_export_sha256": "fa6634cd68f1070e4e29635de65eb2abd80d72bdb20f56fef92a9316d7e449d7",
+    "repeated_export_sha256": "fa6634cd68f1070e4e29635de65eb2abd80d72bdb20f56fef92a9316d7e449d7",
+    "evidence_root": "tmp/pdp6-apr-permission.EJcoC6R3",
+    "simh": {
+      "scope": "Semantic replay only; not physical memory residence or pulse timing.",
+      "cases": 147,
+      "passed": 147,
+      "opcodes": 1,
+      "simh_banner": "PDP6 simulator Open SIMH V4.1-0 Current        git commit id: bbfa0e9e+uncommitted-changes",
+      "simh_sha256": "e6931e481bee6a66a5bf1ff295a1d1d3e7e1cf71234183694d2bdd45459928d9",
+      "simh_cpu_source_sha256": "6c33b160b18c654c469c812bd22d2e1b01453d69015ca89a99b53d9483ec34b4",
+      "simh_pt_source_sha256": "5ba193509f2cb8be39827cd92ac108f79126dfadefa085f0e8ec6293d24eccd5",
+      "test": "tools/test-p10perf-reference.py --simh",
+      "test_sha256": "c8ab90f0c4b1cabb429456aea4e4f16aaadc4077462d483f19dd3ca8e06bfad1",
+      "evidence_root": "tmp/pdp6-reference-simh.13_nsn9m",
+      "comparison_sha256": "96d626b79bbdcc5a6de5d72e3813ef7ca5e55795df55bc8c0e3598ec82f03e3e",
+      "console_sha256": "3aaead76e2007116e83f21eecef37c9e64c50ad5eb2b63d7b474692aa141a0b0",
+      "table_sha256": "2fa8f67bf7d2c9285c888ab626474c64b8740f587c34c7c0f0a2ece3070f6299"
+    },
+    "limitations": [
+      "Both requests posted by CONO before PI enable; no arbitrary asynchronous arrival phases, transport completion contention or shared-channel polling handler qualification.",
+      "Shared-channel handler deliberately clears both devices.",
+      "Candidate fixes not installed; no full DAIMOS regression."
+    ]
+  },
+  "open_apr_permission_diagnostic": {
+    "status": "historical-disagreement-resolved-for-1965-single-bit-controls",
+    "scope": "Executive CONO APR and CONI APR, masks 0/040000/100000/140000, initial permission 0/1, three memory configurations.",
+    "cases": 24,
+    "matching": 12,
+    "different": 12,
+    "exact_aap_timing_cases": 24,
+    "fixture_sha256": "46543decc3a202debe398055ddd2f680586ebe44ad571b52ff28f5b1502fe85d",
+    "aap_apr_sha256": "56d5ad989b520f2ffdb285792117bfd8e8a1a14c879a8b3f36fe3b538cf0eb1e",
+    "simh_sha256": "3dd08ded30896daf6a1f7ef11b2adfb38ba5773d4bbc36f43a9f5898be6abac5",
+    "simh_cpu_source_sha256": "4039831976e0b63c407e5db2f172ca903b8cd54f0cd9a77325be518b546a364d",
+    "aap_export_sha256": "fed5ad61f7725b4691ce383f291e11838b7ccc464a0551aab64454135467132f",
+    "comparison_sha256": "0398f3550c6d08ef9347cee5c6501b0b5c6269225d0b1008f29cc1c633c52ed7",
+    "simh_console_sha256": "a288cd09e028aaffbc95e0cef9457ec0e78e21defdf76b6a6a4577f64c925e63",
+    "evidence_root": "tmp/pdp6-apr-permission.EJcoC6R3",
+    "aap_fix_history": "7414568e3d363d85722ec142669bb877bc1e9715: FIX_USER_IOT introduced in diagnostic-fix commit. Original part3 maintenance diagnostic now located and passes both models for JRSTF/JSR/I/O reset; it does not isolate the disputed CONO masks.",
+    "historical_conflict": "SAIL 10TO6.TED[H,DOC], 1973-05-29, status registers table: PDP-6 CONO APR bits 20 and 21 listed as unused; contradicts both models. Full handbook not accessible in web lookup. No emulator change. Later inspection of DEC handbook and maintenance drawings: see apr_permission_regression.",
+    "limitations": [
+      "Initial permission seeded; no full user-mode transition or permission grant/revoke through JRSTF tested here.",
+      "Only AAP exact regression, no qualified cross-model reference; excluded from 6728 total."
+    ],
+    "current_aap_regression": {
+      "fixture_sha256": "589c1f3bf5ca1a1c80ec0217c9c2371951a970226151a9425df1fc9ca71a591b",
+      "export_sha256": "fed5ad61f7725b4691ce383f291e11838b7ccc464a0551aab64454135467132f",
+      "evidence_root": "tmp/pdp6-handler-fault.Er5zas4g"
+    },
+    "superseded_by": "apr_permission_regression"
+  },
+  "historical_user_iot_regression": {
+    "fixture_sha256": "589c1f3bf5ca1a1c80ec0217c9c2371951a970226151a9425df1fc9ca71a591b",
+    "test_sha256": "c8ab90f0c4b1cabb429456aea4e4f16aaadc4077462d483f19dd3ca8e06bfad1",
+    "aap_apr_sha256": "56d5ad989b520f2ffdb285792117bfd8e8a1a14c879a8b3f36fe3b538cf0eb1e",
+    "aap_pt_sha256": "609091203318a06d8d9e49f54cdfccc25d9c01b7e2cf553bef225462618824ca",
+    "simh_sha256": "e6931e481bee6a66a5bf1ff295a1d1d3e7e1cf71234183694d2bdd45459928d9",
+    "simh_cpu_source_sha256": "6c33b160b18c654c469c812bd22d2e1b01453d69015ca89a99b53d9483ec34b4",
+    "simh_pt_source_sha256": "5ba193509f2cb8be39827cd92ac108f79126dfadefa085f0e8ec6293d24eccd5",
+    "aap_log_sha256": "803943963e8c5048b2a746a7a272d2f3e4eb556a2693062e5edbbd02023dcb29",
+    "aap_evidence_root": "tmp/pdp6-handler-fault.Er5zas4g",
+    "scope": "Original part3 74-word excerpt, entry 04210, success 04307, JRSTF/JSR/I/O reset, original addresses and words; not direct CONO bit isolation.",
+    "cases": 1,
+    "aap_passed": 1,
+    "simh_passed": 1,
+    "source_url": "https://github.com/PDP-6/nts/tree/36c16419977bcdfe990837533a486d14511aae98/maint",
+    "original_sha256": "ea19e25f19f97e605689673b700fd4001b5833dc548db38d32bf164b635c80f4",
+    "excerpt": "pdp10-testkit/misc/compat/pdp6-part3-user-iot.inc",
+    "excerpt_sha256": "1dc8c7617792821868a8f73f893b7417295328a5b182a03f47efad184e296136",
+    "decoded_sha256": "772d90a32ae32e7117417c45cbc43457eb46508b81c72d46b1258f09371c8461",
+    "decode_evidence_root": "tmp/pdp6-apr-history.o7j0EZgR",
+    "simh_evidence_root": "tmp/pdp6-part3-simh.n67cqpem",
+    "simh_console_sha256": "4bd8ec79c7c858ef79ae8782245403c26c4479b761378a8898ca0650f931b7f6",
+    "limitations": [
+      "Not the complete maintenance tape.",
+      "No isolated proof of CONO 040000/100000 semantics.",
+      "Separate semantic diagnostic, not counted in 6728 timing rows."
+    ]
+  },
+  "binary_tape_regression": {
+    "fixture_sha256": "589c1f3bf5ca1a1c80ec0217c9c2371951a970226151a9425df1fc9ca71a591b",
+    "test_sha256": "c8ab90f0c4b1cabb429456aea4e4f16aaadc4077462d483f19dd3ca8e06bfad1",
+    "aap_apr_sha256": "56d5ad989b520f2ffdb285792117bfd8e8a1a14c879a8b3f36fe3b538cf0eb1e",
+    "aap_pt_sha256": "609091203318a06d8d9e49f54cdfccc25d9c01b7e2cf553bef225462618824ca",
+    "simh_sha256": "e6931e481bee6a66a5bf1ff295a1d1d3e7e1cf71234183694d2bdd45459928d9",
+    "simh_cpu_source_sha256": "6c33b160b18c654c469c812bd22d2e1b01453d69015ca89a99b53d9483ec34b4",
+    "simh_pt_source_sha256": "5ba193509f2cb8be39827cd92ac108f79126dfadefa085f0e8ec6293d24eccd5",
+    "aap_log_sha256": "803943963e8c5048b2a746a7a272d2f3e4eb556a2693062e5edbbd02023dcb29",
+    "aap_evidence_root": "tmp/pdp6-handler-fault.Er5zas4g",
+    "scope": "Actual binary PTR two-word or truncated second word, lengths 0..6, unmarked bytes ignored; actual binary PTP two DATAO characters; three AAP memory modes, PI disabled and all channels masked.",
+    "cases": 24,
+    "reader_cases": 21,
+    "punch_cases": 3,
+    "aap_passed": 24,
+    "simh_passed": 24,
+    "simh_evidence_root": "tmp/pdp6-binary-simh.ge80msvl",
+    "simh_console_sha256": "0cb588cf40354303c3c816f5710eab226f906822bc6dd950e6e254f7b212828b",
+    "limitations": [
+      "Controlled service callbacks on AAP, SIMH TIME=1; not host/physical timing.",
+      "SIMH core configurations are equivalent for these guest sequences; no physical memory residence claim.",
+      "Truncated input at EOF only, no later continuation of a partial word, transport phase, or interrupt-driven binary blocks.",
+      "Separate semantic cases, no exact timing assertions or new reference table."
+    ]
+  },
+  "binary_resume_regression": {
+    "fixture_sha256": "589c1f3bf5ca1a1c80ec0217c9c2371951a970226151a9425df1fc9ca71a591b",
+    "test_sha256": "c8ab90f0c4b1cabb429456aea4e4f16aaadc4077462d483f19dd3ca8e06bfad1",
+    "aap_apr_sha256": "56d5ad989b520f2ffdb285792117bfd8e8a1a14c879a8b3f36fe3b538cf0eb1e",
+    "aap_pt_sha256": "609091203318a06d8d9e49f54cdfccc25d9c01b7e2cf553bef225462618824ca",
+    "simh_sha256": "e6931e481bee6a66a5bf1ff295a1d1d3e7e1cf71234183694d2bdd45459928d9",
+    "simh_cpu_source_sha256": "6c33b160b18c654c469c812bd22d2e1b01453d69015ca89a99b53d9483ec34b4",
+    "simh_pt_source_sha256": "5ba193509f2cb8be39827cd92ac108f79126dfadefa085f0e8ec6293d24eccd5",
+    "aap_log_sha256": "803943963e8c5048b2a746a7a272d2f3e4eb556a2693062e5edbbd02023dcb29",
+    "aap_evidence_root": "tmp/pdp6-handler-fault.Er5zas4g",
+    "scope": "Actual Type 760 binary word split across exhausted input and attached continuation, 0..5 valid initial characters, unmarked characters ignored; PI enabled, BLKI even vector, odd JSR/JEN on count overflow; all seven channels and three AAP memory configurations.",
+    "cases": 252,
+    "aap_passed": 252,
+    "simh_passed": 252,
+    "overflow_cases": 126,
+    "nonoverflow_cases": 126,
+    "simh_evidence_root": "tmp/pdp6-binary-resume-simh.n5dmidak",
+    "simh_console_sha256": "0e1f5f04b29918c68477427ac04f6f2b2ce7ddb37ef328ec5a8c0f27ae40a449",
+    "simh_comparison_sha256": "c60d2afee450560fde036586ab619bce3a66abafb573eaa7b97f85e438a132ae",
+    "old_failing_console_sha256": "3ec335825de8905e1952a14f80d64aba7dd3ec322ef645e9f71e75265a6a7748",
+    "fixed_smoke_console_sha256": "7d00b93b34b53a13c15c2edb3029935f1a5ce3b2591888985bdd8137534273eb",
+    "build_log_sha256": "1470bbb66876fe874a1ba4ffcf928b2fa50813109431b521553171b0653c51b7",
+    "simh_defect": "PDP6 PTR discarded partial shift-register contents and character count at EOF and did not restart a busy reader upon attachment. Preserve CHL/CHR/u6; restart busy attachment; clear partial state on reset or new read; cancel service on detach.",
+    "limitations": [
+      "AAP exchanges input descriptors at a controlled IT0; SIMH detaches and attaches the continuation with TIME=1. No physical transport or asynchronous phase timing qualification.",
+      "Separate semantic regressions, no new exact timing assertions/table; SIMH core storage modes have identical guest memory layout.",
+      "One resumed binary word via BLKI; binary BLKO, multiword PI streams, arbitrary early DATAI, cancel/reset during partial input, and transport error handling not independently qualified.",
+      "Candidate fixes not installed; no full DAIMOS system regression."
+    ]
+  },
+  "binary_stream_regression": {
+    "fixture_sha256": "589c1f3bf5ca1a1c80ec0217c9c2371951a970226151a9425df1fc9ca71a591b",
+    "test_sha256": "c8ab90f0c4b1cabb429456aea4e4f16aaadc4077462d483f19dd3ca8e06bfad1",
+    "aap_apr_sha256": "56d5ad989b520f2ffdb285792117bfd8e8a1a14c879a8b3f36fe3b538cf0eb1e",
+    "aap_pt_sha256": "609091203318a06d8d9e49f54cdfccc25d9c01b7e2cf553bef225462618824ca",
+    "simh_sha256": "e6931e481bee6a66a5bf1ff295a1d1d3e7e1cf71234183694d2bdd45459928d9",
+    "simh_cpu_source_sha256": "6c33b160b18c654c469c812bd22d2e1b01453d69015ca89a99b53d9483ec34b4",
+    "simh_pt_source_sha256": "5ba193509f2cb8be39827cd92ac108f79126dfadefa085f0e8ec6293d24eccd5",
+    "aap_log_sha256": "803943963e8c5048b2a746a7a272d2f3e4eb556a2693062e5edbbd02023dcb29",
+    "aap_evidence_root": "tmp/pdp6-handler-fault.Er5zas4g",
+    "scope": "Binary PTR BLKI and PTP BLKO, 2/3/6 transfers, all seven PI channels, three AAP memory modes; final overflow JSR, disable selected channel, SETOM completion flag, JEN and final CONO; real tape bytes.",
+    "cases": 126,
+    "aap_passed": 126,
+    "simh_passed": 126,
+    "simh_evidence_root": "tmp/pdp6-binary-stream-simh.ag2zb4t7",
+    "simh_console_sha256": "f3cf7f5854d8b75b97e158b55e9ed5efab96303c9713a18768070dcb7d1861a4",
+    "simh_comparison_sha256": "1b1b58abca17259925ea2554a4c3022ddfd37f6b751fa4841cc3ef43e4ef8720",
+    "limitations": [
+      "BLKO emits one marked six-bit character per word, not a 36-bit word.",
+      "AAP checks all accepted channels, SIMH checks final odd-vector entry/linkage and complete memory and tape contents.",
+      "Controlled AAP device service callbacks; SIMH scheduled TIME=1 reader / TIME=10 punch. No physical or arbitrary-phase timing.",
+      "Semantic tests only; no new timing rows. SIMH core storage modes have identical guest layout.",
+      "No emulator source change this step; candidate not installed."
+    ]
+  },
+  "binary_abort_regression": {
+    "fixture_sha256": "589c1f3bf5ca1a1c80ec0217c9c2371951a970226151a9425df1fc9ca71a591b",
+    "test_sha256": "c8ab90f0c4b1cabb429456aea4e4f16aaadc4077462d483f19dd3ca8e06bfad1",
+    "aap_apr_sha256": "56d5ad989b520f2ffdb285792117bfd8e8a1a14c879a8b3f36fe3b538cf0eb1e",
+    "aap_pt_sha256": "609091203318a06d8d9e49f54cdfccc25d9c01b7e2cf553bef225462618824ca",
+    "simh_sha256": "e6931e481bee6a66a5bf1ff295a1d1d3e7e1cf71234183694d2bdd45459928d9",
+    "simh_cpu_source_sha256": "6c33b160b18c654c469c812bd22d2e1b01453d69015ca89a99b53d9483ec34b4",
+    "simh_pt_source_sha256": "5ba193509f2cb8be39827cd92ac108f79126dfadefa085f0e8ec6293d24eccd5",
+    "aap_log_sha256": "803943963e8c5048b2a746a7a272d2f3e4eb556a2693062e5edbbd02023dcb29",
+    "aap_evidence_root": "tmp/pdp6-handler-fault.Er5zas4g",
+    "scope": "Reader partial input 0..5 characters, CONO PTR clear or CONO APR I/O reset, fresh full word, three AAP memory modes, PI disabled and masked.",
+    "cases": 36,
+    "aap_passed": 36,
+    "simh_passed": 36,
+    "simh_evidence_root": "tmp/pdp6-binary-abort-simh.nu10cyxt",
+    "simh_console_sha256": "b6cae930951710ff55250f5d99ca31db3a995eca1e7a9e8c0116fb88e96d2885",
+    "simh_comparison_sha256": "1626d6e36fb6058f29315161a98c4595c74f52ebfe23c6d1424babb1bb3c4297",
+    "limitations": [
+      "AAP motor-on status 0400 differs from SIMH.",
+      "Tests abandonment and fresh word, not arbitrary early DATAI or all transport errors.",
+      "Semantic tests only; no new timing rows. SIMH core storage modes have identical guest layout.",
+      "No emulator source change this step; candidate not installed."
+    ]
+  },
+  "apr_no_pi_regression": {
+    "fixture_sha256": "589c1f3bf5ca1a1c80ec0217c9c2371951a970226151a9425df1fc9ca71a591b",
+    "test_sha256": "c8ab90f0c4b1cabb429456aea4e4f16aaadc4077462d483f19dd3ca8e06bfad1",
+    "aap_apr_sha256": "56d5ad989b520f2ffdb285792117bfd8e8a1a14c879a8b3f36fe3b538cf0eb1e",
+    "aap_pt_sha256": "609091203318a06d8d9e49f54cdfccc25d9c01b7e2cf553bef225462618824ca",
+    "simh_sha256": "e6931e481bee6a66a5bf1ff295a1d1d3e7e1cf71234183694d2bdd45459928d9",
+    "simh_cpu_source_sha256": "6c33b160b18c654c469c812bd22d2e1b01453d69015ca89a99b53d9483ec34b4",
+    "simh_pt_source_sha256": "5ba193509f2cb8be39827cd92ac108f79126dfadefa085f0e8ec6293d24eccd5",
+    "aap_log_sha256": "803943963e8c5048b2a746a7a272d2f3e4eb556a2693062e5edbbd02023dcb29",
+    "aap_evidence_root": "tmp/pdp6-handler-fault.Er5zas4g",
+    "scope": "Existing 56 fault configurations with PI inactive and channel 6 enabled; additional 28 NXM memory-disable cases. MOVE/MOVEM operand, instruction fetch, indirect read, AOS RMW. AAP first IT0 boundary or outstanding memory cycle. SIMH architectural stop snapshot.",
+    "cases": 84,
+    "aap_passed": 84,
+    "architectural_state_matches": 84,
+    "qualified_memory_stop_cases": 28,
+    "unqualified_pir_differences": 0,
+    "table": "pdp10-testkit/manifests/PDP6-APR-NO-PI.tsv",
+    "table_sha256": "5b2c7d6a4cb31c1c48d711cfcca4561e373a3148989a79ac2a0954c002afa677",
+    "aap_export_sha256": "56a7891503dbe90103c2396bf61c65a330441cd8403289feadc086eba8ce35b4",
+    "aap_repeated_export_sha256": "56a7891503dbe90103c2396bf61c65a330441cd8403289feadc086eba8ce35b4",
+    "simh_evidence_root": "tmp/pdp6-fault-no-pi-simh.lya2d5br",
+    "simh_console_sha256": "cee5227ed4d49ef92f879c64eb9cd4e1215644a3fd0c1bd083ca997922f9c94d",
+    "simh_comparison_sha256": "be08d334d9f3e532080389e03b65fa64ed9ad0e0378af3542fe5cacf1f8b27d5",
+    "build_log_sha256": "86947d9fc43dadc4d1e156f9db8c6cedf3fce299e3c77dfdb3af8a602859d9c2",
+    "old_console_sha256": "3d74e010d4d110eb541eacd06421da100a0c0b7c2a5c43a0dc47d286e312683b",
+    "simh_change": "Expose PDP6 NXMSTOP; return an access error for a new NXM with restart disabled, suppress PI acceptance and stop before read completion or after write PC advancement.",
+    "limitations": [
+      "SIMH models stop snapshot, not outstanding pulse bus or manual memory continue.",
+      "Only disabled-PI selected fault paths tested for NXMSTOP; active PI and other compound accesses not qualified.",
+      "No new P10PERF timing rows; unfinished memory cycle has no completion latency.",
+      "Candidate fixes not installed; no full DAIMOS system regression.",
+      "All 84 fixed cases now agree, including PIR; the 28 stop cases remain architectural snapshots only."
+    ],
+    "qualified_normal_cases": 56,
+    "pir_resolution": "PDP6 APR request generation independent of PI enable; PIR latches bus requests enabled by PIE, excluding held channels. Successful even-vector I/O acknowledges the request; latched requests keep pending indication."
+  },
+  "external_pi_latch_regression": {
+    "fixture_sha256": "589c1f3bf5ca1a1c80ec0217c9c2371951a970226151a9425df1fc9ca71a591b",
+    "test_sha256": "c8ab90f0c4b1cabb429456aea4e4f16aaadc4077462d483f19dd3ca8e06bfad1",
+    "aap_apr_sha256": "56d5ad989b520f2ffdb285792117bfd8e8a1a14c879a8b3f36fe3b538cf0eb1e",
+    "aap_pt_sha256": "609091203318a06d8d9e49f54cdfccc25d9c01b7e2cf553bef225462618824ca",
+    "simh_sha256": "e6931e481bee6a66a5bf1ff295a1d1d3e7e1cf71234183694d2bdd45459928d9",
+    "simh_cpu_source_sha256": "6c33b160b18c654c469c812bd22d2e1b01453d69015ca89a99b53d9483ec34b4",
+    "simh_pt_source_sha256": "5ba193509f2cb8be39827cd92ac108f79126dfadefa085f0e8ec6293d24eccd5",
+    "aap_log_sha256": "803943963e8c5048b2a746a7a272d2f3e4eb556a2693062e5edbbd02023dcb29",
+    "aap_evidence_root": "tmp/pdp6-handler-fault.Er5zas4g",
+    "build_log_sha256": "5d9a45cb49fccf19fd95e38486b49aef05789af0fd43c19b338f1513c08bdbf6",
+    "scope": "Real PTR/PTP ready CONO with PI off; masked from start, latched and withdrawn, latched and subsequently masked; guest PI enable, JSR/JEN if latched. Seven channels, three AAP memory modes, 126 cases.",
+    "cases": 126,
+    "aap_passed": 126,
+    "simh_passed": 126,
+    "simh_evidence_root": "tmp/pdp6-device-latch-simh.2gnh3kq_",
+    "simh_console_sha256": "59277ea5e0bd880cdbdbec68a6167c95fbda19ff7ed6b1b84ae675b324f0d63f",
+    "simh_comparison_sha256": "1b1b58abca17259925ea2554a4c3022ddfd37f6b751fa4841cc3ef43e4ef8720",
+    "contention_first_comparison_sha256": "e0288f9285ebaeeefe2bff6aa58fac132b234f91fd686d49eff47a425811d356",
+    "contention_checkpoint_correction": "126 distinct-channel cases initially failed old empty-PIR expectation; AAP now explicitly checks lower request at first handler entry. Corrected expectation passes all 147.",
+    "limitations": [
+      "Fixed instruction-boundary ready requests, not arbitrary asynchronous phase or transport timing.",
+      "SIMH core configurations share guest address layout.",
+      "No additional timing table, no installation or full DAIMOS system regression."
+    ]
+  },
+  "memory_stop_pi_regression": {
+    "fixture_sha256": "589c1f3bf5ca1a1c80ec0217c9c2371951a970226151a9425df1fc9ca71a591b",
+    "test_sha256": "c8ab90f0c4b1cabb429456aea4e4f16aaadc4077462d483f19dd3ca8e06bfad1",
+    "aap_apr_sha256": "56d5ad989b520f2ffdb285792117bfd8e8a1a14c879a8b3f36fe3b538cf0eb1e",
+    "aap_pt_sha256": "609091203318a06d8d9e49f54cdfccc25d9c01b7e2cf553bef225462618824ca",
+    "simh_sha256": "e6931e481bee6a66a5bf1ff295a1d1d3e7e1cf71234183694d2bdd45459928d9",
+    "simh_cpu_source_sha256": "6c33b160b18c654c469c812bd22d2e1b01453d69015ca89a99b53d9483ec34b4",
+    "simh_pt_source_sha256": "5ba193509f2cb8be39827cd92ac108f79126dfadefa085f0e8ec6293d24eccd5",
+    "aap_log_sha256": "803943963e8c5048b2a746a7a272d2f3e4eb556a2693062e5edbbd02023dcb29",
+    "aap_evidence_root": "tmp/pdp6-handler-fault.Er5zas4g",
+    "scope": "NXM restart disabled with PI active: operand MOVE/MOVEM, fetch, indirect read, AOS, and two/three-level indirect read chains; executive or relocated user, three AAP memory modes; initial PIH/PIR 000/000 or 100/001.",
+    "cases": 80,
+    "aap_passed": 80,
+    "simh_passed": 80,
+    "multilevel_indirect_cases": 24,
+    "exact_fault_interval_cases": 80,
+    "table": "pdp10-testkit/manifests/PDP6-MEMORY-STOP-PI.tsv",
+    "table_sha256": "7b3ff301eb46c4512ae5599e5140edaac3c48481459e9ea51cc69ecb23708e1c",
+    "first_export_sha256": "b11e85fb66c9d497600e51c6fc066dbcc43bd94d05ba0d24b087a1e4108fc662",
+    "repeated_export_sha256": "b11e85fb66c9d497600e51c6fc066dbcc43bd94d05ba0d24b087a1e4108fc662",
+    "simh_evidence_root": "tmp/pdp6-memory-stop-pi-simh.j_82bhgj",
+    "simh_console_sha256": "352f45d02a904997cf842cfc73c99a1abe82f3351b23c94b0710d019adc2114f",
+    "simh_comparison_sha256": "994dea608d1615c49844f8cf5dcce7ecf2fad84effc1ee1b4a88653a821adc22",
+    "limitations": [
+      "SIMH architectural stop snapshot, not pending physical bus or manual memory continuation.",
+      "Pending channel 7 is blocked by a seeded channel 1 hold; not an eligible interrupt already present before fetch.",
+      "Fault intervals, not completed instruction timings.",
+      "Only NXM at final indirect read in these deeper chains; normal NXM restart and protection at deeper levels remain open.",
+      "No emulator source change, installation or full system regression."
+    ]
+  },
+  "deep_fault_regression": {
+    "fixture_sha256": "589c1f3bf5ca1a1c80ec0217c9c2371951a970226151a9425df1fc9ca71a591b",
+    "test_sha256": "c8ab90f0c4b1cabb429456aea4e4f16aaadc4077462d483f19dd3ca8e06bfad1",
+    "aap_apr_sha256": "56d5ad989b520f2ffdb285792117bfd8e8a1a14c879a8b3f36fe3b538cf0eb1e",
+    "aap_pt_sha256": "609091203318a06d8d9e49f54cdfccc25d9c01b7e2cf553bef225462618824ca",
+    "simh_sha256": "e6931e481bee6a66a5bf1ff295a1d1d3e7e1cf71234183694d2bdd45459928d9",
+    "simh_cpu_source_sha256": "6c33b160b18c654c469c812bd22d2e1b01453d69015ca89a99b53d9483ec34b4",
+    "simh_pt_source_sha256": "5ba193509f2cb8be39827cd92ac108f79126dfadefa085f0e8ec6293d24eccd5",
+    "aap_log_sha256": "803943963e8c5048b2a746a7a272d2f3e4eb556a2693062e5edbbd02023dcb29",
+    "aap_evidence_root": "tmp/pdp6-handler-fault.Er5zas4g",
+    "scope": "Final indirect-read protection or NXM fault at depth 2, 3 or 4 after valid core pointers; four executive/user relocation/protection settings, three AAP memory modes, PI off/on. MOVE, AC0 initially zero, normal memory restart.",
+    "cases": 72,
+    "aap_passed": 72,
+    "simh_passed": 72,
+    "exact_interval_cases": 72,
+    "table": "pdp10-testkit/manifests/PDP6-DEEP-FAULTS.tsv",
+    "table_sha256": "54e45863f896954bf4c35a2ddb037c0c525968870dbd6f91ccbe6dade900e5af",
+    "first_export_sha256": "6c048de3375b5e603e8ad8d53f6de0097bc6b4786d9d9283d3f7708863c83e11",
+    "repeated_export_sha256": "6c048de3375b5e603e8ad8d53f6de0097bc6b4786d9d9283d3f7708863c83e11",
+    "simh_evidence_root": "tmp/pdp6-deep-fault-simh._j3tp0yv",
+    "simh_console_sha256": "44d9b533d839f32345b7e403c9603e017a87e27e17963ae1c7af5ef05227be0d",
+    "simh_comparison_sha256": "5f05803ab3608143ef9967b746f0432593c3ba9f03e75828d495a2dc124e1212",
+    "initial_comparison_sha256": "a185ff8d9f24b988801721f30aa97b7c1d20b59237a1c5c22a02a82308316706",
+    "initial_test_error": "18 NXM PI-off cases failed because SIMH replay had not initialized AC0. NXM indirect read yields zero address; MOVE reads AC0. Explicit zero AC0 matches AAP setup. Corrected replay passes all 72.",
+    "limitations": [
+      "Fixed valid core pointer chains with fault at final indirect read, no arbitrary index combinations or depths beyond four.",
+      "AC0 zero in these fixtures; arbitrary AC0 values not independently qualified here.",
+      "Only MOVE and normal restart/protection; nested traps and faults in handlers remain open.",
+      "No emulator source change, installation or full system regression."
+    ]
+  },
+  "handler_fault_regression": {
+    "fixture_sha256": "3ad7076694ebaec17f71979063a1cd3a4fe6633f1be85db6aaf8140a6bfc9048",
+    "test_sha256": "358906e1bb169b5b4c581393530e54dc2a1f8dbb5d6949af6fd4fa622c571c2a",
+    "aap_apr_sha256": "56d5ad989b520f2ffdb285792117bfd8e8a1a14c879a8b3f36fe3b538cf0eb1e",
+    "aap_pt_sha256": "609091203318a06d8d9e49f54cdfccc25d9c01b7e2cf553bef225462618824ca",
+    "simh_sha256": "e6931e481bee6a66a5bf1ff295a1d1d3e7e1cf71234183694d2bdd45459928d9",
+    "simh_cpu_source_sha256": "6c33b160b18c654c469c812bd22d2e1b01453d69015ca89a99b53d9483ec34b4",
+    "simh_pt_source_sha256": "5ba193509f2cb8be39827cd92ac108f79126dfadefa085f0e8ec6293d24eccd5",
+    "aap_log_sha256": "c7dddc01ccc3d3fcc40861ce2f73986a7452d4e0408f054f96286d122076b417",
+    "aap_evidence_root": "tmp/pdp6-same-channel.jOutEJs5",
+    "scope": "NXM in executive PI handler entered through guest CONO PI and JSR. All 49 ordered outer/APR channel pairs, 3 AAP memory modes, direct MOVE, indirect MOVE, AOS. APR nests or defers, clears NXM, returns via JEN; early indirect recovery advances linkage by one guest AOS. For same-channel cases the first guest handler replaces its vector with a distinct JSR before NXM, retaining both linkages.",
+    "cases": 441,
+    "aap_passed": 441,
+    "simh_passed": 441,
+    "exact_interval_cases": 441,
+    "nested_cases": 189,
+    "deferred_cases": 252,
+    "table": "pdp10-testkit/manifests/PDP6-HANDLER-FAULTS.tsv",
+    "table_sha256": "df395717d239dcbf59af4636e1e495a38662d1d59e2373d9fe4fd55e5b223839",
+    "first_export_sha256": "59ce5abf1af9dae928af9d67cf391495e59216bf91951505404123b2c6dbf960",
+    "repeated_export_sha256": "59ce5abf1af9dae928af9d67cf391495e59216bf91951505404123b2c6dbf960",
+    "simh_evidence_root": "tmp/pdp6-handler-fault-simh.f90212mp",
+    "simh_console_sha256": "2724f9f9345cec80e929ddd466bb9b16776f8a978a5decf104a71b37049e053b",
+    "simh_comparison_sha256": "7333433053b896a7dd4b67e067e5be45419329751418f18a30e035e4b31c32fa",
+    "initial_test_error": "Early indirect NXM with a higher APR channel retries the same failing instruction after JEN. Initial fixture did not advance linkage, causing repeated exceptions. Guest recovery now explicitly increments the saved PC in that case; no emulator workaround.",
+    "limitations": [
+      "Same and distinct channels covered in fixed executive fixtures. UUO in handlers, protection after user transitions, deeper nesting and arbitrary fault recovery remain open.",
+      "Fixed executive handler, direct/indirect MOVE and AOS only; no arbitrary operands or addressing.",
+      "Exact AAP fixture intervals, not a general timing formula; no new P10PERF timing table.",
+      "No emulator source change, installation or full system regression."
+    ],
+    "same_channel_cases": 63,
+    "prior_distinct_channel_cases": 378,
+    "prior_reference_exports_unchanged": 18,
+    "full_simh_log_sha256": "81c5ba53b892cbdd62acd409f192fb2e2d26fc72f8770aa4cbd40355935410d3"
+  },
+  "handler_uuo_regression": {
+    "aap_apr_sha256": "56d5ad989b520f2ffdb285792117bfd8e8a1a14c879a8b3f36fe3b538cf0eb1e",
+    "aap_pt_sha256": "609091203318a06d8d9e49f54cdfccc25d9c01b7e2cf553bef225462618824ca",
+    "simh_sha256": "e6931e481bee6a66a5bf1ff295a1d1d3e7e1cf71234183694d2bdd45459928d9",
+    "simh_cpu_source_sha256": "6c33b160b18c654c469c812bd22d2e1b01453d69015ca89a99b53d9483ec34b4",
+    "simh_pt_source_sha256": "5ba193509f2cb8be39827cd92ac108f79126dfadefa085f0e8ec6293d24eccd5",
+    "fixture_sha256": "05dfe8f197a089cace00e55f6d23ad082278ced91acf9c195bf4b23c972c641c",
+    "test_sha256": "62e2cd9e0f17664708737813923ce2a5996dabd192e03604b4bbb7dd8514283a",
+    "aap_log_sha256": "b4dcc1c5c2a1d96599917fd5db32d2783e9b95c0f435a82a9fb222594e0ff44b",
+    "aap_evidence_root": "tmp/pdp6-handler-uuo.LsThm5II",
+    "scope": "All 64 standard direct UUO encodings in a real executive PI handler entered by CONO PI and vector JSR, all seven channels and three memory configurations. Physical UUO 040 save and 041 JSR, ordinary JRSTF return preserves the held level; outer JEN dismisses it.",
+    "cases": 1344,
+    "aap_passed": 1344,
+    "simh_passed": 1344,
+    "exact_interval_cases": 1344,
+    "table": "pdp10-testkit/manifests/PDP6-HANDLER-UUO.tsv",
+    "table_sha256": "8a8bdc90baa2518f8169e5047e905382cf0314c8d795ff2205eff33f6e1dd06f",
+    "first_export_sha256": "45cbe93a95db96acb523dd72001bef557a1bba594530b09dcf2a8b9b603c85ec",
+    "repeated_export_sha256": "45cbe93a95db96acb523dd72001bef557a1bba594530b09dcf2a8b9b603c85ec",
+    "simh_evidence_root": "tmp/pdp6-reference-simh.ynh3de39",
+    "simh_console_sha256": "d1f797b99ea3263350eae5b8155f94cf1729f03d73635f8e36dc09b8606cc74a",
+    "simh_comparison_sha256": "5aa868703be89eb5d69562ca30a8f89f7a25a9d1a1d431b7fe17adacd4b7bf6a",
+    "prior_reference_exports_unchanged": 19,
+    "full_simh_log_sha256": "abe0e0c3d22e36018e14b28ec9c2b8732a8d2fc222d727899f993eff3f3ab414",
+    "initial_test_error": "The UUO JSR saves the PC-change flag set by the outer JSR. The first test incorrectly expected an unflagged UUO link; both models match the corrected F3 oracle.",
+    "limitations": [
+      "Fixed executive handlers and direct UUO operands; indirect/indexed forms in handlers, additional pending interrupts, and recursively nested UUO/PI remain open.",
+      "Exact fixture intervals, not a general timing price.",
+      "No emulator source change, installation or full system regression."
+    ]
+  },
+  "apr_permission_regression": {
+    "scope": "DEC F-67 (166), September 1965 documented model. IOB20 sets CPA IOT USER, IOB21 clears, neither preserves. The combined mask retains the pre-existing set-last convention, not a physical priority claim.",
+    "status": "single-bit-controls-qualified; simultaneous-mask-model-only",
+    "cases": 24,
+    "aap_passed": 24,
+    "simh_passed": 24,
+    "qualified_cases": 18,
+    "model_only_cases": 6,
+    "exact_interval_cases": 24,
+    "reference_documents": [
+      {
+        "name": "F-65_PDP-6_Handbook_Aug64.pdf",
+        "sha256": "585d7da94fb1df944516a9c74271d3dd93d7bcc886916c3c22060b5feccab4b0",
+        "pages": "printed 39-40 (PDF 37-38, 1-based)",
+        "url": "https://ftpmirror.your.org/pub/misc/bitsavers/pdf/dec/pdp6/F-65_PDP-6_Handbook_Aug64.pdf"
+      },
+      {
+        "name": "F-67_166instrManVol1_Sep65.pdf",
+        "sha256": "8e2ac94d3533b8a10313e6ce0fd51d49354ea83d5ef236a6712f406104be1b31",
+        "pages": "section 8.3, printed 8-7 (PDF 179)",
+        "url": "https://ftpmirror.your.org/pub/misc/bitsavers/pdf/dec/pdp6/F-67_166instrManVol1_Sep65.pdf"
+      },
+      {
+        "name": "F-67_166instrManVol2_Sep65.pdf",
+        "sha256": "8a5f9b067b61ca30b9b49f3ce00c851790cbd2f552586c9f323a700fa16cf59b",
+        "pages": "figure 4-13 printed 25 (PDF 32), figure 8-5 printed 137 (PDF 144)",
+        "url": "https://ftpmirror.your.org/pub/misc/bitsavers/pdf/dec/pdp6/F-67_166instrManVol2_Sep65.pdf"
+      }
+    ],
+    "fixture_sha256": "2d26d600563cec563f2ed5ab263c2c5739d2af373f7342724066ca81b04484ce",
+    "test_sha256": "ddd982cbb213cc4bbc7911a368f7a0b3791f45e87e01bfbef3d9420f0bf4a13e",
+    "aap_apr_sha256": "4821f9613f822a43b8106dc1391a706d63c43036f91759a00000324bc4fdc624",
+    "aap_previous_apr_sha256": "56d5ad989b520f2ffdb285792117bfd8e8a1a14c879a8b3f36fe3b538cf0eb1e",
+    "aap_pt_sha256": "609091203318a06d8d9e49f54cdfccc25d9c01b7e2cf553bef225462618824ca",
+    "simh_sha256": "e6931e481bee6a66a5bf1ff295a1d1d3e7e1cf71234183694d2bdd45459928d9",
+    "simh_cpu_source_sha256": "6c33b160b18c654c469c812bd22d2e1b01453d69015ca89a99b53d9483ec34b4",
+    "simh_pt_source_sha256": "5ba193509f2cb8be39827cd92ac108f79126dfadefa085f0e8ec6293d24eccd5",
+    "table": "pdp10-testkit/manifests/PDP6-APR-PERMISSION.tsv",
+    "table_sha256": "234b479ed1c1b80d299d9ebcebb6786a825329641c01c57fe7d487fbedd32003",
+    "first_export_sha256": "4428420bc5a80065471a95d068255c3840c1677a4109dee43b532f85851c838b",
+    "repeated_export_sha256": "4428420bc5a80065471a95d068255c3840c1677a4109dee43b532f85851c838b",
+    "aap_log_sha256": "b4dcc1c5c2a1d96599917fd5db32d2783e9b95c0f435a82a9fb222594e0ff44b",
+    "aap_evidence_root": "tmp/pdp6-permission-history.4VaS5W8j",
+    "simh_evidence_root": "tmp/pdp6-reference-simh._k0448bq",
+    "simh_comparison_sha256": "11521c27427240e05b7c20a47de4245895ac08874b0717b0a941037705e635d0",
+    "simh_console_sha256": "8e7678da334f30b58e4da80c438c52969b7bd1065c30699bebbf5ac7dd4a8ecd",
+    "full_simh_log_sha256": "ade767c610e12579cadd434d030a4052ef1247408c82274657892a1ebadacb50",
+    "prior_reference_exports_unchanged": 19,
+    "limitations": [
+      "1964 handbook omits both controls; 1973 Stanford SAIL note lists them unused. Physical revision/installations not reconciled.",
+      "Both-mask hardware behavior not established. Initial IOT permission seeded.",
+      "Original part3 fragment still passes; not a full maintenance-program run. PDP6 RTL still has reversed masks; not changed or qualified here.",
+      "No emulator installation, Policy gate or full system qualification."
+    ],
+    "rtl_signal_replay": {
+      "scope": "Actual fpdpga PDP6 APR module at decoded CPA pulse boundary. Eight unique permission states from 24-row guest matrix, eight ancillary checks, latch and bus status bits 20/21 checked. No guest fetch or physical timing qualification.",
+      "before_passed": 12,
+      "before_failed": 4,
+      "after_passed": 16,
+      "after_failed": 0,
+      "matrix_cases": 8,
+      "combined_mask_model_only": 2,
+      "ancillary_cases": 8,
+      "repeated_passed": 16,
+      "verilator": "5.054 2026-11-01",
+      "fpdpga_revision": "1b5abfe",
+      "source_before_sha256": "d99fe63ef9f1fb5227cf7f436373f102a9df156fb853f5e1277e8cdf88d22402",
+      "source_after_sha256": "a0520ffd5a157d82053bf8727f6a76feae7cbcd14464be2af171916dc9abab3e",
+      "dependency_sha256": {
+        "helpers.v": "bac534516a09626d00be93829c342354aee1b0e637ea77d36137df5c826f4856",
+        "modules_50.v": "ddc0663787aec198ed582e03ec56db2ee2201ea07e67b7d36fd801d31ae8a6d7",
+        "dly_50.v": "c81bf01814091494559b0740658209e20da036ea8335e52c832302d55dd7b999"
+      },
+      "testbench_sha256": "70736607c72b4513b1df2c8b2fdb0e97c89f48124afdfa983fab14659a8bbbf2",
+      "runner_sha256": "0e43413b1313c145d1d3f2d40cbd6368dc01b1595aa9db59526f99bab781eed1",
+      "fixture_sha256": "a5de6cddb699f285a9a866e2e3440ead6d12eee4f48fc2bbd43f68eb4fbac078",
+      "before_log_sha256": "4dc60c7ccba1eae2d7e3e9c946efca5d0d99d4371108fe672863fa128a83e66f",
+      "after_log_sha256": "00dce2aed41e099ab5b93f7fc8dd668f44a875d68616de2846fcfab7c66a48cb",
+      "registered_log_sha256": "53f901862e777341a2128c794370b9e1ba585716dfdb9171effc5829ff5f57fb",
+      "repeat_log_sha256": "31e8996d60b3a6686c46b3baf4b08722e73a5a9f915d6fcb65370d844ad5d76f",
+      "evidence_root": "tmp/pdp6-rtl-permission.CJRdgMHt",
+      "repeat_evidence_root": "tmp/pdp6-rtl-permission.z4igl09z",
+      "limitations": [
+        "Signals injected after instruction decode; no full PDP6 RTL guest runner or synthesized FPGA hardware acceptance.",
+        "Icarus Verilog cannot elaborate the existing APR forward declarations. Verilator is the existing KA10 tool; unrelated existing lint warnings remain.",
+        "No increase to the 9332 qualified AAP/SIMH guest outcome count. Both-bit priority and historical variations remain unqualified."
+      ]
+    }
+  },
+  "consolidated_candidate": {
+    "date": "2026-12-17",
+    "host": "Alpine x86_64",
+    "scope": "Private builds from the consolidated CPU sources and bounded PDP6 reference datasets; no live installation or cross-host acceptance. Boot replay uses the previously qualified 96KW full DAIMOS media, cloned privately.",
+    "revisions": {
+      "pdp6": "893b8662bf65be673214ff731493bb23ba548a68",
+      "sims": "b617d108022df42a24d8906ef0ac67a0738edcf0",
+      "fpdpga": "17611c01b1f37cf5210e074fa273c6c1dc5c935b",
+      "daimos-tools": "450f61ecc7820293700520e115f4d5dd0dc3a73b"
+    },
+    "source_sha256": {
+      "pdp6/emu/apr.c": "4821f9613f822a43b8106dc1391a706d63c43036f91759a00000324bc4fdc624",
+      "sims/PDP10/kx10_cpu.c": "6c33b160b18c654c469c812bd22d2e1b01453d69015ca89a99b53d9483ec34b4",
+      "sims/PDP10/kx10_pt.c": "5ba193509f2cb8be39827cd92ac108f79126dfadefa085f0e8ec6293d24eccd5",
+      "fpdpga/pdp6/apr.v": "a0520ffd5a157d82053bf8727f6a76feae7cbcd14464be2af171916dc9abab3e"
+    },
+    "binary_sha256": {
+      "pdp6": "35303906788146606b8aeb93cad6407254389653cbb8cc783a0279ed08504cd5",
+      "pdp6-aap": "a955948b194477469d036feb40b1611871f33ca8531b4a5fbdf2667150edd4e3",
+      "pdp6-aap-batch": "60bb3243dd684181579b1f6a159800910d64fbb4dde214b946edb2bc21fd901a"
+    },
+    "reference_fixture_sha256": "2d26d600563cec563f2ed5ab263c2c5739d2af373f7342724066ca81b04484ce",
+    "reference_runner_sha256": "0e43413b1313c145d1d3f2d40cbd6368dc01b1595aa9db59526f99bab781eed1",
+    "reference_exports_sha256": {
+      "deep.tsv": "6c048de3375b5e603e8ad8d53f6de0097bc6b4786d9d9283d3f7708863c83e11",
+      "faults.tsv": "38cda5cb265477edd091a6335914d794005e2b5c65e317db0986519f37761c29",
+      "handler-fault.tsv": "59ce5abf1af9dae928af9d67cf391495e59216bf91951505404123b2c6dbf960",
+      "handler-uuo.tsv": "45cbe93a95db96acb523dd72001bef557a1bba594530b09dcf2a8b9b603c85ec",
+      "instructions.tsv": "bde7709a49ec5a344ca61a3ae8e2977c409ab5aca0e0a88312990567c8f5bf07",
+      "io-attached-traps.tsv": "38ece524406a5537fe266ca373155e1de0e1e4da73458c890b82da7bbf8c48f6",
+      "io-traps.tsv": "38ece524406a5537fe266ca373155e1de0e1e4da73458c890b82da7bbf8c48f6",
+      "io-user.tsv": "5f636d94ec57f9aff217c62fd8d53f11e9736918d1b0e3a680868c6ba2977ae5",
+      "io.tsv": "01860badc6232b3f49b03d5d9dabae5fa197928e7473a40599ecd37abdb2986e",
+      "no-pi.tsv": "56a7891503dbe90103c2396bf61c65a330441cd8403289feadc086eba8ce35b4",
+      "permission.tsv": "4428420bc5a80065471a95d068255c3840c1677a4109dee43b532f85851c838b",
+      "pi-block.tsv": "debd0a9c1c81842c6d93e3be7274cd3cb8c9e2c387dfe3abe8b75306b3e83ca4",
+      "pi-contention.tsv": "fa6634cd68f1070e4e29635de65eb2abd80d72bdb20f56fef92a9316d7e449d7",
+      "pi-devices.tsv": "233b7cdca95487fe6eb6103abe7cbef36842236a48597a404d02127a4b8c4624",
+      "pi-sequences.tsv": "faa856e48392b977b2a584cb63d34afe2192fd36a41193b16e143d61618ca83f",
+      "pi-transfers.tsv": "6d24ef21736bc02b42108d25d2f30e38f95280aa9efb5c19f413a62a092b449a",
+      "pi-user.tsv": "eb47d416c1728ca2ac60609e7b660185bc92d1c0784263895de0dfdc2581a858",
+      "pi.tsv": "42533d13c583ee7c26c2149d9adc6380812924e23c0d401741bd25b29b93ed83",
+      "stop-pi.tsv": "b11e85fb66c9d497600e51c6fc066dbcc43bd94d05ba0d24b087a1e4108fc662",
+      "traps.tsv": "d3deca66bc386a0c4b637d220a9f18ad09113f477c2721784db1c0cdc7daf8a6"
+    },
+    "qualified_outcomes": 9332,
+    "model_only_combined_masks": 6,
+    "rtl_signal_cases": 16,
+    "rtl_shared_delay_source_sha256": "5b46f166890d17926a9c8f0dbbe438a08d6f39698eaed00f7bd61bcfd19dfca4",
+    "backend_cases": 11,
+    "system_probes": 9,
+    "system_probes_passed": 9,
+    "system_root_state": "CLEAN",
+    "logs_sha256": {
+      "aap-reference.log": "b4dcc1c5c2a1d96599917fd5db32d2783e9b95c0f435a82a9fb222594e0ff44b",
+      "simh-reference.log": "feb37bdc980f0594c3ef329b5ba96e0df2152889eab4b9e5efacc883562a1365",
+      "rtl-reference.log": "99cfee8d6c7efecc92273b3ab55509c38a8ae6ec9fe8283eec8926d64da40ab5",
+      "aap-build.log": "02bf760dfb31100d2e070c63d824693058091066d2ff5e05ad2bf6ff33614818",
+      "simh-build.log": "2dd4c6e6fd8e1b22757735d9b6859ea6da8f6070790dc0e6c7ec89acb5b4566c",
+      "aap-adapter.log": "b47d6abfbf094ead16452874b1d70ae7e5099ca971accb1983d9b9906f2d704c",
+      "backend-pdp6.log": "04e5d9db0612d6a465c774d3b9b4780b2c05005729f82622f95e259dc0c0ad99",
+      "boot-root-test.log": "d51d2a58c85b4b5b07c5da664e72e809e00c7e8134b900409ce11d2eb0f33781",
+      "boot-root-report.md": "49de551a8709105014d8df10507486889f977a32c3d8a25a7b78decc6c6efbe2",
+      "fsck.log": "cc9dbab71f6daf35568c529e819cdeb6b7b63af28f7e9e273c61b3f269c912e2",
+      "coverage-gate.log": "7ad75a4a59222c6fd6bd5024e3468dad525c827183af48a1dc7b1350ea7f5727"
+    },
+    "evidence_root": "tmp/pdp6-consolidation.ciWVYVFF",
+    "limitations": [
+      "Broad timing coverage gate correctly rejects unfinished work (18/19 criteria).",
+      "Initial login attempt used SYSTEM instead of ROOT; independent repeated boot with fresh private media passes.",
+      "No physical timing or complete FPGA guest qualification, no OpenBSD build or test."
+    ]
+  }
+}
