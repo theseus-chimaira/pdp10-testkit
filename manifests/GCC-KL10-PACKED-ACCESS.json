@@ -660,5 +660,49 @@
       "Initial word-only candidate failed the independent halfword copy guard check; final candidate passes. Initial private named runner had missing startup object, fixed before guest execution.",
       "No merge, runtime migration, deployment, full production qualification or OpenBSD tests. Three earlier global suite failures are still stale DAS/DOBJ test interfaces, not requalified here."
     ]
+  },
+  "master_consolidation": {
+    "date": "2026-12-17",
+    "previous_master": "c118d416",
+    "master": "42ed0acc62b38be1e1d7e8f663826b74121229d7",
+    "method": "fast-forward, published",
+    "tracked_source_paths_exact": 1904,
+    "candidate_cc1_sha256": "2ea1e25a0c8cccd579b95ddee4b956471489e76c0d5bde876624ea11f2ee5d3f",
+    "testkit_reader_commit": "b0c153aa",
+    "reader_scope": "DOBJ1/2 and DOBJ1A/2A, valid decimal integer ABI in header word 3 RH; DOBJ3 remains separate. Previously reported DOBJ3 failures were DOBJ2A.",
+    "canonical_target_hashes_equal": 81,
+    "library_abi_links": 32,
+    "library_abi_guest_runs": 64,
+    "library_abi_rows_per_guest": 45,
+    "record_guest_runs": 96,
+    "packed_symbolic_data_relocations": 17280,
+    "wide_packed_data_words": 14472,
+    "wide_packed_code_relocation_checks": 64,
+    "wide_packed_extreme_cases": 16,
+    "wide_packed_impossible_rejections": 16,
+    "extended_link_guest_runs": 10,
+    "wide_packed_guest_runs": 8,
+    "neighbor_suites_passed": 9,
+    "evidence_root": "tmp/gcc-kl10-consolidation.ilm1UveV",
+    "log_sha256": {
+      "test-dobj2-global-address-v56h.py.log": "d91c7b462b628a3d2daad1d1391cf49c23e8253c17623b782ec1929b7f3a81b3",
+      "reader-final.log": "0f02bb4021378cc7993f50ff967a56557175caaaeeae6e4fe46cf6ab985f0b41",
+      "test-gcc-global-exact-boundary-v57o.py.log": "630d104b973de8bb658ab1179c73415b0a795414a1f69a20bc3d8bb5264f4862",
+      "neighbors.log": "a79d5ec8b687d95cfa87d2d66e070a80021bf319e57126e2b9ed979b984030d8",
+      "test-gcc-global-exact32-v56z.py.log": "3d84486ae8f8e6c8de8649ee245fa89df761307102f943684215262a4b66abf1",
+      "test-gcc-global-narrow-v56r.py.log": "41b8e4bc70fd8c62d7ca8329cafe24ef623681e75fcf9c546056f40507ca6b86",
+      "test-kl10b-extended-link-v56m.py.log": "deaa3f8e653566c2609472eb7390d8489b9f7a0eaeb8c43f2c17f24b1e98b65f",
+      "test-gcc-global-exact16-v57e.py.log": "f2eaee9ce72a18fb8494b3d3eb77f4f0a7f535747473c80e73983ad01b20f0d4",
+      "library-abi.log": "3bf1c9fd367a4a80ff7da9579a1b5c2d95f236b85f4124b66bfa00f876355f2d",
+      "test-gcc-global-native-boundary-v57s.py.log": "3c3a81053d4fc3bdadcd92ba99cb0776d9da666731363869d956e5952a382c3f",
+      "test-gcc-global-wide-packed-symbolic-v57w.py.log": "7dd819667a5366a2646d611d47225e6e95dfb6d6138786bb56d4efc123601610",
+      "test-gcc-global-packed-symbolic-v57v.py.log": "8f79c160a30a809f6f99490bec01e08e3153c1785a0a4a5918a9df03e1033b4c"
+    },
+    "canonical_sha256_file": "f94d71085e5f0a74050c860b4a874c437aedcd525ba2badcf20ef064fb4d26b1",
+    "limitations": [
+      "Native builds and live deployment on active hosts not performed in this consolidation.",
+      "KA10 optimization branch remains separate; no timing or stack acceptance.",
+      "No runtime archives, emulator or OpenBSD changes."
+    ]
   }
 }
