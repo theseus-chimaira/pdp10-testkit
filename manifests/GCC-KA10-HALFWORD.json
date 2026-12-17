@@ -3626,5 +3626,78 @@
       "Initial fixed-offset candidate did not handle arbitrary dynamic byte positions. Final candidate reuses physical pair expansion; O0/O1 bitwise oracle initially hit the two million step limit, all profiles pass at ten million.",
       "The eight parameter-pair link failures and eight continuous-record ICEs are not semantic passes. No runtime, emulator, timing or live publication changes."
     ]
+  },
+  "extended_xblt_descriptor": {
+    "date": "2026-12-17",
+    "baseline_master": "0a86a26d",
+    "master": "e9b99f16f5022823ed479066b6435523eb12f6ef",
+    "previous_ka10": "21a476c5",
+    "ka10_merged": "3eed54d3ddf8a59ea6756e85b181bc457cb969a0",
+    "master_cc1_sha256": "86d422c849726e1d7f46420d4c64b872b6330b1940624bde6e8acb642d71cac8",
+    "ka10_cc1_sha256": "8bb308818b03de847f6642478f78ac43622f4b3bcb005d7f760b91fdf1d28c4e",
+    "source_paths_checked_per_compiler": 1904,
+    "scope": "Emit an absolute 36-bit EXTEND descriptor (opcode 020 in high nine bits, remaining bits zero), not the bare symbol xblt. DAS grammar and existing RTL memory effects unchanged.",
+    "control_sources": 23,
+    "control_profiles": 1104,
+    "assembly_exact": 904,
+    "md_comments_only_object_exact": 144,
+    "descriptor_only_profiles": 48,
+    "preexisting_ice_exact": 8,
+    "repaired_link_profiles": 8,
+    "focused_guest_runs": 16,
+    "rtl_checks_passed": 4,
+    "registered_guest_runs_per_compiler": 160,
+    "prior_registered_artifacts_exact": 216,
+    "combined_artifacts_exact": 240,
+    "canonical_target_files_exact": 81,
+    "combined_ka10_assembly_exact": 468,
+    "combined_ka10_md_comments_only_object_exact": 46,
+    "combined_ka10_unsupported_diagnostics_exact": 6,
+    "excluded_frame_oracles": {
+      "gcc-pdp6-frame-native9-v1675": {
+        "profiles": 8,
+        "fail_id": 1,
+        "reason": "Fixture requires local P/S/Y raw pointer, strips section bits; not an extended ABI semantic oracle. Failure occurs before by-value parameter test."
+      },
+      "gcc-pdp6-frame-native9-v1701": {
+        "profiles": 8,
+        "fail_id": 1,
+        "reason": "Fixture requires local P/S/Y raw pointer, strips section bits; not an extended ABI semantic oracle. Failure occurs before by-value parameter test."
+      },
+      "gcc-pdp6-frame-native9-v1708": {
+        "profiles": 8,
+        "fail_id": 1,
+        "reason": "Fixture requires local P/S/Y raw pointer, strips section bits; not an extended ABI semantic oracle. Failure occurs before by-value parameter test."
+      },
+      "gcc-pdp6-frame-native9-v1769": {
+        "profiles": 8,
+        "fail_id": 1,
+        "reason": "Fixture requires local P/S/Y raw pointer, strips section bits; not an extended ABI semantic oracle. Failure occurs before by-value parameter test."
+      },
+      "gcc-pdp6-frame-native9-v1820": {
+        "profiles": 8,
+        "fail_id": 1,
+        "reason": "Fixture requires local P/S/Y raw pointer, strips section bits; not an extended ABI semantic oracle. Failure occurs before by-value parameter test."
+      }
+    },
+    "evidence_root": "tmp/gcc-kl10-xblt.djFQItdn",
+    "evidence_sha256": {
+      "controls-final.json": "d515a5e927e5f041116eb69cfee4bfbb77f35aa5f2a35daadc445ef50fd0971b",
+      "focus.json": "e6471a57aaed434ca129b30a1966ca2ec5d9bdb16c0bac6803316cb80e7337bc",
+      "focus.log": "119d64ba51be128f019979723601ee1b12c58229aaf585438a26aa475e8c4612",
+      "rtl.log": "a042b80162b5e572793e6b03777ff85847c6136fea20c34bd89fb66c2ce5b8d1",
+      "registered.log": "2a9682f008b23c6992ff198ccb41e6ccc277de96dc515a8772a60ca859fd02fe",
+      "registered.sha256": "eaa4d645e1a5b3457dac1955d1491cff81f98a4e1b42c806b03962343d14ec3e",
+      "combined-record-final.log": "ac3c26c574631363cf930366f0ed8a4a2e453deac6782938f78aca229d453c29",
+      "combined-record.sha256": "eaa4d645e1a5b3457dac1955d1491cff81f98a4e1b42c806b03962343d14ec3e",
+      "combined-replay-final.json": "295a46b2f37439b796aa77686432868a31dc06fd19086013b31ae64167d1b3a6",
+      "canonical.sha256": "f94d71085e5f0a74050c860b4a874c437aedcd525ba2badcf20ef064fb4d26b1",
+      "xblt.patch": "5be5d44d036dc46f4f7bd8a6351862c4f90d69619f8d0bfe1f65db26d0b890e4"
+    },
+    "limitations": [
+      "Initial private combined build copied master MD wholesale and lost existing KA10 patterns. Discard its results; apply the exact XBLT patch to the branch MD, rebuild and repeat qualification. Source comparison against each respective branch confirms only the intended MD file changes.",
+      "Forty frame profiles now link but fail a local-only pointer oracle before testing XBLT. They are not KL10 semantic passes and do not establish an extended ABI compiler defect.",
+      "Eight existing packed-memory-home ICEs and continuous-record pointer ABI remain open. No DAS, runtime, emulator, timing or live publication changes."
+    ]
   }
 }

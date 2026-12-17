@@ -15,13 +15,13 @@ void copy(struct record *dst, const struct record *src)
 
 
 def main():
-    cc = Path(os.environ['PDP10_PREFIX']) / 'bin/pdp10-dec-none-gcc'
+    cc = Path(os.environ.get('PDP10_GCC_OVERRIDE') or Path(os.environ['PDP10_PREFIX']) / 'bin/pdp10-dec-none-gcc')
     tmp = Path(os.environ.get('TMPDIR') or str(Path.home() / 'tmp'))
     tmp.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='blt-rtl-v59y.', dir=tmp) as root:
         for cpu, address, opcode, insn in (
             ('pdp6', '-munextended', 1, r'^\s*blt\s'),
-            ('kl10', '-mextended', 2, r'^\s*extend\s+.*\[xblt\]'),
+            ('kl10', '-mextended', 2, r'^\s*extend\s+.*\[020000000000\]'),
         ):
             for opt in ('O0', 'O2'):
                 work = Path(root) / (cpu + '-' + opt)

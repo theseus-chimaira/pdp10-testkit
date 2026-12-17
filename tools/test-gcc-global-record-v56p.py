@@ -82,6 +82,7 @@ def main():
         ('packed-param-array', ROOT/'tests/semantic/regression/gcc-pdp6-packed-param-array-v189.c', {}, {}),
         ('packed-double-words', ROOT/'tests/semantic/regression/gcc-packed-double-words-v60d.c', {}, {}),
         ('packed-pair-access', ROOT/'tests/semantic/regression/gcc-pdp6-packed-pair-access-v198.c', {}, {}),
+        ('packed-param-pair', ROOT/'tests/semantic/regression/gcc-pdp6-packed-param-pair-v196.c', {}, {}),
         ('packed-convert', ROOT/'tests/semantic/regression/gcc-pdp6-packed-convert-v27.c', {}, {}),
         ('packed-block-copy', ROOT/'tests/codegen/kl10/gcc-global-packed-block-copy.c', block_seed, block_final),
     )
