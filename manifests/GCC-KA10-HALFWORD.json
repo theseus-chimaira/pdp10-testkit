@@ -2136,6 +2136,64 @@
     "limitations": [
       "Increment/decrement fixtures are compile-only; execution evidence is from existing runtime-byte-pointer-diff fixture. Initial detached runner misclassified successful AAP HALT wording; final run recognizes backend-specific halt and checks return values.",
       "Master and KA10 branch published; installed compilers unchanged. No timing, stack, runtime, OpenBSD or emulator changes."
-    ]
+    ],
+    "native_publication": {
+      "date": "2026-12-17",
+      "revision": "805cbb5a",
+      "hosts": {
+        "basilisk": {
+          "status": "installed",
+          "old_cc1_sha256": "31f2cfc5be472871af7d16c381804684e42bdb06aa5be785f42cc83ab6800c76",
+          "installed_cc1_sha256": "b802764c21d4f0d130287cede79ae23d3bc364379f1b64994324e9223ac0b6f9",
+          "source_paths_exact": 1904,
+          "canonical_files_exact": 81,
+          "private_runtime_files_exact": 58,
+          "pointer_profiles": 72,
+          "pointer_guest_runs": 40,
+          "pointer_artifacts_exact": 144,
+          "live_runtime_files_unchanged": 81,
+          "backup_root": "/home/theseus/tmp/gcc-make-qualification.R8cZ2Yd2/cc1-publication.J9PdUks3",
+          "worker_root": "/home/theseus/tmp/gcc-make-qualification.R8cZ2Yd2",
+          "build_log_sha256": "fe4b08356981c4146a557ea50e57cee3a245797c67d7a4e155d9fc5ba199c4f3",
+          "publish_log_sha256": "74c222bda50e1497f9504a653e247e08d28133c2d45ddcb94e1afddc215f035d",
+          "pointer_log_sha256": "a82ee90a19d1e0e6b97be97a00ba63309eb5e19bdc88f81eaf4b5d0c5b32ab91",
+          "final_log_sha256": "73cb19ec7d7c357c0110a5755d67ca003658342332fa801e18fc95c8f291720d"
+        },
+        "android": {
+          "status": "installed",
+          "old_cc1_sha256": "34dde06b53430443d62a04a6a5be99315a489f568919c4edd798f86aaeea2fb5",
+          "installed_cc1_sha256": "cafe662f4574396328232130170bcf411f017a6f779fb1c678e622d9e234622d",
+          "source_paths_exact": 1904,
+          "canonical_files_exact": 81,
+          "private_runtime_files_exact": 58,
+          "pointer_profiles": 72,
+          "pointer_guest_runs": 40,
+          "pointer_artifacts_exact": 144,
+          "live_runtime_files_unchanged": 81,
+          "backup_root": "/data/data/com.termux/files/usr/tmp/gcc-make-qualification.0jgwGYjs/cc1-publication.9GKXjuUi",
+          "worker_root": "/data/data/com.termux/files/usr/tmp/gcc-make-qualification.0jgwGYjs",
+          "build_log_sha256": "0f68239ceefa41047e164a91a1b56d7c879c93521972091361386562a9e0c517",
+          "publish_log_sha256": "6db9edb2215fcf0aca3124b7a5eeb52bf2a0ae4edc0c0193b4e32e3bd83b855b",
+          "pointer_log_sha256": "4cdde25f8e50bf501f4f3e8eb1f2bd2469c047c3da46b6e6fa303af82b33cd6c",
+          "final_log_sha256": "d1af8f77dd792d16b6e7fc3cc9d5f8b358625556e222f6aa38c55b0e90fab33e"
+        },
+        "alpine": {
+          "status": "not installed; tool safety check blocked publication command",
+          "installed_revision": "42ed0acc",
+          "installed_cc1_sha256": "2ea1e25a0c8cccd579b95ddee4b956471489e76c0d5bde876624ea11f2ee5d3f",
+          "qualified_candidate_cc1_sha256": "a5d99802e88a5cdfa96448852710fa3e56fb805def48d8a9d14a4ce9c35f262d",
+          "pointer_profiles": 72,
+          "pointer_guest_runs": 40,
+          "canonical_files_exact": 81
+        }
+      },
+      "scope": "cc1 only on two active hosts; Alpine remains at prior revision",
+      "pointer_reference_manifest_sha256": "10057a5056b472bf968df82e478e60c20ce4ee728e3c23b28e0c08185f4013fa",
+      "evidence_root": "tmp/gcc-coordinate-native.qZ7yInDP",
+      "limitations": [
+        "Alpine installation blocked by tool safety check, not retried.",
+        "No runtime migration, KA10 optimization deployment, timing or emulator changes. OpenBSD excluded."
+      ]
+    }
   }
 }
