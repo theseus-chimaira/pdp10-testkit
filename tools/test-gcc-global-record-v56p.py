@@ -55,9 +55,32 @@ def main():
         final[address], final[address + 1] = pair(value)
         for guard in (address - 1, address + 2):
             extra[guard] = final[guard] = 0o525252525252
+    # Copy oracles expressed in C storage-unit coordinates (9 bits),
+    # independent of the target selector or emitted copy instructions.
+    block_seed = {}
+    block_final = {}
+    for src, dst, start_src, start_dst, count in (
+            (0o5777777, 0o6777777, 0, 0, 6),
+            (0o11777777, 0o7777777, 2, 3, 5),
+            (0o15777777, 0o13777777, 0, 2, 6)):
+        for addr, words in ((src, (0o123456701234, 0o765432107654)),
+                            (dst, (0o654321076543, 0o234567012345))):
+            block_seed.update({addr-1:0o525252525252, addr:words[0],
+                               addr+1:words[1], addr+2:0o252525252525})
+            block_final.update({a:block_seed[a] for a in range(addr-1, addr+3)})
+        for i in range(count):
+            a, j = divmod(start_src+i, 4)
+            b, k = divmod(start_dst+i, 4)
+            value = (block_seed[src+a] >> (27-9*j)) & 0o777
+            shift = 27-9*k
+            block_final[dst+b] = ((block_final[dst+b] & ~(0o777 << shift))
+                                  | (value << shift))
     packed = (
         ('packed-union', ROOT/'tests/semantic/regression/gcc-pdp6-packed-union-width-v192.c', {}, {}),
         ('packed-crossing', ROOT/'tests/codegen/kl10/gcc-global-packed-crossing.c', extra, final),
+        ('packed-named', ROOT/'tests/semantic/regression/gcc-pdp6-packed-named-v187.c', {}, {}),
+        ('packed-convert', ROOT/'tests/semantic/regression/gcc-pdp6-packed-convert-v27.c', {}, {}),
+        ('packed-block-copy', ROOT/'tests/codegen/kl10/gcc-global-packed-block-copy.c', block_seed, block_final),
     )
     for name, src, seed, expected in packed:
         for abi in (71, 72):
