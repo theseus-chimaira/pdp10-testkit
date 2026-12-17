@@ -23,18 +23,26 @@ def main():
     tmp = Path(os.environ.get('TMPDIR') or Path.home() / 'tmp')
     tmp.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='gcc-pdp6-pattern-v8.', dir=tmp) as d:
-        for cpu in ('pdp6', 'base', 'ka10', 'ki10', 'ks10', 'kl10'):
+        profiles = [(cpu, None) for cpu in ('pdp6', 'base', 'ka10', 'ki10', 'ks10', 'kl10')]
+        profiles += [(cpu, tune) for cpu in ('base', 'pdp6', 'ka10')
+                     for tune in ('pdp6', 'ka10')]
+        for cpu, tune in profiles:
+            options = ['-march=' + cpu]
+            if tune:
+                options.append('-mtune=' + tune)
             for opt in ('O2', 'Os'):
-                work = Path(d) / (cpu + '-' + opt)
+                work = Path(d) / (cpu + '-' + (tune or 'default') + '-' + opt)
                 work.mkdir()
-                subprocess.run([str(gcc), '-march=' + cpu, '-' + opt, '-S', '-dc',
+                subprocess.run([str(gcc), *options, '-' + opt, '-S', '-dc',
                                 str(SRC), '-o', 'pattern-v8.s'], cwd=work,
                                check=True, timeout=30)
                 dumps = list(work.glob('*.combine'))
                 if len(dumps) != 1:
                     raise ValueError('missing or ambiguous combine dump')
                 events = EVENT.findall(dumps[0].read_text(encoding='ascii'))
-                if cpu != 'pdp6' or opt != 'O2':
+                active = (cpu in ('base', 'pdp6') and opt == 'O2'
+                          and (tune == 'pdp6' or (cpu == 'pdp6' and tune is None)))
+                if not active:
                     if events:
                         raise ValueError('Type 166 prices leaked into another profile')
                     continue

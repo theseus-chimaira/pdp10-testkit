@@ -113,6 +113,8 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--baseline',type=Path,help='optional unmodified v59 prefix for canonical controls')
     ap.add_argument('--selection-only',action='store_true')
+    ap.add_argument('--machine',choices=('pdp6','ka10'),default='pdp6',
+                    help='run the existing mixed-architecture ABI fixture on this CPU')
     args=ap.parse_args()
     prefix=Path(os.environ['PDP10_PREFIX']).resolve(); gcc=prefix/'bin/pdp10-dec-none-gcc'
     tmp=Path(os.environ.get('TMPDIR') or Path.home()/'tmp'); tmp.mkdir(parents=True,exist_ok=True)
@@ -170,21 +172,23 @@ def main():
         return 0
     caller=work/'caller-v71.c';callee=work/'callee-v71.c';caller.write_text(CALLER);callee.write_text(CALLEE)
     count=0
+    pairs = (('base','pdp6'),('pdp6','base')) if args.machine == 'pdp6' else (('base','ka10'),('ka10','base'),('ka10','ka10'))
+    backends = ('aap','simh') if args.machine == 'pdp6' else ('simh',)
     for bits in (71,72):
         abi='-mlong-long-%dbit'%bits
         for opt in ('O0','O1','O2','Os'):
-            for a,b in (('base','pdp6'),('pdp6','base')):
+            for a,b in pairs:
                 sub=work/('%d-%s-%s-%s'%(bits,opt,a,b));sub.mkdir()
                 for name,arch,source in (('caller',a,caller),('callee',b,callee)):
                     run([gcc,abi,'-march='+arch,'-'+opt,'-S',source,'-o',sub/(name+'.s')],env)
                 images=[]
-                for backend in ('aap','simh'):
+                for backend in backends:
                     out=sub/backend
-                    run([prefix/'bin/p10run','--machine','pdp6','--emulator',backend,'--mode','deposit','--exec-mode','step','--step-limit','100000','--timeout','40','--gcc-extra',abi,'--workdir',out,'--name','guest','--expect','__test_exit=0','--expect','fail_id=0',ROOT/'support/crt0-upstream-v1.s',sub/'caller.s',sub/'callee.s'],env,sub/(backend+'.log'))
+                    run([prefix/'bin/p10run','--machine',args.machine,'--emulator',backend,'--mode','deposit','--exec-mode','step','--step-limit','100000','--timeout','40','--gcc-extra',abi,'--workdir',out,'--name','guest','--expect','__test_exit=0','--expect','fail_id=0',ROOT/'support/crt0-upstream-v1.s',sub/'caller.s',sub/'callee.s'],env,sub/(backend+'.log'))
                     report=(out/'guest.report.txt').read_text();assert 'result=PASS' in report and ('termination=HALT' in report if backend=='aap' else 'HALT instruction, PC: 000000' in report)
                     images.append((out/'guest.dxr').read_bytes());count+=1
-                assert images[0]==images[1]
-    print('Mixed base/native DF ABI:',count,'guest configurations PASS',flush=True)
+                assert all(image == images[0] for image in images)
+    print('Mixed base/'+args.machine+' DF ABI:',count,'guest configurations PASS',flush=True)
     return 0
 
 
