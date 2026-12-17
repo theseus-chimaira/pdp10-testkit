@@ -1817,5 +1817,23 @@
       "Initial detached test used obsolete RTL insn number and misclassified base length; final existing runner resolves current code and reproduces both compilers.",
       "Other CPU controls are 318 exact, two pre-existing KL10 O0 ICEs on all three compilers; the ICE is unresolved and takes priority over further optimization."
     ]
+  },
+  "kl10_correctness_merge": {
+    "date": "2026-12-17",
+    "previous_candidate": "d130ba8e",
+    "merged_master": "42ed0acc",
+    "candidate": "15532948b0261c2f8cc8e62e974795f4f1c9c4b5",
+    "branch": "ka10-integration",
+    "cc1_sha256": "33d8ce9d65a5fb2b8a99b8ab265b91e486c990818d1cc5b1aa5575a48b6f9f95",
+    "source_paths_exact": 1904,
+    "ka10_assembly_profiles_byte_identical": 520,
+    "rtl_context_cases_passed": 336,
+    "kl10_guest_runs_passed": 96,
+    "kl10_artifacts_exact_vs_master": 144,
+    "evidence_root": "tmp/gcc-kl10-native.wD5l6Yzj",
+    "proof_sha256": "72ca4a487984015d9ee57a16dc1bc97677efdeaba8d9a068fcf5b73b9ec267a7",
+    "profile_manifest_sha256": "5b08d20b3ab793536006668fb5f8323cd7474c9f14dd8ce9ee584214e6584557",
+    "kl10_manifest_sha256": "a1a75cec93567f9146bd90b545b23813d7f76da4b97976076b5c5eb6e1d0aaf4",
+    "status": "published separate candidate branch, not deployed; timing and peak-stack qualification deferred"
   }
 }

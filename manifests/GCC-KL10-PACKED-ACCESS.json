@@ -704,5 +704,65 @@
       "KA10 optimization branch remains separate; no timing or stack acceptance.",
       "No runtime archives, emulator or OpenBSD changes."
     ]
+  },
+  "native_deployment": {
+    "date": "2026-12-17",
+    "revision": "42ed0acc",
+    "hosts": {
+      "alpine": {
+        "status": "installed",
+        "old_cc1_sha256": "a7d98f1233d79fd06234608b84151d92173a357eb799014a0923459c59d9ee76",
+        "installed_cc1_sha256": "2ea1e25a0c8cccd579b95ddee4b956471489e76c0d5bde876624ea11f2ee5d3f",
+        "canonical_target_files_exact": 81,
+        "live_runtime_files_unchanged": 81,
+        "backup_root": "/home/theseus/tmp/gcc-kl10-native.wD5l6Yzj/cc1-publication.b9fuY30k",
+        "publish_log_sha256": "771b3b348a7187b0c8d3668466b42ef078107127cb39c17c5c47849602258d96",
+        "kl10_guest_runs": 96,
+        "kl10_artifact_files_exact": 144,
+        "source_paths_exact": 1904,
+        "record_log_sha256": "3977d6367e93c0dabec3058abda571f512e074e21ebeb01d84cda5c8b127ac0c",
+        "record_replay": "Previously qualified exact candidate binary; post-install canonical replay."
+      },
+      "basilisk": {
+        "status": "installed",
+        "old_cc1_sha256": "3d9fb7ddb36afecda000cd6e882eed0f299c1f84dc12e370fce3af3096d7c5c4",
+        "installed_cc1_sha256": "31f2cfc5be472871af7d16c381804684e42bdb06aa5be785f42cc83ab6800c76",
+        "canonical_target_files_exact": 81,
+        "live_runtime_files_unchanged": 81,
+        "backup_root": "/home/theseus/tmp/gcc-make-qualification.R8cZ2Yd2/cc1-publication.tvuvTlhY",
+        "publish_log_sha256": "30444b41d511f5b3271684f5dc0a114652ceb25b130cf82ae7bda9eef0ba5e30",
+        "kl10_guest_runs": 96,
+        "kl10_artifact_files_exact": 144,
+        "source_paths_exact": 1904,
+        "private_runtime_files_exact": 58,
+        "build_log_sha256": "45b00deb55b36120474fa3b851f5ec330925bcbf3635069a0864b01dc6d5126a",
+        "record_log_sha256": "c54b5b63eb98c632721c014e59c22b2b88c544d98318542f3b07087fb1964be5",
+        "worker_root": "/home/theseus/tmp/gcc-make-qualification.R8cZ2Yd2"
+      },
+      "android": {
+        "status": "installed",
+        "old_cc1_sha256": "b08478d16e27ee9e355f1f45f8302710e6095156f940d3bf47548c8fadc0fec4",
+        "installed_cc1_sha256": "34dde06b53430443d62a04a6a5be99315a489f568919c4edd798f86aaeea2fb5",
+        "canonical_target_files_exact": 81,
+        "live_runtime_files_unchanged": 81,
+        "backup_root": "/data/data/com.termux/files/usr/tmp/gcc-make-qualification.0jgwGYjs/cc1-publication.BaSUN8m4",
+        "publish_log_sha256": "97834f5e5692ae519a0a945e918eee8fb242938bfcc7e02575046972286dd4d4",
+        "kl10_guest_runs": 96,
+        "kl10_artifact_files_exact": 144,
+        "source_paths_exact": 1904,
+        "private_runtime_files_exact": 58,
+        "build_log_sha256": "b4c3c79c161789fb65afd663e452ddab98ed0a3c908928d2bed4daad45c78e3a",
+        "record_log_sha256": "9c37f6d290e93ae8026753fb8f931d756a62d1ff6d65625680513d2ab873fc03",
+        "worker_root": "/data/data/com.termux/files/usr/tmp/gcc-make-qualification.0jgwGYjs"
+      }
+    },
+    "scope": "cc1 only; existing live runtimes retained",
+    "kl10_reference_files": 144,
+    "kl10_reference_manifest_sha256": "a1a75cec93567f9146bd90b545b23813d7f76da4b97976076b5c5eb6e1d0aaf4",
+    "evidence_root": "tmp/gcc-kl10-native.wD5l6Yzj",
+    "limitations": [
+      "First remote test package omitted the existing KLH10 helper; final exact package includes it and all tests pass.",
+      "No OpenBSD, runtime migration, KA10 timing or emulator changes."
+    ]
   }
 }
