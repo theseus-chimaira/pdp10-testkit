@@ -3837,5 +3837,95 @@
       "ABI representation changes only for extended continuous records. Rebuild mutually interacting extended objects that use this pointer ABI; no live runtime migration or installed compiler update.",
       "No emulator or timing changes."
     ]
+  },
+  "extended_partial_wide_fields": {
+    "date": "2026-12-17",
+    "baseline_master": "b336380f",
+    "master": "d3eca4815fe3eb7ea254a1a292e705ce6499c78f",
+    "previous_ka10": "79fd50f8",
+    "ka10_merged": "e9db5a9014057dfe2fa7e90f52801c2a6a5c447f",
+    "master_cc1_sha256": "96c4f403954221ef037a504861cf395771401cd6211c5c5b97c6ed8e8992bbc5",
+    "ka10_cc1_sha256": "9fb89797649bd9c6330620583445b41013b52536fde43a2abe61b6d8bd23ed6b",
+    "scope": "Reuse physical wide field slices for extended packed DI fields of 37..71 bits, constant/dynamic positions, word and continuous native9 origins, volatile storage and constructors. No new runtime or full 72-bit DI field admission.",
+    "source_paths_checked_per_compiler": 1904,
+    "control_profiles": 1104,
+    "assembly_exact": 1080,
+    "non_kl10_exact": 920,
+    "changed_profiles": 24,
+    "changed_profiles_passed": 24,
+    "changed_guest_runs_passed": 48,
+    "wide_grid_baseline_failed_profiles": 8,
+    "wide_grid_candidate_passed_profiles": 8,
+    "wide_grid_baseline_fail_id": 103,
+    "freestanding_archive_sha256": {
+      "71": "e4eeeeedde14fb68016c351e2992e2cd9c83ed7f7c12fcaf015f52da8e9a5c61",
+      "72": "00684272a7df68fa684532701bee8c81db142cd1d2b508be28bbf9c48941ac09"
+    },
+    "registered_guest_runs_per_compiler": 240,
+    "prior_registered_artifacts_exact": 336,
+    "combined_artifacts_exact": 360,
+    "canonical_target_files_exact": 81,
+    "combined_ka10_exact": 514,
+    "combined_ka10_unsupported_diagnostics_exact": 6,
+    "additional_fixture_profiles_passed": 36,
+    "additional_fixture_guest_runs_passed": 72,
+    "unpacked_o0_failures": [
+      {
+        "fixture": "gcc-wide-bitfield-words-v60b",
+        "abi": 71,
+        "opt": "O0",
+        "fail_id": 194,
+        "assembly_sha256": "08936e35f7914511c1124d79895324fa0ec296ebe5c2dd4518fa0d5475528d7a",
+        "baseline_and_candidate_exact": true
+      },
+      {
+        "fixture": "gcc-wide-bitfield-words-v60b",
+        "abi": 72,
+        "opt": "O0",
+        "fail_id": 162,
+        "assembly_sha256": "b9ff981c416aa28e7752859b862bea89f7f2db2fccb9ebe3eb9b2869701452ea",
+        "baseline_and_candidate_exact": true
+      },
+      {
+        "fixture": "gcc-wide-bitfield-watch-v1467",
+        "abi": 71,
+        "opt": "O0",
+        "fail_id": 194,
+        "assembly_sha256": "fc035b778c0550ce3ce7395c149c6b05285be19cce52ca1f12990ea7b3d2c2a3",
+        "baseline_and_candidate_exact": true
+      },
+      {
+        "fixture": "gcc-wide-bitfield-watch-v1467",
+        "abi": 72,
+        "opt": "O0",
+        "fail_id": 162,
+        "assembly_sha256": "2d0f0b488f68a89ce9239497fc560b36672388a1be9f5e744f2a705ff49800e8",
+        "baseline_and_candidate_exact": true
+      }
+    ],
+    "evidence_root": "tmp/gcc-kl10-wide-grid.evCZUsuB",
+    "evidence_sha256": {
+      "controls.json": "a14e0cc42d91cc6af6890058cb045995e01bcb2524849d95622900477030455f",
+      "ka10-replay.json": "3766de2c99c9e35ed44d8932dfa0f96a0f1faec7f39e98d7318479f62e34bda7",
+      "wide-grid.log": "6c457e69a845235254e26e194a97ab80bd42a06dba3e76b58a43903e8aff5a4b",
+      "candidate.log": "3540636620f1425a16197ad6d43ab3f38b28606cbd748655db673e3ae3011c6a",
+      "gcc-pdp6-packed-wide-field-v203.log": "85d8bf69d413d181cdeac69a469fcdb0de79628fb8715b73b7f2492e432a7746",
+      "gcc-pdp6-packed-wide-transactions-v203.log": "86e61dfb694e02835a65b668829d343911affc5c54c85918dbf56250ca3c3a0b",
+      "gcc-wide-bitfield-static-v60b.log": "cd57981c335cf35d8ae638ded380335dfeba57b277825669e0c9840b1c06f247",
+      "gcc-wide-bitfield-words-v60b.log": "a67a9d0d8657b41a08c01ae5b8cf37d975ab8d46877942ec3d84f523f3c5d390",
+      "gcc-wide-bitfield-watch-v1467.log": "e9f2383d7c9cebf1013abf6348e9be1899b36f62adb29b7296f34f8e274d4764",
+      "unpacked-o0-failures.json": "18a0144071551e6f29e0bc1c3a7bc37e5db93d12aacdc150ca183ee8198b5c79",
+      "registered.log": "d16c8123af7d6eecf450e952e2ca8eacfa8390e4ecee4d193ebd24b2321eb8a3",
+      "registered.sha256": "809c8ef8e5577832ee078f095da30fb00fe736ad8f191cf83bc67f33de058a11",
+      "combined-record.log": "aac9b2b05a04e6bf340079908edf35830a855fbb0e4f455ab7b36fecd9e730b8",
+      "combined-record.sha256": "809c8ef8e5577832ee078f095da30fb00fe736ad8f191cf83bc67f33de058a11",
+      "canonical.sha256": "f94d71085e5f0a74050c860b4a874c437aedcd525ba2badcf20ef064fb4d26b1"
+    },
+    "limitations": [
+      "Use existing ABI-selected freestanding libp10c archive for the wide-grid memcpy dependency; no substitute implementation. This is bounded guest qualification, not general extended libc acceptance.",
+      "Four old unpacked 52-bit field O0 failures reproduced with byte-identical assembly and same fail_id. Generic insertion builds a local pointer via HRRZ and loses the section; investigate separately before further optimization.",
+      "Parallel work changed a shared temporary path marker; verified fixed absolute evidence directory used for final results. No other workspace changed.",
+      "No emulator, timing, installed compiler or runtime changes."
+    ]
   }
 }
