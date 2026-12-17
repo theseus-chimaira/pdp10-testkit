@@ -5767,7 +5767,7 @@
         "installed_backend": "PASS"
       },
       "basilisk": {
-        "status": "qualified-not-installed",
+        "status": "installed",
         "source_identity_passed": true,
         "exact_aap_exports": 20,
         "simh_reference": "PASS",
@@ -5799,7 +5799,13 @@
         },
         "evidence_root": "/home/theseus/tmp/pdp6-deployment.Ba2bgDNl",
         "panel_smoke": "PASS",
-        "blocker": "root-owned /usr/local/share/daimos-tools/p10perf-reference; noninteractive sudo unavailable; no live changes"
+        "previous_blocker": "root-owned /usr/local/share/daimos-tools/p10perf-reference; noninteractive sudo unavailable; no live changes",
+        "installed_reference": "PASS",
+        "installed_backend": "PASS",
+        "installed_panel": "PASS",
+        "installation_privilege": "doas -n",
+        "reference_directory_owner_group_mode": "0:0 755 (unchanged)",
+        "publication_log_sha256": "0f9d57ddd4940a8bbab8f21a5b9817c5378f9f095c3adf4fe969521e1bfed973"
       },
       "android": {
         "status": "installed",
