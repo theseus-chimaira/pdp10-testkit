@@ -35,14 +35,8 @@ def main():
                                           "configure", "regen", "regen-all",
                                           "help"))
             continue
-        if name == "ts10":
-            # TS10 owns build and installation in its root Makefile.
-            assert not (repo / "build.sh").exists(), name
-            assert not (repo / "install-priv.sh").exists(), name
-            for target in ("build", "all", "install", "clean"):
-                subprocess.run(["make", "-n", "-C", str(repo), target],
-                               stdout=subprocess.DEVNULL, check=True)
-            print("PASS: TS10 Makefile entry points")
+        if name in ("klh10", "kx10", "ts10"):
+            check_makefile_targets(repo, ("build", "all", "install", "clean"))
             continue
         # Older standalone emulator builders still have inline helpers;
         # they require their own consolidation, not a fictitious file.
