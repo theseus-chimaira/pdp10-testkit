@@ -3565,5 +3565,66 @@
       "First candidate entered a local even-field RTL pattern at Os. Exclude local-only branch and replay all eight profiles successfully.",
       "Remaining eight packed-memory-home ICEs and packed double failure remain open, not accepted as passing controls. No runtime, emulator, timing or live publication changes."
     ]
+  },
+  "extended_packed_double_pair": {
+    "date": "2026-12-17",
+    "baseline_master": "6f693252",
+    "master": "0a86a26d2a9b75f00aaf8f50f36b680f2b3c8ac6",
+    "previous_ka10": "7a5d319d",
+    "ka10_merged": "21a476c56ad2357390433136f99ab26fdae43794",
+    "master_cc1_sha256": "96770042f08aec72a490f4fbe4e079bf852fd9ec1e6823c4b7a6c75a037c573a",
+    "ka10_cc1_sha256": "aec8da464b5a5a78dfd3e19cf0eda3abaeda2a2923a015d26756a5933384c9b0",
+    "source_paths_checked_per_compiler": 1904,
+    "scope": "Extended D-format pairs with proved word-addressed enclosing object, constant or dynamic byte displacement. Reuse physical pair transfer and residual-coordinate expansion. Exclude continuous record pointer roots and aligned word pairs. No SCmode/DI extension or pointer ABI change.",
+    "control_sources": 23,
+    "control_profiles": 1104,
+    "control_exact": 1048,
+    "non_kl10_exact": 920,
+    "control_changed": 48,
+    "changed_semantic_profiles_passed": 40,
+    "changed_semantic_guest_runs_passed": 80,
+    "changed_profiles_blocked_by_preexisting_link_error": 8,
+    "preexisting_ice_profiles": 8,
+    "canonical_target_files_exact": 81,
+    "registered_guest_runs_per_compiler": 144,
+    "prior_registered_artifacts_exact": 168,
+    "combined_artifacts_exact": 216,
+    "combined_ka10_exact": 514,
+    "combined_ka10_unsupported_diagnostics_exact": 6,
+    "registered_fixtures": [
+      "gcc-packed-double-words-v60d.c",
+      "gcc-pdp6-packed-pair-access-v198.c"
+    ],
+    "additional_passing_fixtures": [
+      "gcc-pdp6-packed-mixed-pair-v195.c",
+      "gcc-pdp6-packed-mixed-pair-words-v195.c",
+      "gcc-pdp6-packed-volatile-pair-v196.c"
+    ],
+    "remaining_failures": {
+      "packed-memory-home-v867": "Eight old ICEs at the same expand_expr abort (line 12263 now 12280); extended continuous record pointer ABI still missing.",
+      "packed-double-continuous-v60d": "Initial broad candidate fails all eight SIMH profiles; final candidate excludes continuous record root, reproduces old assembly in all eight profiles; not qualified.",
+      "packed-param-pair-v196": "Eight old and new link attempts fail with undefined xblt. Must repair instruction emission/assembly, then execute actual by-value guest tests."
+    },
+    "evidence_root": "tmp/gcc-kl10-packed-double.hKaZrP4z",
+    "evidence_sha256": {
+      "all-final-controls.json": "af0349804cb92e3bf1986aaa67f6d819c71dfee1f7d0562c48f2de9f59797c8c",
+      "preexisting-ice.json": "febc59ccf51e865f318afcaf4ad1f33831599cf2a04af47f858f8fc4385d071b",
+      "param-pair-baseline.json": "a828b8207707457e60e2436d16f215be268befbba271edad147ea20d77e97a7b",
+      "pair-complete.log": "e4d8037c32a4f2327008087593360a496b9cfa6f2db22a9db4d16ed5b4cab29d",
+      "focus-final.log": "622ee81a45a9a00359867949860abfc1a7b465d71e29f59bddd1728a76caac17",
+      "registered-final.log": "3af2adc5e1e0623ecdc469e1de1237fd0f1368cd3d132c9a2a7874f73ec0f733",
+      "registered-final.sha256": "91f499679ee9f22aa8bcc39eeb9c82bd30eda38d6865ba2c1a8ed1d1e9817d8d",
+      "combined-record.log": "1a89c6ccaed6f024de80b96951219f00b5f11d6df1bdbc95b3d188e87d94bf1d",
+      "combined-record.sha256": "91f499679ee9f22aa8bcc39eeb9c82bd30eda38d6865ba2c1a8ed1d1e9817d8d",
+      "combined-replay.json": "961d056b625a9120972e9026f93f3a9c8757a79c9935663b6be15455ae248c0f",
+      "canonical.sha256": "f94d71085e5f0a74050c860b4a874c437aedcd525ba2badcf20ef064fb4d26b1",
+      "gcc-pdp6-packed-mixed-pair-v195-focus.log": "24e6245fee626bfdca681116d3f9d8038da340fc85195cf0a0825df45753f5f3",
+      "gcc-pdp6-packed-mixed-pair-words-v195-focus.log": "e5872e28d020ab34cc3dde6573457b8393b91c9a1018b849d384ecd4ffee6b10",
+      "gcc-pdp6-packed-volatile-pair-v196-focus.log": "cd7cf3a3d80e71019d70834429aaf5df4f17966ca560c0b1bd7eb956a816acf5"
+    },
+    "limitations": [
+      "Initial fixed-offset candidate did not handle arbitrary dynamic byte positions. Final candidate reuses physical pair expansion; O0/O1 bitwise oracle initially hit the two million step limit, all profiles pass at ten million.",
+      "The eight parameter-pair link failures and eight continuous-record ICEs are not semantic passes. No runtime, emulator, timing or live publication changes."
+    ]
   }
 }

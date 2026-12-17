@@ -80,6 +80,8 @@ def main():
         ('packed-crossing', ROOT/'tests/codegen/kl10/gcc-global-packed-crossing.c', extra, final),
         ('packed-named', ROOT/'tests/semantic/regression/gcc-pdp6-packed-named-v187.c', {}, {}),
         ('packed-param-array', ROOT/'tests/semantic/regression/gcc-pdp6-packed-param-array-v189.c', {}, {}),
+        ('packed-double-words', ROOT/'tests/semantic/regression/gcc-packed-double-words-v60d.c', {}, {}),
+        ('packed-pair-access', ROOT/'tests/semantic/regression/gcc-pdp6-packed-pair-access-v198.c', {}, {}),
         ('packed-convert', ROOT/'tests/semantic/regression/gcc-pdp6-packed-convert-v27.c', {}, {}),
         ('packed-block-copy', ROOT/'tests/codegen/kl10/gcc-global-packed-block-copy.c', block_seed, block_final),
     )
@@ -98,7 +100,9 @@ def main():
                      '--integer-abi=%d'%abi,'-o',image,'-M',mp,startup,obj,archive])
                 syms={n:int(v,8) for n,v in (l.split() for l in mp.read_text().splitlines())}
                 probes=dict(expected);probes[syms['fail_id']]=0
-                m.execute(image,case,probes,syms['done'],steps=100000,extra_words=seed)
+                # The independent bitwise pair-layout oracle is intentionally slow.
+                steps=10000000 if name == 'packed-pair-access' else 100000
+                m.execute(image,case,probes,syms['done'],steps=steps,extra_words=seed)
     print('PASS native global record and pointer regressions',work,flush=True)
 
 
