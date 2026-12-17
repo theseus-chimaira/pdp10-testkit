@@ -2792,5 +2792,735 @@
       "Initial standard matrix selected zero no_test cells. Register only the twelve proven Base/PDP6/native KA10 cells in the existing matrix and rerun successfully. Other machines/families remain unqualified for this fixture.",
       "No live publication; installed compilers unchanged. No runtime, emulator, timing or peak-stack changes."
     ]
+  },
+  "frame_address_rematerialization": {
+    "date": "2026-12-17",
+    "baseline": "c814613e",
+    "candidate": "b0919093b28b016a545dfcab43ad65b7d7e1cdc2",
+    "baseline_cc1_sha256": "cd8d27245da847e1fa970ccd0972da84c92a5fb33d6966e71aaf75dcab2721f5",
+    "candidate_cc1_sha256": "43dbfe6bbd09961504a68bb318a58f0e67383d9bf799af3ffe769da8ad3779f6",
+    "source_paths_checked": 1904,
+    "scope": "KA10 Os only. Existing UNSPEC_ADDRESS shape predicate; separate reload admission hook requires one set and at most three references including definition. No change to subsequent elimination or PDP6 policy.",
+    "rejected_expiry": {
+      "cc1_sha256": "6949620bdb350b536b6b5d4055fa0a2256429c082a900cb42debcae1db37e6f1",
+      "profiles": 502,
+      "changed": 4,
+      "exact": 492,
+      "unsupported": 6,
+      "text_delta_sum": 30,
+      "synthetic_checks_passed": 19476,
+      "reason": "All four changed profiles grew. Repeated reconstruction did not remove the saved registers in inspected companion.",
+      "evidence_root": "tmp/gcc-ka10-expire.iOCYE6I8",
+      "corpus_sha256": "95954339215e11acefd8e707936a381ea2da80ff0e5259eb40a0a6ff738f2162",
+      "wrap_sha256": "76377839c6ca1d4c093909bade61bcd9850ad429b775080313b94dcc59a65dea"
+    },
+    "rejected_unrestricted_remat": {
+      "cc1_sha256": "a1562118d954e304839ab9f1ae7dbe319dee571b96f24692df5a78ae5644c589",
+      "profiles": 520,
+      "changed": 42,
+      "exact": 472,
+      "unsupported": 6,
+      "text_delta_sum": -106,
+      "growth_profiles": 4,
+      "reason": "Repeated MOVEI for frequently reused address; inspection of lreg dump motivated bounded reference count.",
+      "evidence_root": "tmp/gcc-ka10-frame-remat.dBtV42Qj",
+      "corpus_sha256": "9af23734b6b0ba41af45e62427ca350ab118cb950abe3f7d8b76a067a4ed61ca",
+      "extra_sha256": "99353909aa2936a27163e05806d7067ac52123551ff968ef0ed5c7275bc86b61"
+    },
+    "sources": 260,
+    "profiles": 520,
+    "exact_assembly": 484,
+    "unsupported_diagnostics_exact": 6,
+    "changed_profiles": 30,
+    "smaller_profiles": 20,
+    "equal_size_changed_profiles": 10,
+    "linked_resident_delta_sum": -124,
+    "data_bss_unchanged": true,
+    "guest_runs_passed": 60,
+    "other_cpu_and_opt_controls": 690,
+    "other_controls_exact": 680,
+    "preexisting_kl10_ice_profiles": 10,
+    "preexisting_kl10_ice_sources": [
+      "gcc-pdp6-packed-memory-home-v867.c (8 profiles, expand_expr:12242)",
+      "gcc-pdp6-packed-param-array-v189.c (2 O0 profiles, pdp10_expand_packed_word_store_at:16824)"
+    ],
+    "preexisting_ice_exact_on_master": "6f388a23",
+    "extra_phase_h_sources": 9,
+    "phase_h_extra_source_hashes_verified": true,
+    "guest_evidence": [
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-native-narrow-index-v61a.c",
+        "abi": 71,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-frame-remat-limited.Y01OrPnN/corpus-qualified/gcc-native-narrow-index-v61a-71-Os",
+        "status": "changed",
+        "old_bytes": 22824,
+        "new_bytes": 22824,
+        "delta": 0,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            1646,
+            534
+          ],
+          [
+            1646,
+            534
+          ]
+        ],
+        "linked_delta": 0
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-native-narrow-index-v61a.c",
+        "abi": 72,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-frame-remat-limited.Y01OrPnN/corpus-qualified/gcc-native-narrow-index-v61a-72-Os",
+        "status": "changed",
+        "old_bytes": 22824,
+        "new_bytes": 22824,
+        "delta": 0,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            1646,
+            534
+          ],
+          [
+            1646,
+            534
+          ]
+        ],
+        "linked_delta": 0
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-packed-double-words-v60d.c",
+        "abi": 71,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-frame-remat-limited.Y01OrPnN/corpus-qualified/gcc-packed-double-words-v60d-71-Os",
+        "status": "changed",
+        "old_bytes": 4328,
+        "new_bytes": 4312,
+        "delta": -2,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            345,
+            529
+          ],
+          [
+            343,
+            529
+          ]
+        ],
+        "linked_delta": -2
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-packed-double-words-v60d.c",
+        "abi": 72,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-frame-remat-limited.Y01OrPnN/corpus-qualified/gcc-packed-double-words-v60d-72-Os",
+        "status": "changed",
+        "old_bytes": 4328,
+        "new_bytes": 4312,
+        "delta": -2,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            345,
+            529
+          ],
+          [
+            343,
+            529
+          ]
+        ],
+        "linked_delta": -2
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-frame-native9-v1675.c",
+        "abi": 71,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-frame-remat-limited.Y01OrPnN/corpus-qualified/gcc-pdp6-frame-native9-v1675-71-Os",
+        "status": "changed",
+        "old_bytes": 4936,
+        "new_bytes": 4896,
+        "delta": -5,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            392,
+            515
+          ],
+          [
+            387,
+            515
+          ]
+        ],
+        "linked_delta": -5
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-frame-native9-v1675.c",
+        "abi": 72,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-frame-remat-limited.Y01OrPnN/corpus-qualified/gcc-pdp6-frame-native9-v1675-72-Os",
+        "status": "changed",
+        "old_bytes": 4936,
+        "new_bytes": 4896,
+        "delta": -5,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            392,
+            515
+          ],
+          [
+            387,
+            515
+          ]
+        ],
+        "linked_delta": -5
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-frame-native9-v1701.c",
+        "abi": 71,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-frame-remat-limited.Y01OrPnN/corpus-qualified/gcc-pdp6-frame-native9-v1701-71-Os",
+        "status": "changed",
+        "old_bytes": 5560,
+        "new_bytes": 5488,
+        "delta": -9,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            452,
+            515
+          ],
+          [
+            443,
+            515
+          ]
+        ],
+        "linked_delta": -9
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-frame-native9-v1701.c",
+        "abi": 72,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-frame-remat-limited.Y01OrPnN/corpus-qualified/gcc-pdp6-frame-native9-v1701-72-Os",
+        "status": "changed",
+        "old_bytes": 5560,
+        "new_bytes": 5488,
+        "delta": -9,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            452,
+            515
+          ],
+          [
+            443,
+            515
+          ]
+        ],
+        "linked_delta": -9
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-frame-native9-v1708.c",
+        "abi": 71,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-frame-remat-limited.Y01OrPnN/corpus-qualified/gcc-pdp6-frame-native9-v1708-71-Os",
+        "status": "changed",
+        "old_bytes": 6032,
+        "new_bytes": 5992,
+        "delta": -5,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            478,
+            516
+          ],
+          [
+            473,
+            516
+          ]
+        ],
+        "linked_delta": -5
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-frame-native9-v1708.c",
+        "abi": 72,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-frame-remat-limited.Y01OrPnN/corpus-qualified/gcc-pdp6-frame-native9-v1708-72-Os",
+        "status": "changed",
+        "old_bytes": 6032,
+        "new_bytes": 5992,
+        "delta": -5,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            478,
+            516
+          ],
+          [
+            473,
+            516
+          ]
+        ],
+        "linked_delta": -5
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-frame-native9-v1769.c",
+        "abi": 71,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-frame-remat-limited.Y01OrPnN/corpus-qualified/gcc-pdp6-frame-native9-v1769-71-Os",
+        "status": "changed",
+        "old_bytes": 6032,
+        "new_bytes": 5992,
+        "delta": -5,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            478,
+            516
+          ],
+          [
+            473,
+            516
+          ]
+        ],
+        "linked_delta": -5
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-frame-native9-v1769.c",
+        "abi": 72,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-frame-remat-limited.Y01OrPnN/corpus-qualified/gcc-pdp6-frame-native9-v1769-72-Os",
+        "status": "changed",
+        "old_bytes": 6032,
+        "new_bytes": 5992,
+        "delta": -5,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            478,
+            516
+          ],
+          [
+            473,
+            516
+          ]
+        ],
+        "linked_delta": -5
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-frame-native9-v1820.c",
+        "abi": 71,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-frame-remat-limited.Y01OrPnN/corpus-qualified/gcc-pdp6-frame-native9-v1820-71-Os",
+        "status": "changed",
+        "old_bytes": 6032,
+        "new_bytes": 5992,
+        "delta": -5,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            478,
+            516
+          ],
+          [
+            473,
+            516
+          ]
+        ],
+        "linked_delta": -5
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-frame-native9-v1820.c",
+        "abi": 72,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-frame-remat-limited.Y01OrPnN/corpus-qualified/gcc-pdp6-frame-native9-v1820-72-Os",
+        "status": "changed",
+        "old_bytes": 6032,
+        "new_bytes": 5992,
+        "delta": -5,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            478,
+            516
+          ],
+          [
+            473,
+            516
+          ]
+        ],
+        "linked_delta": -5
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-packed-memory-home-v867.c",
+        "abi": 71,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-frame-remat-limited.Y01OrPnN/corpus-qualified/gcc-pdp6-packed-memory-home-v867-71-Os",
+        "status": "changed",
+        "old_bytes": 30296,
+        "new_bytes": 30296,
+        "delta": 0,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            2765,
+            516
+          ],
+          [
+            2765,
+            516
+          ]
+        ],
+        "linked_delta": 0
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-packed-memory-home-v867.c",
+        "abi": 72,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-frame-remat-limited.Y01OrPnN/corpus-qualified/gcc-pdp6-packed-memory-home-v867-72-Os",
+        "status": "changed",
+        "old_bytes": 30296,
+        "new_bytes": 30296,
+        "delta": 0,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            2765,
+            516
+          ],
+          [
+            2765,
+            516
+          ]
+        ],
+        "linked_delta": 0
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-packed-param-array-v189.c",
+        "abi": 71,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-frame-remat-limited.Y01OrPnN/corpus-qualified/gcc-pdp6-packed-param-array-v189-71-Os",
+        "status": "changed",
+        "old_bytes": 8688,
+        "new_bytes": 8680,
+        "delta": -1,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            772,
+            516
+          ],
+          [
+            771,
+            516
+          ]
+        ],
+        "linked_delta": -1
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-packed-param-array-v189.c",
+        "abi": 72,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-frame-remat-limited.Y01OrPnN/corpus-qualified/gcc-pdp6-packed-param-array-v189-72-Os",
+        "status": "changed",
+        "old_bytes": 8688,
+        "new_bytes": 8680,
+        "delta": -1,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            772,
+            516
+          ],
+          [
+            771,
+            516
+          ]
+        ],
+        "linked_delta": -1
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-packed-wide-grid-v203.c",
+        "abi": 71,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-frame-remat-limited.Y01OrPnN/corpus-qualified/gcc-pdp6-packed-wide-grid-v203-71-Os",
+        "status": "changed",
+        "old_bytes": 140976,
+        "new_bytes": 140784,
+        "delta": -24,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            10613,
+            635
+          ],
+          [
+            10589,
+            635
+          ]
+        ],
+        "linked_delta": -24
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-packed-wide-grid-v203.c",
+        "abi": 72,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-frame-remat-limited.Y01OrPnN/corpus-qualified/gcc-pdp6-packed-wide-grid-v203-72-Os",
+        "status": "changed",
+        "old_bytes": 138960,
+        "new_bytes": 138768,
+        "delta": -24,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            10359,
+            635
+          ],
+          [
+            10335,
+            635
+          ]
+        ],
+        "linked_delta": -24
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-volatile-halfword-v899.c",
+        "abi": 71,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-frame-remat-limited.Y01OrPnN/corpus-qualified/gcc-pdp6-volatile-halfword-v899-71-Os",
+        "status": "changed",
+        "old_bytes": 4888,
+        "new_bytes": 4888,
+        "delta": 0,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            374,
+            524
+          ],
+          [
+            374,
+            524
+          ]
+        ],
+        "linked_delta": 0
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-volatile-halfword-v899.c",
+        "abi": 72,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-frame-remat-limited.Y01OrPnN/corpus-qualified/gcc-pdp6-volatile-halfword-v899-72-Os",
+        "status": "changed",
+        "old_bytes": 4888,
+        "new_bytes": 4888,
+        "delta": 0,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            374,
+            524
+          ],
+          [
+            374,
+            524
+          ]
+        ],
+        "linked_delta": 0
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/pdp10-vaend-pointer-sideeffect-v1.c",
+        "abi": 71,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-frame-remat-limited.Y01OrPnN/corpus-qualified/pdp10-vaend-pointer-sideeffect-v1-71-Os",
+        "status": "changed",
+        "old_bytes": 3336,
+        "new_bytes": 3336,
+        "delta": 0,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            218,
+            515
+          ],
+          [
+            218,
+            515
+          ]
+        ],
+        "linked_delta": 0
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/pdp10-vaend-pointer-sideeffect-v1.c",
+        "abi": 72,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-frame-remat-limited.Y01OrPnN/corpus-qualified/pdp10-vaend-pointer-sideeffect-v1-72-Os",
+        "status": "changed",
+        "old_bytes": 3336,
+        "new_bytes": 3336,
+        "delta": 0,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            218,
+            515
+          ],
+          [
+            218,
+            515
+          ]
+        ],
+        "linked_delta": 0
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/runtime/runtime-builtin-memcpy-string-1byte.c",
+        "abi": 71,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-frame-remat-limited.Y01OrPnN/corpus-qualified/runtime-builtin-memcpy-string-1byte-71-Os",
+        "status": "changed",
+        "old_bytes": 1720,
+        "new_bytes": 1696,
+        "delta": -3,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            97,
+            516
+          ],
+          [
+            94,
+            516
+          ]
+        ],
+        "linked_delta": -3
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/runtime/runtime-builtin-memcpy-string-1byte.c",
+        "abi": 72,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-frame-remat-limited.Y01OrPnN/corpus-qualified/runtime-builtin-memcpy-string-1byte-72-Os",
+        "status": "changed",
+        "old_bytes": 1720,
+        "new_bytes": 1696,
+        "delta": -3,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            97,
+            516
+          ],
+          [
+            94,
+            516
+          ]
+        ],
+        "linked_delta": -3
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/runtime/runtime-memcpy-string-1byte.c",
+        "abi": 71,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-frame-remat-limited.Y01OrPnN/corpus-qualified/runtime-memcpy-string-1byte-71-Os",
+        "status": "changed",
+        "old_bytes": 1720,
+        "new_bytes": 1696,
+        "delta": -3,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            97,
+            516
+          ],
+          [
+            94,
+            516
+          ]
+        ],
+        "linked_delta": -3
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/runtime/runtime-memcpy-string-1byte.c",
+        "abi": 72,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-frame-remat-limited.Y01OrPnN/corpus-qualified/runtime-memcpy-string-1byte-72-Os",
+        "status": "changed",
+        "old_bytes": 1720,
+        "new_bytes": 1696,
+        "delta": -3,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            97,
+            516
+          ],
+          [
+            94,
+            516
+          ]
+        ],
+        "linked_delta": -3
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-frame-slots-v176a.c",
+        "abi": 71,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-frame-remat-limited.Y01OrPnN/phase-h-extra/gcc-pdp6-frame-slots-v176a-71-Os",
+        "status": "changed",
+        "old_bytes": 11448,
+        "new_bytes": 11448,
+        "delta": 0,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            874,
+            516
+          ],
+          [
+            874,
+            516
+          ]
+        ],
+        "linked_delta": 0
+      },
+      {
+        "source": "/home/theseus/git/pdp10-testkit/tests/semantic/regression/gcc-pdp6-frame-slots-v176a.c",
+        "abi": 72,
+        "opt": "Os",
+        "dir": "/home/theseus/tmp/gcc-ka10-frame-remat-limited.Y01OrPnN/phase-h-extra/gcc-pdp6-frame-slots-v176a-72-Os",
+        "status": "changed",
+        "old_bytes": 11448,
+        "new_bytes": 11448,
+        "delta": 0,
+        "guest": "PASS both compilers",
+        "linked_words": [
+          [
+            874,
+            516
+          ],
+          [
+            874,
+            516
+          ]
+        ],
+        "linked_delta": 0
+      }
+    ],
+    "evidence_root": "tmp/gcc-ka10-frame-remat-limited.Y01OrPnN",
+    "evidence_sha256": {
+      "corpus-qualified.json": "7bb57406172783fd9291227dc3943d56111dc7cb7375913739e1dbe7aff2a294",
+      "phase-h-extra.json": "cc5f303f32da30def854796fb7d01231147da8bbacf0c95e083413ee977ccf3c",
+      "guest-results.json": "5fb9dd283ab7f44f6b4cada11b1370a99fc17f2f7c80d8f8d54570628646cc68",
+      "controls.json": "acca14c4c19da1c059cd772ca0dbcaec4e664103f934353bc1b587b3161e19f7",
+      "preexisting-ice-partial.json": "7274a83853068ac26ef7b585bba6fc76e84eb330d639f8ba6ae68cfbbc97ba34"
+    },
+    "limitations": [
+      "124 resident words summed across distinct profiles, not one image. Peak stack and timing not qualified.",
+      "Pre-existing KL10 failures are not passes; fix before further optimization. No emulator, runtime, installation, or master changes.",
+      "The rejected broad rematerialization and expiry candidates have not been fully semantically qualified; the accepted limited candidate passes all changed guest profiles."
+    ]
   }
 }
