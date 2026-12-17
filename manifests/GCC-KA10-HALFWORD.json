@@ -2630,5 +2630,167 @@
       "Two KCC-oriented profiles are not qualified for GCC and return the same wrong result before/after. Six other KCC-specific inputs fail identically on both compilers.",
       "No timing, peak stack qualification or live installation. No CSE expiry change. Alpine live compiler remains 42ed0acc; use qualified private compiler pair."
     ]
+  },
+  "packed_tag_qualification": {
+    "date": "2026-12-17",
+    "baseline_master": "805cbb5a",
+    "master": "6f388a23902cbf040c393c90676d46545015262e",
+    "previous_ka10": "b9b7900d",
+    "ka10_merged": "c814613e76dce4e29f17dcf6a7b024350a726657",
+    "master_cc1_sha256": "a970984434d78053af29eacef41441a826cba42806a87208ae4e4d5eb21f520d",
+    "ka10_cc1_sha256": "cd8d27245da847e1fa970ccd0972da84c92a5fb33d6966e71aaf75dcab2721f5",
+    "source_paths_checked_per_compiler": 1904,
+    "root_cause": "finish_struct did not propagate TYPE_PACKED to existing qualified variants of an incomplete aggregate. Layout and pointer representation consequently disagreed. Copy TYPE_PACKED in the existing variant completion loop.",
+    "source": "tests/semantic/regression/kcc-packed-tag-layout-v61j.c",
+    "fixture_sha256": "3365b29ecbd807928ac698a38a023dac2b9fa1c30bccfd29a345e7b41df76eab",
+    "focus_profiles": 24,
+    "master_guest_runs_passed": 40,
+    "ka10_combined_guest_runs_passed": 8,
+    "original_array_storage_words": [
+      4,
+      3
+    ],
+    "canonical_target_files_exact": 81,
+    "regular_matrix_cells_passed": 12,
+    "regular_matrix_cells_registered": 12,
+    "combined_corpus_profiles": 2008,
+    "combined_corpus_assembly_exact": 1976,
+    "combined_corpus_changed_expected": 8,
+    "combined_corpus_unsupported_diagnostics_exact": 24,
+    "combined_corpus_reference": "Previous b9b7900d Os assembly from residual CSE run; 796fe80a O0/O1/O2 (CSE changes restricted to Os). Initial runner used pre-CSE comparison for all levels; final analysis uses retained correct Os reference.",
+    "previous_qualified_cse_profiles_exact": 16,
+    "kl10_guest_runs": 96,
+    "kl10_artifacts_exact": 144,
+    "fixed_fixture_combined_vs_corrected_master": [
+      {
+        "profile": "71-O0",
+        "linked_words": [
+          [
+            225,
+            517
+          ],
+          [
+            225,
+            517
+          ]
+        ],
+        "delta": 0
+      },
+      {
+        "profile": "71-O1",
+        "linked_words": [
+          [
+            158,
+            517
+          ],
+          [
+            158,
+            517
+          ]
+        ],
+        "delta": 0
+      },
+      {
+        "profile": "71-O2",
+        "linked_words": [
+          [
+            157,
+            517
+          ],
+          [
+            157,
+            517
+          ]
+        ],
+        "delta": 0
+      },
+      {
+        "profile": "71-Os",
+        "linked_words": [
+          [
+            157,
+            517
+          ],
+          [
+            155,
+            517
+          ]
+        ],
+        "delta": -2
+      },
+      {
+        "profile": "72-O0",
+        "linked_words": [
+          [
+            225,
+            517
+          ],
+          [
+            225,
+            517
+          ]
+        ],
+        "delta": 0
+      },
+      {
+        "profile": "72-O1",
+        "linked_words": [
+          [
+            158,
+            517
+          ],
+          [
+            158,
+            517
+          ]
+        ],
+        "delta": 0
+      },
+      {
+        "profile": "72-O2",
+        "linked_words": [
+          [
+            157,
+            517
+          ],
+          [
+            157,
+            517
+          ]
+        ],
+        "delta": 0
+      },
+      {
+        "profile": "72-Os",
+        "linked_words": [
+          [
+            157,
+            517
+          ],
+          [
+            155,
+            517
+          ]
+        ],
+        "delta": -2
+      }
+    ],
+    "fixed_fixture_combined_vs_corrected_master_delta_sum": -4,
+    "evidence_root": "tmp/gcc-packed-tag.86WBQjw0",
+    "evidence_sha256": {
+      "focus.json": "1f40528cf3503d176f9c6cf42d791924466e30c864655a6fa1c7875e21609216",
+      "combined-focus.json": "1edb33652a24172835e70acd5dee26af6d14fe7458ddd167a8388c3676ea55cd",
+      "combined-comparison.json": "b86df979ec70cc67fce60196611f5c2c373ff30f9a652b7206c38b00b7959765",
+      "qualified-replay.json": "3f13870a90b86767c32897c7853621fa837c2fdc1c82eebe40abe5883e8639dd",
+      "canonical.sha256": "f94d71085e5f0a74050c860b4a874c437aedcd525ba2badcf20ef064fb4d26b1",
+      "kl10.sha256": "a1a75cec93567f9146bd90b545b23813d7f76da4b97976076b5c5eb6e1d0aaf4",
+      "kl10-record.log": "72695e0e8bccf058fb1c923b49e2f8d429ec217eeee8f9776b45e31649939572",
+      "standard-matrix-final.log": "5174d493c9f28435d17b9b07312b2de5e1dac5caccff85d60e7d55dded883320"
+    },
+    "limitations": [
+      "The new four-word aggregate saving compares the complete KA10 branch against corrected master, not the CSE change in isolation; do not add the formerly excluded 20 words to qualified CSE savings.",
+      "Initial standard matrix selected zero no_test cells. Register only the twelve proven Base/PDP6/native KA10 cells in the existing matrix and rerun successfully. Other machines/families remain unqualified for this fixture.",
+      "No live publication; installed compilers unchanged. No runtime, emulator, timing or peak-stack changes."
+    ]
   }
 }
