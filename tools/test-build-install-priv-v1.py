@@ -12,10 +12,29 @@ REPOS = ("DAIMOS", "daimos-testkit", "daimos-tools", "das", "kcc",
          "pdp10-js", "pdp10-testkit", "pdp6", "sims", "ts10")
 
 
+def check_makefile_targets(repo, targets):
+    """Query the GNU make database without executing build recipes."""
+    assert not (repo / "build.sh").exists(), repo.name
+    assert not (repo / "install-priv.sh").exists(), repo.name
+    make = "gmake" if os.uname().sysname == "OpenBSD" else "make"
+    result = subprocess.run([make, "-qp", "-C", str(repo), "install"],
+                            stdout=subprocess.PIPE, text=True)
+    assert result.returncode in (0, 1), repo.name
+    for target in targets:
+        assert any(line.startswith(target + ":")
+                   for line in result.stdout.splitlines()), (repo.name, target)
+    print("PASS: Makefile entry points:", repo.name)
+
+
 def main():
     helper = ROOT / "daimos-tools/install-priv.sh"
     for name in REPOS:
         repo = ROOT / name
+        if name == "pdp10-gcc":
+            check_makefile_targets(repo, ("build", "all", "install",
+                                          "configure", "regen", "regen-all",
+                                          "help"))
+            continue
         if name == "ts10":
             # TS10 owns build and installation in its root Makefile.
             assert not (repo / "build.sh").exists(), name
@@ -25,10 +44,9 @@ def main():
                                stdout=subprocess.DEVNULL, check=True)
             print("PASS: TS10 Makefile entry points")
             continue
-        # GCC retains its source name until the concurrent compiler work is
-        # complete. Older standalone emulator builders still have inline
-        # helpers; they require their own consolidation, not a fictitious file.
-        copy = repo / ("install-priv-v1.sh" if name == "pdp10-gcc" else helper.name)
+        # Older standalone emulator builders still have inline helpers;
+        # they require their own consolidation, not a fictitious file.
+        copy = repo / helper.name
         if name not in ("pcjs", "pdp6", "sims"):
             assert copy.read_bytes() == helper.read_bytes(), name
         else:
