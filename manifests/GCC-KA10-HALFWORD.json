@@ -3775,5 +3775,67 @@
       "Global frame oracle copies are private evidence, not newly registered historical fixtures. Existing packed-param-pair registered in record runner.",
       "Continuous aggregate pointer ABI and eight packed-memory-home ICEs still open. No runtime, emulator, timing or live installation changes."
     ]
+  },
+  "extended_continuous_record_abi": {
+    "date": "2026-12-17",
+    "baseline_master": "e9b99f16",
+    "master": "b336380f643257fc6c611cb2088dad5d99acc422",
+    "previous_ka10": "3eed54d3",
+    "ka10_merged": "79fd50f87d4ab75d5668fce5e55f0cd8200b4188",
+    "master_cc1_sha256": "592ae960b5494b8e46617ebf2df039be9416a02254a366f31a2c1a0565936e80",
+    "ka10_cc1_sha256": "c366de062d5bcb5f3f4fb36dcc724e35499f1b3dba584242b815b276e43d365c",
+    "scope": "Continuous packed record pointers use native nine-bit global byte pointers; named storage and parameter memory homes retain word origin. Share physical scalar/pair slicing and preserve full 30-bit address and residual slot. Register aggregate return uses existing justification, no scratch record allocation.",
+    "source_paths_checked_per_compiler": 1904,
+    "control_profiles": 1104,
+    "assembly_exact": 1072,
+    "non_kl10_exact": 920,
+    "fixed_ice_profiles": 8,
+    "changed_kl10_profiles": 24,
+    "previous_private_kl10_replay_exact": 184,
+    "combined_ka10_exact": 514,
+    "combined_ka10_unsupported_diagnostics_exact": 6,
+    "registered_guest_runs_per_compiler": 224,
+    "prior_registered_artifacts_exact": 240,
+    "combined_artifacts_exact": 336,
+    "canonical_target_files_exact": 81,
+    "new_record_return_profiles_passed": 8,
+    "new_record_return_guest_runs": 16,
+    "registered_fixtures": [
+      "gcc-pdp6-packed-memory-home-v867.c",
+      "gcc-packed-double-continuous-v60d.c",
+      "gcc-packed-pointer-continuous-v60c.c",
+      "gcc-global-continuous-record.c"
+    ],
+    "return_cases": [
+      "all four byte slots",
+      "direct assignment",
+      "indirect record return",
+      "array element return",
+      "nested field return",
+      "by-value argument return",
+      "postincrement evaluated once"
+    ],
+    "evidence_root": "tmp/gcc-kl10-continuous.dlAl03G5",
+    "evidence_sha256": {
+      "return-controls.json": "2fdf08ad6cfe112dd43b4c8c98f73f0d323210835231d7b195bed891fecabaac",
+      "return-ka10.json": "3766de2c99c9e35ed44d8932dfa0f96a0f1faec7f39e98d7318479f62e34bda7",
+      "copy-return.log": "5d42a214d1795bb942f1f1643ccbdf6c7c74e256b59b51ce5c007d78f6ee10b2",
+      "copy-full.log": "7ac04a639753424637118273b21da001317e640f5ae5a22ebb9d0a0816276d34",
+      "copy-home.log": "14d67397525728100240b37ad02c505a462082a0dd2b8d7d0ada36bd6c7bfe9c",
+      "copy-home.json": "e6471a57aaed434ca129b30a1966ca2ec5d9bdb16c0bac6803316cb80e7337bc",
+      "return.log": "afc89e6e7671c7378bed8987e86cd56e49156dbbde2566244a8ea1d20842576f",
+      "registered-return.log": "79bd3b9bcf485c6befa4ffcd4e8c468b922b3cf27ae6e8dda7027f44ef46bc4d",
+      "registered-return.sha256": "976e6ec6e2082a29e64b12e28f23d07aee779a1e7e1d31229490048a7908b215",
+      "combined-return-record.log": "fed47063efe8492cd650ff23555882b2f9bbef945698751548eb7e2fd2f3708a",
+      "combined-return-record.sha256": "976e6ec6e2082a29e64b12e28f23d07aee779a1e7e1d31229490048a7908b215",
+      "return-canonical.sha256": "f94d71085e5f0a74050c860b4a874c437aedcd525ba2badcf20ef064fb4d26b1",
+      "wide-grid-baseline.json": "593ae08f610731eafbf471c447fd85f0d1117f81ff38692112e776506c24096f"
+    },
+    "limitations": [
+      "Initial indirect-return candidate passed simple copy, but optimized by-value returns failed in expanded witness. Distinguish named memory homes from byte-addressed indirect/subobject lvalues; final candidate passes all expanded profiles.",
+      "Eight wide-grid KL10 profiles remain unqualified: old and previous private candidate minimal-link attempts lacked memcpy. Final assembly is identical to that private candidate. No claim of semantic pass.",
+      "ABI representation changes only for extended continuous records. Rebuild mutually interacting extended objects that use this pointer ABI; no live runtime migration or installed compiler update.",
+      "No emulator or timing changes."
+    ]
   }
 }
