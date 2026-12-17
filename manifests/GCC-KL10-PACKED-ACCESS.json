@@ -1,0 +1,261 @@
+{
+  "date": "2026-12-17",
+  "baseline": "c118d416",
+  "candidate": "5cf51fb38d227cee894adc2e4722981514380106",
+  "branch": "kl10-packed-access",
+  "status": "scoped ICE and literal repair; separate by-value packed record defect open; no merge or deployment",
+  "baseline_cc1_sha256": "a7d98f1233d79fd06234608b84151d92173a357eb799014a0923459c59d9ee76",
+  "candidate_cc1_sha256": "7335becf7e61979fe84f5dd34fe7ccb61ed3e40f093964689cb2cadfa7b250be",
+  "literal_only_cc1_sha256": "b224e5287c686ddca0a1b13c550fabc0832a6a10b3c8fa3556d5ea7648da08bc",
+  "source_sha256": {
+    "gcc/expr.c": "14ca505ccfd1bc87fa867963380f04ef05faeaf2c4a0355e5e720685cc7bb343",
+    "gcc/config/pdp10/pdp10.c": "00e7da919daf3c3ea664a63a9e33bfb3f6d73441c0c983ff6a9edb42a718a06a"
+  },
+  "testkit_source_sha256": {
+    "tools/test-gcc-global-record-v56p.py": "3046138fe4132fb509571850836bfa09faa8a402c286d39dea562767c87fc08c",
+    "tests/codegen/kl10/gcc-global-packed-crossing.c": "e1858766b9cbaae00a46af359b741a40a5fde5188edb14aa1a7293a299d04b32",
+    "tests/semantic/regression/gcc-pdp6-packed-union-width-v192.c": "596369abe2d095b3f18656135dc93a104c13ac4df9fb0004ff9b8102790e5c25"
+  },
+  "root_cause": "Extended mode excluded proven word-addressed packed scalar roots and early crossing-store splitting. Late store printer formed PLUS(MEM(PLUS(REG14,1)),1). The two-word global byte-pointer printer emitted .long inside a DAS literal, which is not the supported raw pair syntax.",
+  "original_fixture_profiles": 8,
+  "original_fixture_dual_model_runs": 16,
+  "physical_boundary_profiles": 8,
+  "physical_boundary_dual_model_runs": 16,
+  "boundary_positions": [
+    9,
+    18,
+    27
+  ],
+  "boundary_addresses": [
+    "5777777",
+    "6777777",
+    "7777777"
+  ],
+  "registered_record_test_profiles": 24,
+  "registered_record_test_dual_model_runs": 48,
+  "other_control_profiles": 384,
+  "byte_identical_assembly_profiles": 360,
+  "previous_compile_failures_now_assembled": 2,
+  "previous_assembly_failures_now_assembled": 22,
+  "packed_convert_dual_model_runs": 16,
+  "named_record_failure": {
+    "profiles_each": 8,
+    "models": [
+      "SIMH",
+      "KLH10"
+    ],
+    "literal_only_result": {
+      "return": 1,
+      "fail_id": 11
+    },
+    "full_candidate_result": {
+      "return": 1,
+      "fail_id": 13
+    },
+    "next": "Investigate argument BLKmode copy: ordinary extended word coordinates passed to LDB/DPB/IBP instead of byte pointer construction. Existing original assembly already contains this copy loop; no claim complete root cause or proof of pre-existing fail_id 13 in unmodified compiler, which cannot assemble."
+  },
+  "neighbor_suite": {
+    "passed": [
+      "global-record",
+      "global-narrow",
+      "global-exact16",
+      "global-exact32",
+      "global-native-boundary",
+      "global-exact-boundary"
+    ],
+    "baseline_and_candidate_blocked": [
+      "kl10b-extended-link: obsolete DAS -B",
+      "global-packed-symbolic: old DOBJ reader rejects DOBJ3",
+      "global-wide-packed-symbolic: old DOBJ reader rejects DOBJ3"
+    ]
+  },
+  "guest_evidence": {
+    "packed-crossing-71-O0": {
+      "test.s": "295950d12bb6db687226c9b659252acb78e827f0513b93d1705e5090b4380728",
+      "test.dobj": "3b2aaaf7833dfef95afd8780baac9b6f545dc578e20218d0cbc0f70213e7932c",
+      "test.p10x": "1002fca1933a3629bf4d83643da7b8d4698309502e738250a70e9bc3ff1f0eeb",
+      "simh.log": "c261db198c7659fde681f7387b28b63946efc386fdb5667dd3cd24375451b57a",
+      "klh10.log": "fbbae00d2390d9e39f0b4923157fa9c20c8d2e6962789d7420eca5f4b66ba492"
+    },
+    "packed-crossing-71-O1": {
+      "test.s": "5ec2601770bf0908d857be1c22d2d27fc0b0f0762d23517c360cd4f5e3272535",
+      "test.dobj": "a2a2201c9cb97315e3911fbd365ff9edb6f852650e99dd501347f86902adbdc8",
+      "test.p10x": "d71a989f70fad64d9a227e643f833e10e6861e1acc88d7c7cfb7407c403f7a78",
+      "simh.log": "fe8386c159affba2efc714967d1024581fe042d6a23e579c6d00f930e9de6aa6",
+      "klh10.log": "4e39ad31a2b3a08649cf7c0c92e419e24eef7a8249cb607d48c8f0ed6101e809"
+    },
+    "packed-crossing-71-O2": {
+      "test.s": "949b58553501fef322f02cb6cb6761900953b1dbe3f21f8b640ca18334650e0a",
+      "test.dobj": "49f90984f3c25d23687ea16fbce2e898cf0a4c7f5cc8e2edc19476109270f5e6",
+      "test.p10x": "6275a31ed03ae7365a07874cd1ccd7bb3760beb5111eda10fcb4dfa305df8eef",
+      "simh.log": "aff821885be579c2e6c95ac0cc0e80b643b4cf9ffaf0c3c568a7a7a1c70e5389",
+      "klh10.log": "3f51991d24d17f3791c226ed9eb55f355998e9b0526100a12460d68bca9530e4"
+    },
+    "packed-crossing-71-Os": {
+      "test.s": "5d046eb0dedd4336f4a192a29e671999bac1ec7b19eea541cb1c81eca21f468c",
+      "test.dobj": "d750d8f198af367952d9d6453ffbee5256d99a5e8fbf182777fdb51b551f4cf4",
+      "test.p10x": "a006a755d2a1b2c6983122c284ef9b55f9e17f5b158b43f9d940aa5ce81e46f6",
+      "simh.log": "bb70e27d931ed1f002df2fa5d1b47b5ff546b83da624e104951d13b62b393abf",
+      "klh10.log": "fef1a89ef9fe3c431a6da3bddee9ce8e9f9cd02392771a055da43774913f7285"
+    },
+    "packed-crossing-72-O0": {
+      "test.s": "fc00d7c7d05710b1c37d5cacef50a9acc543cea51697d466f8ebbdb4185bd8f1",
+      "test.dobj": "0cd5001558ab547bcdb2d5ba7863a4eeff9cddd07ee3d3da172576efc9976208",
+      "test.p10x": "1002fca1933a3629bf4d83643da7b8d4698309502e738250a70e9bc3ff1f0eeb",
+      "simh.log": "c261db198c7659fde681f7387b28b63946efc386fdb5667dd3cd24375451b57a",
+      "klh10.log": "261089e0235f9ff0c11411d2294872a61d4d24b348826d11a694ee006e96c1ae"
+    },
+    "packed-crossing-72-O1": {
+      "test.s": "6c59a8daa3ebf03c1ceabe626ee1c1958f661cdcb17e72427f3649223d1c7803",
+      "test.dobj": "4d6b5e28304d48762a12b099e712c601ae696b2002a7dd6eaaea38783cff1863",
+      "test.p10x": "d71a989f70fad64d9a227e643f833e10e6861e1acc88d7c7cfb7407c403f7a78",
+      "simh.log": "fe8386c159affba2efc714967d1024581fe042d6a23e579c6d00f930e9de6aa6",
+      "klh10.log": "f841bd80160799faa3a7a46f7f0177b0423cc27549926beff4cd0fba9d058981"
+    },
+    "packed-crossing-72-O2": {
+      "test.s": "c9d6bc0f998ff00c65163a6b7e62de73af3143475a1c5a12cc1d5104be7ce1af",
+      "test.dobj": "ff9447db2e557978dce576f89c2086b58332a77b413f33823379dbfbbf6827f3",
+      "test.p10x": "6275a31ed03ae7365a07874cd1ccd7bb3760beb5111eda10fcb4dfa305df8eef",
+      "simh.log": "aff821885be579c2e6c95ac0cc0e80b643b4cf9ffaf0c3c568a7a7a1c70e5389",
+      "klh10.log": "9b0c2a5618ea4b97403812fd7c7ccb8f927d66e2824feeb9a221114805e523c7"
+    },
+    "packed-crossing-72-Os": {
+      "test.s": "8738add979318b4901afedf0d2b0f0af0078c3f69a790322329e604320876723",
+      "test.dobj": "368c5ca04fc50e394221f77f854e9778b70669fd6937e5a64d41b5d8ea1f49ac",
+      "test.p10x": "a006a755d2a1b2c6983122c284ef9b55f9e17f5b158b43f9d940aa5ce81e46f6",
+      "simh.log": "bb70e27d931ed1f002df2fa5d1b47b5ff546b83da624e104951d13b62b393abf",
+      "klh10.log": "5d8f4bef40f225ab7281467419e370d890ab31de830c77934d09763314adf485"
+    },
+    "packed-union-71-O0": {
+      "test.s": "f53cb21e5bd55e0177d3b07491e6d861733b1dd515a51dead6f9642ab15c4990",
+      "test.dobj": "228e78d383c760e05fb39e7bd5eac84b247484e49e530505ebbdf4bf1b694067",
+      "test.p10x": "76e44f6cad5044ecfcc4aef338657f52827e49b51da0d2b09e89e6ba8132e98a",
+      "simh.log": "58c65dae2bbce2786e557971ba4c549095ff222c5c75d6b77de1b864a1010f74",
+      "klh10.log": "fea6e3a4c89aee6973f787f4d0be14cc94a0528ab3eaca8c8ad74b0cb853a560"
+    },
+    "packed-union-71-O1": {
+      "test.s": "02046394f32bbfba8e0bd4281661fb236dccd5ebae44d0b02428efe3389dc20b",
+      "test.dobj": "955c348d21907e32bf3807151a9e66e48c7fdcd8445886772ba649bf2513a773",
+      "test.p10x": "a62379ba6e47f8bd5343b1fce8814f989b477c14b5a42cb533031eca5ee31b8b",
+      "simh.log": "e13dde2cc52a68cc6caf57878bd0ee58f641eae9f097b2ee75cde58fd975ff01",
+      "klh10.log": "f66f4b46c764a1fcca6359cb9fb29eb67b7da16e079f224d2966a895b016ea3a"
+    },
+    "packed-union-71-O2": {
+      "test.s": "82d21a777b34332ae86075a994738d8b378bafa69ec4e892c2ac1024bda61595",
+      "test.dobj": "5691ccccfe5028164827cf2c623d45e51284c20e767601e126a571d1312b7872",
+      "test.p10x": "638f30bf298f6df8525b6c9610dab966047efabf47bca28ecaa298e5bfa3c9cf",
+      "simh.log": "8f700f3fb007ebdbf0ceb1551db188c967e2b20bb42ebab24ffc7e6f12aaa2fe",
+      "klh10.log": "cd0da9a053e71c4378ca9f7417101127d774955cafb72f40efff12272a1674e2"
+    },
+    "packed-union-71-Os": {
+      "test.s": "db22abc083ad76faeeebb2eb84ea5d277b8d55f6a56e630b7690e1e61884508f",
+      "test.dobj": "4713908796910cfe3b373ab9ebd2955ad5b34f8abf23d3ed2b1422d46dfae898",
+      "test.p10x": "0e321b94d557a53b84a1ef8aa75e08c7b86992efabf6cde842f6977112d009ae",
+      "simh.log": "1f1b873512f67856fb10a287a5b96148713b13ed03858834f19f8da2f6611ec1",
+      "klh10.log": "7d97c4326ae921622c3fba731a9a1f7a5c723a74a6b74c938759712163de5ced"
+    },
+    "packed-union-72-O0": {
+      "test.s": "d13e123697fc717f6414dd99738e8d8fd29459330c3e91d091e4205f4b2c60dc",
+      "test.dobj": "0d234943713b8e189a1c59199ce1560dd5a474d39b207519b97ca21fd34adc1f",
+      "test.p10x": "76e44f6cad5044ecfcc4aef338657f52827e49b51da0d2b09e89e6ba8132e98a",
+      "simh.log": "58c65dae2bbce2786e557971ba4c549095ff222c5c75d6b77de1b864a1010f74",
+      "klh10.log": "0598c696c592834a77f81ea460ee04aabc6c11d81c405f76b81815b4cd5303d1"
+    },
+    "packed-union-72-O1": {
+      "test.s": "bef92c36e00bd9ed18dc318b60a7658631d9639245edd6bc296464301a202c5d",
+      "test.dobj": "fab8c6fdfea71626ebd458618e31f254de5e52081255350ea4d0ea71438b962d",
+      "test.p10x": "a62379ba6e47f8bd5343b1fce8814f989b477c14b5a42cb533031eca5ee31b8b",
+      "simh.log": "e13dde2cc52a68cc6caf57878bd0ee58f641eae9f097b2ee75cde58fd975ff01",
+      "klh10.log": "649dde98d0416eea36f0756e198787927bbb3dfc2b43def3fdc32b17efcb76db"
+    },
+    "packed-union-72-O2": {
+      "test.s": "2bbedba725dce1beb9c7ee3b60751a4c35b75ddd7bb867114fe8bf2a7696c934",
+      "test.dobj": "df1e6c7580785378b104d911db32dcd243158b19cdd92c40a14d3c7230a8e0a8",
+      "test.p10x": "638f30bf298f6df8525b6c9610dab966047efabf47bca28ecaa298e5bfa3c9cf",
+      "simh.log": "8f700f3fb007ebdbf0ceb1551db188c967e2b20bb42ebab24ffc7e6f12aaa2fe",
+      "klh10.log": "a1142de1478c2333398be63c105ed1dfddcc02e0dd2f605a52bff50dc3e01d6f"
+    },
+    "packed-union-72-Os": {
+      "test.s": "77a10f411278c2b6f4276bf7d1c91e3d242b920b2d2af6475e3ad9e8ee06ae5b",
+      "test.dobj": "a7ab3e26f5c8269e889e458356d7143f067cd69de9c022a6e664db31119757cb",
+      "test.p10x": "0e321b94d557a53b84a1ef8aa75e08c7b86992efabf6cde842f6977112d009ae",
+      "simh.log": "1f1b873512f67856fb10a287a5b96148713b13ed03858834f19f8da2f6611ec1",
+      "klh10.log": "7aaa25a6730d2e822288ab639f198abdd3273cf138ca941d1f166033a72f0ff5"
+    },
+    "record-O0": {
+      "test.s": "77c88b8aa5ca16bbba70916583cc5a47edd9e9946d9490f6a44ae2b0624c282e",
+      "test.dobj": "4bef39dab6652eacab6dee298342eec7faed3164f71f6eedfebdca0b7870b137",
+      "test.p10x": "52921d3f61a4c1847900087c493ee3a5408a21d2a56e1ce58cfa4bb0ac937b98",
+      "simh.log": "0705577045e60d71a7b8717dc8ca2b47a41fb0520cacd2adf44965a2221de76a",
+      "klh10.log": "835ba5896f4e5acc61413bdd51d65943805689073f87539b6db0ad25cd8272aa"
+    },
+    "record-O1": {
+      "test.s": "2533cd740f26347c3b55ca3bcb6b085dd0dc7beedf324330559e7f505fbb3867",
+      "test.dobj": "5a17b0df9e0972bdfebc48dcaaec0e6d93eb4491e7577294a44d7e12a27d56bc",
+      "test.p10x": "ab24fb58477e31120598a4f35c956038295bcfd993d82eca8b9ae729ac409d29",
+      "simh.log": "f2cf2614d4cb30240e8a7fb883c3d13890026f4d7f9736a5cbb11dea9b389685",
+      "klh10.log": "1de8b223d562322b283bfb52c909fb114c33cdeac396fe7ec03c72944b33ca7f"
+    },
+    "record-O2": {
+      "test.s": "989160d46268648655ce130a3c56615f382dfc0be4c597a14fe46109c04be1ef",
+      "test.dobj": "e88760830a8e51d6502c89a814d1dc79bcf5ce536311eb4de6695f150909e6e8",
+      "test.p10x": "0d3c70b03874ed376c06aaa1a30b94873c70ed28869c3e430a6a5939868e6269",
+      "simh.log": "b51b1f0fce9c562be316aa3d558399ed0d058748029e0b4047ffdd84636e30d4",
+      "klh10.log": "39f4ae9d9d4d4c3655aeea60a23c0fed95b2561d43a1ece7fd6b206289c1596f"
+    },
+    "record-Os": {
+      "test.s": "d04072ebf6f6d623794859f5631e9871e82d6977b84787a379cb42fb8addce87",
+      "test.dobj": "f382143e3cb74fe75dc529f790774f1eb01030fd43580ece888aa957424b4a4c",
+      "test.p10x": "e0646d3d8cce5c8e08e34cff124285fd80d4406d1e5dd706f636106f7d9f4ce7",
+      "simh.log": "76ee57b85c0faade18c0dde8b9f8d8758c484de4385a187aa8d9dc65afbfbf73",
+      "klh10.log": "e8d77bb5bd36171955c144a69d9f537d89eeb82db3b2bcd7494e64b6cc53180c"
+    },
+    "switch-O0": {
+      "test.s": "2b39835c58535920fae1f3fa9cf4a879eaa24862d7eb12c71c0dd2ee58651b9a",
+      "test.dobj": "0087dbd68e1cf3a3e738054548a44ec185376d18028e3afee51d9cc12431f219",
+      "test.p10x": "8d8a6e91c0bfcd9769130dd440082029164f4161fa1387fd684a01bd30268d25",
+      "simh.log": "ae9a57635338d36114ede4e737c438ec2e077e04342554f9c6dad11b88d622ea",
+      "klh10.log": "2e2b3d24dbcbd2204844095bdb50b561174978469efe5beff191955fac275a81"
+    },
+    "switch-O1": {
+      "test.s": "6ac2b130c788d28eda7fe1f9397002cc728332e4d1aa0bddbf1c95d8fb9c1f3a",
+      "test.dobj": "73acbe1669b81aa309a807ba428b0a076d81b3c09e4195b647d5fcdb894a32cd",
+      "test.p10x": "d8c7f7c0c1c0faad8c800afa371c338a923b672237c8806539b8d546ffa7d15e",
+      "simh.log": "8d8bc7575f324782b224fab6fede7e7b8de84c01b487bedd05c15c62ed4548c1",
+      "klh10.log": "5ec41616ffc044e792a9b7e81fb819db212081aef22fa9d1729ad152b19c879d"
+    },
+    "switch-O2": {
+      "test.s": "8272b4c591d62b45a1466a55da1cd962220159b457a48129ac7ba574f8162bd4",
+      "test.dobj": "8fc4d3b890523a2713b66a26c72fccca2de937cc95bd61362f98355eff0e0e17",
+      "test.p10x": "450f0a8b5313c8289fd8b6a18a5aba400f79c7ee11cf36803868d511ff79d523",
+      "simh.log": "9c7f697237a7260613381038c8ed767c823bef70b25fbfa1209058a8238bf211",
+      "klh10.log": "59badfa661e02f8c10238ae5eb005d4599ee7653c94ae66fd8e335454f27be3f"
+    },
+    "switch-Os": {
+      "test.s": "03388cebf75115adc51b7d9d17b913223404dd0998da9831d96366ca62addf3d",
+      "test.dobj": "01e041ed6fefd9517b306051f32e08338ccb059c4ee7df651f31c544e14e458c",
+      "test.p10x": "746c0e008038bb44324f7ee270e95203640a430794a6dc9d18da722cc6545dd9",
+      "simh.log": "03c00d3e915a507345876f71b4137f3fbba3901661016623ce9084c7f7485b97",
+      "klh10.log": "a4235351b41a259805e934970eb58417f5cc3781c3791c75d7e9608f981329fc"
+    }
+  },
+  "evidence_root": "tmp/gcc-kl10-indirect.ZSnGDcFg",
+  "registered_test_evidence_root": "tmp/pdp10-global-record-v56p-9d84xx94",
+  "log_sha256": {
+    "fail.log": "18c85d0b6ec420cc005e319bbfd65342a9822c519185715d0e8e0a04589fa2b0",
+    "backtrace.log": "1b34b77326019c1c035aedb17f485dc1809c697e1179ac0e9963f706cbdde634",
+    "matrix-minimal.log": "2129f63a1a44022cc82027cc25e66bc2a44a4301726f4086e8a90a77851b1f85",
+    "record-extended.log": "25d8a323c32b434fd441bfafe28c54600a77a3f3a31583ed0e2058a0726fc830",
+    "global-suite.log": "14b3c4d9f7785d0c950699914920962064c591129139f7b4a3a5eca6248d3361",
+    "control.log": "2f1ff04627d6332d8d98e7af58b41ac32e5f79d7fe65e3f351c47a72a55d08f1",
+    "changed-controls.log": "f89e56aba60f9eb65ed5cc8a4786490f74721d21039d2420c7501ac75a5083b4",
+    "other-guest.log": "04d460ebc038abb316396d41f5e46f5e8baceda5bd9391c481af6b6a528fff03",
+    "named-isolation-final.log": "81e0911f88cbd02d1c7b33a4207da29c5195ce9d670d78d7d1a98343604e5a09"
+  },
+  "limitations": [
+    "Candidate on separate branch, master and ka10-integration unchanged. No installation or other host qualification.",
+    "No complete cross-CPU or KL10 packed ABI qualification. Eight named-record profiles return wrong result; next priority fix.",
+    "Initial experiments included extra forced registers, which were removed after existing raw pair syntax was confirmed. Initial link retry had incorrect option ordering.",
+    "No changes to DAS, simulators or KA10 timing costs."
+  ]
+}
