@@ -263,13 +263,16 @@ def test_default_emulator_dispatch(runner):
 
     expected = [('simh', 'ka10,ki10,ks10,pdp6'), ('aap', 'pdp6'),
                 ('pcjs', 'ka10'), ('pdp10-js', 'ki10'), ('klh10', 'ks10'),
-                ('klh10-its', 'ks10'), ('ts10', 'ks10')]
+                ('klh10-its', 'ks10'), ('ts10', 'ks10'),
+                ('pdp6-rtl', 'pdp6'), ('ka10-rtl-ma10', 'ka10'),
+                ('ka10-rtl-161c', 'ka10')]
     check(['-j20'], expected)
-    check(['--cpu', 'ka10'], [('simh', 'ka10'), ('pcjs', 'ka10')], rc=1)
+    check(['--cpu', 'ka10'], [('simh', 'ka10'), ('pcjs', 'ka10'),
+                            ('ka10-rtl-ma10', 'ka10'), ('ka10-rtl-161c', 'ka10')], rc=1)
     for kind in ('codegen', 'negative', 'diagnostic'):
         check(['--kind', kind], expected[:1])
     check(['--family', 'pdp10'],
-          [item for item in expected if item[0] != 'aap'])
+          [item for item in expected if item[0] not in ('aap', 'pdp6-rtl')])
     with patch.object(runner.subprocess, 'run') as launch:
         with contextlib.redirect_stderr(io.StringIO()):
             for options in (['--cell-file', 'failures.tsv'],
@@ -283,6 +286,148 @@ def test_default_emulator_dispatch(runner):
         require(not launch.called, 'invalid selection launched a backend')
 
 
+def test_linkage_selection(runner, outroot):
+    source = 'tests/semantic/abi/varargs.c'
+    args = runner.parse_args(['--source', source, '--cpu', 'pdp6',
+                              '--compiler', 'gcc', '--opt', 'o2',
+                              '--emulator', 'simh'])
+    _, _, cells, other, missing, ignored = runner.select_matrix_cells(args)
+    require(not other and not missing and not ignored and len(cells) == 2,
+            'lost mixed linkage selection')
+    require({c['companions'][0][1]['compiler'] for _, c in cells} == {'kcc', 'gcc'},
+            'lost companion compiler')
+    require(len({runner.cell_key(src, c) for src, c in cells}) == 2,
+            'companion profiles share a checkpoint key')
+    src, cell = next(x for x in cells if x[1]['companions'][0][1]['compiler'] == 'kcc')
+    target = outroot / 'linkage'
+    line = [src, cell['machine'], cell['compiler'], cell['profile'],
+            'semantic', 'run_fail', '0.01', '', 'synthetic']
+    runner.write_status_file(target, line, runner.companion_sources(cell))
+    require(runner.read_cell_status(target, src, cell) is not None,
+            'valid companion checkpoint rejected')
+    require(runner.read_cell_status(target, src,
+                                    dict(cell, companions=(('wrong.c', cell['companions'][0][1]),))) is None,
+            'stale companion checkpoint accepted')
+    failure = target / 'failures.tsv'
+    runner.write_rows_tsv(failure, runner.FAILURE_FIELDS,
+                          [dict(zip(runner.STATUS_FIELDS, line))])
+    replay = runner.parse_args(['--emulator', 'simh', '--cell-file', str(failure)])
+    _, _, selected, other, missing, ignored = runner.select_matrix_cells(replay)
+    require(len(selected) == 1 and runner.cell_key(*selected[0]) ==
+            runner.cell_key(src, cell), 'exact companion failure replay lost')
+
+
+def test_multiunit_linkage(runner, outroot):
+    source = 'tests/semantic/abi/runtime-helper.c'
+    args = runner.parse_args(['--source', source, '--cpu', 'ka10',
+                              '--compiler', 'gcc', '--opt', 'o2',
+                              '--emulator', 'simh'])
+    _, _, cells, other, missing, ignored = runner.select_matrix_cells(args)
+    require(not other and not missing and not ignored and len(cells) == 1,
+            'lost three-unit runtime linkage')
+    src, cell = cells[0]
+    units = cell['companions']
+    require([p['compiler'] for _, p in units] == ['kcc', 'gcc'],
+            'lost ordered compiler assignments')
+    require([p['optname'] for _, p in units] == ['opt', 'o1'],
+            'lost fixed companion optimizations')
+    target = outroot / 'multiunit'
+    line = [src, cell['machine'], cell['compiler'], cell['profile'],
+            'semantic', 'run_fail', '0.01', '', 'synthetic']
+    runner.write_status_file(target, line, runner.companion_sources(cell))
+    require(runner.read_cell_status(target, src, cell) is not None,
+            'valid multiunit checkpoint rejected')
+    require(runner.read_cell_status(target, src,
+                                    dict(cell, companions=units[::-1])) is None,
+            'changed unit order reused an old checkpoint')
+    failure = target / 'failures.tsv'
+    runner.write_rows_tsv(failure, runner.FAILURE_FIELDS,
+                          [dict(zip(runner.STATUS_FIELDS, line))])
+    replay = runner.parse_args(['--emulator', 'simh', '--cell-file', str(failure)])
+    _, _, selected, _, _, _ = runner.select_matrix_cells(replay)
+    require(len(selected) == 1 and runner.cell_key(*selected[0]) ==
+            runner.cell_key(src, cell), 'multiunit exact replay lost')
+    candidates = {(p['compiler'], p['optname'], p['machine'], p['family']): p
+                  for p in runner.all_profiles()}
+    profile = next(p for p in runner.all_profiles()
+                   if p['profile'] == 'gcc-base-o2' and p['machine'] == 'ka10')
+    policy = runner.directives(runner.ROOT / source)
+    both = dict(policy, **{'semantic-link-unit': [
+        [units[0][0], 'kcc:opt', 'gcc:o1'],
+        [units[1][0], 'kcc:opt', 'gcc:o1']]})
+    expanded = list(runner.linkage_profiles(source, profile, both, candidates))
+    require(len(expanded) == 4 and len({p['profile'] for p in expanded}) == 4,
+            'independent companion choices collapsed')
+    for invalid in ([[units[0][0], 'kcc:opt'], [units[0][0], 'gcc:o1']],
+                    [[units[0][0]]], [[units[0][0], 'gcc:invalid']]):
+        try:
+            list(runner.linkage_profiles(source, profile,
+                 dict(policy, **{'semantic-link-unit': invalid}), candidates))
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('invalid multiunit policy accepted')
+
+
+def test_assembly_selection(runner, outroot):
+    from unittest.mock import patch
+    src = 'tests/semantic/p10-ash-boundaries.s'
+    args = runner.parse_args(['--source', src, '--cpu', 'pdp6',
+                              '--emulator', 'simh'])
+    _, _, cells, other, missing, ignored = runner.select_matrix_cells(args)
+    require(not other and not missing and not ignored and len(cells) == 1,
+            'standalone assembly duplicated by compiler profile')
+    _, cell = cells[0]
+    require(cell['compiler'] == 'asm' and cell['optname'] == 'none',
+            'assembly assigned to C compiler')
+    for compiler in ('gcc', 'kcc'):
+        args.compiler = compiler
+        _, _, selected, _, _, _ = runner.select_matrix_cells(args)
+        require(not selected, 'assembly selected by C compiler filter')
+    target = outroot / 'assembly'
+    for mode, expected in (('missing-policy', 'policy_fail'),
+                           ('malformed-policy', 'policy_fail'),
+                           ('step-limit', 'timeout'), ('no-halt', 'run_fail'),
+                           ('halt', 'pass')):
+        def fake_read(path):
+            if path == runner.ROOT / src:
+                return ('; semantic-expect: fail_id=0\n'
+                        '; semantic-step-limit: 150000\n' +
+                        ('; semantic-expect: broken\n' if mode == 'malformed-policy' else '')
+                        if mode != 'missing-policy' else '')
+            return ''
+        def launch(cmd, cwd, log, **kw):
+            require('--expect' in cmd and '--step-limit' in cmd,
+                    'assembly oracle not passed to p10run')
+            name = cmd[cmd.index('--name')+1]
+            report = Path(cmd[cmd.index('--workdir')+1]) / (name+'.report.txt')
+            tail = ('Step expired, PC: 001000\n' if mode == 'step-limit' else
+                    'HALT instruction\n' if mode == 'halt' else '')
+            report.write_text('result=PASS\n'+tail, encoding='ascii')
+            return 0
+        with patch.object(runner, 'read_text', side_effect=fake_read), \
+             patch.object(runner, 'run_cmd', side_effect=launch) as run, \
+             patch.object(runner, 'compile_to_asm') as compile_c, \
+             patch.object(runner, 'compiler_stdlib_env', return_value={}), \
+             patch.object(runner, 'compiler_stdlib_sha256', return_value='a'*64):
+            status = runner.run_semantic_cell(1, 1, src, cell, target,
+                                               {'p10run': Path('/unused')}, None, False)
+            require(status == expected, 'wrong assembly status: '+mode)
+            require(not compile_c.called, 'assembly invoked a C compiler')
+            if mode.endswith('policy'):
+                require(not run.called, 'invalid assembly policy launched')
+    line = [src, cell['machine'], 'asm', cell['profile'], 'semantic',
+            'run_fail', '0.01', '', 'synthetic']
+    runner.write_status_file(target, line)
+    failure = target / 'failures.tsv'
+    runner.write_rows_tsv(failure, runner.FAILURE_FIELDS,
+                          [dict(zip(runner.STATUS_FIELDS, line))])
+    replay = runner.parse_args(['--emulator', 'simh', '--cell-file', str(failure)])
+    _, _, selected, _, _, _ = runner.select_matrix_cells(replay)
+    require(len(selected) == 1 and runner.cell_key(*selected[0]) ==
+            runner.cell_key(src, cell), 'assembly failure replay lost')
+
+
 def test_overall_progress(runner):
     from unittest.mock import patch
     matrix = runner.emulator_matrix()
@@ -293,7 +438,7 @@ def test_overall_progress(runner):
         '--source', 'tests/semantic/base/base_shift_defined_edges.c'])
     commands = []
     # A test failure counts as processed; an aborted backend does not.
-    codes = iter([1, 2, 0, 0, 0, 0, 0])
+    codes = iter([1, 2, 0, 0, 0, 0, 0, 0, 0, 0])
 
     def launch(cmd):
         offset = cmd.index('--overall-v1')
@@ -306,12 +451,12 @@ def test_overall_progress(runner):
         with contextlib.redirect_stdout(output), contextlib.redirect_stderr(progress):
             result = runner.run_all_emulators(args, matrix)
     require(result == 2, 'aggregate lost backend setup failure')
-    require(commands == [(10, 0, 4), (10, 4, 1), (10, 4, 1),
-                         (10, 5, 1), (10, 6, 1), (10, 7, 1),
-                         (10, 8, 1)], 'incorrect overall progress offsets')
-    require('Overall selected cells: 10 across 7 backends' in output.getvalue(),
+    require(commands == [(13, 0, 4), (13, 4, 1), (13, 4, 1),
+                         (13, 5, 1), (13, 6, 1), (13, 7, 1),
+                         (13, 8, 1), (13, 9, 1), (13, 10, 1), (13, 11, 1)], 'incorrect overall progress offsets')
+    require('Overall selected cells: 13 across 10 backends' in output.getvalue(),
             'missing total before execution')
-    require('9/10' in progress.getvalue() and
+    require('12/13' in progress.getvalue() and
             'Backend incomplete: aap' in progress.getvalue(),
             'aborted backend falsely counted as completed')
 
@@ -715,6 +860,9 @@ def main():
         test_semantic_wall_budget(runner)
         test_semantic_report_name(runner, outroot)
         test_default_emulator_dispatch(runner)
+        test_linkage_selection(runner, outroot)
+        test_multiunit_linkage(runner, outroot)
+        test_assembly_selection(runner, outroot)
         test_overall_progress(runner)
         test_terminal_progress(runner)
         test_worker_failure(runner, outroot)

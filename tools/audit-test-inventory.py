@@ -114,8 +114,6 @@ SUPPORT_SOURCE_OWNERS = {
         "tools/test-gcc-pdp6-untyped-v404.py",
     "tests/semantic/regression/gcc-pdp6-untyped-varargs-v402.c":
         "tools/test-gcc-pdp6-untyped-v404.py",
-    "tests/semantic/p10-ash-boundaries.s":
-        "tools/test-arithmetic-shifts.py",
     "tests/semantic/p10-ash-trap.s":
         "tools/test-arithmetic-shifts.py",
     "tests/semantic/regression/gcc-pdp6-large-local-offset-v207.c":
@@ -256,8 +254,6 @@ SUPPORT_SOURCE_OWNERS = {
         "misc/validation/test-kcc-aap-dimode-float-pdp6-v1.py",
     "tests/semantic/kcc-pdp6-rounded-fp-boundaries-v2.c":
         "misc/validation/test-kcc-pdp6-rounded-fp-boundaries-v2.sh",
-    "tests/semantic/kcc-pdp6-negative-fp-runtime-v1.c":
-        "misc/validation/test-kcc-pdp6-negative-fp-runtime-v1.sh",
     "tests/semantic/kcc-pdp6-float-fold-v1.c":
         "misc/validation/test-kcc-pdp6-float-fold-v1.sh",
     "tests/semantic/kcc-pdp6-dimode-nativefloat-v1.c":

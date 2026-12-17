@@ -209,7 +209,9 @@ got:
     .word 0
 """
 LOW = LOOP.replace("jrst __start", "jrst 20")
-UNDEFINED = LOOP.replace("jrst __start", ".word 0")
+# Zero is a valid monitor UUO on the KA10. Use an unsupported
+# device operation to exercise the UNIMPLEMENTED backend stop.
+UNDEFINED = LOOP.replace("jrst __start", "coni 10,0")
 
 def fixture(name, text):
     src = WORK / (name + ".s")

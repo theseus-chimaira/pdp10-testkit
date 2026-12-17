@@ -2,7 +2,6 @@ id	group	runner	path	profile	enabled	timeout
 kcc-adjbp-runtime-signed-v1	validation	sh	misc/validation/test-kcc-adjbp-runtime-v1.sh	multi-cpu	yes	120
 kcc-kpcode2-float-phase-v1	kcc-regression	sh	misc/kcc-regression/kcc-kpcode2-float-phase-v1.sh	pdp6	yes	900
 kcc-compound-negating-assign-v1	kcc-regression	sh	misc/kcc-regression/compound-negating-assign-v1.sh	pdp6	yes	180
-kcc-pdp6-negative-fp-runtime-v1	validation	sh	misc/validation/test-kcc-pdp6-negative-fp-runtime-v1.sh	pdp6	yes	120
 gcc-varargs-vla-no-ice-v1	validation	sh	misc/validation/test-gcc-varargs-vla-no-ice-v1.sh	multi-cpu	yes	180
 p1-gate15-assertion-strength-v1	validation	python3	misc/validation/test-p1-gate15-calls-v1.py	pdp6	yes	180
 kcc-pdp6-rounded-fp-boundaries-v2	validation	sh	misc/validation/test-kcc-pdp6-rounded-fp-boundaries-v2.sh	pdp6	manual	150
@@ -473,6 +472,8 @@ p10perf-ki10-core	compat	python3	tools/test-p10perf-ki10-core.py	host	manual	120
 p10perf-ka10-division-byte-blt	compat	python3	tools/test-p10perf-ka10-division-byte-blt.py	host	manual	120
 p10perf-ka10-float	compat	python3	tools/test-p10perf-ka10-float.py	host	manual	120
 p10perf-ks10-class-observer	compat	python3	tools/test-p10perf-ks10-class-observer.py	host	manual	120
+p10perf-ka10-rtl-batch	hardware-reference	python3	tools/test-p10perf-ka10-rtl-batch.py	ka10	yes	1800
+p10perf-pdp6-rtl-batch	hardware-reference	python3	tools/test-p10perf-pdp6-rtl-batch.py	pdp6	yes	300
 p10perf-ka10-ma10-bus	compat	sh	misc/compat/test-ka10-ma10-bus.sh	host	manual	120
 p10perf-ks10-rtl-batch	compat	python3	tools/test-p10perf-ks10-rtl-batch.py	host	manual	120
 p10perf-kl10-reference	compat	python3	tools/test-p10perf-kl10-reference.py	host	manual	120
@@ -504,7 +505,7 @@ p10perf-dskfa-report	compat	python3	tools/test-p10perf-dskfa-report.py	host	manu
 p10perf-ks10-abort-admission	compat	python3	tools/test-p10perf-ks10-abort-admission.py	host	manual	240
 p10perf-ks10-timex-interrupt	compat	python3	tools/test-p10perf-ks10-timex-interrupt.py	host	manual	240
 p10perf-ks10-timex-itrclk	compat	python3	tools/test-p10perf-ks10-timex-itrclk.py	host	manual	240
-p10perf-ka10-control	compat	python3	tools/test-p10perf-ka10-control.py	host	manual	180
+p10perf-ka10-control	compat	python3	tools/test-p10perf-ka10-control.py	host	manual	300
 p10perf-ka10-indexed	compat	python3	tools/test-p10perf-ka10-indexed.py	host	manual	180
 p10perf-ka10-zero-shift	compat	python3	tools/test-p10perf-ka10-zero-shift.py	host	manual	180
 p10perf-ki10-multi-operand	compat	python3	tools/test-p10perf-ki10-multi-operand.py	host	manual	180

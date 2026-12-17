@@ -14,10 +14,7 @@ RUNNER = PREFIX / "bin/p10run"
 # The selected backend overrides are intentional: test the installed
 # backends by default, or an explicitly selected emulator candidate.
 CASES = (
-    ("pdp6", "simh", "boundaries"),
-    ("pdp6", "aap", "boundaries"),
-    ("ka10", "simh", "boundaries"),
-    ("ka10", "pcjs", "boundaries"),
+    # PDP-6/KA10 boundaries are now regular semantic-assembly cells.
     ("ki10", "simh", "boundaries"),
     ("kl10", "simh", "boundaries"),
     ("ks10", "simh", "boundaries"),

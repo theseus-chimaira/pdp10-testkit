@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Check the combined AAP optimization auditor and its fail-closed gates."""
+import argparse
 import os
 from pathlib import Path
 import struct
@@ -94,7 +95,126 @@ def archive(root, opt, ticks, peak=3, model='a'*64, status='pass'):
     return folder
 
 
+def additional_gates(root, analyzer):
+    # Three separately compiled units, fixed KCC and GCC providers.
+    run = root / 'multiunit'
+    for opt, count in (('noopt', 5), ('opt', 4)):
+        folder = archive(run, opt, 90)
+        cell = folder.parent
+        asm = cell / 'test.s'
+        status = cell / 'status'
+        status.write_text(status.read_text().replace(
+            'profile=kcc-base-'+opt, 'profile=kcc-base-'+opt+'-with-kcc-opt-with-gcc-o1') +
+            'companion=first.c second.c\n')
+        units = [asm, cell / 'companion-1.s', cell / 'companion-2.s']
+        for index, n in ((1, 7), (2, 9)):
+            units[index].write_text('; fixed provider\n')
+            (folder / ('p10run-%03d-companion-%d.dobj' % (index+2, index))).write_bytes(
+                struct.pack('<5Q', audit.legacy.MAGIC, n << 18, 0, 0, 0) + b'\0'*(8*n))
+        log = cell / 'cell.log'
+        log.write_text('companion=first.c profile=kcc-base-opt\n'
+                       'companion=second.c profile=gcc-base-o1\n' +
+                       log.read_text().rstrip() + ' ' + ' '.join(map(str, units)) + '\n')
+        image = folder / 'test.dxr'
+        data = bytearray(image.read_bytes())
+        # Current canonical TEXT,,STACK, not the historical TX2 marker.
+        struct.pack_into('<Q', data, 16, (count << 18) | 16)
+        image.write_bytes(data)
+        report = folder / 'test.report.txt'
+        report.write_text(report.read_text())
+    perf = audit.load('perf', analyzer)
+    rows = list(audit.scan_run(run, perf))
+    assert len(rows) == 2
+    assert {r['opt']: r['words'] for r in rows} == {'noopt': 21, 'opt': 20}
+    assert all(r['companion_words'] == 16 and r['oracle_status'] == 'verified' for r in rows)
+    assert rows[0]['companion_digest'] == rows[1]['companion_digest']
+    assert verdict(rows, 'words', size_only=True)['acceptance'] == 'pass'
+    assert verdict([rows[0], dict(rows[1], companion_digest='c'*64)], 'words',
+                   size_only=True)['verdict'] == 'companion_unverified'
+    assert not any(r['metric'] == 'ticks' for r in audit.comparisons(rows, size_only=True))
+    def size_cli(name, rc, *extra):
+        p = subprocess.run([sys.executable, str(AUDITOR), '--run-dir', str(run),
+                            '--out-dir', str(root/name), '--analyzer', str(analyzer),
+                            '--size-only', *extra], capture_output=True, text=True)
+        assert p.returncode == rc, (name, p.returncode, p.stdout, p.stderr)
+    size_cli('multiunit-pass', 0)
+    folder = run / 'cells/opt/run'
+    obj = folder / 'p10run-004-companion-2.dobj'
+    original = obj.read_bytes()
+    obj.unlink()
+    size_cli('missing-companion', 2)
+    obj.write_bytes(original)
+    image = folder / 'test.dxr'
+    report = folder / 'test.report.txt'
+    image.write_bytes(image.read_bytes())
+    report.write_text(report.read_text())
+    data = bytearray(image.read_bytes())
+    struct.pack_into('<Q', data, 16, 4 << 18)
+    image.write_bytes(data)
+    report.write_text(report.read_text())
+    size_cli('invalid-stack-header', 2)
+
+    # Real native report schema with both IT0 and MA10 grant totals.
+    # The observer's normal interval records are accepted only with
+    # a matching model, complete counts and no special control records.
+    for memory, label, tag in (('ma10', 'MA10-EXPERIMENTAL', 'MA10_EXPERIMENTAL'),
+                                ('161c', '161C', '161C')):
+        emu = 'ka10-rtl-'+memory
+        text = ('========== p10run report ==========\n'
+                'machine=ka10\nemulator='+emu+'\ntermination=HALT\nrc=0\nresult=PASS\n'
+                '\n========== '+emu+' output ==========\n'
+                'P10RUN_STOP_V1 HALT 001002 3\n'
+                'P10RUN_WORD_V1 0 001100 000000000000\n'
+                '\n========== backend diagnostics ==========\n'
+                'KA10_RTL_MODEL '+ 'a'*64+' '+label+' 20ns\n'
+                'KA10_RTL_INTERVAL 001000 201 30\n'
+                'KA10_RTL_INTERVAL 001001 202 40\n'
+                'KA10_RTL_'+tag+' 2 70\n')
+        if memory == 'ma10':
+            text += ('KA10_RTL_FETCH_TOTAL 2 72\n'
+                     'KA10_RTL_FETCH_OP 201 1 31\nKA10_RTL_FETCH_OP 202 1 41\n')
+        p = root / ('rtl-'+memory+'.txt')
+        p.write_text(text)
+        result = perf.read_report(p)
+        assert result['schema'] == 'p10perf-ka10-rtl-it0-'+memory
+        assert result['ticks'] == 70 and result['intervals'] == 2
+        for bad in (text.replace(' 2 70\n', ' 2 71\n'),
+                    text.replace('HALT 001002 3', 'HALT 001002 4'),
+                    text.replace('emulator='+emu, 'emulator=ka10-rtl-'+
+                                 ('161c' if memory == 'ma10' else 'ma10')),
+                    text+'KA10_RTL_PI_ENTRY 001000 000046 30\n',
+                    text.replace('rc=0', 'rc=1')):
+            p.write_text(bad)
+            try:
+                perf.read_report(p)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError('invalid RTL archive accepted')
+        if memory == 'ma10':
+            p.write_text(text.replace(' 2 72\n', ' 2 73\n'))
+            try:
+                perf.read_report(p)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError('wrong MA10 grant aggregate accepted')
+        p.write_text(text)
+    old = perf.read_report(root/'rtl-ma10.txt')
+    new = perf.read_report(root/'rtl-161c.txt')
+    try:
+        perf.compare(old, new, Decimal(0))
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('mixed RTL models compared')
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--analyzer', type=Path,
+                        default=Path(os.environ['PDP10_PREFIX']) / 'bin/p10perf')
+    args = parser.parse_args()
     gates()
     tmp = Path(os.environ.get('TMPDIR') or Path.home() / 'tmp')
     tmp.mkdir(parents=True, exist_ok=True)
@@ -103,7 +223,7 @@ def main():
         run = root / 'run-v1'
         archive(run, 'noopt', 100)
         folder = archive(run, 'opt', 90)
-        analyzer = Path(os.environ['PDP10_PREFIX']) / 'bin/p10perf'
+        analyzer = args.analyzer
         def cli(name, rc, *extra):
             out = root / name
             p = subprocess.run([sys.executable, str(AUDITOR), '--run-dir', str(run),
@@ -160,6 +280,7 @@ def main():
         status = run / 'cells/opt/status'
         status.write_text(status.read_text().replace('status=pass', 'status=fail'))
         cli('failed-cell-v1', 1)
+        additional_gates(root, analyzer)
     print('Unified optimization audit: PASS')
 
 

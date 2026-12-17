@@ -14,10 +14,15 @@ mkdir -p "$TMPDIR"
 ./run-tests.sh -j20
 ```
 
-All seven registered emulator backends are selected by default.
+All ten registered emulator backends are selected by default.
 SIMH covers all four CPUs; AAP covers PDP-6, PCjs KA10, PDP10-JS KI10,
-and KLH10, KLH10-ITS and TS10 KS10. KL10 and KX10 are not enabled.
+and KLH10, KLH10-ITS and TS10 KS10. The Verilator references are
+pdp6-rtl (Type 166 APR, Type 162 fast memory and Type 161C core),
+ka10-rtl-ma10 and ka10-rtl-161c. KL10 and KX10 are not enabled.
 Backends run sequentially with the requested number of parallel workers.
+Install the three RTL models and their daimos-tools adapters first;
+an unavailable model or rejected guest is a failure, not a pass.
+For the current PDP-6/KA10 scope, use --cpu pdp6,ka10.
 
 GCC optimization levels are O0, O1, O2 and Os; KCC has optimized and
 unoptimized profiles. Native, base and PDP-10 target families are
@@ -40,6 +45,54 @@ A scheduled cell is not evidence that it passed.
 ./run-tests.sh --emulator simh --cell-file failures.tsv -j4
 ```
 
+Separate-unit ABI tests use the ordinary semantic matrix. A
+semantic-linkage entry declares one semantic-link-unit comment per
+companion (repository-relative source plus explicit compiler:optimization
+choices) and semantic-link-abi (currently normalized71).
+The runner expands the independent per-unit choices, compiles all units
+separately with the existing compiler helper, selects the shared base
+target ABI, and records the ordered companion compiler/optimization
+profiles in the cell identity. Existing one-companion profiles retain
+their spelling. The companion source list is checked at restart.
+The main compiler selects the freestanding libc; GCC uses the
+normalized 71-bit libgcc selection and referenced KCC helpers are
+retained when any unit needs them. These fixtures have no
+mixed hosted-library calls. The --compiler/--opt filters select the
+main unit; companion profiles are explicitly fixed by the test policy.
+
+```sh
+./run-tests.sh --cpu pdp6,ka10 --source tests/semantic/abi/varargs.c
+```
+
+The fixed-call, varargs, runtime-helper, aggregate-stack and relocation
+entry points reuse the original assertion sources in misc/compat.
+The runtime-helper fixture requires both a KCC and a GCC provider
+in the same link. All 378 ABI cells across six PDP-6/KA10 backends
+pass with KCC opt/noopt and GCC O0/O1/O2/Os main units and explicit
+KCC opt/GCC O1 companion choices. The original KS10 special suites
+are retained outside the current work scope.
+
+Optimization comparisons can reuse an existing matrix archive without
+compiling or executing any guest again:
+
+```sh
+python3 tools/audit-optimization-quality-v3.py --run-dir "$RUN" \
+    --size-only --out-dir "$AUDIT"
+```
+
+Repeat --run-dir for other backend output directories. The auditor
+sums primary and declared companion object extents and reads the
+linked resident extent. The fixed companion profiles and digests,
+runtime archive and successful named oracle must match. --size-only
+requires correctness and memory gates but does not claim timing or
+stack acceptance. Without it, timing remains required; ordinary
+KA10 RTL IT0 profiles are supported with distinct MA10/161C identities.
+See OPTIMIZATION-QUALITY-P10PERF-20261202-V3.MD in pdp10-doc.
+The existing 391-cell archive yields 384 C cells and 318 comparisons:
+all correctness pairs pass; 77 object and 77 resident size rule
+violations remain. The 108 KA10 RTL C cells yield 90 timing
+comparisons, 70 passing and 20 rule violations. No extra guest run.
+
 Successful checkpoints are reused on restart. Failures are retried by
 default. The normal strict exit policy is required for acceptance.
 The optional ice-only exit policy is for triage: ordinary failed cells
@@ -57,7 +110,29 @@ Timeout and other runner controls are described in `history/parallel-cells.md`.
 
 `SPECIAL_TESTS.tsv` registers current standalone regression suites.
 Source-located diagnostic assertions are special tests rather than
-matrix cells.
+matrix cells. Hardware references participate in the ordinary semantic
+matrix; the special registry retains precise interrupt, protection,
+register, timing and negative controls that C execution does not
+replace. The hardware-reference suite is enabled for both CPUs and
+requires both KA10 memory models, not an ambient single-model override.
+
+```sh
+./run-tests.sh --cpu pdp6,ka10 --list-only
+./run-tests.sh --emulator pdp6-rtl --cpu pdp6
+./run-tests.sh --emulator ka10-rtl-ma10 --cpu ka10
+./run-tests.sh --emulator ka10-rtl-161c --cpu ka10
+./run-misc-tests.sh hardware-reference
+```
+
+The PDP-6/KA10 list-only selection on 2026-12-17 contains 146420
+cells across six backends, including 50982 RTL cells. Eight selected
+KCC semantic cells and the PDP-6 registered reference test pass on
+Charybdis. This is initial integration evidence, not a complete sweep.
+The PDP-6 RTL adapter admits ordinary executive BLT as well as scalar
+execution; traps, I/O, XCT, unqualified control states and out-of-image
+execution remain rejected. Both reference models retain the bounded
+16K memory limit. The current PDP-6/KA10 selection is 146811 cells
+(51149 RTL); selection is not evidence of full execution.
 
 ```sh
 ./run-misc-tests.sh run-id test-diagnostic-oracles
@@ -67,13 +142,28 @@ matrix cells.
 ./run-misc-tests.sh pdp10-tools
 ```
 
-The registered manual assembly suites are arithmetic-shifts (existing
-ASH/ASHC result, overflow and trap fixtures) and asm-minimal (existing
-75-input, three-variant calibration). Use run-id ID --manual. Select a
-matched compiler-runtime prefix as required by the existing dispatcher.
-The installed emulator set currently fails eight of ten ASH cells;
-explicitly selected corrected private candidates pass ten of ten.
-The assembly calibration passes nine of nine native executions.
+Standalone assembly guests are ordinary semantic-assembly entries
+in COMPILER_MATRIX.tsv, with native CPU admission columns, compiler
+selector asm and optimization none. They do not invoke a C compiler.
+The fixture declares semantic-expect and semantic-step-limit; both a
+successful readback and actual HALT are required. The runner uses the
+existing isolated bare-machine runtime prefix and normal checkpoints.
+
+```sh
+./run-tests.sh --cpu pdp6,ka10 --compiler asm
+./run-tests.sh --cpu pdp6 --source tests/semantic/kcc-pdp6-negative-fp-runtime-v1.c
+```
+
+The original ASH/ASHC boundary/flag source is admitted on PDP-6 and
+KA10 (seven CPU/backend combinations PASS). The manual arithmetic-shifts
+suite retains the other CPU boundaries and trap cases, not the four
+duplicate software executions. The asm-minimal calibration remains
+special because it compares original objects, image sizes and timing.
+The PDP-6 negative rounded-FP runtime source now runs as ordinary KCC
+native opt/noopt cells (six PASS); its duplicate shell wrapper is
+retired with its original Git identity and hash. The current combined
+ABI, runtime and ASH selection passes 391/391 cells across six backends.
+No complete compiler matrix sweep is implied.
 
 Manual roots require explicit selection or the manual dispatcher.
 `./run-special-tests.sh list` lists those roots.

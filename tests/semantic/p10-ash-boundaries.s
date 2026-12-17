@@ -1,3 +1,5 @@
+; semantic-expect: fail_id=0
+; semantic-step-limit: 150000
 ; PDP-6 and KA10 ASH/ASHC result and sticky arithmetic overflow.
 ; DEC KA10 maintenance manual, section 4.4.1.2 and ARF signal glossary.
 ; Independent bit-by-bit qualification covers all 512 count encodings.

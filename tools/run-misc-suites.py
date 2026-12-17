@@ -81,6 +81,9 @@ def run_selected(test_id, allow_manual=False):
     if timeout <= 0:
         raise SystemExit("nonpositive registered test timeout: " + test_id)
     env = compiler_guest_env(ENV) if row["group"] in COMPILER_GUEST_GROUPS else ENV
+    if row["group"] == "hardware-reference":
+        env = dict(env)
+        env.pop("P10PERF_KA_RTL_BUILD", None)
     if row["group"] == "kcc-host":
         kcc = Path(os.environ.get("KCC_REPO", "../kcc")).resolve()
         if not (kcc / "cc.c").is_file():
@@ -150,6 +153,13 @@ def main(suite):
         failures += run_special("verify")
         failures += run_special("compat")
         failures += run_special("validation")
+    elif suite == "hardware-reference":
+        # A regular reference gate, independent of the unrestricted
+        # compiler matrix. An ambient single-model selection must not
+        # silently omit one KA10 memory reference.
+        env = dict(ENV)
+        env.pop("P10PERF_KA_RTL_BUILD", None)
+        failures += run_special("hardware-reference", env=env)
     elif suite in ("das-fast", "das", "das-native"):
         das = Path(os.environ.get("DAS_ROOT", "../das")).resolve()
         if not (das / "das.c").is_file():

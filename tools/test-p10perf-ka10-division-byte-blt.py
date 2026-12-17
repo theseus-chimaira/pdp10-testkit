@@ -4,6 +4,10 @@ import argparse
 import os
 from pathlib import Path
 from p10perf_js_testlib import backend_env, read_profile
+from p10perf_ka10_fixtures import (BYTE_SOURCE, BYTE_CHECKS,
+                                  BYTE_FAST_SOURCE, BYTE_FAST_CHECKS,
+                                  DIVIDE_MODES_SOURCE, DIVIDE_MODES_CHECKS,
+                                  integer_mode_fixtures, double_shift_fixtures)
 
 
 
@@ -25,33 +29,7 @@ def main():
             p["blt_repeat_steps"]), p
         return p
 
-    d = profile("ka10-perf-division", """
-.text
-.globl __start
-.globl got
-.globl rem
-.globl got2
-.globl got3
-__start:
-    movei 1,17
-    idivi 1,4
-    movem 1,got
-    movem 2,rem
-    movei 3,20
-    movei 4,2
-    idiv 3,4
-    movem 3,got2
-    movei 5,0
-    movei 6,22
-    divi 5,3
-    movem 5,got3
-    jrst 4,0
-.data
-got: .word 0
-rem: .word 0
-got2: .word 0
-got3: .word 0
-""", ("got=3", "rem=3", "got2=10", "got3=6"))
+    d = profile("ka10-perf-division", DIVIDE_MODES_SOURCE, DIVIDE_MODES_CHECKS)
     assert d["complete"] and d["intervals"] == 12, d
     for op, ns in [("231", 15700), ("230", 16200), ("235", 15400)]:
         assert d["opcodes"][op]["nominal_ns"] == ns, d
@@ -59,34 +37,7 @@ got3: .word 0
 
     # Start with P=36 and S=7, then increment to P=29.
     # A pointer at P=1 wraps to the next word at P=29.
-    b = profile("ka10-perf-bytes", """
-.text
-.globl __start
-.globl got
-.globl got2
-.globl packed
-.globl nextword
-__start:
-    movei 1,101
-    idpb 1,ptr
-    ldb 2,ptr
-    movem 2,got
-    movei 1,102
-    dpb 1,ptr
-    ildb 3,ptr
-    movem 3,got2
-    ibp ptr2
-    movei 1,103
-    dpb 1,ptr2
-    jrst 4,0
-.data
-ptr: .word 0440700000000+packed
-ptr2: .word 0010700000000+packed
-packed: .word 0
-nextword: .word 0
-got: .word 0
-got2: .word 0
-""", ("got=101", "got2=0", "packed=410000000000", "nextword=414000000000"))
+    b = profile("ka10-perf-bytes", BYTE_SOURCE, BYTE_CHECKS)
     assert b["complete"] and b["intervals"] == 11, b
     assert b["byte_phase_steps"] == 5 and b["indirect_decode_steps"] == 0, b
     for op, ns in [("136",10690), ("135",9420), ("137",20540),
@@ -116,21 +67,7 @@ last: .word 0
     assert t["opcodes"]["251"] == {
         "intervals": 1, "priced_intervals": 1, "nominal_ns": 8800}, t
 
-    fast = profile("ka10-perf-byte-fast", """
-.text
-.globl __start
-.globl got
-__start:
-    move 4,p
-    movei 1,101
-    idpb 1,4
-    ldb 2,4
-    movem 2,got
-    jrst 4,0
-.data
-p: .word 0440700000003
-got: .word 0
-""", ("got=101",))
+    fast = profile("ka10-perf-byte-fast", BYTE_FAST_SOURCE, BYTE_FAST_CHECKS)
     assert fast["complete"] and fast["byte_phase_steps"] == 2, fast
     assert fast["opcodes"]["136"]["nominal_ns"] == 9810, fast
     assert fast["opcodes"]["135"]["nominal_ns"] == 8740, fast
@@ -183,6 +120,12 @@ got2: .word 0
     assert not e["complete"] and e["unpriced_intervals"] == 2, e
     assert e["opcodes"]["231"] == {
         "intervals": 2, "priced_intervals": 1, "nominal_ns": 15700}, e
+    semantic_env = dict(env, P10PERF_KA_V1="0")
+    for name, source, checks in (*integer_mode_fixtures(reg), *double_shift_fixtures(reg)):
+        for backend in ("simh", "pcjs"):
+            reg.run(name + "-" + backend, "ka10", backend, source, checks,
+                    extra=("--step-limit", "600"),
+                    stop="HALT" if backend == "pcjs" else None, env=semantic_env)
     print("p10perf-ka10-division-byte-blt: PASS")
 
 

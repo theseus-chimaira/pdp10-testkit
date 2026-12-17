@@ -2,6 +2,7 @@
 from __future__ import print_function
 import argparse
 import hashlib
+import itertools
 import csv
 import multiprocessing
 import os
@@ -127,7 +128,7 @@ XMOVEI XMOVEM XJRST XJEN XPCW XHLLI XHLLM XHLL XHLR XHRL XHRR
 '''.split())
 
 DIRECTIVE_RE = re.compile(
-    r'^\s*(?:/\*\s*|\*\s+)(codegen-[a-z-]+)\s*:\s*(.*?)\s*(?:\*/)?\s*$')
+    r'^\s*(?:/\*\s*|\*\s+)((?:codegen|semantic)-[a-z-]+)\s*:\s*(.*?)\s*(?:\*/)?\s*$')
 LABEL_RE = re.compile(r'^\s*(?:[A-Za-z_.$%][A-Za-z0-9_.$%]*:\s*)?([A-Za-z][A-Za-z0-9_.]*)\b')
 KCC_RUNTIME_SYMBOLS = ('$ADJBP', '$KDFAD', '$KDFSB', '$KDFMP', '$KDFDV', '$ZERO',
                        '__kcc_divdi3', '__kcc_moddi3', '__kcc_udivdi3',
@@ -189,7 +190,7 @@ def read_source_list(path, registered):
                     continue
                 parts = Path(name).parts
                 if (not name.startswith('tests/') or '..' in parts or
-                        not name.endswith('.c')):
+                        not name.endswith(('.c', '.s', '.S'))):
                     raise ValueError('invalid source path at line %d: %s' %
                                      (number, name))
                 if name in seen:
@@ -226,7 +227,8 @@ def read_failure_cell_list(path):
             for lineno, row in enumerate(reader, 2):
                 key = tuple((row.get(f) or '').strip() for f in required[:5])
                 status = (row.get('status') or '').strip()
-                if not key[0].startswith('tests/') or not key[0].endswith('.c'):
+                if (not key[0].startswith('tests/') or '..' in Path(key[0]).parts or
+                        not key[0].endswith(('.c', '.s', '.S'))):
                     raise ValueError('invalid source at line %d' % lineno)
                 if status not in FAIL_STATUSES | set(['running', 'not_run']):
                     raise ValueError('not a failing/incomplete cell at line %d: %s' %
@@ -434,8 +436,11 @@ def directives(src):
                 if in_comment:
                     m = DIRECTIVE_RE.match(line)
                     if m:
-                        out.setdefault(m.group(1), []).extend(
-                            shlex.split(m.group(2)))
+                        key, value = m.group(1), shlex.split(m.group(2))
+                        if key == 'semantic-link-unit':
+                            out.setdefault(key, []).append(value)
+                        else:
+                            out.setdefault(key, []).extend(value)
                 if '*/' in line:
                     in_comment = False
     except OSError:
@@ -719,7 +724,7 @@ def known_test_counts(rows):
 FILTER_CHOICES = {
     'family': set(['native', 'base', 'pdp10']),
     'cpu': set(MACHINES),
-    'opt': set(['opt', 'noopt', 'o0', 'o1', 'o2', 'os']),
+    'opt': set(['opt', 'noopt', 'o0', 'o1', 'o2', 'os', 'none']),
 }
 
 
@@ -795,7 +800,7 @@ Restart behavior:
     ap.add_argument('--out-dir', default=os.environ.get('P10_SWEEP_OUTDIR', str(DEFAULT_OUTROOT)),
                     help='stable restart/output directory; default: workdir/full-sweep-current')
     ap.add_argument('--compiler', default=os.environ.get('P10_SWEEP_COMPILER', 'all'),
-                    choices=('all', 'kcc', 'gcc'), help='compiler family to run; default: all')
+                    choices=('all', 'kcc', 'gcc', 'asm'), help='compiler or standalone assembly; default: all')
     ap.add_argument('--family', default=os.environ.get('P10_SWEEP_FAMILY', 'all'),
                     metavar='LIST',
                     help='compiler target family/families: all,native,base,pdp10 or comma list')
@@ -893,7 +898,12 @@ def gcc_profiles():
 
 
 def all_profiles():
-    return kcc_profiles() + gcc_profiles()
+    # Standalone architectural guests have no C compiler/optimization.
+    assembly = [dict(compiler='asm', profile='asm-' + cpu,
+                     family='native', arch=cpu, machine=cpu,
+                     optname='none', matrix_column=cpu)
+                for cpu in ('pdp6', 'ka10')]
+    return kcc_profiles() + gcc_profiles() + assembly
 
 
 def active_matrix_status(kind, value):
@@ -909,11 +919,57 @@ def active_matrix_status(kind, value):
     return False
 
 
+def linkage_profiles(test, profile, policy, candidates):
+    """Expand explicit per-unit compiler choices using ordinary profiles.
+
+    Only the shared base normalized-71 ABI is admitted. Separate units
+    keep their declared order and each is independently compiled.
+    """
+    units = policy.get('semantic-link-unit', [])
+    if (not units or policy.get('semantic-link-abi') != ['normalized71']
+            or profile['family'] != 'base'):
+        raise ValueError('invalid semantic linkage policy: ' + test)
+    choices = []
+    paths = {(ROOT / test).resolve()}
+    for unit in units:
+        if len(unit) < 2:
+            raise ValueError('missing semantic companion profile: ' + test)
+        source = unit[0]
+        path = (ROOT / source).resolve()
+        if (not path.is_relative_to(ROOT) or not path.is_file() or
+                path.suffix != '.c' or path in paths or
+                Path(source).is_absolute() or '..' in Path(source).parts or
+                any(ch.isspace() for ch in source)):
+            raise ValueError('invalid/duplicate semantic companion: ' + source)
+        paths.add(path)
+        seen = set()
+        profiles = []
+        for choice in unit[1:]:
+            key = tuple(choice.split(':')) + (profile['machine'], profile['family'])
+            if key in seen or key not in candidates or key[0] not in ('gcc', 'kcc'):
+                raise ValueError('invalid/duplicate semantic companion profile: ' + choice)
+            seen.add(key)
+            profiles.append((source, candidates[key]))
+        choices.append(profiles)
+    for companions in itertools.product(*choices):
+        cell = dict(profile, companions=companions)
+        cell['profile'] += ''.join('-with-' + peer['compiler'] + '-' +
+                                   peer['optname'] for _, peer in companions)
+        yield cell
+
+
+def companion_sources(cell):
+    """Keep the original single-unit checkpoint spelling."""
+    return ' '.join(source for source, _ in cell.get('companions', ()))
+
+
 def build_cells(rows, profiles, kind_filter=None):
     semantic_cells = []
     codegen_cells = []
     missing = []
     ignored_status = {}
+    peer_profiles = {(p['compiler'], p['optname'], p['machine'], p['family']): p
+                     for p in all_profiles()}
     for row in rows:
         test = row.get('test', '')
         kind = matrix_kind(row.get('group', ''))
@@ -924,7 +980,12 @@ def build_cells(rows, profiles, kind_filter=None):
         if not source_exists(test):
             missing.append(test)
             continue
+        linkage = (directives(ROOT / test)
+                   if row.get('group') == 'semantic-linkage' else None)
+        assembly = row.get('group') == 'semantic-assembly'
         for profile in profiles:
+            if assembly != (profile['compiler'] == 'asm'):
+                continue
             col = profile.get('matrix_column', '')
             value = (row.get(col, '') or '').strip().lower()
             if active_matrix_status(kind, value):
@@ -933,7 +994,11 @@ def build_cells(rows, profiles, kind_filter=None):
                 cell['matrix_status'] = value
                 cell['matrix_column'] = col
                 if kind == 'semantic':
-                    semantic_cells.append((test, cell))
+                    if linkage is not None:
+                        semantic_cells.extend((test, linked) for linked in
+                            linkage_profiles(test, cell, linkage, peer_profiles))
+                    else:
+                        semantic_cells.append((test, cell))
                 else:
                     codegen_cells.append((test, cell))
             elif value not in INACTIVE_MATRIX_STATUSES:
@@ -970,6 +1035,11 @@ def read_status_file(path):
         return None
     return row or None
 
+def semantic_runtime_compiler(compiler):
+    # A standalone fixture uses the existing non-OS runtime prefix.
+    return 'kcc' if compiler == 'asm' else compiler
+
+
 def read_cell_status(outroot, src, cell, archive_digests=None):
     row = read_status_file(status_path(outroot, src, cell))
     if not row:
@@ -989,7 +1059,9 @@ def read_cell_status(outroot, src, cell, archive_digests=None):
         # changes. This is specific to execution, not codegen-only tests.
         if row.get('runtime_library_policy') != COMPILER_STDLIB_POLICY:
             return None
-        compiler = cell['compiler']
+        if row.get('companion', '') != companion_sources(cell):
+            return None
+        compiler = semantic_runtime_compiler(cell['compiler'])
         if archive_digests is None:
             digest = compiler_stdlib_sha256(PDP10_PREFIX, compiler)
         else:
@@ -1002,7 +1074,7 @@ def read_cell_status(outroot, src, cell, archive_digests=None):
     return row
 
 
-def write_status_file(outroot, line):
+def write_status_file(outroot, line, companion=None):
     src, machine, compiler, profile, kind = line[:5]
     cdir = outroot / 'cells' / safe_name('%s__%s__%s__%s' % (compiler, profile, machine, src))
     cdir.mkdir(parents=True, exist_ok=True)
@@ -1012,10 +1084,13 @@ def write_status_file(outroot, line):
         f.write('# transient restart checkpoint; COMPILER_MATRIX.tsv is the only matrix\n')
         for key in STATUS_FIELDS:
             f.write('%s=%s\n' % (key, row.get(key, '')))
+        if companion:
+            f.write('companion=%s\n' % companion)
         if kind == 'semantic':
             f.write('runtime_library_policy=%s\n' % COMPILER_STDLIB_POLICY)
             f.write('runtime_library_sha256=%s\n' %
-                    compiler_stdlib_sha256(PDP10_PREFIX, compiler))
+                    compiler_stdlib_sha256(PDP10_PREFIX,
+                                            semantic_runtime_compiler(compiler)))
 
 
 
@@ -1547,7 +1622,68 @@ def begin_cell_run(outroot, src, cell, kind):
     return cdir
 
 
+def run_assembly_cell(idx, total, src, cell, outroot, bins, announce=True):
+    # Assembly is an ordinary semantic cell, with its own explicit
+    # readback/HALT oracle instead of the C startup/return contract.
+    cdir = begin_cell_run(outroot, src, cell, 'semantic')
+    rdir = cdir / 'run'
+    rdir.mkdir()
+    log_path = cdir / 'cell.log'
+    log_path.write_text('')
+    t0 = time.time()
+    source = ROOT / src
+    text = read_text(source)
+    expectations = re.findall(r'(?m)^; semantic-expect: (.*)$', text)
+    budgets = re.findall(r'(?m)^; semantic-step-limit: (.*)$', text)
+    report = log_path
+    if (not expectations or
+            not all(re.fullmatch(r'\w+=[0-7]+', item) for item in expectations) or
+            len({item.split('=')[0] for item in expectations}) != len(expectations) or
+            len(budgets) != 1 or not re.fullmatch(r'[1-9][0-9]*', budgets[0])):
+        status = 'policy_fail'
+        log_path.write_text('missing assembly result or instruction budget policy\n')
+    else:
+        emulator = cell.get('emulator', 'simh')
+        run_name = execution_name(src)
+        p10_timeout, cell_timeout = semantic_wall_budget(cell, src)
+        cmd = [str(bins['p10run']), '--machine', cell['machine'],
+               '--emulator', emulator, '--mode', 'deposit', '--exec-mode', 'step',
+               '--step-limit', budgets[0], '--timeout', p10_timeout,
+               '--workdir', str(rdir), '--name', run_name]
+        for expectation in expectations:
+            cmd += ['--expect', expectation]
+        cmd.append(str(source))
+        runtime_env = compiler_stdlib_env(outroot, PDP10_PREFIX, 'kcc')
+        runtime_env['P10RUN_EMULATOR'] = emulator
+        report_path = rdir / (run_name + '.report.txt')
+        rc = run_cmd(cmd, ROOT, log_path, timeout=cell_timeout,
+                     done_report_path=report_path if emulator == 'simh' else None,
+                     env=runtime_env)
+        if report_path.is_file():
+            report = report_path
+        step_exhausted = (p10run_step_limit_exhausted(report_path) or
+                          p10run_simulator_wall_timeout(report_path))
+        status = p10run_failure_status(rc, read_text(log_path), step_exhausted)
+        if status == 'pass':
+            # Successful readbacks alone cannot prove guest termination.
+            halted = passed = False
+            if report_path.is_file():
+                with report_path.open(encoding='ascii', errors='replace') as stream:
+                    for line in stream:
+                        halted |= ('HALT instruction' in line if emulator == 'simh'
+                                   else line.strip() == 'termination=HALT')
+                        passed |= line.strip() == 'result=PASS'
+            if not (halted and passed):
+                status = 'timeout' if step_exhausted else 'run_fail'
+    line = [src, cell['machine'], 'asm', cell['profile'], 'semantic',
+            status, '%.2f' % (time.time() - t0), str(source), str(report)]
+    write_cell_result(outroot, line)
+    return status
+
+
 def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=True):
+    if cell['compiler'] == 'asm':
+        return run_assembly_cell(idx, total, src, cell, outroot, bins, announce)
     cdir = begin_cell_run(outroot, src, cell, 'semantic')
     adir = cdir / 'asm'
     rdir = cdir / 'run'
@@ -1560,7 +1696,29 @@ def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=Tr
         print('[%06d/%06d] semantic %-3s %-18s %-5s %s' % (idx, total, cell['compiler'], cell['profile'], cell['machine'], src))
         sys.stdout.flush()
     t0 = time.time()
-    compile_status = compile_to_asm(cell, src, asm_path, log_path, bins)
+    companions = cell.get('companions', ())
+    peer_asms = []
+    compilers = {cell['compiler']} | {peer['compiler'] for _, peer in companions}
+    abi_flags = ['-mlong-long-71bit'] if companions and cell['compiler'] == 'gcc' else []
+    if abi_flags:
+        compile_status = compile_to_asm(cell, src, asm_path, log_path, bins,
+                                        extra_options=abi_flags)
+    else:
+        compile_status = compile_to_asm(cell, src, asm_path, log_path, bins)
+    for index, (source, peer) in enumerate(companions):
+        if compile_status != 'pass':
+            break
+        peer_asm = adir / ('companion.s' if len(companions) == 1
+                           else 'companion-%d.s' % (index + 1))
+        with open(log_path, 'a') as log:
+            log.write('companion=%s profile=%s\n' % (source, peer['profile']))
+        peer_flags = ['-mlong-long-71bit'] if peer['compiler'] == 'gcc' else []
+        compile_status = compile_to_asm(peer, source, peer_asm,
+                                        log_path, bins, extra_options=peer_flags)
+        if compile_status == 'pass':
+            if peer['compiler'] == 'kcc':
+                normalize_kcc_asm_file(peer_asm, log_path)
+            peer_asms.append(peer_asm)
     if compile_status != 'pass':
         status = compile_failure_status(compile_status, read_text(log_path))
         report = str(log_path)
@@ -1577,6 +1735,8 @@ def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=Tr
                           'check matrix classification or compiler output.\n')
             report = str(log_path)
         else:
+            for peer_asm in peer_asms:
+                asm_text += '\n' + read_text(peer_asm)
             upstream_startup = not label_exists(asm_text, '__test_exit')
             p10_timeout, cell_timeout = semantic_wall_budget(cell, src)
             run_name = execution_name(src)
@@ -1607,12 +1767,14 @@ def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=Tr
                 if exported_label_exists(asm_text, label):
                     cmd += ['--examine', label]
             stub_exclude = set()
-            if cell['compiler'] == 'gcc':
+            if 'gcc' in compilers:
                 # The assembly was compiled separately. Select libgcc using
                 # its compiler architecture, not the emulator's machine.
                 # Preserve source-specific architecture/ABI overrides in
                 # the same order as compile_to_asm.
                 link_options = ['-march=' + cell['arch']]
+                if companions:
+                    link_options.append('-mlong-long-71bit')
                 link_options += [flag for flag in directives(ROOT / src).get(
                     'codegen-gcc-extra', []) if flag.startswith((
                         '-march=', '-mcpu=', '-mtune=', '-mlong-long-'))]
@@ -1628,6 +1790,7 @@ def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=Tr
                 # words. Keep its depth; provision a bounded stack.
                 startup = 'support/crt0-upstream-stack4096-v1.s'
             cmd += [str(ROOT / startup), str(asm_path)]
+            cmd.extend(str(path) for path in peer_asms)
             # Keep termination independent of startup selection and do not
             # redefine exit/abort when a test supplies its own implementation.
             for symbol in ('exit', 'abort'):
@@ -1713,7 +1876,7 @@ def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=Tr
                 with open(log_path, 'a') as log:
                     log.write('kcc_freestanding=%s\n' % ','.join(fragments))
             cmd += test_stubs(asm_text, rdir, exclude=stub_exclude)
-            if cell['compiler'] == 'kcc':
+            if 'kcc' in compilers:
                 required = needed_kcc_runtime_symbols("\n".join(runtime_inputs))
                 runtime_files = []
                 if required:
@@ -1774,7 +1937,10 @@ def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=Tr
                         report = str(log_path)
     elapsed = '%.2f' % (time.time() - t0)
     line = [src, cell['machine'], cell['compiler'], cell['profile'], 'semantic', status, elapsed, str(asm_path), report]
-    write_cell_result(outroot, line)
+    if companions:
+        write_status_file(outroot, line, companion_sources(cell))
+    else:
+        write_cell_result(outroot, line)
     return status
 
 
@@ -2466,6 +2632,8 @@ def main():
                                 if matrix_kind(row.get('group','')) == 'diagnostic'
                                 and source_exists(row.get('test','')))
     needed_compilers = set(p['compiler'] for _, p in semantic_cells + codegen_cells)
+    needed_compilers.update(peer['compiler'] for _, p in semantic_cells
+                            for _, peer in p.get('companions', ()))
     setup_prefix_env(needed_compilers)
 
     outroot.mkdir(parents=True, exist_ok=True)
@@ -2525,7 +2693,8 @@ def main():
     # Prepare compiler-specific runtime prefixes before any concurrent
     # semantic cells. Do not add the installed generic lib/libc.a:
     # p10run would silently pull unrelated hosted OS implementations.
-    semantic_compilers = {cell['compiler'] for _, cell in semantic_run}
+    semantic_compilers = {semantic_runtime_compiler(cell['compiler'])
+                          for _, cell in semantic_run}
     if semantic_compilers:
         print("Preparing compiler runtime libraries...",
               file=sys.stderr, flush=True)
