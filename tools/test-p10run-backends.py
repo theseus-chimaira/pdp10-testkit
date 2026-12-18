@@ -2,8 +2,11 @@
 """Installed alternate-emulator backend regression; no canonical matrix mutation."""
 import os
 from pathlib import Path
+import select
+import signal
 import subprocess
 import tempfile
+import time
 
 from compiler_stdlib_prefix import prepare_script_prefix
 
@@ -240,6 +243,66 @@ def run(name, cpu, backend, source, expected, result=0, stop=None,
         assert ("result=PASS\n" if result == 0 else "result=FAIL\n") in report
     print(name + ": PASS", flush=True)
     return out
+
+def backend_process_cleanup(source):
+    # EOF on this inherited pipe proves that both adapter and simulator
+    # stopped, even on hosts where init has not yet reaped the orphan.
+    fake = WORK / "waiting-backend"
+    fake.write_text("""#!/usr/bin/env python3
+import os, subprocess, sys
+from pathlib import Path
+child = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(300)'],
+                         pass_fds=(int(os.environ['TEST_PIPE']),))
+Path(os.environ['TEST_MARKER']).write_text('%d %d' % (os.getpid(), child.pid))
+child.wait()
+""", encoding="ascii")
+    fake.chmod(0o755)
+    for mode in ("timeout", "signal"):
+        marker = WORK / ("backend-" + mode + ".pids")
+        out = WORK / ("cleanup-" + mode)
+        read_fd, write_fd = os.pipe()
+        env = dict(ENV, P10RUN_NATIVE_RUNNER=str(fake), TEST_PIPE=str(write_fd),
+                   TEST_MARKER=str(marker))
+        cmd = [str(RUNNER), "--machine", "pdp6", "--mode", "deposit",
+               "--emulator", "pdp6-rtl", "--exec-mode", "step",
+               "--step-limit", "100", "--timeout",
+               "2" if mode == "timeout" else "30", "--workdir", str(out),
+               "--name", "guest", "--expect", "got=14", str(source)]
+        proc = None
+        try:
+            proc = subprocess.Popen(cmd, env=env, stdout=subprocess.PIPE,
+                                    stderr=subprocess.STDOUT, pass_fds=(write_fd,))
+            os.close(write_fd)
+            write_fd = None
+            deadline = time.monotonic() + 15
+            while not marker.is_file() or not marker.read_text().strip():
+                assert proc.poll() is None and time.monotonic() < deadline, mode
+                time.sleep(0.01)
+            if mode == "signal":
+                proc.send_signal(signal.SIGTERM)
+            output, _ = proc.communicate(timeout=10)
+            (WORK / ("cleanup-" + mode + ".log")).write_bytes(output)
+            assert proc.returncode == (124 if mode == "timeout" else 143), output
+            if mode == "timeout":
+                report = (out / "guest.report.txt").read_text()
+                assert "termination=WALL_TIMEOUT\n" in report, report
+            assert select.select([read_fd], [], [], 2)[0], (mode, "orphan retained pipe")
+            assert os.read(read_fd, 1) == b"", mode
+            print("backend-process-cleanup-" + mode + ": PASS", flush=True)
+        finally:
+            if proc is not None and proc.poll() is None:
+                proc.kill()
+                proc.wait()
+            if marker.is_file() and not select.select([read_fd], [], [], 0)[0]:
+                for pid in marker.read_text().split():
+                    try:
+                        os.kill(int(pid), signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+            if write_fd is not None:
+                os.close(write_fd)
+            os.close(read_fd)
+
 
 def ts10_console(env=None):
     source = fixture("ts10-console", TS10_CONSOLE)
@@ -851,6 +914,7 @@ def main():
     klh10_counted_step("klh10")
     klh10_counted_step("klh10-its")
     smoke = fixture("smoke", SMOKE)
+    backend_process_cleanup(smoke)
     loop = fixture("loop", LOOP)
     low = fixture("low", LOW)
     undefined = fixture("undefined", UNDEFINED)

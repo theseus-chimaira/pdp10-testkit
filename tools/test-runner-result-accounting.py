@@ -173,7 +173,7 @@ def test_missing_semantic_entry(runner, outroot):
 
 
 def test_semantic_wall_budget(runner):
-    """AAP host-time defaults must not change other budgets or overrides."""
+    """Slow-model host-time defaults must not change other budgets or overrides."""
     from unittest.mock import patch
     src = 'tests/semantic/upstream/generic/961017-2.c'
     with patch.dict(os.environ, {}, clear=True), \
@@ -183,6 +183,11 @@ def test_semantic_wall_budget(runner):
             require(runner.semantic_wall_budget(
                 {'compiler':compiler,'emulator':'aap'}, src)==('600',602),
                 'incorrect AAP wall budget')
+            for backend in ('pdp6-rtl', 'ka10-rtl-ma10', 'ka10-rtl-161c',
+                            'ka10-rtl', 'ks10-rtl'):
+                require(runner.semantic_wall_budget(
+                    {'compiler':compiler,'emulator':backend}, src)==('180',190),
+                    'incorrect RTL wall budget: ' + backend)
         require(runner.semantic_wall_budget(
             {'compiler':'gcc','emulator':'simh'},src)==('18',20),
             'SIMH default changed')
@@ -191,9 +196,11 @@ def test_semantic_wall_budget(runner):
             'KCC wrap-test allowance lost')
         for key in ('P10_SWEEP_TIMEOUT','P10_SWEEP_CELL_TIMEOUT'):
             with patch.dict(os.environ, {key:'20'}):
-                require(runner.semantic_wall_budget(
-                    {'compiler':'gcc','emulator':'aap'},src)==('18',20),
-                    'AAP ignored explicit wall limit')
+                for backend in ('aap', 'pdp6-rtl', 'ka10-rtl-ma10',
+                                'ka10-rtl-161c'):
+                    require(runner.semantic_wall_budget(
+                        {'compiler':'gcc','emulator':backend},src)==('18',20),
+                        backend + ' ignored explicit wall limit')
 
 
 def test_semantic_report_name(runner, outroot):

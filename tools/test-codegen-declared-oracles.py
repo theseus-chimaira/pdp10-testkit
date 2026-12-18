@@ -108,7 +108,10 @@ def audit_registered_directives(runner):
     asserted = 0
     for row in rows:
         src = ROOT / row['test']
-        parsed = runner.directives(src)
+        # The runner also parses semantic link directives. This audit
+        # compares only codegen declarations, including unknown ones.
+        parsed = {name: args for name, args in runner.directives(src).items()
+                  if name.startswith('codegen-')}
         expected = {}
         for line in src.read_text(encoding='utf8', errors='replace').splitlines():
             if re.search(r'codegen-[a-z-]+\s*:',line):
@@ -189,9 +192,10 @@ def audit_registered_directives(runner):
                 require(row[cpu + '_pdp10'] == 'codegen',
                         'KCC PDP-10 macro failure cannot be silently hidden')
     # Six fixtures supply 16 forbidden forms, KCC v62a and v62j supply
-    # four and three additional helper symbols, and the macro fixture
-    # supplies two macros. Keep all existing inventory assertions.
-    require(counted > 400 and asserted == 16 + 4 + 3 + 2,
+    # four and three additional helper symbols, the macro fixture
+    # supplies two macros, and gcc_string_compare_size two symbols.
+    # Keep all existing inventory assertions.
+    require(counted > 400 and asserted == 16 + 4 + 3 + 2 + 2,
             'unexpected loss of declarative codegen test inventory: '
             '%d directives, %d args' % (counted, asserted))
     return counted, asserted
@@ -269,10 +273,36 @@ def test_runner_wiring(runner, scratch):
         runner.run_cmd = original_command
 
 
+def test_constant_loop_backedge(runner):
+    source = ROOT / 'tests/codegen/gcc/gcc_constant_loop_backedge.c'
+    policy = runner.directives(source)
+    start = 'gcc_constant_loop_backedge:\n%L6:\n\tsetzm 0(1)\n'
+    end = '\tpopj 17,\n'
+    for branch in ('jrst %L6', 'jumpge 3,%L6', 'sojge 4,%L6 ; loop',
+                   'aojl 4,%L6', 'aobjn 4,%L6'):
+        asm = start + '\t' + branch + '\n' + end
+        bad, miss, invalid = runner.regex_policy_failures(
+            asm, [], policy['codegen-require-regex'])
+        require(not (bad or miss or invalid),
+                'valid loop rejected: ' + branch)
+    for asm in (start + '\tjrst %L7\n%L7:\n' + end,
+                start + '\tjrst %L5\n' + end,
+                start + '\t; jrst %L6\n' + end,
+                start + '\tjump 3,%L6\n' + end,
+                start + '\tsoj 4,%L6\n' + end,
+                start + end,
+                start + '\tjrst %L6\n'):
+        bad, miss, invalid = runner.regex_policy_failures(
+            asm, [], policy['codegen-require-regex'])
+        require(miss and not invalid,
+                'invalid loop accepted: ' + repr(asm))
+
+
 def main():
     runner = load_runner()
     test_assembly_checks()
     test_macro_source()
+    test_constant_loop_backedge(runner)
     count, asserted = audit_registered_directives(runner)
     tmp = Path(os.environ.get('TMPDIR') or Path.home()/'tmp')
     tmp.mkdir(parents=True,exist_ok=True)

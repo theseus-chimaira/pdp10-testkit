@@ -75,6 +75,12 @@ P10_TIMEOUT = os.environ.get('P10_SWEEP_TIMEOUT', str(max(1, CELL_TIMEOUT - 2)))
 # AAP models the Type 166 at a finer granularity than SIMH. Keep a
 # separate host-time budget; never scale the guest instruction limit.
 AAP_DEFAULT_TIMEOUT = 600
+# RTL executes hardware clock transitions and needs a longer host budget
+# than instruction-level emulators. Leave room for linking and cleanup.
+RTL_DEFAULT_TIMEOUT = 180
+RTL_CELL_MARGIN = 10
+RTL_BACKENDS = frozenset(('pdp6-rtl', 'ka10-rtl', 'ka10-rtl-ma10',
+                          'ka10-rtl-161c', 'ks10-rtl'))
 
 
 def semantic_wall_budget(cell, src):
@@ -84,6 +90,8 @@ def semantic_wall_budget(cell, src):
         return P10_TIMEOUT, CELL_TIMEOUT
     if cell.get('emulator', 'simh') == 'aap':
         return str(AAP_DEFAULT_TIMEOUT), AAP_DEFAULT_TIMEOUT + 2
+    if cell.get('emulator', 'simh') in RTL_BACKENDS:
+        return str(RTL_DEFAULT_TIMEOUT), RTL_DEFAULT_TIMEOUT + RTL_CELL_MARGIN
     # Preserve the existing KCC wrap-test allowance on other backends.
     if (cell['compiler'] == 'kcc'
             and src == 'tests/semantic/upstream/generic/961017-2.c'):
@@ -103,7 +111,7 @@ FAIL_STATUSES = set(['compiler_ice', 'unexpected_compile_success', 'compile_fail
 # the process.  Never accept missing/unrecognized statuses as success.
 HARNESS_FATAL_STATUSES = set(['compiler_ice', 'setup_fail', 'policy_fail',
                              'not_run', 'running'])
-SEMANTIC_MATRIX_STATUSES = set(['semantic', 'run', 'runtime', 'ok', 'pending', 'fail', 'timeout', 'error'])
+SEMANTIC_MATRIX_STATUSES = set(['semantic', 'run', 'runtime', 'ok', 'pending', 'fail', 'timeout', 'error', 'rtl_too_long'])
 NEGATIVE_MATRIX_STATUSES = set(['negative', 'ok', 'pending', 'fail', 'timeout', 'error'])
 CODEGEN_MATRIX_STATUSES = set(['codegen', 'isa', 'ok', 'pending', 'fail',
                               'timeout', 'error'])
@@ -826,6 +834,8 @@ Restart behavior:
     source_group.add_argument('--cell-file', default=None, metavar='PATH',
                               help='replay only exact failing/incomplete cells '
                                    'listed in prior checkpoint TSV (no PASS cells)')
+    ap.add_argument('--include-rtl-too-long', action='store_true',
+                    help='include runtime-budget exclusions on RTL backends')
     ap.add_argument('--skip-failures', action='store_true',
                     help='also skip old failing cells, not only pass/compile_only cells')
     ap.add_argument('--exit-policy', choices=('strict', 'ice-only'),
@@ -2385,6 +2395,7 @@ def write_summary(path, outroot, args, semantic_test_count, codegen_test_count, 
         f.write('source_file=%s\n' % (args.source_file or 'none'))
         f.write('cell_file=%s\n' % (args.cell_file or 'none'))
         f.write('exit_policy=%s\n' % args.exit_policy)
+        f.write('rtl_too_long_skipped=%d\n' % getattr(args, 'rtl_too_long_skipped', 0))
         f.write('checkpoint_model=per-cell status\n')
         f.write('matrix=COMPILER_MATRIX.tsv\n')
         f.write('semantic_tests=%d\n' % semantic_test_count)
@@ -2460,6 +2471,12 @@ def print_selection(args, outroot, semantic_test_count, codegen_test_count, nega
 
 
 
+def rtl_budget_excluded(cell, backend, include=False):
+    """Budget exclusions affect semantic RTL execution only."""
+    return (not include and backend in RTL_BACKENDS and
+            cell.get('matrix_status') == 'rtl_too_long')
+
+
 def select_matrix_cells(args):
     """Select exactly the cells used by both planning and execution."""
     compiler_filter = args.compiler
@@ -2510,6 +2527,11 @@ def select_matrix_cells(args):
                           if cell_key(src, cell) in requested_cells]
         codegen_cells = [(src, cell) for src, cell in codegen_cells
                          if cell_key(src, cell) in requested_cells]
+    before = len(semantic_cells)
+    semantic_cells = [(src, cell) for src, cell in semantic_cells
+                      if not rtl_budget_excluded(cell, args.emulator,
+                                                 args.include_rtl_too_long)]
+    args.rtl_too_long_skipped = before - len(semantic_cells)
     return rows, profiles, semantic_cells, codegen_cells, missing_sources, ignored_status
 
 
@@ -2538,12 +2560,17 @@ def run_all_emulators(args, matrix):
             'ignored source/profile statuses' %
             (len(missing), sum(ignored.values())))
     semantic_by_cpu = {}
+    long_by_cpu = {}
     for _, cell in semantic:
         cpu = cell['machine']
         semantic_by_cpu[cpu] = semantic_by_cpu.get(cpu, 0) + 1
+        if cell.get('matrix_status') == 'rtl_too_long':
+            long_by_cpu[cpu] = long_by_cpu.get(cpu, 0) + 1
     counts = {
         backend: (sum(semantic_by_cpu.get(cpu, 0) for cpu in selected) +
-                  (len(nonsemantic) if backend == 'simh' else 0))
+                  (len(nonsemantic) if backend == 'simh' else 0) -
+                  (sum(long_by_cpu.get(cpu, 0) for cpu in selected)
+                   if backend in RTL_BACKENDS and not args.include_rtl_too_long else 0))
         for backend, selected in selections
     }
     # Keep only integer counts; do not retain the full parent matrix
@@ -2569,7 +2596,8 @@ def run_all_emulators(args, matrix):
                 cmd += [flag, value]
         for flag, enabled in (('--list-only', args.list_only),
                               ('--reset', args.reset),
-                              ('--skip-failures', args.skip_failures)):
+                              ('--skip-failures', args.skip_failures),
+                              ('--include-rtl-too-long', args.include_rtl_too_long)):
             if enabled:
                 cmd.append(flag)
         cmd += ['--overall-v1', str(total), str(processed),
@@ -2618,6 +2646,7 @@ def main():
           file=sys.stderr, flush=True)
     (rows, profiles, semantic_cells, codegen_cells,
      missing_sources, ignored_status) = select_matrix_cells(args)
+    print('rtl_too_long skipped: %d' % args.rtl_too_long_skipped)
     for _, cell in semantic_cells:
         cell['emulator'] = args.emulator
     scheduled_total = len(semantic_cells) + len(codegen_cells)
