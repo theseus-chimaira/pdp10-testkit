@@ -21,7 +21,7 @@ def main():
                                   3 << 18, 0, 0) + b'\0' * 72)
         assert audit.read_object(p) == (7, 2, 3)
         for magic in audit.OBJECT_MAGICS:
-            for suffix, abi in ((0, 0), (0o41, 71), (0o41, 72)):
+            for suffix, abi in ((0, 0), (0o41, 71), (0o41, 72), (0o67, 0), (0o70, 71), (0o70, 72)):
                 p.write_bytes(struct.pack('<5Q', magic | suffix, (7 << 18) | 2,
                                           3 << 18, abi, 0) + b'\0' * 72)
                 assert audit.read_object(p) == (7, 2, 3)

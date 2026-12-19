@@ -60,8 +60,11 @@ def read_object(path):
     with path.open('rb') as f:
         h = struct.unpack('<5Q', f.read(40))
     abi = h[3] & 0o777777
-    if not ((h[0] in OBJECT_MAGICS and abi == 0) or
-            (h[0] in tuple(m | 0o41 for m in OBJECT_MAGICS) and abi in (71, 72))) or any(x >> 36 for x in h):
+    suffix = h[0] & 0o77
+    base = h[0] & ~0o77
+    if not (base in OBJECT_MAGICS and
+            ((suffix in (0, 0o67) and abi == 0) or
+             (suffix in (0o41, 0o70) and abi in (71, 72)))) or any(x >> 36 for x in h):
         raise ValueError('invalid DOBJ header')
     text, data, bss = h[1] >> 18, h[1] & 0o777777, h[2] >> 18
     if path.stat().st_size < 8 * (5 + text + data):
