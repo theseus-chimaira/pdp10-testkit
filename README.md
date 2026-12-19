@@ -206,6 +206,23 @@ all correctness pairs pass; 77 object and 77 resident size rule
 violations remain. The 108 KA10 RTL C cells yield 90 timing
 comparisons, 70 passing and 20 rule violations. No extra guest run.
 
+For optimization triage, reuse the Policy auditor and generate a report
+of every failure, exact/near-equal measurement, unverified comparison,
+and primary assembly diff:
+
+```sh
+python3 tools/report-optimization-quality.py --run-dir "$RUN" \
+    --out-dir "$REPORT" --near-pct 5
+```
+
+Repeat `--run-dir` for separate backend archives, or use `--audit-dir`
+with existing combined auditor output. Near-equality (absolute percent
+change from baseline) is diagnostic only; existing Policy remains in
+force. The report includes target object/resident words, measured guest
+ticks, peak stack, and exact primary assembly file comparisons. See
+`report.md`, `failures.tsv`, `similar.tsv`, `unverified.tsv`,
+`failed-cells.tsv`, and `diffs/` in the output directory.
+
 Successful checkpoints are reused on restart. Failures are retried by
 default. The normal strict exit policy is required for acceptance.
 The optional ice-only exit policy is for triage: ordinary failed cells
