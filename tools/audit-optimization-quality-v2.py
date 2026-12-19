@@ -34,7 +34,8 @@ PASS = {'pass', 'compile_only', 'ok'}
 # One definition drives comparisons, replay selection and acceptance.
 # Text words are diagnostic; total object words are the RAM-size criterion.
 KCC_RULES = (('noopt', 'opt', 'words', 'strict'),
-             ('noopt', 'opt', 'text', 'diagnostic'))
+             ('noopt', 'opt', 'text', 'diagnostic'),
+             ('noopt', 'opt', 'ticks', 'diagnostic'))
 GCC_RULES = (('o0', 'o1', 'ticks', 'strict'),
              ('o1', 'o2', 'ticks', 'nonincreasing'),
              ('os', 'o2', 'ticks', 'nonincreasing'),
@@ -311,18 +312,18 @@ def main():
     for key, g in groups(rows).items():
         if len(selected) >= args.replay_limit:
             break
-        if key[2] != 'gcc' or key[5] != 'semantic':
+        if key[2] not in ('gcc', 'kcc') or key[5] != 'semantic':
             continue
         if args.run and key[0] not in args.run:
             continue
         available = set()
-        for a, b, metric, rule in GCC_RULES:
+        for a, b, metric, rule in (GCC_RULES if key[2] == 'gcc' else KCC_RULES):
             if metric != 'ticks':
                 continue
             if all(o in g and g[o].get('ini') and g[o]['status'] == 'pass'
                    for o in (a, b)) and g[a]['library'] and g[a]['library'] == g[b]['library']:
                 available.update((a, b))
-        for opt in ('o0', 'o1', 'o2', 'os'):
+        for opt in ('o0', 'o1', 'o2', 'os', 'noopt', 'opt'):
             if opt not in available:
                 continue
             r = g[opt]

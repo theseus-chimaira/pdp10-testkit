@@ -836,6 +836,9 @@ Restart behavior:
                                    'listed in prior checkpoint TSV (no PASS cells)')
     ap.add_argument('--include-rtl-too-long', action='store_true',
                     help='include runtime-budget exclusions on RTL backends')
+    ap.add_argument('--archive-sources', metavar='DIR',
+                    help='execute archived source-only assembly with the normal '
+                         'semantic oracle, without recompiling the test')
     ap.add_argument('--skip-failures', action='store_true',
                     help='also skip old failing cells, not only pass/compile_only cells')
     ap.add_argument('--exit-policy', choices=('strict', 'ice-only'),
@@ -1691,6 +1694,30 @@ def run_assembly_cell(idx, total, src, cell, outroot, bins, announce=True):
     return status
 
 
+def archived_assembly(src, cell, dest, log, index=None):
+    """Copy one exact archived cell input; never fall back to compilation."""
+    directory = cell_dir(Path(cell['archive_root']), src, cell).resolve()
+    row = read_status_file(directory / 'status')
+    expected = dict(test=src, machine=cell['machine'], compiler=cell['compiler'],
+                    profile=cell['profile'], kind='sources', status='compile_only')
+    if not row or any(row.get(k) != v for k, v in expected.items()):
+        raise ValueError('missing or mismatched archived source cell: ' + str(directory))
+    if row.get('companion', '') != companion_sources(cell):
+        raise ValueError('archived companion list differs: ' + str(directory))
+    primary = Path(row['asm']).resolve()
+    if primary.parent != directory / 'asm':
+        raise ValueError('assembly outside archived cell: ' + str(primary))
+    source = primary if index is None else primary.parent / (
+        'companion.s' if len(cell['companions']) == 1 else 'companion-%d.s' % (index + 1))
+    if not source.is_file() or source.stat().st_size == 0:
+        raise ValueError('missing archived assembly: ' + str(source))
+    shutil.copyfile(source, dest)
+    with log.open('a') as f:
+        f.write('archived_asm=%s sha256=%s\n' %
+                (source, hashlib.sha256(dest.read_bytes()).hexdigest()))
+    return 'pass'
+
+
 def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=True):
     if cell['compiler'] == 'asm':
         return run_assembly_cell(idx, total, src, cell, outroot, bins, announce)
@@ -1710,7 +1737,9 @@ def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=Tr
     peer_asms = []
     compilers = {cell['compiler']} | {peer['compiler'] for _, peer in companions}
     abi_flags = ['-mlong-long-71bit'] if companions and cell['compiler'] == 'gcc' else []
-    if abi_flags:
+    if cell.get('archive_root'):
+        compile_status = archived_assembly(src, cell, asm_path, log_path)
+    elif abi_flags:
         compile_status = compile_to_asm(cell, src, asm_path, log_path, bins,
                                         extra_options=abi_flags)
     else:
@@ -1723,8 +1752,11 @@ def run_semantic_cell(idx, total, src, cell, outroot, bins, libgcc1, announce=Tr
         with open(log_path, 'a') as log:
             log.write('companion=%s profile=%s\n' % (source, peer['profile']))
         peer_flags = ['-mlong-long-71bit'] if peer['compiler'] == 'gcc' else []
-        compile_status = compile_to_asm(peer, source, peer_asm,
-                                        log_path, bins, extra_options=peer_flags)
+        if cell.get('archive_root'):
+            compile_status = archived_assembly(src, cell, peer_asm, log_path, index)
+        else:
+            compile_status = compile_to_asm(peer, source, peer_asm,
+                                            log_path, bins, extra_options=peer_flags)
         if compile_status == 'pass':
             if peer['compiler'] == 'kcc':
                 normalize_kcc_asm_file(peer_asm, log_path)
@@ -2624,6 +2656,28 @@ def run_all_emulators(args, matrix):
 
 def main():
     args = parse_args(sys.argv[1:])
+    if args.archive_sources:
+        if args.kind != 'semantic' or args.emulator != 'simh':
+            die('--archive-sources requires --kind semantic --emulator simh')
+        if getattr(args, 'sources_only', False):
+            die('--archive-sources cannot generate source-only cells')
+        archive = Path(args.archive_sources).expanduser().resolve()
+        output = Path(args.out_dir).expanduser().resolve()
+        if not (archive / 'cells').is_dir():
+            die('missing source-only archive cells')
+        if output == archive or archive in output.parents or output in archive.parents:
+            die('archive and runtime evidence must be separate directories')
+        manifest = archive / 'completed-state.tsv'
+        if not manifest.is_file():
+            die('archive replay requires completed-state.tsv')
+        origin = str(archive) + '\n' + hashlib.sha256(manifest.read_bytes()).hexdigest() + '\n'
+        marker = output / 'source-archive-origin.txt'
+        if output.exists() and any(output.iterdir()):
+            if not marker.is_file() or marker.read_text() != origin:
+                die('runtime evidence belongs to a different or unidentified archive')
+        elif not args.list_only:
+            output.mkdir(parents=True, exist_ok=True)
+            marker.write_text(origin)
     print("Initializing PDP-10 sweep: jobs=%d, emulator=%s" %
           (args.jobs, args.emulator), file=sys.stderr, flush=True)
     matrix = emulator_matrix()
@@ -2646,6 +2700,11 @@ def main():
           file=sys.stderr, flush=True)
     (rows, profiles, semantic_cells, codegen_cells,
      missing_sources, ignored_status) = select_matrix_cells(args)
+    if args.archive_sources:
+        for src, cell in semantic_cells:
+            if cell['compiler'] == 'asm':
+                die('archive execution currently requires C compiler cells')
+            cell['archive_root'] = str(archive)
     print('rtl_too_long skipped: %d' % args.rtl_too_long_skipped)
     for _, cell in semantic_cells:
         cell['emulator'] = args.emulator
