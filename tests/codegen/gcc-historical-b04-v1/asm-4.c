@@ -1,3 +1,4 @@
+/* codegen-gcc-output-only: yes */
 /* GCC named-operand extended-asm compiler regression.
  * The original only requires successful compilation, not a DejaGNU
  * scan-assembler assertion (all backreference probes are disabled).

@@ -18,9 +18,9 @@
  * should be tested later through multiword arithmetic, overflow/carry
  * lowering, or dedicated assembler/opcode tests.
  *
- * The local numeric labels below are deliberately used inside each asm
- * block so that repeated inlining or multiple functions do not create
- * ordinary global-label collisions.
+ * GCC expands %= to a unique number for each inline asm instance.
+ * Use DAS symbol spelling rather than GNU assembler numeric labels,
+ * so repeated inlining cannot cause duplicate definitions.
  */
 
 
@@ -29,8 +29,8 @@ jfcl_direct_0(x)
 Sint x;
 {
   __asm__ __volatile__ (
-    "jfcl 0,1f\n"
-    "1:"
+    "jfcl 0,JFCL%=\n"
+    "JFCL%=:"
     :
     :
     : "memory");
@@ -43,8 +43,8 @@ jfcl_direct_1(x)
 Sint x;
 {
   __asm__ __volatile__ (
-    "jfcl 1,1f\n"
-    "1:"
+    "jfcl 1,JFCL%=\n"
+    "JFCL%=:"
     :
     :
     : "memory");
@@ -57,8 +57,8 @@ jfcl_direct_2(x)
 Sint x;
 {
   __asm__ __volatile__ (
-    "jfcl 2,1f\n"
-    "1:"
+    "jfcl 2,JFCL%=\n"
+    "JFCL%=:"
     :
     :
     : "memory");
@@ -71,8 +71,8 @@ jfcl_direct_3(x)
 Sint x;
 {
   __asm__ __volatile__ (
-    "jfcl 3,1f\n"
-    "1:"
+    "jfcl 3,JFCL%=\n"
+    "JFCL%=:"
     :
     :
     : "memory");
@@ -85,8 +85,8 @@ jfcl_direct_4(x)
 Sint x;
 {
   __asm__ __volatile__ (
-    "jfcl 4,1f\n"
-    "1:"
+    "jfcl 4,JFCL%=\n"
+    "JFCL%=:"
     :
     :
     : "memory");
@@ -99,8 +99,8 @@ jfcl_direct_5(x)
 Sint x;
 {
   __asm__ __volatile__ (
-    "jfcl 5,1f\n"
-    "1:"
+    "jfcl 5,JFCL%=\n"
+    "JFCL%=:"
     :
     :
     : "memory");
@@ -113,8 +113,8 @@ jfcl_direct_6(x)
 Sint x;
 {
   __asm__ __volatile__ (
-    "jfcl 6,1f\n"
-    "1:"
+    "jfcl 6,JFCL%=\n"
+    "JFCL%=:"
     :
     :
     : "memory");
@@ -127,8 +127,8 @@ jfcl_direct_7(x)
 Sint x;
 {
   __asm__ __volatile__ (
-    "jfcl 7,1f\n"
-    "1:"
+    "jfcl 7,JFCL%=\n"
+    "JFCL%=:"
     :
     :
     : "memory");
@@ -141,8 +141,8 @@ jfcl_direct_10(x)
 Sint x;
 {
   __asm__ __volatile__ (
-    "jfcl 10,1f\n"
-    "1:"
+    "jfcl 10,JFCL%=\n"
+    "JFCL%=:"
     :
     :
     : "memory");
@@ -155,8 +155,8 @@ jfcl_direct_11(x)
 Sint x;
 {
   __asm__ __volatile__ (
-    "jfcl 11,1f\n"
-    "1:"
+    "jfcl 11,JFCL%=\n"
+    "JFCL%=:"
     :
     :
     : "memory");
@@ -169,8 +169,8 @@ jfcl_direct_12(x)
 Sint x;
 {
   __asm__ __volatile__ (
-    "jfcl 12,1f\n"
-    "1:"
+    "jfcl 12,JFCL%=\n"
+    "JFCL%=:"
     :
     :
     : "memory");
@@ -183,8 +183,8 @@ jfcl_direct_13(x)
 Sint x;
 {
   __asm__ __volatile__ (
-    "jfcl 13,1f\n"
-    "1:"
+    "jfcl 13,JFCL%=\n"
+    "JFCL%=:"
     :
     :
     : "memory");
@@ -197,8 +197,8 @@ jfcl_direct_14(x)
 Sint x;
 {
   __asm__ __volatile__ (
-    "jfcl 14,1f\n"
-    "1:"
+    "jfcl 14,JFCL%=\n"
+    "JFCL%=:"
     :
     :
     : "memory");
@@ -211,8 +211,8 @@ jfcl_direct_15(x)
 Sint x;
 {
   __asm__ __volatile__ (
-    "jfcl 15,1f\n"
-    "1:"
+    "jfcl 15,JFCL%=\n"
+    "JFCL%=:"
     :
     :
     : "memory");
@@ -225,8 +225,8 @@ jfcl_direct_16(x)
 Sint x;
 {
   __asm__ __volatile__ (
-    "jfcl 16,1f\n"
-    "1:"
+    "jfcl 16,JFCL%=\n"
+    "JFCL%=:"
     :
     :
     : "memory");
@@ -239,8 +239,8 @@ jfcl_direct_17(x)
 Sint x;
 {
   __asm__ __volatile__ (
-    "jfcl 17,1f\n"
-    "1:"
+    "jfcl 17,JFCL%=\n"
+    "JFCL%=:"
     :
     :
     : "memory");
@@ -260,8 +260,8 @@ jfcl_alias_jfov(x)
 Sint x;
 {
   __asm__ __volatile__ (
-    "jfov 1f\n"
-    "1:"
+    "jfov JFCL%=\n"
+    "JFCL%=:"
     :
     :
     : "memory");
@@ -274,8 +274,8 @@ jfcl_alias_jcry1(x)
 Sint x;
 {
   __asm__ __volatile__ (
-    "jcry1 1f\n"
-    "1:"
+    "jcry1 JFCL%=\n"
+    "JFCL%=:"
     :
     :
     : "memory");
@@ -288,8 +288,8 @@ jfcl_alias_jcry0(x)
 Sint x;
 {
   __asm__ __volatile__ (
-    "jcry0 1f\n"
-    "1:"
+    "jcry0 JFCL%=\n"
+    "JFCL%=:"
     :
     :
     : "memory");
@@ -302,8 +302,8 @@ jfcl_alias_jcry(x)
 Sint x;
 {
   __asm__ __volatile__ (
-    "jcry 1f\n"
-    "1:"
+    "jcry JFCL%=\n"
+    "JFCL%=:"
     :
     :
     : "memory");
@@ -316,8 +316,8 @@ jfcl_alias_jov(x)
 Sint x;
 {
   __asm__ __volatile__ (
-    "jov 1f\n"
-    "1:"
+    "jov JFCL%=\n"
+    "JFCL%=:"
     :
     :
     : "memory");
@@ -337,8 +337,8 @@ Sint x;
 Sint y;
 {
   __asm__ __volatile__ (
-    "jfcl 0,1f\n"
-    "1:"
+    "jfcl 0,JFCL%=\n"
+    "JFCL%=:"
     :
     :
     : "memory");
@@ -354,8 +354,8 @@ Sint y;
   x += y;
 
   __asm__ __volatile__ (
-    "jfcl 0,1f\n"
-    "1:"
+    "jfcl 0,JFCL%=\n"
+    "JFCL%=:"
     :
     :
     : "memory");
@@ -371,8 +371,8 @@ Sint y;
   x += y;
 
   __asm__ __volatile__ (
-    "jfcl 0,1f\n"
-    "1:"
+    "jfcl 0,JFCL%=\n"
+    "JFCL%=:"
     :
     :
     : "memory");
@@ -387,8 +387,8 @@ Sint y;
 {
   if (x < y) {
     __asm__ __volatile__ (
-      "jfcl 0,1f\n"
-      "1:"
+      "jfcl 0,JFCL%=\n"
+      "JFCL%=:"
       :
       :
       : "memory");
@@ -405,8 +405,8 @@ Sint x;
 {
   while (n-- > 0) {
     __asm__ __volatile__ (
-      "jfcl 0,1f\n"
-      "1:"
+      "jfcl 0,JFCL%=\n"
+      "JFCL%=:"
       :
       :
       : "memory");
@@ -422,8 +422,8 @@ Sint *p;
 Sint x;
 {
   __asm__ __volatile__ (
-    "jfcl 0,1f\n"
-    "1:"
+    "jfcl 0,JFCL%=\n"
+    "JFCL%=:"
     :
     :
     : "memory");
@@ -440,8 +440,8 @@ Sint *p;
   x = *p;
 
   __asm__ __volatile__ (
-    "jfcl 0,1f\n"
-    "1:"
+    "jfcl 0,JFCL%=\n"
+    "JFCL%=:"
     :
     :
     : "memory");
@@ -458,8 +458,8 @@ volatile Sint *p;
   x = *p;
 
   __asm__ __volatile__ (
-    "jfcl 0,1f\n"
-    "1:"
+    "jfcl 0,JFCL%=\n"
+    "JFCL%=:"
     :
     :
     : "memory");
@@ -473,8 +473,8 @@ volatile Sint *p;
 Sint x;
 {
   __asm__ __volatile__ (
-    "jfcl 0,1f\n"
-    "1:"
+    "jfcl 0,JFCL%=\n"
+    "JFCL%=:"
     :
     :
     : "memory");

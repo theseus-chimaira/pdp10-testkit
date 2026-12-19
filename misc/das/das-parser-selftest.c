@@ -40,6 +40,11 @@ main(void)
     char line4[] = "VALUE: 012345";
     char line5[] = "LABEL:";
     char blank[] = " ; comment";
+    char incname[32];
+    char inc1[] = "include_next_v1_ok:";
+    char inc2[] = "INCLUDE: MOVE 1,2";
+    char inc3[] = ".include \"part.s\"";
+    char inc4[] = "INCLUDE missing_quotes";
     int rc;
 
     memset(&c, 0, sizeof(c));
@@ -65,5 +70,11 @@ main(void)
     if (c.parser_token_probes == 0U ||
         c.parser_token_probes >= c.parser_classifications * 8U)
         return 53;
+    if (parse_include_line(inc1, incname, sizeof(incname)) != 0 ||
+        parse_include_line(inc2, incname, sizeof(incname)) != 0 ||
+        parse_include_line(inc3, incname, sizeof(incname)) != 1 ||
+        strcmp(incname, "part.s") != 0 ||
+        parse_include_line(inc4, incname, sizeof(incname)) != -1)
+        return 54;
     return 0;
 }

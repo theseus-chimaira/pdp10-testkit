@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Small host-side tests for archived optimization audit."""
 import importlib.util
+import os
 from pathlib import Path
 import struct
 import tempfile
@@ -12,11 +13,26 @@ spec.loader.exec_module(audit)
 
 
 def main():
-    with tempfile.TemporaryDirectory() as d:
+    tmp = Path(os.environ.get('TMPDIR') or str(Path.home() / 'tmp'))
+    tmp.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=tmp) as d:
         p = Path(d) / 'test.dobj'
         p.write_bytes(struct.pack('<5Q', audit.MAGIC, (7 << 18) | 2,
                                   3 << 18, 0, 0) + b'\0' * 72)
         assert audit.read_object(p) == (7, 2, 3)
+        for magic in audit.OBJECT_MAGICS:
+            for suffix, abi in ((0, 0), (0o41, 71), (0o41, 72)):
+                p.write_bytes(struct.pack('<5Q', magic | suffix, (7 << 18) | 2,
+                                          3 << 18, abi, 0) + b'\0' * 72)
+                assert audit.read_object(p) == (7, 2, 3)
+        for magic, abi in ((audit.MAGIC, 71), (audit.MAGIC | 0o41, 0)):
+            p.write_bytes(struct.pack('<5Q', magic, 0, 0, abi, 0))
+            try:
+                audit.read_object(p)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError('invalid ABI tag accepted')
         p.write_bytes(b'\0' * 40)
         try:
             audit.read_object(p)

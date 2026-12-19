@@ -1,5 +1,5 @@
         .entry start
-start:  JRST    helper
+start:  JRST    include_helper
         .include "inc/dxr-include-part.s"
         .data
 msg:    SIXBIT  /INC/

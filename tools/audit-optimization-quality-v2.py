@@ -23,6 +23,10 @@ FIELDS = ['run', 'test', 'compiler', 'machine', 'family', 'opt', 'kind',
 MAGIC = 0
 for ch in 'DOBJ1 ':
     MAGIC = (MAGIC << 6) | (ord(ch) - 32)
+# DOBJ1/2/3 have the same section extent header. DOBJ2 adds
+# global-address relocation, DOBJ3 full-word relocation; neither changes
+# the number of resident section words or integer ABI tag encoding.
+OBJECT_MAGICS = (MAGIC, MAGIC + 0o100, MAGIC + 0o200)
 SIM = {'pdp6': 'pdp6', 'ka10': 'pdp10-ka', 'ki10': 'pdp10-ki',
        'ks10': 'pdp10-ks'}
 PASS = {'pass', 'compile_only', 'ok'}
@@ -56,11 +60,12 @@ def read_object(path):
     with path.open('rb') as f:
         h = struct.unpack('<5Q', f.read(40))
     abi = h[3] & 0o777777
-    if (h[0], abi) not in ((MAGIC,0),(MAGIC|0o41,71),(MAGIC|0o41,72)) or any(x >> 36 for x in h):
-        raise ValueError('invalid DOBJ1 header')
+    if not ((h[0] in OBJECT_MAGICS and abi == 0) or
+            (h[0] in tuple(m | 0o41 for m in OBJECT_MAGICS) and abi in (71, 72))) or any(x >> 36 for x in h):
+        raise ValueError('invalid DOBJ header')
     text, data, bss = h[1] >> 18, h[1] & 0o777777, h[2] >> 18
     if path.stat().st_size < 8 * (5 + text + data):
-        raise ValueError('truncated DOBJ1 sections')
+        raise ValueError('truncated DOBJ sections')
     return text, data, bss
 
 
