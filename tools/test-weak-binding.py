@@ -77,6 +77,11 @@ extern char absent __attribute__((weak));
 char *absent_pointer = &absent;
 char slot __attribute__((weak)) = 7;
 char *slot_pointer = &slot;
+/* Forty 9-bit bytes = ten words.  This forces a multi-digit POINT
+   address displacement, including when a strong definition overrides it. */
+char weak_array[48] __attribute__((weak)) = { [40] = 7 };
+char *volatile weak_offset = &weak_array[40];
+static volatile unsigned offset_index = 40;
 int implementation(void) { return 11; }
 extern int hook(void) __attribute__((weak, alias("implementation")));
 volatile int __test_exit;
@@ -85,10 +90,13 @@ int main(void)
     if (missing || &absent || absent_pointer) return 1;
     if (hook() != EXPECT_HOOK) return 2;
     if (slot != EXPECT_SLOT || *slot_pointer != EXPECT_SLOT) return 3;
+    if (weak_offset != &weak_array[offset_index] ||
+        *weak_offset != EXPECT_SLOT) return 4;
     return 0;
 }
 """,encoding='ascii')
-    override.write_text('int hook(void) { return 19; }\nchar slot = 9;\n',encoding='ascii')
+    override.write_text('int hook(void) { return 19; }\nchar slot = 9;\n'
+                        'char weak_array[48] = { [40] = 9 };\n',encoding='ascii')
     env = dict(os.environ,PDP10_PREFIX=str(a.prefix),PDP10_AS=str(das),PDP10_DLINK=str(a.host_dir/'dlink'),PATH=str(tools)+':'+os.environ['PATH'])
     for cpu in ('pdp6','ka10'):
         for opt in ('0','2','s'):

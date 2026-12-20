@@ -26,6 +26,16 @@ like-for-like profiles and assembler modes.
 Relative ranks remain diagnostic; do not slow or inflate another level.
 See pdp10-doc/TOOLCHAIN/GCC-PDP6-PHASE-H-ADDRESSING.MD for the policy.
 
+Timing evidence gate: SIMH SHOW TIME deltas are screening diagnostics,
+not an instruction-cost or compiler-speed acceptance metric. Before
+classifying a speed anomaly as measured, replay the identical semantic
+workload using the applicable p10perf model and require matching model
+identity, complete priced intervals, successful readback/HALT, matching
+ABI/runtime and fixed companion inputs. Use p10perf compare for the
+cost comparison. PDP-6 logical ticks and KA10 nominal ns are distinct
+domains. Missing cost or stack evidence remains unverified; do not
+infer peak stack from reserved BSS or change relative ranks by padding.
+
 ## Processor readiness
 
 | Processor | Status | Remaining compiler-oriented work |

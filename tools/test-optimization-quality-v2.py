@@ -13,6 +13,11 @@ spec.loader.exec_module(audit)
 
 
 def main():
+    for opt in ('o0', 'o1', 'o2', 'os'):
+        profile = dict(compiler='gcc', profile='gcc-base-'+opt+'-with-kcc-opt-with-gcc-o1',
+                       companion='first.c second.c')
+        assert audit.profile_parts(profile) == (
+            'gcc-base-with-kcc-opt-with-gcc-o1', opt, ['first.c', 'second.c'])
     tmp = Path(os.environ.get('TMPDIR') or str(Path.home() / 'tmp'))
     tmp.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=tmp) as d:

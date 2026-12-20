@@ -42,6 +42,10 @@ def gates():
     slower = [old, dict(new, ticks=1010)]
     assert verdict(slower, 'ticks')['acceptance'] == 'fail'
     assert verdict(slower, 'ticks', threshold=Decimal(1))['acceptance'] == 'pass'
+    simh = [dict(r, schema='simh-time') for r in slower]
+    assert verdict(simh, 'ticks')['verdict'] == 'regressed'
+    assert verdict(simh, 'ticks')['acceptance'] == 'diagnostic'
+    assert verdict(simh, 'ticks', threshold=Decimal(1))['acceptance'] == 'diagnostic'
     for field in ('model', 'schema', 'library', 'oracle', 'speed_status'):
         assert verdict([old, dict(new, **{field: 'different'})], 'ticks')['acceptance'] == 'unverified'
     for field in ('model', 'schema', 'library', 'oracle', 'speed_status', 'stack_status'):
@@ -96,6 +100,24 @@ def archive(root, opt, ticks, peak=3, model='a'*64, status='pass'):
 
 
 def additional_gates(root, analyzer):
+    # p10run's stem_name() truncates the basename to MAX_NAME-1 bytes.
+    # Long imported test names must resolve the actual numbered object,
+    # without accepting an unrelated object from the same directory.
+    long_run = root / 'long-stem'
+    folder = archive(long_run, 'opt', 90)
+    cell = folder.parent
+    name = 'x' * 100
+    asm = cell / (name + '.s')
+    (cell / 'test.s').rename(asm)
+    obj = folder / ('p10run-002-' + name[:79] + '.dobj')
+    (folder / 'p10run-002-test.dobj').rename(obj)
+    status = cell / 'status'
+    status.write_text(status.read_text().replace(str(cell / 'test.s'), str(asm)))
+    perf = audit.load('perf', analyzer)
+    assert next(audit.scan_run(long_run, perf))['resident_status'] == 'archived'
+    obj.rename(folder / 'p10run-002-unrelated.dobj')
+    assert next(audit.scan_run(long_run, perf))['resident_status'] == 'unverified'
+
     # Three separately compiled units, fixed KCC and GCC providers.
     run = root / 'multiunit'
     for opt, count in (('noopt', 5), ('opt', 4)):

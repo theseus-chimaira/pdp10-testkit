@@ -79,6 +79,28 @@ def checkpoint(path):
                 if '=' in line and not line.startswith('#'))
 
 
+def archived_object_path(folder, index, asm):
+    """Match p10run's numbered object and MAX_NAME-1 byte stem exactly."""
+    stem = os.fsdecode(os.fsencode(asm.stem)[:79])
+    return folder / ('p10run-%03d-%s.dobj' % (index, stem))
+
+
+def profile_parts(checkpoint):
+    """Keep the caller optimization separate from fixed companion choices."""
+    parts = checkpoint.get('profile', '').split('-with-')
+    family, sep, opt = parts[0].rpartition('-')
+    companions = checkpoint.get('companion', '').split()
+    valid_opts = ('opt', 'noopt') if checkpoint['compiler'] == 'kcc' else ('o0', 'o1', 'o2', 'os')
+    if (not sep or opt not in valid_opts or
+            not family.startswith(checkpoint['compiler']+'-') or
+            len(companions) != len(parts)-1 or
+            len(set(companions)) != len(companions) or
+            any(not re.fullmatch(r'(?:kcc-(?:opt|noopt)|gcc-(?:o0|o1|o2|os))', part)
+                for part in parts[1:])):
+        raise ValueError('invalid optimization profile')
+    return '-with-'.join([family, *parts[1:]]), opt, companions
+
+
 def scan(root, prefix, reassemble):
     for run in sorted(root.iterdir()):
         if not (run / 'cells').is_dir():
@@ -92,18 +114,18 @@ def scan(root, prefix, reassemble):
             asm = Path(r.get('asm') or '.')
             if not asm.is_file():
                 continue
-            prof = r.get('profile', '').rsplit('-', 1)
-            if len(prof) != 2:
+            if r.get('compiler') not in ('gcc', 'kcc'):
                 continue
+            family, opt, _ = profile_parts(r)
             row = dict(run=run.name, test=r['test'], compiler=r['compiler'],
-                       machine=r['machine'], family=prof[0], opt=prof[1],
+                       machine=r['machine'], family=family, opt=opt,
                        kind=r['kind'], status=r['status'], asm=str(asm),
                        library=r.get('runtime_library_sha256', ''),
                        report=r.get('report', ''), size_status='missing',
                        speed_status='not_measured')
             # p10run puts the primary test assembly after crt0. Match its
             # exact basename, not the startup or auxiliary library objects.
-            obj = cell / 'run' / ('p10run-002-' + asm.stem + '.dobj')
+            obj = archived_object_path(cell / 'run', 2, asm)
             try:
                 if obj.is_file() and obj.stat().st_mtime_ns >= asm.stat().st_mtime_ns:
                     sizes = read_object(obj)
@@ -174,7 +196,10 @@ def group_key(r):
 def groups(rows):
     out = collections.defaultdict(dict)
     for r in rows:
-        out[group_key(r)][r['opt']] = r
+        group = out[group_key(r)]
+        if r['opt'] in group:
+            raise ValueError('duplicate archived profile: ' + str(group_key(r)))
+        group[r['opt']] = r
     return out
 
 

@@ -183,20 +183,7 @@ def read_oracle(cmd, report, machine, emulator):
 
 
 def profile_parts(checkpoint):
-    parts = checkpoint.get('profile', '').split('-with-')
-    family, sep, opt = parts[0].rpartition('-')
-    companions = checkpoint.get('companion', '').split()
-    valid_opts = ('opt', 'noopt') if checkpoint['compiler'] == 'kcc' else ('o0', 'o1', 'o2', 'os')
-    if (not sep or opt not in valid_opts or
-            not family.startswith(checkpoint['compiler']+'-') or
-            len(companions) != len(parts)-1 or
-            len(set(companions)) != len(companions) or
-            any(not re.fullmatch(r'(?:kcc-(?:opt|noopt)|gcc-(?:o0|o1|o2|os))', part)
-                for part in parts[1:])):
-        raise ValueError('invalid optimization profile')
-    # The caller optimization is the varied dimension; all companion
-    # compiler/optimization choices remain part of the family identity.
-    return '-with-'.join([family, *parts[1:]]), opt, companions
+    return legacy.profile_parts(checkpoint)
 
 
 def archived_objects(folder, asm, companions, family, cmd, log):
@@ -220,7 +207,7 @@ def archived_objects(folder, asm, companions, family, cmd, log):
     sizes, objects = [], []
     digest = hashlib.sha256()
     for i, unit in enumerate(units):
-        obj = folder / ('p10run-%03d-%s.dobj' % (i+2, unit.stem))
+        obj = legacy.archived_object_path(folder, i+2, unit)
         if not fresh(obj, unit):
             raise ValueError('missing or stale compiled unit')
         sizes.append(legacy.read_object(obj))
@@ -352,6 +339,11 @@ def comparisons(rows, threshold=Decimal(0), strict_size=False, require_stack=Fal
                 'nominal_memory_service_ns', 'peak_stack_words')
             for metric in metrics:
                 diagnostic = metric not in ('words', 'resident_words', 'ticks')
+                # SIMH SHOW TIME can screen archived workloads, but is
+                # not an instruction-cost model or a speed acceptance gate.
+                if metric == 'ticks' and any(r.get('schema') == 'simh-time'
+                                             for r in (old, new)):
+                    diagnostic = True
                 if metric == 'peak_stack_words':
                     diagnostic = not (require_stack or
                                       old.get('stack_status') == new.get('stack_status') == 'measured')
@@ -391,7 +383,8 @@ def comparisons(rows, threshold=Decimal(0), strict_size=False, require_stack=Fal
                 if verdict not in ('improved', 'equal', 'regressed'):
                     delta = pct = ''
                 accepted = legacy.acceptance(verdict, rule)
-                if metric == 'ticks' and verdict == 'regressed' and pct <= threshold:
+                if (metric == 'ticks' and not diagnostic and
+                        verdict == 'regressed' and pct <= threshold):
                     accepted = 'pass'
                 yield dict(common, metric=metric, before=before, after=after,
                            delta=delta, delta_pct=pct, verdict=verdict,
