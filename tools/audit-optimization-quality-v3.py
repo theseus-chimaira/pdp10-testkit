@@ -338,6 +338,16 @@ def comparisons(rows, threshold=Decimal(0), strict_size=False, require_stack=Fal
                 'words', 'resident_words', 'ticks', 'text', 'intervals', *MEMORY,
                 'nominal_memory_service_ns', 'peak_stack_words')
             for metric in metrics:
+                # The two optimized profiles pursue different objectives.
+                # O2 should not cost more execution ticks than Os, while
+                # Os should not occupy more target words than O2.
+                # Preserve the existing measured stack comparison.
+                ma, mb = (b, a) if (a, b) == ('os', 'o2') and metric in (
+                    'words', 'resident_words', 'text') else (a, b)
+                old, new = group.get(ma, {}), group.get(mb, {})
+                metric_common = dict(common, baseline=ma, candidate=mb,
+                                     before_status=old.get('status', 'missing'),
+                                     after_status=new.get('status', 'missing'))
                 diagnostic = metric not in ('words', 'resident_words', 'ticks')
                 # SIMH SHOW TIME can screen archived workloads, but is
                 # not an instruction-cost model or a speed acceptance gate.
@@ -386,7 +396,7 @@ def comparisons(rows, threshold=Decimal(0), strict_size=False, require_stack=Fal
                 if (metric == 'ticks' and not diagnostic and
                         verdict == 'regressed' and pct <= threshold):
                     accepted = 'pass'
-                yield dict(common, metric=metric, before=before, after=after,
+                yield dict(metric_common, metric=metric, before=before, after=after,
                            delta=delta, delta_pct=pct, verdict=verdict,
                            acceptance=accepted, rule=rule, model=old.get('model', ''))
 

@@ -53,6 +53,33 @@ def gates():
                        require_stack=True)['acceptance'] == 'unverified'
     assert verdict([old, dict(new, status='fail')], 'correctness')['acceptance'] == 'fail'
     assert verdict([old], 'correctness')['acceptance'] == 'unverified'
+
+    # Size and execution speed have opposite objectives across -O2/-Os.
+    speed = dict(old, compiler='gcc', family='gcc-base', opt='o2',
+                 words=100, resident_words=200, text=80, ticks=900)
+    size = dict(speed, opt='os', words=90, resident_words=190,
+                text=70, ticks=1000)
+    for size_only in (False, True):
+        for metric in ('words', 'resident_words', 'text'):
+            r = verdict([speed, size], metric, size_only=size_only)
+            assert (r['baseline'], r['candidate'], r['delta']) == ('o2', 'os', -10)
+            assert r['acceptance'] == ('diagnostic' if metric == 'text' else 'pass')
+        for metric in ('words', 'resident_words'):
+            assert verdict([speed, dict(size, **{metric: speed[metric]})],
+                           metric, size_only=size_only)['acceptance'] == 'pass'
+            assert verdict([speed, dict(size, **{metric: speed[metric] + 1})],
+                           metric, size_only=size_only)['acceptance'] == 'fail'
+        r = verdict([speed, dict(size, status='fail')], 'words', size_only=size_only)
+        assert r['before_status'] == 'pass' and r['after_status'] == 'fail'
+        assert r['acceptance'] == 'unverified'
+    r = verdict([speed, size], 'ticks')
+    assert (r['baseline'], r['candidate'], r['delta'], r['acceptance']) == (
+        'os', 'o2', -100, 'pass')
+    assert verdict([dict(speed, ticks=1001), size], 'ticks')['acceptance'] == 'fail'
+    r = verdict([speed, size], 'peak_stack_words', require_stack=True)
+    assert (r['baseline'], r['candidate']) == ('os', 'o2')
+    assert verdict([dict(speed, peak_stack_words=11), size], 'peak_stack_words',
+                   require_stack=True)['acceptance'] == 'fail'
     try:
         list(audit.comparisons([old, new, new]))
     except ValueError:
