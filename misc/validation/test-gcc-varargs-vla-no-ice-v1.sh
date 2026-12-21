@@ -1,4 +1,5 @@
 #!/bin/sh
+# sources-only: supported
 # The original dynamic-sized aggregate va_arg must not crash GCC's backend.
 # Compile-only by design: its bare-metal runtime assertion is still deferred
 # while the caller's variable-block copy ABI is investigated separately.
@@ -10,8 +11,7 @@ pdp10_setup_env
 
 : "${TMPDIR:=$HOME/tmp}"
 mkdir -p "$TMPDIR"
-work=$(mktemp -d "$TMPDIR/p10tk-gcc-varargs-vla-no-ice-v1.XXXXXXXX")
-trap 'rm -rf "$work"' EXIT HUP INT TERM
+pdp10_test_workdir p10tk-gcc-varargs-vla-no-ice-v1
 source="$root/tests/todo/generic/20020412-1.c"
 
 for machine in pdp6 ka10 ki10 ks10; do
@@ -24,6 +24,7 @@ for machine in pdp6 ka10 ki10 ks10; do
             exit 1
         }
         test -s "$asm"
+        if pdp10_sources_only; then continue; fi
         grep -Eq '^foo:' "$asm"
         grep -Eq '^main:' "$asm"
         echo "PASS GCC VLA va_arg compile without ICE: $machine $opt"

@@ -6,6 +6,11 @@ export TMPDIR="${TMPDIR:-$HOME/tmp}"
 mkdir -p "$TMPDIR"
 . ./tools/pdp10-env.sh
 pdp10_setup_env
+for argument in "$@"; do
+    if [ "$argument" = "--sources-only" ]; then
+        exec python3 tools/run-misc-suites.py "$@"
+    fi
+done
 suite=${1:-verify}
 if [ "$#" -gt 0 ]; then shift; fi
 if [ "$suite" = "run-id" ]; then

@@ -1,4 +1,5 @@
 #!/bin/sh
+# sources-only: supported
 # Real PDP-6 packed short-field readback through static and dynamic objects.
 # Optional staged cc1 override is limited to this manual regression.
 set -eu
@@ -8,11 +9,12 @@ root=$(CDPATH= cd -- "$(dirname "$0")/../.." && pwd -P)
 pdp10_setup_env
 : "${TMPDIR:=$HOME/tmp}"
 mkdir -p "$TMPDIR"
-work=$(mktemp -d "$TMPDIR/p10tk-gcc-packed-halfword-v1.XXXXXXXX")
-if [ "${P10TK_PACKED_KEEP_WORK:-0}" != 1 ]; then
-    trap 'rm -rf "$work"' EXIT HUP INT TERM
-else
+pdp10_test_workdir p10tk-gcc-packed-halfword-v1
+if pdp10_sources_only || [ "${P10TK_PACKED_KEEP_WORK:-0}" = 1 ]; then
+    trap - EXIT HUP INT TERM
     echo "packed halfword evidence: $work"
+else
+    trap 'rm -rf "$work"' EXIT HUP INT TERM
 fi
 
 if [ -n "${P10TK_GCC_CC1_DIR:-}" ]; then
@@ -37,6 +39,8 @@ for opt in ${P10TK_PACKED_PROFILES:-O0 O1 O2 Os}; do
     "$PDP10_GCC" "$@" \
         "$root/tests/semantic/validation-gcc/gcc-packed-halfword-readback-v1.c" \
         -o "$asm"
+
+    if pdp10_sources_only; then continue; fi
 
     "$P10RUN" --machine pdp6 --mode deposit --exec-mode step \
         --step-limit 100000000 --timeout 25 \

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# sources-only: supported
 """AAP PDP-6 idiv positive instruction/timing regression (%d cases)."""
 from pathlib import Path
 import sys

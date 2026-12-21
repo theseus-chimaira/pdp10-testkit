@@ -168,7 +168,37 @@ def run_cases(emulator, work, name, families, guest, mode, expected_count):
 
 
 def run_suite(name, families, guest, mode, expected_count):
+    output = os.environ.get('P10TK_SOURCES_ONLY_DIR')
+    if output:
+        export_sources(Path(output), name, families, guest, expected_count)
+        return
     with tempfile.TemporaryDirectory(prefix='aap-' + name + '.', dir=temp_root()) as directory:
         work = Path(directory)
         emulator = build_probe(work)
         run_cases(emulator, work, name, families, guest, mode, expected_count)
+
+
+def export_sources(output, name, families, guest, expected_count):
+    """Export the actual fixed-origin guest words without building an APR."""
+    output.mkdir(parents=True, exist_ok=True)
+    count = 0
+    for family in families:
+        for number in range(1, 11):
+            words = guest(family, number)[0]
+            assert 0o1000 in words
+            lines = ['; AAP %s %s case %d; entry 01000' % (name, family, number),
+                     '.text', '.globl start']
+            previous = None
+            for address, word in sorted(words.items()):
+                assert 0o1000 <= address <= 0o777777 and 0 <= word <= MASK
+                if previous is None or address != previous + 1:
+                    lines.append('.org 0%o' % address)
+                if address == 0o1000:
+                    lines.append('start:')
+                lines.append('        .word 0%012o' % word)
+                previous = address
+            (output / ('%s-%02d.s' % (family, number))).write_text(
+                '\n'.join(lines) + '\n', encoding='ascii')
+            count += 1
+    assert count == expected_count, (count, expected_count)
+    print('GENERATED AAP %s: %d assembler sources' % (name, count))

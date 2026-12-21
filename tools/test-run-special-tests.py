@@ -4,6 +4,7 @@ import importlib.util
 from pathlib import Path
 from unittest.mock import patch
 import csv
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location(
@@ -26,7 +27,9 @@ assert pinned and tuple(pinned[0]) == ("id", "group", "path")
 # Exercise the existing contract independently of current registry drift.
 # No real test command is launched by these controls.
 reviewed = [dict(row, enabled="manual", profile="host") for row in pinned]
-with patch.object(runner, "entries", return_value=reviewed), \
+with tempfile.TemporaryDirectory(prefix="special-dispatch-") as state_dir, \
+        patch.object(runner, "STATE_FILE", Path(state_dir) / "state.json"), \
+        patch.object(runner, "entries", return_value=reviewed), \
         patch.object(runner.subprocess, "run") as launch:
     launch.return_value.returncode = 0
     assert runner.main(["run-all"]) == 0
@@ -73,7 +76,9 @@ def fake_run(args, cwd, check):
     calls.append(args[2])
     return Result(1 if args[2] == selectable[0]["id"] else 0)
 
-with patch.object(runner.subprocess, "run", side_effect=fake_run):
+with tempfile.TemporaryDirectory(prefix="special-dispatch-") as state_dir, \
+        patch.object(runner, "STATE_FILE", Path(state_dir) / "state.json"), \
+        patch.object(runner.subprocess, "run", side_effect=fake_run):
     assert runner.main(["run", selectable[1]["id"]]) == 0
     assert calls == [selectable[1]["id"]]
     calls.clear()

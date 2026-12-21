@@ -114,6 +114,7 @@ tools/kcc_special_checks.py	module-helper	tools/run-tests.py	Imported Python mod
 tools/pdp10-env.sh	delegated	misc/compat/test-aggregate-return-abi.sh	Invocation/checking helper used by registered suite
 tools/report-pdp6-opcodes-v1.py	delegated	misc/compat/test-pdp6-opcode-report.py	Invocation/checking helper used by registered suite
 tools/run-misc-suites.py	entrypoint		Authoritative test or specialized suite dispatcher invoked by shell entry point
+tools/special_sources.py	module-helper	tools/run-misc-suites.py	Source-only standalone test dispatch and artifact manifest; only explicitly adapted generators are launched
 tools/run-special-tests.py	module-helper	tools/test-run-special-tests.py	Explicit special runner module imported by bounded dispatch test; CLI wrapper invokes it separately
 tools/run-tests.py	entrypoint		Authoritative test or specialized suite dispatcher invoked by shell entry point
 tools/stubselect.py	module-helper	tools/run-tests.py	Imported Python module helper

@@ -221,7 +221,10 @@ def main(suite):
         raise SystemExit("%d special test(s) failed in %s" % (failures, suite))
 
 if __name__ == "__main__":
-    if len(sys.argv) == 2 and sys.argv[1] == "list-manual":
+    if '--sources-only' in sys.argv[1:]:
+        from special_sources import misc_sources_cli
+        sys.exit(misc_sources_cli(sys.argv[1:], registered_rows(), ENV))
+    elif len(sys.argv) == 2 and sys.argv[1] == "list-manual":
         for row in registered_rows():
             if row["enabled"] == "manual":
                 print("%s\t%s\t%s\t%s" %
