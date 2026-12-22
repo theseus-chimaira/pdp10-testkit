@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# sources-only: supported
 """AAP PDP-6 skip memory shift stack instruction/timing regression (%d cases)."""
 from pathlib import Path
 import sys

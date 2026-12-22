@@ -1,0 +1,100 @@
+[
+  {
+    "project": "DAIMOS",
+    "pattern": "system/kernel/*",
+    "options": [
+      "-DKINIT_STACK_RESERVE_WORDS=0400",
+      "-DKINIT_STACK_WATERMARK=0",
+      "-DKINIT_BADMAP=1",
+      "-DKINIT_FULL=1",
+      "-DKINIT_DRM_ENABLED=1",
+      "-DKINIT_TAPE_BOOT=1",
+      "-DMONITORFS_MRES_ENABLED=1",
+      "-DD6FS_FS_ENABLED=1",
+      "-DDAIMOS_PURE_MRES_ENABLED=0",
+      "-DDAIMOS_SWAPLESS_ONLY=0",
+      "-DBLOCKSET_FS_ENABLED=1",
+      "-DPROC_BOOT_USERS=1",
+      "-DPROC_STACK_WATERMARK=0",
+      "-DDAIMON_VERSION_TEXT=\"V@DAIMOS_VERSION@  \""
+    ],
+    "evidence": "DAIMOS/system/kernel/Makefile default KINIT configuration and VERSION"
+  },
+  {
+    "project": "DAIMOS",
+    "pattern": "system/kernel/proc/proc_pure_ram.c",
+    "options": [
+      "-DDAIMOS_SWAPLESS_PURE_RAM=1",
+      "-DDAIMOS_PURE_DROP_ONLY=1"
+    ],
+    "evidence": "DAIMOS/system/kernel/Makefile proc_pure_drop.s"
+  },
+  {
+    "project": "DAIMOS",
+    "pattern": "system/kernel/proc/proc_pure_restore.c",
+    "options": [
+      "-DDAIMOS_SWAPLESS_PREFIX=1"
+    ],
+    "evidence": "DAIMOS/system/kernel/Makefile proc_pure_prefix.s"
+  },
+  {
+    "project": "DAIMOS",
+    "pattern": "system/kernel/proc/proc_pure_ram_restore.c",
+    "options": [
+      "-DDAIMOS_PURE_FULL=1"
+    ],
+    "evidence": "DAIMOS/system/kernel/Makefile proc_pure_full.s"
+  },
+  {
+    "project": "DAIMOS",
+    "pattern": "userland/dsh/*",
+    "options": [
+      "-DDSH_FLAT_LEX_ONLY",
+      "-DDSH_MINIMAL_PROFILE=0",
+      "-DDSH_ENABLE_EDITOR=1",
+      "-DDSH_ENABLE_HISTORY=0",
+      "-DDSH_ENABLE_COMPLETION=1"
+    ],
+    "evidence": "DAIMOS/userland/dsh/dsh_features.mk standard profile"
+  },
+  {
+    "project": "DAIMOS",
+    "pattern": "userland/dsh/dsh_overlay.c",
+    "options": [
+      "-DDSH_OVERLAY_WINDOW=1626"
+    ],
+    "evidence": "DAIMOS/userland/Makefile DSH_OVL_WINDOW default"
+  },
+  {
+    "project": "DAIMOS",
+    "pattern": "userland/dsh/dsh_interactive_overlay.c",
+    "options": [
+      "-DDSH_MINIMAL_PROFILE=1",
+      "-DDSH_ENABLE_EDITOR=0",
+      "-DDSH_ENABLE_HISTORY=0",
+      "-DDSH_ENABLE_COMPLETION=0",
+      "-DDSH_DYNAMIC_INTERACTIVE"
+    ],
+    "evidence": "DAIMOS/userland/dsh/dsh-overlay.mk conditional minimal interactive overlay"
+  },
+  {
+    "project": "DAIMOS",
+    "pattern": "userland/dsh/dsh_interactive_dispatch.c",
+    "options": [
+      "-DDSH_MINIMAL_PROFILE=1",
+      "-DDSH_ENABLE_EDITOR=0",
+      "-DDSH_ENABLE_HISTORY=0",
+      "-DDSH_ENABLE_COMPLETION=0",
+      "-DDSH_DYNAMIC_INTERACTIVE"
+    ],
+    "evidence": "DAIMOS/userland/dsh/dsh-overlay.mk conditional minimal interactive overlay"
+  },
+  {
+    "project": "DAIMOS",
+    "pattern": "userland/exec/native_tools.c",
+    "options": [
+      "-DNATIVE_TOOL=NATIVE_TR"
+    ],
+    "evidence": "DAIMOS/userland/Makefile NATIVE_TOOL_template; TR baseline for this multi-program source"
+  }
+]

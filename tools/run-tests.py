@@ -850,6 +850,9 @@ Restart behavior:
                     help='remove selected cell checkpoints and current reports, then exit')
     ap.add_argument('--list-only', action='store_true',
                     help='print selected cell count and exit without running')
+    ap.add_argument('--sources-only', action='store_true',
+                    help='emit assembler sources only, without assembling, linking or '
+                         'running emulators; use a separate output/checkpoint directory')
     ap.add_argument('-j', '--jobs', type=int, default=int(os.environ.get('P10_SWEEP_JOBS', '1')),
                     help='parallel test cells; default: 1')
     ap.add_argument('--overall-v1', nargs=3, type=int, default=None,
@@ -1061,6 +1064,18 @@ def read_cell_status(outroot, src, cell, archive_digests=None):
            row.get('profile', ''), row.get('kind', ''))
     if key != cell_key(src, cell):
         return None
+    if cell.get('kind') == 'sources':
+        if row.get('companion', '') != companion_sources(cell):
+            return None
+        if row.get('status') == 'compile_only':
+            artifacts = [row.get('asm', '')]
+            adir = cell_dir(outroot, src, cell) / 'asm'
+            companions = cell.get('companions', ())
+            artifacts += [adir / ('companion.s' if len(companions) == 1
+                                  else 'companion-%d.s' % (i + 1))
+                          for i in range(len(companions))]
+            if not all(path and Path(path).is_file() for path in artifacts):
+                return None
     if cell.get('kind') == 'semantic':
         # A semantic checkpoint without guest execution is not a PASS.
         # Retry it even when the previous runner classified it compile_only.
@@ -2240,10 +2255,52 @@ def run_codegen_cell(idx, total, src, cell, outroot, bins, announce=True):
 
 
 
+def run_source_cell(idx, total, src, cell, outroot, bins, announce=True):
+    """Produce source artifacts without invoking assembly or runtime helpers."""
+    cdir = begin_cell_run(outroot, src, cell, 'sources')
+    adir = cdir / 'asm'
+    adir.mkdir()
+    log_path = cdir / 'cell.log'
+    log_path.write_text('Source generation only; no runtime or codegen oracle run.\n')
+    asm_path = adir / (safe_name(src) + '.s')
+    if announce:
+        print('[%06d/%06d] sources %-3s %-18s %-5s %s' %
+              (idx, total, cell['compiler'], cell['profile'], cell['machine'], src),
+              flush=True)
+    start = time.time()
+    companions = cell.get('companions', ())
+    if cell['compiler'] == 'asm':
+        shutil.copyfile(ROOT / src, asm_path)
+        result = 'pass'
+    else:
+        flags = ['-mlong-long-71bit'] if companions and cell['compiler'] == 'gcc' else []
+        result = compile_to_asm(cell, src, asm_path, log_path, bins,
+                                extra_options=flags)
+    for index, (source, peer) in enumerate(companions):
+        if result != 'pass':
+            break
+        peer_path = adir / ('companion.s' if len(companions) == 1
+                            else 'companion-%d.s' % (index + 1))
+        flags = ['-mlong-long-71bit'] if peer['compiler'] == 'gcc' else []
+        result = compile_to_asm(peer, source, peer_path, log_path, bins,
+                                extra_options=flags)
+    status = ('compile_only' if result == 'pass' else
+              compile_failure_status(result, read_text(log_path)))
+    write_status_file(outroot, [src, cell['machine'], cell['compiler'],
+                                cell['profile'], 'sources', status,
+                                '%.2f' % (time.time() - start),
+                                str(asm_path), str(log_path)],
+                      companion=companion_sources(cell))
+    return status
+
+
 def run_cell_worker(task, announce=False):
     idx, total, kind, src, cell, outroot, bins, libgcc1 = task
     try:
-        if kind == 'semantic':
+        if kind == 'sources':
+            status = run_source_cell(idx, total, src, cell, outroot, bins,
+                                     announce=announce)
+        elif kind == 'semantic':
             status = run_semantic_cell(idx, total, src, cell, outroot, bins,
                                        libgcc1, announce=announce)
         elif kind == 'negative':
@@ -2678,13 +2735,20 @@ def main():
         elif not args.list_only:
             output.mkdir(parents=True, exist_ok=True)
             marker.write_text(origin)
+    if args.sources_only:
+        if args.emulator != 'all':
+            die('--sources-only cannot be combined with --emulator')
+        if args.cell_file:
+            die('--sources-only does not accept runtime --cell-file checkpoints; '
+                'use --source or --source-file')
+        args.emulator = 'none'
     print("Initializing PDP-10 sweep: jobs=%d, emulator=%s" %
           (args.jobs, args.emulator), file=sys.stderr, flush=True)
     matrix = emulator_matrix()
     if args.emulator == 'all':
         return run_all_emulators(args, matrix)
     outroot = Path(args.out_dir).expanduser()
-    if args.emulator != 'simh':
+    if not args.sources_only and args.emulator != 'simh':
         supported = matrix[args.emulator]
         requested = parse_csv_set(args.cpu, 'cpu', FILTER_CHOICES['cpu'])
         if requested is None:
@@ -2695,6 +2759,8 @@ def main():
             die('alternative emulators support semantic execution tests only')
         args.kind = 'semantic'
         outroot = outroot.with_name(outroot.name + '-' + args.emulator + '-v1')
+    if args.sources_only:
+        outroot = outroot.with_name(outroot.name + '-sources-v1').resolve()
     compiler_filter = args.compiler
     print("Reading compiler matrix and selecting cells...",
           file=sys.stderr, flush=True)
@@ -2705,6 +2771,31 @@ def main():
             if cell['compiler'] == 'asm':
                 die('archive execution currently requires C compiler cells')
             cell['archive_root'] = str(archive)
+    if args.sources_only:
+        # Deliberately invalid inputs have no assembly to compare. Keep their
+        # rejection/diagnostic oracles in the ordinary test suites, including
+        # rejection contracts declared inside otherwise codegen-group sources.
+        candidates = semantic_cells + codegen_cells
+        semantic_cells = []
+        codegen_cells = []
+        rejection_sources = {}
+        for src, cell in candidates:
+            if cell['kind'] in ('negative', 'diagnostic'):
+                continue
+            if cell['kind'] == 'codegen':
+                if src not in rejection_sources:
+                    declared = directives(ROOT / src)
+                    rejection_sources[src] = any(
+                        key.startswith('codegen-') and key.endswith('expect-compile-fail')
+                        and value for key, value in declared.items())
+                if rejection_sources[src]:
+                    continue
+            cell['kind'] = 'sources'
+            codegen_cells.append((src, cell))
+        print('sources-only: excluded %d rejection/diagnostic cells' %
+              (len(candidates) - len(codegen_cells)), flush=True)
+        exported_sources = {src for src, _ in codegen_cells}
+        rows = [row for row in rows if row.get('test') in exported_sources]
     print('rtl_too_long skipped: %d' % args.rtl_too_long_skipped)
     for _, cell in semantic_cells:
         cell['emulator'] = args.emulator
@@ -2720,7 +2811,7 @@ def main():
                                 if matrix_kind(row.get('group','')) == 'diagnostic'
                                 and source_exists(row.get('test','')))
     needed_compilers = set(p['compiler'] for _, p in semantic_cells + codegen_cells)
-    needed_compilers.update(peer['compiler'] for _, p in semantic_cells
+    needed_compilers.update(peer['compiler'] for _, p in semantic_cells + codegen_cells
                             for _, peer in p.get('companions', ()))
     setup_prefix_env(needed_compilers)
 
@@ -2770,8 +2861,9 @@ def main():
             (len(missing_sources), sum(ignored_status.values())))
 
     bins = {}
-    if semantic_cells or any(cell['kind'] not in ('negative', 'diagnostic')
-                             for _, cell in codegen_cells):
+    if not args.sources_only and (semantic_cells or any(
+            cell['kind'] not in ('negative', 'diagnostic')
+            for _, cell in codegen_cells)):
         bins['p10run'] = find_one('p10run')
     if 'kcc' in needed_compilers:
         bins['kcc'] = find_one('kcc')

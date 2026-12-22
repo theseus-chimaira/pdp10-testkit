@@ -1,0 +1,14 @@
+project	pattern	action	owner_evidence
+kcc	*	include	kcc/native.mk; kcc/daimos.mk; kcc/runtime/libc/build-core.sh
+das	das.c	include	das/Makefile native-overlay stages
+das	das_native_stage.c	include	das/Makefile NATIVE_OVERLAY_INPUTS
+das	das_overlay.c	include	das/Makefile native-overlay-loader
+das	*	exclude	das/Makefile host conversion/checking tools
+pdp10-tools	ovlpack-core.c	include	daimos-tools/Makefile native-ovlpack-core
+pdp10-tools	ovlhash.c	include	daimos-tools/Makefile native-ovlpack-core
+pdp10-tools	native/ovlpack_io.c	include	daimos-tools/Makefile native-ovlpack-core
+pdp10-tools	sixmd-desc.c	include	DAIMOS/userland/Makefile DSH_C_SRCS and sixmd-desc.dobj
+pdp10-tools	*	exclude	daimos-tools/Makefile host executables and their host-only helpers
+DAIMOS	tools/host/*	exclude	DAIMOS/tools/host/Makefile
+DAIMOS	userland/makedepend/*	exclude	DAIMOS/userland/makedepend/Makefile host-only reference build
+DAIMOS	*	include	DAIMOS/system and DAIMOS/userland target build graphs

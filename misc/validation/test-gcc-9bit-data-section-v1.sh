@@ -1,4 +1,5 @@
 #!/bin/sh
+# sources-only: supported
 # Catch GCC's trailing 9-bit initializer word escaping into .text.
 set -eu
 root=$(CDPATH= cd -- "$(dirname "$0")/../.." && pwd -P)
@@ -6,13 +7,13 @@ root=$(CDPATH= cd -- "$(dirname "$0")/../.." && pwd -P)
 pdp10_setup_env
 : "${TMPDIR:=$HOME/tmp}"
 mkdir -p "$TMPDIR"
-work=$(mktemp -d "$TMPDIR/p10tk-gcc-data-section-v1.XXXXXXXX")
-trap 'rm -rf "$work"' EXIT HUP INT TERM
+pdp10_test_workdir p10tk-gcc-data-section-v1
 src="$root/tests/semantic/validation-gcc/pdp10-9bit-data-section-v1.c"
 for opt in -O0 -O1 -O2 -Os; do
     label=${opt#-}
     asm="$work/$label.s"
     "$PDP10_GCC" -march=pdp6 "$opt" -S "$src" -o "$asm"
+    if pdp10_sources_only; then continue; fi
     # The first instruction or data emitted after .text must not be a
     # stray trailing initializer word. Runtime checks verify every byte.
     if awk '
@@ -30,4 +31,6 @@ for opt in -O0 -O1 -O2 -Os; do
         "$root/support/crt0-upstream-v1.s" "$asm" \
         "$root/support/exit-v1.s" "$root/support/abort-v1.s"
 done
-echo 'PASS GCC 9-bit initialized data section regression'
+if ! pdp10_sources_only; then
+    echo 'PASS GCC 9-bit initialized data section regression'
+fi

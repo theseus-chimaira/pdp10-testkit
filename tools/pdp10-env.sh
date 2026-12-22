@@ -3,6 +3,22 @@
 # PDP10_PREFIX is the only installation-path input.  Installed compilers,
 # assembler, runner, and KCC runtime files are always taken from that prefix.
 
+# Source-aware special tests use this instead of an unconditional temporary
+# directory and cleanup trap. The dispatcher supplies a fresh private output.
+pdp10_test_workdir() {
+    if [ -n "${P10TK_SOURCES_ONLY_DIR:-}" ]; then
+        work=$P10TK_SOURCES_ONLY_DIR
+        mkdir -p "$work"
+    else
+        work=$(mktemp -d "${TMPDIR:-$HOME/tmp}/$1.XXXXXXXX")
+        trap 'rm -rf "$work"' EXIT HUP INT TERM
+    fi
+}
+
+pdp10_sources_only() {
+    [ -n "${P10TK_SOURCES_ONLY_DIR:-}" ]
+}
+
 pdp10_require_prefix() {
     if [ -z "${PDP10_PREFIX:-}" ]; then
         echo "error: PDP10_PREFIX must be set" >&2

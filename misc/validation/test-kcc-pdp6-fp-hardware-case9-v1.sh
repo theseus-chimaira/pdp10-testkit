@@ -1,4 +1,5 @@
 #!/bin/sh
+# sources-only: supported
 # Type 166 native FADR case 9, original DEC FDAS/EMNF hardware result.
 set -eu
 root=$(CDPATH= cd -- "$(dirname "$0")/../.." && pwd -P)
@@ -6,8 +7,7 @@ root=$(CDPATH= cd -- "$(dirname "$0")/../.." && pwd -P)
 pdp10_setup_env
 : "${TMPDIR:=$HOME/tmp}"
 mkdir -p "$TMPDIR"
-work=$(mktemp -d "$TMPDIR/p10tk-pdp6-fp-hardware-v1.XXXXXXXX")
-trap 'rm -rf "$work"' EXIT HUP INT TERM
+pdp10_test_workdir p10tk-pdp6-fp-hardware-v1
 
 for mode in opt noopt; do
     flags=
@@ -15,6 +15,7 @@ for mode in opt noopt; do
     "$KCC" -S -v=nostats -x=pdp6 $flags \
         -o "$work/hardware-$mode-v1.s" \
         "$root/tests/semantic/kcc-pdp6-fp-hardware-case9-v1.c"
+    if pdp10_sources_only; then continue; fi
     "$P10RUN" --machine pdp6 --mode deposit --exec-mode step \
         --step-limit 450000 --timeout 30 --workdir "$work/run-$mode" \
         --name "pdp6-fp-hardware-$mode-v1" \

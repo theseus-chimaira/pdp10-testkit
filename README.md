@@ -4,6 +4,95 @@ Current compiler and toolchain regressions for PDP-6, KA10, KI10 and
 KS10. The DAIMOS operating-system and boot-backed native toolchain
 integration suites belong in `../daimos-testkit`, not here.
 
+## Compile project C sources to assembly
+
+```sh
+export PDP10_PREFIX="$HOME/cross"
+./run-source-tests.sh --list-only
+./run-source-tests.sh -j8
+./run-source-tests.sh --resume -j8
+./run-source-tests.sh --source das/das.c --compiler gcc --cpu pdp6 --opt os
+./run-source-tests.sh --project misc,special --resume
+./run-source-tests.sh --source misc/kcc-dimode-storage-v1 \
+    --source special/gcc-packed-halfword-readback-v1 --resume
+```
+
+`run-source-tests.sh` compiles target/shared Git-tracked `.c` files in the sibling
+`kcc`, `das`, `pdp10-tools` (also named `daimos-tools`) and `DAIMOS`
+checkouts. Both compilers target PDP-6, KA10, KI10 and KS10, with KCC
+opt/noopt and GCC O0/O1/O2/Os: 24 compilations per source. It emits assembly
+only; no assembler, linker, emulator or runtime archives are required.
+Native KCC and DAS build personalities and shared DAIMOS include paths
+are supplied. Host-only tools are excluded by the ordered, build-graph-based
+rules in `manifests/source-project-policy.tsv`. Shared native OVLPACK and
+SIXMD code remains selected; OVLPACK uses its native I/O declarations.
+Explicitly requesting an excluded host source reports an error. Real
+compilation errors in selected target sources remain failures. This is a compilation sweep,
+not an OS build or runtime qualification.
+
+`manifests/source-native-options.json` records baseline build defines and
+the required personalities for conditional native sources: KINIT configuration
+and VERSION, PURE helpers, DSH overlays and the TR selection of the shared
+`native_tools.c` input. Options are preserved in each `command.json`; a source
+sweep does not imply coverage of every OS configuration or multi-program variant.
+
+Both compilers use the existing `stdio.h`, `time.h` and `sys` declarations
+from `$PDP10_PREFIX/lib/kcc/include` (falling back to `kcc/self/include`).
+The runner links these files into `shared-include/` inside its output tree;
+it does not copy headers or change the installed toolchain. Compiler-owned
+type headers such as `stdarg.h`, `stddef.h` and `limits.h` remain separate.
+The shared header paths and timestamps are recorded in `command.json`, so
+changes invalidate affected compilation checkpoints on resume. This supplies
+declarations for assembly generation; it does not add a hosted GCC runtime.
+
+The default `--project all` also exports assembly from registered misc tests
+(`enabled=yes`) and special tests (`enabled=manual`). Use
+`--project kcc,das,pdp10-tools,DAIMOS` for project C sources only, or
+`--project misc,special` for standalone exports only. Exact inputs can be
+mixed with repeatable `--source PROJECT/path.c`, `--source misc/ID` and
+`--source special/ID`. `--list-only` lists both compilation cells and export
+roots without running generators or requiring installed compilers.
+
+Standalone exporters run only scripts carrying the `sources-only: supported`
+contract. Their required compiler flags, CPU targets and optimization profiles
+are preserved; `--compiler`, `--cpu` and `--opt` filter project C cells only.
+Exports retain each adapter's original filenames and do not invent unsupported
+compiler/CPU combinations. Fixed-word assembly generators are included too.
+Unadapted roots are reported as skipped, and native DAIMOS toolchain roots
+remain deferred. No runtime test, assembler, linker or emulator is dispatched.
+
+`standalone/manifest.tsv` records each export's scope, ID, status, assembly
+count and output directory. Its output directory contains the `.s` files,
+`command.json` and `generation.log`; shell logs trace the actual compiler
+commands. This manifest sits beside the project compilation `results.tsv`.
+`--resume` reuses successful exports only when their input fingerprint and
+assembly content hashes match. Checkpoints are written after each successful
+export, so completed exports survive an interrupted invocation. Failed and
+missing exports are retried into fresh directories. Repository input timestamps,
+compiler installation metadata and the environment invalidate saved exports;
+start fresh after changing external headers or other untracked dependencies.
+
+All outputs default to `workdir/source-compile-current/`. Each source/profile
+directory retains `unit.s` on success, `compile.log`, `command.json` and an
+atomically written `status.json` checkpoint;
+`results.tsv` records every selected compilation, including timeouts and
+missing assembly output. The command exits nonzero if any compilation fails.
+`--resume` reuses successful selected cells with nonempty artifacts and the
+same command, provided the source and compiler are no newer than the assembly.
+It retries failures, timeouts, missing/corrupt checkpoints and incomplete cells,
+and includes reused passes in the new summary. Existing successful rows in
+older `results.tsv` files seed missing checkpoints automatically. Keep the
+same `--out-dir` and selection options when continuing a sweep. After changing
+included headers or other inputs not represented by the command, start fresh.
+
+Without `--resume`, rerunning recompiles selected cells and replaces the summary; it removes
+stale assembly for those cells before compiling. Other cells' artifacts can
+remain from earlier selections, so use the current summary as the inventory.
+Use `--project`, `--compiler`, `--cpu`, `--opt` and repeatable `--source`
+filters for focused runs, `--timeout` for the per-compile limit (180 seconds
+by default), and `--repos-root` for another checkout parent. `--list-only`
+needs no installed compiler. `--out-dir` selects another output directory.
+
 ## Run the compiler matrix
 
 ```sh
@@ -44,6 +133,30 @@ A scheduled cell is not evidence that it passed.
 ./run-tests.sh --kind codegen --compiler gcc -j4
 ./run-tests.sh --emulator simh --cell-file failures.tsv -j4
 ```
+
+To generate assembler sources without assembling, linking or running any
+emulator, use:
+
+```sh
+./run-tests.sh --sources-only --compiler gcc --cpu pdp6,ka10 -j4
+./run-tests.sh --sources-only --source tests/semantic/abi/varargs.c -j4
+```
+
+This mode uses the usual source, compiler, family, CPU and optimization
+filters and compiles each selected cell once, including companion units.
+It requires the selected compilers, but no `p10run`, emulator or runtime
+archives. Standalone assembly fixtures are copied. Outputs are under
+`<out-dir>-sources-v1/cells/*/asm/` (by default,
+`workdir/full-sweep-current-sources-v1/cells/*/asm/`). Positive cells record
+`kind=sources`, `status=compile_only`; these checkpoints are separate from
+runtime results and are reused on restart while their outputs exist.
+Deliberately invalid and diagnostic-only tests are excluded, including
+codegen sources declaring an expected compilation failure. They remain in
+the ordinary rejection/diagnostic suites. Runtime and codegen oracles are
+not run. Preprocessor fixtures retain their
+declared preprocessing action. `--list-only`, `--reset` and `--skip-failures`
+also work in this mode. `--emulator` and runtime `--cell-file` replay cannot
+be combined with `--sources-only`.
 
 Separate-unit ABI tests use the ordinary semantic matrix. A
 semantic-linkage entry declares one semantic-link-unit comment per
@@ -107,6 +220,40 @@ Do not change the installed toolchain during a sweep.
 Timeout and other runner controls are described in `history/parallel-cells.md`.
 
 ## Special tests
+
+Both standalone runners accept `--sources-only`:
+
+```sh
+./run-misc-tests.sh verify --sources-only
+./run-misc-tests.sh run-id aap-batch-byte-access --sources-only
+./run-special-tests.sh run kcc-pdp6-rounded-fp-boundaries-v2 --sources-only
+./run-special-tests.sh run-all --sources-only --out-dir "${TMPDIR:-$HOME/tmp}/special-asm"
+```
+
+The mode only runs tests explicitly adapted to generate sources. It preserves
+their compiler flags and profiles, retains `.s` files, and stops before
+assembly, linking or emulator execution. Currently supported are the 34
+shared AAP batch generators and seven compiler regressions: VLA varargs,
+KCC DImode storage, rounded-FP boundaries, hardware FP case 9, float literals,
+GCC packed-halfword readback and 9-bit data sections. AAP exports contain the
+original fixed-origin guest words as `.org`/`.word` assembly.
+
+Other selected tests are reported as `SKIPPED` and are never launched.
+No runtime libraries or emulator builds are prepared. Exact manual selections
+remain explicitly gated, and native DAIMOS roots remain excluded. Source-only
+`run-all` selects the current manual registry; the reviewed-root contract
+continues to gate runtime `run-all`. The default output directory is
+`workdir/special-sources-current`; `--out-dir` overrides it. Each invocation
+creates fresh output directories and writes `manifest.tsv` with each test's
+`generated`, `skipped` or `failed` status, assembly count and output path.
+These are source-generation results, not test passes. Exit status is 1 on
+generation failure, or 2 if no selected test supports generation.
+
+Additional standalone scripts can opt in with `# sources-only: supported`
+within their first eight lines. They must honor `P10TK_SOURCES_ONLY_DIR`,
+write their assembly there and return before assembling, linking or executing
+guests. Shell scripts can use `pdp10_test_workdir` and `pdp10_sources_only`
+from `tools/pdp10-env.sh`.
 
 `SPECIAL_TESTS.tsv` registers current standalone regression suites.
 Source-located diagnostic assertions are special tests rather than
@@ -175,6 +322,22 @@ Use explicit selection for an individually reviewed root with its required
 matched compiler/runtime prefix and documented prerequisites. `run-misc-tests.sh verify` runs
 the enabled verify, compatibility and validation groups, not just
 static inventory checks.
+
+Runtime `run-all` saves passing roots after each test. Continue an interrupted
+run, retrying failed and unfinished roots, with:
+
+```sh
+./run-special-tests.sh run-all --resume
+```
+
+Progress defaults to `results/special-tests/state.json`; use
+`--state-file PATH` on both invocations for a separate run. Plain `run-all`
+starts fresh. Resume still requires the reviewed manual-root contract to
+match, and changed registrations run again. After changing test sources,
+compilers or runtime settings, start fresh: saved passes do not track those
+changes. Resume applies only to runtime `run-all`, not source export or
+individual test selection. Runs started before resume support was added
+have no saved progress.
 
 The canonical manual P10PERF tests include `p10perf-source`,
 `p10perf-dskfa`, `p10perf-ks10-seq`, `p10perf-ks10-rtl`,

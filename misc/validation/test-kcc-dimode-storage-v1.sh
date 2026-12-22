@@ -1,4 +1,5 @@
 #!/bin/sh
+# sources-only: supported
 # PDP-6 KCC signed DImode automatic-load and D-format negation regressions.
 set -eu
 root=$(CDPATH= cd -- "$(dirname "$0")/../.." && pwd -P)
@@ -6,8 +7,7 @@ root=$(CDPATH= cd -- "$(dirname "$0")/../.." && pwd -P)
 pdp10_setup_env
 : "${TMPDIR:=$HOME/tmp}"
 mkdir -p "$TMPDIR"
-work=$(mktemp -d "$TMPDIR/p10tk-kcc-dimode-storage-v1.XXXXXXXX")
-trap 'rm -rf "$work"' EXIT HUP INT TERM
+pdp10_test_workdir p10tk-kcc-dimode-storage-v1
 kcc=${KCC_BIN:-$KCC}
 
 for source in kcc-dimode-local-load-v1 kcc-dformat-negative-v1; do
@@ -19,6 +19,7 @@ for source in kcc-dimode-local-load-v1 kcc-dformat-negative-v1; do
         "$kcc" -S -v=nostats -x=pdp6 $flags \
             -o "$work/$source-$profile.s" \
             "$root/tests/semantic/$source.c"
+        if pdp10_sources_only; then continue; fi
         "$P10RUN" --machine pdp6 --mode deposit --exec-mode step \
             --step-limit 500000 --timeout 22 \
             --workdir "$work/run-$source-$profile" \
