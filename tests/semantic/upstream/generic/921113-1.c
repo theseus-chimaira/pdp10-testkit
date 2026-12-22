@@ -1,4 +1,13 @@
-#define STACK_REQUIREMENT (128 * 128 * 4 + 1024)
+/* The original frame alone needs 16384 PDP-10 words.  For the
+   common 512-word freestanding test stack, retain a 400-word frame
+   and leave 112 words for the caller, arguments and call overhead.
+   Both compiler and emulator matrices use the same reduced fixture. */
+/* codegen-gcc-extra: -DGITTER_DIM=20 */
+/* codegen-kcc-extra: -DGITTER_DIM=20 */
+#ifndef GITTER_DIM
+#define GITTER_DIM 128
+#endif
+#define STACK_REQUIREMENT (GITTER_DIM * GITTER_DIM * 4 + 1024)
 #if defined (STACK_SIZE) && STACK_SIZE < STACK_REQUIREMENT
 main () { exit (0); }
 #else
@@ -29,7 +38,7 @@ f2(float x, float y)
 gitter(int count, vector_t pos[], list_t list, int *nww, vector_t limit[2], float r)
 {
   float d;
-  int gitt[128][128];
+  int gitt[GITTER_DIM][GITTER_DIM];
 
   f1(limit[0].x, limit[0].y);
   f2(limit[1].x, limit[1].y);
