@@ -54,6 +54,20 @@ def gates():
     assert verdict([old, dict(new, status='fail')], 'correctness')['acceptance'] == 'fail'
     assert verdict([old], 'correctness')['acceptance'] == 'unverified'
 
+    # An explicitly approved profile-conditioned test remains a
+    # correctness test, even when its size, timing or stack changes.
+    conditioned = [dict(old, test='tests/semantic/upstream/extensions/20010119-1.c',
+                        compiler='gcc', family='gcc-base', opt='o0'),
+                   dict(new, test='tests/semantic/upstream/extensions/20010119-1.c',
+                        compiler='gcc', family='gcc-base', opt='o1', words=200,
+                        resident_words=300, ticks=2000, peak_stack_words=20)]
+    results = list(audit.comparisons(conditioned))
+    assert len(results) == 1 and results[0]['metric'] == 'correctness'
+    assert results[0]['acceptance'] == 'pass'
+    conditioned[1]['status'] = 'fail'
+    results = list(audit.comparisons(conditioned))
+    assert len(results) == 1 and results[0]['acceptance'] == 'fail'
+
     # Size and execution speed have opposite objectives across -O2/-Os.
     speed = dict(old, compiler='gcc', family='gcc-base', opt='o2',
                  words=100, resident_words=200, text=80, ticks=900)

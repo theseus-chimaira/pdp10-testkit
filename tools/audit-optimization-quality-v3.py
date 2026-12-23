@@ -311,7 +311,24 @@ def rules(compiler, available):
     return [(a, b) for a, b in pairs if a in available and b in available]
 
 
+def profile_semantic_only(path=HERE.parent / 'OPTIMIZATION_PROFILE_SEMANTIC_ONLY.tsv'):
+    entries = {}
+    for raw in path.read_text(encoding='utf-8').splitlines():
+        if not raw or raw.startswith('#'):
+            continue
+        parts = raw.split('\t')
+        if (len(parts) != 3 or parts[1] not in ('gcc', 'kcc')
+                or not parts[2].strip() or not (HERE.parent / parts[0]).is_file()):
+            raise ValueError('invalid profile semantic-only entry: ' + raw)
+        key = tuple(parts[:2])
+        if key in entries:
+            raise ValueError('duplicate profile semantic-only entry: ' + raw)
+        entries[key] = parts[2]
+    return entries
+
+
 def comparisons(rows, threshold=Decimal(0), strict_size=False, require_stack=False, size_only=False):
+    semantic_only = profile_semantic_only()
     groups = collections.defaultdict(dict)
     for row in rows:
         key = tuple(row[k] for k in KEYS)
@@ -334,6 +351,8 @@ def comparisons(rows, threshold=Decimal(0), strict_size=False, require_stack=Fal
             yield dict(common, metric='correctness', rule='required',
                        verdict='pass' if good else 'missing_pair' if not old or not new else 'failed',
                        acceptance='pass' if good else 'unverified' if not old or not new else 'fail')
+            if (key[1], key[2]) in semantic_only:
+                continue
             metrics = ('words', 'resident_words', 'text') if size_only else (
                 'words', 'resident_words', 'ticks', 'text', 'intervals', *MEMORY,
                 'nominal_memory_service_ns', 'peak_stack_words')

@@ -1,0 +1,4 @@
+# Tests whose source intentionally changes between optimization profiles.
+# All selected profiles still require semantic execution; no resource comparison.
+# TEST	COMPILER	REASON
+tests/semantic/upstream/extensions/20010119-1.c	gcc	__OPTIMIZE__ selects a different function body
