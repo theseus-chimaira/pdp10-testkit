@@ -135,12 +135,14 @@ def local_dse(workdir, kcc):
                 errors.append("base: dead constant-local store survived")
         cmd = [str(runner), "--machine", cpu, "--mode", "deposit",
                "--exec-mode", "step", "--start", "1000", "--step-limit",
-               "1000000", "--timeout", "10", "--workdir", str(directory / "run"),
+               # Match the ordinary sweep host timeout; the guest step
+               # limit is still bounded at one million instructions.
+               "1000000", "--timeout", "180", "--workdir", str(directory / "run"),
                "--name", "dse", "--expect", "__test_exit=0",
                str(crt.resolve()), str((directory / "dse.s").resolve())]
         try:
             result = subprocess.run(cmd, cwd=str(Path.cwd()), capture_output=True,
-                                    text=True, encoding="latin-1", timeout=20)
+                                    text=True, encoding="latin-1", timeout=200)
             if result.returncode != 0:
                 errors.append(cpu + " runtime failed: " + result.stdout + result.stderr)
         except (OSError, subprocess.TimeoutExpired) as exc:
