@@ -178,6 +178,24 @@ for pair in 'Main.C -Pgnu99' 'Tri.C -Pc99' 'Tri.C -Pgnu99' 'End.C -Pc89' 'End.C 
     cmp "$work/ascii.s" "$work/csix.s"
 done
 
+# Annex D decimal digits may follow an identifier character, but must
+# not begin one. Their range flags occupy numeric bit 32, including on
+# ILP32 hosts. Check the first and last scalar of every digit range.
+for digit in 0660 0669 06f0 06f9 0966 096f 09e6 09ef 0a66 0a6f 0ae6 0aef \
+    0b66 0b6f 0be7 0bef 0c66 0c6f 0ce6 0cef 0d66 0d6f 0e50 0e59 \
+    0ed0 0ed9 0f20 0f33; do
+    printf 'int \\u%sx;\n' "$digit" > "$work/ascii/Digit.C"
+    if (cd "$work/ascii" && "$PDP10_PREFIX/bin/kcc" -Pc99 -n -x=pdp6 -m=gas \
+        -S Digit.C -o "$work/digit.s" >"$work/digit.log" 2>&1); then
+        echo "kcc-csix-source: invalid initial digit U+$digit accepted" >&2
+        exit 1
+    fi
+    grep -F 'Invalid universal character name in identifier' "$work/digit.log" >/dev/null
+    printf 'int x\\u%s;\n' "$digit" >> "$work/ascii/DigitOk.C"
+done
+(cd "$work/ascii" && "$PDP10_PREFIX/bin/kcc" -Pc99 -n -x=pdp6 -m=gas \
+    -S DigitOk.C -o "$work/digit-ok.s")
+
 # Switch encodings across include boundaries in both directions. The saved
 # parent decoder and translation lookahead must be restored independently.
 run_one "$work/ascii" Main.C -Pgnu99 "$work/reference.kpt"
