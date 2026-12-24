@@ -307,7 +307,8 @@ def rules(compiler, available):
     # fixtures may require strict size improvement explicitly.
     if compiler == 'kcc':
         return [('noopt', 'opt')]
-    pairs = [('o0', 'o1'), ('o1', 'o2'), ('os', 'o2'), ('o0', 'os')]
+    pairs = [('o0', 'o1'), ('o1', 'os'), ('o1', 'o2'),
+             ('os', 'o2'), ('o0', 'os')]
     return [(a, b) for a, b in pairs if a in available and b in available]
 
 
@@ -368,13 +369,17 @@ def comparisons(rows, threshold=Decimal(0), strict_size=False, require_stack=Fal
                                      before_status=old.get('status', 'missing'),
                                      after_status=new.get('status', 'missing'))
                 diagnostic = metric not in ('words', 'resident_words', 'ticks')
+                # Os prioritizes RAM over speed relative to O1.  Preserve
+                # timing as a diagnostic without relaxing its other gates.
+                if (a, b) == ('o1', 'os') and metric == 'ticks':
+                    diagnostic = True
                 # SIMH SHOW TIME can screen archived workloads, but is
                 # not an instruction-cost model or a speed acceptance gate.
                 if metric == 'ticks' and any(r.get('schema') == 'simh-time'
                                              for r in (old, new)):
                     diagnostic = True
                 if metric == 'peak_stack_words':
-                    diagnostic = not (require_stack or
+                    diagnostic = not (require_stack or (a, b) == ('o1', 'os') or
                                       old.get('stack_status') == new.get('stack_status') == 'measured')
                 strict = strict_size and metric == 'words' and (a, b) in (
                     ('noopt', 'opt'), ('o0', 'os'))

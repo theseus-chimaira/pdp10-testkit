@@ -68,6 +68,30 @@ def gates():
     results = list(audit.comparisons(conditioned))
     assert len(results) == 1 and results[0]['acceptance'] == 'fail'
 
+    # Os must not consume more RAM than O1.  Its speed is a diagnostic
+    # because the two profiles optimize different objectives.
+    o1 = dict(old, compiler='gcc', family='gcc-base', opt='o1')
+    os = dict(o1, opt='os', words=90, resident_words=190,
+              peak_stack_words=9, ticks=1200)
+    for metric in ('words', 'resident_words', 'peak_stack_words'):
+        r = verdict([o1, os], metric)
+        assert (r['baseline'], r['candidate'], r['acceptance']) == (
+            'o1', 'os', 'pass')
+        assert verdict([o1, dict(os, **{metric: o1[metric]})],
+                       metric)['acceptance'] == 'pass'
+        assert verdict([o1, dict(os, **{metric: o1[metric] + 1})],
+                       metric)['acceptance'] == 'fail'
+    r = verdict([o1, os], 'ticks')
+    assert (r['baseline'], r['candidate'], r['verdict'], r['acceptance']) == (
+        'o1', 'os', 'regressed', 'diagnostic')
+    assert verdict([o1, dict(os, stack_status='unavailable')],
+                   'peak_stack_words')['acceptance'] == 'unverified'
+    assert verdict([o1, dict(os, library='different')], 'words')['acceptance'] == 'unverified'
+    assert verdict([o1, dict(os, status='fail')], 'correctness')['acceptance'] == 'fail'
+    assert verdict([o1, os], 'resident_words', size_only=True)['acceptance'] == 'pass'
+    assert not any(r['metric'] == 'ticks'
+                   for r in audit.comparisons([o1, os], size_only=True))
+
     # Size and execution speed have opposite objectives across -O2/-Os.
     speed = dict(old, compiler='gcc', family='gcc-base', opt='o2',
                  words=100, resident_words=200, text=80, ticks=900)
