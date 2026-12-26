@@ -31,11 +31,15 @@ def main():
                                Decimal(5), {}))
     gates = [r for r in rows if r['rule'] == 'existing-size-rule']
     os_rows = [r for r in gates if r['candidate'] == 'os']
-    assert len(gates) == 5 and len(os_rows) == 3
+    assert len(gates) == 4 and len(os_rows) == 3
     assert {r['baseline'] for r in os_rows} == {'o0', 'o1', 'o2'}
     assert all(r['verdict'] == 'improved' for r in os_rows)
     assert not any(r['baseline'] == 'os' and r['candidate'] == 'o2'
                    for r in rows)
+    growth = list(report.compare(group(dict(o1=100, o2=110)), Decimal(5), {}))
+    assert len(growth) == 1
+    assert (growth[0]['rule'], growth[0]['verdict'], growth[0]['delta']) == (
+        'additional-size-rank', 'regressed', 10)
     worse = list(report.compare(group(dict(o2=90, os=91)), Decimal(5), {}))
     assert len(worse) == 1 and worse[0]['verdict'] == 'regressed'
     assert worse[0]['baseline'] == 'o2' and worse[0]['delta'] == 1

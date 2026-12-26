@@ -125,8 +125,12 @@ def compare(group, threshold, semantic_only=None):
         return
     # Reuse the canonical metric direction, not the speed direction.
     # In particular, Os must be no larger than every other GCC profile.
-    pairs = [(*AUDIT.metric_pair(a, b, 'words'), 'existing-size-rule')
-             for a, b in AUDIT.rules(compiler, group)]
+    pairs = []
+    for a, b in AUDIT.rules(compiler, group):
+        baseline, candidate = AUDIT.metric_pair(a, b, 'words')
+        rule = ('existing-size-rule' if AUDIT.size_gate(baseline, candidate)
+                else 'additional-size-rank')
+        pairs.append((baseline, candidate, rule))
     if compiler == 'gcc' and 'o0' in group and 'o2' in group:
         pairs.append(('o0', 'o2', 'additional-size-rank'))
     for baseline, candidate, rule in pairs:
@@ -244,7 +248,7 @@ def main():
                 cpu = r['machine']
                 writers[cpu, 'comparisons'].writerow(r)
                 counts[cpu, r['rule'], r['verdict']] += 1
-                if r['verdict'] == 'regressed':
+                if r['verdict'] == 'regressed' and r['rule'] == 'existing-size-rule':
                     writers[cpu, 'size-regressions'].writerow(r)
                 if r['similarity']:
                     writers[cpu, 'similar'].writerow(r)
@@ -253,9 +257,10 @@ def main():
                     counts[cpu, r['rule'], 'asm_' + r['assembly']] += 1
                 if r['object']:
                     counts[cpu, r['rule'], 'obj_' + r['object']] += 1
-                if r['rule'] == 'existing-size-rule':
+                if AUDIT.rules(r['compiler'], (r['baseline'], r['candidate'])):
                     # Source-only sweep has no linked runtime or oracle.
-                    speed = dict(r, metric='ticks', verdict='unverified',
+                    speed = dict(r, metric='ticks', rule='timing-comparison',
+                                 verdict='unverified',
                                  before='', after='', delta='', delta_pct='', similarity='',
                                  reason='no guest timing or correctness evidence in source-only archive')
                     if (r['baseline'], r['candidate']) == ('o2', 'os'):
@@ -270,7 +275,8 @@ def main():
              'Reused measurements: %s' % (args.cells_tsv or 'none'),
              'Sizes: DOBJ text + data + BSS in target words, including fixed companions.',
              'Existing-size-rule deviations are structural triage candidates, not verified runtime Policy failures.',
-             'Os must be no larger than O0, O1 and O2; O0/O2 direct rank is supplementary.',
+             'Os must be no larger than O0, O1 and O2.',
+             'O0/O2 and O1/O2 size comparisons are supplementary; only gated regressions enter size-regressions.tsv.',
              'Near size threshold: %s%%. Speed and linked RAM are unverified.' % args.near_pct,
              '', '| CPU | Metric | Count |', '| --- | --- | ---: |']
     lines.extend('| %s | %s | %d |' % (k[0], ' / '.join(k[1:]), counts[k]) for k in sorted(counts))

@@ -92,6 +92,19 @@ def gates():
     assert not any(r['metric'] == 'ticks'
                    for r in audit.comparisons([o1, os], size_only=True))
 
+    # O2 may trade code and resident size for execution speed.
+    o2 = dict(o1, opt='o2', words=110, resident_words=210, text=80, ticks=900)
+    for size_only in (False, True):
+        for metric in ('words', 'resident_words'):
+            r = verdict([o1, o2], metric, size_only=size_only)
+            assert (r['verdict'], r['rule'], r['acceptance']) == (
+                'regressed', 'diagnostic', 'diagnostic')
+    assert verdict([o1, o2], 'ticks')['acceptance'] == 'pass'
+    assert verdict([o1, dict(o2, ticks=1001)], 'ticks')['acceptance'] == 'fail'
+    assert verdict([o1, dict(o2, status='fail')], 'correctness')['acceptance'] == 'fail'
+    assert verdict([o1, dict(o2, peak_stack_words=11)],
+                   'peak_stack_words', require_stack=True)['acceptance'] == 'fail'
+
     # Size and execution speed have opposite objectives across -O2/-Os.
     speed = dict(old, compiler='gcc', family='gcc-base', opt='o2',
                  words=100, resident_words=200, text=80, ticks=900)

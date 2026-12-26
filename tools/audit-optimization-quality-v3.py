@@ -320,6 +320,17 @@ def metric_pair(baseline, candidate, metric):
     return baseline, candidate
 
 
+def size_gate(baseline, candidate):
+    """Return whether an oriented size comparison is a Policy gate.
+
+    O2 optimizes speed and may increase size relative to O1.
+    Os must remain no larger than every other GCC profile.
+    """
+    return (baseline, candidate) in (
+        ('noopt', 'opt'), ('o0', 'o1'), ('o0', 'os'),
+        ('o1', 'os'), ('o2', 'os'))
+
+
 def profile_semantic_only(path=HERE.parent / 'OPTIMIZATION_PROFILE_SEMANTIC_ONLY.tsv'):
     entries = {}
     for raw in path.read_text(encoding='utf-8').splitlines():
@@ -376,6 +387,8 @@ def comparisons(rows, threshold=Decimal(0), strict_size=False, require_stack=Fal
                                      before_status=old.get('status', 'missing'),
                                      after_status=new.get('status', 'missing'))
                 diagnostic = metric not in ('words', 'resident_words', 'ticks')
+                if metric in ('words', 'resident_words') and not size_gate(ma, mb):
+                    diagnostic = True
                 # Os prioritizes RAM over speed relative to O1.  Preserve
                 # timing as a diagnostic without relaxing its other gates.
                 if (a, b) == ('o1', 'os') and metric == 'ticks':
