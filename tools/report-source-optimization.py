@@ -115,13 +115,18 @@ def table(path, fields):
     return stream, writer
 
 
-def compare(group, threshold):
-    compiler = next(iter(group.values()))['compiler']
-    # Canonical existing auditor pairs. Additional Os minimum ranks are
-    # explicitly separate diagnostics (not additional acceptance gates).
-    pairs = [(a, b, 'existing-size-rule') for a, b in AUDIT.rules(compiler, group)]
-    if compiler == 'gcc' and 'os' in group:
-        pairs += [(a, 'os', 'os-size-rank') for a in ('o1', 'o2') if a in group]
+def compare(group, threshold, semantic_only=None):
+    source = next(iter(group.values()))
+    compiler = source['compiler']
+    if semantic_only is None:
+        semantic_only = AUDIT.profile_semantic_only()
+    if (source['test'], compiler) in semantic_only:
+        # A profile-conditioned source is not equivalent-work evidence.
+        return
+    # Reuse the canonical metric direction, not the speed direction.
+    # In particular, Os must be no larger than every other GCC profile.
+    pairs = [(*AUDIT.metric_pair(a, b, 'words'), 'existing-size-rule')
+             for a, b in AUDIT.rules(compiler, group)]
     if compiler == 'gcc' and 'o0' in group and 'o2' in group:
         pairs.append(('o0', 'o2', 'additional-size-rank'))
     for baseline, candidate, rule in pairs:
@@ -166,6 +171,7 @@ def main():
     tmp = Path(os.environ.get('TMPDIR') or str(Path.home() / 'tmp'))
     tmp.mkdir(parents=True, exist_ok=True)
     groups, counts = defaultdict(dict), Counter()
+    semantic_only = AUDIT.profile_semantic_only()
     def record(r, writer, ew):
         cpu = r['machine']
         if r['kind'] != 'sources':
@@ -231,7 +237,10 @@ def main():
                 stack.enter_context(stream)
                 writers[cpu, name] = writer
         for key, group in sorted(groups.items()):
-            for r in compare(group, args.near_pct):
+            if (key[1], key[2]) in semantic_only:
+                counts[key[0], 'excluded_profile_conditioned_groups'] += 1
+                continue
+            for r in compare(group, args.near_pct, semantic_only):
                 cpu = r['machine']
                 writers[cpu, 'comparisons'].writerow(r)
                 counts[cpu, r['rule'], r['verdict']] += 1
@@ -249,6 +258,9 @@ def main():
                     speed = dict(r, metric='ticks', verdict='unverified',
                                  before='', after='', delta='', delta_pct='', similarity='',
                                  reason='no guest timing or correctness evidence in source-only archive')
+                    if (r['baseline'], r['candidate']) == ('o2', 'os'):
+                        speed.update(baseline='os', candidate='o2',
+                                     before_asm=r['after_asm'], after_asm=r['before_asm'])
                     writers[cpu, 'speed-unverified'].writerow(speed)
                     counts[cpu, 'speed_unverified'] += 1
     lines = ['# PDP-6 and KA10 source optimization analysis', '',
@@ -258,7 +270,7 @@ def main():
              'Reused measurements: %s' % (args.cells_tsv or 'none'),
              'Sizes: DOBJ text + data + BSS in target words, including fixed companions.',
              'Existing-size-rule deviations are structural triage candidates, not verified runtime Policy failures.',
-             'Os size ranks are supplementary diagnostics; no new gates.',
+             'Os must be no larger than O0, O1 and O2; O0/O2 direct rank is supplementary.',
              'Near size threshold: %s%%. Speed and linked RAM are unverified.' % args.near_pct,
              '', '| CPU | Metric | Count |', '| --- | --- | ---: |']
     lines.extend('| %s | %s | %d |' % (k[0], ' / '.join(k[1:]), counts[k]) for k in sorted(counts))

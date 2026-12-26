@@ -312,6 +312,14 @@ def rules(compiler, available):
     return [(a, b) for a, b in pairs if a in available and b in available]
 
 
+def metric_pair(baseline, candidate, metric):
+    """Orient the optimization pair according to the metric's objective."""
+    if (baseline, candidate) == ('os', 'o2') and metric in (
+            'words', 'resident_words', 'text'):
+        return candidate, baseline
+    return baseline, candidate
+
+
 def profile_semantic_only(path=HERE.parent / 'OPTIMIZATION_PROFILE_SEMANTIC_ONLY.tsv'):
     entries = {}
     for raw in path.read_text(encoding='utf-8').splitlines():
@@ -362,8 +370,7 @@ def comparisons(rows, threshold=Decimal(0), strict_size=False, require_stack=Fal
                 # O2 should not cost more execution ticks than Os, while
                 # Os should not occupy more target words than O2.
                 # Preserve the existing measured stack comparison.
-                ma, mb = (b, a) if (a, b) == ('os', 'o2') and metric in (
-                    'words', 'resident_words', 'text') else (a, b)
+                ma, mb = metric_pair(a, b, metric)
                 old, new = group.get(ma, {}), group.get(mb, {})
                 metric_common = dict(common, baseline=ma, candidate=mb,
                                      before_status=old.get('status', 'missing'),
