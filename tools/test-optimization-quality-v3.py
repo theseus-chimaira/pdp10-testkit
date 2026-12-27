@@ -323,6 +323,10 @@ def main():
         run = root / 'run-v1'
         archive(run, 'noopt', 100)
         folder = archive(run, 'opt', 90)
+        # KCC diagnostic output can contain non-UTF-8 source bytes.
+        # Neither the saved p10run command nor the oracle has changed.
+        with (run / 'cells/opt/cell.log').open('ab') as log:
+            log.write(b'compiler diagnostic: \xff\n')
         analyzer = args.analyzer
         def cli(name, rc, *extra):
             out = root / name
@@ -332,6 +336,9 @@ def main():
             assert p.returncode == rc, (name, p.returncode, p.stdout, p.stderr)
             return out
         result = cli('pass-v1', 0)
+        log_path = run / 'cells/opt/cell.log'
+        log_path.write_bytes(log_path.read_bytes().replace(
+            b'compiler diagnostic: \xff\n', b''))
         assert 'Stack coverage: 2/2 cells' in (result/'summary.txt').read_text()
         assert len(audit.legacy.read_table(result/'opcodes.tsv')) == 2
         report = folder / 'test.report.txt'

@@ -114,11 +114,14 @@ def only_file(folder, pattern):
 
 def read_run_command(log):
     commands = []
-    for line in log.read_text().splitlines():
-        if line.startswith('$ '):
-            words = shlex.split(line[2:])
-            if words and Path(words[0]).name == 'p10run':
-                commands.append(words)
+    # Compiler diagnostics may contain raw target bytes. Decode only
+    # actual shell command records, preserving strict command parsing.
+    with log.open('rb') as stream:
+        for line in stream:
+            if line.startswith(b'$ '):
+                words = shlex.split(line[2:].decode('utf-8'))
+                if words and Path(words[0]).name == 'p10run':
+                    commands.append(words)
     if len(commands) != 1:
         raise ValueError('missing or ambiguous archived p10run command')
     return commands[0]
@@ -193,7 +196,10 @@ def archived_objects(folder, asm, companions, family, cmd, log):
         # The existing runner archives one source/profile declaration for
         # each independently compiled unit, in the same order as the link.
         choices = family.split('-with-')[1:]
-        actual = re.findall(r'^companion=(\S+) profile=(\S+)$', log.read_text(), re.M)
+        with log.open('rb') as stream:
+            records = ''.join(line.decode('utf-8') for line in stream
+                              if line.startswith(b'companion='))
+        actual = re.findall(r'^companion=(\S+) profile=(\S+)$', records, re.M)
         expected = [(source, choice.split('-', 1)[0] + '-base-' + choice.split('-', 1)[1])
                     for source, choice in zip(companions, choices)]
         if actual != expected:
@@ -217,8 +223,10 @@ def archived_objects(folder, asm, companions, family, cmd, log):
     return sizes, objects, digest.hexdigest() if companions else ''
 
 
-def scan_run(run, perf):
-    for status in sorted((run / 'cells').glob('*/status')):
+def scan_run(run, perf, status_paths=None):
+    if status_paths is None:
+        status_paths = (run / 'cells').glob('*/status')
+    for status in sorted(status_paths):
         r = legacy.checkpoint(status)
         if r.get('compiler') not in ('kcc', 'gcc') or r.get('machine') not in ('pdp6', 'ka10'):
             continue
