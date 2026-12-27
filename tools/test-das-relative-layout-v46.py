@@ -85,7 +85,7 @@ def main():
             words=audit['words'](image);data=audit['object_data'](audit['words'](obj));results.append(len(data['text']))
             addr={s:int(x,8) for s,x in (l.split() for l in labels.read_text().splitlines())}
             req=work/(tag+'.txt');req.write_text('P10RUN_BATCH_V1\n%s\n1000\n%o\n10000\n%o\n'%(image,addr['start'],addr['result']),encoding='ascii')
-            output=subprocess.check_output([bin/'pdp6-aap-batch-v1',req],text=True,timeout=20).splitlines()
+            output=subprocess.check_output([bin/'pdp6-aap-batch',req],text=True,timeout=20).splitlines()
             assert output[0].startswith('P10RUN_STOP_V1 HALT '),(name,mode,output)
             assert output[1]=='P10RUN_WORD_V1 0 %06o 000000000042'%addr['result'],(name,mode,output)
             # File and pipe phase modes must agree exactly on guarded IR.

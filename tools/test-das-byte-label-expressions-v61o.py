@@ -58,7 +58,10 @@ def main():
         assert sections[2] == EXPECTED and not reloc, (sections,reloc)
         data = dxr.read_bytes()
         words = [int.from_bytes(data[i:i+8],'little') & MASK for i in range(0,len(data),8)]
-        assert words[2:9] == [0,0,0]+EXPECTED, words
+        # Canonical DXR header: entry, text/data and BSS sizes, text/stack.
+        image_words = words[1] >> 18
+        assert image_words == 7 and words[2] >> 18 == 3, words
+        assert words[3:3+image_words] == [0,0,0]+EXPECTED, words
         for text, diagnostic in BAD:
             source.write_text(text, encoding='ascii')
             result = subprocess.run([str(DAS), '-F','-C','-O',str(obj),str(source)],
