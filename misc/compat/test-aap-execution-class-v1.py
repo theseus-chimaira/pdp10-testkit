@@ -56,7 +56,7 @@ def main():
                                          ('positive-limit', (1 << 35)-1, 1)]:
             out, trace, states = run_guest(emulator, work, guest(dividend, divisor),
                                            [0o1020, 0o1021], extra_commands='aprclass\n')
-            flags = re.findall(r'APR_CLASS_V1 NXM=([01]) ILLOP=([01]) PDLOV=([01]) PI_ACTIVE=([01]) PI_REQ=([0-7]{3}) PI_CYC=([01])', out)
+            flags = re.findall(r'APR_CLASS NXM=([01]) ILLOP=([01]) PDLOV=([01]) PI_ACTIVE=([01]) PI_REQ=([0-7]{3}) PI_CYC=([01])', out)
             assert len(flags) == 1, (name, out)
             assert flags[0] == ('0', '0', '0', '0', '000', '0'), (name, flags)
             assert states[-1] == 'HALTED'

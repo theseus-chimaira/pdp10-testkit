@@ -9,13 +9,13 @@ import argparse
 import re
 from pathlib import Path
 
-RECORD = re.compile(r'^APR_CLASS_V1 NXM=([01]) ILLOP=([01]) PDLOV=([01]) '
+RECORD = re.compile(r'^APR_CLASS NXM=([01]) ILLOP=([01]) PDLOV=([01]) '
                     r'PI_ACTIVE=([01]) PI_REQ=([0-7]{3}) PI_CYC=([01])$')
 
 
 def classify(output):
     matches = [RECORD.fullmatch(line) for line in output.splitlines()
-               if line.startswith('APR_CLASS_V1 ')]
+               if line.startswith('APR_CLASS ')]
     if len(matches) != 1 or matches[0] is None:
         raise ValueError('missing, duplicated or malformed APR classification')
     nxm, illegal, pdl, active, request, cycle = matches[0].groups()

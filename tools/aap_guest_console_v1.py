@@ -1,6 +1,6 @@
 """Synchronous AAP guest-completion protocol using simulator-thread status.
 
-Requires PDP-6 AAP `cpustatus` / APR_STATUS_V1. The simulator processes
+Requires PDP-6 AAP `cpustatus` / APR_STATUS. The simulator processes
 status commands in its own simulation thread; the test waits for a HALTED
 acknowledgement rather than guessing a host sleep duration.
 """
@@ -12,7 +12,7 @@ import subprocess
 import tempfile
 import time
 
-STATUS = re.compile(rb'APR_STATUS_V1 (START_PENDING|RUNNING|HALTED)\r?\n')
+STATUS = re.compile(rb'APR_STATUS (START_PENDING|RUNNING|HALTED)\r?\n')
 
 
 def run_guest(emulator, work, words, readbacks, trace_enabled=True, timeout=8,

@@ -51,7 +51,7 @@ with tempfile.TemporaryDirectory(prefix='aap-illegal-relocation-probe-v1.',
             print('%012o: no HALT; unresolved' % opcode)
             continue
         assert states[-1] == 'HALTED'
-        match = re.search(r'APR_CLASS_V1 NXM=[01] ILLOP=([01]) ', out)
+        match = re.search(r'APR_CLASS NXM=[01] ILLOP=([01]) ', out)
         assert match is not None, 'missing coherent APR exception snapshot'
         illegal = match.group(1) == '1'
         if control:

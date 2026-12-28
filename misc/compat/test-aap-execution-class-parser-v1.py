@@ -7,7 +7,7 @@ file = Path(__file__).resolve().parents[2] / 'tools/aap-execution-class-v1.py'
 spec = importlib.util.spec_from_file_location('aap_exec_class', file)
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
-clean = 'APR_CLASS_V1 NXM=0 ILLOP=0 PDLOV=0 PI_ACTIVE=0 PI_REQ=000 PI_CYC=0'
+clean = 'APR_CLASS NXM=0 ILLOP=0 PDLOV=0 PI_ACTIVE=0 PI_REQ=000 PI_CYC=0'
 assert module.classify(clean) == 'final-snapshot-clear'
 for variant in (clean.replace('NXM=0', 'NXM=1'),
                 clean.replace('ILLOP=0', 'ILLOP=1'),
