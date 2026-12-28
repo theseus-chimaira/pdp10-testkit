@@ -629,24 +629,49 @@ def _packed_internal_stream(lines):
     return errors
 
 
-def _adjbp_shared_scratch_v66g(lines, mode):
-    # One shared helper; optimized g increments by IBP, while -n
-    # retains the second general adjustment call.
-    errors = []
+def _adjbp_stack_abi(lines):
+    """The local PDP-6 helper operates on caller slots, not AC1."""
     text = "\n".join(lines)
+    errors = []
     if len(re.findall(r"(?im)^%ADJBPH:$", text)) != 1:
         return ["expected exactly one ADJBPH helper"]
+    calls, helper = text.split("%ADJBPH:", 1)
+    pattern = (r"(?im)^\s*ADD\s+17,\[2,,2\]$\n"
+               r"(?:(?!^\s*(?:ADD|SUB|PUSHJ)\s+17,).*\n)*?"
+               r"\s*PUSHJ\s+17,%ADJBPH$\n"
+               r"\s*MOVE\s+[0-7]+,0\(17\)$\n"
+               r"\s*SUB\s+17,\[2,,2\]$")
+    marshalling = re.findall(pattern, calls)
+    ncall = len(re.findall(r"(?im)^\s*PUSHJ\s+17,%ADJBPH$", calls))
+    if len(marshalling) != ncall:
+        errors.append("each ADJBPH call must consume exactly two caller slots")
+    for block in marshalling:
+        for slot in ("-1", "0"):
+            if not re.search(r"(?im)^\s*MOVEM\s+[0-7]+," + slot + r"\(17\)$", block):
+                errors.append("missing caller operand slot " + slot)
+    for op in ("ADD", "SUB"):
+        if len(re.findall(r"(?im)^\s*" + op + r"\s+17,\[3,,3\]$", helper)) != 1:
+            errors.append("unbalanced three-word helper frame")
+    for reg, slot in ((13, -2), (14, -1)):
+        for op in ("MOVEM", "MOVE"):
+            if len(re.findall(r"(?im)^\s*(?:%[A-Za-z0-9]+:\s*)?" + op + r"\s+" + str(reg) + "," + str(slot) + r"\(17\)$", helper)) != 1:
+                errors.append("%s AC%d in slot %d missing or duplicated" % (op, reg, slot))
+    for pattern in (r"\bHLRZ\s+13,-4\(17\)", r"\bMOVE\s+13,-5\(17\)",
+                    r"\bHRRM\s+13,-4\(17\)", r"\bIBP\s+-4\(17\)"):
+        if not re.search(pattern, helper, re.I):
+            errors.append("missing stack operand access: " + pattern)
+    if re.search(r"(?im)^\s*(?:%[A-Za-z0-9]+:\s*)?[A-Z]+\s+0?1,", helper):
+        errors.append("helper must not clobber AC1")
+    return errors
+
+
+def _adjbp_shared_scratch_v66g(lines, mode):
+    # Optimized g increments by IBP; -n retains the general adjustment.
+    errors = _adjbp_stack_abi(lines)
+    text = "\n".join(lines)
     calls = len(re.findall(r"(?im)^\s*PUSHJ\s+17,%ADJBPH$", text))
     if calls != (2 if mode == "opt" else 3):
         errors.append("unexpected number of shared ADJBPH calls")
-    helper = text.split("%ADJBPH:", 1)[1]
-    if not re.search(r"(?im)^\s*ADD\s+17,\[6,,6\]$", helper) or not re.search(
-            r"(?im)^\s*SUB\s+17,\[6,,6\]$", helper):
-        errors.append("unbalanced six-word helper frame")
-    for reg, slot in ((13, -5), (14, -4), (15, -3)):
-        for op in ("MOVEM", "MOVE"):
-            if len(re.findall(r"(?im)^\s*"+op+r"\s+"+str(reg)+","+str(slot)+r"\(17\)$", helper)) != 1:
-                errors.append("%s AC%d in slot %d missing or duplicated"%(op,reg,slot))
     return errors
 
 
@@ -945,12 +970,7 @@ def _adjbp_helper(lines):
         errors.append("castaddone does not keep direct IBP in AC1")
     for pattern in (r"exch\s+1,16",):
         if has(pattern):errors.append("forbidden EXCH 1,16")
-    for pattern in (r"MOVEM\s+0?[0-7]+,-0?1\(17\)",
-                    r"MOVEM\s+0?[0-7]+,0\(17\)",
-                    r"MOVE\s+0?1,0\(17\)",
-                    r"MOVE\s+0?16,-0?1\(17\)",
-                    r"(?m)^%ADJBPH:\s*\n\s*jumpe\s+0?1,"):
-        if not has(pattern):errors.append("missing ADJBP marshalling: " + pattern)
+    errors.extend(_adjbp_stack_abi(lines))
     for pattern in (r"(?m)^%ADJBPH:", r"(?m)^%ADJX"):
         if len(re.findall(pattern, text)) != 1:
             errors.append("helper emission count wrong: " + pattern)

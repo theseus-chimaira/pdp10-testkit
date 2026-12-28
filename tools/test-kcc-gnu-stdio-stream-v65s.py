@@ -34,6 +34,24 @@ def main():
             assert '__builtin_' not in source_asm, source_asm
             assert '$printf' in source_asm, source_asm
         print('22/22 KCC GNU stdio exact transcripts and stream assertions PASS')
+        implicit = Path(name) / 'implicit'
+        subprocess.run([str(ROOT/'run-tests.sh'), '--emulator', 'simh', '--compiler', 'kcc',
+                        '--source', 'tests/semantic/regression/kcc-implicit-stdio.c',
+                        '--out-dir', str(implicit), '-j8'],
+                       cwd=ROOT, check=True, timeout=180)
+        cells = sorted((implicit/'cells').glob('*/status'))
+        assert len(cells) == 22, len(cells)
+        expected = '-12345:6789\n1:-23456:789\n'
+        for status in cells:
+            stamp = dict(line.split('=',1) for line in status.read_text().splitlines()
+                         if '=' in line)
+            assert stamp['status'] == 'pass', stamp
+            report, = (status.parent/'run').glob('*.report.txt')
+            run = report.read_text().split('__P10RUN_RUN__',1)[1].split('__P10RUN_AFTER_RUN__',1)[0]
+            start = run.index('-12345:')
+            end = run.index('\nHALT instruction',start)
+            assert run[start:end] == expected, (status,run)
+        print('22/22 KCC implicit variadic stdio exact transcripts PASS')
 
 if __name__ == '__main__':
     main()

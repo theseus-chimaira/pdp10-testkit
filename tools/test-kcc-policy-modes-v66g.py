@@ -55,9 +55,9 @@ def verify(directory):
           (r"(?im)^\s*andi\s+16,0760$", ""),
           (r"(?im)^\s*andi\s+16,077$", "")]),
         ("adjbp-helper-shared-scratch", "adjbp-shared-scratch-v66g",
-         [(r"(?im)^\s*movem\s+13,-5\(17\)$", ""),
-          (r"(?im)^\s*move\s+15,-3\(17\)$", ""),
-          (r"(?im)^\s*sub\s+17,\[6,,6\]$", ""),
+         [(r"(?im)^\s*movem\s+13,-2\(17\)$", ""),
+          (r"(?im)^\s*(?:%[A-Za-z0-9]+:\s*)?move\s+14,-1\(17\)$", ""),
+          (r"(?im)^\s*sub\s+17,\[3,,3\]$", ""),
           (r"(?im)^\s*pushj\s+17,%ADJBPH$", "")])):
         modes = set()
         for status in sorted(directory.glob("cells/*/status")):
