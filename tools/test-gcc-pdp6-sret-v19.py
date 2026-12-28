@@ -31,7 +31,7 @@ def main():
             source = asm.read_text(encoding='ascii').lower()
             for words in (5, 6, 7):
                 lines = body(source, 'ret%d_v19' % words)
-                if opt == 'Os' or words == 7:
+                if words == 7:
                     if not any(re.match(r'\s*blt\s', line) for line in lines):
                         raise ValueError('missing bounded-register fallback')
                     continue
