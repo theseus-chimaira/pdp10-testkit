@@ -17,9 +17,11 @@ def read_counts(path):
             last = int(m.group(2), 10)
             counts[int(m.group(1))] = last
         else:
-            m = re.search(r'OPCOUNT\[(\d+)\]-OPCOUNT\[(\d+)\]: same as above', line)
+            # SIMH compresses both a single repeated counter and a range.
+            m = re.search(r'OPCOUNT\[(\d+)\](?:-OPCOUNT\[(\d+)\])?: same as above', line)
             if m:
-                start, stop = map(int, m.groups())
+                start = int(m.group(1))
+                stop = int(m.group(2)) if m.group(2) is not None else start
                 if last is None or not (0 <= start <= stop < 512):
                     raise ValueError('invalid compressed opcode range')
                 for op in range(start, stop + 1):

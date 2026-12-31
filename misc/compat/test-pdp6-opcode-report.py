@@ -18,15 +18,17 @@ OPCOUNT[0]: 00000000000000000000
 OPCOUNT[1]-OPCOUNT[127]: same as above
 OPCOUNT[128]: 00000000000000000010
 OPCOUNT[129]: 00000000000000000000
-OPCOUNT[130]-OPCOUNT[170]: same as above
+OPCOUNT[130]: same as above
+OPCOUNT[131]-OPCOUNT[170]: same as above
 OPCOUNT[171]: 00000000000000000020
 OPCOUNT[172]: 00000000000000000030
-OPCOUNT[173]: 00000000000000000000
-OPCOUNT[174]-OPCOUNT[511]: same as above
+OPCOUNT[173]: same as above
+OPCOUNT[174]: 00000000000000000000
+OPCOUNT[175]-OPCOUNT[511]: same as above
 ''')
         result = subprocess.run([sys.executable, reporter, str(sample)],
                                 capture_output=True, text=True, check=True)
-        assert 'Executed opcode dispatches: 60' in result.stdout
+        assert 'Executed opcode dispatches: 90' in result.stdout
         assert 'CPU timing: unavailable' in result.stdout
     print('pdp6 opcode report: PASS')
 
